@@ -63,3 +63,4 @@ unit-000061,Record each distinct repository request in one canonical issue in th
 unit-000062,"Record material scope changes, decisions, dependencies, blockers and handoffs on the canonical issue. Record revision-specific review discussion on the linked pull request. Open and link a separate issue for a distinct new request."
 unit-000063,Land each change to the main branch through the repository host's native pull request linked to its canonical issue. Record the authorised human decision on the pull request against the exact reviewed revision.
 unit-000064,"Close an issue after verifying the requested outcome and linking its evidence, or record an explicit cancellation or duplicate disposition. Keep unfinished work open."
+unit-000065,"When a unit of governance introduces a controlled term, require its ubiquitous-language attribute to name the term. Assess and show alternate labels and disambiguation where applicable."

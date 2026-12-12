@@ -714,3 +714,38 @@ unit-000064,why,An agent can otherwise mistake a closed request or a partial mer
 unit-000064,rule-execution,unit-000036
 unit-000064,applies-to,all-records
 unit-000064,compliance-check,"For completed work, resolve the linked evidence and confirm it covers the requested outcome. For other closed work, verify the cancellation or duplicate disposition. Leave remaining work open."
+unit-000001,ubiquitous-language,governance-records
+unit-000002,ubiquitous-language,domain
+unit-000003,ubiquitous-language,unit-of-governance
+unit-000004,ubiquitous-language,unit-attribute
+unit-000005,ubiquitous-language,unit-attribute-dataset
+unit-000006,ubiquitous-language,variable
+unit-000007,ubiquitous-language,dependency
+unit-000008,ubiquitous-language,governance-collection
+unit-000009,ubiquitous-language,governance-collection-membership
+unit-000010,ubiquitous-language,unit-membership
+unit-000011,ubiquitous-language,unit-pointer
+unit-000012,ubiquitous-language,governance-series
+unit-000013,ubiquitous-language,unit-of-governance-type
+unit-000014,ubiquitous-language,rule-execution
+unit-000015,ubiquitous-language,applies-to
+unit-000016,ubiquitous-language,ratification
+unit-000017,ubiquitous-language,ubiquitous-language
+unit-000018,ubiquitous-language,ubiquitous-language-view
+unit-000019,ubiquitous-language,superseded-by
+unit-000020,ubiquitous-language,merge
+unit-000020,ubiquitous-language-alternate,branch integration
+unit-000053,ubiquitous-language,technology-risk
+unit-000051,ubiquitous-language,universal-operating-system
+unit-000065,variable,require-controlled-term-attributes
+unit-000065,unit-of-governance-type,rule
+unit-000065,domain,unit-000001
+unit-000065,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000065,visibility,public
+unit-000065,dependency,unit-000036
+unit-000065,rule-execution,unit-000036
+unit-000065,applies-to,all-records
+unit-000065,governance-collection,unit-000052
+unit-000065,variable-assessment,labels-2009: Keep require-controlled-term-attributes as the preferred label for requiring a preferred term and reviewing alternates and disambiguation on its source unit.
+unit-000065,why,"Terms can drift across declarations when reviewers cannot find the source, preferred wording or distinctions."
+unit-000065,compliance-check,"Identify source units that establish the shared meaning of a term or explicitly select its preferred wording. Check that each source records the preferred term in ubiquitous-language. Review and show any supported alternate labels and disambiguation. Treat the title of a particular collection, process, occurrence or rule as a reference label unless its declaration also establishes a shared meaning."
