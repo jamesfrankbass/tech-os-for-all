@@ -14,7 +14,9 @@ The first rule, `repository-file-limit`, requires exactly three tracked files, a
 
 The [units table](units-of-governance.csv) and [attributes table](units-of-governance-attributes.csv) form one dataset. Offline use requires both tables, this README, a local repository with a `main` branch, an AI agent and an authorised human reviewer.
 
-After the seed has been approved and merged, find the unit with the variable `create-and-ratify-unit-of-governance`. Resolve its `series-step` attributes to the pointer records and each pointer's `derived-from` attribute to the step record. Use dependencies to derive the order. Find all rules applicable to the staged change and follow their `rule-execution` pointers. Use the matching rule as input to the series and execute the recorded compliance check. Run review and merge once for the entire approved change.
+Find the original `create-and-ratify-unit-of-governance` record. Follow its `superseded-by` links to the active governance process. Read its `governance-process-occurrence` references in CSV row order and resolve each occurrence through `derived-from`.
+
+Select the active rules applicable to the staged change. Check `simple-variables-and-values` before `dont-repeat-yourself` and `easy-to-change`. For each `rule-execution` value, follow `superseded-by` to the active unit pointer, resolve its `derived-from` target, and follow any process successor links. Use the rule and candidate as inputs to the compliance assessment. Review and merge once for the entire approved change. For historical lookup, read the stored pointer and its original target without advancing to a successor.
 
 ## First-Write Authorisation
 
@@ -36,5 +38,5 @@ Try defining `merge` from the bundled `branch-integration-terminology` evidence 
 - Proposed value. A merge integrates changes from one or more development histories into the current branch.
 - Proposed identifier. `unit-000055` if it is still the next unused identifier when staged.
 - Proposed attributes. `variable` = `merge`, `unit-of-governance-type` = `definition`, `domain` = `unit-000001`, `dependency` = `unit-000020`, `ubiquitous-language-alternate` = `branch integration`.
-- Record the artificial intelligence agent's terminology assessment on the staged row and run the series. For this example the evidence supports the preferred term `merge` and the alternate helps readers recognise it. The approval and merge steps remain human-authorised.
+- Record the artificial intelligence agent's terminology assessment on the staged row and use the governance process described in Start Here. For this example the evidence supports the preferred term `merge` and the alternate helps readers recognise it. The approval and merge steps remain human-authorised.
 - If the dataset lacks suitable evidence for a different term, hold that proposal until domain evidence is available. The local evidence here supports this example and does not establish vocabulary for every domain.
