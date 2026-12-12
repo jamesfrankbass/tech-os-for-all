@@ -85,3 +85,11 @@ unit-000083,"The declared role of a unit of governance: definition, rule, proces
 unit-000084,"Every unit of governance declares exactly one type from definition, rule, process-step and governance-process."
 unit-000085,Apply Easy to Change (ETC) from The Pragmatic Programmer. Isolate decisions that change independently in separate units of governance.
 unit-000086,"Apply Don't Repeat Yourself (DRY) from The Pragmatic Programmer. Declare each shared position, attribute and variable once. Each use references its authoritative declaration."
+unit-000087,A repeatable governance-process attribute identifying one occurrence of a declared step or nested process. Read its values in CSV row order for that process. Each occurrence also appears as a dependency.
+unit-000088,Create and ratify a compliant unit of governance and verify it on main.
+unit-000089,Invoke the creation and ratification governance process with the current rule and candidate revision.
+unit-000090,An attribute whose value identifies a unit pointer to the governance process for executing a rule
+unit-000091,Every rule declares one execution pointer resolvable to the authoritative governance process and exactly one applies-to value.
+unit-000092,The governance process referenced by a rule-execution pointer governs assessment and correction for compliance.
+unit-000093,Validate that each declared dependency exists earlier in declaration order and reaches the founding domain. Derive governance process order from the referenced occurrences and stop at any unresolved reference or cycle.
+unit-000094,The declared shared directory containing the Markdown records used to track collaboration between the user and agent in that session

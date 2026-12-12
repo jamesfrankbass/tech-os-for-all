@@ -935,3 +935,118 @@ unit-000086,why,Multiple authoritative declarations for one position can give co
 unit-000086,compliance-check,"Check meaning against current rows. Verify each shared position, attribute or variable has one authoritative declaration. Reuse that declaration by reference or stage a supersession when changing it. Project applicable terms from their source record."
 unit-000086,variable-assessment,"labels-2009: Use Don't Repeat Yourself, the principle named in The Pragmatic Programmer and the first-wave goal. Retain the existing authoritative-declaration rule as historical lineage."
 unit-000050,superseded-by,unit-000086
+unit-000087,variable,governance-process-occurrence
+unit-000087,unit-of-governance-type,definition
+unit-000087,domain,unit-000001
+unit-000087,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000087,visibility,public
+unit-000087,dependency,unit-000082
+unit-000087,dependency,unit-000011
+unit-000087,dependency,unit-000007
+unit-000087,variable-assessment,provenance-2013: Use occurrence for each locally ordered reference to a declared action or process.
+unit-000087,governance-collection,unit-000052
+unit-000087,ubiquitous-language,governance-process-occurrence
+unit-000088,variable,create-and-ratify-unit-of-governance-process
+unit-000088,unit-of-governance-type,governance-process
+unit-000088,domain,unit-000001
+unit-000088,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000088,visibility,public
+unit-000088,dependency,unit-000035
+unit-000088,dependency,unit-000087
+unit-000088,dependency,unit-000022
+unit-000088,dependency,unit-000024
+unit-000088,dependency,unit-000026
+unit-000088,dependency,unit-000028
+unit-000088,dependency,unit-000030
+unit-000088,dependency,unit-000032
+unit-000088,dependency,unit-000034
+unit-000088,variable-assessment,merge-manual: Retain the established outcome label and qualify the successor by its declared process type.
+unit-000088,governance-collection,unit-000052
+unit-000088,governance-process-occurrence,unit-000022
+unit-000088,governance-process-occurrence,unit-000024
+unit-000088,governance-process-occurrence,unit-000026
+unit-000088,governance-process-occurrence,unit-000028
+unit-000088,governance-process-occurrence,unit-000030
+unit-000088,governance-process-occurrence,unit-000032
+unit-000088,governance-process-occurrence,unit-000034
+unit-000035,superseded-by,unit-000088
+unit-000012,superseded-by,unit-000082
+unit-000089,variable,unit-rule-execution-process-occurrence
+unit-000089,unit-of-governance-type,process-step
+unit-000089,domain,unit-000001
+unit-000089,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000089,visibility,public
+unit-000089,dependency,unit-000036
+unit-000089,dependency,unit-000088
+unit-000089,dependency,unit-000011
+unit-000089,variable-assessment,provenance-2013: Keep occurrence for the executable reference to the successor process.
+unit-000089,governance-collection,unit-000052
+unit-000089,record-category,unit-pointer
+unit-000089,derived-from,unit-000088
+unit-000089,local-input,"Current rule record, pinned baseline and staged candidate revision"
+unit-000036,superseded-by,unit-000089
+unit-000090,variable,rule-execution-governance-process
+unit-000090,unit-of-governance-type,definition
+unit-000090,domain,unit-000001
+unit-000090,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000090,visibility,public
+unit-000090,dependency,unit-000014
+unit-000090,dependency,unit-000082
+unit-000090,dependency,unit-000011
+unit-000090,variable-assessment,provenance-2013: Retain rule-execution as the preferred attribute key and qualify the successor variable.
+unit-000090,governance-collection,unit-000052
+unit-000090,ubiquitous-language,rule-execution
+unit-000014,superseded-by,unit-000090
+unit-000091,variable,required-governance-process-rule-execution
+unit-000091,unit-of-governance-type,rule
+unit-000091,domain,unit-000001
+unit-000091,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000091,visibility,public
+unit-000091,dependency,unit-000042
+unit-000091,dependency,unit-000090
+unit-000091,dependency,unit-000089
+unit-000091,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000091,governance-collection,unit-000052
+unit-000091,rule-execution,unit-000036
+unit-000091,applies-to,all-records
+unit-000091,why,A rule without a single executable assessment route and scope cannot be applied consistently.
+unit-000091,compliance-check,"Require exactly one rule-execution and applies-to value and one specific compliance-check. For an active rule, follow any superseded-by links on the stored unit pointer to its active pointer, resolve its derived-from process, and follow process successor links to the active governance process. Confirm the stored historical pointer and its original target remain readable. Reject missing targets, branching, or cycles. Require all-records or dependencies-only."
+unit-000042,superseded-by,unit-000091
+unit-000092,variable,governance-process-rule-execution-scope
+unit-000092,unit-of-governance-type,rule
+unit-000092,domain,unit-000001
+unit-000092,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000092,visibility,public
+unit-000092,dependency,unit-000043
+unit-000092,dependency,unit-000091
+unit-000092,dependency,unit-000089
+unit-000092,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000092,governance-collection,unit-000052
+unit-000092,rule-execution,unit-000036
+unit-000092,applies-to,all-records
+unit-000092,why,Incomplete rule execution can overlook affected units and leave violations unresolved.
+unit-000092,compliance-check,"Resolve the active pointer to its governance process. Confirm assessment and correction cover each active dependant, including those linked to a replaced version of the rule. Apply approval, merge and verification once for the enclosing revision, preserve original declaration links and recheck scope after correction."
+unit-000043,superseded-by,unit-000092
+unit-000093,variable,valid-governance-process-dependencies
+unit-000093,unit-of-governance-type,rule
+unit-000093,domain,unit-000001
+unit-000093,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000093,visibility,public
+unit-000093,dependency,unit-000045
+unit-000093,dependency,unit-000088
+unit-000093,dependency,unit-000091
+unit-000093,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000093,governance-collection,unit-000052
+unit-000093,rule-execution,unit-000036
+unit-000093,applies-to,all-records
+unit-000093,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
+unit-000093,compliance-check,"Check existence, root reachability and acyclicity for dependency edges. For a governance process, read its governance-process-occurrence values in CSV row order. Require each to be a dependency. Require each occurrence to be a unit pointer to a step or governance process. Resolve each target and verify that earlier in-process prerequisites precede it. Retain the original series-step order for historical queries."
+unit-000045,superseded-by,unit-000093
+unit-000094,variable,session-working-directory
+unit-000094,unit-of-governance-type,definition
+unit-000094,domain,unit-000001
+unit-000094,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000094,visibility,public
+unit-000094,dependency,unit-000001
+unit-000094,variable-assessment,labels-2009: Use session-working-directory for the directory shared within one session.
+unit-000094,ubiquitous-language,session-working-directory

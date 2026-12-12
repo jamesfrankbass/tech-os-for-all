@@ -14,7 +14,9 @@ The first rule, `repository-file-limit`, requires exactly three tracked files, a
 
 The [units table](units-of-governance.csv) and [attributes table](units-of-governance-attributes.csv) form one dataset. Offline use requires both tables, this README, a local repository with a `main` branch, an AI agent and an authorised human reviewer.
 
-After the seed has been approved and merged, find the unit with the variable `create-and-ratify-unit-of-governance`. Resolve its `series-step` attributes to the pointer records and each pointer's `derived-from` attribute to the step record. Use dependencies to derive the order. Find all rules applicable to the staged change and follow their `rule-execution` pointers. Use the matching rule as input to the series and execute the recorded compliance check. Run review and merge once for the entire approved change.
+Find the original `create-and-ratify-unit-of-governance` record. Follow its `superseded-by` links to the active governance process. Read its `governance-process-occurrence` references in CSV row order and resolve each occurrence through `derived-from`.
+
+Select the active rules applicable to the staged change. For each `rule-execution` value, follow `superseded-by` to the active unit pointer, resolve its `derived-from` target, and follow any process successor links. Use the rule and candidate as inputs to the compliance assessment. Review and merge once for the entire approved change. For historical lookup, read the stored pointer and its original target without advancing to a successor.
 
 ## First-Write Authorisation
 
