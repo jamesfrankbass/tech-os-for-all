@@ -38,5 +38,5 @@ Try defining `merge` from the bundled `branch-integration-terminology` evidence 
 - Proposed value. A merge integrates changes from one or more development histories into the current branch.
 - Proposed identifier. `unit-000055` if it is still the next unused identifier when staged.
 - Proposed attributes. `variable` = `merge`, `unit-of-governance-type` = `definition`, `domain` = `unit-000001`, `dependency` = `unit-000020`, `ubiquitous-language-alternate` = `branch integration`.
-- Record the artificial intelligence agent's terminology assessment on the staged row and run the series. For this example the evidence supports the preferred term `merge` and the alternate helps readers recognise it. The approval and merge steps remain human-authorised.
+- Record the artificial intelligence agent's terminology assessment on the staged row and use the governance process described in Start Here. For this example the evidence supports the preferred term `merge` and the alternate helps readers recognise it. The approval and merge steps remain human-authorised.
 - If the dataset lacks suitable evidence for a different term, hold that proposal until domain evidence is available. The local evidence here supports this example and does not establish vocabulary for every domain.
