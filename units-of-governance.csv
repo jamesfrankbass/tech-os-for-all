@@ -56,3 +56,10 @@ unit-000052,"Groups units that define the core governance record model or are re
 unit-000055,Declares which identity or role may perform a specified action on a unit of governance
 unit-000056,Declares the audience authorised to see a unit of governance
 unit-000057,"Require explicit permission and visibility values for every U-G, including the action and role for permission and the audience for visibility. Show missing values as gaps and review the proposed values before landing."
+unit-000058,"Groups rules and processes for creating and operating repositories, tracking work, managing access and charges, and approving changes to repository history."
+unit-000059,An attribute on a rule that briefly describes the problem the rule solves.
+unit-000060,Every unit of governance of type rule carries exactly one non-empty why attribute describing the problem the rule solves.
+unit-000061,Record each distinct repository request in one canonical issue in the repository host's native issue tracker before implementation. Record the original request time when known and link duplicates to their canonical issue.
+unit-000062,"Record material scope changes, decisions, dependencies, blockers and handoffs on the canonical issue. Record revision-specific review discussion on the linked pull request. Open and link a separate issue for a distinct new request."
+unit-000063,Land each change to the main branch through the repository host's native pull request linked to its canonical issue. Record the authorised human decision on the pull request against the exact reviewed revision.
+unit-000064,"Close an issue after verifying the requested outcome and linking its evidence, or record an explicit cancellation or duplicate disposition. Keep unfinished work open."

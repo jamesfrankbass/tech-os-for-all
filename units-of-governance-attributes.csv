@@ -594,3 +594,123 @@ unit-000057,governance-collection,unit-000052
 unit-000057,variable-assessment,labels-2009: Keep require-unit-permission-and-visibility as the preferred label. It reuses the ratified short labels permission and visibility and names the requirement plainly. The vocabulary reference supports label choice. The repository defines the requirement.
 unit-000057,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
 unit-000057,visibility,public
+unit-000054,why,Extra tracked files can create competing locations for authoritative governance content.
+unit-000037,why,Several independent declarations in one record cannot be reviewed or changed separately.
+unit-000038,why,Reused or changing identifiers can redirect historical references to the wrong declaration.
+unit-000039,why,Inconsistent variable spelling makes declarations harder to find and compare.
+unit-000040,why,An undeclared or ambiguous type makes it unclear which requirements apply to a unit.
+unit-000041,why,"Without a domain classification, readers cannot tell where a unit applies."
+unit-000042,why,A rule without a single executable assessment route and scope cannot be applied consistently.
+unit-000043,why,Incomplete rule execution can overlook affected units and leave violations unresolved.
+unit-000044,why,Unassessed names can duplicate established terms or apply the same term to different meanings.
+unit-000045,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
+unit-000046,why,Editing a ratified declaration in place makes historical references point to wording they never relied on.
+unit-000047,why,References to particular people or organisations make shared governance less reusable.
+unit-000048,why,Personal attribution obscures whether a statement is the repository's position.
+unit-000049,why,A different revision can land from the one the human reviewer authorised.
+unit-000050,why,Multiple authoritative declarations for one position can give conflicting direction.
+unit-000057,why,Missing access attributes leave readers uncertain about who can see a unit or act on it.
+unit-000058,variable,repository-management
+unit-000058,unit-of-governance-type,definition
+unit-000058,domain,unit-000001
+unit-000058,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000058,visibility,public
+unit-000058,dependency,unit-000008
+unit-000058,dependency,unit-000009
+unit-000058,record-category,governance-collection
+unit-000058,variable-assessment,labels-2009: Keep repository-management as the preferred label for this collection of rules and processes.
+unit-000059,variable,why
+unit-000059,unit-of-governance-type,definition
+unit-000059,domain,unit-000001
+unit-000059,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000059,visibility,public
+unit-000059,dependency,unit-000004
+unit-000059,dependency,unit-000058
+unit-000059,governance-collection,unit-000058
+unit-000059,variable-assessment,labels-2009: Keep why as the preferred short label for the problem statement attached to a rule.
+unit-000059,ubiquitous-language,why
+unit-000060,variable,require-rule-why
+unit-000060,unit-of-governance-type,rule
+unit-000060,domain,unit-000001
+unit-000060,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000060,visibility,public
+unit-000060,dependency,unit-000036
+unit-000060,dependency,unit-000040
+unit-000060,dependency,unit-000057
+unit-000060,dependency,unit-000058
+unit-000060,dependency,unit-000059
+unit-000060,governance-collection,unit-000058
+unit-000060,variable-assessment,labels-2009: Keep require-rule-why as the preferred label. It describes the obligation in the repository's vocabulary.
+unit-000060,why,"Without a rationale, reviewers cannot tell what harm the rule prevents or whether another rule already addresses it."
+unit-000060,rule-execution,unit-000036
+unit-000060,applies-to,all-records
+unit-000060,compliance-check,Find every rule in the exact candidate and require exactly one non-empty why value. Confirm that it names a problem rather than repeating the obligation.
+unit-000061,variable,record-work-in-native-issues
+unit-000061,unit-of-governance-type,rule
+unit-000061,domain,unit-000001
+unit-000061,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000061,visibility,public
+unit-000061,dependency,unit-000036
+unit-000061,dependency,unit-000057
+unit-000061,dependency,unit-000058
+unit-000061,dependency,unit-000059
+unit-000061,dependency,unit-000060
+unit-000061,governance-collection,unit-000058
+unit-000061,variable-assessment,labels-2009: Keep record-work-in-native-issues as the preferred label. It describes the obligation in the repository's vocabulary.
+unit-000061,why,"Separate agent sessions can lose a request, repeat it or give a misleading impression of when it arrived."
+unit-000061,rule-execution,unit-000036
+unit-000061,applies-to,all-records
+unit-000061,compliance-check,"Find the native issue for the request. Confirm it predates implementation, captures the request and any known original request time, and links any known duplicate to the canonical issue."
+unit-000062,variable,record-work-updates-in-native-tracking
+unit-000062,unit-of-governance-type,rule
+unit-000062,domain,unit-000001
+unit-000062,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000062,visibility,public
+unit-000062,dependency,unit-000036
+unit-000062,dependency,unit-000057
+unit-000062,dependency,unit-000058
+unit-000062,dependency,unit-000059
+unit-000062,dependency,unit-000060
+unit-000062,dependency,unit-000061
+unit-000062,governance-collection,unit-000058
+unit-000062,variable-assessment,labels-2009: Keep record-work-updates-in-native-tracking as the preferred label. It describes the obligation in the repository's vocabulary.
+unit-000062,why,"Session transcripts can leave the next agent with stale instructions, unclear dependencies or no record of who will act next."
+unit-000062,rule-execution,unit-000036
+unit-000062,applies-to,all-records
+unit-000062,compliance-check,Trace material decisions and handoffs through the native issue timeline and revision-specific discussion through the linked pull request. Confirm that distinct new requests have their own linked issue.
+unit-000063,variable,merge-repository-changes-through-linked-pull-requests
+unit-000063,unit-of-governance-type,rule
+unit-000063,domain,unit-000001
+unit-000063,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000063,visibility,public
+unit-000063,dependency,unit-000036
+unit-000063,dependency,unit-000049
+unit-000063,dependency,unit-000057
+unit-000063,dependency,unit-000058
+unit-000063,dependency,unit-000059
+unit-000063,dependency,unit-000060
+unit-000063,dependency,unit-000061
+unit-000063,governance-collection,unit-000058
+unit-000063,variable-assessment,labels-2009: Keep merge-repository-changes-through-linked-pull-requests as the preferred label. It describes the obligation in the repository's vocabulary.
+unit-000063,why,"Without a linked pull request, the reviewed change and its authorisation can become detached from the request and the commit that landed."
+unit-000063,rule-execution,unit-000036
+unit-000063,applies-to,all-records
+unit-000063,compliance-check,"Resolve the native issue link, target branch and reviewed head on the pull request. Verify the human decision and authority against that head before merge, then confirm the approved change landed on the target branch."
+unit-000064,variable,record-work-disposition-in-native-issues
+unit-000064,unit-of-governance-type,rule
+unit-000064,domain,unit-000001
+unit-000064,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000064,visibility,public
+unit-000064,dependency,unit-000036
+unit-000064,dependency,unit-000057
+unit-000064,dependency,unit-000058
+unit-000064,dependency,unit-000059
+unit-000064,dependency,unit-000060
+unit-000064,dependency,unit-000062
+unit-000064,dependency,unit-000063
+unit-000064,governance-collection,unit-000058
+unit-000064,variable-assessment,labels-2009: Keep record-work-disposition-in-native-issues as the preferred label. It describes the obligation in the repository's vocabulary.
+unit-000064,why,An agent can otherwise mistake a closed request or a partial merge for verified completion.
+unit-000064,rule-execution,unit-000036
+unit-000064,applies-to,all-records
+unit-000064,compliance-check,"For completed work, resolve the linked evidence and confirm it covers the requested outcome. For other closed work, verify the cancellation or duplicate disposition. Leave remaining work open."
