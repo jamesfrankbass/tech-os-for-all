@@ -749,3 +749,126 @@ unit-000065,governance-collection,unit-000052
 unit-000065,variable-assessment,labels-2009: Keep require-controlled-term-attributes as the preferred label for requiring a preferred term and reviewing alternates and disambiguation on its source unit.
 unit-000065,why,"Terms can drift across declarations when reviewers cannot find the source, preferred wording or distinctions."
 unit-000065,compliance-check,"Identify source units that establish the shared meaning of a term or explicitly select its preferred wording. Check that each source records the preferred term in ubiquitous-language. Review and show any supported alternate labels and disambiguation. Treat the title of a particular collection, process, occurrence or rule as a reference label unless its declaration also establishes a shared meaning."
+unit-000066,variable,ai-user-input-hook
+unit-000066,unit-of-governance-type,definition
+unit-000066,domain,unit-000001
+unit-000066,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000066,visibility,public
+unit-000066,dependency,unit-000011
+unit-000066,ubiquitous-language,ai-user-input-hook
+unit-000066,variable-assessment,labels-2009: Keep ai-user-input-hook as the preferred label for this concept.
+unit-000067,variable,user-approves-for-ratification
+unit-000067,unit-of-governance-type,process-step
+unit-000067,domain,unit-000001
+unit-000067,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000067,visibility,public
+unit-000067,dependency,unit-000016
+unit-000067,variable-assessment,provenance-2013: Keep user-approves-for-ratification as the local name of the action described by this step.
+unit-000068,variable,ai-approval
+unit-000068,unit-of-governance-type,definition
+unit-000068,domain,unit-000001
+unit-000068,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000068,visibility,public
+unit-000068,dependency,unit-000016
+unit-000068,governance-collection,unit-000052
+unit-000068,ubiquitous-language,ai-approval
+unit-000068,variable-assessment,labels-2009: Keep ai-approval as the preferred label for this concept.
+unit-000069,variable,user-input
+unit-000069,unit-of-governance-type,process-step
+unit-000069,domain,unit-000001
+unit-000069,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000069,visibility,public
+unit-000069,dependency,unit-000013
+unit-000069,variable-assessment,provenance-2013: Keep user-input as the local name of the action described by this step.
+unit-000070,variable,ai-input-assessment-recognition-triggers-attribute
+unit-000070,unit-of-governance-type,definition
+unit-000070,domain,unit-000001
+unit-000070,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000070,visibility,public
+unit-000070,dependency,unit-000066
+unit-000070,dependency,unit-000004
+unit-000070,ubiquitous-language,ai-input-assessment-recognition-triggers-attribute
+unit-000070,variable-assessment,labels-2009: Keep ai-input-assessment-recognition-triggers-attribute as the preferred label for this concept.
+unit-000071,variable,resolve-unit-review-base
+unit-000071,unit-of-governance-type,process-step
+unit-000071,domain,unit-000001
+unit-000071,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000071,visibility,public
+unit-000071,dependency,unit-000067
+unit-000071,variable-assessment,provenance-2013: Keep resolve-unit-review-base as the local name of the action described by this step.
+unit-000072,variable,ai-input-assessment
+unit-000072,unit-of-governance-type,process-step
+unit-000072,domain,unit-000001
+unit-000072,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000072,visibility,public
+unit-000072,dependency,unit-000069
+unit-000072,variable-assessment,provenance-2013: Keep ai-input-assessment as the local name of the action described by this step.
+unit-000073,variable,prepare-exact-unit-candidate
+unit-000073,unit-of-governance-type,process-step
+unit-000073,domain,unit-000001
+unit-000073,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000073,visibility,public
+unit-000073,dependency,unit-000071
+unit-000073,variable-assessment,provenance-2013: Keep prepare-exact-unit-candidate as the local name of the action described by this step.
+unit-000074,variable,ai-input-assessment-recognition
+unit-000074,unit-of-governance-type,process-step
+unit-000074,domain,unit-000001
+unit-000074,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000074,visibility,public
+unit-000074,dependency,unit-000072
+unit-000074,dependency,unit-000070
+unit-000074,variable-assessment,provenance-2013: Keep ai-input-assessment-recognition as the local name of the action described by this step.
+unit-000075,variable,governance-process-build-recognized
+unit-000075,unit-of-governance-type,process-step
+unit-000075,domain,unit-000001
+unit-000075,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000075,visibility,public
+unit-000075,dependency,unit-000074
+unit-000075,variable-assessment,provenance-2013: Keep governance-process-build-recognized as the local name of the action described by this step.
+unit-000076,variable,assess-unit-of-governance-dependency
+unit-000076,unit-of-governance-type,process-step
+unit-000076,domain,unit-000001
+unit-000076,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000076,visibility,public
+unit-000076,dependency,unit-000073
+unit-000076,dependency,unit-000045
+unit-000076,dependency,unit-000068
+unit-000076,variable-assessment,provenance-2013: Keep assess-unit-of-governance-dependency as the local name of the action described by this step.
+unit-000077,variable,assess-unit-of-governance-rules
+unit-000077,unit-of-governance-type,process-step
+unit-000077,domain,unit-000001
+unit-000077,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000077,visibility,public
+unit-000077,dependency,unit-000076
+unit-000077,variable-assessment,provenance-2013: Keep assess-unit-of-governance-rules as the local name of the action described by this step.
+unit-000078,variable,resolve-planning-dependencies
+unit-000078,unit-of-governance-type,process-step
+unit-000078,domain,unit-000001
+unit-000078,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000078,visibility,public
+unit-000078,dependency,unit-000075
+unit-000078,dependency,unit-000045
+unit-000078,variable-assessment,provenance-2013: Keep resolve-planning-dependencies as the local name of the action described by this step.
+unit-000079,variable,assess-unit-of-governance-conflict
+unit-000079,unit-of-governance-type,process-step
+unit-000079,domain,unit-000001
+unit-000079,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000079,visibility,public
+unit-000079,dependency,unit-000077
+unit-000079,dependency,unit-000046
+unit-000079,dependency,unit-000050
+unit-000079,variable-assessment,provenance-2013: Keep assess-unit-of-governance-conflict as the local name of the action described by this step.
+unit-000080,variable,record-unit-ai-approval
+unit-000080,unit-of-governance-type,process-step
+unit-000080,domain,unit-000001
+unit-000080,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000080,visibility,public
+unit-000080,dependency,unit-000079
+unit-000080,variable-assessment,provenance-2013: Keep record-unit-ai-approval as the local name of the action described by this step.
+unit-000081,variable,ai-agent-assess-proposed-units-of-governance
+unit-000081,unit-of-governance-type,process-step
+unit-000081,domain,unit-000001
+unit-000081,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000081,visibility,public
+unit-000081,dependency,unit-000080
+unit-000081,variable-assessment,provenance-2013: Keep ai-agent-assess-proposed-units-of-governance as the local name of the action described by this step.

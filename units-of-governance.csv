@@ -64,3 +64,19 @@ unit-000062,"Record material scope changes, decisions, dependencies, blockers an
 unit-000063,Land each change to the main branch through the repository host's native pull request linked to its canonical issue. Record the authorised human decision on the pull request against the exact reviewed revision.
 unit-000064,"Close an issue after verifying the requested outcome and linking its evidence, or record an explicit cancellation or duplicate disposition. Keep unfinished work open."
 unit-000065,"When a unit of governance introduces a controlled term, require its ubiquitous-language attribute to name the term. Assess and show alternate labels and disambiguation where applicable."
+unit-000066,A named route that maps a recognised user input to a declared action or governance process.
+unit-000067,An explicit human trigger that authorises starting the ratification workflow for the named candidate.
+unit-000068,A temporary compliance result assigned by the AI agent to the exact revision of a proposed UG during ratification assessment.
+unit-000069,"The user provides a prompt, clarification or decision in the session."
+unit-000070,Declares the keywords or phrases that can indicate the input should be routed to a hook.
+unit-000071,"Pin the current revision on main and the collection or process under review. Start at the founding domain and walk the collection members and referenced prerequisites in dependency order, beginning with the already ratified records."
+unit-000072,"The AI agent identifies the intent, requested outcome, scope, available evidence and authority using the current session context."
+unit-000073,"Prepare one U-G at a time with its exact value, stable ID and complete attributes, including type-specific attributes, terminology evidence, scope membership and explicit dependencies where applicable."
+unit-000074,The AI agent identifies the applicable declared hook or records that no hook matches.
+unit-000075,Recognise that the user requested a governance process design and select the declared planning hook.
+unit-000076,"Resolve every direct and indirect prerequisite back to the founding domain. For each, verify the exact revision on main or its current AI approval in this candidate batch. Verify declaration order and reject missing, stale, unapproved or circular references before assessing the dependant."
+unit-000077,"Check the complete candidate against the requirements of every applicable earlier ratified rule and the contracts imposed by its prerequisite declarations. Follow each rule-execution pointer with the candidate as input. Record the requirement, evidence and result for each check. Pause the dependant until any failure is corrected and reassessed."
+unit-000078,"Identify the independently requested outcomes, resolve all required processes, collections and UGs in dependency order, and link to reusable canonical declarations."
+unit-000079,"Compare the exact candidate and its proposed attributes with existing ratified declarations and every relevant earlier candidate. Check for duplicate or contradictory positions, incompatible attributes, ownership conflicts, and changes that require supersession. Record the conflict and pause the affected dependency line until resolved."
+unit-000080,"Record temporary AI approval only after the exact candidate passes the prerequisite, rule and conflict checks. Bind the result to the candidate, the main revision, the checked rules and the prerequisite evidence. Reassess affected candidates if any of those inputs changes."
+unit-000081,"Assess every eligible U-G in the selected scope in dependency order. After each successful assessment, revisit newly eligible dependants. Continue until no further candidate can be unblocked. Verify the exact assembled batch against the live rules and publish the complete assessed candidates with their attributes and dependency chains. Record the unresolved prerequisite or failed check for each remaining candidate."
