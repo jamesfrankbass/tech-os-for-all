@@ -83,4 +83,5 @@ unit-000081,"Assess every eligible U-G in the selected scope in dependency order
 unit-000082,A reusable ordered set of references to declared steps or other governance processes for achieving an outcome.
 unit-000083,"The declared role of a unit of governance: definition, rule, process-step or governance-process. A process-step declares an individual action. A governance-process declares an ordered workflow. A collection retains its declaration of membership criteria. A recorded pointer represents an occurrence of a referenced unit."
 unit-000084,"Every unit of governance declares exactly one type from definition, rule, process-step and governance-process."
-unit-000085,Isolate decisions that change independently in separate units of governance.
+unit-000085,Apply Easy to Change (ETC) from The Pragmatic Programmer. Isolate decisions that change independently in separate units of governance.
+unit-000086,"Apply Don't Repeat Yourself (DRY) from The Pragmatic Programmer. Declare each shared position, attribute and variable once. Each use references its authoritative declaration."
