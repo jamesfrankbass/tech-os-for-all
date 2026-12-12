@@ -85,3 +85,4 @@ unit-000083,"The declared role of a unit of governance: definition, rule, proces
 unit-000084,"Every unit of governance declares exactly one type from definition, rule, process-step and governance-process."
 unit-000085,Apply Easy to Change (ETC) from The Pragmatic Programmer. Isolate decisions that change independently in separate units of governance.
 unit-000086,"Apply Don't Repeat Yourself (DRY) from The Pragmatic Programmer. Declare each shared position, attribute and variable once. Each use references its authoritative declaration."
+unit-000087,"When declaring a new unit of governance, use simple language and as few words as needed to describe it clearly."

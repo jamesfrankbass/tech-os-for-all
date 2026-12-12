@@ -935,3 +935,18 @@ unit-000086,why,Multiple authoritative declarations for one position can give co
 unit-000086,compliance-check,"Check meaning against current rows. Verify each shared position, attribute or variable has one authoritative declaration. Reuse that declaration by reference or stage a supersession when changing it. Project applicable terms from their source record."
 unit-000086,variable-assessment,"labels-2009: Use Don't Repeat Yourself, the principle named in The Pragmatic Programmer and the first-wave goal. Retain the existing authoritative-declaration rule as historical lineage."
 unit-000050,superseded-by,unit-000086
+unit-000087,variable,simple-variables-and-values
+unit-000087,unit-of-governance-type,rule
+unit-000087,domain,unit-000001
+unit-000087,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000087,visibility,public
+unit-000087,dependency,unit-000037
+unit-000087,dependency,unit-000039
+unit-000087,dependency,unit-000085
+unit-000087,dependency,unit-000086
+unit-000087,governance-collection,unit-000052
+unit-000087,rule-execution,unit-000036
+unit-000087,applies-to,all-records
+unit-000087,why,Unnecessary words obscure meaning.
+unit-000087,compliance-check,Check each new unit's variable and value before `dont-repeat-yourself` and `easy-to-change`. Remove words that add no meaning.
+unit-000087,variable-assessment,labels-2009: The variable names the two fields the rule covers.
