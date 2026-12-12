@@ -1479,7 +1479,7 @@ unit-000133,dependency,unit-000011
 unit-000133,variable-assessment,labels-2009: The slug names the declared action or outcome.
 unit-000133,record-category,unit-pointer
 unit-000133,derived-from,unit-000130
-unit-000133,local-input,Require passing positive and negative results before live work.
+unit-000133,local-input,Require both tests to pass before starting a fresh live session. Repeat the checks after any access or configuration change.
 unit-000134,variable,verify-agent-context-isolation
 unit-000134,unit-of-governance-type,governance-process
 unit-000134,domain,unit-000001
@@ -1529,6 +1529,7 @@ unit-000138,dependency,unit-000011
 unit-000138,variable-assessment,labels-2009: The slug names the declared action or outcome.
 unit-000138,record-category,unit-pointer
 unit-000138,derived-from,unit-000136
+unit-000138,local-input,Use only the declared sources. Retain the source and revision for project facts and flag missing evidence.
 unit-000139,variable,begin-scoped-agent-turn
 unit-000139,unit-of-governance-type,governance-process
 unit-000139,domain,unit-000001
