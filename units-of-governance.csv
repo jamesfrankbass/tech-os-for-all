@@ -83,3 +83,17 @@ unit-000081,"Assess every eligible U-G in the selected scope in dependency order
 unit-000082,A reusable ordered set of references to declared steps or other governance processes for achieving an outcome.
 unit-000083,"The declared role of a unit of governance: definition, rule, process-step or governance-process. A process-step declares an individual action. A governance-process declares an ordered workflow. A collection retains its declaration of membership criteria. A recorded pointer represents an occurrence of a referenced unit."
 unit-000084,"Every unit of governance declares exactly one type from definition, rule, process-step and governance-process."
+unit-000085,A repeatable governance-process attribute identifying one occurrence of a declared step or nested process. Read its values in CSV row order for that process. Each occurrence also appears as a dependency.
+unit-000086,Create and ratify a compliant governance unit through the seven declared occurrences and verify its landing on main.
+unit-000087,Invoke the creation and ratification governance process with the current rule and candidate revision.
+unit-000088,An attribute whose value identifies a unit pointer to the governance process for executing a rule
+unit-000089,Every rule declares one execution pointer resolvable to the authoritative governance process and exactly one applies-to value.
+unit-000090,The governance process referenced by a rule-execution pointer governs assessment and correction for compliance.
+unit-000091,Validate that each declared dependency exists earlier in declaration order and reaches the founding domain. Derive governance process order from the referenced occurrences and stop at any unresolved reference or cycle.
+unit-000092,The declared shared directory containing the Markdown records used to track collaboration between the user and agent in that session.
+unit-000093,"Initialise the designated state file with the session scope, authorised views, decisions, pending work and proposal links."
+unit-000094,Refresh the evidence for the turn from the designated state file and the authorised views used by the active work.
+unit-000095,Assess the user's saved governance Markdown edits against the last reviewed document and source revision.
+unit-000096,"Dispatch the applicable declared hook when the assessed intent, authority and prerequisites satisfy its trigger."
+unit-000097,"Record the turn outcome in the state file and relevant Markdown, including the decisions, evidence, revisions, actions and pending work."
+unit-000098,"Update the shared Markdown with the authorised records, their reviewed revisions and their verified landing status."
