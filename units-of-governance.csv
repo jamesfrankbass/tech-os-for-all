@@ -86,3 +86,36 @@ unit-000084,"Every unit of governance declares exactly one type from definition,
 unit-000085,Apply Easy to Change (ETC) from The Pragmatic Programmer. Isolate decisions that change independently in separate units of governance.
 unit-000086,"Apply Don't Repeat Yourself (DRY) from The Pragmatic Programmer. Declare each shared position, attribute and variable once. Each use references its authoritative declaration."
 unit-000087,"When declaring a new unit of governance, use simple language and as few words as needed to describe it clearly."
+unit-000088,A repeatable attribute for a `unit-pointer` to a `process-step` or nested `governance-process`. Read the rows in order. Each pointer is also a `dependency`.
+unit-000089,Create and ratify a compliant unit of governance and verify it on main.
+unit-000090,Run `create-and-ratify-unit-of-governance-process` for the rule and candidate.
+unit-000091,A rule’s `unit-pointer` to its `governance-process`.
+unit-000092,Each rule has one `rule-execution` pointer to its active `governance-process` and one `applies-to` value.
+unit-000093,The `governance-process` reached through `rule-execution` governs compliance checks and corrections.
+unit-000094,Each `dependency` must be declared earlier and reach the founding domain. Read `governance-process-occurrence` in order. Reject missing references and cycles.
+unit-000095,Two tables linked by unit ID. One holds declarations and the other holds attributes.
+unit-000096,A unit’s human-readable name.
+unit-000097,A reference to a unit that must be declared before its dependant.
+unit-000098,The collections a unit declares it belongs to.
+unit-000099,Git’s merge manual describes joining development histories. Use merge as the preferred term and branch integration as an alternate.
+unit-000100,"Capture the exact wording, variable, type, domains, affected records, current `main` revision and staged diff."
+unit-000101,"Stage a unit’s value and attributes together off `main`, using `stable-unique-record-identifier`."
+unit-000102,The risk that using technology leaves the user with less time.
+unit-000103,The identity or role allowed to perform an action on a unit.
+unit-000104,The audience allowed to see a unit.
+unit-000105,"Each unit declares `permission` by action and identity or role, and `visibility` by audience."
+unit-000106,Every rule has one non-empty `why` stating the problem it solves.
+unit-000107,Open one native issue per repository request before implementation. Record its known request time and link duplicates.
+unit-000108,"Record scope changes, decisions, dependencies, blockers and handoffs in the issue. Record revision review in its PR."
+unit-000109,Land each `main` change through the PR linked to its issue. Record approval of the exact revision on that PR.
+unit-000110,"Close an issue after verifying completion and linking evidence, or record a cancellation or duplicate. Keep unfinished work open."
+unit-000111,Record the preferred term each unit introduces in `ubiquitous-language`. Show applicable alternates and distinctions.
+unit-000112,The user approves starting ratification for a named candidate.
+unit-000113,An AI agent’s temporary compliance decision for a proposed unit’s exact revision.
+unit-000114,Words or phrases that indicate a declared hook.
+unit-000115,"Prepare one exact unit, its stable ID and all required attributes."
+unit-000116,Select the declared planning hook when the user requests a governance process design.
+unit-000117,"Verify each prerequisite’s order, root path and current exact ratification or `ai-approval` before assessing the dependant."
+unit-000118,"The declared role of a unit: `definition`, `rule`, `process-step` or `governance-process`."
+unit-000119,"Each unit declares one type: `definition`, `rule`, `process-step` or `governance-process`."
+unit-000120,The shared working directory for a session.

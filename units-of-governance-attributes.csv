@@ -950,3 +950,411 @@ unit-000087,applies-to,all-records
 unit-000087,why,Unnecessary words obscure meaning.
 unit-000087,compliance-check,Check each new unit's variable and value before `dont-repeat-yourself` and `easy-to-change`. Remove words that add no meaning.
 unit-000087,variable-assessment,labels-2009: The variable names the two fields the rule covers.
+unit-000088,variable,governance-process-occurrence
+unit-000088,unit-of-governance-type,definition
+unit-000088,domain,unit-000001
+unit-000088,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000088,visibility,public
+unit-000088,dependency,unit-000082
+unit-000088,dependency,unit-000011
+unit-000088,dependency,unit-000007
+unit-000088,variable-assessment,provenance-2013: Use occurrence for each locally ordered reference to a declared action or process.
+unit-000088,governance-collection,unit-000052
+unit-000088,ubiquitous-language,governance-process-occurrence
+unit-000089,variable,create-and-ratify-unit-of-governance-process
+unit-000089,unit-of-governance-type,governance-process
+unit-000089,domain,unit-000001
+unit-000089,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000089,visibility,public
+unit-000089,dependency,unit-000035
+unit-000089,dependency,unit-000088
+unit-000089,dependency,unit-000022
+unit-000089,dependency,unit-000024
+unit-000089,dependency,unit-000026
+unit-000089,dependency,unit-000028
+unit-000089,dependency,unit-000030
+unit-000089,dependency,unit-000032
+unit-000089,dependency,unit-000034
+unit-000089,variable-assessment,merge-manual: Retain the established outcome label and qualify the successor by its declared process type.
+unit-000089,governance-collection,unit-000052
+unit-000089,governance-process-occurrence,unit-000022
+unit-000089,governance-process-occurrence,unit-000024
+unit-000089,governance-process-occurrence,unit-000026
+unit-000089,governance-process-occurrence,unit-000028
+unit-000089,governance-process-occurrence,unit-000030
+unit-000089,governance-process-occurrence,unit-000032
+unit-000089,governance-process-occurrence,unit-000034
+unit-000035,superseded-by,unit-000089
+unit-000012,superseded-by,unit-000082
+unit-000090,variable,unit-rule-execution-process-occurrence
+unit-000090,unit-of-governance-type,process-step
+unit-000090,domain,unit-000001
+unit-000090,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000090,visibility,public
+unit-000090,dependency,unit-000036
+unit-000090,dependency,unit-000089
+unit-000090,dependency,unit-000011
+unit-000090,variable-assessment,provenance-2013: Keep occurrence for the executable reference to the successor process.
+unit-000090,governance-collection,unit-000052
+unit-000090,record-category,unit-pointer
+unit-000090,derived-from,unit-000089
+unit-000090,local-input,"Current rule record, pinned baseline and staged candidate revision"
+unit-000036,superseded-by,unit-000090
+unit-000091,variable,rule-execution-governance-process
+unit-000091,unit-of-governance-type,definition
+unit-000091,domain,unit-000001
+unit-000091,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000091,visibility,public
+unit-000091,dependency,unit-000014
+unit-000091,dependency,unit-000082
+unit-000091,dependency,unit-000011
+unit-000091,variable-assessment,provenance-2013: Retain rule-execution as the preferred attribute key and qualify the successor variable.
+unit-000091,governance-collection,unit-000052
+unit-000091,ubiquitous-language,rule-execution
+unit-000014,superseded-by,unit-000091
+unit-000092,variable,required-governance-process-rule-execution
+unit-000092,unit-of-governance-type,rule
+unit-000092,domain,unit-000001
+unit-000092,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000092,visibility,public
+unit-000092,dependency,unit-000042
+unit-000092,dependency,unit-000091
+unit-000092,dependency,unit-000090
+unit-000092,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000092,governance-collection,unit-000052
+unit-000092,rule-execution,unit-000036
+unit-000092,applies-to,all-records
+unit-000092,why,A rule without a single executable assessment route and scope cannot be applied consistently.
+unit-000092,compliance-check,"Require exactly one `rule-execution` and `applies-to` value and one specific `compliance-check`. For an active rule, follow `superseded-by` on the stored `unit-pointer`, resolve its `derived-from` target, and follow process `superseded-by` links to the active `governance-process`. Confirm the stored historical pointer and its original target remain readable. Reject missing targets, branching, or cycles. Require `all-records` or `dependencies-only`."
+unit-000042,superseded-by,unit-000092
+unit-000093,variable,governance-process-rule-execution-scope
+unit-000093,unit-of-governance-type,rule
+unit-000093,domain,unit-000001
+unit-000093,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000093,visibility,public
+unit-000093,dependency,unit-000043
+unit-000093,dependency,unit-000092
+unit-000093,dependency,unit-000090
+unit-000093,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000093,governance-collection,unit-000052
+unit-000093,rule-execution,unit-000036
+unit-000093,applies-to,all-records
+unit-000093,why,Incomplete rule execution can overlook affected units and leave violations unresolved.
+unit-000093,compliance-check,"Resolve the `unit-pointer` in `rule-execution` as required by `required-governance-process-rule-execution`. Confirm assessment and correction cover each active dependant, including those linked to a replaced version of the rule. Apply approval, merge and verification once for the enclosing revision, preserve original declaration links and recheck scope after correction."
+unit-000043,superseded-by,unit-000093
+unit-000094,variable,valid-governance-process-dependencies
+unit-000094,unit-of-governance-type,rule
+unit-000094,domain,unit-000001
+unit-000094,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000094,visibility,public
+unit-000094,dependency,unit-000045
+unit-000094,dependency,unit-000089
+unit-000094,dependency,unit-000092
+unit-000094,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000094,governance-collection,unit-000052
+unit-000094,rule-execution,unit-000036
+unit-000094,applies-to,all-records
+unit-000094,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
+unit-000094,compliance-check,"Check existence, root reachability and acyclicity for `dependency` edges. Read the `governance-process-occurrence` values of a `governance-process` in CSV row order. Require each to be a `dependency` and a `unit-pointer` to a `process-step` or `governance-process`. Resolve each target and verify that any prerequisite also listed as an occurrence precedes its dependant. Retain `series-step` order for historical queries."
+unit-000045,superseded-by,unit-000094
+unit-000095,variable,unit-attribute-tables
+unit-000095,unit-of-governance-type,definition
+unit-000095,domain,unit-000001
+unit-000095,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000095,visibility,public
+unit-000095,dependency,unit-000005
+unit-000095,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000095,governance-collection,unit-000052
+unit-000095,ubiquitous-language,unit-attribute-dataset
+unit-000005,superseded-by,unit-000095
+unit-000096,variable,unit-variable
+unit-000096,unit-of-governance-type,definition
+unit-000096,domain,unit-000001
+unit-000096,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000096,visibility,public
+unit-000096,dependency,unit-000006
+unit-000096,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000096,ubiquitous-language-alternate,slug
+unit-000096,governance-collection,unit-000052
+unit-000096,ubiquitous-language,variable
+unit-000006,superseded-by,unit-000096
+unit-000097,variable,unit-dependency
+unit-000097,unit-of-governance-type,definition
+unit-000097,domain,unit-000001
+unit-000097,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000097,visibility,public
+unit-000097,dependency,unit-000007
+unit-000097,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000097,governance-collection,unit-000052
+unit-000097,ubiquitous-language,dependency
+unit-000007,superseded-by,unit-000097
+unit-000098,variable,unit-collection-membership
+unit-000098,unit-of-governance-type,definition
+unit-000098,domain,unit-000001
+unit-000098,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000098,visibility,public
+unit-000098,dependency,unit-000009
+unit-000098,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000098,governance-collection,unit-000052
+unit-000098,ubiquitous-language,governance-collection-membership
+unit-000009,superseded-by,unit-000098
+unit-000099,variable,merge-terminology
+unit-000099,unit-of-governance-type,definition
+unit-000099,domain,unit-000001
+unit-000099,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000099,visibility,public
+unit-000099,dependency,unit-000020
+unit-000099,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000099,record-category,terminology-evidence
+unit-000099,term-candidate,merge
+unit-000099,evidence-scope,Version control operations
+unit-000099,governance-collection,unit-000052
+unit-000099,ubiquitous-language,merge
+unit-000099,ubiquitous-language-alternate,branch integration
+unit-000020,superseded-by,unit-000099
+unit-000100,variable,capture-unit-proposal
+unit-000100,unit-of-governance-type,process-step
+unit-000100,domain,unit-000001
+unit-000100,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000100,visibility,public
+unit-000100,dependency,unit-000021
+unit-000100,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000100,governance-collection,unit-000052
+unit-000021,superseded-by,unit-000100
+unit-000101,variable,stage-unit-record
+unit-000101,unit-of-governance-type,process-step
+unit-000101,domain,unit-000001
+unit-000101,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000101,visibility,public
+unit-000101,dependency,unit-000025
+unit-000101,dependency,unit-000038
+unit-000101,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000101,governance-collection,unit-000052
+unit-000025,superseded-by,unit-000101
+unit-000102,variable,technology-risk-definition
+unit-000102,unit-of-governance-type,definition
+unit-000102,domain,unit-000001
+unit-000102,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000102,visibility,public
+unit-000102,dependency,unit-000053
+unit-000102,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000102,governance-collection,unit-000052
+unit-000102,ubiquitous-language-disambiguation,"Here, technology risk concerns loss of the user’s available time."
+unit-000102,ubiquitous-language,technology-risk
+unit-000053,superseded-by,unit-000102
+unit-000103,variable,unit-permission
+unit-000103,unit-of-governance-type,definition
+unit-000103,domain,unit-000001
+unit-000103,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000103,visibility,public
+unit-000103,dependency,unit-000055
+unit-000103,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000103,governance-collection,unit-000052
+unit-000103,ubiquitous-language,unit-permission-attribute
+unit-000103,ubiquitous-language-alternate,permission
+unit-000055,superseded-by,unit-000103
+unit-000104,variable,unit-visibility
+unit-000104,unit-of-governance-type,definition
+unit-000104,domain,unit-000001
+unit-000104,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000104,visibility,public
+unit-000104,dependency,unit-000056
+unit-000104,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000104,governance-collection,unit-000052
+unit-000104,ubiquitous-language,unit-visibility-attribute
+unit-000104,ubiquitous-language-alternate,visibility
+unit-000056,superseded-by,unit-000104
+unit-000105,variable,require-unit-access-attributes
+unit-000105,unit-of-governance-type,rule
+unit-000105,domain,unit-000001
+unit-000105,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000105,visibility,public
+unit-000105,dependency,unit-000057
+unit-000105,dependency,unit-000103
+unit-000105,dependency,unit-000104
+unit-000105,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000105,rule-execution,unit-000036
+unit-000105,applies-to,all-records
+unit-000105,compliance-check,"Check every U-G in the exact candidate for an explicit permission value naming each permitted action and its identity or role, and an explicit visibility value naming the audience. Flag missing or ambiguous values and hold landing until the exact values are reviewed. Confirm that the audience and read permission agree."
+unit-000105,governance-collection,unit-000052
+unit-000105,why,Missing access attributes leave readers uncertain about who can see a unit or act on it.
+unit-000057,superseded-by,unit-000105
+unit-000106,variable,require-rule-rationale
+unit-000106,unit-of-governance-type,rule
+unit-000106,domain,unit-000001
+unit-000106,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000106,visibility,public
+unit-000106,dependency,unit-000060
+unit-000106,dependency,unit-000105
+unit-000106,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000106,governance-collection,unit-000058
+unit-000106,why,"Without a rationale, reviewers cannot tell what harm the rule prevents or whether another rule already addresses it."
+unit-000106,rule-execution,unit-000036
+unit-000106,applies-to,all-records
+unit-000106,compliance-check,Find every rule in the exact candidate and require exactly one non-empty why value. Confirm that it names a problem rather than repeating the obligation.
+unit-000060,superseded-by,unit-000106
+unit-000107,variable,track-requests-in-issues
+unit-000107,unit-of-governance-type,rule
+unit-000107,domain,unit-000001
+unit-000107,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000107,visibility,public
+unit-000107,dependency,unit-000061
+unit-000107,dependency,unit-000105
+unit-000107,dependency,unit-000106
+unit-000107,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000107,governance-collection,unit-000058
+unit-000107,why,"Separate agent sessions can lose a request, repeat it or give a misleading impression of when it arrived."
+unit-000107,rule-execution,unit-000036
+unit-000107,applies-to,all-records
+unit-000107,compliance-check,"Find the native issue for the request. Confirm it predates implementation, captures the request and any known original request time, and links any known duplicate to the canonical issue."
+unit-000061,superseded-by,unit-000107
+unit-000108,variable,record-issue-and-pr-updates
+unit-000108,unit-of-governance-type,rule
+unit-000108,domain,unit-000001
+unit-000108,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000108,visibility,public
+unit-000108,dependency,unit-000062
+unit-000108,dependency,unit-000105
+unit-000108,dependency,unit-000106
+unit-000108,dependency,unit-000107
+unit-000108,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000108,governance-collection,unit-000058
+unit-000108,why,"Session transcripts can leave the next agent with stale instructions, unclear dependencies or no record of who will act next."
+unit-000108,rule-execution,unit-000036
+unit-000108,applies-to,all-records
+unit-000108,compliance-check,Trace material decisions and handoffs through the native issue timeline and revision-specific discussion through the linked pull request. Confirm that distinct new requests have their own linked issue.
+unit-000062,superseded-by,unit-000108
+unit-000109,variable,merge-through-linked-pr
+unit-000109,unit-of-governance-type,rule
+unit-000109,domain,unit-000001
+unit-000109,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000109,visibility,public
+unit-000109,dependency,unit-000063
+unit-000109,dependency,unit-000105
+unit-000109,dependency,unit-000106
+unit-000109,dependency,unit-000107
+unit-000109,dependency,unit-000049
+unit-000109,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000109,governance-collection,unit-000058
+unit-000109,why,"Without a linked pull request, the reviewed change and its authorisation can become detached from the request and the commit that landed."
+unit-000109,rule-execution,unit-000036
+unit-000109,applies-to,all-records
+unit-000109,compliance-check,"Resolve the native issue link, target branch and reviewed head on the pull request. Verify the human decision and authority against that head before merge, then confirm the approved change landed on the target branch."
+unit-000063,superseded-by,unit-000109
+unit-000110,variable,close-native-issues
+unit-000110,unit-of-governance-type,rule
+unit-000110,domain,unit-000001
+unit-000110,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000110,visibility,public
+unit-000110,dependency,unit-000064
+unit-000110,dependency,unit-000105
+unit-000110,dependency,unit-000106
+unit-000110,dependency,unit-000108
+unit-000110,dependency,unit-000109
+unit-000110,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000110,governance-collection,unit-000058
+unit-000110,why,An agent can otherwise mistake a closed request or a partial merge for verified completion.
+unit-000110,rule-execution,unit-000036
+unit-000110,applies-to,all-records
+unit-000110,compliance-check,"For completed work, resolve the linked evidence and confirm it covers the requested outcome. For other closed work, verify the cancellation or duplicate disposition. Leave remaining work open."
+unit-000064,superseded-by,unit-000110
+unit-000111,variable,declare-controlled-terms
+unit-000111,unit-of-governance-type,rule
+unit-000111,domain,unit-000001
+unit-000111,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000111,visibility,public
+unit-000111,dependency,unit-000065
+unit-000111,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000111,rule-execution,unit-000036
+unit-000111,applies-to,all-records
+unit-000111,governance-collection,unit-000052
+unit-000111,why,"Terms can drift across declarations when reviewers cannot find the source, preferred wording or distinctions."
+unit-000111,compliance-check,"Identify source units that establish the shared meaning of a term or explicitly select its preferred wording. Check that each source records the preferred term in ubiquitous-language. Review and show any supported alternate labels and disambiguation. Treat the title of a particular collection, process, occurrence or rule as a reference label unless its declaration also establishes a shared meaning."
+unit-000065,superseded-by,unit-000111
+unit-000112,variable,approve-ratification-start
+unit-000112,unit-of-governance-type,process-step
+unit-000112,domain,unit-000001
+unit-000112,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000112,visibility,public
+unit-000112,dependency,unit-000067
+unit-000112,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000067,superseded-by,unit-000112
+unit-000113,variable,candidate-ai-approval
+unit-000113,unit-of-governance-type,definition
+unit-000113,domain,unit-000001
+unit-000113,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000113,visibility,public
+unit-000113,dependency,unit-000068
+unit-000113,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000113,governance-collection,unit-000052
+unit-000113,ubiquitous-language,ai-approval
+unit-000068,superseded-by,unit-000113
+unit-000114,variable,hook-trigger-phrases
+unit-000114,unit-of-governance-type,definition
+unit-000114,domain,unit-000001
+unit-000114,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000114,visibility,public
+unit-000114,dependency,unit-000070
+unit-000114,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000114,ubiquitous-language,hook-trigger-phrases
+unit-000114,ubiquitous-language-alternate,ai-input-assessment-recognition-triggers-attribute
+unit-000070,superseded-by,unit-000114
+unit-000115,variable,prepare-unit-for-review
+unit-000115,unit-of-governance-type,process-step
+unit-000115,domain,unit-000001
+unit-000115,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000115,visibility,public
+unit-000115,dependency,unit-000073
+unit-000115,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000073,superseded-by,unit-000115
+unit-000116,variable,route-process-design-request
+unit-000116,unit-of-governance-type,process-step
+unit-000116,domain,unit-000001
+unit-000116,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000116,visibility,public
+unit-000116,dependency,unit-000075
+unit-000116,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000075,superseded-by,unit-000116
+unit-000117,variable,verify-unit-prerequisites
+unit-000117,unit-of-governance-type,process-step
+unit-000117,domain,unit-000001
+unit-000117,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000117,visibility,public
+unit-000117,dependency,unit-000076
+unit-000117,dependency,unit-000115
+unit-000117,dependency,unit-000113
+unit-000117,dependency,unit-000094
+unit-000117,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000076,superseded-by,unit-000117
+unit-000118,variable,unit-type-definition
+unit-000118,unit-of-governance-type,definition
+unit-000118,domain,unit-000001
+unit-000118,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000118,visibility,public
+unit-000118,dependency,unit-000083
+unit-000118,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000118,governance-collection,unit-000052
+unit-000118,ubiquitous-language,unit-of-governance-type
+unit-000083,superseded-by,unit-000118
+unit-000119,variable,allowed-unit-types
+unit-000119,unit-of-governance-type,rule
+unit-000119,domain,unit-000001
+unit-000119,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000119,visibility,public
+unit-000119,dependency,unit-000084
+unit-000119,dependency,unit-000118
+unit-000119,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
+unit-000119,governance-collection,unit-000052
+unit-000119,rule-execution,unit-000036
+unit-000119,applies-to,all-records
+unit-000119,why,An undeclared or ambiguous type makes it unclear which requirements apply. The existing type list cannot identify a governance process directly.
+unit-000119,compliance-check,Require exactly one permitted type on every unit and check that it matches its declaration role. Read an existing governance-series record with its ratified definition type until its process successor is ratified. Verify the successor relationship on the replaced type rule and retain the earlier declaration and dependency links.
+unit-000084,superseded-by,unit-000119
+unit-000120,variable,session-working-directory
+unit-000120,unit-of-governance-type,definition
+unit-000120,domain,unit-000001
+unit-000120,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000120,visibility,public
+unit-000120,dependency,unit-000001
+unit-000120,variable-assessment,labels-2009: Name the shared directory in one phrase.
+unit-000120,ubiquitous-language,session-working-directory
