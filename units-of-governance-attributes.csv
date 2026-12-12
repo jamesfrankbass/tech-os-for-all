@@ -453,3 +453,23 @@ unit-000054,applies-to,all-records
 unit-000054,compliance-check,"Read the full tracked path list of the exact proposed repository revision, including nested paths. Compare it with the three root paths named by this rule. Report missing and extra paths and hold the merge until the sets are identical. Apply this check to the initial seed and every subsequent change to this repository."
 unit-000054,governance-collection,unit-000052
 unit-000054,variable-assessment,merge-manual: Keep the local name repository-file-limit. Repository and revision are established version-control terms. The permitted paths are a local governance rule.
+unit-000055,variable,unit-permission-attribute
+unit-000055,unit-of-governance-type,definition
+unit-000055,domain,unit-000001
+unit-000055,dependency,unit-000004
+unit-000055,governance-collection,unit-000052
+unit-000055,variable-assessment,labels-2009: Keep unit-permission-attribute as the preferred label for the declaration that names the actor and action. Use permission as its short label.
+unit-000055,ubiquitous-language,unit-permission-attribute
+unit-000055,ubiquitous-language-alternate,permission
+unit-000055,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000055,visibility,public
+unit-000056,variable,unit-visibility-attribute
+unit-000056,unit-of-governance-type,definition
+unit-000056,domain,unit-000001
+unit-000056,dependency,unit-000004
+unit-000056,governance-collection,unit-000052
+unit-000056,variable-assessment,labels-2009: Keep unit-visibility-attribute as the preferred label for the declaration that identifies the audience. Use visibility as its short label.
+unit-000056,ubiquitous-language,unit-visibility-attribute
+unit-000056,ubiquitous-language-alternate,visibility
+unit-000056,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000056,visibility,public
