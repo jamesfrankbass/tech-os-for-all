@@ -1012,7 +1012,7 @@ unit-000091,governance-collection,unit-000052
 unit-000091,rule-execution,unit-000036
 unit-000091,applies-to,all-records
 unit-000091,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
-unit-000091,compliance-check,"Check existence, root reachability and acyclicity for dependency edges. For a governance process, read its governance-process-occurrence values in CSV row order. Require each to be a dependency. Check each occurrence resolves and its earlier in-process prerequisites precede it. For the creation and ratification successor, the seven unit pointers in its dependencies are its seven ordered occurrences. Retain the original series-step order for historical queries."
+unit-000091,compliance-check,"Check existence, root reachability and acyclicity for dependency edges. For a governance process, read its governance-process-occurrence values in CSV row order. Require each to be a dependency. Check each occurrence resolves and its earlier in-process prerequisites precede it. Retain the original series-step order for historical queries."
 unit-000045,superseded-by,unit-000091
 unit-000092,variable,session-working-directory
 unit-000092,unit-of-governance-type,definition
@@ -1070,3 +1070,33 @@ unit-000098,dependency,unit-000092
 unit-000098,dependency,unit-000081
 unit-000098,dependency,unit-000049
 unit-000098,variable-assessment,labels-2009: Keep the review variable for recording the results of an authorised landing in Markdown.
+unit-000099,variable,reuse-authoritative-governance-declarations
+unit-000099,unit-of-governance-type,rule
+unit-000099,domain,unit-000001
+unit-000099,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000099,visibility,public
+unit-000099,dependency,unit-000050
+unit-000099,dependency,unit-000007
+unit-000099,dependency,unit-000046
+unit-000099,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000099,governance-collection,unit-000052
+unit-000099,rule-execution,unit-000036
+unit-000099,applies-to,all-records
+unit-000099,why,Multiple authoritative declarations for one position can give conflicting direction.
+unit-000099,compliance-check,"Compare the unit's meaning with active declarations. Resolve reused requirements and steps to their authoritative references and verify no second declaration governs the same position. When the intended change replaces an existing position, use its declared change route. Project shared terms from their source. Allow repeated references that encode distinct relationships, including an occurrence and its dependency."
+unit-000050,superseded-by,unit-000099
+unit-000100,variable,require-a-change-route-for-every-unit
+unit-000100,unit-of-governance-type,rule
+unit-000100,domain,unit-000001
+unit-000100,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000100,visibility,public
+unit-000100,dependency,unit-000046
+unit-000100,dependency,unit-000035
+unit-000100,dependency,unit-000063
+unit-000100,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
+unit-000100,governance-collection,unit-000052
+unit-000100,rule-execution,unit-000036
+unit-000100,applies-to,all-records
+unit-000100,why,Editing a ratified declaration in place makes historical references point to wording they never relied on.
+unit-000100,compliance-check,"Resolve each unit's change route through the shared governance change procedure, or an explicit applicable procedure. Verify that reviewers can locate the declaration and stage a successor with a new identifier and distinct assessed variable for a material change. Require exactly one superseded-by link from its predecessor, preserve historical dependency edges and derive the reverse relationship. Reject missing targets, multiple successors and cycles. For a process, check that its sequence is designated by its ordered references and can change through a successor without editing other declarations that reuse the process."
+unit-000046,superseded-by,unit-000100

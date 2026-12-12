@@ -84,7 +84,7 @@ unit-000082,A reusable ordered set of references to declared steps or other gove
 unit-000083,"The declared role of a unit of governance: definition, rule, process-step or governance-process. A process-step declares an individual action. A governance-process declares an ordered workflow. A collection retains its declaration of membership criteria. A recorded pointer represents an occurrence of a referenced unit."
 unit-000084,"Every unit of governance declares exactly one type from definition, rule, process-step and governance-process."
 unit-000085,A repeatable governance-process attribute identifying one occurrence of a declared step or nested process. Read its values in CSV row order for that process. Each occurrence also appears as a dependency.
-unit-000086,Create and ratify a compliant governance unit through the seven declared occurrences and verify its landing on main.
+unit-000086,Create and ratify a compliant governance unit and verify its landing on main.
 unit-000087,Invoke the creation and ratification governance process with the current rule and candidate revision.
 unit-000088,An attribute whose value identifies a unit pointer to the governance process for executing a rule
 unit-000089,Every rule declares one execution pointer resolvable to the authoritative governance process and exactly one applies-to value.
@@ -97,3 +97,5 @@ unit-000095,Assess the user's saved governance Markdown edits against the last r
 unit-000096,"Dispatch the applicable declared hook when the assessed intent, authority and prerequisites satisfy its trigger."
 unit-000097,"Record the turn outcome in the state file and relevant Markdown, including the decisions, evidence, revisions, actions and pending work."
 unit-000098,"Update the shared Markdown with the authorised records, their reviewed revisions and their verified landing status."
+unit-000099,Every unit of governance states its own declaration once and references existing authoritative declarations for requirements or steps it reuses.
+unit-000100,Every unit of governance has a discoverable way to propose and ratify a change that preserves its historical declaration and references.
