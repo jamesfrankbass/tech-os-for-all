@@ -92,4 +92,3 @@ unit-000090,An attribute whose value identifies a unit pointer to the governance
 unit-000091,Every rule declares one execution pointer resolvable to the authoritative governance process and exactly one applies-to value.
 unit-000092,The governance process referenced by a rule-execution pointer governs assessment and correction for compliance.
 unit-000093,Validate that each declared dependency exists earlier in declaration order and reaches the founding domain. Derive governance process order from the referenced occurrences and stop at any unresolved reference or cycle.
-unit-000094,The declared shared directory containing the Markdown records used to track collaboration between the user and agent in that session

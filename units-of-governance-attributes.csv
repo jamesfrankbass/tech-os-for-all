@@ -1042,11 +1042,3 @@ unit-000093,applies-to,all-records
 unit-000093,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
 unit-000093,compliance-check,"Check existence, root reachability and acyclicity for dependency edges. For a governance process, read its governance-process-occurrence values in CSV row order. Require each to be a dependency. Require each occurrence to be a unit pointer to a step or governance process. Resolve each target and verify that earlier in-process prerequisites precede it. Retain the original series-step order for historical queries."
 unit-000045,superseded-by,unit-000093
-unit-000094,variable,session-working-directory
-unit-000094,unit-of-governance-type,definition
-unit-000094,domain,unit-000001
-unit-000094,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000094,visibility,public
-unit-000094,dependency,unit-000001
-unit-000094,variable-assessment,labels-2009: Use session-working-directory for the directory shared within one session.
-unit-000094,ubiquitous-language,session-working-directory
