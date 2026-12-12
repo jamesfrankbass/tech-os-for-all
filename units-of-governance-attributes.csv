@@ -907,3 +907,31 @@ unit-000084,applies-to,all-records
 unit-000084,why,An undeclared or ambiguous type makes it unclear which requirements apply. The existing type list cannot identify a governance process directly.
 unit-000084,compliance-check,Require exactly one permitted type on every unit and check that it matches its declaration role. Read an existing governance-series record with its ratified definition type until its process successor is ratified. Verify the successor relationship on the replaced type rule and retain the earlier declaration and dependency links.
 unit-000084,variable-assessment,tables-2005: Keep declare-unit-type-with-governance-process as the successor variable. It names the local classification rule and its added type.
+unit-000085,variable,easy-to-change
+unit-000085,unit-of-governance-type,rule
+unit-000085,domain,unit-000001
+unit-000085,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000085,visibility,public
+unit-000085,dependency,unit-000037
+unit-000085,dependency,unit-000046
+unit-000085,dependency,unit-000050
+unit-000085,governance-collection,unit-000052
+unit-000085,rule-execution,unit-000036
+unit-000085,applies-to,all-records
+unit-000085,why,Coupling independently changing decisions makes an unrelated declaration change when only one decision needs revision.
+unit-000085,compliance-check,"For each affected active unit, identify any decisions that can change independently. Trace a proposed change to one decision to the authoritative records that must change. Require separate units where the change would rewrite an unrelated decision. Use references to share decisions across units and keep local bindings with the dependant. Apply the existing supersession rule when a ratified declaration changes."
+unit-000085,variable-assessment,"labels-2009: Use Easy to Change, the principle named in The Pragmatic Programmer and the first-wave goal."
+unit-000086,variable,dont-repeat-yourself
+unit-000086,unit-of-governance-type,rule
+unit-000086,domain,unit-000001
+unit-000086,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000086,visibility,public
+unit-000086,dependency,unit-000050
+unit-000086,dependency,unit-000046
+unit-000086,governance-collection,unit-000052
+unit-000086,rule-execution,unit-000036
+unit-000086,applies-to,all-records
+unit-000086,why,Multiple authoritative declarations for one position can give conflicting direction.
+unit-000086,compliance-check,"Check meaning against current rows. Verify each shared position, attribute or variable has one authoritative declaration. Reuse that declaration by reference or stage a supersession when changing it. Project applicable terms from their source record."
+unit-000086,variable-assessment,"labels-2009: Use Don't Repeat Yourself, the principle named in The Pragmatic Programmer and the first-wave goal. Retain the existing authoritative-declaration rule as historical lineage."
+unit-000050,superseded-by,unit-000086
