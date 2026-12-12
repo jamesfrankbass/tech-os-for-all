@@ -1010,7 +1010,7 @@ unit-000091,governance-collection,unit-000052
 unit-000091,rule-execution,unit-000036
 unit-000091,applies-to,all-records
 unit-000091,why,A rule without a single executable assessment route and scope cannot be applied consistently.
-unit-000091,compliance-check,"Require exactly one rule-execution and applies-to value and one specific compliance-check. For an active rule, follow any superseded-by links on the stored unit pointer to its active pointer, resolve its derived-from process, and follow process successor links to the active governance process. Confirm the stored historical pointer and its original target remain readable. Reject missing targets, branching, or cycles. Require all-records or dependencies-only."
+unit-000091,compliance-check,"Require exactly one `rule-execution` and `applies-to` value and one specific `compliance-check`. For an active rule, follow `superseded-by` on the stored `unit-pointer`, resolve its `derived-from` target, and follow process `superseded-by` links to the active `governance-process`. Confirm the stored historical pointer and its original target remain readable. Reject missing targets, branching, or cycles. Require `all-records` or `dependencies-only`."
 unit-000042,superseded-by,unit-000091
 unit-000092,variable,governance-process-rule-execution-scope
 unit-000092,unit-of-governance-type,rule
@@ -1025,7 +1025,7 @@ unit-000092,governance-collection,unit-000052
 unit-000092,rule-execution,unit-000036
 unit-000092,applies-to,all-records
 unit-000092,why,Incomplete rule execution can overlook affected units and leave violations unresolved.
-unit-000092,compliance-check,"Resolve the active pointer to its governance process. Confirm assessment and correction cover each active dependant, including those linked to a replaced version of the rule. Apply approval, merge and verification once for the enclosing revision, preserve original declaration links and recheck scope after correction."
+unit-000092,compliance-check,"Resolve the `unit-pointer` in `rule-execution` as required by `required-governance-process-rule-execution`. Confirm assessment and correction cover each active dependant, including those linked to a replaced version of the rule. Apply approval, merge and verification once for the enclosing revision, preserve original declaration links and recheck scope after correction."
 unit-000043,superseded-by,unit-000092
 unit-000093,variable,valid-governance-process-dependencies
 unit-000093,unit-of-governance-type,rule
@@ -1040,5 +1040,5 @@ unit-000093,governance-collection,unit-000052
 unit-000093,rule-execution,unit-000036
 unit-000093,applies-to,all-records
 unit-000093,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
-unit-000093,compliance-check,"Check existence, root reachability and acyclicity for dependency edges. For a governance process, read its governance-process-occurrence values in CSV row order. Require each to be a dependency. Require each occurrence to be a unit pointer to a step or governance process. Resolve each target and verify that earlier in-process prerequisites precede it. Retain the original series-step order for historical queries."
+unit-000093,compliance-check,"Check existence, root reachability and acyclicity for `dependency` edges. Read the `governance-process-occurrence` values of a `governance-process` in CSV row order. Require each to be a `dependency` and a `unit-pointer` to a `process-step` or `governance-process`. Resolve each target and verify that any prerequisite also listed as an occurrence precedes its dependant. Retain `series-step` order for historical queries."
 unit-000045,superseded-by,unit-000093
