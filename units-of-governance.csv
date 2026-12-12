@@ -55,3 +55,4 @@ unit-000051,This repository provides the steps needed to reduce technology risk.
 unit-000052,"Groups units that define the core governance record model or are required to create, validate and ratify a first unit."
 unit-000055,Declares which identity or role may perform a specified action on a unit of governance
 unit-000056,Declares the audience authorised to see a unit of governance
+unit-000057,"Require explicit permission and visibility values for every U-G, including the action and role for permission and the audience for visibility. Show missing values as gaps and review the proposed values before landing."

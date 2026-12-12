@@ -473,3 +473,124 @@ unit-000056,ubiquitous-language,unit-visibility-attribute
 unit-000056,ubiquitous-language-alternate,visibility
 unit-000056,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
 unit-000056,visibility,public
+unit-000001,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000001,visibility,public
+unit-000002,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000002,visibility,public
+unit-000003,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000003,visibility,public
+unit-000004,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000004,visibility,public
+unit-000005,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000005,visibility,public
+unit-000006,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000006,visibility,public
+unit-000007,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000007,visibility,public
+unit-000008,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000008,visibility,public
+unit-000009,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000009,visibility,public
+unit-000010,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000010,visibility,public
+unit-000011,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000011,visibility,public
+unit-000012,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000012,visibility,public
+unit-000013,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000013,visibility,public
+unit-000014,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000014,visibility,public
+unit-000015,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000015,visibility,public
+unit-000016,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000016,visibility,public
+unit-000017,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000017,visibility,public
+unit-000018,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000018,visibility,public
+unit-000019,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000019,visibility,public
+unit-000020,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000020,visibility,public
+unit-000021,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000021,visibility,public
+unit-000022,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000022,visibility,public
+unit-000023,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000023,visibility,public
+unit-000024,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000024,visibility,public
+unit-000025,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000025,visibility,public
+unit-000026,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000026,visibility,public
+unit-000027,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000027,visibility,public
+unit-000028,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000028,visibility,public
+unit-000029,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000029,visibility,public
+unit-000030,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000030,visibility,public
+unit-000031,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000031,visibility,public
+unit-000032,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000032,visibility,public
+unit-000033,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000033,visibility,public
+unit-000034,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000034,visibility,public
+unit-000035,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000035,visibility,public
+unit-000036,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000036,visibility,public
+unit-000054,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000054,visibility,public
+unit-000037,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000037,visibility,public
+unit-000038,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000038,visibility,public
+unit-000039,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000039,visibility,public
+unit-000040,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000040,visibility,public
+unit-000041,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000041,visibility,public
+unit-000042,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000042,visibility,public
+unit-000043,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000043,visibility,public
+unit-000044,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000044,visibility,public
+unit-000045,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000045,visibility,public
+unit-000046,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000046,visibility,public
+unit-000047,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000047,visibility,public
+unit-000048,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000048,visibility,public
+unit-000049,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000049,visibility,public
+unit-000050,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000050,visibility,public
+unit-000053,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000053,visibility,public
+unit-000051,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000051,visibility,public
+unit-000052,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000052,visibility,public
+unit-000057,variable,require-unit-permission-and-visibility
+unit-000057,unit-of-governance-type,rule
+unit-000057,domain,unit-000001
+unit-000057,dependency,unit-000055
+unit-000057,dependency,unit-000056
+unit-000057,dependency,unit-000036
+unit-000057,rule-execution,unit-000036
+unit-000057,applies-to,all-records
+unit-000057,compliance-check,"Check every U-G in the exact candidate for an explicit permission value naming each permitted action and its identity or role, and an explicit visibility value naming the audience. Flag missing or ambiguous values and hold landing until the exact values are reviewed. Confirm that the audience and read permission agree."
+unit-000057,governance-collection,unit-000052
+unit-000057,variable-assessment,labels-2009: Keep require-unit-permission-and-visibility as the preferred label. It reuses the ratified short labels permission and visibility and names the requirement plainly. The vocabulary reference supports label choice. The repository defines the requirement.
+unit-000057,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000057,visibility,public
