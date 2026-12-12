@@ -1,0 +1,55 @@
+record_id,value
+unit-000001,"The domain covering the declaration, validation and ratification of governance records."
+unit-000002,"A defined area of activity, knowledge or responsibility in which concepts and rules apply."
+unit-000003,One independently reviewable governance declaration.
+unit-000004,A named value recorded against the stable identifier of a unit.
+unit-000005,One dataset made up of a table of unit identifiers and values and a table of attributes and values for those identifiers.
+unit-000006,"The primary human-readable name of a unit, distinct from the stable identifier used to reference its record."
+unit-000007,A directed relationship to a unit whose declaration is required first for the dependent unit to be valid.
+unit-000008,A unit whose value states criteria grouping two or more units. The same term can refer to the group.
+unit-000009,"The governance collections a unit belongs to, as declared on the unit."
+unit-000010,"The units in a governance collection, derived from the membership attributes on the member records."
+unit-000011,A unit that reuses a previously declared unit through its derived-from attribute. It may supply a local description or inputs.
+unit-000012,"A repeatable process with one outcome, made up of previously declared unit pointers in dependency order."
+unit-000013,"The role of a declaration: definition, rule or process-step. A collection defines membership criteria, a series defines a process and a pointer is a process-step occurrence."
+unit-000014,An attribute whose value identifies a unit pointer to the series for executing a rule.
+unit-000015,The scope of a rule: all-records or dependencies-only. Dependencies-only means the direct and transitive reverse dependency set in the candidate dataset.
+unit-000016,The authorised merge of the exact reviewed unit and attribute changes into the designated main branch.
+unit-000017,"A domain’s shared vocabulary. Attributes on source units record preferred wording, suitable alternates and distinctions needed to understand a term."
+unit-000018,"The view of all ubiquitous language entries on units in a selected domain, each linked to its source unit."
+unit-000019,The attribute on a replaced unit identifying the unit that replaces it. The reverse relationship is derived.
+unit-000020,"Terminology evidence for combining branch histories. The public version-control manual, merge description, describes joining development histories by incorporating changes from one branch into another. The preferred term in this domain is merge. Branch integration is a descriptive alternate."
+unit-000021,"Capture the exact candidate wording, proposed variable, type, applicable domains and affected records. Pin the current main revision and the staged diff."
+unit-000022,Use the capture-proposed-unit process step in the first-unit workflow.
+unit-000023,Compare the intended concept with the bundled domain terminology evidence. Record the match and why the preferred variable fits. Retain suitable alternate wording. Return missing or contradictory evidence for review.
+unit-000024,Use the assess-proposed-variable process step in the first-unit workflow.
+unit-000025,Stage one value per record and its attributes together. Use the next unused identifier after the greatest allocated identifier. Keep the candidate off main.
+unit-000026,Use the stage-unit-and-attributes process step in the first-unit workflow.
+unit-000027,"Resolve each rule and its execution pointer. For all-records, assess every active record. For dependencies-only, trace reverse dependency edges from the active rule and each predecessor it supersedes, through all records, then assess each active dependant once. Determine active records after candidate supersessions. Separately validate required attributes and references on all staged additions and updates."
+unit-000028,Use the select-records-for-rule-review process step in the first-unit workflow.
+unit-000029,"Run the recorded compliance check for each selected record and identify the rule, record, finding and supporting evidence. Repair failed draft records and stage successors for material changes to ratified declarations, placing superseded-by on the predecessor. Recompute scope after each change and repeat checks until findings are resolved or the revision returns for a decision."
+unit-000030,Use the evaluate-rule-and-stage-corrections process step in the first-unit workflow.
+unit-000031,Ask the authorised human to approve the exact staged revision. Recheck the revision and current main before authorised merge. A changed revision returns to review. Merge both tables together into main.
+unit-000032,Use the approve-and-merge-reviewed-revision process step in the first-unit workflow.
+unit-000033,Read the merged version on main and compare both tables to the approved changes. Record the merge revision in the approval history and remove resolved items from the planning queue.
+unit-000034,Use the verify-ratification process step in the first-unit workflow.
+unit-000035,Create and ratify a compliant unit of governance and verify it on main.
+unit-000036,"Use the creation and ratification series with the rule and the candidate change as inputs. Execute its assessment steps during validation and reserve its approval, merge and verification steps for the single enclosing change."
+unit-000054,"The tech-os-for-all repository contains exactly three tracked files, all at its root: README.md, units-of-governance.csv and units-of-governance-attributes.csv."
+unit-000037,Each unit states exactly one reviewable declaration.
+unit-000038,"Every unit has one stable, unique record identifier."
+unit-000039,Every variable is expressed as a lower-case slug.
+unit-000040,"Every unit declares exactly one type from definition, rule and process-step."
+unit-000041,Every unit has one or more declared domain values.
+unit-000042,Every rule declares exactly one rule-execution and exactly one applies-to value.
+unit-000043,A series referenced by a rule-execution pointer defines how dependent units are assessed and corrected for compliance.
+unit-000044,An artificial intelligence agent assesses the proposed variable against established terminology in its domain before ratification.
+unit-000045,"Validate that each declared dependency exists earlier in declaration order and reaches the founding domain. Derive series order from dependencies, and stop at any unresolved reference or cycle."
+unit-000046,Create a new unit when a ratified unit’s declared content changes.
+unit-000047,The published repository contains no reference to a specific person or organisation.
+unit-000048,State each repository position without declaring it to be one person’s position.
+unit-000049,Obtain human approval of the validated exact revision before merging it into main.
+unit-000050,Each position has one authoritative declaration.
+unit-000053,A technology risk is the possibility that interacting with technology leaves the user with less time.
+unit-000051,This repository provides the steps needed to reduce technology risk.
+unit-000052,"Groups units that define the core governance record model or are required to create, validate and ratify a first unit."

@@ -1,0 +1,455 @@
+record_id,attribute,value
+unit-000001,variable,governance-records
+unit-000001,unit-of-governance-type,definition
+unit-000001,domain,unit-000001
+unit-000001,domain-root,yes
+unit-000001,record-category,domain
+unit-000002,variable,domain
+unit-000002,unit-of-governance-type,definition
+unit-000002,domain,unit-000001
+unit-000002,ubiquitous-language-disambiguation,Use life-area for a broad area of lived experience.
+unit-000002,dependency,unit-000001
+unit-000003,variable,unit-of-governance
+unit-000003,unit-of-governance-type,definition
+unit-000003,domain,unit-000001
+unit-000003,dependency,unit-000001
+unit-000004,variable,unit-attribute
+unit-000004,unit-of-governance-type,definition
+unit-000004,domain,unit-000001
+unit-000004,dependency,unit-000003
+unit-000005,variable,unit-attribute-dataset
+unit-000005,unit-of-governance-type,definition
+unit-000005,domain,unit-000001
+unit-000005,dependency,unit-000004
+unit-000006,variable,variable
+unit-000006,unit-of-governance-type,definition
+unit-000006,domain,unit-000001
+unit-000006,ubiquitous-language-alternate,slug
+unit-000006,dependency,unit-000003
+unit-000006,dependency,unit-000004
+unit-000007,variable,dependency
+unit-000007,unit-of-governance-type,definition
+unit-000007,domain,unit-000001
+unit-000007,dependency,unit-000001
+unit-000008,variable,governance-collection
+unit-000008,unit-of-governance-type,definition
+unit-000008,domain,unit-000001
+unit-000008,ubiquitous-language-disambiguation,Use governance collection record for the declaration and members for the resulting group.
+unit-000008,dependency,unit-000003
+unit-000009,variable,governance-collection-membership
+unit-000009,unit-of-governance-type,definition
+unit-000009,domain,unit-000001
+unit-000009,dependency,unit-000008
+unit-000010,variable,unit-membership
+unit-000010,unit-of-governance-type,definition
+unit-000010,domain,unit-000001
+unit-000010,dependency,unit-000009
+unit-000011,variable,unit-pointer
+unit-000011,unit-of-governance-type,definition
+unit-000011,domain,unit-000001
+unit-000011,dependency,unit-000003
+unit-000011,dependency,unit-000007
+unit-000012,variable,governance-series
+unit-000012,unit-of-governance-type,definition
+unit-000012,domain,unit-000001
+unit-000012,dependency,unit-000011
+unit-000013,variable,unit-of-governance-type
+unit-000013,unit-of-governance-type,definition
+unit-000013,domain,unit-000001
+unit-000013,dependency,unit-000003
+unit-000013,dependency,unit-000012
+unit-000014,variable,rule-execution
+unit-000014,unit-of-governance-type,definition
+unit-000014,domain,unit-000001
+unit-000014,dependency,unit-000012
+unit-000015,variable,applies-to
+unit-000015,unit-of-governance-type,definition
+unit-000015,domain,unit-000001
+unit-000015,dependency,unit-000007
+unit-000016,variable,ratification
+unit-000016,unit-of-governance-type,definition
+unit-000016,domain,unit-000001
+unit-000016,ubiquitous-language-disambiguation,Approval authorises merge. Ratification occurs when the merge lands.
+unit-000016,dependency,unit-000005
+unit-000017,variable,ubiquitous-language
+unit-000017,unit-of-governance-type,definition
+unit-000017,domain,unit-000001
+unit-000017,dependency,unit-000002
+unit-000017,dependency,unit-000006
+unit-000018,variable,ubiquitous-language-view
+unit-000018,unit-of-governance-type,definition
+unit-000018,domain,unit-000001
+unit-000018,dependency,unit-000017
+unit-000019,variable,superseded-by
+unit-000019,unit-of-governance-type,definition
+unit-000019,domain,unit-000001
+unit-000019,dependency,unit-000004
+unit-000020,variable,branch-integration-terminology
+unit-000020,unit-of-governance-type,definition
+unit-000020,domain,unit-000001
+unit-000020,record-category,terminology-evidence
+unit-000020,term-candidate,merge
+unit-000020,evidence-scope,Version control operations
+unit-000020,dependency,unit-000017
+unit-000020,dependency,unit-000016
+unit-000021,variable,capture-proposed-unit
+unit-000021,unit-of-governance-type,process-step
+unit-000021,domain,unit-000001
+unit-000021,dependency,unit-000014
+unit-000021,dependency,unit-000015
+unit-000021,dependency,unit-000016
+unit-000021,dependency,unit-000017
+unit-000021,dependency,unit-000019
+unit-000022,variable,capture-proposed-unit-occurrence
+unit-000022,unit-of-governance-type,process-step
+unit-000022,domain,unit-000001
+unit-000022,record-category,unit-pointer
+unit-000022,derived-from,unit-000021
+unit-000022,dependency,unit-000021
+unit-000023,variable,assess-proposed-variable
+unit-000023,unit-of-governance-type,process-step
+unit-000023,domain,unit-000001
+unit-000023,dependency,unit-000014
+unit-000023,dependency,unit-000015
+unit-000023,dependency,unit-000016
+unit-000023,dependency,unit-000017
+unit-000023,dependency,unit-000019
+unit-000024,variable,assess-proposed-variable-occurrence
+unit-000024,unit-of-governance-type,process-step
+unit-000024,domain,unit-000001
+unit-000024,record-category,unit-pointer
+unit-000024,derived-from,unit-000023
+unit-000024,dependency,unit-000023
+unit-000024,dependency,unit-000022
+unit-000025,variable,stage-unit-and-attributes
+unit-000025,unit-of-governance-type,process-step
+unit-000025,domain,unit-000001
+unit-000025,dependency,unit-000014
+unit-000025,dependency,unit-000015
+unit-000025,dependency,unit-000016
+unit-000025,dependency,unit-000017
+unit-000025,dependency,unit-000019
+unit-000026,variable,stage-unit-and-attributes-occurrence
+unit-000026,unit-of-governance-type,process-step
+unit-000026,domain,unit-000001
+unit-000026,record-category,unit-pointer
+unit-000026,derived-from,unit-000025
+unit-000026,dependency,unit-000025
+unit-000026,dependency,unit-000024
+unit-000027,variable,select-records-for-rule-review
+unit-000027,unit-of-governance-type,process-step
+unit-000027,domain,unit-000001
+unit-000027,dependency,unit-000014
+unit-000027,dependency,unit-000015
+unit-000027,dependency,unit-000016
+unit-000027,dependency,unit-000017
+unit-000027,dependency,unit-000019
+unit-000028,variable,select-records-for-rule-review-occurrence
+unit-000028,unit-of-governance-type,process-step
+unit-000028,domain,unit-000001
+unit-000028,record-category,unit-pointer
+unit-000028,derived-from,unit-000027
+unit-000028,dependency,unit-000027
+unit-000028,dependency,unit-000026
+unit-000029,variable,evaluate-rule-and-stage-corrections
+unit-000029,unit-of-governance-type,process-step
+unit-000029,domain,unit-000001
+unit-000029,dependency,unit-000014
+unit-000029,dependency,unit-000015
+unit-000029,dependency,unit-000016
+unit-000029,dependency,unit-000017
+unit-000029,dependency,unit-000019
+unit-000030,variable,evaluate-rule-and-stage-corrections-occurrence
+unit-000030,unit-of-governance-type,process-step
+unit-000030,domain,unit-000001
+unit-000030,record-category,unit-pointer
+unit-000030,derived-from,unit-000029
+unit-000030,dependency,unit-000029
+unit-000030,dependency,unit-000028
+unit-000031,variable,approve-and-merge-reviewed-revision
+unit-000031,unit-of-governance-type,process-step
+unit-000031,domain,unit-000001
+unit-000031,dependency,unit-000014
+unit-000031,dependency,unit-000015
+unit-000031,dependency,unit-000016
+unit-000031,dependency,unit-000017
+unit-000031,dependency,unit-000019
+unit-000032,variable,approve-and-merge-reviewed-revision-occurrence
+unit-000032,unit-of-governance-type,process-step
+unit-000032,domain,unit-000001
+unit-000032,record-category,unit-pointer
+unit-000032,derived-from,unit-000031
+unit-000032,dependency,unit-000031
+unit-000032,dependency,unit-000030
+unit-000033,variable,verify-ratification
+unit-000033,unit-of-governance-type,process-step
+unit-000033,domain,unit-000001
+unit-000033,dependency,unit-000014
+unit-000033,dependency,unit-000015
+unit-000033,dependency,unit-000016
+unit-000033,dependency,unit-000017
+unit-000033,dependency,unit-000019
+unit-000034,variable,verify-ratification-occurrence
+unit-000034,unit-of-governance-type,process-step
+unit-000034,domain,unit-000001
+unit-000034,record-category,unit-pointer
+unit-000034,derived-from,unit-000033
+unit-000034,dependency,unit-000033
+unit-000034,dependency,unit-000032
+unit-000035,variable,create-and-ratify-unit-of-governance
+unit-000035,unit-of-governance-type,definition
+unit-000035,domain,unit-000001
+unit-000035,record-category,governance-series
+unit-000035,series-step,unit-000022
+unit-000035,series-step,unit-000024
+unit-000035,series-step,unit-000026
+unit-000035,series-step,unit-000028
+unit-000035,series-step,unit-000030
+unit-000035,series-step,unit-000032
+unit-000035,series-step,unit-000034
+unit-000035,dependency,unit-000022
+unit-000035,dependency,unit-000024
+unit-000035,dependency,unit-000026
+unit-000035,dependency,unit-000028
+unit-000035,dependency,unit-000030
+unit-000035,dependency,unit-000032
+unit-000035,dependency,unit-000034
+unit-000036,variable,unit-rule-execution-occurrence
+unit-000036,unit-of-governance-type,process-step
+unit-000036,domain,unit-000001
+unit-000036,record-category,unit-pointer
+unit-000036,derived-from,unit-000035
+unit-000036,local-input,"Current rule record, pinned baseline and staged candidate revision"
+unit-000036,dependency,unit-000035
+unit-000037,variable,one-declaration-per-unit
+unit-000037,unit-of-governance-type,rule
+unit-000037,domain,unit-000001
+unit-000037,rule-execution,unit-000036
+unit-000037,applies-to,all-records
+unit-000037,compliance-check,Confirm the value has one independently reviewable purpose. Split unrelated declarations.
+unit-000037,dependency,unit-000036
+unit-000038,variable,stable-unique-record-identifier
+unit-000038,unit-of-governance-type,rule
+unit-000038,domain,unit-000001
+unit-000038,rule-execution,unit-000036
+unit-000038,applies-to,all-records
+unit-000038,compliance-check,"Check both tables for unique unit identifiers, valid references, and no reused identifiers. Allocate the next unit number with at least six digits and recheck on rebase."
+unit-000038,dependency,unit-000036
+unit-000039,variable,lower-case-variable
+unit-000039,unit-of-governance-type,rule
+unit-000039,domain,unit-000001
+unit-000039,rule-execution,unit-000036
+unit-000039,applies-to,all-records
+unit-000039,compliance-check,Require ^[a-z0-9]+(?:-[a-z0-9]+)*$ and check that each unit has exactly one variable and that the variable is unique.
+unit-000039,dependency,unit-000036
+unit-000040,variable,declare-unit-type
+unit-000040,unit-of-governance-type,rule
+unit-000040,domain,unit-000001
+unit-000040,rule-execution,unit-000036
+unit-000040,applies-to,all-records
+unit-000040,compliance-check,Check the allowed type and whether it matches the declaration role. Check record-category separately where present.
+unit-000040,dependency,unit-000036
+unit-000041,variable,declare-unit-domain
+unit-000041,unit-of-governance-type,rule
+unit-000041,domain,unit-000001
+unit-000041,rule-execution,unit-000036
+unit-000041,applies-to,all-records
+unit-000041,compliance-check,Resolve each domain value to a domain record. Domain membership and declaration dependencies are distinct. Permit the approved root to be classified in its own domain.
+unit-000041,dependency,unit-000036
+unit-000042,variable,required-rule-execution
+unit-000042,unit-of-governance-type,rule
+unit-000042,domain,unit-000001
+unit-000042,rule-execution,unit-000036
+unit-000042,applies-to,all-records
+unit-000042,compliance-check,"Resolve rule-execution through a unit pointer to a governance series. Require all-records or dependencies-only, and one specific compliance-check. Reject missing or multiple values."
+unit-000042,dependency,unit-000036
+unit-000043,variable,rule-execution-scope
+unit-000043,unit-of-governance-type,rule
+unit-000043,domain,unit-000001
+unit-000043,rule-execution,unit-000036
+unit-000043,applies-to,all-records
+unit-000043,compliance-check,"Walk the declared pointers and confirm that the assessment and correction steps cover each active dependant, including those linked to a replaced version of the rule. Confirm that correction preserves the original declaration links and rechecks scope."
+unit-000043,dependency,unit-000036
+unit-000044,variable,assess-variable-before-ratification
+unit-000044,unit-of-governance-type,rule
+unit-000044,domain,unit-000001
+unit-000044,rule-execution,unit-000036
+unit-000044,applies-to,all-records
+unit-000044,compliance-check,"Read bundled source evidence. Record its record identifier, preferred candidate and rationale in the staged review. Keep warranted alternates as ubiquitous-language-alternate. Stop when evidence is missing or insufficient."
+unit-000044,dependency,unit-000036
+unit-000045,variable,valid-dependencies
+unit-000045,unit-of-governance-type,rule
+unit-000045,domain,unit-000001
+unit-000045,rule-execution,unit-000036
+unit-000045,applies-to,all-records
+unit-000045,compliance-check,"Check references, the root path and acyclicity. Validate proposed batch declarations in dependency order. Check every series pointer target exists first and derive step position from the dependency graph."
+unit-000045,dependency,unit-000036
+unit-000046,variable,supersede-ratified-content
+unit-000046,unit-of-governance-type,rule
+unit-000046,domain,unit-000001
+unit-000046,rule-execution,unit-000036
+unit-000046,applies-to,all-records
+unit-000046,compliance-check,"Compare the baseline before approval. Stage a new identifier and a distinct assessed variable for changed declared content. Mark the predecessor with one superseded-by reference to its successor. Preserve historical dependency edges and derive the reverse relationship. Reject a missing target, multiple successors or a replacement cycle."
+unit-000046,dependency,unit-000036
+unit-000047,variable,keep-governance-universal
+unit-000047,unit-of-governance-type,rule
+unit-000047,domain,unit-000001
+unit-000047,rule-execution,unit-000036
+unit-000047,applies-to,all-records
+unit-000047,compliance-check,"Inspect the README, values and attributes for specific persons and organisations. Keep identifying approval and archival evidence outside the published content."
+unit-000047,dependency,unit-000036
+unit-000048,variable,state-repository-positions
+unit-000048,unit-of-governance-type,rule
+unit-000048,domain,unit-000001
+unit-000048,rule-execution,unit-000036
+unit-000048,applies-to,all-records
+unit-000048,compliance-check,Check published wording for first-person or personal attribution of positions.
+unit-000048,dependency,unit-000036
+unit-000049,variable,review-exact-revision
+unit-000049,unit-of-governance-type,rule
+unit-000049,domain,unit-000001
+unit-000049,rule-execution,unit-000036
+unit-000049,applies-to,all-records
+unit-000049,compliance-check,Verify the approved revision and authority against the proposed merge. Revalidate on changes. Confirm both reviewed tables landed together.
+unit-000049,dependency,unit-000036
+unit-000050,variable,one-authoritative-declaration
+unit-000050,unit-of-governance-type,rule
+unit-000050,domain,unit-000001
+unit-000050,rule-execution,unit-000036
+unit-000050,applies-to,all-records
+unit-000050,compliance-check,Check meaning against current rows. Reuse the existing declaration or stage a supersession when changing it. Project applicable terms from their source record.
+unit-000050,dependency,unit-000036
+unit-000051,variable,universal-operating-system
+unit-000051,unit-of-governance-type,definition
+unit-000051,domain,unit-000001
+unit-000051,dependency,unit-000001
+unit-000052,variable,first-unit-foundation
+unit-000052,unit-of-governance-type,definition
+unit-000052,domain,unit-000001
+unit-000052,record-category,governance-collection
+unit-000052,dependency,unit-000008
+unit-000001,governance-collection,unit-000052
+unit-000002,governance-collection,unit-000052
+unit-000003,governance-collection,unit-000052
+unit-000004,governance-collection,unit-000052
+unit-000005,governance-collection,unit-000052
+unit-000006,governance-collection,unit-000052
+unit-000007,governance-collection,unit-000052
+unit-000008,governance-collection,unit-000052
+unit-000009,governance-collection,unit-000052
+unit-000010,governance-collection,unit-000052
+unit-000011,governance-collection,unit-000052
+unit-000012,governance-collection,unit-000052
+unit-000013,governance-collection,unit-000052
+unit-000014,governance-collection,unit-000052
+unit-000015,governance-collection,unit-000052
+unit-000016,governance-collection,unit-000052
+unit-000017,governance-collection,unit-000052
+unit-000018,governance-collection,unit-000052
+unit-000019,governance-collection,unit-000052
+unit-000020,governance-collection,unit-000052
+unit-000021,governance-collection,unit-000052
+unit-000022,governance-collection,unit-000052
+unit-000023,governance-collection,unit-000052
+unit-000024,governance-collection,unit-000052
+unit-000025,governance-collection,unit-000052
+unit-000026,governance-collection,unit-000052
+unit-000027,governance-collection,unit-000052
+unit-000028,governance-collection,unit-000052
+unit-000029,governance-collection,unit-000052
+unit-000030,governance-collection,unit-000052
+unit-000031,governance-collection,unit-000052
+unit-000032,governance-collection,unit-000052
+unit-000033,governance-collection,unit-000052
+unit-000034,governance-collection,unit-000052
+unit-000035,governance-collection,unit-000052
+unit-000036,governance-collection,unit-000052
+unit-000037,governance-collection,unit-000052
+unit-000038,governance-collection,unit-000052
+unit-000039,governance-collection,unit-000052
+unit-000040,governance-collection,unit-000052
+unit-000041,governance-collection,unit-000052
+unit-000042,governance-collection,unit-000052
+unit-000043,governance-collection,unit-000052
+unit-000044,governance-collection,unit-000052
+unit-000045,governance-collection,unit-000052
+unit-000046,governance-collection,unit-000052
+unit-000047,governance-collection,unit-000052
+unit-000048,governance-collection,unit-000052
+unit-000049,governance-collection,unit-000052
+unit-000050,governance-collection,unit-000052
+unit-000051,governance-collection,unit-000052
+unit-000001,variable-assessment,labels-2009: Keep the local domain name for governing declarations. A concept scheme is a useful comparison for organising vocabulary but does not cover the rules and workflow that apply here.
+unit-000002,variable-assessment,labels-2009: Keep domain for an area of application. Concept scheme denotes an organised concept set and would narrow the meaning.
+unit-000003,variable-assessment,tables-2005: Keep the governance term for one declaration. Record describes the tabular representation and would not convey the purpose of the content.
+unit-000004,variable-assessment,"tables-2005: Keep attribute for a named property of a unit. Field describes a cell position in a delimited record, including the storage fields for an attribute."
+unit-000005,variable-assessment,tables-2005: Keep dataset for the linked logical data. The file format describes one physical representation for each table.
+unit-000006,variable-assessment,"labels-2009: Keep variable as instructed. Preferred label describes natural-language wording, while this attribute names a governance unit in slug form. Keep slug as an alternate where it helps explain the format."
+unit-000007,variable-assessment,provenance-2013: Keep dependency. Derivation is a provenance relationship and does not generally require earlier declaration for a dependent unit to be valid.
+unit-000008,variable-assessment,labels-2009: Collection is established for grouping concepts. Keep the governance qualifier because the members here include rules and processes and the parent record declares criteria.
+unit-000009,variable-assessment,labels-2009: Membership matches the established grouping relation. Keep the longer variable to make the direction from a member to its groups explicit.
+unit-000010,variable-assessment,labels-2009: Membership also fits the list from a grouping to its members. Keep unit-membership as this inverse view.
+unit-000011,variable-assessment,"provenance-2013: Keep pointer for a reusable occurrence. Derivation describes the link to its source, rather than the role of the occurrence."
+unit-000012,variable-assessment,provenance-2013: Keep governance series for a reusable definition with ordered pointers. Activity generally denotes something occurring over time and does not capture that definition.
+unit-000013,variable-assessment,tables-2005: Keep type for the role classification. A field can carry it but the table format does not supply the classification values.
+unit-000014,variable-assessment,provenance-2013: Keep rule execution for actually applying a rule using its linked series. Activity describes an occurrence generically.
+unit-000015,variable-assessment,provenance-2013: Keep applies-to for the selection of affected records. The provenance usage relation does not define applicability.
+unit-000016,variable-assessment,merge-manual: Keep ratification for the local governance act. Merge is the established mechanism and by itself does not attest approval.
+unit-000017,variable-assessment,labels-2009: Preferred label and alternate label are established. Keep ubiquitous-language for the larger shared vocabulary and qualification of meaning.
+unit-000018,variable-assessment,labels-2009: Keep view for a computed selection. Concept scheme groups terms by meaning but does not imply a filtered view of source records.
+unit-000019,variable-assessment,provenance-2013: Keep superseded-by to identify the successor on the old record. The revision relation points from revised content to its predecessor and does not itself mean that the old unit ceases to govern.
+unit-000020,variable-assessment,merge-manual: Use merge as the preferred term for integrating histories. Branch integration is descriptive wording and can have wider usage.
+unit-000021,variable-assessment,tables-2005: Keep local process wording for capturing one declaration before storage. Creating a record describes only one part of this step.
+unit-000022,variable-assessment,provenance-2013: Keep occurrence for the pointer to capture-proposed-unit. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000023,variable-assessment,labels-2009: Keep assess for the review activity. Selecting a preferred label is part of that activity.
+unit-000024,variable-assessment,provenance-2013: Keep occurrence for the pointer to assess-proposed-variable. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000025,variable-assessment,merge-manual: Keep the workflow label. Staging prepares both tables for review and is distinct from merge.
+unit-000026,variable-assessment,provenance-2013: Keep occurrence for the pointer to stage-unit-and-attributes. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000027,variable-assessment,"provenance-2013: Keep this stage label. Usage provides a comparison for the inputs selected by an assessment, without defining the local selection rule."
+unit-000028,variable-assessment,provenance-2013: Keep occurrence for the pointer to select-records-for-rule-review. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000029,variable-assessment,provenance-2013: Keep this stage label. Revision is appropriate when replacing an existing declaration. Evaluation and staging are additional actions in the workflow.
+unit-000030,variable-assessment,provenance-2013: Keep occurrence for the pointer to evaluate-rule-and-stage-corrections. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000031,variable-assessment,"merge-manual: Keep both verbs. Merge is established, while approval of the exact revision is a separate authorisation."
+unit-000032,variable-assessment,provenance-2013: Keep occurrence for the pointer to approve-and-merge-reviewed-revision. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000033,variable-assessment,merge-manual: Keep verification for checking what actually landed after merge.
+unit-000034,variable-assessment,provenance-2013: Keep occurrence for the pointer to verify-ratification. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
+unit-000035,variable-assessment,merge-manual: Keep the local outcome label. Merge is the last authorised write within a larger process.
+unit-000036,variable-assessment,"provenance-2013: Keep occurrence to distinguish a reusable executable reference from the process definition. An activity execution is a run, rather than the pointer record."
+unit-000037,variable-assessment,"tables-2005: Keep the rule name and limit the declaration itself to one position. One delimited record describes storage, without constraining how many positions it contains."
+unit-000038,variable-assessment,"identifier-2005: Keep identifier as the established concept. The local value is a stable record key, without claiming that it is a resource identifier in the reference format."
+unit-000039,variable-assessment,"identifier-2005: Keep lower case and hyphenation as local constraints. The reference supports the character comparison and permits additional characters and letter cases, so it does not establish this format."
+unit-000040,variable-assessment,tables-2005: Keep the classification rule as a local schema requirement. A field carries the declared role.
+unit-000041,variable-assessment,tables-2005: Keep the classification rule as a local schema requirement. A field carries the declared domain record reference.
+unit-000042,variable-assessment,tables-2005: Keep the local conditional schema rule. The file format does not express mandatory fields according to the unit role.
+unit-000043,variable-assessment,provenance-2013: Keep the local scope label. Source provenance relations help distinguish records used by a process from those it replaces.
+unit-000044,variable-assessment,"labels-2009: Keep the rule name. The source supports the choice of primary and alternate wording, while review timing is a local rule."
+unit-000045,variable-assessment,provenance-2013: Keep this local check. Derivation and revision are meaningful relationships but do not substitute for the explicit prior-declaration dependency.
+unit-000046,variable-assessment,provenance-2013: Keep supersede for formally replacing an active declaration. Revision is relevant but does not by itself resolve which declaration governs.
+unit-000047,variable-assessment,"labels-2009: Retain this local publication rule. Vocabulary labels and notes can record context, but the publication policy determines whether named examples are allowed."
+unit-000048,variable-assessment,labels-2009: Retain the local position wording rule. A scope note can clarify applicability and does not imply personal authorship of a repository position.
+unit-000049,variable-assessment,merge-manual: Keep revision for the identified reviewed state. The merge mechanics do not establish which state was approved.
+unit-000050,variable-assessment,"labels-2009: Keep declaration for a governed position. The limit on preferred labels illustrates one authoritative name per context, a narrower rule than one declaration."
+unit-000051,variable-assessment,"labels-2009: Preserve the owner-supplied variable. Use the repository definition to disambiguate this usage as a governance toolkit, since the preferred wording alone may suggest a computer operating system."
+unit-000052,variable-assessment,labels-2009: Keep this local collection name. It describes the selection criteria more precisely than the generic collection term.
+unit-000001,terminology-evidence,"labels-2009: Knowledge organisation reference, 18 August 2009, sections 5 and 9. A concept can have a preferred label and alternate labels. A collection groups concepts through membership."
+unit-000001,terminology-evidence,"provenance-2013: Provenance relation reference, 30 April 2013, derivation and revision relations. A derived entity can reuse an earlier entity. A revision is a particular derivation. These relations do not specify when local governance is declared or ratified."
+unit-000001,terminology-evidence,"tables-2005: Delimited table format reference, October 2005, section 2. A header can name fields and records have fields in the same structure. This describes file representation, with no rule for stable identifiers or for the number of tables."
+unit-000001,terminology-evidence,"merge-manual: Distributed version-control merge manual, Description and Fast-forward merge. Merge incorporates changes into the current branch. A faster branch update is possible when the reviewed history already descends from the destination. The operation itself confers no local ratification authority."
+unit-000001,terminology-evidence,"identifier-2005: Resource identifier syntax reference, January 2005, section 2.3. ASCII letters, digits and hyphens are among the unreserved characters. The source does not require lower case or designate a variable name."
+unit-000053,variable,technology-risk
+unit-000053,unit-of-governance-type,definition
+unit-000053,domain,unit-000001
+unit-000053,governance-collection,unit-000052
+unit-000053,dependency,unit-000001
+unit-000053,ubiquitous-language-disambiguation,"Here, technology risk concerns loss of the user’s available time."
+unit-000053,variable-assessment,labels-2009: Keep the qualified term and retain the repository-specific scope note. The vocabulary reference supports recording the scope distinction and does not establish this definition of risk.
+unit-000051,dependency,unit-000053
+unit-000054,variable,repository-file-limit
+unit-000054,unit-of-governance-type,rule
+unit-000054,domain,unit-000001
+unit-000054,dependency,unit-000036
+unit-000054,rule-execution,unit-000036
+unit-000054,applies-to,all-records
+unit-000054,compliance-check,"Read the full tracked path list of the exact proposed repository revision, including nested paths. Compare it with the three root paths named by this rule. Report missing and extra paths and hold the merge until the sets are identical. Apply this check to the initial seed and every subsequent change to this repository."
+unit-000054,governance-collection,unit-000052
+unit-000054,variable-assessment,merge-manual: Keep the local name repository-file-limit. Repository and revision are established version-control terms. The permitted paths are a local governance rule.
