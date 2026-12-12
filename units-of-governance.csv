@@ -119,3 +119,62 @@ unit-000117,"Verify each prerequisite’s order, root path and current exact rat
 unit-000118,"The declared role of a unit: `definition`, `rule`, `process-step` or `governance-process`."
 unit-000119,"Each unit declares one type: `definition`, `rule`, `process-step` or `governance-process`."
 unit-000120,The shared working directory for a session.
+unit-000121,"Declare the agent’s allowed workspace, account, repositories, tools and session state."
+unit-000122,"Apply the declared memory, tool and access limits before opening the session."
+unit-000123,Prepare the designated state file from an empty or approved initial state.
+unit-000124,Use `declare-agent-evidence-boundary`.
+unit-000125,Use `apply-agent-evidence-boundary`.
+unit-000126,Use `prepare-session-state-file`.
+unit-000127,Prepare an agent session with a declared evidence boundary.
+unit-000128,Verify that the test session can read its allowed sources.
+unit-000129,Test that the session cannot retrieve synthetic markers from excluded sources.
+unit-000130,"Record the environment revision, effective access and isolation test results."
+unit-000131,Use `test-allowed-agent-evidence`.
+unit-000132,Use `test-excluded-agent-evidence`.
+unit-000133,Use `record-agent-isolation-evidence`.
+unit-000134,Verify the agent’s evidence boundary.
+unit-000135,Read the designated state file before acting.
+unit-000136,Refresh the authorised views needed for the turn.
+unit-000137,Use `read-session-state`.
+unit-000138,Use `refresh-authorised-views`.
+unit-000139,Establish the authorised evidence for a turn.
+unit-000140,Record the reviewer’s decision on the exact candidate.
+unit-000141,Reassess a rejected candidate using its recorded feedback.
+unit-000142,Use `ai-agent-assess-proposed-units-of-governance`.
+unit-000143,Use `record-exact-unit-decision`.
+unit-000144,Use `reassess-rejected-unit`.
+unit-000145,Use `approve-and-merge-reviewed-revision`.
+unit-000146,Use `verify-ratification`.
+unit-000147,Ratify an exact set of units on `main`.
+unit-000148,Verify that the user can read the shared Markdown and the agent can update it.
+unit-000149,"Record the scope, authorised views, decisions and pending work in the session state."
+unit-000150,Use `verify-markdown-collaboration`.
+unit-000151,Use `initialise-session-state`.
+unit-000152,Establish a shared Markdown method for the session.
+unit-000153,An agent’s `unit-pointer` to its Markdown collaboration process.
+unit-000154,Each agent declares a `session-markdown-collaboration` pointer for the session.
+unit-000155,Run the applicable authorised hook.
+unit-000156,Assess the saved edits against the last reviewed revision.
+unit-000157,Present the revised proposal after assessing the saved edits.
+unit-000158,"Record the turn’s decisions, evidence and pending work in session state."
+unit-000159,Use `user-input`.
+unit-000160,Run `begin-scoped-agent-turn`.
+unit-000161,Use `ai-input-assessment`.
+unit-000162,Use `ai-input-assessment-recognition`.
+unit-000163,Use `dispatch-declared-input-hook`.
+unit-000164,Use `review-saved-governance-markdown`.
+unit-000165,Use `present-updated-governance-review`.
+unit-000166,Use `record-user-agent-turn-outcome`.
+unit-000167,Handle a user input using the session’s current evidence and rules.
+unit-000168,Write the dependency-ordered plan in the shared Markdown review.
+unit-000169,Use `resolve-planning-dependencies`.
+unit-000170,Use `write-governance-process-markdown`.
+unit-000171,Turn a requested outcome into a Markdown plan.
+unit-000172,Record the verified ratification in the shared Markdown review.
+unit-000173,Use `approve-ratification-start`.
+unit-000174,Run `ratify-units-of-governance`.
+unit-000175,Use `record-governance-ratification-result`.
+unit-000176,Ratify the exact units in an approved governance plan.
+unit-000177,Run `plan-a-governance-process`.
+unit-000178,Run `ratify-a-governance-process`.
+unit-000179,Plan and ratify a governance process.

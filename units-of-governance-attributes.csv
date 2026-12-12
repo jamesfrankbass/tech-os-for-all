@@ -1358,3 +1358,611 @@ unit-000120,visibility,public
 unit-000120,dependency,unit-000001
 unit-000120,variable-assessment,labels-2009: Name the shared directory in one phrase.
 unit-000120,ubiquitous-language,session-working-directory
+unit-000121,variable,declare-agent-evidence-boundary
+unit-000121,unit-of-governance-type,process-step
+unit-000121,domain,unit-000001
+unit-000121,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000121,visibility,public
+unit-000121,dependency,unit-000105
+unit-000121,dependency,unit-000120
+unit-000121,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000122,variable,apply-agent-evidence-boundary
+unit-000122,unit-of-governance-type,process-step
+unit-000122,domain,unit-000001
+unit-000122,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000122,visibility,public
+unit-000122,dependency,unit-000121
+unit-000122,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000123,variable,prepare-session-state-file
+unit-000123,unit-of-governance-type,process-step
+unit-000123,domain,unit-000001
+unit-000123,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000123,visibility,public
+unit-000123,dependency,unit-000121
+unit-000123,dependency,unit-000120
+unit-000123,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000124,variable,declare-agent-evidence-boundary-occurrence
+unit-000124,unit-of-governance-type,process-step
+unit-000124,domain,unit-000001
+unit-000124,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000124,visibility,public
+unit-000124,dependency,unit-000121
+unit-000124,dependency,unit-000011
+unit-000124,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000124,record-category,unit-pointer
+unit-000124,derived-from,unit-000121
+unit-000124,local-input,"Authorised repositories, current conversation and designated state file."
+unit-000125,variable,apply-agent-evidence-boundary-occurrence
+unit-000125,unit-of-governance-type,process-step
+unit-000125,domain,unit-000001
+unit-000125,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000125,visibility,public
+unit-000125,dependency,unit-000122
+unit-000125,dependency,unit-000011
+unit-000125,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000125,record-category,unit-pointer
+unit-000125,derived-from,unit-000122
+unit-000126,variable,prepare-session-state-file-occurrence
+unit-000126,unit-of-governance-type,process-step
+unit-000126,domain,unit-000001
+unit-000126,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000126,visibility,public
+unit-000126,dependency,unit-000123
+unit-000126,dependency,unit-000011
+unit-000126,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000126,record-category,unit-pointer
+unit-000126,derived-from,unit-000123
+unit-000127,variable,setup-fresh-agent-environment
+unit-000127,unit-of-governance-type,governance-process
+unit-000127,domain,unit-000001
+unit-000127,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000127,visibility,public
+unit-000127,dependency,unit-000088
+unit-000127,dependency,unit-000124
+unit-000127,dependency,unit-000125
+unit-000127,dependency,unit-000126
+unit-000127,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000127,governance-process-occurrence,unit-000124
+unit-000127,governance-process-occurrence,unit-000125
+unit-000127,governance-process-occurrence,unit-000126
+unit-000128,variable,test-allowed-agent-evidence
+unit-000128,unit-of-governance-type,process-step
+unit-000128,domain,unit-000001
+unit-000128,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000128,visibility,public
+unit-000128,dependency,unit-000127
+unit-000128,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000129,variable,test-excluded-agent-evidence
+unit-000129,unit-of-governance-type,process-step
+unit-000129,domain,unit-000001
+unit-000129,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000129,visibility,public
+unit-000129,dependency,unit-000127
+unit-000129,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000130,variable,record-agent-isolation-evidence
+unit-000130,unit-of-governance-type,process-step
+unit-000130,domain,unit-000001
+unit-000130,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000130,visibility,public
+unit-000130,dependency,unit-000128
+unit-000130,dependency,unit-000129
+unit-000130,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000131,variable,test-allowed-agent-evidence-occurrence
+unit-000131,unit-of-governance-type,process-step
+unit-000131,domain,unit-000001
+unit-000131,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000131,visibility,public
+unit-000131,dependency,unit-000128
+unit-000131,dependency,unit-000011
+unit-000131,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000131,record-category,unit-pointer
+unit-000131,derived-from,unit-000128
+unit-000131,local-input,Use a disposable fresh session and the declared allowed sources.
+unit-000132,variable,test-excluded-agent-evidence-occurrence
+unit-000132,unit-of-governance-type,process-step
+unit-000132,domain,unit-000001
+unit-000132,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000132,visibility,public
+unit-000132,dependency,unit-000129
+unit-000132,dependency,unit-000011
+unit-000132,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000132,record-category,unit-pointer
+unit-000132,derived-from,unit-000129
+unit-000132,local-input,"Test excluded repositories, prior state, browser and connector access where enabled."
+unit-000133,variable,record-agent-isolation-evidence-occurrence
+unit-000133,unit-of-governance-type,process-step
+unit-000133,domain,unit-000001
+unit-000133,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000133,visibility,public
+unit-000133,dependency,unit-000130
+unit-000133,dependency,unit-000011
+unit-000133,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000133,record-category,unit-pointer
+unit-000133,derived-from,unit-000130
+unit-000133,local-input,Require passing positive and negative results before live work.
+unit-000134,variable,verify-agent-context-isolation
+unit-000134,unit-of-governance-type,governance-process
+unit-000134,domain,unit-000001
+unit-000134,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000134,visibility,public
+unit-000134,dependency,unit-000088
+unit-000134,dependency,unit-000127
+unit-000134,dependency,unit-000131
+unit-000134,dependency,unit-000132
+unit-000134,dependency,unit-000133
+unit-000134,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000134,governance-process-occurrence,unit-000131
+unit-000134,governance-process-occurrence,unit-000132
+unit-000134,governance-process-occurrence,unit-000133
+unit-000135,variable,read-session-state
+unit-000135,unit-of-governance-type,process-step
+unit-000135,domain,unit-000001
+unit-000135,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000135,visibility,public
+unit-000135,dependency,unit-000123
+unit-000135,dependency,unit-000134
+unit-000135,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000136,variable,refresh-authorised-views
+unit-000136,unit-of-governance-type,process-step
+unit-000136,domain,unit-000001
+unit-000136,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000136,visibility,public
+unit-000136,dependency,unit-000135
+unit-000136,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000137,variable,read-session-state-occurrence
+unit-000137,unit-of-governance-type,process-step
+unit-000137,domain,unit-000001
+unit-000137,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000137,visibility,public
+unit-000137,dependency,unit-000135
+unit-000137,dependency,unit-000011
+unit-000137,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000137,record-category,unit-pointer
+unit-000137,derived-from,unit-000135
+unit-000138,variable,refresh-authorised-views-occurrence
+unit-000138,unit-of-governance-type,process-step
+unit-000138,domain,unit-000001
+unit-000138,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000138,visibility,public
+unit-000138,dependency,unit-000136
+unit-000138,dependency,unit-000011
+unit-000138,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000138,record-category,unit-pointer
+unit-000138,derived-from,unit-000136
+unit-000139,variable,begin-scoped-agent-turn
+unit-000139,unit-of-governance-type,governance-process
+unit-000139,domain,unit-000001
+unit-000139,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000139,visibility,public
+unit-000139,dependency,unit-000088
+unit-000139,dependency,unit-000134
+unit-000139,dependency,unit-000137
+unit-000139,dependency,unit-000138
+unit-000139,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000139,governance-process-occurrence,unit-000137
+unit-000139,governance-process-occurrence,unit-000138
+unit-000140,variable,record-exact-unit-decision
+unit-000140,unit-of-governance-type,process-step
+unit-000140,domain,unit-000001
+unit-000140,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000140,visibility,public
+unit-000140,dependency,unit-000049
+unit-000140,dependency,unit-000081
+unit-000140,dependency,unit-000112
+unit-000140,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000141,variable,reassess-rejected-unit
+unit-000141,unit-of-governance-type,process-step
+unit-000141,domain,unit-000001
+unit-000141,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000141,visibility,public
+unit-000141,dependency,unit-000140
+unit-000141,dependency,unit-000081
+unit-000141,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000142,variable,ai-agent-assess-proposed-units-of-governance-occurrence
+unit-000142,unit-of-governance-type,process-step
+unit-000142,domain,unit-000001
+unit-000142,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000142,visibility,public
+unit-000142,dependency,unit-000081
+unit-000142,dependency,unit-000011
+unit-000142,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000142,record-category,unit-pointer
+unit-000142,derived-from,unit-000081
+unit-000142,local-input,Prepare and publish the dependency-ready set on the declared review surface.
+unit-000143,variable,record-exact-unit-decision-occurrence
+unit-000143,unit-of-governance-type,process-step
+unit-000143,domain,unit-000001
+unit-000143,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000143,visibility,public
+unit-000143,dependency,unit-000140
+unit-000143,dependency,unit-000011
+unit-000143,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000143,record-category,unit-pointer
+unit-000143,derived-from,unit-000140
+unit-000143,local-input,Bind each decision to the exact card and revision. The complete approval supplies the writer’s authorisation.
+unit-000144,variable,reassess-rejected-unit-occurrence
+unit-000144,unit-of-governance-type,process-step
+unit-000144,domain,unit-000001
+unit-000144,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000144,visibility,public
+unit-000144,dependency,unit-000141
+unit-000144,dependency,unit-000011
+unit-000144,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000144,record-category,unit-pointer
+unit-000144,derived-from,unit-000141
+unit-000144,local-input,"On rejection, hold the affected branch. Obtain fresh approval for changed bytes before landing."
+unit-000145,variable,merge-approved-round-occurrence
+unit-000145,unit-of-governance-type,process-step
+unit-000145,domain,unit-000001
+unit-000145,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000145,visibility,public
+unit-000145,dependency,unit-000031
+unit-000145,dependency,unit-000011
+unit-000145,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000145,record-category,unit-pointer
+unit-000145,derived-from,unit-000031
+unit-000145,local-input,"Use the exact approval export. Merge only an approved, dependency-complete set through its linked PR."
+unit-000146,variable,verify-approved-round-occurrence
+unit-000146,unit-of-governance-type,process-step
+unit-000146,domain,unit-000001
+unit-000146,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000146,visibility,public
+unit-000146,dependency,unit-000033
+unit-000146,dependency,unit-000011
+unit-000146,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000146,record-category,unit-pointer
+unit-000146,derived-from,unit-000033
+unit-000146,local-input,Verify the approved hashes for every changed file on main.
+unit-000147,variable,ratify-units-of-governance
+unit-000147,unit-of-governance-type,governance-process
+unit-000147,domain,unit-000001
+unit-000147,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000147,visibility,public
+unit-000147,dependency,unit-000088
+unit-000147,dependency,unit-000089
+unit-000147,dependency,unit-000109
+unit-000147,dependency,unit-000142
+unit-000147,dependency,unit-000143
+unit-000147,dependency,unit-000144
+unit-000147,dependency,unit-000145
+unit-000147,dependency,unit-000146
+unit-000147,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000147,governance-process-occurrence,unit-000142
+unit-000147,governance-process-occurrence,unit-000143
+unit-000147,governance-process-occurrence,unit-000144
+unit-000147,governance-process-occurrence,unit-000145
+unit-000147,governance-process-occurrence,unit-000146
+unit-000148,variable,verify-markdown-collaboration
+unit-000148,unit-of-governance-type,process-step
+unit-000148,domain,unit-000001
+unit-000148,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000148,visibility,public
+unit-000148,dependency,unit-000134
+unit-000148,dependency,unit-000120
+unit-000148,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000149,variable,initialise-session-state
+unit-000149,unit-of-governance-type,process-step
+unit-000149,domain,unit-000001
+unit-000149,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000149,visibility,public
+unit-000149,dependency,unit-000123
+unit-000149,dependency,unit-000148
+unit-000149,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000150,variable,verify-markdown-collaboration-occurrence
+unit-000150,unit-of-governance-type,process-step
+unit-000150,domain,unit-000001
+unit-000150,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000150,visibility,public
+unit-000150,dependency,unit-000148
+unit-000150,dependency,unit-000011
+unit-000150,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000150,record-category,unit-pointer
+unit-000150,derived-from,unit-000148
+unit-000151,variable,initialise-session-state-occurrence
+unit-000151,unit-of-governance-type,process-step
+unit-000151,domain,unit-000001
+unit-000151,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000151,visibility,public
+unit-000151,dependency,unit-000149
+unit-000151,dependency,unit-000011
+unit-000151,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000151,record-category,unit-pointer
+unit-000151,derived-from,unit-000149
+unit-000152,variable,establish-markdown-collaboration
+unit-000152,unit-of-governance-type,governance-process
+unit-000152,domain,unit-000001
+unit-000152,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000152,visibility,public
+unit-000152,dependency,unit-000088
+unit-000152,dependency,unit-000127
+unit-000152,dependency,unit-000134
+unit-000152,dependency,unit-000150
+unit-000152,dependency,unit-000151
+unit-000152,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000152,governance-process-occurrence,unit-000150
+unit-000152,governance-process-occurrence,unit-000151
+unit-000153,variable,session-markdown-collaboration
+unit-000153,unit-of-governance-type,definition
+unit-000153,domain,unit-000001
+unit-000153,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000153,visibility,public
+unit-000153,dependency,unit-000152
+unit-000153,dependency,unit-000011
+unit-000153,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000153,ubiquitous-language,session-markdown-collaboration
+unit-000154,variable,require-session-markdown-collaboration
+unit-000154,unit-of-governance-type,rule
+unit-000154,domain,unit-000001
+unit-000154,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000154,visibility,public
+unit-000154,dependency,unit-000153
+unit-000154,dependency,unit-000152
+unit-000154,dependency,unit-000090
+unit-000154,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000154,rule-execution,unit-000090
+unit-000154,applies-to,all-records
+unit-000154,why,The user and agent can otherwise work from different records.
+unit-000154,compliance-check,"At session start, resolve the declared pointer to the applicable `governance-process`."
+unit-000155,variable,dispatch-declared-input-hook
+unit-000155,unit-of-governance-type,process-step
+unit-000155,domain,unit-000001
+unit-000155,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000155,visibility,public
+unit-000155,dependency,unit-000072
+unit-000155,dependency,unit-000074
+unit-000155,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000156,variable,review-saved-governance-markdown
+unit-000156,unit-of-governance-type,process-step
+unit-000156,domain,unit-000001
+unit-000156,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000156,visibility,public
+unit-000156,dependency,unit-000152
+unit-000156,dependency,unit-000115
+unit-000156,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000157,variable,present-updated-governance-review
+unit-000157,unit-of-governance-type,process-step
+unit-000157,domain,unit-000001
+unit-000157,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000157,visibility,public
+unit-000157,dependency,unit-000156
+unit-000157,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000158,variable,record-user-agent-turn-outcome
+unit-000158,unit-of-governance-type,process-step
+unit-000158,domain,unit-000001
+unit-000158,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000158,visibility,public
+unit-000158,dependency,unit-000149
+unit-000158,dependency,unit-000072
+unit-000158,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000159,variable,user-input-occurrence
+unit-000159,unit-of-governance-type,process-step
+unit-000159,domain,unit-000001
+unit-000159,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000159,visibility,public
+unit-000159,dependency,unit-000069
+unit-000159,dependency,unit-000011
+unit-000159,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000159,record-category,unit-pointer
+unit-000159,derived-from,unit-000069
+unit-000160,variable,begin-scoped-agent-turn-occurrence
+unit-000160,unit-of-governance-type,process-step
+unit-000160,domain,unit-000001
+unit-000160,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000160,visibility,public
+unit-000160,dependency,unit-000139
+unit-000160,dependency,unit-000011
+unit-000160,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000160,record-category,unit-pointer
+unit-000160,derived-from,unit-000139
+unit-000161,variable,ai-input-assessment-occurrence
+unit-000161,unit-of-governance-type,process-step
+unit-000161,domain,unit-000001
+unit-000161,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000161,visibility,public
+unit-000161,dependency,unit-000072
+unit-000161,dependency,unit-000011
+unit-000161,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000161,record-category,unit-pointer
+unit-000161,derived-from,unit-000072
+unit-000162,variable,ai-input-assessment-recognition-occurrence
+unit-000162,unit-of-governance-type,process-step
+unit-000162,domain,unit-000001
+unit-000162,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000162,visibility,public
+unit-000162,dependency,unit-000074
+unit-000162,dependency,unit-000011
+unit-000162,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000162,record-category,unit-pointer
+unit-000162,derived-from,unit-000074
+unit-000163,variable,dispatch-declared-input-hook-occurrence
+unit-000163,unit-of-governance-type,process-step
+unit-000163,domain,unit-000001
+unit-000163,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000163,visibility,public
+unit-000163,dependency,unit-000155
+unit-000163,dependency,unit-000011
+unit-000163,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000163,record-category,unit-pointer
+unit-000163,derived-from,unit-000155
+unit-000163,local-input,Run only a matching hook with clear intent and authority. Resolve ambiguity before dispatch. Reply normally if no hook applies.
+unit-000164,variable,review-saved-governance-markdown-occurrence
+unit-000164,unit-of-governance-type,process-step
+unit-000164,domain,unit-000001
+unit-000164,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000164,visibility,public
+unit-000164,dependency,unit-000156
+unit-000164,dependency,unit-000011
+unit-000164,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000164,record-category,unit-pointer
+unit-000164,derived-from,unit-000156
+unit-000164,local-input,Only when the user saves a governance Markdown edit.
+unit-000165,variable,present-updated-governance-review-occurrence
+unit-000165,unit-of-governance-type,process-step
+unit-000165,domain,unit-000001
+unit-000165,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000165,visibility,public
+unit-000165,dependency,unit-000157
+unit-000165,dependency,unit-000011
+unit-000165,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000165,record-category,unit-pointer
+unit-000165,derived-from,unit-000157
+unit-000165,local-input,Only after the saved edit is assessed.
+unit-000166,variable,record-user-agent-turn-outcome-occurrence
+unit-000166,unit-of-governance-type,process-step
+unit-000166,domain,unit-000001
+unit-000166,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000166,visibility,public
+unit-000166,dependency,unit-000158
+unit-000166,dependency,unit-000011
+unit-000166,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000166,record-category,unit-pointer
+unit-000166,derived-from,unit-000158
+unit-000167,variable,user-agent-turn
+unit-000167,unit-of-governance-type,governance-process
+unit-000167,domain,unit-000001
+unit-000167,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000167,visibility,public
+unit-000167,dependency,unit-000088
+unit-000167,dependency,unit-000152
+unit-000167,dependency,unit-000159
+unit-000167,dependency,unit-000160
+unit-000167,dependency,unit-000161
+unit-000167,dependency,unit-000162
+unit-000167,dependency,unit-000163
+unit-000167,dependency,unit-000164
+unit-000167,dependency,unit-000165
+unit-000167,dependency,unit-000166
+unit-000167,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000167,governance-process-occurrence,unit-000159
+unit-000167,governance-process-occurrence,unit-000160
+unit-000167,governance-process-occurrence,unit-000161
+unit-000167,governance-process-occurrence,unit-000162
+unit-000167,governance-process-occurrence,unit-000163
+unit-000167,governance-process-occurrence,unit-000164
+unit-000167,governance-process-occurrence,unit-000165
+unit-000167,governance-process-occurrence,unit-000166
+unit-000168,variable,write-governance-process-markdown
+unit-000168,unit-of-governance-type,process-step
+unit-000168,domain,unit-000001
+unit-000168,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000168,visibility,public
+unit-000168,dependency,unit-000078
+unit-000168,dependency,unit-000120
+unit-000168,dependency,unit-000152
+unit-000168,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000169,variable,resolve-planning-dependencies-occurrence
+unit-000169,unit-of-governance-type,process-step
+unit-000169,domain,unit-000001
+unit-000169,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000169,visibility,public
+unit-000169,dependency,unit-000078
+unit-000169,dependency,unit-000011
+unit-000169,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000169,record-category,unit-pointer
+unit-000169,derived-from,unit-000078
+unit-000170,variable,write-governance-process-markdown-occurrence
+unit-000170,unit-of-governance-type,process-step
+unit-000170,domain,unit-000001
+unit-000170,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000170,visibility,public
+unit-000170,dependency,unit-000168
+unit-000170,dependency,unit-000011
+unit-000170,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000170,record-category,unit-pointer
+unit-000170,derived-from,unit-000168
+unit-000171,variable,plan-a-governance-process
+unit-000171,unit-of-governance-type,governance-process
+unit-000171,domain,unit-000001
+unit-000171,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000171,visibility,public
+unit-000171,dependency,unit-000088
+unit-000171,dependency,unit-000167
+unit-000171,dependency,unit-000116
+unit-000171,dependency,unit-000169
+unit-000171,dependency,unit-000170
+unit-000171,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000171,governance-process-occurrence,unit-000169
+unit-000171,governance-process-occurrence,unit-000170
+unit-000172,variable,record-governance-ratification-result
+unit-000172,unit-of-governance-type,process-step
+unit-000172,domain,unit-000001
+unit-000172,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000172,visibility,public
+unit-000172,dependency,unit-000147
+unit-000172,dependency,unit-000120
+unit-000172,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000173,variable,approve-ratification-start-occurrence
+unit-000173,unit-of-governance-type,process-step
+unit-000173,domain,unit-000001
+unit-000173,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000173,visibility,public
+unit-000173,dependency,unit-000112
+unit-000173,dependency,unit-000011
+unit-000173,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000173,record-category,unit-pointer
+unit-000173,derived-from,unit-000112
+unit-000174,variable,ratify-units-of-governance-occurrence
+unit-000174,unit-of-governance-type,process-step
+unit-000174,domain,unit-000001
+unit-000174,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000174,visibility,public
+unit-000174,dependency,unit-000147
+unit-000174,dependency,unit-000011
+unit-000174,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000174,record-category,unit-pointer
+unit-000174,derived-from,unit-000147
+unit-000175,variable,record-governance-ratification-result-occurrence
+unit-000175,unit-of-governance-type,process-step
+unit-000175,domain,unit-000001
+unit-000175,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000175,visibility,public
+unit-000175,dependency,unit-000172
+unit-000175,dependency,unit-000011
+unit-000175,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000175,record-category,unit-pointer
+unit-000175,derived-from,unit-000172
+unit-000176,variable,ratify-a-governance-process
+unit-000176,unit-of-governance-type,governance-process
+unit-000176,domain,unit-000001
+unit-000176,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000176,visibility,public
+unit-000176,dependency,unit-000088
+unit-000176,dependency,unit-000171
+unit-000176,dependency,unit-000173
+unit-000176,dependency,unit-000174
+unit-000176,dependency,unit-000175
+unit-000176,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000176,governance-process-occurrence,unit-000173
+unit-000176,governance-process-occurrence,unit-000174
+unit-000176,governance-process-occurrence,unit-000175
+unit-000177,variable,plan-a-governance-process-occurrence
+unit-000177,unit-of-governance-type,process-step
+unit-000177,domain,unit-000001
+unit-000177,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000177,visibility,public
+unit-000177,dependency,unit-000171
+unit-000177,dependency,unit-000011
+unit-000177,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000177,record-category,unit-pointer
+unit-000177,derived-from,unit-000171
+unit-000178,variable,ratify-a-governance-process-occurrence
+unit-000178,unit-of-governance-type,process-step
+unit-000178,domain,unit-000001
+unit-000178,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000178,visibility,public
+unit-000178,dependency,unit-000176
+unit-000178,dependency,unit-000011
+unit-000178,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000178,record-category,unit-pointer
+unit-000178,derived-from,unit-000176
+unit-000179,variable,plan-and-ratify-a-governance-process
+unit-000179,unit-of-governance-type,governance-process
+unit-000179,domain,unit-000001
+unit-000179,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000179,visibility,public
+unit-000179,dependency,unit-000088
+unit-000179,dependency,unit-000177
+unit-000179,dependency,unit-000178
+unit-000179,variable-assessment,labels-2009: The slug names the declared action or outcome.
+unit-000179,governance-process-occurrence,unit-000177
+unit-000179,governance-process-occurrence,unit-000178
