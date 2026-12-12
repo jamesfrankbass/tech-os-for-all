@@ -1358,7 +1358,7 @@ unit-000120,visibility,public
 unit-000120,dependency,unit-000001
 unit-000120,variable-assessment,labels-2009: Name the shared directory in one phrase.
 unit-000120,ubiquitous-language,session-working-directory
-unit-000121,variable,declare-agent-evidence-boundary
+unit-000121,variable,declare-agent-session-access
 unit-000121,unit-of-governance-type,process-step
 unit-000121,domain,unit-000001
 unit-000121,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
@@ -1381,7 +1381,7 @@ unit-000123,visibility,public
 unit-000123,dependency,unit-000121
 unit-000123,dependency,unit-000120
 unit-000123,variable-assessment,labels-2009: The slug names the declared action or outcome.
-unit-000124,variable,declare-agent-evidence-boundary-occurrence
+unit-000124,variable,declare-agent-session-access-occurrence
 unit-000124,unit-of-governance-type,process-step
 unit-000124,domain,unit-000001
 unit-000124,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.

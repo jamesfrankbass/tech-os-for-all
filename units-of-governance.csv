@@ -119,10 +119,10 @@ unit-000117,"Verify each prerequisite’s order, root path and current exact rat
 unit-000118,"The declared role of a unit: `definition`, `rule`, `process-step` or `governance-process`."
 unit-000119,"Each unit declares one type: `definition`, `rule`, `process-step` or `governance-process`."
 unit-000120,The shared working directory for a session.
-unit-000121,"Declare the agent’s allowed workspace, account, repositories, tools and session state."
+unit-000121,"Name the workspace and account the agent will use, and list the repositories, tools and state file it may access in the current conversation."
 unit-000122,"Apply the declared memory, tool and access limits before opening the session."
 unit-000123,Prepare the designated state file from an empty or approved initial state.
-unit-000124,Use `declare-agent-evidence-boundary`.
+unit-000124,Use `declare-agent-session-access`.
 unit-000125,Use `apply-agent-evidence-boundary`.
 unit-000126,Use `prepare-session-state-file`.
 unit-000127,Prepare an agent session with a declared evidence boundary.
