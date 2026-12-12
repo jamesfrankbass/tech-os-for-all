@@ -872,3 +872,38 @@ unit-000081,permission,Read: anyone. Approve: designated reviewer. Write: author
 unit-000081,visibility,public
 unit-000081,dependency,unit-000080
 unit-000081,variable-assessment,provenance-2013: Keep ai-agent-assess-proposed-units-of-governance as the local name of the action described by this step.
+unit-000013,superseded-by,unit-000083
+unit-000040,superseded-by,unit-000084
+unit-000082,variable,governance-process
+unit-000082,unit-of-governance-type,definition
+unit-000082,domain,unit-000001
+unit-000082,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000082,visibility,public
+unit-000082,dependency,unit-000011
+unit-000082,governance-collection,unit-000052
+unit-000082,ubiquitous-language,governance-process
+unit-000082,ubiquitous-language-disambiguation,This type can compose declared processes as well as steps. The earlier governance-series category remains readable while existing records are migrated.
+unit-000082,variable-assessment,provenance-2013: Keep governance-process as the preferred local name for an ordered governance workflow that can refer to steps or other governance processes.
+unit-000083,variable,unit-of-governance-type-with-governance-process
+unit-000083,unit-of-governance-type,definition
+unit-000083,domain,unit-000001
+unit-000083,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000083,visibility,public
+unit-000083,dependency,unit-000013
+unit-000083,dependency,unit-000082
+unit-000083,governance-collection,unit-000052
+unit-000083,ubiquitous-language,unit-of-governance-type
+unit-000083,variable-assessment,labels-2009: Keep unit-of-governance-type as the preferred shared term. Use unit-of-governance-type-with-governance-process as the distinct successor variable.
+unit-000084,variable,declare-unit-type-with-governance-process
+unit-000084,unit-of-governance-type,rule
+unit-000084,domain,unit-000001
+unit-000084,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
+unit-000084,visibility,public
+unit-000084,dependency,unit-000040
+unit-000084,dependency,unit-000083
+unit-000084,governance-collection,unit-000052
+unit-000084,rule-execution,unit-000036
+unit-000084,applies-to,all-records
+unit-000084,why,An undeclared or ambiguous type makes it unclear which requirements apply. The existing type list cannot identify a governance process directly.
+unit-000084,compliance-check,Require exactly one permitted type on every unit and check that it matches its declaration role. Read an existing governance-series record with its ratified definition type until its process successor is ratified. Verify the successor relationship on the replaced type rule and retain the earlier declaration and dependency links.
+unit-000084,variable-assessment,tables-2005: Keep declare-unit-type-with-governance-process as the successor variable. It names the local classification rule and its added type.
