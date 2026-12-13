@@ -1322,3 +1322,9 @@ unit-000142,technical-statement,Collection. Members are the records whose `membe
 unit-000142,governed-by,unit-000001
 unit-000142,permission,unit-000049
 unit-000142,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000143,unit-of-governance-type,collection
+unit-000143,value,A collection of the records about how governance processes are designed.
+unit-000143,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000143,governed-by,unit-000001
+unit-000143,permission,unit-000049
+unit-000143,name-evidence,unit-000075: Collections are labelled by their topic.
