@@ -1618,3 +1618,50 @@ unit-000171,member-of,unit-000142
 unit-000171,status,active
 unit-000171,performer,person
 unit-000171,manual-reason,"Only the owner can say that the suggested repository, accounts and check are the ones they intend. This safeguard stops an agent choosing its own target."
+unit-000172,unit-of-governance-type,process-step
+unit-000172,value,Confirm the agent acts as the account that owns the repository. Confirm it may change the repository.
+unit-000172,technical-statement,"Reads the connected account and the repository; writes nothing. The result MUST be ACTION when no account is connected, when the repository belongs to an organisation, when the connected login differs from the owning login apart from letter case, or when the connection cannot write to the repository."
+unit-000172,governed-by,unit-000001
+unit-000172,permission,unit-000049
+unit-000172,name-evidence,unit-000072: An imperative verb names the action.
+unit-000172,dependency,unit-000147
+unit-000172,dependency,unit-000156
+unit-000172,member-of,unit-000142
+unit-000172,status,active
+unit-000172,script,"set -u
+for input in INPUT_REPOSITORY_NAME; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+login=$out
+ask ""$repo"" --jq '[.owner.login, .owner.type, (.permissions.push | tostring)] | join("" "")'; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: check the repository name and allow your agent to reach it; your agent cannot read $INPUT_REPOSITORY_NAME.""; exit 1; }
+set -- $out
+if [ ""$2"" != ""User"" ]; then
+  echo ""ACTION: use a repository that your own host account owns; $INPUT_REPOSITORY_NAME belongs to an organisation, which this process does not cover.""; exit 1
+fi
+lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
+if [ ""$(lower ""$login"")"" != ""$(lower ""$1"")"" ]; then
+  echo ""ACTION: connect host account $1 to your agent; it is connected as $login.""; exit 1
+fi
+if [ ""$3"" != ""true"" ]; then
+  echo ""ACTION: allow your agent to change repository $INPUT_REPOSITORY_NAME; it can only read it.""; exit 1
+fi
+echo ""CONFIRMED: your agent acts as $1, the account that owns $INPUT_REPOSITORY_NAME, and may change it.""
+"
