@@ -2115,3 +2115,15 @@ unit-000190,dependency,unit-000041
 unit-000190,dependency,unit-000160
 unit-000190,member-of,unit-000143
 unit-000190,scope,every-repository
+unit-000191,unit-of-governance-type,rule
+unit-000191,value,"Each script must read each parameter from the environment variable named after it, with a fixed prefix."
+unit-000191,technical-statement,"A `script` MUST read a `parameter` from the environment variable whose name is INPUT_ followed by the parameter's `variable` in upper case, with each hyphen replaced by an underscore. Values of a parameter that has several MUST be joined by commas, with no spaces, and MUST NOT themselves contain a comma."
+unit-000191,governed-by,unit-000001
+unit-000191,permission,unit-000049
+unit-000191,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000191,rationale,Inputs passed by position or by private convention get mixed up between steps and between agents.
+unit-000191,rule-execution,unit-000161
+unit-000191,dependency,unit-000042
+unit-000191,dependency,unit-000014
+unit-000191,member-of,unit-000143
+unit-000191,scope,every-repository
