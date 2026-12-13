@@ -1344,3 +1344,12 @@ unit-000145,permission,unit-000049
 unit-000145,name-evidence,unit-000076: Repository is the manual's term.
 unit-000145,dependency,unit-000144
 unit-000145,member-of,unit-000142
+unit-000146,unit-of-governance-type,definition
+unit-000146,value,An identity on a repository host that owns repositories or is granted access to them.
+unit-000146,technical-statement,"Identified by its login, which the repository host compares without regard to upper and lower case."
+unit-000146,governed-by,unit-000001
+unit-000146,permission,unit-000049
+unit-000146,name-evidence,unit-000077: Account is the host's term; host states where it is held.
+unit-000146,dependency,unit-000144
+unit-000146,member-of,unit-000142
+unit-000146,preferred-term,host account
