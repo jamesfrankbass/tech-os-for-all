@@ -1755,3 +1755,67 @@ state
 if [ ""$out"" = ""$want"" ]; then echo ""FIXED: workflows are now read-only and cannot approve pull requests.""; exit 0; fi
 echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
+unit-000175,unit-of-governance-type,process-step
+unit-000175,value,Confirm that only the accounts the owner named may amend the foundation file.
+unit-000175,technical-statement,"Required state: the repository variable AMENDMENT_AUTHORS MUST equal the `amendment-author` values joined by commas, with no spaces, the owning login spelt as the repository host spells it; or MAY be absent when the only value is the login that owns the repository, since the validation workflow then admits that login alone. The script creates or updates the variable when the state differs, and its result line states the list it replaced."
+unit-000175,governed-by,unit-000001
+unit-000175,permission,unit-000049
+unit-000175,name-evidence,unit-000072: An imperative verb names the action.
+unit-000175,dependency,unit-000158
+unit-000175,dependency,unit-000149
+unit-000175,dependency,unit-000156
+unit-000175,member-of,unit-000142
+unit-000175,status,active
+unit-000175,prerequisite,unit-000172
+unit-000175,prerequisite,unit-000173
+unit-000175,script,"set -u
+for input in INPUT_REPOSITORY_NAME INPUT_AMENDMENT_AUTHOR; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_AMENDMENT_AUTHOR"" in
+  *[!A-Za-z0-9,-]*|,*|*,|*,,*) echo ""INVALID: give amendment authors as account names joined by commas, with no spaces.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+name=AMENDMENT_AUTHORS
+manual=""ACTION: in this repository's workflow variables, set $name to exactly $INPUT_AMENDMENT_AUTHOR.""
+ask ""$repo"" --jq .owner.login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
+owner=$out
+lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
+wanted=""""
+for one in $(printf '%s' ""$INPUT_AMENDMENT_AUTHOR"" | tr ',' ' '); do
+  [ ""$(lower ""$one"")"" = ""$(lower ""$owner"")"" ] && one=$owner
+  wanted=""$wanted,$one""
+done
+INPUT_AMENDMENT_AUTHOR=${wanted#,}
+manual=""ACTION: in this repository's workflow variables, set $name to exactly $INPUT_AMENDMENT_AUTHOR.""
+ask ""$repo/actions/variables/$name"" --jq .value; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 3 ] && { echo ""$manual Your agent cannot read this setting, so tell it when this is done.""; exit 1; }
+if [ $rc -eq 0 ] && [ ""$out"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""CONFIRMED: only $INPUT_AMENDMENT_AUTHOR may amend the foundation file.""; exit 0; fi
+if [ $rc -eq 4 ] && [ ""$owner"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""CONFIRMED: no list is set, so only $owner, the account that owns the repository, may amend the foundation file.""; exit 0; fi
+before=""there was no list before""
+if [ $rc -eq 0 ]; then
+  before=""the list was $(printf '%s' ""$out"" | cut -c 1-200) before""
+  ask -X PATCH ""$repo/actions/variables/$name"" -f name=""$name"" -f value=""$INPUT_AMENDMENT_AUTHOR""
+else
+  ask -X POST ""$repo/actions/variables"" -f name=""$name"" -f value=""$INPUT_AMENDMENT_AUTHOR""
+fi
+refusal=$(said)
+ask ""$repo/actions/variables/$name"" --jq .value
+if [ ""$out"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""FIXED: only $INPUT_AMENDMENT_AUTHOR may now amend the foundation file; $before.""; exit 0; fi
+echo ""$manual Your agent could not change it ($refusal).""; exit 1
+"
