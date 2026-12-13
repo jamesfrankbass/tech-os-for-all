@@ -1499,3 +1499,17 @@ unit-000162,dependency,unit-000058
 unit-000162,dependency,unit-000147
 unit-000162,member-of,unit-000142
 unit-000162,status,active
+unit-000163,unit-of-governance-type,rule
+unit-000163,value,Each governance process must reach its outcome with the fewest human steps that the owner's chosen safeguards allow.
+unit-000163,technical-statement,"For each governance process, the count of human steps MUST be the lowest that still reaches the outcome and keeps every safeguard the owner chose. A step that a script or agent can perform MUST NOT be given to a person unless a safeguard requires it. The safeguards the owner chose are those named in `manual-reason` values the owner approved."
+unit-000163,governed-by,unit-000001
+unit-000163,permission,unit-000049
+unit-000163,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000163,rationale,"Each extra thing a person is asked to do adds delay, mistakes and a reason to give up."
+unit-000163,rule-execution,unit-000161
+unit-000163,dependency,unit-000152
+unit-000163,dependency,unit-000153
+unit-000163,dependency,unit-000155
+unit-000163,dependency,unit-000012
+unit-000163,member-of,unit-000143
+unit-000163,scope,every-repository
