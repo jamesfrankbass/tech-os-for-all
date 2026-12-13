@@ -1577,3 +1577,17 @@ unit-000168,dependency,unit-000151
 unit-000168,dependency,unit-000148
 unit-000168,member-of,unit-000142
 unit-000168,scope,every-repository
+unit-000169,unit-of-governance-type,rule
+unit-000169,value,"Each main branch must refuse deletion, forced changes, and any change that has not passed the required check in a pull request."
+unit-000169,technical-statement,"Branch protection on the main branch MUST refuse its deletion and any change that rewrites its history. It MUST admit a change only through a pull request that meets rule `merge-by-pull-request`, has passed the required check, and contains the latest main branch. The protection MUST NOT exempt any account. An account that administers the repository can still change the protection itself; this rule guards against mistakes, not against that account."
+unit-000169,governed-by,unit-000001
+unit-000169,permission,unit-000049
+unit-000169,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000169,rationale,An unprotected main branch lets one mistaken command skip the check or destroy the approved history.
+unit-000169,rule-execution,unit-000162
+unit-000169,dependency,unit-000148
+unit-000169,dependency,unit-000151
+unit-000169,dependency,unit-000150
+unit-000169,dependency,unit-000088
+unit-000169,member-of,unit-000142
+unit-000169,scope,every-repository
