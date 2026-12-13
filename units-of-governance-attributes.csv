@@ -1819,3 +1819,43 @@ ask ""$repo/actions/variables/$name"" --jq .value
 if [ ""$out"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""FIXED: only $INPUT_AMENDMENT_AUTHOR may now amend the foundation file; $before.""; exit 0; fi
 echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
+unit-000176,unit-of-governance-type,process-step
+unit-000176,value,Confirm the validation workflow is allowed to run on pull requests.
+unit-000176,technical-statement,"Reads the latest workflow run started by a pull request into the main branch; writes nothing. The result MUST be CONFIRMED when that run started running, ACTION when the repository host blocked it before it started or holds it for approval, and WAITING when there is no finished run to read."
+unit-000176,governed-by,unit-000001
+unit-000176,permission,unit-000049
+unit-000176,name-evidence,unit-000072: An imperative verb names the action.
+unit-000176,dependency,unit-000149
+unit-000176,dependency,unit-000056
+unit-000176,dependency,unit-000156
+unit-000176,member-of,unit-000142
+unit-000176,status,active
+unit-000176,prerequisite,unit-000172
+unit-000176,script,"set -u
+for input in INPUT_REPOSITORY_NAME; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+ask -X GET ""$repo/actions/runs"" -f event=pull_request_target -f per_page=1 --jq '.workflow_runs[0] | if . == null then ""none"" else (.conclusion // (if .status == ""in_progress"" then ""running"" else ""queued"" end)) end'; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository's workflow runs.""; exit 1; }
+case ""$out"" in
+  success|failure|running|neutral|timed_out) echo ""CONFIRMED: the check runs on pull requests."";;
+  startup_failure) echo ""ACTION: open this repository's settings for workflows, then its policies; allow the event named pull_request_target for the validation workflow, and save. The repository host blocked the last pull request run before it started. If the event is already allowed, ask your agent to read the workflow file for an error.""; exit 1;;
+  action_required) echo ""ACTION: in this repository's workflow runs, approve the pull request run that is waiting for approval.""; exit 1;;
+  none) echo ""WAITING: no pull request has run the check yet. The first pull request settles this; there is nothing for you to do.""; exit 3;;
+  *) echo ""WAITING: the last pull request run has not finished (state: $out). Its finish, or the next pull request, settles this; there is nothing for you to do.""; exit 3;;
+esac
+"
