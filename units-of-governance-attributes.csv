@@ -1713,3 +1713,45 @@ if [ -n ""$missing"" ]; then
 fi
 echo ""CONFIRMED: main is the default branch and holds the foundation file and the validator.""
 "
+unit-000174,unit-of-governance-type,process-step
+unit-000174,value,Confirm workflows can only read the repository. Confirm they cannot create or approve pull requests.
+unit-000174,technical-statement,"Required state: the default workflow permission MUST be read, and workflows MUST NOT be able to approve pull request reviews. The script writes that state when it differs."
+unit-000174,governed-by,unit-000001
+unit-000174,permission,unit-000049
+unit-000174,name-evidence,unit-000072: An imperative verb names the action.
+unit-000174,dependency,unit-000149
+unit-000174,dependency,unit-000156
+unit-000174,member-of,unit-000142
+unit-000174,status,active
+unit-000174,prerequisite,unit-000172
+unit-000174,prerequisite,unit-000173
+unit-000174,script,"set -u
+for input in INPUT_REPOSITORY_NAME; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+path=""$repo/actions/permissions/workflow""
+want=""read false""
+manual=""ACTION: in this repository's workflow permission settings, choose read-only, untick letting workflows create and approve pull requests, and save.""
+state() { ask ""$path"" --jq '[.default_workflow_permissions, (.can_approve_pull_request_reviews | tostring)] | join("" "")'; }
+state; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""$manual Your agent cannot read this setting, so tell it when this is done.""; exit 1; }
+if [ ""$out"" = ""$want"" ]; then echo ""CONFIRMED: workflows are read-only and cannot approve pull requests.""; exit 0; fi
+ask -X PUT ""$path"" -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false; refusal=$(said)
+state
+if [ ""$out"" = ""$want"" ]; then echo ""FIXED: workflows are now read-only and cannot approve pull requests.""; exit 0; fi
+echo ""$manual Your agent could not change it ($refusal).""; exit 1
+"
