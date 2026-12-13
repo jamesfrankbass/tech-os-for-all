@@ -1539,3 +1539,16 @@ unit-000165,dependency,unit-000152
 unit-000165,dependency,unit-000054
 unit-000165,member-of,unit-000143
 unit-000165,scope,every-repository
+unit-000166,unit-of-governance-type,rule
+unit-000166,value,Each process step performed by a person must record why no script or agent performs it.
+unit-000166,technical-statement,"Each active `process-step` whose `performer` is person MUST hold `manual-reason`. Where the reason is a safeguard, the value MUST name the harm it prevents."
+unit-000166,governed-by,unit-000001
+unit-000166,permission,unit-000049
+unit-000166,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000166,rationale,"Without a stated reason, manual work stays manual long after it could be automated."
+unit-000166,rule-execution,unit-000161
+unit-000166,dependency,unit-000155
+unit-000166,dependency,unit-000043
+unit-000166,dependency,unit-000153
+unit-000166,member-of,unit-000143
+unit-000166,scope,every-repository
