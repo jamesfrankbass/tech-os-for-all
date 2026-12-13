@@ -1363,3 +1363,13 @@ unit-000147,dependency,unit-000050
 unit-000147,dependency,unit-000146
 unit-000147,member-of,unit-000142
 unit-000147,preferred-term,agent connection
+unit-000148,unit-of-governance-type,definition
+unit-000148,value,The line of commits in a repository that holds its approved state.
+unit-000148,technical-statement,"The branch named main, which FOUNDATION.md and the validation workflow name. Step `confirm-foundation-file` confirms it is the repository's default branch."
+unit-000148,governed-by,unit-000001
+unit-000148,permission,unit-000049
+unit-000148,name-evidence,unit-000076: Branch is the manual's term; main is the name the foundation file gives the approved one.
+unit-000148,dependency,unit-000145
+unit-000148,dependency,unit-000051
+unit-000148,member-of,unit-000142
+unit-000148,preferred-term,main branch
