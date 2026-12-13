@@ -1526,3 +1526,16 @@ unit-000164,dependency,unit-000152
 unit-000164,dependency,unit-000012
 unit-000164,member-of,unit-000143
 unit-000164,scope,every-repository
+unit-000165,unit-of-governance-type,rule
+unit-000165,value,Each failure a governance process meets must be recorded on an issue and then handled by a step of that process.
+unit-000165,technical-statement,"Applies to failures that have happened, not to every failure that could. When a run stops, or needs a human step its process does not declare, the cause MUST be recorded on an issue before the run is treated as finished. The process's next review round MUST propose a step that detects that cause and either corrects it or names the action that settles it. The process MAY run in the meantime."
+unit-000165,governed-by,unit-000001
+unit-000165,permission,unit-000049
+unit-000165,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000165,rationale,"A failure solved once in conversation is met again by the next person, who starts from nothing."
+unit-000165,rule-execution,unit-000161
+unit-000165,dependency,unit-000012
+unit-000165,dependency,unit-000152
+unit-000165,dependency,unit-000054
+unit-000165,member-of,unit-000143
+unit-000165,scope,every-repository
