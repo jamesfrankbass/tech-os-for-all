@@ -46,12 +46,11 @@ jobs:
             if ! git merge-base --is-ancestor "$BASE" "$HEAD"; then
               echo "The branch does not contain the latest main. Update it from main, then push again."; exit 1
             fi
-            changed=$(git diff --no-renames --name-only "$BASE" "$HEAD")
-            if git diff --no-renames --name-only --diff-filter=D "$BASE" "$HEAD" | grep -qx 'FOUNDATION.md'; then
+            if ! git cat-file -e "$HEAD:FOUNDATION.md" 2>/dev/null; then
               echo "FOUNDATION.md is never deleted (FOUNDATION.md section 8)"; exit 1
             fi
             amendment=no
-            if echo "$changed" | grep -qx 'FOUNDATION.md'; then
+            if ! git diff --quiet --no-renames --ignore-submodules=none "$BASE" "$HEAD" -- FOUNDATION.md; then
               allowed=",${AMENDERS:-$OWNER},"
               if [[ "$allowed" != *",$AUTHOR,"* ]]; then
                 echo "Only an amendment author amends FOUNDATION.md; $AUTHOR is not an amendment author (FOUNDATION.md section 8)"; exit 1
@@ -60,9 +59,9 @@ jobs:
                 echo "An amendment is opened from a branch of this repository, not from a fork (FOUNDATION.md section 8)"; exit 1
               fi
               amendment=yes
-            elif echo "$changed" | grep -qE '^(validate\.py|\.github/.*)$'; then
+            elif ! git diff --quiet --no-renames --ignore-submodules=none "$BASE" "$HEAD" -- validate.py .github; then
               echo "validate.py and files under .github/ change only in an amendment (FOUNDATION.md section 8):"
-              echo "$changed" | grep -E '^(validate\.py|\.github/.*)$'; exit 1
+              git diff --no-renames --ignore-submodules=none --name-only "$BASE" "$HEAD" -- validate.py .github; exit 1
             fi
             trusted="$RUNNER_TEMP/main-validate.py"
             git show "$BASE:validate.py" > "$trusted"
