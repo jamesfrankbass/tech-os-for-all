@@ -1999,3 +1999,12 @@ unit-000179,member-of,unit-000142
 unit-000179,status,active
 unit-000179,performer,person
 unit-000179,manual-reason,"The repository host lets only the owner change these settings, or offers no way to change them by script."
+unit-000180,unit-of-governance-type,call-activity
+unit-000180,value,Run `connect-agent-account`.
+unit-000180,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000180,governed-by,unit-000001
+unit-000180,permission,unit-000049
+unit-000180,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000180,member-of,unit-000142
+unit-000180,runs,unit-000170
+unit-000180,part-of,unit-000162
