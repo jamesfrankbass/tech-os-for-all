@@ -2008,3 +2008,12 @@ unit-000180,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000180,member-of,unit-000142
 unit-000180,runs,unit-000170
 unit-000180,part-of,unit-000162
+unit-000181,unit-of-governance-type,call-activity
+unit-000181,value,Run `give-setup-input`.
+unit-000181,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000181,governed-by,unit-000001
+unit-000181,permission,unit-000049
+unit-000181,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000181,member-of,unit-000142
+unit-000181,runs,unit-000171
+unit-000181,part-of,unit-000162
