@@ -1336,3 +1336,11 @@ unit-000144,permission,unit-000049
 unit-000144,name-evidence,unit-000069: Appropriateness: host is the established term for a service that holds repositories.
 unit-000144,member-of,unit-000142
 unit-000144,preferred-term,repository host
+unit-000145,unit-of-governance-type,definition
+unit-000145,value,A store of files together with the full history of every change to them.
+unit-000145,technical-statement,A version-controlled store. On a repository host it is identified by its owning host account and its name.
+unit-000145,governed-by,unit-000001
+unit-000145,permission,unit-000049
+unit-000145,name-evidence,unit-000076: Repository is the manual's term.
+unit-000145,dependency,unit-000144
+unit-000145,member-of,unit-000142
