@@ -1316,3 +1316,9 @@ unit-000141,permission,unit-000049
 unit-000141,name-evidence,unit-000070: Names the process by the rule it applies.
 unit-000141,member-of,unit-000115
 unit-000141,status,placeholder
+unit-000142,unit-of-governance-type,collection
+unit-000142,value,A collection of the records about confirming that a repository is correctly set up.
+unit-000142,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000142,governed-by,unit-000001
+unit-000142,permission,unit-000049
+unit-000142,name-evidence,unit-000075: Collections are labelled by their topic.
