@@ -1513,3 +1513,16 @@ unit-000163,dependency,unit-000155
 unit-000163,dependency,unit-000012
 unit-000163,member-of,unit-000143
 unit-000163,scope,every-repository
+unit-000164,unit-of-governance-type,rule
+unit-000164,value,"Each governance process must ask for every input, decision and access grant it can know in advance together, before its first action."
+unit-000164,technical-statement,"Every input a process uses MUST be a declared `parameter`. Every parameter value, decision and access grant that can be known in advance MUST be asked for in one message to each person, before any other step runs. A value the agent can work out MUST be offered as a suggestion, not asked as an open question. Decisions on separate changes MAY be recorded one by one, in the same sitting."
+unit-000164,governed-by,unit-000001
+unit-000164,permission,unit-000049
+unit-000164,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000164,rationale,"Asking one question at a time, or finding a missing permission halfway, turns one sitting into many."
+unit-000164,rule-execution,unit-000161
+unit-000164,dependency,unit-000014
+unit-000164,dependency,unit-000152
+unit-000164,dependency,unit-000012
+unit-000164,member-of,unit-000143
+unit-000164,scope,every-repository
