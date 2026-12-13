@@ -1605,3 +1605,16 @@ unit-000170,member-of,unit-000142
 unit-000170,status,active
 unit-000170,performer,person
 unit-000170,manual-reason,Only the holder of a host account can grant access to it. This safeguard stops an agent giving itself access.
+unit-000171,unit-of-governance-type,process-step
+unit-000171,value,Confirm or correct the three suggested setup values in one reply.
+unit-000171,technical-statement,"The agent MUST show its suggested value for `repository-name`, `amendment-author` and `required-check-name` in its first message. The owner confirms or corrects all three in one reply."
+unit-000171,governed-by,unit-000001
+unit-000171,permission,unit-000049
+unit-000171,name-evidence,unit-000072: An imperative verb names the action.
+unit-000171,dependency,unit-000156
+unit-000171,dependency,unit-000158
+unit-000171,dependency,unit-000159
+unit-000171,member-of,unit-000142
+unit-000171,status,active
+unit-000171,performer,person
+unit-000171,manual-reason,"Only the owner can say that the suggested repository, accounts and check are the ones they intend. This safeguard stops an agent choosing its own target."
