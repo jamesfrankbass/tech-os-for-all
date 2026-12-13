@@ -1552,3 +1552,15 @@ unit-000166,dependency,unit-000043
 unit-000166,dependency,unit-000153
 unit-000166,member-of,unit-000143
 unit-000166,scope,every-repository
+unit-000167,unit-of-governance-type,rule
+unit-000167,value,Each script that changes a setting must read the present state first and change only what differs from the required state.
+unit-000167,technical-statement,"A `script` that can write to a setting MUST read that setting's present state before any write, MUST NOT write when the state is already as required, and MUST read the state again after a write and report from that reading. It MUST leave unchanged anything it did not create that already meets or exceeds the required state."
+unit-000167,governed-by,unit-000001
+unit-000167,permission,unit-000049
+unit-000167,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000167,rationale,A script that changes settings without looking can undo correct work and hides what was wrong.
+unit-000167,rule-execution,unit-000161
+unit-000167,dependency,unit-000042
+unit-000167,dependency,unit-000011
+unit-000167,member-of,unit-000143
+unit-000167,scope,every-repository
