@@ -1564,3 +1564,16 @@ unit-000167,dependency,unit-000042
 unit-000167,dependency,unit-000011
 unit-000167,member-of,unit-000143
 unit-000167,scope,every-repository
+unit-000168,unit-of-governance-type,rule
+unit-000168,value,Each check must have passed on the main branch's latest commit before branch protection requires it.
+unit-000168,technical-statement,Branch protection MUST NOT be given a required check until a check of that exact name has concluded success on the main branch's latest commit.
+unit-000168,governed-by,unit-000001
+unit-000168,permission,unit-000049
+unit-000168,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000168,rationale,"Requiring a check that cannot pass, or a name no check reports, blocks every merge, including the one that would repair it."
+unit-000168,rule-execution,unit-000162
+unit-000168,dependency,unit-000150
+unit-000168,dependency,unit-000151
+unit-000168,dependency,unit-000148
+unit-000168,member-of,unit-000142
+unit-000168,scope,every-repository
