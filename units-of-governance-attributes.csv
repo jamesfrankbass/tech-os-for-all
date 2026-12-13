@@ -1328,3 +1328,11 @@ unit-000143,technical-statement,Collection. Members are the records whose `membe
 unit-000143,governed-by,unit-000001
 unit-000143,permission,unit-000049
 unit-000143,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000144,unit-of-governance-type,definition
+unit-000144,value,A service that stores repositories and controls who may read and change them.
+unit-000144,technical-statement,"The service that holds the repository with its issues, pull requests, workflows and settings."
+unit-000144,governed-by,unit-000001
+unit-000144,permission,unit-000049
+unit-000144,name-evidence,unit-000069: Appropriateness: host is the established term for a service that holds repositories.
+unit-000144,member-of,unit-000142
+unit-000144,preferred-term,repository host
