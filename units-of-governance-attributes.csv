@@ -1,1360 +1,1318 @@
 record_id,attribute,value
-unit-000001,variable,governance-records
-unit-000001,unit-of-governance-type,definition
-unit-000001,domain,unit-000001
-unit-000001,domain-root,yes
-unit-000001,record-category,domain
-unit-000002,variable,domain
+unit-000001,unit-of-governance-type,domain
+unit-000001,value,"The domain covering how records are declared, changed, approved and applied in this repository and in repositories that adopt it."
+unit-000001,technical-statement,The founding domain (FOUNDATION.md section 7); its `governed-by` names itself.
+unit-000001,governed-by,unit-000001
+unit-000001,permission,unit-000049
+unit-000001,name-evidence,unit-000069: Appropriateness: governance is the established term for directing and controlling shared work.
+unit-000001,member-of,unit-000106
 unit-000002,unit-of-governance-type,definition
-unit-000002,domain,unit-000001
-unit-000002,ubiquitous-language-disambiguation,Use life-area for a broad area of lived experience.
-unit-000002,dependency,unit-000001
-unit-000003,variable,unit-of-governance
+unit-000002,value,"One entry in a dataset, identified by its record ID, with its facts held as attributes."
+unit-000002,technical-statement,One row in a records table: its record_id and the values of its column keys. Every other fact is a row in the matching attributes table with the same record_id.
+unit-000002,governed-by,unit-000001
+unit-000002,permission,unit-000049
+unit-000002,name-evidence,unit-000074: Record is the specification's term for one line of a delimited table.
+unit-000002,member-of,unit-000106
 unit-000003,unit-of-governance-type,definition
-unit-000003,domain,unit-000001
-unit-000003,dependency,unit-000001
-unit-000004,variable,unit-attribute
+unit-000003,value,"The permanent identifier of a record, used as its only reference."
+unit-000003,technical-statement,Format and permanence are set by FOUNDATION.md section 3.
+unit-000003,governed-by,unit-000001
+unit-000003,permission,unit-000049
+unit-000003,name-evidence,unit-000075: Identifier is the established term for a stable reference to a concept.
+unit-000003,dependency,unit-000002
+unit-000003,member-of,unit-000106
+unit-000003,preferred-term,record ID
 unit-000004,unit-of-governance-type,definition
-unit-000004,domain,unit-000001
-unit-000004,dependency,unit-000003
-unit-000005,variable,unit-attribute-dataset
+unit-000004,value,"A named fact about a record, held under a declared key."
+unit-000004,technical-statement,"A key and its values for one record: a records-table column for a column key, otherwise a row (record_id, attribute, value) in the attributes table. Placement is set by FOUNDATION.md section 2."
+unit-000004,governed-by,unit-000001
+unit-000004,permission,unit-000049
+unit-000004,name-evidence,unit-000075: Attribute is the established term for a named property of a concept.
+unit-000004,dependency,unit-000002
+unit-000004,member-of,unit-000106
 unit-000005,unit-of-governance-type,definition
-unit-000005,domain,unit-000001
+unit-000005,value,"A related set of data tables, in whatever format its source provides."
+unit-000005,technical-statement,Any set of data tables. A read dataset MUST follow FOUNDATION.md section 2; other datasets keep their source's format.
+unit-000005,governed-by,unit-000001
+unit-000005,permission,unit-000049
+unit-000005,name-evidence,unit-000069: Appropriateness: dataset is the established term for a related set of data.
+unit-000005,dependency,unit-000002
 unit-000005,dependency,unit-000004
-unit-000006,variable,variable
+unit-000005,member-of,unit-000106
 unit-000006,unit-of-governance-type,definition
-unit-000006,domain,unit-000001
-unit-000006,ubiquitous-language-alternate,slug
-unit-000006,dependency,unit-000003
-unit-000006,dependency,unit-000004
-unit-000007,variable,dependency
+unit-000006,value,"A dataset that is read or processed, holding only the records selected from its source in the two-table format."
+unit-000006,technical-statement,Defined by FOUNDATION.md section 2.
+unit-000006,governed-by,unit-000001
+unit-000006,permission,unit-000049
+unit-000006,name-evidence,unit-000069: Transparency: names the dataset by its use.
+unit-000006,dependency,unit-000005
+unit-000006,member-of,unit-000106
+unit-000006,preferred-term,read dataset
 unit-000007,unit-of-governance-type,definition
-unit-000007,domain,unit-000001
-unit-000007,dependency,unit-000001
-unit-000008,variable,governance-collection
+unit-000007,value,"An attribute key stored as a column of the records table because it is immutable, required and single-valued."
+unit-000007,technical-statement,"A key whose key definition has `immutable` yes, `required` yes and `cardinality` exactly-one. Placement is set by FOUNDATION.md section 2."
+unit-000007,governed-by,unit-000001
+unit-000007,permission,unit-000049
+unit-000007,name-evidence,unit-000069: Appropriateness: column is the established term for a field position in a table.
+unit-000007,dependency,unit-000004
+unit-000007,member-of,unit-000106
+unit-000007,preferred-term,column key
 unit-000008,unit-of-governance-type,definition
-unit-000008,domain,unit-000001
-unit-000008,ubiquitous-language-disambiguation,Use governance collection record for the declaration and members for the resulting group.
-unit-000008,dependency,unit-000003
-unit-000009,variable,governance-collection-membership
+unit-000008,value,"A record in a governance dataset that declares one definition, rule, process step, governance process, call activity, parameter, collection or domain."
+unit-000008,technical-statement,A record of units-of-governance.csv; its type is its `unit-of-governance-type`.
+unit-000008,governed-by,unit-000001
+unit-000008,permission,unit-000049
+unit-000008,name-evidence,unit-000069: Transparency: keeps the repository's own name for its records.
+unit-000008,dependency,unit-000002
+unit-000008,member-of,unit-000106
+unit-000008,preferred-term,unit of governance
+unit-000008,alternative-term,u-g
 unit-000009,unit-of-governance-type,definition
-unit-000009,domain,unit-000001
+unit-000009,value,A unit that explains one concept in plain language by naming its broader class and what sets it apart.
+unit-000009,technical-statement,A unit whose `unit-of-governance-type` is definition.
+unit-000009,governed-by,unit-000001
+unit-000009,permission,unit-000049
+unit-000009,name-evidence,unit-000069: Consistency: definition is the standard's term for a statement describing a concept.
 unit-000009,dependency,unit-000008
-unit-000010,variable,unit-membership
+unit-000009,member-of,unit-000107
 unit-000010,unit-of-governance-type,definition
-unit-000010,domain,unit-000001
-unit-000010,dependency,unit-000009
-unit-000011,variable,unit-pointer
+unit-000010,value,A unit stating one constraint that binds wherever its scope says.
+unit-000010,technical-statement,A unit whose `unit-of-governance-type` is rule; its required attributes are set by FOUNDATION.md section 6.
+unit-000010,governed-by,unit-000001
+unit-000010,permission,unit-000049
+unit-000010,name-evidence,unit-000071: Rule is the guidelines' term for a testable business constraint.
+unit-000010,dependency,unit-000008
+unit-000010,member-of,unit-000107
 unit-000011,unit-of-governance-type,definition
-unit-000011,domain,unit-000001
-unit-000011,dependency,unit-000003
-unit-000011,dependency,unit-000007
-unit-000012,variable,governance-series
+unit-000011,value,"A unit giving one action in plain instructions, carried out by its script or by a person."
+unit-000011,technical-statement,A unit whose `unit-of-governance-type` is process-step.
+unit-000011,governed-by,unit-000001
+unit-000011,permission,unit-000049
+unit-000011,name-evidence,unit-000070: Process and activity are the standard's terms; step names one activity.
+unit-000011,dependency,unit-000008
+unit-000011,member-of,unit-000107
+unit-000011,preferred-term,process step
 unit-000012,unit-of-governance-type,definition
-unit-000012,domain,unit-000001
-unit-000012,dependency,unit-000011
-unit-000013,variable,unit-of-governance-type
+unit-000012,value,"A unit naming one outcome, achieved by the call activities that are part of it."
+unit-000012,technical-statement,"A unit whose `unit-of-governance-type` is governance-process. Its steps are the call activities whose `part-of` names it, ordered by `predecessor` (FOUNDATION.md section 5)."
+unit-000012,governed-by,unit-000001
+unit-000012,permission,unit-000049
+unit-000012,name-evidence,unit-000070: Process is the standard's term for activities that turn inputs into outcomes.
+unit-000012,dependency,unit-000008
+unit-000012,member-of,unit-000107
+unit-000012,preferred-term,governance process
 unit-000013,unit-of-governance-type,definition
-unit-000013,domain,unit-000001
-unit-000013,dependency,unit-000003
-unit-000013,dependency,unit-000012
-unit-000014,variable,rule-execution
+unit-000013,value,"A step in a governance process that runs one existing process step or governance process, with its own place in that process."
+unit-000013,technical-statement,"A unit whose `unit-of-governance-type` is call-activity. `part-of` names its process, `runs` its target and `predecessor` the call activities directly before it (FOUNDATION.md section 5)."
+unit-000013,governed-by,unit-000001
+unit-000013,permission,unit-000049
+unit-000013,name-evidence,unit-000078: Call activity is the standard's term for a point in a process where a reusable task or process is run.
+unit-000013,dependency,unit-000008
+unit-000013,member-of,unit-000107
+unit-000013,preferred-term,call activity
 unit-000014,unit-of-governance-type,definition
-unit-000014,domain,unit-000001
-unit-000014,dependency,unit-000012
-unit-000015,variable,applies-to
+unit-000014,value,A unit naming a value that a process step or governance process requires or produces when it runs.
+unit-000014,technical-statement,A unit whose `unit-of-governance-type` is parameter.
+unit-000014,governed-by,unit-000001
+unit-000014,permission,unit-000049
+unit-000014,name-evidence,unit-000069: Appropriateness: parameter is the established computing term for a named run input or output.
+unit-000014,dependency,unit-000008
+unit-000014,member-of,unit-000107
 unit-000015,unit-of-governance-type,definition
-unit-000015,domain,unit-000001
-unit-000015,dependency,unit-000007
-unit-000016,variable,ratification
+unit-000015,value,A unit grouping other records under one topic so they can be found and viewed together.
+unit-000015,technical-statement,A unit whose `unit-of-governance-type` is collection; members name it in `member-of`.
+unit-000015,governed-by,unit-000001
+unit-000015,permission,unit-000049
+unit-000015,name-evidence,unit-000075: Collection is the model's term for a labelled group of concepts.
+unit-000015,dependency,unit-000008
+unit-000015,member-of,unit-000107
 unit-000016,unit-of-governance-type,definition
-unit-000016,domain,unit-000001
-unit-000016,ubiquitous-language-disambiguation,Approval authorises merge. Ratification occurs when the merge lands.
-unit-000016,dependency,unit-000005
-unit-000017,variable,ubiquitous-language
+unit-000016,value,"A unit naming an area of activity with its own accountable owner and approval policy, within which records are declared and approved."
+unit-000016,technical-statement,A unit whose `unit-of-governance-type` is domain. Its `governed-by` names its broader domain and its `permission` differs from that domain's; the founding domain names itself (FOUNDATION.md section 7).
+unit-000016,governed-by,unit-000001
+unit-000016,permission,unit-000049
+unit-000016,name-evidence,"unit-000069: Appropriateness: domain is the established term for a bounded area of activity, also called a subject field."
+unit-000016,dependency,unit-000008
+unit-000016,member-of,unit-000107
 unit-000017,unit-of-governance-type,definition
-unit-000017,domain,unit-000001
-unit-000017,dependency,unit-000002
-unit-000017,dependency,unit-000006
-unit-000018,variable,ubiquitous-language-view
+unit-000017,value,"The name of a record: short, unique and never changing."
+unit-000017,technical-statement,"Key `variable`. Value: lower-case words of ASCII letters and digits joined by single hyphens, at most four own words (FOUNDATION.md section 4). Unique across the dataset, retired records included. The dataset's only column key."
+unit-000017,governed-by,unit-000001
+unit-000017,permission,unit-000049
+unit-000017,name-evidence,unit-000069: Appropriateness: variable is the established computing term for a named label a program refers to.
+unit-000017,dependency,unit-000004
+unit-000017,member-of,unit-000108
+unit-000017,member-of,unit-000106
+unit-000017,value-type,slug
+unit-000017,cardinality,exactly-one
+unit-000017,immutable,yes
+unit-000017,required,yes
 unit-000018,unit-of-governance-type,definition
-unit-000018,domain,unit-000001
-unit-000018,dependency,unit-000017
-unit-000019,variable,superseded-by
+unit-000018,value,The attribute naming which unit type a unit is.
+unit-000018,technical-statement,"Key `unit-of-governance-type`. Value: one of the type names of FOUNDATION.md section 5, exactly as written there."
+unit-000018,governed-by,unit-000001
+unit-000018,permission,unit-000049
+unit-000018,name-evidence,unit-000069: Transparency: names the classification it holds.
+unit-000018,dependency,unit-000004
+unit-000018,member-of,unit-000108
+unit-000018,member-of,unit-000107
+unit-000018,value-type,enum
+unit-000018,cardinality,exactly-one
+unit-000018,allowed-value,definition
+unit-000018,allowed-value,rule
+unit-000018,allowed-value,process-step
+unit-000018,allowed-value,governance-process
+unit-000018,allowed-value,call-activity
+unit-000018,allowed-value,parameter
+unit-000018,allowed-value,collection
+unit-000018,allowed-value,domain
+unit-000018,required,yes
 unit-000019,unit-of-governance-type,definition
-unit-000019,domain,unit-000001
+unit-000019,value,"The plain-language statement a record makes, written for any adult reader."
+unit-000019,technical-statement,Key `value`. Value: plain text following the writing template for the record's type.
+unit-000019,governed-by,unit-000001
+unit-000019,permission,unit-000049
+unit-000019,name-evidence,unit-000069: Appropriateness: value is the established term for the content held under a name.
 unit-000019,dependency,unit-000004
-unit-000020,variable,branch-integration-terminology
+unit-000019,member-of,unit-000108
+unit-000019,member-of,unit-000106
+unit-000019,value-type,text
+unit-000019,cardinality,exactly-one
+unit-000019,required,yes
 unit-000020,unit-of-governance-type,definition
-unit-000020,domain,unit-000001
-unit-000020,record-category,terminology-evidence
-unit-000020,term-candidate,merge
-unit-000020,evidence-scope,Version control operations
-unit-000020,dependency,unit-000017
-unit-000020,dependency,unit-000016
-unit-000021,variable,capture-proposed-unit
-unit-000021,unit-of-governance-type,process-step
-unit-000021,domain,unit-000001
-unit-000021,dependency,unit-000014
-unit-000021,dependency,unit-000015
-unit-000021,dependency,unit-000016
-unit-000021,dependency,unit-000017
-unit-000021,dependency,unit-000019
-unit-000022,variable,capture-proposed-unit-occurrence
-unit-000022,unit-of-governance-type,process-step
-unit-000022,domain,unit-000001
-unit-000022,record-category,unit-pointer
-unit-000022,derived-from,unit-000021
-unit-000022,dependency,unit-000021
-unit-000023,variable,assess-proposed-variable
-unit-000023,unit-of-governance-type,process-step
-unit-000023,domain,unit-000001
-unit-000023,dependency,unit-000014
-unit-000023,dependency,unit-000015
-unit-000023,dependency,unit-000016
-unit-000023,dependency,unit-000017
-unit-000023,dependency,unit-000019
-unit-000024,variable,assess-proposed-variable-occurrence
-unit-000024,unit-of-governance-type,process-step
-unit-000024,domain,unit-000001
-unit-000024,record-category,unit-pointer
-unit-000024,derived-from,unit-000023
-unit-000024,dependency,unit-000023
-unit-000024,dependency,unit-000022
-unit-000025,variable,stage-unit-and-attributes
-unit-000025,unit-of-governance-type,process-step
-unit-000025,domain,unit-000001
-unit-000025,dependency,unit-000014
-unit-000025,dependency,unit-000015
-unit-000025,dependency,unit-000016
-unit-000025,dependency,unit-000017
-unit-000025,dependency,unit-000019
-unit-000026,variable,stage-unit-and-attributes-occurrence
-unit-000026,unit-of-governance-type,process-step
-unit-000026,domain,unit-000001
-unit-000026,record-category,unit-pointer
-unit-000026,derived-from,unit-000025
-unit-000026,dependency,unit-000025
-unit-000026,dependency,unit-000024
-unit-000027,variable,select-records-for-rule-review
-unit-000027,unit-of-governance-type,process-step
-unit-000027,domain,unit-000001
-unit-000027,dependency,unit-000014
-unit-000027,dependency,unit-000015
-unit-000027,dependency,unit-000016
-unit-000027,dependency,unit-000017
-unit-000027,dependency,unit-000019
-unit-000028,variable,select-records-for-rule-review-occurrence
-unit-000028,unit-of-governance-type,process-step
-unit-000028,domain,unit-000001
-unit-000028,record-category,unit-pointer
-unit-000028,derived-from,unit-000027
-unit-000028,dependency,unit-000027
-unit-000028,dependency,unit-000026
-unit-000029,variable,evaluate-rule-and-stage-corrections
-unit-000029,unit-of-governance-type,process-step
-unit-000029,domain,unit-000001
-unit-000029,dependency,unit-000014
-unit-000029,dependency,unit-000015
-unit-000029,dependency,unit-000016
-unit-000029,dependency,unit-000017
-unit-000029,dependency,unit-000019
-unit-000030,variable,evaluate-rule-and-stage-corrections-occurrence
-unit-000030,unit-of-governance-type,process-step
-unit-000030,domain,unit-000001
-unit-000030,record-category,unit-pointer
-unit-000030,derived-from,unit-000029
-unit-000030,dependency,unit-000029
-unit-000030,dependency,unit-000028
-unit-000031,variable,approve-and-merge-reviewed-revision
-unit-000031,unit-of-governance-type,process-step
-unit-000031,domain,unit-000001
-unit-000031,dependency,unit-000014
-unit-000031,dependency,unit-000015
-unit-000031,dependency,unit-000016
-unit-000031,dependency,unit-000017
-unit-000031,dependency,unit-000019
-unit-000032,variable,approve-and-merge-reviewed-revision-occurrence
-unit-000032,unit-of-governance-type,process-step
-unit-000032,domain,unit-000001
-unit-000032,record-category,unit-pointer
-unit-000032,derived-from,unit-000031
-unit-000032,dependency,unit-000031
-unit-000032,dependency,unit-000030
-unit-000033,variable,verify-ratification
-unit-000033,unit-of-governance-type,process-step
-unit-000033,domain,unit-000001
-unit-000033,dependency,unit-000014
-unit-000033,dependency,unit-000015
-unit-000033,dependency,unit-000016
-unit-000033,dependency,unit-000017
-unit-000033,dependency,unit-000019
-unit-000034,variable,verify-ratification-occurrence
-unit-000034,unit-of-governance-type,process-step
-unit-000034,domain,unit-000001
-unit-000034,record-category,unit-pointer
-unit-000034,derived-from,unit-000033
-unit-000034,dependency,unit-000033
-unit-000034,dependency,unit-000032
-unit-000035,variable,create-and-ratify-unit-of-governance
+unit-000020,value,"The exact, testable version of a record's value, written for agents and validators."
+unit-000020,technical-statement,Key `technical-statement`. Value: structured English using RFC 2119 keywords and exact key names; it MUST NOT contradict `value`.
+unit-000020,governed-by,unit-000001
+unit-000020,permission,unit-000049
+unit-000020,name-evidence,unit-000069: Transparency: the key names exactly the fact it holds.
+unit-000020,dependency,unit-000004
+unit-000020,member-of,unit-000108
+unit-000020,member-of,unit-000106
+unit-000020,value-type,text
+unit-000020,cardinality,exactly-one
+unit-000020,required,yes
+unit-000021,unit-of-governance-type,definition
+unit-000021,value,The attribute naming the one domain whose owner and approval policy govern a record.
+unit-000021,technical-statement,Key `governed-by`. Value: the record ID of a domain. On a domain it names the broader domain; the founding domain names itself (FOUNDATION.md section 7).
+unit-000021,governed-by,unit-000001
+unit-000021,permission,unit-000049
+unit-000021,name-evidence,unit-000069: Transparency: names the relationship it holds.
+unit-000021,dependency,unit-000004
+unit-000021,member-of,unit-000108
+unit-000021,member-of,unit-000106
+unit-000021,value-type,reference
+unit-000021,cardinality,exactly-one
+unit-000021,required,yes
+unit-000022,unit-of-governance-type,definition
+unit-000022,value,"The access policy stating who may read, approve and change a record."
+unit-000022,technical-statement,Key `permission`. Value: the record ID of an access-policy definition.
+unit-000022,governed-by,unit-000001
+unit-000022,permission,unit-000049
+unit-000022,name-evidence,unit-000069: Appropriateness: permission is the established access-control term.
+unit-000022,dependency,unit-000004
+unit-000022,member-of,unit-000108
+unit-000022,member-of,unit-000110
+unit-000022,value-type,reference
+unit-000022,cardinality,exactly-one
+unit-000022,required,yes
+unit-000023,unit-of-governance-type,definition
+unit-000023,value,The cited source and reason showing that a record's name matches established terminology.
+unit-000023,technical-statement,"Key `name-evidence`. Value: '<record ID of a terminology source>: <reason>' (FOUNDATION.md section 4, rule 3)."
+unit-000023,governed-by,unit-000001
+unit-000023,permission,unit-000049
+unit-000023,name-evidence,unit-000069: Transparency: names the evidence for a name.
+unit-000023,dependency,unit-000004
+unit-000023,member-of,unit-000108
+unit-000023,member-of,unit-000112
+unit-000023,value-type,text
+unit-000023,cardinality,exactly-one
+unit-000023,required,yes
+unit-000024,unit-of-governance-type,definition
+unit-000024,value,The attribute on a key definition stating that the key's values never change once a record holds them.
+unit-000024,technical-statement,Key `immutable`. Value: yes. No value means no. Its effect is set by FOUNDATION.md sections 2 and 3.
+unit-000024,governed-by,unit-000001
+unit-000024,permission,unit-000049
+unit-000024,name-evidence,unit-000069: Appropriateness: immutable is the established computing term for a value that cannot change after creation.
+unit-000024,dependency,unit-000004
+unit-000024,member-of,unit-000108
+unit-000024,value-type,yes-no
+unit-000024,cardinality,at-most-one
+unit-000025,unit-of-governance-type,definition
+unit-000025,value,The attribute on a key definition stating that every record in the dataset holds the key.
+unit-000025,technical-statement,Key `required`. Value: yes. No value means no.
+unit-000025,governed-by,unit-000001
+unit-000025,permission,unit-000049
+unit-000025,name-evidence,unit-000073: Appropriateness: required is the specification's term for an absolute requirement.
+unit-000025,dependency,unit-000004
+unit-000025,member-of,unit-000108
+unit-000025,value-type,yes-no
+unit-000025,cardinality,at-most-one
+unit-000026,unit-of-governance-type,definition
+unit-000026,value,A reference to a record whose declaration this record relies on.
+unit-000026,technical-statement,Key `dependency`. Value: the record ID of any record. Part of the graph that MUST stay acyclic.
+unit-000026,governed-by,unit-000001
+unit-000026,permission,unit-000049
+unit-000026,name-evidence,unit-000069: Appropriateness: dependency is the established term for something relied on.
+unit-000026,dependency,unit-000004
+unit-000026,member-of,unit-000108
+unit-000026,value-type,reference
+unit-000026,cardinality,any
+unit-000027,unit-of-governance-type,definition
+unit-000027,value,"The reason a rule exists, stated as the problem it prevents."
+unit-000027,technical-statement,Key `rationale`. Value: one or two plain sentences naming the problem.
+unit-000027,governed-by,unit-000001
+unit-000027,permission,unit-000049
+unit-000027,name-evidence,unit-000069: Appropriateness: rationale is the established term for the reason behind a decision.
+unit-000027,dependency,unit-000004
+unit-000027,member-of,unit-000108
+unit-000027,value-type,text
+unit-000027,cardinality,exactly-one
+unit-000028,unit-of-governance-type,definition
+unit-000028,value,"The attribute on a rule naming where it binds, as the foundation's first section explains."
+unit-000028,technical-statement,"Key `scope`. Value: catalogue or every-repository, as FOUNDATION.md section 1 explains."
+unit-000028,governed-by,unit-000001
+unit-000028,permission,unit-000049
+unit-000028,name-evidence,unit-000069: Appropriateness: scope is the established term for the range something applies to.
+unit-000028,dependency,unit-000004
+unit-000028,member-of,unit-000108
+unit-000028,value-type,enum
+unit-000028,cardinality,exactly-one
+unit-000028,allowed-value,catalogue
+unit-000028,allowed-value,every-repository
+unit-000029,unit-of-governance-type,definition
+unit-000029,value,The attribute on a rule naming the governance process that applies it.
+unit-000029,technical-statement,Key `rule-execution`. Value: the record ID of a governance-process.
+unit-000029,governed-by,unit-000001
+unit-000029,permission,unit-000049
+unit-000029,name-evidence,unit-000069: Transparency: names the process that executes the rule.
+unit-000029,dependency,unit-000004
+unit-000029,member-of,unit-000108
+unit-000029,value-type,reference
+unit-000029,cardinality,exactly-one
+unit-000030,unit-of-governance-type,definition
+unit-000030,value,"The stage a record has reached: active, placeholder or retired."
+unit-000030,technical-statement,"Key `status`. Value: active, placeholder or retired. Allowed on every record; no value means active; required on process steps and governance processes."
+unit-000030,governed-by,unit-000001
+unit-000030,permission,unit-000049
+unit-000030,name-evidence,unit-000069: Appropriateness: status is the established term for a stage reached.
+unit-000030,dependency,unit-000004
+unit-000030,member-of,unit-000108
+unit-000030,member-of,unit-000109
+unit-000030,value-type,enum
+unit-000030,cardinality,at-most-one
+unit-000030,allowed-value,active
+unit-000030,allowed-value,placeholder
+unit-000030,allowed-value,retired
+unit-000031,unit-of-governance-type,definition
+unit-000031,value,The attribute on a retired record naming the record that replaces it.
+unit-000031,technical-statement,Key `replaced-by`. Value: the record ID of an active record. Allowed only on a retired record.
+unit-000031,governed-by,unit-000001
+unit-000031,permission,unit-000049
+unit-000031,name-evidence,unit-000069: Transparency: names the relationship it holds.
+unit-000031,dependency,unit-000004
+unit-000031,member-of,unit-000108
+unit-000031,member-of,unit-000109
+unit-000031,value-type,reference
+unit-000031,cardinality,at-most-one
+unit-000032,unit-of-governance-type,definition
+unit-000032,value,A reference to a collection that a record belongs to.
+unit-000032,technical-statement,Key `member-of`. Value: the record ID of a collection.
+unit-000032,governed-by,unit-000001
+unit-000032,permission,unit-000049
+unit-000032,name-evidence,unit-000075: Member is the model's term for an item in a collection.
+unit-000032,dependency,unit-000004
+unit-000032,member-of,unit-000108
+unit-000032,value-type,reference
+unit-000032,cardinality,any
+unit-000033,unit-of-governance-type,definition
+unit-000033,value,The words people should use for a record's concept.
+unit-000033,technical-statement,"Key `preferred-term`. Value: the words as people write them, in normal case."
+unit-000033,governed-by,unit-000001
+unit-000033,permission,unit-000049
+unit-000033,name-evidence,unit-000075: Preferred label is the model's term; term suits plain readers.
+unit-000033,dependency,unit-000004
+unit-000033,member-of,unit-000108
+unit-000033,member-of,unit-000112
+unit-000033,value-type,text
+unit-000033,cardinality,any
+unit-000034,unit-of-governance-type,definition
+unit-000034,value,"Other words people use for a record's concept, accepted when searching."
+unit-000034,technical-statement,Key `alternative-term`. Value: one alternative wording per row.
+unit-000034,governed-by,unit-000001
+unit-000034,permission,unit-000049
+unit-000034,name-evidence,unit-000075: Alternative label is the model's term; term suits plain readers.
+unit-000034,dependency,unit-000004
+unit-000034,member-of,unit-000108
+unit-000034,member-of,unit-000112
+unit-000034,value-type,text
+unit-000034,cardinality,any
 unit-000035,unit-of-governance-type,definition
-unit-000035,domain,unit-000001
-unit-000035,record-category,governance-series
-unit-000035,series-step,unit-000022
-unit-000035,series-step,unit-000024
-unit-000035,series-step,unit-000026
-unit-000035,series-step,unit-000028
-unit-000035,series-step,unit-000030
-unit-000035,series-step,unit-000032
-unit-000035,series-step,unit-000034
-unit-000035,dependency,unit-000022
-unit-000035,dependency,unit-000024
-unit-000035,dependency,unit-000026
-unit-000035,dependency,unit-000028
-unit-000035,dependency,unit-000030
-unit-000035,dependency,unit-000032
-unit-000035,dependency,unit-000034
-unit-000036,variable,unit-rule-execution-occurrence
-unit-000036,unit-of-governance-type,process-step
-unit-000036,domain,unit-000001
-unit-000036,record-category,unit-pointer
-unit-000036,derived-from,unit-000035
-unit-000036,local-input,"Current rule record, pinned baseline and staged candidate revision"
-unit-000036,dependency,unit-000035
-unit-000037,variable,one-declaration-per-unit
-unit-000037,unit-of-governance-type,rule
-unit-000037,domain,unit-000001
-unit-000037,rule-execution,unit-000036
-unit-000037,applies-to,all-records
-unit-000037,compliance-check,Confirm the value has one independently reviewable purpose. Split unrelated declarations.
-unit-000037,dependency,unit-000036
-unit-000038,variable,stable-unique-record-identifier
-unit-000038,unit-of-governance-type,rule
-unit-000038,domain,unit-000001
-unit-000038,rule-execution,unit-000036
-unit-000038,applies-to,all-records
-unit-000038,compliance-check,"Check both tables for unique unit identifiers, valid references, and no reused identifiers. Allocate the next unit number with at least six digits and recheck on rebase."
-unit-000038,dependency,unit-000036
-unit-000039,variable,lower-case-variable
-unit-000039,unit-of-governance-type,rule
-unit-000039,domain,unit-000001
-unit-000039,rule-execution,unit-000036
-unit-000039,applies-to,all-records
-unit-000039,compliance-check,Require ^[a-z0-9]+(?:-[a-z0-9]+)*$ and check that each unit has exactly one variable and that the variable is unique.
-unit-000039,dependency,unit-000036
-unit-000040,variable,declare-unit-type
-unit-000040,unit-of-governance-type,rule
-unit-000040,domain,unit-000001
-unit-000040,rule-execution,unit-000036
-unit-000040,applies-to,all-records
-unit-000040,compliance-check,Check the allowed type and whether it matches the declaration role. Check record-category separately where present.
-unit-000040,dependency,unit-000036
-unit-000041,variable,declare-unit-domain
-unit-000041,unit-of-governance-type,rule
-unit-000041,domain,unit-000001
-unit-000041,rule-execution,unit-000036
-unit-000041,applies-to,all-records
-unit-000041,compliance-check,Resolve each domain value to a domain record. Domain membership and declaration dependencies are distinct. Permit the approved root to be classified in its own domain.
-unit-000041,dependency,unit-000036
-unit-000042,variable,required-rule-execution
-unit-000042,unit-of-governance-type,rule
-unit-000042,domain,unit-000001
-unit-000042,rule-execution,unit-000036
-unit-000042,applies-to,all-records
-unit-000042,compliance-check,"Resolve rule-execution through a unit pointer to a governance series. Require all-records or dependencies-only, and one specific compliance-check. Reject missing or multiple values."
-unit-000042,dependency,unit-000036
-unit-000043,variable,rule-execution-scope
-unit-000043,unit-of-governance-type,rule
-unit-000043,domain,unit-000001
-unit-000043,rule-execution,unit-000036
-unit-000043,applies-to,all-records
-unit-000043,compliance-check,"Walk the declared pointers and confirm that the assessment and correction steps cover each active dependant, including those linked to a replaced version of the rule. Confirm that correction preserves the original declaration links and rechecks scope."
-unit-000043,dependency,unit-000036
-unit-000044,variable,assess-variable-before-ratification
-unit-000044,unit-of-governance-type,rule
-unit-000044,domain,unit-000001
-unit-000044,rule-execution,unit-000036
-unit-000044,applies-to,all-records
-unit-000044,compliance-check,"Read bundled source evidence. Record its record identifier, preferred candidate and rationale in the staged review. Keep warranted alternates as ubiquitous-language-alternate. Stop when evidence is missing or insufficient."
-unit-000044,dependency,unit-000036
-unit-000045,variable,valid-dependencies
-unit-000045,unit-of-governance-type,rule
-unit-000045,domain,unit-000001
-unit-000045,rule-execution,unit-000036
-unit-000045,applies-to,all-records
-unit-000045,compliance-check,"Check references, the root path and acyclicity. Validate proposed batch declarations in dependency order. Check every series pointer target exists first and derive step position from the dependency graph."
-unit-000045,dependency,unit-000036
-unit-000046,variable,supersede-ratified-content
-unit-000046,unit-of-governance-type,rule
-unit-000046,domain,unit-000001
-unit-000046,rule-execution,unit-000036
-unit-000046,applies-to,all-records
-unit-000046,compliance-check,"Compare the baseline before approval. Stage a new identifier and a distinct assessed variable for changed declared content. Mark the predecessor with one superseded-by reference to its successor. Preserve historical dependency edges and derive the reverse relationship. Reject a missing target, multiple successors or a replacement cycle."
-unit-000046,dependency,unit-000036
-unit-000047,variable,keep-governance-universal
-unit-000047,unit-of-governance-type,rule
-unit-000047,domain,unit-000001
-unit-000047,rule-execution,unit-000036
-unit-000047,applies-to,all-records
-unit-000047,compliance-check,"Inspect the README, values and attributes for specific persons and organisations. Keep identifying approval and archival evidence outside the published content."
-unit-000047,dependency,unit-000036
-unit-000048,variable,state-repository-positions
-unit-000048,unit-of-governance-type,rule
-unit-000048,domain,unit-000001
-unit-000048,rule-execution,unit-000036
-unit-000048,applies-to,all-records
-unit-000048,compliance-check,Check published wording for first-person or personal attribution of positions.
-unit-000048,dependency,unit-000036
-unit-000049,variable,review-exact-revision
-unit-000049,unit-of-governance-type,rule
-unit-000049,domain,unit-000001
-unit-000049,rule-execution,unit-000036
-unit-000049,applies-to,all-records
-unit-000049,compliance-check,Verify the approved revision and authority against the proposed merge. Revalidate on changes. Confirm both reviewed tables landed together.
-unit-000049,dependency,unit-000036
-unit-000050,variable,one-authoritative-declaration
-unit-000050,unit-of-governance-type,rule
-unit-000050,domain,unit-000001
-unit-000050,rule-execution,unit-000036
-unit-000050,applies-to,all-records
-unit-000050,compliance-check,Check meaning against current rows. Reuse the existing declaration or stage a supersession when changing it. Project applicable terms from their source record.
-unit-000050,dependency,unit-000036
-unit-000051,variable,universal-operating-system
+unit-000035,value,The attribute on a key definition or parameter naming the kind of value it holds.
+unit-000035,technical-statement,Key `value-type`. Value: one of the allowed values listed here. Its presence makes a definition a key definition (FOUNDATION.md section 6).
+unit-000035,governed-by,unit-000001
+unit-000035,permission,unit-000049
+unit-000035,name-evidence,unit-000069: Appropriateness: value type is the established computing term.
+unit-000035,dependency,unit-000004
+unit-000035,member-of,unit-000108
+unit-000035,value-type,enum
+unit-000035,cardinality,exactly-one
+unit-000035,allowed-value,reference
+unit-000035,allowed-value,slug
+unit-000035,allowed-value,enum
+unit-000035,allowed-value,text
+unit-000035,allowed-value,yes-no
+unit-000035,allowed-value,script
+unit-000036,unit-of-governance-type,definition
+unit-000036,value,The attribute on a key definition or parameter stating how many values a record holding that key may have.
+unit-000036,technical-statement,"Key `cardinality`. Value: exactly-one, at-most-one, one-or-more or any. It limits a record that holds the key; `required` decides whether every record holds it."
+unit-000036,governed-by,unit-000001
+unit-000036,permission,unit-000049
+unit-000036,name-evidence,unit-000069: Appropriateness: cardinality is the established data-modelling term for how many.
+unit-000036,dependency,unit-000004
+unit-000036,member-of,unit-000108
+unit-000036,value-type,enum
+unit-000036,cardinality,exactly-one
+unit-000036,allowed-value,exactly-one
+unit-000036,allowed-value,at-most-one
+unit-000036,allowed-value,one-or-more
+unit-000036,allowed-value,any
+unit-000037,unit-of-governance-type,definition
+unit-000037,value,The attribute on a key definition or parameter listing one permitted value.
+unit-000037,technical-statement,"Key `allowed-value`. Value: one permitted value per row, exactly as it must be written."
+unit-000037,governed-by,unit-000001
+unit-000037,permission,unit-000049
+unit-000037,name-evidence,unit-000069: Transparency: names what it lists.
+unit-000037,dependency,unit-000004
+unit-000037,member-of,unit-000108
+unit-000037,value-type,text
+unit-000037,cardinality,any
+unit-000038,unit-of-governance-type,definition
+unit-000038,value,The attribute on a call activity naming the process step or governance process it runs.
+unit-000038,technical-statement,"Key `runs`. Value: the record ID of a process-step or governance-process. Required on, and allowed only on, a call-activity."
+unit-000038,governed-by,unit-000001
+unit-000038,permission,unit-000049
+unit-000038,name-evidence,unit-000069: Transparency: names the relationship it holds.
+unit-000038,dependency,unit-000004
+unit-000038,member-of,unit-000108
+unit-000038,value-type,reference
+unit-000038,cardinality,exactly-one
+unit-000039,unit-of-governance-type,definition
+unit-000039,value,The attribute on a call activity naming the governance process it is a step of.
+unit-000039,technical-statement,"Key `part-of`. Value: the record ID of a governance-process. Required on, and allowed only on, a call-activity."
+unit-000039,governed-by,unit-000001
+unit-000039,permission,unit-000049
+unit-000039,name-evidence,"unit-000069: Appropriateness: part-of names the standard's partitive, part-whole relation."
+unit-000039,dependency,unit-000004
+unit-000039,member-of,unit-000108
+unit-000039,value-type,reference
+unit-000039,cardinality,exactly-one
+unit-000040,unit-of-governance-type,definition
+unit-000040,value,The attribute on a call activity naming a step in the same process that comes directly before it.
+unit-000040,technical-statement,Key `predecessor`. Value: the record ID of a call-activity with the same `part-of`. Allowed only on a call-activity. No value means a starting step. Part of the graph that MUST stay acyclic.
+unit-000040,governed-by,unit-000001
+unit-000040,permission,unit-000049
+unit-000040,name-evidence,unit-000069: Appropriateness: predecessor is the established scheduling term for an activity that must finish before another starts.
+unit-000040,dependency,unit-000004
+unit-000040,member-of,unit-000108
+unit-000040,value-type,reference
+unit-000040,cardinality,any
+unit-000041,unit-of-governance-type,definition
+unit-000041,value,"The attribute on a process step naming another process step that is completed before it can run, in any process."
+unit-000041,technical-statement,"Key `prerequisite`. Value: the record ID of a process-step. Allowed only on a process-step. In each governance process, the call activity running this step MUST have, among its predecessors followed back, a call activity running the prerequisite directly or within the process it runs. Part of the graph that MUST stay acyclic."
+unit-000041,governed-by,unit-000001
+unit-000041,permission,unit-000049
+unit-000041,name-evidence,unit-000069: Appropriateness: prerequisite is the established term for something required beforehand.
+unit-000041,dependency,unit-000004
+unit-000041,member-of,unit-000108
+unit-000041,value-type,reference
+unit-000041,cardinality,any
+unit-000042,unit-of-governance-type,definition
+unit-000042,value,The attribute on a process step holding the code that performs its action.
+unit-000042,technical-statement,Key `script`. Value: the step's code.
+unit-000042,governed-by,unit-000001
+unit-000042,permission,unit-000049
+unit-000042,name-evidence,unit-000069: Appropriateness: script is the established computing term for runnable code.
+unit-000042,dependency,unit-000004
+unit-000042,member-of,unit-000108
+unit-000042,value-type,script
+unit-000042,cardinality,at-most-one
+unit-000043,unit-of-governance-type,definition
+unit-000043,value,The attribute on a process step naming who carries it out: its script or a person.
+unit-000043,technical-statement,Key `performer`. Value: script or person. No value means script.
+unit-000043,governed-by,unit-000001
+unit-000043,permission,unit-000049
+unit-000043,name-evidence,unit-000069: Appropriateness: performer is the established term for who carries out an action.
+unit-000043,dependency,unit-000004
+unit-000043,member-of,unit-000108
+unit-000043,value-type,enum
+unit-000043,cardinality,at-most-one
+unit-000043,allowed-value,script
+unit-000043,allowed-value,person
+unit-000044,unit-of-governance-type,definition
+unit-000044,value,A record whose structure is declared but whose working content is still to be built.
+unit-000044,technical-statement,A record whose `status` is placeholder.
+unit-000044,governed-by,unit-000001
+unit-000044,permission,unit-000049
+unit-000044,name-evidence,unit-000069: Appropriateness: placeholder is the everyday term for something holding a place.
+unit-000044,dependency,unit-000030
+unit-000044,member-of,unit-000109
+unit-000045,unit-of-governance-type,definition
+unit-000045,value,"A record no longer in force, kept so that existing references still resolve."
+unit-000045,technical-statement,"A record whose `status` is retired, with `replaced-by` naming its replacement where one exists. Set by FOUNDATION.md section 3."
+unit-000045,governed-by,unit-000001
+unit-000045,permission,unit-000049
+unit-000045,name-evidence,unit-000069: Consistency: retired is the plain term for withdrawn from use but kept.
+unit-000045,dependency,unit-000030
+unit-000045,member-of,unit-000109
+unit-000046,unit-of-governance-type,definition
+unit-000046,value,"A named job, such as owner or authorised writer, that people or agents hold and that permissions are granted to."
+unit-000046,technical-statement,"Permissions are granted to roles, and roles to people and agents."
+unit-000046,governed-by,unit-000001
+unit-000046,permission,unit-000049
+unit-000046,name-evidence,unit-000069: Appropriateness: role is the established access-control term.
+unit-000046,member-of,unit-000110
+unit-000047,unit-of-governance-type,definition
+unit-000047,value,The role that decides on every change to a repository's records.
+unit-000047,technical-statement,The role that approves changes and alone amends FOUNDATION.md under its section 8.
+unit-000047,governed-by,unit-000001
+unit-000047,permission,unit-000049
+unit-000047,name-evidence,unit-000069: Appropriateness: owner is the everyday term for the deciding party.
+unit-000047,dependency,unit-000046
+unit-000047,member-of,unit-000110
+unit-000048,unit-of-governance-type,definition
+unit-000048,value,The role that commits and merges approved changes on the owner's behalf.
+unit-000048,technical-statement,Pushes commits and merges approved pull requests; does not approve.
+unit-000048,governed-by,unit-000001
+unit-000048,permission,unit-000049
+unit-000048,name-evidence,unit-000069: Transparency: names the role by its permission.
+unit-000048,dependency,unit-000046
+unit-000048,member-of,unit-000110
+unit-000048,preferred-term,authorised writer
+unit-000049,unit-of-governance-type,definition
+unit-000049,value,"An access policy in which anyone reads, the owner approves and the authorised writer writes."
+unit-000049,technical-statement,Read: any. Approve: owner. Write: authorised-writer.
+unit-000049,governed-by,unit-000001
+unit-000049,permission,unit-000049
+unit-000049,name-evidence,unit-000069: Transparency: names the policy by its deciding role.
+unit-000049,dependency,unit-000047
+unit-000049,dependency,unit-000048
+unit-000049,member-of,unit-000110
+unit-000050,unit-of-governance-type,definition
+unit-000050,value,Software that carries out work for a person by reasoning over instructions and calling tools.
+unit-000050,technical-statement,Software that acts for a person and may hold a role.
+unit-000050,governed-by,unit-000001
+unit-000050,permission,unit-000049
+unit-000050,name-evidence,unit-000069: Appropriateness: AI agent is the established term.
+unit-000050,member-of,unit-000110
+unit-000050,preferred-term,AI agent
 unit-000051,unit-of-governance-type,definition
-unit-000051,domain,unit-000001
-unit-000051,dependency,unit-000001
-unit-000052,variable,first-unit-foundation
+unit-000051,value,"A recorded set of changes to repository files, with its author, time and parent."
+unit-000051,technical-statement,A version-control commit.
+unit-000051,governed-by,unit-000001
+unit-000051,permission,unit-000049
+unit-000051,name-evidence,unit-000076: Commit is the manual's term.
+unit-000051,member-of,unit-000111
 unit-000052,unit-of-governance-type,definition
-unit-000052,domain,unit-000001
-unit-000052,record-category,governance-collection
-unit-000052,dependency,unit-000008
-unit-000001,governance-collection,unit-000052
-unit-000002,governance-collection,unit-000052
-unit-000003,governance-collection,unit-000052
-unit-000004,governance-collection,unit-000052
-unit-000005,governance-collection,unit-000052
-unit-000006,governance-collection,unit-000052
-unit-000007,governance-collection,unit-000052
-unit-000008,governance-collection,unit-000052
-unit-000009,governance-collection,unit-000052
-unit-000010,governance-collection,unit-000052
-unit-000011,governance-collection,unit-000052
-unit-000012,governance-collection,unit-000052
-unit-000013,governance-collection,unit-000052
-unit-000014,governance-collection,unit-000052
-unit-000015,governance-collection,unit-000052
-unit-000016,governance-collection,unit-000052
-unit-000017,governance-collection,unit-000052
-unit-000018,governance-collection,unit-000052
-unit-000019,governance-collection,unit-000052
-unit-000020,governance-collection,unit-000052
-unit-000021,governance-collection,unit-000052
-unit-000022,governance-collection,unit-000052
-unit-000023,governance-collection,unit-000052
-unit-000024,governance-collection,unit-000052
-unit-000025,governance-collection,unit-000052
-unit-000026,governance-collection,unit-000052
-unit-000027,governance-collection,unit-000052
-unit-000028,governance-collection,unit-000052
-unit-000029,governance-collection,unit-000052
-unit-000030,governance-collection,unit-000052
-unit-000031,governance-collection,unit-000052
-unit-000032,governance-collection,unit-000052
-unit-000033,governance-collection,unit-000052
-unit-000034,governance-collection,unit-000052
-unit-000035,governance-collection,unit-000052
-unit-000036,governance-collection,unit-000052
-unit-000037,governance-collection,unit-000052
-unit-000038,governance-collection,unit-000052
-unit-000039,governance-collection,unit-000052
-unit-000040,governance-collection,unit-000052
-unit-000041,governance-collection,unit-000052
-unit-000042,governance-collection,unit-000052
-unit-000043,governance-collection,unit-000052
-unit-000044,governance-collection,unit-000052
-unit-000045,governance-collection,unit-000052
-unit-000046,governance-collection,unit-000052
-unit-000047,governance-collection,unit-000052
-unit-000048,governance-collection,unit-000052
-unit-000049,governance-collection,unit-000052
-unit-000050,governance-collection,unit-000052
-unit-000051,governance-collection,unit-000052
-unit-000001,variable-assessment,labels-2009: Keep the local domain name for governing declarations. A concept scheme is a useful comparison for organising vocabulary but does not cover the rules and workflow that apply here.
-unit-000002,variable-assessment,labels-2009: Keep domain for an area of application. Concept scheme denotes an organised concept set and would narrow the meaning.
-unit-000003,variable-assessment,tables-2005: Keep the governance term for one declaration. Record describes the tabular representation and would not convey the purpose of the content.
-unit-000004,variable-assessment,"tables-2005: Keep attribute for a named property of a unit. Field describes a cell position in a delimited record, including the storage fields for an attribute."
-unit-000005,variable-assessment,tables-2005: Keep dataset for the linked logical data. The file format describes one physical representation for each table.
-unit-000006,variable-assessment,"labels-2009: Keep variable as instructed. Preferred label describes natural-language wording, while this attribute names a governance unit in slug form. Keep slug as an alternate where it helps explain the format."
-unit-000007,variable-assessment,provenance-2013: Keep dependency. Derivation is a provenance relationship and does not generally require earlier declaration for a dependent unit to be valid.
-unit-000008,variable-assessment,labels-2009: Collection is established for grouping concepts. Keep the governance qualifier because the members here include rules and processes and the parent record declares criteria.
-unit-000009,variable-assessment,labels-2009: Membership matches the established grouping relation. Keep the longer variable to make the direction from a member to its groups explicit.
-unit-000010,variable-assessment,labels-2009: Membership also fits the list from a grouping to its members. Keep unit-membership as this inverse view.
-unit-000011,variable-assessment,"provenance-2013: Keep pointer for a reusable occurrence. Derivation describes the link to its source, rather than the role of the occurrence."
-unit-000012,variable-assessment,provenance-2013: Keep governance series for a reusable definition with ordered pointers. Activity generally denotes something occurring over time and does not capture that definition.
-unit-000013,variable-assessment,tables-2005: Keep type for the role classification. A field can carry it but the table format does not supply the classification values.
-unit-000014,variable-assessment,provenance-2013: Keep rule execution for actually applying a rule using its linked series. Activity describes an occurrence generically.
-unit-000015,variable-assessment,provenance-2013: Keep applies-to for the selection of affected records. The provenance usage relation does not define applicability.
-unit-000016,variable-assessment,merge-manual: Keep ratification for the local governance act. Merge is the established mechanism and by itself does not attest approval.
-unit-000017,variable-assessment,labels-2009: Preferred label and alternate label are established. Keep ubiquitous-language for the larger shared vocabulary and qualification of meaning.
-unit-000018,variable-assessment,labels-2009: Keep view for a computed selection. Concept scheme groups terms by meaning but does not imply a filtered view of source records.
-unit-000019,variable-assessment,provenance-2013: Keep superseded-by to identify the successor on the old record. The revision relation points from revised content to its predecessor and does not itself mean that the old unit ceases to govern.
-unit-000020,variable-assessment,merge-manual: Use merge as the preferred term for integrating histories. Branch integration is descriptive wording and can have wider usage.
-unit-000021,variable-assessment,tables-2005: Keep local process wording for capturing one declaration before storage. Creating a record describes only one part of this step.
-unit-000022,variable-assessment,provenance-2013: Keep occurrence for the pointer to capture-proposed-unit. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000023,variable-assessment,labels-2009: Keep assess for the review activity. Selecting a preferred label is part of that activity.
-unit-000024,variable-assessment,provenance-2013: Keep occurrence for the pointer to assess-proposed-variable. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000025,variable-assessment,merge-manual: Keep the workflow label. Staging prepares both tables for review and is distinct from merge.
-unit-000026,variable-assessment,provenance-2013: Keep occurrence for the pointer to stage-unit-and-attributes. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000027,variable-assessment,"provenance-2013: Keep this stage label. Usage provides a comparison for the inputs selected by an assessment, without defining the local selection rule."
-unit-000028,variable-assessment,provenance-2013: Keep occurrence for the pointer to select-records-for-rule-review. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000029,variable-assessment,provenance-2013: Keep this stage label. Revision is appropriate when replacing an existing declaration. Evaluation and staging are additional actions in the workflow.
-unit-000030,variable-assessment,provenance-2013: Keep occurrence for the pointer to evaluate-rule-and-stage-corrections. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000031,variable-assessment,"merge-manual: Keep both verbs. Merge is established, while approval of the exact revision is a separate authorisation."
-unit-000032,variable-assessment,provenance-2013: Keep occurrence for the pointer to approve-and-merge-reviewed-revision. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000033,variable-assessment,merge-manual: Keep verification for checking what actually landed after merge.
-unit-000034,variable-assessment,provenance-2013: Keep occurrence for the pointer to verify-ratification. Compared with activity and derivation. This record identifies a reusable invocation of its source step.
-unit-000035,variable-assessment,merge-manual: Keep the local outcome label. Merge is the last authorised write within a larger process.
-unit-000036,variable-assessment,"provenance-2013: Keep occurrence to distinguish a reusable executable reference from the process definition. An activity execution is a run, rather than the pointer record."
-unit-000037,variable-assessment,"tables-2005: Keep the rule name and limit the declaration itself to one position. One delimited record describes storage, without constraining how many positions it contains."
-unit-000038,variable-assessment,"identifier-2005: Keep identifier as the established concept. The local value is a stable record key, without claiming that it is a resource identifier in the reference format."
-unit-000039,variable-assessment,"identifier-2005: Keep lower case and hyphenation as local constraints. The reference supports the character comparison and permits additional characters and letter cases, so it does not establish this format."
-unit-000040,variable-assessment,tables-2005: Keep the classification rule as a local schema requirement. A field carries the declared role.
-unit-000041,variable-assessment,tables-2005: Keep the classification rule as a local schema requirement. A field carries the declared domain record reference.
-unit-000042,variable-assessment,tables-2005: Keep the local conditional schema rule. The file format does not express mandatory fields according to the unit role.
-unit-000043,variable-assessment,provenance-2013: Keep the local scope label. Source provenance relations help distinguish records used by a process from those it replaces.
-unit-000044,variable-assessment,"labels-2009: Keep the rule name. The source supports the choice of primary and alternate wording, while review timing is a local rule."
-unit-000045,variable-assessment,provenance-2013: Keep this local check. Derivation and revision are meaningful relationships but do not substitute for the explicit prior-declaration dependency.
-unit-000046,variable-assessment,provenance-2013: Keep supersede for formally replacing an active declaration. Revision is relevant but does not by itself resolve which declaration governs.
-unit-000047,variable-assessment,"labels-2009: Retain this local publication rule. Vocabulary labels and notes can record context, but the publication policy determines whether named examples are allowed."
-unit-000048,variable-assessment,labels-2009: Retain the local position wording rule. A scope note can clarify applicability and does not imply personal authorship of a repository position.
-unit-000049,variable-assessment,merge-manual: Keep revision for the identified reviewed state. The merge mechanics do not establish which state was approved.
-unit-000050,variable-assessment,"labels-2009: Keep declaration for a governed position. The limit on preferred labels illustrates one authoritative name per context, a narrower rule than one declaration."
-unit-000051,variable-assessment,"labels-2009: Preserve the owner-supplied variable. Use the repository definition to disambiguate this usage as a governance toolkit, since the preferred wording alone may suggest a computer operating system."
-unit-000052,variable-assessment,labels-2009: Keep this local collection name. It describes the selection criteria more precisely than the generic collection term.
-unit-000001,terminology-evidence,"labels-2009: Knowledge organisation reference, 18 August 2009, sections 5 and 9. A concept can have a preferred label and alternate labels. A collection groups concepts through membership."
-unit-000001,terminology-evidence,"provenance-2013: Provenance relation reference, 30 April 2013, derivation and revision relations. A derived entity can reuse an earlier entity. A revision is a particular derivation. These relations do not specify when local governance is declared or ratified."
-unit-000001,terminology-evidence,"tables-2005: Delimited table format reference, October 2005, section 2. A header can name fields and records have fields in the same structure. This describes file representation, with no rule for stable identifiers or for the number of tables."
-unit-000001,terminology-evidence,"merge-manual: Distributed version-control merge manual, Description and Fast-forward merge. Merge incorporates changes into the current branch. A faster branch update is possible when the reviewed history already descends from the destination. The operation itself confers no local ratification authority."
-unit-000001,terminology-evidence,"identifier-2005: Resource identifier syntax reference, January 2005, section 2.3. ASCII letters, digits and hyphens are among the unreserved characters. The source does not require lower case or designate a variable name."
-unit-000053,variable,technology-risk
+unit-000052,value,A fingerprint of a commit's changes that stays the same when the commit is rebuilt unchanged.
+unit-000052,technical-statement,The patch ID the version-control system computes from a commit's diff. Decisions are recorded against it.
+unit-000052,governed-by,unit-000001
+unit-000052,permission,unit-000049
+unit-000052,name-evidence,unit-000076: Patch ID is the manual's term.
+unit-000052,dependency,unit-000051
+unit-000052,member-of,unit-000111
+unit-000052,preferred-term,patch identity
 unit-000053,unit-of-governance-type,definition
-unit-000053,domain,unit-000001
-unit-000053,governance-collection,unit-000052
-unit-000053,dependency,unit-000001
-unit-000053,ubiquitous-language-disambiguation,"Here, technology risk concerns loss of the user’s available time."
-unit-000053,variable-assessment,labels-2009: Keep the qualified term and retain the repository-specific scope note. The vocabulary reference supports recording the scope distinction and does not establish this definition of risk.
-unit-000051,dependency,unit-000053
-unit-000054,variable,repository-file-limit
-unit-000054,unit-of-governance-type,rule
-unit-000054,domain,unit-000001
-unit-000054,dependency,unit-000036
-unit-000054,rule-execution,unit-000036
-unit-000054,applies-to,all-records
-unit-000054,compliance-check,"Read the full tracked path list of the exact proposed repository revision, including nested paths. Compare it with the three root paths named by this rule. Report missing and extra paths and hold the merge until the sets are identical. Apply this check to the initial seed and every subsequent change to this repository."
-unit-000054,governance-collection,unit-000052
-unit-000054,variable-assessment,merge-manual: Keep the local name repository-file-limit. Repository and revision are established version-control terms. The permitted paths are a local governance rule.
-unit-000055,variable,unit-permission-attribute
+unit-000053,value,A commit that joins one branch into another while keeping every original commit.
+unit-000053,technical-statement,A commit with two or more parents.
+unit-000053,governed-by,unit-000001
+unit-000053,permission,unit-000049
+unit-000053,name-evidence,unit-000076: Merge commit is the manual's term.
+unit-000053,dependency,unit-000051
+unit-000053,member-of,unit-000111
+unit-000054,unit-of-governance-type,definition
+unit-000054,value,"A tracked request in the repository host, with its discussion and outcome."
+unit-000054,technical-statement,An issue on the repository host.
+unit-000054,governed-by,unit-000001
+unit-000054,permission,unit-000049
+unit-000054,name-evidence,unit-000077: Issue is the host's term.
+unit-000054,member-of,unit-000111
 unit-000055,unit-of-governance-type,definition
-unit-000055,domain,unit-000001
-unit-000055,dependency,unit-000004
-unit-000055,governance-collection,unit-000052
-unit-000055,variable-assessment,labels-2009: Keep unit-permission-attribute as the preferred label for the declaration that names the actor and action. Use permission as its short label.
-unit-000055,ubiquitous-language,unit-permission-attribute
-unit-000055,ubiquitous-language-alternate,permission
-unit-000055,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000055,visibility,public
-unit-000056,variable,unit-visibility-attribute
+unit-000055,value,"An issue nested under another, tracking one part of its request."
+unit-000055,technical-statement,An issue linked to a parent issue as its sub-issue.
+unit-000055,governed-by,unit-000001
+unit-000055,permission,unit-000049
+unit-000055,name-evidence,unit-000077: Sub-issue is the host's term.
+unit-000055,dependency,unit-000054
+unit-000055,member-of,unit-000111
 unit-000056,unit-of-governance-type,definition
-unit-000056,domain,unit-000001
-unit-000056,dependency,unit-000004
-unit-000056,governance-collection,unit-000052
-unit-000056,variable-assessment,labels-2009: Keep unit-visibility-attribute as the preferred label for the declaration that identifies the audience. Use visibility as its short label.
-unit-000056,ubiquitous-language,unit-visibility-attribute
-unit-000056,ubiquitous-language-alternate,visibility
-unit-000056,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000056,visibility,public
-unit-000001,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000001,visibility,public
-unit-000002,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000002,visibility,public
-unit-000003,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000003,visibility,public
-unit-000004,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000004,visibility,public
-unit-000005,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000005,visibility,public
-unit-000006,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000006,visibility,public
-unit-000007,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000007,visibility,public
-unit-000008,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000008,visibility,public
-unit-000009,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000009,visibility,public
-unit-000010,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000010,visibility,public
-unit-000011,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000011,visibility,public
-unit-000012,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000012,visibility,public
-unit-000013,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000013,visibility,public
-unit-000014,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000014,visibility,public
-unit-000015,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000015,visibility,public
-unit-000016,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000016,visibility,public
-unit-000017,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000017,visibility,public
-unit-000018,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000018,visibility,public
-unit-000019,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000019,visibility,public
-unit-000020,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000020,visibility,public
-unit-000021,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000021,visibility,public
-unit-000022,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000022,visibility,public
-unit-000023,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000023,visibility,public
-unit-000024,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000024,visibility,public
-unit-000025,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000025,visibility,public
-unit-000026,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000026,visibility,public
-unit-000027,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000027,visibility,public
-unit-000028,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000028,visibility,public
-unit-000029,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000029,visibility,public
-unit-000030,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000030,visibility,public
-unit-000031,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000031,visibility,public
-unit-000032,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000032,visibility,public
-unit-000033,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000033,visibility,public
-unit-000034,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000034,visibility,public
-unit-000035,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000035,visibility,public
-unit-000036,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000036,visibility,public
-unit-000054,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000054,visibility,public
-unit-000037,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000037,visibility,public
-unit-000038,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000038,visibility,public
-unit-000039,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000039,visibility,public
-unit-000040,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000040,visibility,public
-unit-000041,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000041,visibility,public
-unit-000042,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000042,visibility,public
-unit-000043,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000043,visibility,public
-unit-000044,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000044,visibility,public
-unit-000045,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000045,visibility,public
-unit-000046,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000046,visibility,public
-unit-000047,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000047,visibility,public
-unit-000048,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000048,visibility,public
-unit-000049,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000049,visibility,public
-unit-000050,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000050,visibility,public
-unit-000053,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000053,visibility,public
-unit-000051,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000051,visibility,public
-unit-000052,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000052,visibility,public
-unit-000057,variable,require-unit-permission-and-visibility
-unit-000057,unit-of-governance-type,rule
-unit-000057,domain,unit-000001
-unit-000057,dependency,unit-000055
+unit-000056,value,A proposed set of commits presented for review before joining the main branch.
+unit-000056,technical-statement,A pull request on the repository host whose base is the main branch.
+unit-000056,governed-by,unit-000001
+unit-000056,permission,unit-000049
+unit-000056,name-evidence,unit-000077: Pull request is the host's term.
+unit-000056,dependency,unit-000051
+unit-000056,member-of,unit-000111
+unit-000057,unit-of-governance-type,definition
+unit-000057,value,"A set of candidate commits on one branch, decided commit by commit and merged once."
+unit-000057,technical-statement,One pull request whose commits each receive one decision; it merges by one merge commit.
+unit-000057,governed-by,unit-000001
+unit-000057,permission,unit-000049
+unit-000057,name-evidence,unit-000069: Appropriateness: review round is the plain term for one cycle of review.
+unit-000057,dependency,unit-000051
 unit-000057,dependency,unit-000056
-unit-000057,dependency,unit-000036
-unit-000057,rule-execution,unit-000036
-unit-000057,applies-to,all-records
-unit-000057,compliance-check,"Check every U-G in the exact candidate for an explicit permission value naming each permitted action and its identity or role, and an explicit visibility value naming the audience. Flag missing or ambiguous values and hold landing until the exact values are reviewed. Confirm that the audience and read permission agree."
-unit-000057,governance-collection,unit-000052
-unit-000057,variable-assessment,labels-2009: Keep require-unit-permission-and-visibility as the preferred label. It reuses the ratified short labels permission and visibility and names the requirement plainly. The vocabulary reference supports label choice. The repository defines the requirement.
-unit-000057,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000057,visibility,public
-unit-000054,why,Extra tracked files can create competing locations for authoritative governance content.
-unit-000037,why,Several independent declarations in one record cannot be reviewed or changed separately.
-unit-000038,why,Reused or changing identifiers can redirect historical references to the wrong declaration.
-unit-000039,why,Inconsistent variable spelling makes declarations harder to find and compare.
-unit-000040,why,An undeclared or ambiguous type makes it unclear which requirements apply to a unit.
-unit-000041,why,"Without a domain classification, readers cannot tell where a unit applies."
-unit-000042,why,A rule without a single executable assessment route and scope cannot be applied consistently.
-unit-000043,why,Incomplete rule execution can overlook affected units and leave violations unresolved.
-unit-000044,why,Unassessed names can duplicate established terms or apply the same term to different meanings.
-unit-000045,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
-unit-000046,why,Editing a ratified declaration in place makes historical references point to wording they never relied on.
-unit-000047,why,References to particular people or organisations make shared governance less reusable.
-unit-000048,why,Personal attribution obscures whether a statement is the repository's position.
-unit-000049,why,A different revision can land from the one the human reviewer authorised.
-unit-000050,why,Multiple authoritative declarations for one position can give conflicting direction.
-unit-000057,why,Missing access attributes leave readers uncertain about who can see a unit or act on it.
-unit-000058,variable,repository-management
+unit-000057,member-of,unit-000111
+unit-000057,alternative-term,batch
 unit-000058,unit-of-governance-type,definition
-unit-000058,domain,unit-000001
-unit-000058,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000058,visibility,public
-unit-000058,dependency,unit-000008
-unit-000058,dependency,unit-000009
-unit-000058,record-category,governance-collection
-unit-000058,variable-assessment,labels-2009: Keep repository-management as the preferred label for this collection of rules and processes.
-unit-000059,variable,why
+unit-000058,value,"The merge that first adds the foundation file to a repository's main branch, establishing all its records together."
+unit-000058,technical-statement,Defined by FOUNDATION.md section 8; its checks are set by rule `founding-merge-checks`.
+unit-000058,governed-by,unit-000001
+unit-000058,permission,unit-000049
+unit-000058,name-evidence,unit-000076: Merge is the manual's term; founding states that it is the first.
+unit-000058,dependency,unit-000053
+unit-000058,member-of,unit-000111
 unit-000059,unit-of-governance-type,definition
-unit-000059,domain,unit-000001
-unit-000059,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000059,visibility,public
-unit-000059,dependency,unit-000004
-unit-000059,dependency,unit-000058
-unit-000059,governance-collection,unit-000058
-unit-000059,variable-assessment,labels-2009: Keep why as the preferred short label for the problem statement attached to a rule.
-unit-000059,ubiquitous-language,why
-unit-000060,variable,require-rule-why
-unit-000060,unit-of-governance-type,rule
-unit-000060,domain,unit-000001
-unit-000060,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000060,visibility,public
-unit-000060,dependency,unit-000036
-unit-000060,dependency,unit-000040
+unit-000059,value,The main-branch commit that a change is checked and assessed against.
+unit-000059,technical-statement,"For a pull request, the tip of main; for a push to main, the previous main commit (FOUNDATION.md section 9)."
+unit-000059,governed-by,unit-000001
+unit-000059,permission,unit-000049
+unit-000059,name-evidence,unit-000069: Appropriateness: baseline is the established configuration-management term for a reference version.
+unit-000059,dependency,unit-000051
+unit-000059,member-of,unit-000111
+unit-000060,unit-of-governance-type,definition
+unit-000060,value,"A card presenting one change, its assessments and the records relying on it, on which the owner records one decision."
+unit-000060,technical-statement,"One card per change in a review round or founding merge, showing value, technical statement, assessments and dependants, taking approve, reject or defer."
+unit-000060,governed-by,unit-000001
+unit-000060,permission,unit-000049
+unit-000060,name-evidence,unit-000069: Transparency: names the card by the decision it takes.
 unit-000060,dependency,unit-000057
-unit-000060,dependency,unit-000058
-unit-000060,dependency,unit-000059
-unit-000060,governance-collection,unit-000058
-unit-000060,variable-assessment,labels-2009: Keep require-rule-why as the preferred label. It describes the obligation in the repository's vocabulary.
-unit-000060,why,"Without a rationale, reviewers cannot tell what harm the rule prevents or whether another rule already addresses it."
-unit-000060,rule-execution,unit-000036
-unit-000060,applies-to,all-records
-unit-000060,compliance-check,Find every rule in the exact candidate and require exactly one non-empty why value. Confirm that it names a problem rather than repeating the obligation.
-unit-000061,variable,record-work-in-native-issues
-unit-000061,unit-of-governance-type,rule
-unit-000061,domain,unit-000001
-unit-000061,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000061,visibility,public
-unit-000061,dependency,unit-000036
-unit-000061,dependency,unit-000057
-unit-000061,dependency,unit-000058
-unit-000061,dependency,unit-000059
-unit-000061,dependency,unit-000060
-unit-000061,governance-collection,unit-000058
-unit-000061,variable-assessment,labels-2009: Keep record-work-in-native-issues as the preferred label. It describes the obligation in the repository's vocabulary.
-unit-000061,why,"Separate agent sessions can lose a request, repeat it or give a misleading impression of when it arrived."
-unit-000061,rule-execution,unit-000036
-unit-000061,applies-to,all-records
-unit-000061,compliance-check,"Find the native issue for the request. Confirm it predates implementation, captures the request and any known original request time, and links any known duplicate to the canonical issue."
-unit-000062,variable,record-work-updates-in-native-tracking
-unit-000062,unit-of-governance-type,rule
-unit-000062,domain,unit-000001
-unit-000062,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000062,visibility,public
-unit-000062,dependency,unit-000036
-unit-000062,dependency,unit-000057
-unit-000062,dependency,unit-000058
-unit-000062,dependency,unit-000059
-unit-000062,dependency,unit-000060
-unit-000062,dependency,unit-000061
-unit-000062,governance-collection,unit-000058
-unit-000062,variable-assessment,labels-2009: Keep record-work-updates-in-native-tracking as the preferred label. It describes the obligation in the repository's vocabulary.
-unit-000062,why,"Session transcripts can leave the next agent with stale instructions, unclear dependencies or no record of who will act next."
-unit-000062,rule-execution,unit-000036
-unit-000062,applies-to,all-records
-unit-000062,compliance-check,Trace material decisions and handoffs through the native issue timeline and revision-specific discussion through the linked pull request. Confirm that distinct new requests have their own linked issue.
-unit-000063,variable,merge-repository-changes-through-linked-pull-requests
-unit-000063,unit-of-governance-type,rule
-unit-000063,domain,unit-000001
-unit-000063,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000063,visibility,public
-unit-000063,dependency,unit-000036
-unit-000063,dependency,unit-000049
-unit-000063,dependency,unit-000057
-unit-000063,dependency,unit-000058
-unit-000063,dependency,unit-000059
-unit-000063,dependency,unit-000060
-unit-000063,dependency,unit-000061
-unit-000063,governance-collection,unit-000058
-unit-000063,variable-assessment,labels-2009: Keep merge-repository-changes-through-linked-pull-requests as the preferred label. It describes the obligation in the repository's vocabulary.
-unit-000063,why,"Without a linked pull request, the reviewed change and its authorisation can become detached from the request and the commit that landed."
-unit-000063,rule-execution,unit-000036
-unit-000063,applies-to,all-records
-unit-000063,compliance-check,"Resolve the native issue link, target branch and reviewed head on the pull request. Verify the human decision and authority against that head before merge, then confirm the approved change landed on the target branch."
-unit-000064,variable,record-work-disposition-in-native-issues
-unit-000064,unit-of-governance-type,rule
-unit-000064,domain,unit-000001
-unit-000064,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000064,visibility,public
-unit-000064,dependency,unit-000036
-unit-000064,dependency,unit-000057
-unit-000064,dependency,unit-000058
-unit-000064,dependency,unit-000059
-unit-000064,dependency,unit-000060
-unit-000064,dependency,unit-000062
-unit-000064,dependency,unit-000063
-unit-000064,governance-collection,unit-000058
-unit-000064,variable-assessment,labels-2009: Keep record-work-disposition-in-native-issues as the preferred label. It describes the obligation in the repository's vocabulary.
-unit-000064,why,An agent can otherwise mistake a closed request or a partial merge for verified completion.
-unit-000064,rule-execution,unit-000036
-unit-000064,applies-to,all-records
-unit-000064,compliance-check,"For completed work, resolve the linked evidence and confirm it covers the requested outcome. For other closed work, verify the cancellation or duplicate disposition. Leave remaining work open."
-unit-000001,ubiquitous-language,governance-records
-unit-000002,ubiquitous-language,domain
-unit-000003,ubiquitous-language,unit-of-governance
-unit-000004,ubiquitous-language,unit-attribute
-unit-000005,ubiquitous-language,unit-attribute-dataset
-unit-000006,ubiquitous-language,variable
-unit-000007,ubiquitous-language,dependency
-unit-000008,ubiquitous-language,governance-collection
-unit-000009,ubiquitous-language,governance-collection-membership
-unit-000010,ubiquitous-language,unit-membership
-unit-000011,ubiquitous-language,unit-pointer
-unit-000012,ubiquitous-language,governance-series
-unit-000013,ubiquitous-language,unit-of-governance-type
-unit-000014,ubiquitous-language,rule-execution
-unit-000015,ubiquitous-language,applies-to
-unit-000016,ubiquitous-language,ratification
-unit-000017,ubiquitous-language,ubiquitous-language
-unit-000018,ubiquitous-language,ubiquitous-language-view
-unit-000019,ubiquitous-language,superseded-by
-unit-000020,ubiquitous-language,merge
-unit-000020,ubiquitous-language-alternate,branch integration
-unit-000053,ubiquitous-language,technology-risk
-unit-000051,ubiquitous-language,universal-operating-system
-unit-000065,variable,require-controlled-term-attributes
-unit-000065,unit-of-governance-type,rule
-unit-000065,domain,unit-000001
-unit-000065,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000065,visibility,public
-unit-000065,dependency,unit-000036
-unit-000065,rule-execution,unit-000036
-unit-000065,applies-to,all-records
-unit-000065,governance-collection,unit-000052
-unit-000065,variable-assessment,labels-2009: Keep require-controlled-term-attributes as the preferred label for requiring a preferred term and reviewing alternates and disambiguation on its source unit.
-unit-000065,why,"Terms can drift across declarations when reviewers cannot find the source, preferred wording or distinctions."
-unit-000065,compliance-check,"Identify source units that establish the shared meaning of a term or explicitly select its preferred wording. Check that each source records the preferred term in ubiquitous-language. Review and show any supported alternate labels and disambiguation. Treat the title of a particular collection, process, occurrence or rule as a reference label unless its declaration also establishes a shared meaning."
-unit-000066,variable,ai-user-input-hook
+unit-000060,member-of,unit-000111
+unit-000061,unit-of-governance-type,definition
+unit-000061,value,"A writing template for definitions: one sentence of at most 25 words naming a broader class, then what sets the concept apart."
+unit-000061,technical-statement,A definition value is one sentence of at most 25 words and states no obligation.
+unit-000061,governed-by,unit-000001
+unit-000061,permission,unit-000049
+unit-000061,name-evidence,unit-000069: Consistency: the standard prescribes intensional definitions.
+unit-000061,dependency,unit-000009
+unit-000061,member-of,unit-000112
+unit-000062,unit-of-governance-type,definition
+unit-000062,value,A writing template for rules: one sentence of at most 25 words in the form 'Each subject must constraint'.
+unit-000062,technical-statement,A rule value is one sentence of at most 25 words beginning 'Each' and containing 'must'.
+unit-000062,governed-by,unit-000001
+unit-000062,permission,unit-000049
+unit-000062,name-evidence,unit-000071: The guidelines prescribe this sentence form.
+unit-000062,dependency,unit-000010
+unit-000062,member-of,unit-000112
+unit-000063,unit-of-governance-type,definition
+unit-000063,value,A writing template for process steps: at most three imperative sentences of at most 20 words each.
+unit-000063,technical-statement,"A process-step value has at most three sentences, each of at most 20 words and starting with a verb."
+unit-000063,governed-by,unit-000001
+unit-000063,permission,unit-000049
+unit-000063,name-evidence,unit-000072: The specification limits instructions to short imperative sentences.
+unit-000063,dependency,unit-000011
+unit-000063,member-of,unit-000112
+unit-000064,unit-of-governance-type,definition
+unit-000064,value,A writing template for governance processes: at most 12 words naming the outcome.
+unit-000064,technical-statement,A governance-process value has at most 12 words.
+unit-000064,governed-by,unit-000001
+unit-000064,permission,unit-000049
+unit-000064,name-evidence,unit-000072: Short verb phrases follow the specification.
+unit-000064,dependency,unit-000012
+unit-000064,member-of,unit-000112
+unit-000065,unit-of-governance-type,definition
+unit-000065,value,A writing template for call activities: the word 'Run' followed by the target's name in backticks.
+unit-000065,technical-statement,A call-activity value is one sentence starting 'Run `<target variable>`'.
+unit-000065,governed-by,unit-000001
+unit-000065,permission,unit-000049
+unit-000065,name-evidence,unit-000072: An imperative verb names the action.
+unit-000065,dependency,unit-000013
+unit-000065,member-of,unit-000112
 unit-000066,unit-of-governance-type,definition
-unit-000066,domain,unit-000001
-unit-000066,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000066,visibility,public
-unit-000066,dependency,unit-000011
-unit-000066,ubiquitous-language,ai-user-input-hook
-unit-000066,variable-assessment,labels-2009: Keep ai-user-input-hook as the preferred label for this concept.
-unit-000067,variable,user-approves-for-ratification
-unit-000067,unit-of-governance-type,process-step
-unit-000067,domain,unit-000001
-unit-000067,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000067,visibility,public
-unit-000067,dependency,unit-000016
-unit-000067,variable-assessment,provenance-2013: Keep user-approves-for-ratification as the local name of the action described by this step.
-unit-000068,variable,ai-approval
+unit-000066,value,"A writing template for parameters: 'A value type naming what, set by step or actor'."
+unit-000066,technical-statement,"A parameter value matches 'A/An <value type> naming <what>, set by <step or actor>.'"
+unit-000066,governed-by,unit-000001
+unit-000066,permission,unit-000049
+unit-000066,name-evidence,"unit-000069: Transparency: states the class, then what distinguishes it."
+unit-000066,dependency,unit-000014
+unit-000066,member-of,unit-000112
+unit-000067,unit-of-governance-type,definition
+unit-000067,value,A writing template for collections: the words 'A collection of the records about' followed by the topic.
+unit-000067,technical-statement,A collection value begins 'A collection of the records about '.
+unit-000067,governed-by,unit-000001
+unit-000067,permission,unit-000049
+unit-000067,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000067,dependency,unit-000015
+unit-000067,member-of,unit-000112
 unit-000068,unit-of-governance-type,definition
-unit-000068,domain,unit-000001
-unit-000068,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000068,visibility,public
+unit-000068,value,A writing template for domains: one sentence of at most 25 words starting 'The domain covering' and naming the area of activity.
+unit-000068,technical-statement,A domain value is one sentence of at most 25 words beginning 'The domain covering '.
+unit-000068,governed-by,unit-000001
+unit-000068,permission,unit-000049
+unit-000068,name-evidence,"unit-000069: Transparency: states the class, then what distinguishes it."
 unit-000068,dependency,unit-000016
-unit-000068,governance-collection,unit-000052
-unit-000068,ubiquitous-language,ai-approval
-unit-000068,variable-assessment,labels-2009: Keep ai-approval as the preferred label for this concept.
-unit-000069,variable,user-input
-unit-000069,unit-of-governance-type,process-step
-unit-000069,domain,unit-000001
-unit-000069,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000069,visibility,public
-unit-000069,dependency,unit-000013
-unit-000069,variable-assessment,provenance-2013: Keep user-input as the local name of the action described by this step.
-unit-000070,variable,ai-input-assessment-recognition-triggers-attribute
+unit-000068,member-of,unit-000112
+unit-000069,unit-of-governance-type,definition
+unit-000069,value,"A published standard setting principles for terminology work, including forming terms and writing definitions."
+unit-000069,technical-statement,Terminology source identified as ISO 704.
+unit-000069,governed-by,unit-000001
+unit-000069,permission,unit-000049
+unit-000069,name-evidence,"unit-000069: Consistency: named by the source's own identifier, ISO 704."
+unit-000069,member-of,unit-000114
 unit-000070,unit-of-governance-type,definition
-unit-000070,domain,unit-000001
-unit-000070,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000070,visibility,public
-unit-000070,dependency,unit-000066
-unit-000070,dependency,unit-000004
-unit-000070,ubiquitous-language,ai-input-assessment-recognition-triggers-attribute
-unit-000070,variable-assessment,labels-2009: Keep ai-input-assessment-recognition-triggers-attribute as the preferred label for this concept.
-unit-000071,variable,resolve-unit-review-base
-unit-000071,unit-of-governance-type,process-step
-unit-000071,domain,unit-000001
-unit-000071,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000071,visibility,public
-unit-000071,dependency,unit-000067
-unit-000071,variable-assessment,provenance-2013: Keep resolve-unit-review-base as the local name of the action described by this step.
-unit-000072,variable,ai-input-assessment
-unit-000072,unit-of-governance-type,process-step
-unit-000072,domain,unit-000001
-unit-000072,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000072,visibility,public
-unit-000072,dependency,unit-000069
-unit-000072,variable-assessment,provenance-2013: Keep ai-input-assessment as the local name of the action described by this step.
-unit-000073,variable,prepare-exact-unit-candidate
-unit-000073,unit-of-governance-type,process-step
-unit-000073,domain,unit-000001
-unit-000073,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000073,visibility,public
-unit-000073,dependency,unit-000071
-unit-000073,variable-assessment,provenance-2013: Keep prepare-exact-unit-candidate as the local name of the action described by this step.
-unit-000074,variable,ai-input-assessment-recognition
-unit-000074,unit-of-governance-type,process-step
-unit-000074,domain,unit-000001
-unit-000074,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000074,visibility,public
-unit-000074,dependency,unit-000072
-unit-000074,dependency,unit-000070
-unit-000074,variable-assessment,provenance-2013: Keep ai-input-assessment-recognition as the local name of the action described by this step.
-unit-000075,variable,governance-process-build-recognized
-unit-000075,unit-of-governance-type,process-step
-unit-000075,domain,unit-000001
-unit-000075,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000075,visibility,public
-unit-000075,dependency,unit-000074
-unit-000075,variable-assessment,provenance-2013: Keep governance-process-build-recognized as the local name of the action described by this step.
-unit-000076,variable,assess-unit-of-governance-dependency
-unit-000076,unit-of-governance-type,process-step
-unit-000076,domain,unit-000001
-unit-000076,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000076,visibility,public
-unit-000076,dependency,unit-000073
-unit-000076,dependency,unit-000045
-unit-000076,dependency,unit-000068
-unit-000076,variable-assessment,provenance-2013: Keep assess-unit-of-governance-dependency as the local name of the action described by this step.
-unit-000077,variable,assess-unit-of-governance-rules
-unit-000077,unit-of-governance-type,process-step
-unit-000077,domain,unit-000001
-unit-000077,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000077,visibility,public
-unit-000077,dependency,unit-000076
-unit-000077,variable-assessment,provenance-2013: Keep assess-unit-of-governance-rules as the local name of the action described by this step.
-unit-000078,variable,resolve-planning-dependencies
-unit-000078,unit-of-governance-type,process-step
-unit-000078,domain,unit-000001
-unit-000078,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000078,visibility,public
-unit-000078,dependency,unit-000075
-unit-000078,dependency,unit-000045
-unit-000078,variable-assessment,provenance-2013: Keep resolve-planning-dependencies as the local name of the action described by this step.
-unit-000079,variable,assess-unit-of-governance-conflict
-unit-000079,unit-of-governance-type,process-step
-unit-000079,domain,unit-000001
-unit-000079,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000079,visibility,public
-unit-000079,dependency,unit-000077
-unit-000079,dependency,unit-000046
-unit-000079,dependency,unit-000050
-unit-000079,variable-assessment,provenance-2013: Keep assess-unit-of-governance-conflict as the local name of the action described by this step.
-unit-000080,variable,record-unit-ai-approval
-unit-000080,unit-of-governance-type,process-step
-unit-000080,domain,unit-000001
-unit-000080,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000080,visibility,public
-unit-000080,dependency,unit-000079
-unit-000080,variable-assessment,provenance-2013: Keep record-unit-ai-approval as the local name of the action described by this step.
-unit-000081,variable,ai-agent-assess-proposed-units-of-governance
-unit-000081,unit-of-governance-type,process-step
-unit-000081,domain,unit-000001
-unit-000081,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000081,visibility,public
-unit-000081,dependency,unit-000080
-unit-000081,variable-assessment,provenance-2013: Keep ai-agent-assess-proposed-units-of-governance as the local name of the action described by this step.
-unit-000013,superseded-by,unit-000083
-unit-000040,superseded-by,unit-000084
-unit-000082,variable,governance-process
-unit-000082,unit-of-governance-type,definition
-unit-000082,domain,unit-000001
-unit-000082,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000082,visibility,public
-unit-000082,dependency,unit-000011
-unit-000082,governance-collection,unit-000052
-unit-000082,ubiquitous-language,governance-process
-unit-000082,ubiquitous-language-disambiguation,This type can compose declared processes as well as steps. The earlier governance-series category remains readable while existing records are migrated.
-unit-000082,variable-assessment,provenance-2013: Keep governance-process as the preferred local name for an ordered governance workflow that can refer to steps or other governance processes.
-unit-000083,variable,unit-of-governance-type-with-governance-process
-unit-000083,unit-of-governance-type,definition
-unit-000083,domain,unit-000001
-unit-000083,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000083,visibility,public
-unit-000083,dependency,unit-000013
-unit-000083,dependency,unit-000082
-unit-000083,governance-collection,unit-000052
-unit-000083,ubiquitous-language,unit-of-governance-type
-unit-000083,variable-assessment,labels-2009: Keep unit-of-governance-type as the preferred shared term. Use unit-of-governance-type-with-governance-process as the distinct successor variable.
-unit-000084,variable,declare-unit-type-with-governance-process
+unit-000070,value,"A published standard for quality management, including processes and the activities within them."
+unit-000070,technical-statement,Terminology source identified as ISO 9001.
+unit-000070,governed-by,unit-000001
+unit-000070,permission,unit-000049
+unit-000070,name-evidence,"unit-000070: Named by the source's own identifier, ISO 9001."
+unit-000070,member-of,unit-000114
+unit-000071,unit-of-governance-type,definition
+unit-000071,value,"A published set of guidelines for writing business rules in clear, testable natural language."
+unit-000071,technical-statement,Terminology source identified as RuleSpeak.
+unit-000071,governed-by,unit-000001
+unit-000071,permission,unit-000049
+unit-000071,name-evidence,"unit-000071: Named by the source's own identifier, RuleSpeak."
+unit-000071,member-of,unit-000114
+unit-000072,unit-of-governance-type,definition
+unit-000072,value,"A published controlled-language specification for short, unambiguous technical instructions."
+unit-000072,technical-statement,Terminology source identified as ASD-STE100.
+unit-000072,governed-by,unit-000001
+unit-000072,permission,unit-000049
+unit-000072,name-evidence,"unit-000072: Named by the source's own identifier, ASD-STE100."
+unit-000072,member-of,unit-000114
+unit-000073,unit-of-governance-type,definition
+unit-000073,value,"A published specification defining requirement keywords such as MUST, SHOULD and MAY."
+unit-000073,technical-statement,Terminology source identified as RFC 2119.
+unit-000073,governed-by,unit-000001
+unit-000073,permission,unit-000049
+unit-000073,name-evidence,"unit-000073: Named by the source's own identifier, RFC 2119."
+unit-000073,member-of,unit-000114
+unit-000074,unit-of-governance-type,definition
+unit-000074,value,"A published specification for comma-separated value files, including quoting and line breaks."
+unit-000074,technical-statement,Terminology source identified as RFC 4180.
+unit-000074,governed-by,unit-000001
+unit-000074,permission,unit-000049
+unit-000074,name-evidence,"unit-000074: Named by the source's own identifier, RFC 4180."
+unit-000074,member-of,unit-000114
+unit-000075,unit-of-governance-type,definition
+unit-000075,value,"A published model for organising knowledge, defining concepts, preferred and alternative labels, and collections."
+unit-000075,technical-statement,Terminology source identified as SKOS.
+unit-000075,governed-by,unit-000001
+unit-000075,permission,unit-000049
+unit-000075,name-evidence,"unit-000075: Named by the source's own identifier, SKOS."
+unit-000075,member-of,unit-000114
+unit-000076,unit-of-governance-type,definition
+unit-000076,value,"The reference manual of the distributed version-control system, defining commits, merges and patch identities."
+unit-000076,technical-statement,Terminology source identified as the distributed version-control reference manual.
+unit-000076,governed-by,unit-000001
+unit-000076,permission,unit-000049
+unit-000076,name-evidence,"unit-000076: Named by the source's own identifier, the distributed version-control reference manual."
+unit-000076,member-of,unit-000114
+unit-000077,unit-of-governance-type,definition
+unit-000077,value,"The documentation of the repository host, defining issues, sub-issues and pull requests."
+unit-000077,technical-statement,Terminology source identified as the repository host's documentation.
+unit-000077,governed-by,unit-000001
+unit-000077,permission,unit-000049
+unit-000077,name-evidence,"unit-000077: Named by the source's own identifier, the repository host's documentation."
+unit-000077,member-of,unit-000114
+unit-000078,unit-of-governance-type,definition
+unit-000078,value,"A published standard for modelling business processes, including activities, call activities and sequence flows."
+unit-000078,technical-statement,Terminology source identified as ISO/IEC 19510.
+unit-000078,governed-by,unit-000001
+unit-000078,permission,unit-000049
+unit-000078,name-evidence,"unit-000078: Named by the source's own identifier, ISO/IEC 19510."
+unit-000078,member-of,unit-000114
+unit-000079,unit-of-governance-type,definition
+unit-000079,value,A public-domain dedication waiving copyright and related rights worldwide.
+unit-000079,technical-statement,Terminology source identified as CC0-1.0.
+unit-000079,governed-by,unit-000001
+unit-000079,permission,unit-000049
+unit-000079,name-evidence,"unit-000079: Named by the source's own identifier, CC0-1.0."
+unit-000079,member-of,unit-000114
+unit-000080,unit-of-governance-type,rule
+unit-000080,value,Each record ID must be reserved on the record's sub-issue when drafting starts.
+unit-000080,technical-statement,"When drafting starts, and before its first commit, each record MUST take the next number unused on main and on every open sub-issue, recorded on its sub-issue. IDs then follow FOUNDATION.md section 3."
+unit-000080,governed-by,unit-000001
+unit-000080,permission,unit-000049
+unit-000080,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000080,rationale,Allocating IDs only at merge renumbers later drafts and invalidates their assessments and approvals.
+unit-000080,rule-execution,unit-000116
+unit-000080,dependency,unit-000003
+unit-000080,dependency,unit-000055
+unit-000080,member-of,unit-000109
+unit-000080,scope,every-repository
+unit-000081,unit-of-governance-type,rule
+unit-000081,value,"Each commit must add, edit, retire or replace one record."
+unit-000081,technical-statement,The record_ids whose rows change in a commit MUST be one record plus rows repointing references to it; retiring a record and adding its replacement count as one change.
+unit-000081,governed-by,unit-000001
+unit-000081,permission,unit-000049
+unit-000081,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000081,rationale,"Bundled changes cannot be assessed, approved or rejected separately."
+unit-000081,rule-execution,unit-000117
+unit-000081,dependency,unit-000051
+unit-000081,member-of,unit-000109
+unit-000081,scope,every-repository
+unit-000082,unit-of-governance-type,rule
+unit-000082,value,Each change to a record that keeps its meaning must edit its rows under the same record ID.
+unit-000082,technical-statement,A change that an assessor judges to preserve the concept MUST keep the record_id; immutable values follow FOUNDATION.md section 3.
+unit-000082,governed-by,unit-000001
+unit-000082,permission,unit-000049
+unit-000082,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000082,rationale,New IDs for small changes force every reference to change and scatter one concept's history.
+unit-000082,rule-execution,unit-000118
+unit-000082,dependency,unit-000003
+unit-000082,member-of,unit-000109
+unit-000082,scope,every-repository
+unit-000083,unit-of-governance-type,rule
+unit-000083,value,Each record whose meaning changes must be retired and replaced by a new record.
+unit-000083,technical-statement,"The old record MUST get `status` retired and `replaced-by` naming the new record, in one commit that repoints references as FOUNDATION.md section 3 requires."
+unit-000083,governed-by,unit-000001
+unit-000083,permission,unit-000049
+unit-000083,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000083,rationale,Reusing an ID for a different concept misleads every reference made under the old meaning.
+unit-000083,rule-execution,unit-000119
+unit-000083,dependency,unit-000045
+unit-000083,dependency,unit-000031
+unit-000083,member-of,unit-000109
+unit-000083,scope,every-repository
 unit-000084,unit-of-governance-type,rule
-unit-000084,domain,unit-000001
-unit-000084,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000084,visibility,public
-unit-000084,dependency,unit-000040
-unit-000084,dependency,unit-000083
-unit-000084,governance-collection,unit-000052
-unit-000084,rule-execution,unit-000036
-unit-000084,applies-to,all-records
-unit-000084,why,An undeclared or ambiguous type makes it unclear which requirements apply. The existing type list cannot identify a governance process directly.
-unit-000084,compliance-check,Require exactly one permitted type on every unit and check that it matches its declaration role. Read an existing governance-series record with its ratified definition type until its process successor is ratified. Verify the successor relationship on the replaced type rule and retain the earlier declaration and dependency links.
-unit-000084,variable-assessment,tables-2005: Keep declare-unit-type-with-governance-process as the successor variable. It names the local classification rule and its added type.
-unit-000085,variable,easy-to-change
+unit-000084,value,Each edit to a record must be assessed against every active record that references it.
+unit-000084,technical-statement,Every active record holding the edited record_id in a reference attribute MUST be assessed against the edited version; the count MUST appear on the change's decision card.
+unit-000084,governed-by,unit-000001
+unit-000084,permission,unit-000049
+unit-000084,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000084,rationale,An edit can silently change the meaning of records that rely on the old wording.
+unit-000084,rule-execution,unit-000120
+unit-000084,dependency,unit-000082
+unit-000084,dependency,unit-000060
+unit-000084,member-of,unit-000109
+unit-000084,scope,catalogue
 unit-000085,unit-of-governance-type,rule
-unit-000085,domain,unit-000001
-unit-000085,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000085,visibility,public
-unit-000085,dependency,unit-000037
-unit-000085,dependency,unit-000046
-unit-000085,dependency,unit-000050
-unit-000085,governance-collection,unit-000052
-unit-000085,rule-execution,unit-000036
-unit-000085,applies-to,all-records
-unit-000085,why,Coupling independently changing decisions makes an unrelated declaration change when only one decision needs revision.
-unit-000085,compliance-check,"For each affected active unit, identify any decisions that can change independently. Trace a proposed change to one decision to the authoritative records that must change. Require separate units where the change would rewrite an unrelated decision. Use references to share decisions across units and keep local bindings with the dependant. Apply the existing supersession rule when a ratified declaration changes."
-unit-000085,variable-assessment,"labels-2009: Use Easy to Change, the principle named in The Pragmatic Programmer and the first-wave goal."
-unit-000086,variable,dont-repeat-yourself
+unit-000085,value,"Each change in a review round must receive the owner's decision, recorded against its patch identity, before the round merges."
+unit-000085,technical-statement,Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Reject and defer remove the commit before merge.
+unit-000085,governed-by,unit-000001
+unit-000085,permission,unit-000049
+unit-000085,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000085,rationale,"A round could otherwise merge changes the owner never approved, or approved in another form."
+unit-000085,rule-execution,unit-000121
+unit-000085,dependency,unit-000052
+unit-000085,dependency,unit-000057
+unit-000085,dependency,unit-000047
+unit-000085,dependency,unit-000060
+unit-000085,member-of,unit-000111
+unit-000085,scope,catalogue
 unit-000086,unit-of-governance-type,rule
-unit-000086,domain,unit-000001
-unit-000086,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000086,visibility,public
+unit-000086,value,"Each change must be assessed by two fresh agents that did not draft it: one checking compliance, one arguing for rejection."
+unit-000086,technical-statement,"Each change MUST have two recorded assessments, each naming the model and session that made it; both sessions MUST differ from the drafting session, and the model MAY be the same. Assessors MUST see only the rules active at the baseline, the change, and the records it touches or that reference them."
+unit-000086,governed-by,unit-000001
+unit-000086,permission,unit-000049
+unit-000086,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000086,rationale,"An assessor that drafted a change, or read its drafting reasoning, tends to confirm it."
+unit-000086,rule-execution,unit-000122
+unit-000086,dependency,unit-000057
 unit-000086,dependency,unit-000050
-unit-000086,dependency,unit-000046
-unit-000086,governance-collection,unit-000052
-unit-000086,rule-execution,unit-000036
-unit-000086,applies-to,all-records
-unit-000086,why,Multiple authoritative declarations for one position can give conflicting direction.
-unit-000086,compliance-check,"Check meaning against current rows. Verify each shared position, attribute or variable has one authoritative declaration. Reuse that declaration by reference or stage a supersession when changing it. Project applicable terms from their source record."
-unit-000086,variable-assessment,"labels-2009: Use Don't Repeat Yourself, the principle named in The Pragmatic Programmer and the first-wave goal. Retain the existing authoritative-declaration rule as historical lineage."
-unit-000050,superseded-by,unit-000086
-unit-000087,variable,simple-variables-and-values
+unit-000086,dependency,unit-000059
+unit-000086,member-of,unit-000111
+unit-000086,preferred-term,independent AI agent assessment
+unit-000086,scope,catalogue
 unit-000087,unit-of-governance-type,rule
-unit-000087,domain,unit-000001
-unit-000087,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000087,visibility,public
-unit-000087,dependency,unit-000037
-unit-000087,dependency,unit-000039
-unit-000087,dependency,unit-000085
-unit-000087,dependency,unit-000086
-unit-000087,governance-collection,unit-000052
-unit-000087,rule-execution,unit-000036
-unit-000087,applies-to,all-records
-unit-000087,why,Unnecessary words obscure meaning.
-unit-000087,compliance-check,Check each new unit's variable and value before `dont-repeat-yourself` and `easy-to-change`. Remove words that add no meaning.
-unit-000087,variable-assessment,labels-2009: The variable names the two fields the rule covers.
-unit-000088,variable,governance-process-occurrence
-unit-000088,unit-of-governance-type,definition
-unit-000088,domain,unit-000001
-unit-000088,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000088,visibility,public
-unit-000088,dependency,unit-000082
-unit-000088,dependency,unit-000011
-unit-000088,dependency,unit-000007
-unit-000088,variable-assessment,provenance-2013: Use occurrence for each locally ordered reference to a declared action or process.
-unit-000088,governance-collection,unit-000052
-unit-000088,ubiquitous-language,governance-process-occurrence
-unit-000089,variable,create-and-ratify-unit-of-governance-process
-unit-000089,unit-of-governance-type,governance-process
-unit-000089,domain,unit-000001
-unit-000089,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000089,visibility,public
-unit-000089,dependency,unit-000035
-unit-000089,dependency,unit-000088
-unit-000089,dependency,unit-000022
-unit-000089,dependency,unit-000024
-unit-000089,dependency,unit-000026
-unit-000089,dependency,unit-000028
-unit-000089,dependency,unit-000030
-unit-000089,dependency,unit-000032
-unit-000089,dependency,unit-000034
-unit-000089,variable-assessment,merge-manual: Retain the established outcome label and qualify the successor by its declared process type.
-unit-000089,governance-collection,unit-000052
-unit-000089,governance-process-occurrence,unit-000022
-unit-000089,governance-process-occurrence,unit-000024
-unit-000089,governance-process-occurrence,unit-000026
-unit-000089,governance-process-occurrence,unit-000028
-unit-000089,governance-process-occurrence,unit-000030
-unit-000089,governance-process-occurrence,unit-000032
-unit-000089,governance-process-occurrence,unit-000034
-unit-000035,superseded-by,unit-000089
-unit-000012,superseded-by,unit-000082
-unit-000090,variable,unit-rule-execution-process-occurrence
-unit-000090,unit-of-governance-type,process-step
-unit-000090,domain,unit-000001
-unit-000090,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000090,visibility,public
-unit-000090,dependency,unit-000036
-unit-000090,dependency,unit-000089
-unit-000090,dependency,unit-000011
-unit-000090,variable-assessment,provenance-2013: Keep occurrence for the executable reference to the successor process.
-unit-000090,governance-collection,unit-000052
-unit-000090,record-category,unit-pointer
-unit-000090,derived-from,unit-000089
-unit-000090,local-input,"Current rule record, pinned baseline and staged candidate revision"
-unit-000036,superseded-by,unit-000090
-unit-000091,variable,rule-execution-governance-process
-unit-000091,unit-of-governance-type,definition
-unit-000091,domain,unit-000001
-unit-000091,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000091,visibility,public
-unit-000091,dependency,unit-000014
-unit-000091,dependency,unit-000082
-unit-000091,dependency,unit-000011
-unit-000091,variable-assessment,provenance-2013: Retain rule-execution as the preferred attribute key and qualify the successor variable.
-unit-000091,governance-collection,unit-000052
-unit-000091,ubiquitous-language,rule-execution
-unit-000014,superseded-by,unit-000091
-unit-000092,variable,required-governance-process-rule-execution
+unit-000087,value,"Each request must have one issue before work starts, and each record drafted for it must have its own sub-issue."
+unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. Each drafted record MUST have one sub-issue, including rejected and deferred records."
+unit-000087,governed-by,unit-000001
+unit-000087,permission,unit-000049
+unit-000087,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000087,rationale,"Requests tracked only in chat sessions get lost, repeated or misdated."
+unit-000087,rule-execution,unit-000123
+unit-000087,dependency,unit-000054
+unit-000087,dependency,unit-000055
+unit-000087,member-of,unit-000111
+unit-000087,scope,every-repository
+unit-000088,unit-of-governance-type,rule
+unit-000088,value,Each change to the main branch must arrive as a merge commit from a pull request that links its issue.
+unit-000088,technical-statement,The main branch MUST change only by merge commits of pull requests that link an issue.
+unit-000088,governed-by,unit-000001
+unit-000088,permission,unit-000049
+unit-000088,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000088,rationale,Direct pushes and squashed merges detach changes from their request and lose their individual commits.
+unit-000088,rule-execution,unit-000124
+unit-000088,dependency,unit-000053
+unit-000088,dependency,unit-000056
+unit-000088,dependency,unit-000054
+unit-000088,member-of,unit-000111
+unit-000088,scope,every-repository
+unit-000089,unit-of-governance-type,rule
+unit-000089,value,Each rule must apply only to review rounds whose baseline includes its merge.
+unit-000089,technical-statement,Assessments in a review round MUST use the rules active at its baseline.
+unit-000089,governed-by,unit-000001
+unit-000089,permission,unit-000049
+unit-000089,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000089,rationale,Rules that change mid-round invalidate assessments already made.
+unit-000089,rule-execution,unit-000125
+unit-000089,dependency,unit-000057
+unit-000089,dependency,unit-000059
+unit-000089,member-of,unit-000111
+unit-000089,scope,every-repository
+unit-000090,unit-of-governance-type,rule
+unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and have an independent agent's review."
+unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags, MUST have one approve decision on every decision card, files included, and MUST have one review by an agent session that did not draft it."
+unit-000090,governed-by,unit-000001
+unit-000090,permission,unit-000049
+unit-000090,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000090,rationale,A first merge cannot follow review-round rules that do not yet exist in the repository.
+unit-000090,rule-execution,unit-000126
+unit-000090,dependency,unit-000058
+unit-000090,dependency,unit-000060
+unit-000090,member-of,unit-000111
+unit-000090,scope,every-repository
+unit-000091,unit-of-governance-type,rule
+unit-000091,value,Each review-round rule must apply only from the first review round after a repository's founding merge.
+unit-000091,technical-statement,"Rules `reserve-record-ids`, `one-change-per-commit`, `assess-dependants-on-edit`, `decide-each-change`, `independent-ai-agent-assessment`, `one-issue-per-request` MUST NOT apply to a founding merge."
+unit-000091,governed-by,unit-000001
+unit-000091,permission,unit-000049
+unit-000091,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000091,rationale,"A first merge has no earlier round, issues or assessments for those rules to rely on."
+unit-000091,rule-execution,unit-000127
+unit-000091,dependency,unit-000058
+unit-000091,dependency,unit-000080
+unit-000091,dependency,unit-000081
+unit-000091,dependency,unit-000084
+unit-000091,dependency,unit-000085
+unit-000091,dependency,unit-000086
+unit-000091,dependency,unit-000087
+unit-000091,member-of,unit-000111
+unit-000091,scope,every-repository
 unit-000092,unit-of-governance-type,rule
-unit-000092,domain,unit-000001
-unit-000092,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000092,visibility,public
-unit-000092,dependency,unit-000042
-unit-000092,dependency,unit-000091
-unit-000092,dependency,unit-000090
-unit-000092,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
-unit-000092,governance-collection,unit-000052
-unit-000092,rule-execution,unit-000036
-unit-000092,applies-to,all-records
-unit-000092,why,A rule without a single executable assessment route and scope cannot be applied consistently.
-unit-000092,compliance-check,"Require exactly one `rule-execution` and `applies-to` value and one specific `compliance-check`. For an active rule, follow `superseded-by` on the stored `unit-pointer`, resolve its `derived-from` target, and follow process `superseded-by` links to the active `governance-process`. Confirm the stored historical pointer and its original target remain readable. Reject missing targets, branching, or cycles. Require `all-records` or `dependencies-only`."
-unit-000042,superseded-by,unit-000092
-unit-000093,variable,governance-process-rule-execution-scope
+unit-000092,value,Each record value must follow the writing template for its type.
+unit-000092,technical-statement,Each `value` MUST satisfy the technical statement of the record whose variable is '<type>-template'.
+unit-000092,governed-by,unit-000001
+unit-000092,permission,unit-000049
+unit-000092,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000092,rationale,"Long values hide meaning, and vague values cannot be tested."
+unit-000092,rule-execution,unit-000128
+unit-000092,dependency,unit-000061
+unit-000092,dependency,unit-000062
+unit-000092,dependency,unit-000063
+unit-000092,dependency,unit-000064
+unit-000092,dependency,unit-000065
+unit-000092,dependency,unit-000066
+unit-000092,dependency,unit-000067
+unit-000092,dependency,unit-000068
+unit-000092,member-of,unit-000112
+unit-000092,scope,every-repository
 unit-000093,unit-of-governance-type,rule
-unit-000093,domain,unit-000001
-unit-000093,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000093,visibility,public
-unit-000093,dependency,unit-000043
-unit-000093,dependency,unit-000092
-unit-000093,dependency,unit-000090
-unit-000093,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
-unit-000093,governance-collection,unit-000052
-unit-000093,rule-execution,unit-000036
-unit-000093,applies-to,all-records
-unit-000093,why,Incomplete rule execution can overlook affected units and leave violations unresolved.
-unit-000093,compliance-check,"Resolve the `unit-pointer` in `rule-execution` as required by `required-governance-process-rule-execution`. Confirm assessment and correction cover each active dependant, including those linked to a replaced version of the rule. Apply approval, merge and verification once for the enclosing revision, preserve original declaration links and recheck scope after correction."
-unit-000043,superseded-by,unit-000093
-unit-000094,variable,valid-governance-process-dependencies
+unit-000093,value,Each record name must meet the naming conventions of the foundation.
+unit-000093,technical-statement,Each `variable` MUST satisfy FOUNDATION.md section 4. validate.py checks its mechanical parts; assessors check the rest.
+unit-000093,governed-by,unit-000001
+unit-000093,permission,unit-000049
+unit-000093,name-evidence,unit-000069: Transparency: names the constraint it states.
+unit-000093,rationale,"Names chosen loosely mislead people and agents, and they can never be corrected because names never change."
+unit-000093,rule-execution,unit-000129
+unit-000093,dependency,unit-000017
+unit-000093,dependency,unit-000023
+unit-000093,member-of,unit-000112
+unit-000093,scope,every-repository
 unit-000094,unit-of-governance-type,rule
-unit-000094,domain,unit-000001
-unit-000094,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000094,visibility,public
-unit-000094,dependency,unit-000045
-unit-000094,dependency,unit-000089
-unit-000094,dependency,unit-000092
-unit-000094,variable-assessment,tables-2005: Keep the existing local rule purpose and qualify the successor for governance processes.
-unit-000094,governance-collection,unit-000052
-unit-000094,rule-execution,unit-000036
-unit-000094,applies-to,all-records
-unit-000094,why,"Missing, forward or circular dependencies prevent a unit from being assessed in a valid order."
-unit-000094,compliance-check,"Check existence, root reachability and acyclicity for `dependency` edges. Read the `governance-process-occurrence` values of a `governance-process` in CSV row order. Require each to be a `dependency` and a `unit-pointer` to a `process-step` or `governance-process`. Resolve each target and verify that any prerequisite also listed as an occurrence precedes its dependant. Retain `series-step` order for historical queries."
-unit-000045,superseded-by,unit-000094
-unit-000095,variable,unit-attribute-tables
-unit-000095,unit-of-governance-type,definition
-unit-000095,domain,unit-000001
-unit-000095,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000095,visibility,public
-unit-000095,dependency,unit-000005
-unit-000095,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000095,governance-collection,unit-000052
-unit-000095,ubiquitous-language,unit-attribute-dataset
-unit-000005,superseded-by,unit-000095
-unit-000096,variable,unit-variable
-unit-000096,unit-of-governance-type,definition
-unit-000096,domain,unit-000001
-unit-000096,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000096,visibility,public
-unit-000096,dependency,unit-000006
-unit-000096,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000096,ubiquitous-language-alternate,slug
-unit-000096,governance-collection,unit-000052
-unit-000096,ubiquitous-language,variable
-unit-000006,superseded-by,unit-000096
-unit-000097,variable,unit-dependency
-unit-000097,unit-of-governance-type,definition
-unit-000097,domain,unit-000001
-unit-000097,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000097,visibility,public
-unit-000097,dependency,unit-000007
-unit-000097,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000097,governance-collection,unit-000052
-unit-000097,ubiquitous-language,dependency
-unit-000007,superseded-by,unit-000097
-unit-000098,variable,unit-collection-membership
-unit-000098,unit-of-governance-type,definition
-unit-000098,domain,unit-000001
-unit-000098,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000098,visibility,public
-unit-000098,dependency,unit-000009
-unit-000098,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000098,governance-collection,unit-000052
-unit-000098,ubiquitous-language,governance-collection-membership
-unit-000009,superseded-by,unit-000098
-unit-000099,variable,merge-terminology
-unit-000099,unit-of-governance-type,definition
-unit-000099,domain,unit-000001
-unit-000099,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000099,visibility,public
-unit-000099,dependency,unit-000020
-unit-000099,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000099,record-category,terminology-evidence
-unit-000099,term-candidate,merge
-unit-000099,evidence-scope,Version control operations
-unit-000099,governance-collection,unit-000052
-unit-000099,ubiquitous-language,merge
-unit-000099,ubiquitous-language-alternate,branch integration
-unit-000020,superseded-by,unit-000099
-unit-000100,variable,capture-unit-proposal
-unit-000100,unit-of-governance-type,process-step
-unit-000100,domain,unit-000001
-unit-000100,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000100,visibility,public
-unit-000100,dependency,unit-000021
-unit-000100,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000100,governance-collection,unit-000052
-unit-000021,superseded-by,unit-000100
-unit-000101,variable,stage-unit-record
-unit-000101,unit-of-governance-type,process-step
-unit-000101,domain,unit-000001
-unit-000101,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000101,visibility,public
-unit-000101,dependency,unit-000025
-unit-000101,dependency,unit-000038
-unit-000101,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000101,governance-collection,unit-000052
-unit-000025,superseded-by,unit-000101
-unit-000102,variable,technology-risk-definition
-unit-000102,unit-of-governance-type,definition
-unit-000102,domain,unit-000001
-unit-000102,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000102,visibility,public
-unit-000102,dependency,unit-000053
-unit-000102,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000102,governance-collection,unit-000052
-unit-000102,ubiquitous-language-disambiguation,"Here, technology risk concerns loss of the user’s available time."
-unit-000102,ubiquitous-language,technology-risk
-unit-000053,superseded-by,unit-000102
-unit-000103,variable,unit-permission
-unit-000103,unit-of-governance-type,definition
-unit-000103,domain,unit-000001
-unit-000103,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000103,visibility,public
-unit-000103,dependency,unit-000055
-unit-000103,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000103,governance-collection,unit-000052
-unit-000103,ubiquitous-language,unit-permission-attribute
-unit-000103,ubiquitous-language-alternate,permission
-unit-000055,superseded-by,unit-000103
-unit-000104,variable,unit-visibility
-unit-000104,unit-of-governance-type,definition
-unit-000104,domain,unit-000001
-unit-000104,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000104,visibility,public
-unit-000104,dependency,unit-000056
-unit-000104,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000104,governance-collection,unit-000052
-unit-000104,ubiquitous-language,unit-visibility-attribute
-unit-000104,ubiquitous-language-alternate,visibility
-unit-000056,superseded-by,unit-000104
-unit-000105,variable,require-unit-access-attributes
+unit-000094,value,Each record value must be understandable by any adult without technical training.
+unit-000094,technical-statement,"A `value` MUST NOT contain code, record IDs or backticks, except the target name in backticks in a call activity. Technical detail MUST go in `technical-statement`."
+unit-000094,governed-by,unit-000001
+unit-000094,permission,unit-000049
+unit-000094,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000094,rationale,Governance only works if the people it binds can read it.
+unit-000094,rule-execution,unit-000130
+unit-000094,dependency,unit-000019
+unit-000094,member-of,unit-000112
+unit-000094,scope,every-repository
+unit-000095,unit-of-governance-type,rule
+unit-000095,value,"Each technical statement must state its record exactly, in structured English with requirement keywords and exact attribute names."
+unit-000095,technical-statement,"`technical-statement` MUST use RFC 2119 keywords for requirements, MUST name attributes and types by key, and MUST NOT contradict the value."
+unit-000095,governed-by,unit-000001
+unit-000095,permission,unit-000049
+unit-000095,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000095,rationale,Plain values leave room for interpretation that agents and validators cannot resolve.
+unit-000095,rule-execution,unit-000131
+unit-000095,dependency,unit-000020
+unit-000095,member-of,unit-000112
+unit-000095,scope,every-repository
+unit-000096,unit-of-governance-type,rule
+unit-000096,value,Each decision that can change independently must have its own record.
+unit-000096,technical-statement,"For each new or edited record, parts that an assessor judges could change for different reasons or at different times MUST be separate records."
+unit-000096,governed-by,unit-000001
+unit-000096,permission,unit-000049
+unit-000096,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000096,rationale,"Bundled decisions must change together, which multiplies rework."
+unit-000096,rule-execution,unit-000132
+unit-000096,dependency,unit-000002
+unit-000096,member-of,unit-000112
+unit-000096,preferred-term,easy to change
+unit-000096,alternative-term,ETC
+unit-000096,scope,every-repository
+unit-000097,unit-of-governance-type,rule
+unit-000097,value,"Each concept, value and position must be declared once and referred to everywhere else."
+unit-000097,technical-statement,"Content restating an existing record or FOUNDATION.md section MUST be replaced by a reference: a record ID in a reference attribute, the `variable` in backticks in text, or the section number."
+unit-000097,governed-by,unit-000001
+unit-000097,permission,unit-000049
+unit-000097,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000097,rationale,Repeated declarations drift apart into competing versions.
+unit-000097,rule-execution,unit-000133
+unit-000097,dependency,unit-000003
+unit-000097,member-of,unit-000112
+unit-000097,preferred-term,don't repeat yourself
+unit-000097,alternative-term,DRY
+unit-000097,scope,every-repository
+unit-000098,unit-of-governance-type,rule
+unit-000098,value,"Each collection membership must leave unchanged who may read, approve or change a record."
+unit-000098,technical-statement,"Membership named in `member-of` MUST NOT change a record's `governed-by` or `permission`, and MUST NOT decide who approves it. A collection MUST NOT be named in `governed-by` or `permission`."
+unit-000098,governed-by,unit-000001
+unit-000098,permission,unit-000049
+unit-000098,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000098,rationale,"Collections used to grant authority create a second chain of approval beside the domains, which nothing checks."
+unit-000098,rule-execution,unit-000134
+unit-000098,dependency,unit-000015
+unit-000098,dependency,unit-000021
+unit-000098,dependency,unit-000022
+unit-000098,member-of,unit-000110
+unit-000098,scope,every-repository
+unit-000099,unit-of-governance-type,rule
+unit-000099,value,Each collection must have no other collection as a member.
+unit-000099,technical-statement,A record whose `unit-of-governance-type` is collection MUST NOT hold `member-of`.
+unit-000099,governed-by,unit-000001
+unit-000099,permission,unit-000049
+unit-000099,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000099,rationale,Collections inside collections form a second hierarchy that competes with the domains.
+unit-000099,rule-execution,unit-000135
+unit-000099,dependency,unit-000015
+unit-000099,dependency,unit-000032
+unit-000099,member-of,unit-000106
+unit-000099,scope,every-repository
+unit-000100,unit-of-governance-type,rule
+unit-000100,value,Each dependency must name an existing record without forming a cycle.
+unit-000100,technical-statement,"The graph of `dependency`, `runs`, `rule-execution`, `predecessor` and `prerequisite` edges, with each governance process linked to its call activities, MUST be acyclic and every target MUST exist."
+unit-000100,governed-by,unit-000001
+unit-000100,permission,unit-000049
+unit-000100,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000100,rationale,Circular dependencies leave declaration and execution order undefined.
+unit-000100,rule-execution,unit-000136
+unit-000100,dependency,unit-000026
+unit-000100,member-of,unit-000113
+unit-000100,scope,every-repository
+unit-000101,unit-of-governance-type,rule
+unit-000101,value,"Each tracked file must be README.md, FOUNDATION.md, LICENSE, validate.py, the validation workflow or a dataset table."
+unit-000101,technical-statement,"Tracked paths MUST be README.md, FOUNDATION.md, LICENSE, validate.py, one host workflow file running validate.py, units-of-governance.csv and units-of-governance-attributes.csv."
+unit-000101,governed-by,unit-000001
+unit-000101,permission,unit-000049
+unit-000101,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000101,rationale,Unlisted files become competing sources of governance.
+unit-000101,rule-execution,unit-000137
+unit-000101,member-of,unit-000113
+unit-000101,scope,catalogue
+unit-000102,unit-of-governance-type,rule
+unit-000102,value,Each LICENSE file in this catalogue must hold the unmodified CC0-1.0 dedication.
+unit-000102,technical-statement,LICENSE MUST equal the published CC0-1.0 legal code.
+unit-000102,governed-by,unit-000001
+unit-000102,permission,unit-000049
+unit-000102,name-evidence,unit-000079: Uses the source's own name for the waiver.
+unit-000102,rationale,"Without a stated licence, reuse defaults to all rights reserved."
+unit-000102,rule-execution,unit-000138
+unit-000102,dependency,unit-000079
+unit-000102,member-of,unit-000113
+unit-000102,scope,catalogue
+unit-000103,unit-of-governance-type,rule
+unit-000103,value,"Each value and attribute in the tables must name no specific person or organisation, except when citing a published standard."
+unit-000103,technical-statement,"Tables MUST NOT contain names of people or organisations, usernames, email addresses, handles or links. Identifiers of published standards are citations."
+unit-000103,governed-by,unit-000001
+unit-000103,permission,unit-000049
+unit-000103,name-evidence,unit-000069: Appropriateness: party is the established data term for a person or organisation.
+unit-000103,rationale,Names of particular people or organisations make shared governance less reusable and expose private details.
+unit-000103,rule-execution,unit-000139
+unit-000103,dependency,unit-000019
+unit-000103,dependency,unit-000004
+unit-000103,member-of,unit-000113
+unit-000103,scope,catalogue
+unit-000104,unit-of-governance-type,rule
+unit-000104,value,Each statement in README.md about the dataset must match the active records it describes.
+unit-000104,technical-statement,"Every README statement naming a rule, record, file or count MUST match the active records at the same revision."
+unit-000104,governed-by,unit-000001
+unit-000104,permission,unit-000049
+unit-000104,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000104,rationale,A stale README misleads readers and agents before they reach the tables.
+unit-000104,rule-execution,unit-000140
+unit-000104,dependency,unit-000002
+unit-000104,member-of,unit-000113
+unit-000104,scope,catalogue
 unit-000105,unit-of-governance-type,rule
-unit-000105,domain,unit-000001
-unit-000105,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000105,visibility,public
-unit-000105,dependency,unit-000057
-unit-000105,dependency,unit-000103
-unit-000105,dependency,unit-000104
-unit-000105,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000105,rule-execution,unit-000036
-unit-000105,applies-to,all-records
-unit-000105,compliance-check,"Check every U-G in the exact candidate for an explicit permission value naming each permitted action and its identity or role, and an explicit visibility value naming the audience. Flag missing or ambiguous values and hold landing until the exact values are reviewed. Confirm that the audience and read permission agree."
-unit-000105,governance-collection,unit-000052
-unit-000105,why,Missing access attributes leave readers uncertain about who can see a unit or act on it.
-unit-000057,superseded-by,unit-000105
-unit-000106,variable,require-rule-rationale
-unit-000106,unit-of-governance-type,rule
-unit-000106,domain,unit-000001
-unit-000106,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000106,visibility,public
-unit-000106,dependency,unit-000060
-unit-000106,dependency,unit-000105
-unit-000106,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000106,governance-collection,unit-000058
-unit-000106,why,"Without a rationale, reviewers cannot tell what harm the rule prevents or whether another rule already addresses it."
-unit-000106,rule-execution,unit-000036
-unit-000106,applies-to,all-records
-unit-000106,compliance-check,Find every rule in the exact candidate and require exactly one non-empty why value. Confirm that it names a problem rather than repeating the obligation.
-unit-000060,superseded-by,unit-000106
-unit-000107,variable,track-requests-in-issues
-unit-000107,unit-of-governance-type,rule
-unit-000107,domain,unit-000001
-unit-000107,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000107,visibility,public
-unit-000107,dependency,unit-000061
-unit-000107,dependency,unit-000105
-unit-000107,dependency,unit-000106
-unit-000107,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000107,governance-collection,unit-000058
-unit-000107,why,"Separate agent sessions can lose a request, repeat it or give a misleading impression of when it arrived."
-unit-000107,rule-execution,unit-000036
-unit-000107,applies-to,all-records
-unit-000107,compliance-check,"Find the native issue for the request. Confirm it predates implementation, captures the request and any known original request time, and links any known duplicate to the canonical issue."
-unit-000061,superseded-by,unit-000107
-unit-000108,variable,record-issue-and-pr-updates
-unit-000108,unit-of-governance-type,rule
-unit-000108,domain,unit-000001
-unit-000108,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000108,visibility,public
-unit-000108,dependency,unit-000062
-unit-000108,dependency,unit-000105
-unit-000108,dependency,unit-000106
-unit-000108,dependency,unit-000107
-unit-000108,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000108,governance-collection,unit-000058
-unit-000108,why,"Session transcripts can leave the next agent with stale instructions, unclear dependencies or no record of who will act next."
-unit-000108,rule-execution,unit-000036
-unit-000108,applies-to,all-records
-unit-000108,compliance-check,Trace material decisions and handoffs through the native issue timeline and revision-specific discussion through the linked pull request. Confirm that distinct new requests have their own linked issue.
-unit-000062,superseded-by,unit-000108
-unit-000109,variable,merge-through-linked-pr
-unit-000109,unit-of-governance-type,rule
-unit-000109,domain,unit-000001
-unit-000109,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000109,visibility,public
-unit-000109,dependency,unit-000063
-unit-000109,dependency,unit-000105
-unit-000109,dependency,unit-000106
-unit-000109,dependency,unit-000107
-unit-000109,dependency,unit-000049
-unit-000109,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000109,governance-collection,unit-000058
-unit-000109,why,"Without a linked pull request, the reviewed change and its authorisation can become detached from the request and the commit that landed."
-unit-000109,rule-execution,unit-000036
-unit-000109,applies-to,all-records
-unit-000109,compliance-check,"Resolve the native issue link, target branch and reviewed head on the pull request. Verify the human decision and authority against that head before merge, then confirm the approved change landed on the target branch."
-unit-000063,superseded-by,unit-000109
-unit-000110,variable,close-native-issues
-unit-000110,unit-of-governance-type,rule
-unit-000110,domain,unit-000001
-unit-000110,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000110,visibility,public
-unit-000110,dependency,unit-000064
-unit-000110,dependency,unit-000105
-unit-000110,dependency,unit-000106
-unit-000110,dependency,unit-000108
-unit-000110,dependency,unit-000109
-unit-000110,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000110,governance-collection,unit-000058
-unit-000110,why,An agent can otherwise mistake a closed request or a partial merge for verified completion.
-unit-000110,rule-execution,unit-000036
-unit-000110,applies-to,all-records
-unit-000110,compliance-check,"For completed work, resolve the linked evidence and confirm it covers the requested outcome. For other closed work, verify the cancellation or duplicate disposition. Leave remaining work open."
-unit-000064,superseded-by,unit-000110
-unit-000111,variable,declare-controlled-terms
-unit-000111,unit-of-governance-type,rule
-unit-000111,domain,unit-000001
-unit-000111,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000111,visibility,public
-unit-000111,dependency,unit-000065
-unit-000111,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000111,rule-execution,unit-000036
-unit-000111,applies-to,all-records
-unit-000111,governance-collection,unit-000052
-unit-000111,why,"Terms can drift across declarations when reviewers cannot find the source, preferred wording or distinctions."
-unit-000111,compliance-check,"Identify source units that establish the shared meaning of a term or explicitly select its preferred wording. Check that each source records the preferred term in ubiquitous-language. Review and show any supported alternate labels and disambiguation. Treat the title of a particular collection, process, occurrence or rule as a reference label unless its declaration also establishes a shared meaning."
-unit-000065,superseded-by,unit-000111
-unit-000112,variable,approve-ratification-start
-unit-000112,unit-of-governance-type,process-step
-unit-000112,domain,unit-000001
-unit-000112,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000112,visibility,public
-unit-000112,dependency,unit-000067
-unit-000112,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000067,superseded-by,unit-000112
-unit-000113,variable,candidate-ai-approval
-unit-000113,unit-of-governance-type,definition
-unit-000113,domain,unit-000001
-unit-000113,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000113,visibility,public
-unit-000113,dependency,unit-000068
-unit-000113,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000113,governance-collection,unit-000052
-unit-000113,ubiquitous-language,ai-approval
-unit-000068,superseded-by,unit-000113
-unit-000114,variable,hook-trigger-phrases
-unit-000114,unit-of-governance-type,definition
-unit-000114,domain,unit-000001
-unit-000114,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000114,visibility,public
-unit-000114,dependency,unit-000070
-unit-000114,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000114,ubiquitous-language,hook-trigger-phrases
-unit-000114,ubiquitous-language-alternate,ai-input-assessment-recognition-triggers-attribute
-unit-000070,superseded-by,unit-000114
-unit-000115,variable,prepare-unit-for-review
-unit-000115,unit-of-governance-type,process-step
-unit-000115,domain,unit-000001
-unit-000115,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000115,visibility,public
-unit-000115,dependency,unit-000073
-unit-000115,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000073,superseded-by,unit-000115
-unit-000116,variable,route-process-design-request
-unit-000116,unit-of-governance-type,process-step
-unit-000116,domain,unit-000001
-unit-000116,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000116,visibility,public
-unit-000116,dependency,unit-000075
-unit-000116,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000075,superseded-by,unit-000116
-unit-000117,variable,verify-unit-prerequisites
-unit-000117,unit-of-governance-type,process-step
-unit-000117,domain,unit-000001
-unit-000117,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000117,visibility,public
-unit-000117,dependency,unit-000076
-unit-000117,dependency,unit-000115
-unit-000117,dependency,unit-000113
-unit-000117,dependency,unit-000094
-unit-000117,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000076,superseded-by,unit-000117
-unit-000118,variable,unit-type-definition
-unit-000118,unit-of-governance-type,definition
-unit-000118,domain,unit-000001
-unit-000118,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000118,visibility,public
-unit-000118,dependency,unit-000083
-unit-000118,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000118,governance-collection,unit-000052
-unit-000118,ubiquitous-language,unit-of-governance-type
-unit-000083,superseded-by,unit-000118
-unit-000119,variable,allowed-unit-types
-unit-000119,unit-of-governance-type,rule
-unit-000119,domain,unit-000001
-unit-000119,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000119,visibility,public
-unit-000119,dependency,unit-000084
-unit-000119,dependency,unit-000118
-unit-000119,variable-assessment,labels-2009: Use a short slug for this declaration; keep its meaning.
-unit-000119,governance-collection,unit-000052
-unit-000119,rule-execution,unit-000036
-unit-000119,applies-to,all-records
-unit-000119,why,An undeclared or ambiguous type makes it unclear which requirements apply. The existing type list cannot identify a governance process directly.
-unit-000119,compliance-check,Require exactly one permitted type on every unit and check that it matches its declaration role. Read an existing governance-series record with its ratified definition type until its process successor is ratified. Verify the successor relationship on the replaced type rule and retain the earlier declaration and dependency links.
-unit-000084,superseded-by,unit-000119
-unit-000120,variable,session-working-directory
-unit-000120,unit-of-governance-type,definition
-unit-000120,domain,unit-000001
-unit-000120,permission,Read: anyone. Approve: designated reviewer. Write: authorised writer.
-unit-000120,visibility,public
-unit-000120,dependency,unit-000001
-unit-000120,variable-assessment,labels-2009: Name the shared directory in one phrase.
-unit-000120,ubiquitous-language,session-working-directory
+unit-000105,value,"Each record's attribute rows must sit together, in the same order as the records table."
+unit-000105,technical-statement,"Attribute rows MUST be grouped by record_id, and the groups MUST follow the records table's order."
+unit-000105,governed-by,unit-000001
+unit-000105,permission,unit-000049
+unit-000105,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000105,rationale,Scattered rows hide a record's full declaration and fragment its history.
+unit-000105,rule-execution,unit-000141
+unit-000105,dependency,unit-000004
+unit-000105,member-of,unit-000113
+unit-000105,scope,every-repository
+unit-000106,unit-of-governance-type,collection
+unit-000106,value,"A collection of the records about records, attributes and datasets."
+unit-000106,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000106,governed-by,unit-000001
+unit-000106,permission,unit-000049
+unit-000106,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000107,unit-of-governance-type,collection
+unit-000107,value,A collection of the records about the unit types.
+unit-000107,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000107,governed-by,unit-000001
+unit-000107,permission,unit-000049
+unit-000107,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000108,unit-of-governance-type,collection
+unit-000108,value,A collection of the records about the attribute keys used in the tables.
+unit-000108,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000108,governed-by,unit-000001
+unit-000108,permission,unit-000049
+unit-000108,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000109,unit-of-governance-type,collection
+unit-000109,value,"A collection of the records about identifying, editing and retiring records."
+unit-000109,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000109,governed-by,unit-000001
+unit-000109,permission,unit-000049
+unit-000109,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000110,unit-of-governance-type,collection
+unit-000110,value,"A collection of the records about roles, agents and access."
+unit-000110,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000110,governed-by,unit-000001
+unit-000110,permission,unit-000049
+unit-000110,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000111,unit-of-governance-type,collection
+unit-000111,value,A collection of the records about reviewing and approving changes.
+unit-000111,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000111,governed-by,unit-000001
+unit-000111,permission,unit-000049
+unit-000111,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000112,unit-of-governance-type,collection
+unit-000112,value,A collection of the records about how records are written and named.
+unit-000112,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000112,governed-by,unit-000001
+unit-000112,permission,unit-000049
+unit-000112,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000113,unit-of-governance-type,collection
+unit-000113,value,A collection of the records about keeping the repository consistent and safe.
+unit-000113,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000113,governed-by,unit-000001
+unit-000113,permission,unit-000049
+unit-000113,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000114,unit-of-governance-type,collection
+unit-000114,value,A collection of the records about the published sources cited for names.
+unit-000114,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000114,governed-by,unit-000001
+unit-000114,permission,unit-000049
+unit-000114,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000115,unit-of-governance-type,collection
+unit-000115,value,A collection of the records about the processes that apply each rule.
+unit-000115,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000115,governed-by,unit-000001
+unit-000115,permission,unit-000049
+unit-000115,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000116,unit-of-governance-type,governance-process
+unit-000116,value,Apply the reserve record ids rule within its scope.
+unit-000116,technical-statement,Placeholder. Applies rule `reserve-record-ids` within its scope; its steps are added in a later payload.
+unit-000116,governed-by,unit-000001
+unit-000116,permission,unit-000049
+unit-000116,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000116,member-of,unit-000115
+unit-000116,status,placeholder
+unit-000117,unit-of-governance-type,governance-process
+unit-000117,value,Apply the one change per commit rule within its scope.
+unit-000117,technical-statement,Placeholder. Applies rule `one-change-per-commit` within its scope; its steps are added in a later payload.
+unit-000117,governed-by,unit-000001
+unit-000117,permission,unit-000049
+unit-000117,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000117,member-of,unit-000115
+unit-000117,status,placeholder
+unit-000118,unit-of-governance-type,governance-process
+unit-000118,value,Apply the edit in place rule within its scope.
+unit-000118,technical-statement,Placeholder. Applies rule `edit-in-place` within its scope; its steps are added in a later payload.
+unit-000118,governed-by,unit-000001
+unit-000118,permission,unit-000049
+unit-000118,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000118,member-of,unit-000115
+unit-000118,status,placeholder
+unit-000119,unit-of-governance-type,governance-process
+unit-000119,value,Apply the retire on meaning change rule within its scope.
+unit-000119,technical-statement,Placeholder. Applies rule `retire-on-meaning-change` within its scope; its steps are added in a later payload.
+unit-000119,governed-by,unit-000001
+unit-000119,permission,unit-000049
+unit-000119,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000119,member-of,unit-000115
+unit-000119,status,placeholder
+unit-000120,unit-of-governance-type,governance-process
+unit-000120,value,Apply the assess dependants on edit rule within its scope.
+unit-000120,technical-statement,Placeholder. Applies rule `assess-dependants-on-edit` within its scope; its steps are added in a later payload.
+unit-000120,governed-by,unit-000001
+unit-000120,permission,unit-000049
+unit-000120,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000120,member-of,unit-000115
+unit-000120,status,placeholder
+unit-000121,unit-of-governance-type,governance-process
+unit-000121,value,Apply the decide each change rule within its scope.
+unit-000121,technical-statement,Placeholder. Applies rule `decide-each-change` within its scope; its steps are added in a later payload.
+unit-000121,governed-by,unit-000001
+unit-000121,permission,unit-000049
+unit-000121,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000121,member-of,unit-000115
+unit-000121,status,placeholder
+unit-000122,unit-of-governance-type,governance-process
+unit-000122,value,Apply the independent AI agent assessment rule within its scope.
+unit-000122,technical-statement,Placeholder. Applies rule `independent-ai-agent-assessment` within its scope; its steps are added in a later payload.
+unit-000122,governed-by,unit-000001
+unit-000122,permission,unit-000049
+unit-000122,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000122,member-of,unit-000115
+unit-000122,status,placeholder
+unit-000123,unit-of-governance-type,governance-process
+unit-000123,value,Apply the one issue per request rule within its scope.
+unit-000123,technical-statement,Placeholder. Applies rule `one-issue-per-request` within its scope; its steps are added in a later payload.
+unit-000123,governed-by,unit-000001
+unit-000123,permission,unit-000049
+unit-000123,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000123,member-of,unit-000115
+unit-000123,status,placeholder
+unit-000124,unit-of-governance-type,governance-process
+unit-000124,value,Apply the merge by pull request rule within its scope.
+unit-000124,technical-statement,Placeholder. Applies rule `merge-by-pull-request` within its scope; its steps are added in a later payload.
+unit-000124,governed-by,unit-000001
+unit-000124,permission,unit-000049
+unit-000124,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000124,member-of,unit-000115
+unit-000124,status,placeholder
+unit-000125,unit-of-governance-type,governance-process
+unit-000125,value,Apply the effective next round rule within its scope.
+unit-000125,technical-statement,Placeholder. Applies rule `effective-next-round` within its scope; its steps are added in a later payload.
+unit-000125,governed-by,unit-000001
+unit-000125,permission,unit-000049
+unit-000125,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000125,member-of,unit-000115
+unit-000125,status,placeholder
+unit-000126,unit-of-governance-type,governance-process
+unit-000126,value,Apply the founding merge checks rule within its scope.
+unit-000126,technical-statement,Placeholder. Applies rule `founding-merge-checks` within its scope; its steps are added in a later payload.
+unit-000126,governed-by,unit-000001
+unit-000126,permission,unit-000049
+unit-000126,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000126,member-of,unit-000115
+unit-000126,status,placeholder
+unit-000127,unit-of-governance-type,governance-process
+unit-000127,value,Apply the founding merge exemptions rule within its scope.
+unit-000127,technical-statement,Placeholder. Applies rule `founding-merge-exemptions` within its scope; its steps are added in a later payload.
+unit-000127,governed-by,unit-000001
+unit-000127,permission,unit-000049
+unit-000127,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000127,member-of,unit-000115
+unit-000127,status,placeholder
+unit-000128,unit-of-governance-type,governance-process
+unit-000128,value,Apply the follow writing templates rule within its scope.
+unit-000128,technical-statement,Placeholder. Applies rule `follow-writing-templates` within its scope; its steps are added in a later payload.
+unit-000128,governed-by,unit-000001
+unit-000128,permission,unit-000049
+unit-000128,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000128,member-of,unit-000115
+unit-000128,status,placeholder
+unit-000129,unit-of-governance-type,governance-process
+unit-000129,value,Apply the follow naming conventions rule within its scope.
+unit-000129,technical-statement,Placeholder. Applies rule `follow-naming-conventions` within its scope; its steps are added in a later payload.
+unit-000129,governed-by,unit-000001
+unit-000129,permission,unit-000049
+unit-000129,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000129,member-of,unit-000115
+unit-000129,status,placeholder
+unit-000130,unit-of-governance-type,governance-process
+unit-000130,value,Apply the plain language value rule within its scope.
+unit-000130,technical-statement,Placeholder. Applies rule `plain-language-value` within its scope; its steps are added in a later payload.
+unit-000130,governed-by,unit-000001
+unit-000130,permission,unit-000049
+unit-000130,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000130,member-of,unit-000115
+unit-000130,status,placeholder
+unit-000131,unit-of-governance-type,governance-process
+unit-000131,value,Apply the precise technical statement rule within its scope.
+unit-000131,technical-statement,Placeholder. Applies rule `precise-technical-statement` within its scope; its steps are added in a later payload.
+unit-000131,governed-by,unit-000001
+unit-000131,permission,unit-000049
+unit-000131,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000131,member-of,unit-000115
+unit-000131,status,placeholder
+unit-000132,unit-of-governance-type,governance-process
+unit-000132,value,Apply the isolate independent decisions rule within its scope.
+unit-000132,technical-statement,Placeholder. Applies rule `isolate-independent-decisions` within its scope; its steps are added in a later payload.
+unit-000132,governed-by,unit-000001
+unit-000132,permission,unit-000049
+unit-000132,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000132,member-of,unit-000115
+unit-000132,status,placeholder
+unit-000133,unit-of-governance-type,governance-process
+unit-000133,value,Apply the declare once rule within its scope.
+unit-000133,technical-statement,Placeholder. Applies rule `declare-once` within its scope; its steps are added in a later payload.
+unit-000133,governed-by,unit-000001
+unit-000133,permission,unit-000049
+unit-000133,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000133,member-of,unit-000115
+unit-000133,status,placeholder
+unit-000134,unit-of-governance-type,governance-process
+unit-000134,value,Apply the membership grants no authority rule within its scope.
+unit-000134,technical-statement,Placeholder. Applies rule `membership-grants-no-authority` within its scope; its steps are added in a later payload.
+unit-000134,governed-by,unit-000001
+unit-000134,permission,unit-000049
+unit-000134,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000134,member-of,unit-000115
+unit-000134,status,placeholder
+unit-000135,unit-of-governance-type,governance-process
+unit-000135,value,Apply the no nested collections rule within its scope.
+unit-000135,technical-statement,Placeholder. Applies rule `no-nested-collections` within its scope; its steps are added in a later payload.
+unit-000135,governed-by,unit-000001
+unit-000135,permission,unit-000049
+unit-000135,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000135,member-of,unit-000115
+unit-000135,status,placeholder
+unit-000136,unit-of-governance-type,governance-process
+unit-000136,value,Apply the acyclic dependencies rule within its scope.
+unit-000136,technical-statement,Placeholder. Applies rule `acyclic-dependencies` within its scope; its steps are added in a later payload.
+unit-000136,governed-by,unit-000001
+unit-000136,permission,unit-000049
+unit-000136,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000136,member-of,unit-000115
+unit-000136,status,placeholder
+unit-000137,unit-of-governance-type,governance-process
+unit-000137,value,Apply the file allowlist rule within its scope.
+unit-000137,technical-statement,Placeholder. Applies rule `file-allowlist` within its scope; its steps are added in a later payload.
+unit-000137,governed-by,unit-000001
+unit-000137,permission,unit-000049
+unit-000137,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000137,member-of,unit-000115
+unit-000137,status,placeholder
+unit-000138,unit-of-governance-type,governance-process
+unit-000138,value,Apply the public domain dedication rule within its scope.
+unit-000138,technical-statement,Placeholder. Applies rule `public-domain-dedication` within its scope; its steps are added in a later payload.
+unit-000138,governed-by,unit-000001
+unit-000138,permission,unit-000049
+unit-000138,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000138,member-of,unit-000115
+unit-000138,status,placeholder
+unit-000139,unit-of-governance-type,governance-process
+unit-000139,value,Apply the no party names rule within its scope.
+unit-000139,technical-statement,Placeholder. Applies rule `no-party-names` within its scope; its steps are added in a later payload.
+unit-000139,governed-by,unit-000001
+unit-000139,permission,unit-000049
+unit-000139,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000139,member-of,unit-000115
+unit-000139,status,placeholder
+unit-000140,unit-of-governance-type,governance-process
+unit-000140,value,Apply the readme matches tables rule within its scope.
+unit-000140,technical-statement,Placeholder. Applies rule `readme-matches-tables` within its scope; its steps are added in a later payload.
+unit-000140,governed-by,unit-000001
+unit-000140,permission,unit-000049
+unit-000140,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000140,member-of,unit-000115
+unit-000140,status,placeholder
+unit-000141,unit-of-governance-type,governance-process
+unit-000141,value,Apply the group rows by record rule within its scope.
+unit-000141,technical-statement,Placeholder. Applies rule `group-rows-by-record` within its scope; its steps are added in a later payload.
+unit-000141,governed-by,unit-000001
+unit-000141,permission,unit-000049
+unit-000141,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000141,member-of,unit-000115
+unit-000141,status,placeholder

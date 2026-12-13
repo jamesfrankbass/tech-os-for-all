@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+"""Check FOUNDATION.md (sections 2 to 7) and the mechanically checkable rules.
+
+Run from the root of a git checkout, with Python 3.8 or later (standard library only):
+  python3 -I validate.py [--catalogue] [--baseline COMMIT]...
+      check the governance dataset; --catalogue adds the rules whose scope is `catalogue`;
+      each --baseline adds FOUNDATION.md section 3 checks against COMMIT (no deleted record, no changed immutable value)
+  python3 -I validate.py --dataset PREFIX RECORDS ATTRIBUTES
+      check another read dataset's format against FOUNDATION.md sections 2 and 3
+Exit code 0 means every check passed; 1 means at least one failed; 2 means it could not run.
+"""
+import sys
+if sys.version_info < (3, 8):
+    print("validate.py needs Python 3.8 or later (FOUNDATION.md section 9)"); sys.exit(2)
+import csv, collections, hashlib, io, os, re, subprocess
+
+RECORDS = "units-of-governance.csv"
+ATTRS = "units-of-governance-attributes.csv"
+TYPES = ["definition", "rule", "process-step", "governance-process", "call-activity", "parameter", "collection", "domain"]
+REQUIRED_ALL = ["variable", "unit-of-governance-type", "value", "technical-statement", "governed-by", "permission", "name-evidence"]
+REQUIRED_BY_TYPE = {"rule": ["rationale", "rule-execution", "scope"], "process-step": ["status"], "governance-process": ["status"],
+                    "call-activity": ["runs", "part-of"], "parameter": ["value-type", "cardinality"]}
+REF_TARGET_TYPES = {"rule-execution": {"governance-process"}, "runs": {"process-step", "governance-process"}, "part-of": {"governance-process"},
+                    "predecessor": {"call-activity"}, "prerequisite": {"process-step"}, "member-of": {"collection"},
+                    "permission": {"definition"}, "governed-by": {"domain"}}
+GRAPH_KEYS = {"dependency", "runs", "rule-execution", "predecessor", "prerequisite"}
+HOLDER_TYPES = {"runs": {"call-activity"}, "part-of": {"call-activity"}, "predecessor": {"call-activity"}, "prerequisite": {"process-step"}}
+ALLOWED_FILES = {"README.md", "FOUNDATION.md", "LICENSE", "validate.py", RECORDS, ATTRS}
+WORKFLOW = re.compile(r"\.github/workflows/[A-Za-z0-9._-]+\.ya?ml", re.ASCII)
+LICENSE_SHA256 = "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+ID = re.compile(r"([a-z]+)-[0-9]{6}", re.ASCII)
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.ASCII)
+PERSONAL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|(?<![\w`])@[A-Za-z0-9-]{2,}|https?://", re.I)
+def personal(text):
+    """Email addresses, handles and links, checked in a window around each '@' and '://' so long values stay fast."""
+    for m in re.finditer(r"@|://", text):
+        if PERSONAL.search(text[max(0, m.start() - 64):m.end() + 64]): return True
+    return False
+ARGS = sys.argv[1:]
+CATALOGUE = "--catalogue" in ARGS
+csv.field_size_limit(2 ** 31 - 1)
+
+errors = []
+def fail(msg): errors.append(msg)
+def finish(label, n_records, n_rows):
+    for e in errors[:500]: print("FAIL", e)
+    if len(errors) > 500: print(f"FAIL ... and {len(errors) - 500} more")
+    print(f"{'FAILED' if errors else 'PASSED'}{label}: {n_records} records, {n_rows} attribute rows, {len(errors)} problems")
+    sys.exit(1 if errors else 0)
+
+def args_after(flag, n):
+    """Every occurrence of flag with its n arguments."""
+    out = []
+    for k, a in enumerate(ARGS):
+        if a == flag:
+            vals = ARGS[k + 1:k + 1 + n]
+            if len(vals) != n or any(v.startswith("--") for v in vals):
+                print(f"usage: {flag} needs {n} argument(s)"); sys.exit(2)
+            out.append(vals)
+    return out
+
+def read_text(path):
+    try:
+        with open(path, "rb") as f: data = f.read()
+    except OSError as e:
+        fail(f"{path}: cannot read ({e})"); return None
+    return decode(data, path)
+
+def decode(data, path):
+    if data.startswith(b"\xef\xbb\xbf"): fail(f"{path}: starts with a byte-order mark; FOUNDATION.md section 2 forbids it"); return None
+    try: return data.decode("utf-8")
+    except UnicodeDecodeError as e: fail(f"{path}: not UTF-8 ({e})"); return None
+
+def parse_csv(text, path, say):
+    try:
+        return list(csv.reader(io.StringIO(text, newline=""), strict=True))
+    except csv.Error as e:
+        say(f"{path}: cannot read as CSV ({e})"); return None
+
+def load_dataset(rec_text, att_text, rec_path, att_path, prefix=None, say=fail):
+    """FOUNDATION.md sections 2 and 3 (format) for any read dataset.
+    Returns (columns, records as {rid: {column: value}}, record order, attribute rows, prefix)."""
+    empty = ([], {}, [], [], prefix)
+    if rec_text is None or att_text is None: return empty
+    rows = parse_csv(rec_text, rec_path, say)
+    if not rows or not rows[0] or rows[0][0] != "record_id":
+        say(f"{rec_path}: header must start with record_id"); return empty
+    columns = rows[0][1:]
+    for c in columns:
+        if not SLUG.fullmatch(c): say(f"{rec_path}: column '{c}' must be a key name")
+    if len(set(columns)) != len(columns): say(f"{rec_path}: a column appears twice")
+    records, order = {}, []
+    for n, r in enumerate(rows[1:], 2):
+        if len(r) != len(rows[0]): say(f"{rec_path}:{n}: expected {len(rows[0])} columns, found {len(r)}"); continue
+        rid = r[0]
+        if prefix is None:
+            m = ID.fullmatch(rid); prefix = m.group(1) if m else None
+        m = ID.fullmatch(rid)
+        if not m or m.group(1) != prefix: say(f"{rec_path}:{n}: record ID '{rid}' must be '{prefix}-' followed by six digits 0-9")
+        if rid in records: say(f"{rid}: duplicate record ID"); continue
+        for c, v in zip(columns, r[1:]):
+            if v == "": say(f"{rid}: column '{c}' is empty")
+        records[rid] = dict(zip(columns, r[1:])); order.append(rid)
+    arows = parse_csv(att_text, att_path, say)
+    if not arows or arows[0] != ["record_id", "attribute", "value"]:
+        say(f"{att_path}: header must be record_id,attribute,value"); return columns, records, order, [], prefix
+    attr_rows = []
+    for n, r in enumerate(arows[1:], 2):
+        if len(r) != 3: say(f"{att_path}:{n}: expected 3 columns, found {len(r)}"); continue
+        attr_rows.append(r)
+    last, done, colset = None, set(), set(columns)
+    for rid, k, v in attr_rows:
+        if rid not in records: say(f"{rid}: attribute row for a record that does not exist")
+        if k in colset: say(f"{rid}: '{k}' is a column key, so it must not appear in the attributes table")
+        if not SLUG.fullmatch(k): say(f"{rid}: attribute '{k}' must be a key name")
+        if v == "": say(f"{rid}: '{k}' row is empty; a key with no value has no row")
+        if rid != last:
+            if rid in done: say(f"{rid}: attribute rows are not grouped together")
+            done.add(rid); last = rid
+    return columns, records, order, attr_rows, prefix
+
+def merge(columns, records, attr_rows):
+    M = collections.defaultdict(lambda: collections.defaultdict(list))
+    for rid, cols in records.items():
+        for c in columns: M[rid][c].append(cols[c])
+    for rid, k, v in attr_rows: M[rid][k].append(v)
+    return M
+
+if "--dataset" in ARGS:
+    pfx, rec_path, att_path = args_after("--dataset", 3)[0]
+    _, recs, _, rows, _ = load_dataset(read_text(rec_path), read_text(att_path), rec_path, att_path, pfx)
+    finish(f" (dataset {pfx})", len(recs), len(rows))
+
+# ---------------------------------------------------------------- section 2 and 3 (format); stop here if the format is broken
+COLUMNS, recs, order, attr_rows, PREFIX = load_dataset(read_text(RECORDS), read_text(ATTRS), RECORDS, ATTRS)
+if errors: finish(" (format)", len(order), len(attr_rows))
+ROOT = f"{PREFIX}-000001"
+A = merge(COLUMNS, recs, attr_rows)
+ids = set(order)
+
+def one(rid, k): return (A[rid][k] or [None])[0]
+var = {rid: one(rid, "variable") or "" for rid in order}
+typ = {rid: one(rid, "unit-of-governance-type") for rid in order}
+value = {rid: one(rid, "value") or "" for rid in order}
+by_var = {}
+for rid in order:
+    v = var[rid]
+    if not v: continue
+    if not SLUG.fullmatch(v): fail(f"{rid}: variable '{v}' must be lower-case ASCII words joined by hyphens")
+    if v in by_var: fail(f"{rid}: variable '{v}' already used by {by_var[v]}")
+    by_var.setdefault(v, rid)
+def status(rid): return one(rid, "status") or "active"
+active = [r for r in order if status(r) != "retired"]
+activeset = set(active)
+
+# ---------------------------------------------------------------- sections 5 and 6
+for rid in order:
+    if len(A[rid]["unit-of-governance-type"]) != 1 or typ[rid] not in TYPES:
+        fail(f"{rid}: must have exactly one type from: {', '.join(TYPES)}")
+    for k in REQUIRED_ALL + REQUIRED_BY_TYPE.get(typ[rid], []):
+        if not A[rid][k]: fail(f"{rid} {var[rid]}: missing required attribute '{k}'")
+    for k, holders in HOLDER_TYPES.items():
+        if A[rid][k] and typ[rid] not in holders: fail(f"{rid} {var[rid]}: '{k}' is allowed only on {' or '.join(sorted(holders))}")
+    if typ[rid] == "process-step" and status(rid) != "placeholder" and one(rid, "performer") != "person" and len(A[rid]["script"]) != 1:
+        fail(f"{rid} {var[rid]}: a process step performed by its script needs exactly one script")
+
+def is_keydef(d, M=None, t=None, act=None):
+    M = M or A
+    return (t or typ).get(d) == "definition" and d in (act or activeset) and bool(M[d]["value-type"])
+keydefs = {}
+for k in sorted({k for rid in list(A) for k, vals in list(A[rid].items()) if vals}):
+    d = by_var.get(k)
+    if d is None or not is_keydef(d):
+        fail(f"attribute key '{k}' has no active key definition (a definition with that variable and a value-type)"); continue
+    keydefs[k] = d
+    if len(A[d]["cardinality"]) != 1: fail(f"{d} {k}: a key definition needs exactly one 'cardinality'")
+def flag(d, k, M=None): return ((M or A)[d][k] or [None])[0] == "yes"
+
+# section 2: column keys follow from declarations alone; section 6: variable is a column key
+def column_keys(M, vmap, ordr, act):
+    return [vmap[d] for d in ordr if M[d]["value-type"] and d in act and flag(d, "immutable", M) and flag(d, "required", M)
+            and (M[d]["cardinality"] or [None])[0] == "exactly-one" and (M[d]["unit-of-governance-type"] or [None])[0] == "definition"]
+expected = column_keys(A, var, order, activeset)
+if COLUMNS != expected:
+    fail(f"records table columns must be record_id followed by the column keys {expected}, found {COLUMNS}")
+if "variable" not in COLUMNS: fail("variable must be a column key (FOUNDATION.md section 6)")
+declared_required = sorted(var[d] for d in order if is_keydef(d) and flag(d, "required"))
+if declared_required != sorted(REQUIRED_ALL):
+    fail(f"keys declaring `required` must be exactly FOUNDATION.md section 6's every-record keys {sorted(REQUIRED_ALL)}, found {declared_required}")
+
+def check_values(rid, k, vals, d):
+    vt = one(d, "value-type"); card = one(d, "cardinality"); allowed = set(A[d]["allowed-value"])
+    n = len(vals)
+    if (card == "exactly-one" and n != 1) or (card == "at-most-one" and n > 1) or (card == "one-or-more" and n < 1):
+        fail(f"{rid} {var.get(rid)}: '{k}' has {n} values; cardinality is {card}")
+    for v in vals:
+        if vt == "reference" and v not in ids: fail(f"{rid} {var.get(rid)}: '{k}' = '{v}' is not an existing record ID")
+        if vt == "slug" and not SLUG.fullmatch(v): fail(f"{rid}: '{k}' = '{v}' is not a slug")
+        if vt == "yes-no" and v not in ("yes", "no"): fail(f"{rid}: '{k}' must be yes or no")
+        if vt == "enum" and allowed and v not in allowed: fail(f"{rid} {var.get(rid)}: '{k}' = '{v}' is not an allowed value")
+for rid in order:
+    for k, vals in list(A[rid].items()):
+        if vals and k in keydefs: check_values(rid, k, vals, keydefs[k])
+REF_KEYS = {k for k, d in keydefs.items() if one(d, "value-type") == "reference"}
+
+# ---------------------------------------------------------------- section 7: domains
+if typ.get(ROOT) != "domain": fail(f"{ROOT} must be the founding domain, of type domain")
+elif one(ROOT, "governed-by") != ROOT: fail(f"{ROOT} {var.get(ROOT)}: the founding domain's governed-by must name itself")
+for rid in active:
+    if typ[rid] != "domain" or rid == ROOT: continue
+    parent = one(rid, "governed-by")
+    if parent == rid: fail(f"{rid} {var[rid]}: only the founding domain may name itself in governed-by"); continue
+    seen, d = {rid}, parent
+    while d in ids and typ.get(d) == "domain" and d != ROOT and d not in seen:
+        seen.add(d); d = one(d, "governed-by")
+    if d != ROOT: fail(f"{rid} {var[rid]}: its broader domains must lead back to the founding domain {ROOT} without a loop")
+    if parent in ids and one(rid, "permission") == one(parent, "permission"):
+        fail(f"{rid} {var[rid]}: a domain's permission must differ from its broader domain's; use a collection instead")
+
+# ---------------------------------------------------------------- section 3 against each baseline
+def git_show(ref, path):
+    try:
+        out = subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        fail(f"--baseline {ref}: cannot read {path} at that commit"); return None
+    return decode(out, f"{ref}:{path}")
+for (ref,) in args_after("--baseline", 1):
+    bt, ba = git_show(ref, RECORDS), git_show(ref, ATTRS)
+    if bt is None or ba is None: continue
+    n0 = len(errors)
+    bcols, brecs, border, brows, _ = load_dataset(bt, ba, f"{ref}:{RECORDS}", f"{ref}:{ATTRS}", say=lambda m: fail(f"--baseline {ref}: {m}"))
+    if len(errors) > n0: continue
+    B = merge(bcols, brecs, brows)
+    bvar = {r: (B[r]["variable"] or [""])[0] for r in border}
+    bact = {r for r in border if (B[r]["status"] or ["active"])[0] != "retired"}
+    for c in column_keys(B, bvar, border, bact):
+        if c not in COLUMNS: fail(f"column key '{c}' at {ref} is no longer a column key; a column key never stops being one")
+    imm = {var[d] for d in order if flag(d, "immutable")} | {bvar[d] for d in border if flag(d, "immutable", B)}
+    for r in border:
+        if r not in ids: fail(f"{r} {bvar[r]}: deleted since {ref}; records are retired, never deleted"); continue
+        for k in sorted(imm):
+            if B[r][k] and sorted(B[r][k]) != sorted(A[r][k]):
+                fail(f"{r} {bvar[r]}: immutable '{k}' changed since {ref} from {sorted(B[r][k])} to {sorted(A[r][k])}; retire the record and replace it")
+
+# ---------------------------------------------------------------- references, retirement, graph
+for rid in active:
+    for k, targets in REF_TARGET_TYPES.items():
+        for v in A[rid][k]:
+            if v in ids and typ[v] not in targets:
+                fail(f"{rid} {var[rid]}: '{k}' must point to {' or '.join(sorted(targets))}, not {typ[v]}")
+    refs = [(k, v) for k in REF_KEYS - {"replaced-by"} for v in A[rid][k]]
+    ne_src = (one(rid, "name-evidence") or "").split(": ", 1)[0]
+    if ne_src in ids: refs.append(("name-evidence", ne_src))
+    for k, v in refs:
+        if v in ids and v not in activeset: fail(f"{rid} {var[rid]}: '{k}' references retired {v} {var[v]}; repoint it")
+for rid in order:
+    rb = A[rid]["replaced-by"]
+    if rb and status(rid) != "retired": fail(f"{rid} {var[rid]}: only a retired record may have replaced-by")
+    if status(rid) == "retired" and rb and rb[0] not in activeset: fail(f"{rid}: replaced-by must name an active record")
+
+graph = {rid: [v for k in GRAPH_KEYS for v in A[rid][k] if v in ids] for rid in order}
+steps_of = collections.defaultdict(list)
+for rid in active:
+    if typ[rid] == "call-activity" and one(rid, "part-of") in ids: steps_of[one(rid, "part-of")].append(rid)
+for proc, cas in steps_of.items(): graph[proc] += cas
+color = {}
+def visit(n, stack):
+    color[n] = 1; stack.append(n)
+    for m in graph[n]:
+        if color.get(m) == 1: fail("dependency cycle: " + " -> ".join(var[x] for x in stack[stack.index(m):] + [m]))
+        elif m not in color: visit(m, stack)
+    stack.pop(); color[n] = 2
+sys.setrecursionlimit(20000)
+for n in order:
+    if n not in color: visit(n, [])
+
+# ---------------------------------------------------------------- section 5: steps of a process
+for rid in active:
+    if typ[rid] != "call-activity": continue
+    for p in A[rid]["predecessor"]:
+        if p == rid: fail(f"{rid} {var[rid]}: a call activity cannot be its own predecessor")
+        elif p in ids and one(p, "part-of") != one(rid, "part-of"):
+            fail(f"{rid} {var[rid]}: predecessor {p} {var[p]} is not part of the same governance process")
+def executed(ca, seen):
+    """Process steps a call activity runs, directly or within the process it runs."""
+    t = one(ca, "runs")
+    if t not in ids or t in seen: return set()
+    if typ[t] == "process-step": return {t}
+    out = set()
+    for c in steps_of.get(t, []): out |= executed(c, seen | {t})
+    return out
+def earlier(ca):
+    out, todo = set(), list(A[ca]["predecessor"])
+    while todo:
+        p = todo.pop()
+        if p in ids and p not in out: out.add(p); todo += A[p]["predecessor"]
+    return out
+for proc, cas in steps_of.items():
+    if not any(not A[c]["predecessor"] for c in cas):
+        fail(f"{proc} {var[proc]}: a governance process with steps needs at least one starting step (no predecessor)")
+    for c in cas:
+        step = one(c, "runs")
+        if step not in ids or typ[step] != "process-step": continue
+        done = set()
+        for e in earlier(c): done |= executed(e, {proc})
+        for pre in A[step]["prerequisite"]:
+            if pre not in done:
+                fail(f"{c} {var[c]}: in {var[proc]}, prerequisite {var.get(pre, pre)} of {var[step]} is not run by an earlier call activity")
+
+# ---------------------------------------------------------------- section 4, rule 3: name evidence
+sources = by_var.get("terminology-sources")
+for rid in order:
+    ne = one(rid, "name-evidence") or ""
+    src = ne.split(": ", 1)[0]
+    if ": " not in ne or src not in ids or sources not in A[src]["member-of"]:
+        fail(f"{rid} {var[rid]}: name-evidence must start with a terminology source's record ID and ': '")
+
+# ---------------------------------------------------------------- section 4, rules 5 to 7: mechanical naming checks
+rule_vars = {var[r] for r in order if typ[r] == "rule"}
+names = set(by_var)
+for rid in order:
+    v = var[rid]
+    if not v: continue
+    own = v
+    if v.startswith("apply-"):
+        own = v[len("apply-"):]
+        if typ[rid] != "governance-process" or own not in rule_vars: fail(f"{rid} {v}: 'apply-' names only the governance process of an existing rule")
+    elif v.endswith("-template"):
+        own = v[:-len("-template")]
+        if typ[rid] != "definition" or own not in TYPES: fail(f"{rid} {v}: '-template' names only a type's writing template")
+    if len(own.split("-")) > 4: fail(f"{rid} {v}: a name has at most four own words")
+    if v + "s" in names or v + "es" in names: fail(f"{rid} {v}: singular and plural of the same word are both names")
+
+# ---------------------------------------------------------------- rule: no-party-names (mechanical part)
+if CATALOGUE:
+    for rid in order:
+        for c in COLUMNS:
+            if personal(recs[rid][c]): fail(f"{rid}: '{c}' contains an email address, handle or link")
+    for rid, k, v in attr_rows:
+        if k != "script" and personal(v): fail(f"{rid}: '{k}' contains an email address, handle or link")
+
+# ---------------------------------------------------------------- rule: no-nested-collections
+for rid in active:
+    if typ[rid] == "collection" and A[rid]["member-of"]: fail(f"{rid} {var[rid]}: a collection must not be a member of another collection")
+
+# ---------------------------------------------------------------- rule: group-rows-by-record (order of groups)
+groups = list(dict.fromkeys(r[0] for r in attr_rows if r[0] in ids))
+pos = {r: i for i, r in enumerate(order)}
+if groups != sorted(groups, key=pos.get):
+    fail("attribute row groups are not in records-table order")
+
+# ---------------------------------------------------------------- rule: plain-language-value (mechanical part)
+for rid in active:
+    v = value[rid]
+    if re.search(r"\b[a-z]+-[0-9]{6}\b", v): fail(f"{rid} {var[rid]}: value contains a record ID")
+    ticks = re.findall(r"`[^`]*`", v)
+    if ticks and not (typ[rid] == "call-activity" and len(ticks) == 1): fail(f"{rid} {var[rid]}: only a call activity's target may be in backticks")
+
+# ---------------------------------------------------------------- rule: follow-type-template
+def sentences(t): return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z`'])", t.strip()) if s]
+for rid in active:
+    v, t, words, ss = value[rid], typ[rid], len(value[rid].split()), sentences(value[rid])
+    unquoted = re.sub(r"'[^']*'", "", v)
+    problem = None
+    if t == "definition":
+        if len(ss) != 1 or words > 25: problem = "one sentence of at most 25 words"
+        elif re.match(r"^(Each|Every)\b", unquoted) or " must " in unquoted: problem = "no obligation"
+    elif t == "rule":
+        if len(ss) != 1 or words > 25 or not v.startswith("Each ") or " must " not in v: problem = "'Each ... must ...', one sentence, at most 25 words"
+    elif t == "process-step":
+        if len(ss) > 3 or any(len(s.split()) > 20 for s in ss): problem = "at most three sentences of at most 20 words"
+    elif t == "governance-process":
+        if words > 12: problem = "at most 12 words"
+    elif t == "call-activity":
+        tv = var.get(one(rid, "runs"))
+        if len(ss) != 1 or not v.startswith(f"Run `{tv}`"): problem = f"'Run `{tv}`'"
+    elif t == "parameter":
+        if not re.match(r"^An? .+ naming .+, set by .+\.$", v): problem = "'A value type naming what, set by step or actor.'"
+    elif t == "collection":
+        if not v.startswith("A collection of the records about "): problem = "'A collection of the records about topic.'"
+    elif t == "domain":
+        if len(ss) != 1 or words > 25 or not v.startswith("The domain covering "): problem = "'The domain covering ...', one sentence, at most 25 words"
+    if problem: fail(f"{rid} {var[rid]}: value must follow the {t} template ({problem})")
+
+# ---------------------------------------------------------------- catalogue-scope rules: file-allowlist, public-domain-dedication
+if CATALOGUE:
+    try:
+        tracked = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        tracked = []
+        for d, dirs, fs in os.walk("."):
+            dirs[:] = [x for x in dirs if x != ".git"]
+            tracked += [os.path.relpath(os.path.join(d, f)).replace(os.sep, "/") for f in fs]
+    tracked = [p for p in tracked if p]
+    for p in tracked:
+        if p not in ALLOWED_FILES and not WORKFLOW.fullmatch(p): fail(f"file '{p}' is not on the allowlist")
+    for f in ALLOWED_FILES:
+        if not os.path.exists(f): fail(f"missing required file {f}")
+    workflows = [p for p in tracked if WORKFLOW.fullmatch(p)]
+    if len(workflows) != 1: fail(f"exactly one workflow file is required (found {len(workflows)})")
+    else:
+        wf = open(workflows[0], encoding="utf-8").read()
+        if "VALIDATE_FLAGS: --catalogue" not in wf or "pull_request_target" not in wf:
+            fail("the workflow must run on pull_request_target with VALIDATE_FLAGS: --catalogue")
+    if os.path.exists("LICENSE") and hashlib.sha256(open("LICENSE", "rb").read()).hexdigest() != LICENSE_SHA256:
+        fail("LICENSE is not the unmodified CC0-1.0 text")
+
+# ---------------------------------------------------------------- result
+finish(f"{' (catalogue)' if CATALOGUE else ''}" + "".join(f" (baseline {r[0]})" for r in args_after("--baseline", 1)), len(order), len(attr_rows))

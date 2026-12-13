@@ -1,121 +1,142 @@
-record_id,value
-unit-000001,"The domain covering the declaration, validation and ratification of governance records."
-unit-000002,"A defined area of activity, knowledge or responsibility in which concepts and rules apply."
-unit-000003,One independently reviewable governance declaration.
-unit-000004,A named value recorded against the stable identifier of a unit.
-unit-000005,One dataset made up of a table of unit identifiers and values and a table of attributes and values for those identifiers.
-unit-000006,"The primary human-readable name of a unit, distinct from the stable identifier used to reference its record."
-unit-000007,A directed relationship to a unit whose declaration is required first for the dependent unit to be valid.
-unit-000008,A unit whose value states criteria grouping two or more units. The same term can refer to the group.
-unit-000009,"The governance collections a unit belongs to, as declared on the unit."
-unit-000010,"The units in a governance collection, derived from the membership attributes on the member records."
-unit-000011,A unit that reuses a previously declared unit through its derived-from attribute. It may supply a local description or inputs.
-unit-000012,"A repeatable process with one outcome, made up of previously declared unit pointers in dependency order."
-unit-000013,"The role of a declaration: definition, rule or process-step. A collection defines membership criteria, a series defines a process and a pointer is a process-step occurrence."
-unit-000014,An attribute whose value identifies a unit pointer to the series for executing a rule.
-unit-000015,The scope of a rule: all-records or dependencies-only. Dependencies-only means the direct and transitive reverse dependency set in the candidate dataset.
-unit-000016,The authorised merge of the exact reviewed unit and attribute changes into the designated main branch.
-unit-000017,"A domain’s shared vocabulary. Attributes on source units record preferred wording, suitable alternates and distinctions needed to understand a term."
-unit-000018,"The view of all ubiquitous language entries on units in a selected domain, each linked to its source unit."
-unit-000019,The attribute on a replaced unit identifying the unit that replaces it. The reverse relationship is derived.
-unit-000020,"Terminology evidence for combining branch histories. The public version-control manual, merge description, describes joining development histories by incorporating changes from one branch into another. The preferred term in this domain is merge. Branch integration is a descriptive alternate."
-unit-000021,"Capture the exact candidate wording, proposed variable, type, applicable domains and affected records. Pin the current main revision and the staged diff."
-unit-000022,Use the capture-proposed-unit process step in the first-unit workflow.
-unit-000023,Compare the intended concept with the bundled domain terminology evidence. Record the match and why the preferred variable fits. Retain suitable alternate wording. Return missing or contradictory evidence for review.
-unit-000024,Use the assess-proposed-variable process step in the first-unit workflow.
-unit-000025,Stage one value per record and its attributes together. Use the next unused identifier after the greatest allocated identifier. Keep the candidate off main.
-unit-000026,Use the stage-unit-and-attributes process step in the first-unit workflow.
-unit-000027,"Resolve each rule and its execution pointer. For all-records, assess every active record. For dependencies-only, trace reverse dependency edges from the active rule and each predecessor it supersedes, through all records, then assess each active dependant once. Determine active records after candidate supersessions. Separately validate required attributes and references on all staged additions and updates."
-unit-000028,Use the select-records-for-rule-review process step in the first-unit workflow.
-unit-000029,"Run the recorded compliance check for each selected record and identify the rule, record, finding and supporting evidence. Repair failed draft records and stage successors for material changes to ratified declarations, placing superseded-by on the predecessor. Recompute scope after each change and repeat checks until findings are resolved or the revision returns for a decision."
-unit-000030,Use the evaluate-rule-and-stage-corrections process step in the first-unit workflow.
-unit-000031,Ask the authorised human to approve the exact staged revision. Recheck the revision and current main before authorised merge. A changed revision returns to review. Merge both tables together into main.
-unit-000032,Use the approve-and-merge-reviewed-revision process step in the first-unit workflow.
-unit-000033,Read the merged version on main and compare both tables to the approved changes. Record the merge revision in the approval history and remove resolved items from the planning queue.
-unit-000034,Use the verify-ratification process step in the first-unit workflow.
-unit-000035,Create and ratify a compliant unit of governance and verify it on main.
-unit-000036,"Use the creation and ratification series with the rule and the candidate change as inputs. Execute its assessment steps during validation and reserve its approval, merge and verification steps for the single enclosing change."
-unit-000054,"The tech-os-for-all repository contains exactly three tracked files, all at its root: README.md, units-of-governance.csv and units-of-governance-attributes.csv."
-unit-000037,Each unit states exactly one reviewable declaration.
-unit-000038,"Every unit has one stable, unique record identifier."
-unit-000039,Every variable is expressed as a lower-case slug.
-unit-000040,"Every unit declares exactly one type from definition, rule and process-step."
-unit-000041,Every unit has one or more declared domain values.
-unit-000042,Every rule declares exactly one rule-execution and exactly one applies-to value.
-unit-000043,A series referenced by a rule-execution pointer defines how dependent units are assessed and corrected for compliance.
-unit-000044,An artificial intelligence agent assesses the proposed variable against established terminology in its domain before ratification.
-unit-000045,"Validate that each declared dependency exists earlier in declaration order and reaches the founding domain. Derive series order from dependencies, and stop at any unresolved reference or cycle."
-unit-000046,Create a new unit when a ratified unit’s declared content changes.
-unit-000047,The published repository contains no reference to a specific person or organisation.
-unit-000048,State each repository position without declaring it to be one person’s position.
-unit-000049,Obtain human approval of the validated exact revision before merging it into main.
-unit-000050,Each position has one authoritative declaration.
-unit-000053,A technology risk is the possibility that interacting with technology leaves the user with less time.
-unit-000051,This repository provides the steps needed to reduce technology risk.
-unit-000052,"Groups units that define the core governance record model or are required to create, validate and ratify a first unit."
-unit-000055,Declares which identity or role may perform a specified action on a unit of governance
-unit-000056,Declares the audience authorised to see a unit of governance
-unit-000057,"Require explicit permission and visibility values for every U-G, including the action and role for permission and the audience for visibility. Show missing values as gaps and review the proposed values before landing."
-unit-000058,"Groups rules and processes for creating and operating repositories, tracking work, managing access and charges, and approving changes to repository history."
-unit-000059,An attribute on a rule that briefly describes the problem the rule solves.
-unit-000060,Every unit of governance of type rule carries exactly one non-empty why attribute describing the problem the rule solves.
-unit-000061,Record each distinct repository request in one canonical issue in the repository host's native issue tracker before implementation. Record the original request time when known and link duplicates to their canonical issue.
-unit-000062,"Record material scope changes, decisions, dependencies, blockers and handoffs on the canonical issue. Record revision-specific review discussion on the linked pull request. Open and link a separate issue for a distinct new request."
-unit-000063,Land each change to the main branch through the repository host's native pull request linked to its canonical issue. Record the authorised human decision on the pull request against the exact reviewed revision.
-unit-000064,"Close an issue after verifying the requested outcome and linking its evidence, or record an explicit cancellation or duplicate disposition. Keep unfinished work open."
-unit-000065,"When a unit of governance introduces a controlled term, require its ubiquitous-language attribute to name the term. Assess and show alternate labels and disambiguation where applicable."
-unit-000066,A named route that maps a recognised user input to a declared action or governance process.
-unit-000067,An explicit human trigger that authorises starting the ratification workflow for the named candidate.
-unit-000068,A temporary compliance result assigned by the AI agent to the exact revision of a proposed UG during ratification assessment.
-unit-000069,"The user provides a prompt, clarification or decision in the session."
-unit-000070,Declares the keywords or phrases that can indicate the input should be routed to a hook.
-unit-000071,"Pin the current revision on main and the collection or process under review. Start at the founding domain and walk the collection members and referenced prerequisites in dependency order, beginning with the already ratified records."
-unit-000072,"The AI agent identifies the intent, requested outcome, scope, available evidence and authority using the current session context."
-unit-000073,"Prepare one U-G at a time with its exact value, stable ID and complete attributes, including type-specific attributes, terminology evidence, scope membership and explicit dependencies where applicable."
-unit-000074,The AI agent identifies the applicable declared hook or records that no hook matches.
-unit-000075,Recognise that the user requested a governance process design and select the declared planning hook.
-unit-000076,"Resolve every direct and indirect prerequisite back to the founding domain. For each, verify the exact revision on main or its current AI approval in this candidate batch. Verify declaration order and reject missing, stale, unapproved or circular references before assessing the dependant."
-unit-000077,"Check the complete candidate against the requirements of every applicable earlier ratified rule and the contracts imposed by its prerequisite declarations. Follow each rule-execution pointer with the candidate as input. Record the requirement, evidence and result for each check. Pause the dependant until any failure is corrected and reassessed."
-unit-000078,"Identify the independently requested outcomes, resolve all required processes, collections and UGs in dependency order, and link to reusable canonical declarations."
-unit-000079,"Compare the exact candidate and its proposed attributes with existing ratified declarations and every relevant earlier candidate. Check for duplicate or contradictory positions, incompatible attributes, ownership conflicts, and changes that require supersession. Record the conflict and pause the affected dependency line until resolved."
-unit-000080,"Record temporary AI approval only after the exact candidate passes the prerequisite, rule and conflict checks. Bind the result to the candidate, the main revision, the checked rules and the prerequisite evidence. Reassess affected candidates if any of those inputs changes."
-unit-000081,"Assess every eligible U-G in the selected scope in dependency order. After each successful assessment, revisit newly eligible dependants. Continue until no further candidate can be unblocked. Verify the exact assembled batch against the live rules and publish the complete assessed candidates with their attributes and dependency chains. Record the unresolved prerequisite or failed check for each remaining candidate."
-unit-000082,A reusable ordered set of references to declared steps or other governance processes for achieving an outcome.
-unit-000083,"The declared role of a unit of governance: definition, rule, process-step or governance-process. A process-step declares an individual action. A governance-process declares an ordered workflow. A collection retains its declaration of membership criteria. A recorded pointer represents an occurrence of a referenced unit."
-unit-000084,"Every unit of governance declares exactly one type from definition, rule, process-step and governance-process."
-unit-000085,Apply Easy to Change (ETC) from The Pragmatic Programmer. Isolate decisions that change independently in separate units of governance.
-unit-000086,"Apply Don't Repeat Yourself (DRY) from The Pragmatic Programmer. Declare each shared position, attribute and variable once. Each use references its authoritative declaration."
-unit-000087,"When declaring a new unit of governance, use simple language and as few words as needed to describe it clearly."
-unit-000088,A repeatable attribute for a `unit-pointer` to a `process-step` or nested `governance-process`. Read the rows in order. Each pointer is also a `dependency`.
-unit-000089,Create and ratify a compliant unit of governance and verify it on main.
-unit-000090,Run `create-and-ratify-unit-of-governance-process` for the rule and candidate.
-unit-000091,A rule’s `unit-pointer` to its `governance-process`.
-unit-000092,Each rule has one `rule-execution` pointer to its active `governance-process` and one `applies-to` value.
-unit-000093,The `governance-process` reached through `rule-execution` governs compliance checks and corrections.
-unit-000094,Each `dependency` must be declared earlier and reach the founding domain. Read `governance-process-occurrence` in order. Reject missing references and cycles.
-unit-000095,Two tables linked by unit ID. One holds declarations and the other holds attributes.
-unit-000096,A unit’s human-readable name.
-unit-000097,A reference to a unit that must be declared before its dependant.
-unit-000098,The collections a unit declares it belongs to.
-unit-000099,Git’s merge manual describes joining development histories. Use merge as the preferred term and branch integration as an alternate.
-unit-000100,"Capture the exact wording, variable, type, domains, affected records, current `main` revision and staged diff."
-unit-000101,"Stage a unit’s value and attributes together off `main`, using `stable-unique-record-identifier`."
-unit-000102,The risk that using technology leaves the user with less time.
-unit-000103,The identity or role allowed to perform an action on a unit.
-unit-000104,The audience allowed to see a unit.
-unit-000105,"Each unit declares `permission` by action and identity or role, and `visibility` by audience."
-unit-000106,Every rule has one non-empty `why` stating the problem it solves.
-unit-000107,Open one native issue per repository request before implementation. Record its known request time and link duplicates.
-unit-000108,"Record scope changes, decisions, dependencies, blockers and handoffs in the issue. Record revision review in its PR."
-unit-000109,Land each `main` change through the PR linked to its issue. Record approval of the exact revision on that PR.
-unit-000110,"Close an issue after verifying completion and linking evidence, or record a cancellation or duplicate. Keep unfinished work open."
-unit-000111,Record the preferred term each unit introduces in `ubiquitous-language`. Show applicable alternates and distinctions.
-unit-000112,The user approves starting ratification for a named candidate.
-unit-000113,An AI agent’s temporary compliance decision for a proposed unit’s exact revision.
-unit-000114,Words or phrases that indicate a declared hook.
-unit-000115,"Prepare one exact unit, its stable ID and all required attributes."
-unit-000116,Select the declared planning hook when the user requests a governance process design.
-unit-000117,"Verify each prerequisite’s order, root path and current exact ratification or `ai-approval` before assessing the dependant."
-unit-000118,"The declared role of a unit: `definition`, `rule`, `process-step` or `governance-process`."
-unit-000119,"Each unit declares one type: `definition`, `rule`, `process-step` or `governance-process`."
-unit-000120,The shared working directory for a session.
+record_id,variable
+unit-000001,governance
+unit-000002,record
+unit-000003,record-id
+unit-000004,attribute
+unit-000005,dataset
+unit-000006,read-dataset
+unit-000007,column-key
+unit-000008,unit-of-governance
+unit-000009,definition
+unit-000010,rule
+unit-000011,process-step
+unit-000012,governance-process
+unit-000013,call-activity
+unit-000014,parameter
+unit-000015,collection
+unit-000016,domain
+unit-000017,variable
+unit-000018,unit-of-governance-type
+unit-000019,value
+unit-000020,technical-statement
+unit-000021,governed-by
+unit-000022,permission
+unit-000023,name-evidence
+unit-000024,immutable
+unit-000025,required
+unit-000026,dependency
+unit-000027,rationale
+unit-000028,scope
+unit-000029,rule-execution
+unit-000030,status
+unit-000031,replaced-by
+unit-000032,member-of
+unit-000033,preferred-term
+unit-000034,alternative-term
+unit-000035,value-type
+unit-000036,cardinality
+unit-000037,allowed-value
+unit-000038,runs
+unit-000039,part-of
+unit-000040,predecessor
+unit-000041,prerequisite
+unit-000042,script
+unit-000043,performer
+unit-000044,placeholder
+unit-000045,retired
+unit-000046,role
+unit-000047,owner
+unit-000048,authorised-writer
+unit-000049,owner-approval-policy
+unit-000050,ai-agent
+unit-000051,commit
+unit-000052,patch-identity
+unit-000053,merge-commit
+unit-000054,issue
+unit-000055,sub-issue
+unit-000056,pull-request
+unit-000057,review-round
+unit-000058,founding-merge
+unit-000059,baseline
+unit-000060,decision-card
+unit-000061,definition-template
+unit-000062,rule-template
+unit-000063,process-step-template
+unit-000064,governance-process-template
+unit-000065,call-activity-template
+unit-000066,parameter-template
+unit-000067,collection-template
+unit-000068,domain-template
+unit-000069,iso-704
+unit-000070,iso-9001
+unit-000071,rulespeak
+unit-000072,asd-ste100
+unit-000073,rfc-2119
+unit-000074,rfc-4180
+unit-000075,skos
+unit-000076,version-control-manual
+unit-000077,repository-host-documentation
+unit-000078,iso-iec-19510
+unit-000079,cc0-1-0
+unit-000080,reserve-record-ids
+unit-000081,one-change-per-commit
+unit-000082,edit-in-place
+unit-000083,retire-on-meaning-change
+unit-000084,assess-dependants-on-edit
+unit-000085,decide-each-change
+unit-000086,independent-ai-agent-assessment
+unit-000087,one-issue-per-request
+unit-000088,merge-by-pull-request
+unit-000089,effective-next-round
+unit-000090,founding-merge-checks
+unit-000091,founding-merge-exemptions
+unit-000092,follow-writing-templates
+unit-000093,follow-naming-conventions
+unit-000094,plain-language-value
+unit-000095,precise-technical-statement
+unit-000096,isolate-independent-decisions
+unit-000097,declare-once
+unit-000098,membership-grants-no-authority
+unit-000099,no-nested-collections
+unit-000100,acyclic-dependencies
+unit-000101,file-allowlist
+unit-000102,public-domain-dedication
+unit-000103,no-party-names
+unit-000104,readme-matches-tables
+unit-000105,group-rows-by-record
+unit-000106,data-model
+unit-000107,unit-types
+unit-000108,attribute-keys
+unit-000109,record-lifecycle
+unit-000110,roles-and-access
+unit-000111,approval
+unit-000112,writing
+unit-000113,integrity-and-safety
+unit-000114,terminology-sources
+unit-000115,rule-processes
+unit-000116,apply-reserve-record-ids
+unit-000117,apply-one-change-per-commit
+unit-000118,apply-edit-in-place
+unit-000119,apply-retire-on-meaning-change
+unit-000120,apply-assess-dependants-on-edit
+unit-000121,apply-decide-each-change
+unit-000122,apply-independent-ai-agent-assessment
+unit-000123,apply-one-issue-per-request
+unit-000124,apply-merge-by-pull-request
+unit-000125,apply-effective-next-round
+unit-000126,apply-founding-merge-checks
+unit-000127,apply-founding-merge-exemptions
+unit-000128,apply-follow-writing-templates
+unit-000129,apply-follow-naming-conventions
+unit-000130,apply-plain-language-value
+unit-000131,apply-precise-technical-statement
+unit-000132,apply-isolate-independent-decisions
+unit-000133,apply-declare-once
+unit-000134,apply-membership-grants-no-authority
+unit-000135,apply-no-nested-collections
+unit-000136,apply-acyclic-dependencies
+unit-000137,apply-file-allowlist
+unit-000138,apply-public-domain-dedication
+unit-000139,apply-no-party-names
+unit-000140,apply-readme-matches-tables
+unit-000141,apply-group-rows-by-record

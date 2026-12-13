@@ -1,0 +1,82 @@
+name: validate
+# Runs from main's copy of this file (pull_request_target), so a pull request cannot change the check that judges it.
+# Code from a pull request is never run, except the validate.py of an amendment by an amendment author (FOUNDATION.md section 8).
+# VALIDATE_FLAGS is --catalogue in the catalogue repository and empty in adopting repositories (FOUNDATION.md section 9).
+# Amendment authors: the repository variable AMENDMENT_AUTHORS (comma-separated logins), or the repository owner if it is unset.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  VALIDATE_FLAGS: --catalogue
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          AMENDERS: ${{ vars.AMENDMENT_AUTHORS }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request_target" ]; then
+            if ! git cat-file -e "$BASE:FOUNDATION.md" 2>/dev/null; then
+              echo "main has no FOUNDATION.md: a founding merge is checked by hand (FOUNDATION.md section 9)"; exit 1
+            fi
+            if ! git merge-base --is-ancestor "$BASE" "$HEAD"; then
+              echo "The branch does not contain the latest main. Update it from main, then push again."; exit 1
+            fi
+            changed=$(git diff --no-renames --name-only "$BASE" "$HEAD")
+            if git diff --no-renames --name-only --diff-filter=D "$BASE" "$HEAD" | grep -qx 'FOUNDATION.md'; then
+              echo "FOUNDATION.md is never deleted (FOUNDATION.md section 8)"; exit 1
+            fi
+            amendment=no
+            if echo "$changed" | grep -qx 'FOUNDATION.md'; then
+              allowed=",${AMENDERS:-$OWNER},"
+              if [[ "$allowed" != *",$AUTHOR,"* ]]; then
+                echo "Only the owner amends FOUNDATION.md; $AUTHOR is not an amendment author (FOUNDATION.md section 8)"; exit 1
+              fi
+              amendment=yes
+            elif echo "$changed" | grep -qE '^(validate\.py|\.github/.*)$'; then
+              echo "validate.py and files under .github/ change only in an amendment (FOUNDATION.md section 8):"
+              echo "$changed" | grep -E '^(validate\.py|\.github/.*)$'; exit 1
+            fi
+            trusted="$RUNNER_TEMP/main-validate.py"
+            git show "$BASE:validate.py" > "$trusted"
+            for c in $(git rev-list --reverse --topo-order "$BASE..$HEAD"); do
+              baselines="--baseline $BASE"
+              for p in $(git rev-list --parents -n 1 "$c" | cut -d' ' -f2-); do
+                if [ "$p" != "$BASE" ] && git cat-file -e "$p:FOUNDATION.md" 2>/dev/null; then baselines="$baselines --baseline $p"; fi
+              done
+              echo "::group::validate $c"
+              git checkout -q --detach "$c"
+              if [ "$amendment" = yes ]; then python3 -I validate.py $VALIDATE_FLAGS $baselines
+              else python3 -I "$trusted" $VALIDATE_FLAGS $baselines; fi
+              echo "::endgroup::"
+            done
+          else
+            baselines=""
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+              git cat-file -e "$BEFORE^{commit}" 2>/dev/null || git fetch -q --no-tags origin "$BEFORE" || true
+              if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+                echo "The previous main commit $BEFORE is not available, so section 3 cannot be checked"; exit 1
+              fi
+              if git cat-file -e "$BEFORE:FOUNDATION.md" 2>/dev/null; then baselines="--baseline $BEFORE"; fi
+            fi
+            python3 -I validate.py $VALIDATE_FLAGS $baselines
+          fi
