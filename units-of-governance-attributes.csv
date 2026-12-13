@@ -1402,3 +1402,13 @@ unit-000151,dependency,unit-000144
 unit-000151,dependency,unit-000150
 unit-000151,member-of,unit-000142
 unit-000151,preferred-term,branch protection
+unit-000152,unit-of-governance-type,definition
+unit-000152,value,"One action, decision or answer that a person gives while a governance process runs."
+unit-000152,technical-statement,"Counted per person and per occurrence. It covers every `process-step` whose `performer` is person, and every question, approval or setting change that a process asks of a person outside such a step."
+unit-000152,governed-by,unit-000001
+unit-000152,permission,unit-000049
+unit-000152,name-evidence,unit-000069: Transparency: names a step by who performs it.
+unit-000152,dependency,unit-000011
+unit-000152,dependency,unit-000012
+unit-000152,member-of,unit-000143
+unit-000152,preferred-term,human step
