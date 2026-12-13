@@ -2017,3 +2017,14 @@ unit-000181,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000181,member-of,unit-000142
 unit-000181,runs,unit-000171
 unit-000181,part-of,unit-000162
+unit-000182,unit-of-governance-type,call-activity
+unit-000182,value,Run `confirm-agent-connection`.
+unit-000182,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000182,governed-by,unit-000001
+unit-000182,permission,unit-000049
+unit-000182,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000182,member-of,unit-000142
+unit-000182,runs,unit-000172
+unit-000182,part-of,unit-000162
+unit-000182,predecessor,unit-000180
+unit-000182,predecessor,unit-000181
