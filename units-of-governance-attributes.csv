@@ -1412,3 +1412,10 @@ unit-000152,dependency,unit-000011
 unit-000152,dependency,unit-000012
 unit-000152,member-of,unit-000143
 unit-000152,preferred-term,human step
+unit-000153,unit-of-governance-type,definition
+unit-000153,value,A check or approval kept in a process to prevent a named harm.
+unit-000153,technical-statement,"A step, approval or check whose removal would allow the harm it names."
+unit-000153,governed-by,unit-000001
+unit-000153,permission,unit-000049
+unit-000153,name-evidence,unit-000069: Appropriateness: safeguard is the everyday term for a protective measure.
+unit-000153,member-of,unit-000143
