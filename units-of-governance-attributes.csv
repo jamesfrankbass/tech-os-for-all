@@ -1905,3 +1905,85 @@ case ""$out"" in
   *) echo ""ACTION: decide with your agent how to repair the main branch; check $INPUT_REQUIRED_CHECK_NAME did not pass on it (result: $out). Your agent reads the check's log and explains it first. A problem with the host account, such as billing, also causes this.""; exit 1;;
 esac
 "
+unit-000178,unit-of-governance-type,process-step
+unit-000178,value,Confirm the main branch is protected as its rule requires. Protect it if it is not.
+unit-000178,technical-statement,"Required state: rule `protect-main-branch`, read from the limits in force on the main branch, counting only active rule sets whose bypass list is empty, with merge commit as the only merge method and the check named in `required-check-name`. When that state is not met, the script MUST first read that the check passed, as rule `prove-check-before-requiring` requires, and then creates one rule set named main-branch-protection. It MUST NOT change or remove any existing rule set."
+unit-000178,governed-by,unit-000001
+unit-000178,permission,unit-000049
+unit-000178,name-evidence,unit-000072: An imperative verb names the action.
+unit-000178,dependency,unit-000151
+unit-000178,dependency,unit-000148
+unit-000178,dependency,unit-000159
+unit-000178,dependency,unit-000156
+unit-000178,member-of,unit-000142
+unit-000178,status,active
+unit-000178,prerequisite,unit-000172
+unit-000178,prerequisite,unit-000173
+unit-000178,prerequisite,unit-000177
+unit-000178,script,"set -u
+for input in INPUT_REPOSITORY_NAME INPUT_REQUIRED_CHECK_NAME; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_REQUIRED_CHECK_NAME"" in
+  *[!A-Za-z0-9\ ._/-]*) echo ""INVALID: give the required check name using letters, digits, spaces, dots, slashes, hyphens and underscores only.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+passed() { ask -X GET ""$repo/commits/main/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
+label=main-branch-protection
+manual=""ACTION: in this repository's rule settings, protect the main branch with one active rule set whose bypass list is empty. It must block deletion and forced changes, require a pull request merged by merge commit only, and require check $INPUT_REQUIRED_CHECK_NAME on an up-to-date branch.""
+ask ""$repo"" --jq '.allow_merge_commit | tostring'; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
+merges=$out
+met() {
+  ask ""$repo/rules/branches/main"" --jq ""[.[] | select(.ruleset_id as \$i | $1 | index(\$i))] | (any(.[]; .type == \""deletion\"") and any(.[]; .type == \""non_fast_forward\"") and any(.[]; .type == \""pull_request\"" and .parameters.allowed_merge_methods == [\""merge\""]) and any(.[]; .type == \""required_status_checks\"" and .parameters.strict_required_status_checks_policy == true and any(.parameters.required_status_checks[]; .context == \""$INPUT_REQUIRED_CHECK_NAME\"")))"" || refused $?
+  [ ""$out"" = ""true"" ]
+}
+refused() {
+  [ $1 -eq 5 ] && later
+  echo ""$manual Your agent could not read the rules in force ($(said)).""; exit 1
+}
+survey() {
+  closed=""[]""; unread=""[]""
+  ask ""$repo/rules/branches/main"" --jq '[.[].ruleset_id] | unique | .[]' || refused $?
+  for id in $out; do
+    ask ""$repo/rulesets/$id"" --jq 'if .enforcement != ""active"" then ""open"" elif (.bypass_actors | type) != ""array"" then ""unread"" elif (.bypass_actors | length) == 0 then ""closed"" else ""open"" end' || out=""unread""
+    [ ""$out"" = ""closed"" ] && closed=$(printf '%s' ""$closed"" | sed ""s/]$/,$id]/; s/^\[,/[/"")
+    [ ""$out"" = ""open"" ] || unread=$(printf '%s' ""$unread"" | sed ""s/]$/,$id]/; s/^\[,/[/"")
+  done
+}
+survey
+if met ""$closed""; then echo ""CONFIRMED: the main branch is protected and requires check $INPUT_REQUIRED_CHECK_NAME.""; exit 0; fi
+if met ""$unread""; then echo ""ACTION: in this repository's rule settings, make sure the bypass list of the main branch's rule set is empty. Your agent cannot read that list, so tell it when this is done.""; exit 1; fi
+passed; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository's check results. The main branch is not protected yet.""; exit 1; }
+if [ ""$out"" != ""success"" ]; then echo ""WAITING: the main branch is not protected yet. Protection waits until check $INPUT_REQUIRED_CHECK_NAME passes on the main branch.""; exit 3; fi
+if [ ""$merges"" != ""true"" ]; then echo ""ACTION: in this repository's settings, allow merge commits, and save. The main branch is not protected yet.""; exit 1; fi
+ask ""$repo/rulesets"" --jq ""[.[] | select(.name == \""$label\"")] | length"" || refused $?
+if [ ""$out"" != ""0"" ]; then echo ""$manual A rule set named $label exists but does not do this; your agent leaves it for you to correct.""; exit 1; fi
+out=$(cat <<JSON | gh api -X POST ""$repo/rulesets"" --input - 2>&1
+{""name"":""$label"",""target"":""branch"",""enforcement"":""active"",""bypass_actors"":[],
+ ""conditions"":{""ref_name"":{""include"":[""refs/heads/main""],""exclude"":[]}},
+ ""rules"":[{""type"":""deletion""},{""type"":""non_fast_forward""},
+  {""type"":""pull_request"",""parameters"":{""required_approving_review_count"":0,""dismiss_stale_reviews_on_push"":false,""require_code_owner_review"":false,""require_last_push_approval"":false,""required_review_thread_resolution"":false,""allowed_merge_methods"":[""merge""]}},
+  {""type"":""required_status_checks"",""parameters"":{""strict_required_status_checks_policy"":true,""required_status_checks"":[{""context"":""$INPUT_REQUIRED_CHECK_NAME""}]}}]}
+JSON
+)
+refusal=$(said)
+survey
+if met ""$closed""; then echo ""FIXED: the main branch is now protected and requires check $INPUT_REQUIRED_CHECK_NAME.""; exit 0; fi
+echo ""$manual Your agent could not do it ($refusal).""; exit 1
+"
