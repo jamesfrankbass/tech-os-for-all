@@ -1,0 +1,150 @@
+# Foundation
+
+This file is the base that every row in this repository's datasets must conform to. It holds only what has to exist before the first row. Everything else is a record in the tables.
+
+`validate.py` checks this file's requirements on every commit. If this file and `validate.py` disagree, this file is right and `validate.py` must be fixed.
+
+## 1. What binds whom
+
+- Every record here **binds this repository**.
+- To any other repository, every record is a **suggestion**. It binds there only once that repository **adopts** it.
+- This repository adopts its own catalogue. That is why its rules bind it.
+- Each rule's `scope` says where it binds:
+
+| Scope | Binds |
+|---|---|
+| `catalogue` | This repository only |
+| `every-repository` | This repository and every repository that adopts the rule |
+
+## 2. One read format
+
+A **read dataset** is any dataset that is read or processed, here or in an adopting repository. A repository's **governance dataset** is the read dataset of its units of governance. Every read dataset is a pair of tables:
+
+| Table | Columns |
+|---|---|
+| Records | `record_id`, then one column per column key |
+| Attributes | `record_id,attribute,value` |
+
+- A **column key** is an attribute key whose definition declares it `immutable`, `required` and of `cardinality` exactly-one. Each column key is a column of the records table, in the order its definitions appear, and appears nowhere else.
+- Every other key is held in the attributes table, one row per value. This includes `value`.
+- Where a key is stored follows from its definition alone. A key may become a column key later. A column key never stops being one.
+- A read dataset need not hold its whole source. It holds only the records selected for reading.
+- Data in any other format, such as a platform's export, is transformed into a read dataset before it is read or processed. Its original format binds no one.
+- Every cell holds a value. A key with no value has no row.
+- Both tables are UTF-8 CSV files as described in RFC 4180, with a header row and no byte-order mark.
+- A value may span several lines when it is quoted.
+- Every attribute row names a record that exists in the records table.
+- In this repository the governance dataset is `units-of-governance.csv` and `units-of-governance-attributes.csv`.
+
+## 3. Record IDs and change
+
+- A record ID is the dataset's prefix, a hyphen and six digits from 0 to 9, such as `unit-000001`.
+- Each dataset chooses one short lower-case prefix and uses it for every record. This catalogue's prefix is `unit`. An adopting repository must choose another, so its IDs never collide with the catalogue's.
+- A record ID never changes and is never reused, even after a record is retired or a draft is rejected.
+- A record is never deleted. It is retired instead, by setting its `status` to `retired`.
+- A **reference attribute** is a key whose `value-type` is `reference`. It holds a record ID. When a record is retired, every active record that references it is repointed in the same commit.
+- Once a record holds a value for an `immutable` key, that value never changes and is never removed. Adding a first value is a change like any other. A different value needs a new record that replaces the old one.
+- Earlier versions of a record are read from the repository history. The tables show only the current state.
+- Record IDs and names used in a repository before its founding merge belong to no dataset. The founding merge starts the dataset afresh, and that earlier history binds no one.
+
+## 4. Names
+
+A record's `variable` is its name. Other records, scripts and text in backticks use it. It never changes, so it is chosen with care:
+
+1. **Meaning comes from the definition, never from the name.** A person, agent or script uses a key or record only after reading its definition: its `value` and `technical-statement`.
+2. **Name the concept, not its context.** A name holds no collection, domain, type, status, scope, owner, tool, vendor, version or date of the record it names. Those are attributes, and views show them.
+3. **Use the established term,** cited in `name-evidence` as a terminology source's record ID, `: `, and the reason.
+4. **Choose the word by what is named.** Definitions, parameters and other keys are nouns, except that a yes-or-no key names its property and a reference key names its relationship. Processes and steps start with a verb. Rules name their constraint. Collections name their topic.
+5. **Keep names short and plain:** at most four words, lower case, joined by hyphens, singular for nouns other than collection topics, in British English. Abbreviate only when the abbreviation is the established term.
+6. **Keep names distinct.** No two names in a dataset are synonyms, or the same word in singular and plural.
+7. **Derive a name only from names that never change.** The only derived names are `apply-<rule>` for a rule's process and `<type>-template` for a type's writing template. Their own words are the parent name's.
+8. **Never reuse a name,** even after its record is retired.
+9. **Test every name before it is approved:** would it still be true if the record moved collection, changed type, was reworded, or the tool behind it changed?
+
+## 5. The eight unit types
+
+Every record in a governance dataset has exactly one type, in `unit-of-governance-type`:
+
+| Type | Purpose |
+|---|---|
+| `definition` | Explains one concept |
+| `rule` | States one constraint |
+| `process-step` | Gives one action |
+| `governance-process` | Names an outcome; its steps are the call activities that are part of it |
+| `call-activity` | Runs one existing process step or governance process as a step of a governance process |
+| `parameter` | Names a value that a step or process uses or produces |
+| `collection` | Groups records under one topic |
+| `domain` | Names an area of authority, with its own owner and approval policy (section 7) |
+
+A record's type may change. If its meaning changes too, it is retired and replaced.
+
+**Steps of a process.**
+- A call activity names its governance process in `part-of` and what it runs in `runs`.
+- `predecessor` names the call activities in the same process that come directly before it. A call activity with none is a starting step.
+- `prerequisite` names the process steps that must be completed before a process step runs, in every process that uses it. In each process, a call activity running a step must have, among its predecessors followed back, one that runs each prerequisite, directly or within the process it runs.
+- Call activities with no predecessor path between them are concurrent: they may run in either order or at the same time.
+- `predecessor` and `prerequisite` never form a loop.
+
+## 6. Required attributes
+
+| Attribute | Required on | Holds |
+|---|---|---|
+| `variable` | every record | The record's name (section 4). A column key |
+| `unit-of-governance-type` | every record | One of the eight types |
+| `value` | every record | The record's plain-language statement |
+| `technical-statement` | every record | The exact, testable version of the value |
+| `governed-by` | every record | The record ID of the one domain that governs it (section 7) |
+| `permission` | every record | The record ID of an access policy: a definition stating who may read, approve and change records |
+| `name-evidence` | every record | As in section 4, rule 3 |
+| `rationale` | rule | The problem the rule prevents |
+| `scope` | rule | `catalogue` or `every-repository`, as in section 1 |
+| `rule-execution` | rule | The record ID of the governance process that applies the rule |
+| `status` | `process-step`, `governance-process` | `active`, `placeholder` or `retired`. Any other record may hold it; with no value it is `active` |
+| `script` | `process-step`, unless its status is `placeholder` or its `performer` is `person` | The code that performs the step |
+| `runs` | `call-activity` | The record ID of the process step or governance process it runs |
+| `part-of` | `call-activity` | The record ID of the governance process it is a step of |
+| `value-type`, `cardinality` | `parameter`, and every key definition | The kind of value, and how many a record holding it may have |
+
+- A **key definition** is a definition that holds `value-type`. Its `variable` is the key.
+- Every attribute key used in a table must have an active key definition.
+- The keys required on every record are exactly those whose key definitions declare `required`.
+- Where a key's values are fixed, its key definition lists each `allowed-value`.
+- `runs`, `part-of` and `predecessor` are allowed only on call activities, and `prerequisite` only on process steps.
+- The keys of another read dataset are declared by key definitions in its repository's governance dataset.
+
+## 7. Domains
+
+A **domain** divides authority, never topic. It is an area of activity with its own accountable owner and approval policy.
+
+- The first record of a governance dataset (`<prefix>-000001`) is its **founding domain**. In this catalogue it is **Governance**.
+- Every record names exactly one domain in `governed-by`: the most specific domain whose owner and approval policy govern it. The founding domain names itself.
+- On a domain, `governed-by` names its broader domain. Domains form one tree: every domain leads back to the founding domain, with no loops.
+- A record belongs to its own domain and to every broader domain above it.
+- A domain's `permission` differs from its broader domain's. Where the owner and approval policy would be the same, a collection is used instead.
+- A rule applies to the records of its own domain and of every narrower domain. A narrower domain may add stricter rules, but none that contradicts a broader one.
+- Collections group records for finding and viewing, and may cross domains. Rules `no-nested-collections` and `membership-grants-no-authority` limit them.
+
+## 8. Changing this file
+
+- Only the owner amends this file. An **amendment** is a pull request that changes this file.
+- `validate.py`, and anything under `.github/`, change only in an amendment. This file is never deleted.
+- An amendment may also change the tables, so a change of format and the data it needs land together. It is checked by its own `validate.py`.
+- A **founding merge** is the merge that first adds this file to `main`. It creates this file together with everything else.
+
+## 9. The validator
+
+`validate.py` checks:
+- sections 2 to 7 of this file;
+- the rules in the tables that a script can check.
+
+**Running it.** It needs Python 3.8 or later and its standard library only; no network, packages or secrets. Run it with `python3 -I validate.py` from the root of a git checkout. A baseline commit must be present in that checkout.
+
+- `--catalogue` adds the rules whose scope is `catalogue`. The workflow sets it in this repository only.
+- `--baseline <commit>` checks section 3 against that commit: no record deleted, and no immutable value changed or removed. It may be given more than once.
+- `--dataset <prefix> <records file> <attributes file>` checks another read dataset's format against sections 2 and 3: columns, record IDs and row grouping.
+
+**The workflow** always comes from `main`, so a pull request cannot change the check that judges it. A branch must contain the latest `main` before it is checked. For a pull request into `main`, it checks every commit against `main` and against the commit before it, using `main`'s `validate.py`, or the pull request's own for an amendment by the owner. For a push to `main`, it checks the new commit against the previous one.
+
+**The first run.** A founding merge has no workflow and no baseline on `main` yet. Before merging it, run `python3 -I validate.py --catalogue` in a clean checkout of the founding commit.
+
+A commit that fails does not merge.
