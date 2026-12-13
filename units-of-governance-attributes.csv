@@ -1383,3 +1383,12 @@ unit-000149,dependency,unit-000144
 unit-000149,dependency,unit-000148
 unit-000149,member-of,unit-000142
 unit-000149,preferred-term,validation workflow
+unit-000150,unit-of-governance-type,definition
+unit-000150,value,A named automated check that a pull request has to pass before it can merge.
+unit-000150,technical-statement,The repository host refuses a merge until the check reports success for the pull request's latest commit.
+unit-000150,governed-by,unit-000001
+unit-000150,permission,unit-000049
+unit-000150,name-evidence,unit-000077: Required status check is the host's term; status is dropped because the foundation file calls it the check.
+unit-000150,dependency,unit-000056
+unit-000150,member-of,unit-000142
+unit-000150,preferred-term,required check
