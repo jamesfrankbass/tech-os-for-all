@@ -2088,3 +2088,16 @@ unit-000188,member-of,unit-000142
 unit-000188,runs,unit-000178
 unit-000188,part-of,unit-000162
 unit-000188,predecessor,unit-000187
+unit-000189,unit-of-governance-type,call-activity
+unit-000189,value,Run `complete-owner-action`.
+unit-000189,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000189,governed-by,unit-000001
+unit-000189,permission,unit-000049
+unit-000189,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000189,member-of,unit-000142
+unit-000189,runs,unit-000179
+unit-000189,part-of,unit-000162
+unit-000189,predecessor,unit-000184
+unit-000189,predecessor,unit-000185
+unit-000189,predecessor,unit-000186
+unit-000189,predecessor,unit-000188
