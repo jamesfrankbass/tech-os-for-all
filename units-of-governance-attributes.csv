@@ -2048,3 +2048,13 @@ unit-000184,member-of,unit-000142
 unit-000184,runs,unit-000174
 unit-000184,part-of,unit-000162
 unit-000184,predecessor,unit-000183
+unit-000185,unit-of-governance-type,call-activity
+unit-000185,value,Run `confirm-amendment-author`.
+unit-000185,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000185,governed-by,unit-000001
+unit-000185,permission,unit-000049
+unit-000185,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000185,member-of,unit-000142
+unit-000185,runs,unit-000175
+unit-000185,part-of,unit-000162
+unit-000185,predecessor,unit-000183
