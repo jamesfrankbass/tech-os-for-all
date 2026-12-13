@@ -2058,3 +2058,13 @@ unit-000185,member-of,unit-000142
 unit-000185,runs,unit-000175
 unit-000185,part-of,unit-000162
 unit-000185,predecessor,unit-000183
+unit-000186,unit-of-governance-type,call-activity
+unit-000186,value,Run `confirm-validation-trigger`.
+unit-000186,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000186,governed-by,unit-000001
+unit-000186,permission,unit-000049
+unit-000186,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000186,member-of,unit-000142
+unit-000186,runs,unit-000176
+unit-000186,part-of,unit-000162
+unit-000186,predecessor,unit-000183
