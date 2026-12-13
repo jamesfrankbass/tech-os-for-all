@@ -1476,3 +1476,12 @@ unit-000160,dependency,unit-000011
 unit-000160,member-of,unit-000142
 unit-000160,value-type,text
 unit-000160,cardinality,any
+unit-000161,unit-of-governance-type,governance-process
+unit-000161,value,Review a governance process against the process design rules.
+unit-000161,technical-statement,"Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round. One process serves several rules because a rule and its own `apply-` process each need the other to exist first, so they cannot be added one record per commit."
+unit-000161,governed-by,unit-000001
+unit-000161,permission,unit-000049
+unit-000161,name-evidence,unit-000070: Design review is the standard's term for checking a design against its requirements.
+unit-000161,member-of,unit-000115
+unit-000161,member-of,unit-000143
+unit-000161,status,placeholder
