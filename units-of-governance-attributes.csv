@@ -2028,3 +2028,13 @@ unit-000182,runs,unit-000172
 unit-000182,part-of,unit-000162
 unit-000182,predecessor,unit-000180
 unit-000182,predecessor,unit-000181
+unit-000183,unit-of-governance-type,call-activity
+unit-000183,value,Run `confirm-foundation-file`.
+unit-000183,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000183,governed-by,unit-000001
+unit-000183,permission,unit-000049
+unit-000183,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000183,member-of,unit-000142
+unit-000183,runs,unit-000173
+unit-000183,part-of,unit-000162
+unit-000183,predecessor,unit-000182
