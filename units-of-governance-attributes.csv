@@ -1419,3 +1419,16 @@ unit-000153,governed-by,unit-000001
 unit-000153,permission,unit-000049
 unit-000153,name-evidence,unit-000069: Appropriateness: safeguard is the everyday term for a protective measure.
 unit-000153,member-of,unit-000143
+unit-000155,unit-of-governance-type,definition
+unit-000155,value,"The attribute on a process step stating why a person, not a script, performs it."
+unit-000155,technical-statement,"Key `manual-reason`. Value: one or two plain sentences. It names either what no script or agent can do, or the safeguard the owner chose to keep."
+unit-000155,governed-by,unit-000001
+unit-000155,permission,unit-000049
+unit-000155,name-evidence,unit-000069: Appropriateness: manual is the established term for work done by a person.
+unit-000155,dependency,unit-000004
+unit-000155,dependency,unit-000043
+unit-000155,dependency,unit-000153
+unit-000155,member-of,unit-000108
+unit-000155,member-of,unit-000143
+unit-000155,value-type,text
+unit-000155,cardinality,at-most-one
