@@ -1454,3 +1454,14 @@ unit-000158,dependency,unit-000156
 unit-000158,member-of,unit-000142
 unit-000158,value-type,text
 unit-000158,cardinality,one-or-more
+unit-000159,unit-of-governance-type,parameter
+unit-000159,value,"A text naming the check that each pull request has to pass, set by the owner."
+unit-000159,technical-statement,"The name under which the validation workflow reports its result. Letters, digits, spaces, dots, slashes, hyphens and underscores only. Suggested value: the name of the check that passed on the main branch's latest commit where the agent can read it; otherwise validate."
+unit-000159,governed-by,unit-000001
+unit-000159,permission,unit-000049
+unit-000159,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000159,dependency,unit-000150
+unit-000159,dependency,unit-000149
+unit-000159,member-of,unit-000142
+unit-000159,value-type,text
+unit-000159,cardinality,exactly-one
