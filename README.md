@@ -15,7 +15,29 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-This release is the foundation only. Each rule names the process that applies it; those processes are **placeholders**, and their steps are added in later releases.
+Each rule names the process that applies it. `confirm-repository-setup` is the first working process. The others are **placeholders**, and their steps are added in later releases.
+
+## Confirm your repository is set up
+
+A repository is the shared folder where your records live, with the full history of every change. You are its **owner**: you decide on every change. Your AI agent is the **authorised writer**: it does the typing, checking and filing.
+
+Once a repository has had its founding merge, the process `confirm-repository-setup` checks three things, corrects what it can, and tells you exactly what is left:
+
+1. **Your agent can work.** It acts through your own account and can change the repository.
+2. **Every change is checked.** The validator has passed on the main branch and is allowed to run on each proposed change. Workflows can only read, and only the accounts you name may amend the foundation.
+3. **The main branch is protected.** It refuses deletion, rewritten history, and any change that has not passed the check in a pull request.
+
+You are asked for at most three things:
+
+1. Connect your account to your agent.
+2. Confirm or correct three suggested values, in one reply.
+3. Do the actions your agent lists, if any are left that only you can do.
+
+Your agent does everything else. Ask it to "run `confirm-repository-setup`" whenever you like: a run changes nothing that is already correct.
+
+**One thing to know.** Your agent works through your account, so the repository host cannot tell the two of you apart. The protection guards against mistakes. What keeps decisions with you is that your agent follows these rules and leaves a record of every change.
+
+The process covers a repository owned by your own account, not one owned by an organisation. Its records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
 
 ## Changing this repository
 
