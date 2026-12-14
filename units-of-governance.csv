@@ -264,3 +264,4 @@ unit-000246,batch-closure-state
 unit-000248,closing-batch-report
 unit-000231,list-request-queue
 unit-000232,draft-closing-batch
+unit-000234,decide-closing-batch
