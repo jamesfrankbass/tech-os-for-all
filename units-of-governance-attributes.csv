@@ -3691,3 +3691,15 @@ closed=$(for r in $kept; do printf ' #%s' ""$r""; done)
 extra=""${open_left:+ Sub-issues no merged commit names stay open:$open_left.}""
 if [ $changed = yes ]; then tell ""FIXED: merged pull request #$pull and closed$closed.$extra""; else tell ""CONFIRMED: pull request #$pull is merged and$closed closed.$extra""; fi
 "
+unit-000226,unit-of-governance-type,governance-process
+unit-000226,value,Close a batch of requests after one decision by the owner.
+unit-000226,technical-statement,"Covers the repository whose working copy the agent runs in. The agent connection MUST allow changing its issues, branches and pull requests. A `closing-batch` is one review round, so rule `single-open-round` holds while it is open. The process MAY be run at any time; a starting question is not repeated while its answer stands. When `merge-closing-batch` reports WAITING the agent MUST run it again with the same values and MUST NOT ask the owner anything more. When it reports ACTION the agent MUST give the owner that line. Where the line says the pull request is closed, the batch has ended and the owner starts the process again. Where it says the pull request was merged, or names requests to check, the owner settles it by hand. Otherwise the agent MUST run `merge-closing-batch` again once what the line asks for is done, with the same values unless the line says they were wrong."
+unit-000226,governed-by,unit-000001
+unit-000226,permission,unit-000049
+unit-000226,name-evidence,"unit-000069: Appropriateness: close is the repository host's word for ending an issue, and the process ends requests."
+unit-000226,dependency,unit-000223
+unit-000226,dependency,unit-000210
+unit-000226,dependency,unit-000219
+unit-000226,output,unit-000248
+unit-000226,member-of,unit-000209
+unit-000226,status,placeholder
