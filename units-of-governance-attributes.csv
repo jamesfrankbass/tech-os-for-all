@@ -862,7 +862,7 @@ unit-000090,rule-execution,unit-000126
 unit-000090,dependency,unit-000058
 unit-000090,dependency,unit-000060
 unit-000090,member-of,unit-000111
-unit-000090,scope,every-repository
+unit-000090,scope,wherever-adopted
 unit-000091,unit-of-governance-type,rule
 unit-000091,value,Each review-round rule must apply only from the first review round after a repository's founding merge.
 unit-000091,technical-statement,"Rules `reserve-record-ids`, `one-change-per-commit`, `assess-dependants-on-edit`, `decide-each-change`, `independent-ai-agent-assessment`, `one-issue-per-request` MUST NOT apply to a founding merge."
