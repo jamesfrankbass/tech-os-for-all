@@ -2617,3 +2617,18 @@ unit-000215,name-evidence,unit-000069: Appropriateness: handle is the everyday t
 unit-000215,member-of,unit-000115
 unit-000215,member-of,unit-000209
 unit-000215,status,placeholder
+unit-000217,unit-of-governance-type,rule
+unit-000217,value,Each request must have the owner's triage before work on it starts.
+unit-000217,technical-statement,"A commit for a request MUST NOT be made while its `request-status` is new or declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
+unit-000217,governed-by,unit-000001
+unit-000217,permission,unit-000049
+unit-000217,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000217,rationale,Work started on a request the owner has not accepted spends effort the owner may not want spent.
+unit-000217,rule-execution,unit-000215
+unit-000217,dependency,unit-000210
+unit-000217,dependency,unit-000213
+unit-000217,dependency,unit-000211
+unit-000217,dependency,unit-000212
+unit-000217,dependency,unit-000051
+unit-000217,member-of,unit-000209
+unit-000217,scope,catalogue
