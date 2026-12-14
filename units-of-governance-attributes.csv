@@ -1564,7 +1564,7 @@ unit-000167,rule-execution,unit-000161
 unit-000167,dependency,unit-000042
 unit-000167,dependency,unit-000011
 unit-000167,member-of,unit-000143
-unit-000167,scope,every-repository
+unit-000167,scope,wherever-adopted
 unit-000168,unit-of-governance-type,rule
 unit-000168,value,Each check must have passed on the main branch's latest commit before branch protection requires it.
 unit-000168,technical-statement,Branch protection MUST NOT be given a required check until a check of that exact name has concluded success on the main branch's latest commit.
