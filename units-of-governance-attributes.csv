@@ -2597,3 +2597,14 @@ unit-000213,dependency,unit-000211
 unit-000213,dependency,unit-000212
 unit-000213,dependency,unit-000047
 unit-000213,member-of,unit-000209
+unit-000214,unit-of-governance-type,definition
+unit-000214,value,"The accepted requests of a repository, in the order they will be worked."
+unit-000214,technical-statement,"The requests whose `request-status` is accepted. Order: `request-priority` now, then next, then later; within one priority, the lower issue number first."
+unit-000214,governed-by,unit-000001
+unit-000214,permission,unit-000049
+unit-000214,name-evidence,unit-000069: Appropriateness: queue is the established term for items waiting in order.
+unit-000214,dependency,unit-000210
+unit-000214,dependency,unit-000211
+unit-000214,dependency,unit-000212
+unit-000214,member-of,unit-000209
+unit-000214,preferred-term,request queue
