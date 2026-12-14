@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup` is the first working process. The others are **placeholders**, and their steps are added in later releases.
+Each rule names the process that applies it. `confirm-repository-setup` and `adopt-catalogue` are the working processes. The other processes are **placeholders**, and their steps are added in later releases.
 
 ## Confirm your repository is set up
 
@@ -34,6 +34,8 @@ You are asked for at most three things:
 3. Do the actions your agent lists, if any are left that only you can do.
 
 Your agent does everything else. Ask it to "run `confirm-repository-setup`" whenever you like: a run changes nothing that is already correct.
+
+To start a new repository, ask your agent to "run `adopt-catalogue`". You confirm a few suggested values and approve adopting this catalogue, in one reply. Your agent creates the repository and copies the catalogue in under your own record prefix, after showing that the copy is exact. It then runs the checks above. Some of them can only finish once the new repository's first check has run, so your agent runs them again.
 
 **One thing to know.** Your agent works through your account, so the repository host cannot tell the two of you apart. The protection guards against mistakes. What keeps decisions with you is that your agent follows these rules and leaves a record of every change.
 
