@@ -2986,3 +2986,23 @@ unit-000275,member-of,unit-000108
 unit-000275,member-of,unit-000143
 unit-000275,value-type,text
 unit-000275,cardinality,any
+unit-000276,unit-of-governance-type,rule
+unit-000276,value,"Each governance process must ask, each time it stops for a person, for every human input that can be answered then."
+unit-000276,technical-statement,"A stop is a point in a run where the agent asks a person. A process step whose `performer` is person, that needs nothing produced in the same process and that names no `prerequisite`, is a starting question. Each starting question MUST be run by a call activity without `predecessor` in each active governance process that runs it, directly or within a process it runs, and every call activity of that process that does not itself run a starting question MUST come after every one that does. A starting question reached more than once in a run MUST be asked once. Any other process step whose `performer` is person is a later question. A later question MUST NOT come after another later question, by `predecessor` followed back in the process and the processes it runs, unless it depends on it. A step depends on each step that produces a record it names in `needs`; on each step it names in `prerequisite`; on each step that a call activity named by a `wait-reason` runs, directly or within the process it runs, where that `wait-reason` is on the call activity that runs the step or on one that runs a process holding it; and on each step those depend on. A step is due when it has cause to run and each call activity before the one that runs it has run or been left unrun. At each stop the agent MUST ask, in one message to each person, for every question that is due, and for anything else it then knows it will need from that person that no later question asks for. Between stops the agent MUST run every other step that is due. A value the agent can work out MUST be offered as a suggestion, not asked as an open question. Decisions on separate changes MAY be recorded one by one, in the same sitting."
+unit-000276,governed-by,unit-000001
+unit-000276,permission,unit-000049
+unit-000276,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000276,rationale,"Asking one question at a time, or asking late for what could be answered sooner, turns one sitting into many."
+unit-000276,rule-execution,unit-000161
+unit-000276,dependency,unit-000152
+unit-000276,dependency,unit-000012
+unit-000276,dependency,unit-000011
+unit-000276,dependency,unit-000013
+unit-000276,dependency,unit-000040
+unit-000276,dependency,unit-000041
+unit-000276,dependency,unit-000043
+unit-000276,dependency,unit-000249
+unit-000276,dependency,unit-000250
+unit-000276,dependency,unit-000275
+unit-000276,member-of,unit-000143
+unit-000276,scope,wherever-adopted
