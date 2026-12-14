@@ -2534,3 +2534,13 @@ unit-000203,member-of,unit-000142
 unit-000203,runs,unit-000200
 unit-000203,part-of,unit-000197
 unit-000203,predecessor,unit-000202
+unit-000204,unit-of-governance-type,call-activity
+unit-000204,value,Run `confirm-repository-setup`.
+unit-000204,technical-statement,Call activity in `adopt-catalogue`.
+unit-000204,governed-by,unit-000001
+unit-000204,permission,unit-000049
+unit-000204,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000204,member-of,unit-000142
+unit-000204,runs,unit-000162
+unit-000204,part-of,unit-000197
+unit-000204,predecessor,unit-000203
