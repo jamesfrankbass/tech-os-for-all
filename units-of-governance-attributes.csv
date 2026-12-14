@@ -3341,3 +3341,16 @@ unit-000246,dependency,unit-000223
 unit-000246,member-of,unit-000209
 unit-000246,value-type,text
 unit-000246,cardinality,exactly-one
+unit-000248,unit-of-governance-type,definition
+unit-000248,value,"A statement of the request queue, the batch drafted, the owner's decisions, and which requests were closed."
+unit-000248,technical-statement,The output of `close-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000248,governed-by,unit-000001
+unit-000248,permission,unit-000049
+unit-000248,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000248,dependency,unit-000223
+unit-000248,dependency,unit-000273
+unit-000248,contains,unit-000242
+unit-000248,contains,unit-000243
+unit-000248,contains,unit-000245
+unit-000248,contains,unit-000246
+unit-000248,member-of,unit-000209
