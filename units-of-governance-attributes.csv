@@ -3703,3 +3703,12 @@ unit-000226,dependency,unit-000219
 unit-000226,output,unit-000248
 unit-000226,member-of,unit-000209
 unit-000226,status,placeholder
+unit-000283,unit-of-governance-type,call-activity
+unit-000283,value,Run `connect-agent-account`.
+unit-000283,technical-statement,Call activity in `close-request`.
+unit-000283,governed-by,unit-000001
+unit-000283,permission,unit-000049
+unit-000283,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000283,member-of,unit-000209
+unit-000283,runs,unit-000170
+unit-000283,part-of,unit-000226
