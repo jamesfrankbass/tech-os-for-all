@@ -3125,3 +3125,17 @@ unit-000228,member-of,unit-000209
 unit-000228,status,active
 unit-000228,prerequisite,unit-000227
 unit-000228,performer,agent
+unit-000229,unit-of-governance-type,process-step
+unit-000229,value,Confirm or correct the proposed triage in one reply.
+unit-000229,technical-statement,"The owner's reply is the `triage` of every request in the proposal. The agent MUST offer the proposal as the suggested answer, and MUST NOT take a reply that names no request as declining one. It has no cause to run when no proposal was made."
+unit-000229,governed-by,unit-000001
+unit-000229,permission,unit-000049
+unit-000229,name-evidence,unit-000072: An imperative verb names the action.
+unit-000229,dependency,unit-000213
+unit-000229,dependency,unit-000047
+unit-000229,needs,unit-000239
+unit-000229,produces,unit-000240
+unit-000229,member-of,unit-000209
+unit-000229,status,active
+unit-000229,performer,person
+unit-000229,manual-reason,Only the owner decides which requests are accepted and how soon. This safeguard stops an agent choosing its own work.
