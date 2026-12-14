@@ -201,3 +201,4 @@ unit-000199,confirm-repository-existence
 unit-000200,confirm-catalogue-adoption
 unit-000207,host-connection-request
 unit-000208,setup-value-request
+unit-000201,adoption-input-request
