@@ -985,7 +985,7 @@ unit-000099,member-of,unit-000106
 unit-000099,scope,wherever-adopted
 unit-000100,unit-of-governance-type,rule
 unit-000100,value,Each dependency must name an existing record without forming a cycle.
-unit-000100,technical-statement,"The graph of `dependency`, `runs`, `rule-execution`, `predecessor` and `prerequisite` edges, with each governance process linked to its call activities, MUST be acyclic and every target MUST exist."
+unit-000100,technical-statement,"The graph of `dependency`, `runs`, `rule-execution`, `predecessor`, `prerequisite`, `output`, `contains`, `needs` and `produces` edges, with each governance process linked to its call activities, MUST be acyclic and every target MUST exist."
 unit-000100,governed-by,unit-000001
 unit-000100,permission,unit-000049
 unit-000100,name-evidence,unit-000071: Names the rule by the constraint it states.
