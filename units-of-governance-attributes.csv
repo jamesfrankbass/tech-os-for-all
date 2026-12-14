@@ -1766,9 +1766,11 @@ unit-000175,technical-statement,"Required state: the repository variable AMENDME
 unit-000175,governed-by,unit-000001
 unit-000175,permission,unit-000049
 unit-000175,name-evidence,unit-000072: An imperative verb names the action.
-unit-000175,dependency,unit-000158
 unit-000175,dependency,unit-000149
-unit-000175,dependency,unit-000156
+unit-000175,needs,unit-000147
+unit-000175,needs,unit-000156
+unit-000175,needs,unit-000158
+unit-000175,produces,unit-000261
 unit-000175,member-of,unit-000142
 unit-000175,status,active
 unit-000175,prerequisite,unit-000172
