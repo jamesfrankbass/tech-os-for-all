@@ -109,7 +109,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 | `scope` | rule | `catalogue` or `wherever-adopted`, as in section 1 |
 | `rule-execution` | rule | The record ID of the governance process that applies the rule |
 | `status` | `process-step`, `governance-process` | `active`, `placeholder` or `retired`. Any other record may hold it; with no value it is `active` |
-| `script` | `process-step`, unless its status is `placeholder` or its `performer` is `person` | The code that performs the step |
+| `script` | `process-step`, unless its status is `placeholder` or its `performer` is `person` or `agent` | The code that performs the step |
 | `output` | `governance-process` that is `active` or has steps | The record ID of the definition of the one thing it produces |
 | `produces` | `process-step`, unless its status is `placeholder` or `retired` | The record ID of something the step produces |
 | `runs` | `call-activity` | The record ID of the process step or governance process it runs |

@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup` and `adopt-catalogue` are the working processes. The other processes are **placeholders**, and their steps are added in later releases.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `triage-request` and `close-request` are the working processes. The other processes are **placeholders**, and their steps are added in later releases.
 
 ## Confirm your repository is set up
 
@@ -43,7 +43,7 @@ The process covers a repository owned by your own account, not one owned by an o
 
 ## Changing this repository
 
-Ask for something to be added, changed or retired by opening an issue, or by telling your agent, which opens it for you. The owner decides on each request: accepts it with a priority of now, next or later, or declines it. Requests are worked one at a time, highest priority first, unless the owner says to start one now. Their records are in the collection `request-handling`.
+Ask for something to be added, changed or retired by opening an issue, or by telling your agent, which opens it for you. The owner decides on each request: accepts it with a priority of now, next or later, or declines it. Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Their records are in the collection `request-handling`.
 
 Every change is a reviewed pull request, decided by the owner. [FOUNDATION.md section 8](FOUNDATION.md#8-changing-this-file) covers changes to the foundation itself.
 

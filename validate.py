@@ -164,7 +164,7 @@ for rid in order:
         if not A[rid][k]: fail(f"{rid} {var[rid]}: missing required attribute '{k}'")
     for k, holders in HOLDER_TYPES.items():
         if A[rid][k] and typ[rid] not in holders: fail(f"{rid} {var[rid]}: '{k}' is allowed only on {' or '.join(sorted(holders))}")
-    if typ[rid] == "process-step" and status(rid) != "placeholder" and one(rid, "performer") != "person" and len(A[rid]["script"]) != 1:
+    if typ[rid] == "process-step" and status(rid) != "placeholder" and one(rid, "performer") not in ("person", "agent") and len(A[rid]["script"]) != 1:
         fail(f"{rid} {var[rid]}: a process step performed by its script needs exactly one script")
 
 def is_keydef(d, M=None, t=None, act=None):

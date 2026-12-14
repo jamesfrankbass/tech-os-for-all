@@ -84,7 +84,7 @@ unit-000010,name-evidence,unit-000071: Rule is the guidelines' term for a testab
 unit-000010,dependency,unit-000008
 unit-000010,member-of,unit-000107
 unit-000011,unit-of-governance-type,definition
-unit-000011,value,"A unit giving one action in plain instructions, carried out by its script or by a person."
+unit-000011,value,"A unit giving one action in plain instructions, carried out by its script, by an agent or by a person."
 unit-000011,technical-statement,A unit whose `unit-of-governance-type` is process-step. `needs` names what it needs and `produces` names what it produces.
 unit-000011,governed-by,unit-000001
 unit-000011,permission,unit-000049
@@ -437,8 +437,8 @@ unit-000042,member-of,unit-000108
 unit-000042,value-type,script
 unit-000042,cardinality,at-most-one
 unit-000043,unit-of-governance-type,definition
-unit-000043,value,The attribute on a process step naming who carries it out: its script or a person.
-unit-000043,technical-statement,Key `performer`. Value: script or person. No value means script.
+unit-000043,value,"The attribute on a process step naming who carries it out: its script, an agent or a person."
+unit-000043,technical-statement,"Key `performer`. Value: script, agent or person. No value means script. A step MUST have the value agent only where its work needs judgement that no script can give. Its `technical-statement` then MUST say what the agent does and what each record it produces holds."
 unit-000043,governed-by,unit-000001
 unit-000043,permission,unit-000049
 unit-000043,name-evidence,unit-000069: Appropriateness: performer is the established term for who carries out an action.
@@ -447,6 +447,7 @@ unit-000043,member-of,unit-000108
 unit-000043,value-type,enum
 unit-000043,cardinality,at-most-one
 unit-000043,allowed-value,script
+unit-000043,allowed-value,agent
 unit-000043,allowed-value,person
 unit-000044,unit-of-governance-type,definition
 unit-000044,value,A record whose structure is declared but whose working content is still to be built.
@@ -554,7 +555,7 @@ unit-000056,dependency,unit-000051
 unit-000056,member-of,unit-000111
 unit-000057,unit-of-governance-type,definition
 unit-000057,value,"A set of candidate commits on one branch, decided commit by commit and merged once."
-unit-000057,technical-statement,One pull request whose commits each receive one decision; it merges by one merge commit.
+unit-000057,technical-statement,One pull request whose commits each receive one decision; it merges by one merge commit. A review round MAY cover several requests; the first commit made for a request is then the round's first commit for that request.
 unit-000057,governed-by,unit-000001
 unit-000057,permission,unit-000049
 unit-000057,name-evidence,unit-000069: Appropriateness: review round is the plain term for one cycle of review.
@@ -2692,7 +2693,7 @@ unit-000220,member-of,unit-000209
 unit-000220,scope,catalogue
 unit-000221,unit-of-governance-type,rule
 unit-000221,value,Each request must show its present status on its issue.
-unit-000221,technical-statement,"The agent MUST set `request-status` accepted when the owner triages the request; in-progress when its review round's first commit is made; waiting when it cannot proceed, and only while no review round for it is open; and accepted again when what it waited for arrives or when its pull request closes without merging. The agent MUST close the request as done when its work is complete, which for a change is when its last pull request merges, and as declined when the owner declines it, and MUST then remove its request and priority labels."
+unit-000221,technical-statement,"The agent MUST set `request-status` accepted when the owner triages the request; in-progress when its review round's first commit is made; waiting when it cannot proceed, and only while no review round for it is open; and accepted again when what it waited for arrives, when its pull request closes without merging, or when its commits are taken out of its pull request. The agent MUST close the request as done when its work is complete, which for a change is when its last pull request merges, and as declined when the owner declines it, and MUST then remove its request and priority labels."
 unit-000221,governed-by,unit-000001
 unit-000221,permission,unit-000049
 unit-000221,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -3008,3 +3009,746 @@ unit-000276,dependency,unit-000250
 unit-000276,dependency,unit-000275
 unit-000276,member-of,unit-000143
 unit-000276,scope,wherever-adopted
+unit-000223,unit-of-governance-type,definition
+unit-000223,value,"A review round that covers one or more requests in queue order, decided by the owner in one sitting."
+unit-000223,technical-statement,"One pull request holding the final cards of each request in it, each request's commits together and in `request-queue` order."
+unit-000223,governed-by,unit-000001
+unit-000223,permission,unit-000049
+unit-000223,name-evidence,"unit-000069: Appropriateness: batch is already the alternative term for a review round, and closing says what this one is for."
+unit-000223,dependency,unit-000057
+unit-000223,dependency,unit-000210
+unit-000223,dependency,unit-000214
+unit-000223,member-of,unit-000209
+unit-000223,preferred-term,closing batch
+unit-000238,unit-of-governance-type,parameter
+unit-000238,value,"A text naming the requests that await triage, set by the step that lists them."
+unit-000238,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000238,governed-by,unit-000001
+unit-000238,permission,unit-000049
+unit-000238,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000238,dependency,unit-000190
+unit-000238,dependency,unit-000210
+unit-000238,member-of,unit-000209
+unit-000238,value-type,text
+unit-000238,cardinality,exactly-one
+unit-000239,unit-of-governance-type,parameter
+unit-000239,value,"A text naming a proposed triage and one reason for each new request, set by the step that proposes them."
+unit-000239,technical-statement,"One line for each request that `new-request-listing` names: the request, then accepted with a `request-priority` or declined, then one reason. A last line names the request the agent would start first."
+unit-000239,governed-by,unit-000001
+unit-000239,permission,unit-000049
+unit-000239,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000239,dependency,unit-000213
+unit-000239,dependency,unit-000212
+unit-000239,dependency,unit-000238
+unit-000239,member-of,unit-000209
+unit-000239,value-type,text
+unit-000239,cardinality,exactly-one
+unit-000240,unit-of-governance-type,parameter
+unit-000240,value,"A text naming one new request and the owner's triage of it, set by the owner."
+unit-000240,technical-statement,"Form: the request's issue number, a colon, then accepted-now, accepted-next, accepted-later or declined. One value for each request decided."
+unit-000240,governed-by,unit-000001
+unit-000240,permission,unit-000049
+unit-000240,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000240,dependency,unit-000213
+unit-000240,dependency,unit-000212
+unit-000240,member-of,unit-000209
+unit-000240,value-type,text
+unit-000240,cardinality,any
+unit-000241,unit-of-governance-type,parameter
+unit-000241,value,"A text naming whether each triaged request shows its decided status and priority, set by the step that records them."
+unit-000241,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000241,governed-by,unit-000001
+unit-000241,permission,unit-000049
+unit-000241,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000241,dependency,unit-000190
+unit-000241,dependency,unit-000211
+unit-000241,dependency,unit-000212
+unit-000241,member-of,unit-000209
+unit-000241,value-type,text
+unit-000241,cardinality,exactly-one
+unit-000277,unit-of-governance-type,definition
+unit-000277,value,"A statement of which requests were new, how the owner triaged each, and whether each issue shows it."
+unit-000277,technical-statement,The output of `triage-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000277,governed-by,unit-000001
+unit-000277,permission,unit-000049
+unit-000277,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000277,dependency,unit-000213
+unit-000277,dependency,unit-000273
+unit-000277,contains,unit-000238
+unit-000277,contains,unit-000240
+unit-000277,contains,unit-000241
+unit-000277,member-of,unit-000209
+unit-000227,unit-of-governance-type,process-step
+unit-000227,value,List every request that awaits triage.
+unit-000227,technical-statement,Reads every page of the open issues of the repository whose working copy it runs in; writes nothing. A request awaits triage when its `request-status` is new.
+unit-000227,governed-by,unit-000001
+unit-000227,permission,unit-000049
+unit-000227,name-evidence,unit-000072: An imperative verb names the action.
+unit-000227,dependency,unit-000210
+unit-000227,dependency,unit-000211
+unit-000227,needs,unit-000147
+unit-000227,produces,unit-000238
+unit-000227,member-of,unit-000209
+unit-000227,status,active
+unit-000227,script,"set -uf
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+found=""""; page=1
+while :; do
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 -f page=$page --jq '""\(length) "" + ([.[] | select(.pull_request == null and .parent_issue_url == null and ([.labels[].name | select(startswith(""request: ""))] | length) == 0) | ""#\(.number)""] | join("" ""))'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)).""; exit 1; }
+  found=""$found ${out#* }""
+  [ ""${out%% *}"" -lt 100 ] && break
+  page=$((page + 1))
+done
+set -- $found
+if [ $# -eq 0 ]; then echo ""CONFIRMED: no request is new.""; exit 0; fi
+echo ""CONFIRMED: $# new, awaiting triage: $*.""
+"
+unit-000228,unit-of-governance-type,process-step
+unit-000228,value,Propose a status and a priority for every new request. Give one reason for each.
+unit-000228,technical-statement,"Covers every request that `new-request-listing` names. For each the agent MUST propose accepted with a `request-priority`, or declined, and MUST name the request it would start first. `triage-proposal` holds one line for each request and that last line, as its record states. It has no cause to run when no request is new."
+unit-000228,governed-by,unit-000001
+unit-000228,permission,unit-000049
+unit-000228,name-evidence,unit-000072: An imperative verb names the action.
+unit-000228,dependency,unit-000213
+unit-000228,dependency,unit-000212
+unit-000228,needs,unit-000238
+unit-000228,produces,unit-000239
+unit-000228,member-of,unit-000209
+unit-000228,status,active
+unit-000228,prerequisite,unit-000227
+unit-000228,performer,agent
+unit-000229,unit-of-governance-type,process-step
+unit-000229,value,Confirm or correct the proposed triage in one reply.
+unit-000229,technical-statement,"The owner's reply is the `triage` of every request in the proposal. The agent MUST offer the proposal as the suggested answer, and MUST NOT take a reply that names no request as declining one. It has no cause to run when no proposal was made."
+unit-000229,governed-by,unit-000001
+unit-000229,permission,unit-000049
+unit-000229,name-evidence,unit-000072: An imperative verb names the action.
+unit-000229,dependency,unit-000213
+unit-000229,dependency,unit-000047
+unit-000229,needs,unit-000239
+unit-000229,produces,unit-000240
+unit-000229,member-of,unit-000209
+unit-000229,status,active
+unit-000229,performer,person
+unit-000229,manual-reason,Only the owner decides which requests are accepted and how soon. This safeguard stops an agent choosing its own work.
+unit-000230,unit-of-governance-type,process-step
+unit-000230,value,Set each request's status and priority on its issue as the owner decided.
+unit-000230,technical-statement,"Reads each named issue before any write and changes only what differs. Accepted sets the labels that `request-status` and `request-priority` define, and keeps in-progress or waiting where the issue shows it. Declined closes the issue as not planned and removes both labels. It refuses a sub-issue, a pull request, the accepting of a closed request, the declining of a request closed for another reason or in progress, before it writes anything. Rule `triage-before-work` still requires the agent to quote the owner's reply on each issue. It has no cause to run when no triage was decided."
+unit-000230,governed-by,unit-000001
+unit-000230,permission,unit-000049
+unit-000230,name-evidence,unit-000072: An imperative verb names the action.
+unit-000230,dependency,unit-000211
+unit-000230,dependency,unit-000212
+unit-000230,dependency,unit-000217
+unit-000230,needs,unit-000147
+unit-000230,needs,unit-000240
+unit-000230,produces,unit-000241
+unit-000230,member-of,unit-000209
+unit-000230,status,active
+unit-000230,script,"set -uf
+[ -n ""${INPUT_TRIAGE_ENTRY:-}"" ] || { echo ""INVALID: TRIAGE_ENTRY is missing.""; exit 2; }
+wrong() { echo ""INVALID: give each triage entry as a request number, a colon, and accepted-now, accepted-next, accepted-later or declined.""; exit 2; }
+seen=""""
+old=$IFS; IFS=,; set -- $INPUT_TRIAGE_ENTRY; IFS=$old
+for d in ""$@""; do
+  n=${d%%:*}
+  case ""$n"" in """"|*[!0-9]*|0*) wrong;; esac
+  case ""${d#*:}"" in accepted-now|accepted-next|accepted-later|declined) ;; *) wrong;; esac
+  case "" $seen "" in *"" $n ""*) wrong;; esac
+  seen=""$seen $n""
+done
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+tab=$(printf '\t')
+look() {
+  ask ""$repo/issues/$1"" --jq '[.state, (.state_reason // ""none""), (if .pull_request then ""pull request"" elif .parent_issue_url then ""sub-issue"" else ""request"" end), ([.labels[].name | select(startswith(""request: "") or startswith(""priority: ""))] | sort | join(""|"")), ([.labels[].name | select(startswith(""request: "") or startswith(""priority: "")) | @uri] | sort | join("" ""))] | join(""\t"")'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 4 ] && { echo ""ACTION: decide the triage again without #$1; this repository has no such issue.""; exit 1; }
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)).""; exit 1; }
+  IFS=$tab read -r state reason kind labels coded <<END
+$out
+END
+}
+target() {
+  case ""$want"" in
+    declined) goal=""closed|not_planned|"";;
+    *) keep=""request: accepted""
+       case ""|$labels|"" in *""|request: in-progress|""*) keep=""request: in-progress"";; *""|request: waiting|""*) keep=""request: waiting"";; esac
+       ;;
+  esac
+}
+met() {
+  case ""$want"" in
+    declined) [ ""$state|$reason|$labels"" = ""$goal"" ];;
+    *) [ ""$state"" = open ] && [ ""$labels"" = ""priority: ${want#accepted-}|$keep"" ];;
+  esac
+}
+todo=""""; same=""""
+for d in ""$@""; do
+  n=${d%%:*}; want=${d#*:}
+  look ""$n""
+  [ ""$kind"" = request ] || { echo ""ACTION: decide the triage again without #$n; it is a $kind, not a request.""; exit 1; }
+  if [ ""$state"" = closed ]; then
+    case ""$want"" in
+      declined) [ ""$reason"" = not_planned ] || { echo ""ACTION: decide the triage again without #$n; it is already closed for another reason.""; exit 1; };;
+      *) echo ""ACTION: reopen request #$n before accepting it; it is closed.""; exit 1;;
+    esac
+  fi
+  target
+  case ""$want|$labels|"" in declined*""request: in-progress|""*) echo ""ACTION: decide the triage again without #$n; it is in progress, so close its review round before declining it.""; exit 1;; esac
+  if met; then same=""$same #$n""; else todo=""$todo $n""; fi
+done
+write() {
+  ask ""$@""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to change the issues of this repository ($(said)).""; exit 1; }
+}
+done_now=""""
+for n in $todo; do
+  want=$(printf '%s\n' ""$INPUT_TRIAGE_ENTRY"" | tr ',' '\n' | sed -n ""s/^$n://p"")
+  look ""$n""; target
+  for l in $coded; do
+    case ""$want|$l"" in ""declined|""*) ;; *""|priority%3A%20${want#accepted-}""|*""|$(printf '%s' ""$keep"" | sed 's/:/%3A/; s/ /%20/')"") continue;; esac
+    write -X DELETE ""$repo/issues/$n/labels/$l""
+  done
+  case ""$want"" in
+    declined) [ ""$state"" = open ] && write -X PATCH ""$repo/issues/$n"" -f state=closed -f state_reason=not_planned;;
+    *) write -X POST ""$repo/issues/$n/labels"" -f ""labels[]=$keep"" -f ""labels[]=priority: ${want#accepted-}"";;
+  esac
+  look ""$n""
+  met || { echo ""ACTION: allow your agent to change the issues of this repository; request #$n does not show the decided triage.""; exit 1; }
+  done_now=""$done_now #$n""
+done
+if [ -z ""$done_now"" ]; then echo ""CONFIRMED: the decided triage is already recorded on$same.""; exit 0; fi
+echo ""FIXED: recorded the decided triage on$done_now.${same:+ Already recorded on$same.}""
+"
+unit-000225,unit-of-governance-type,governance-process
+unit-000225,value,Triage every new request in one reply.
+unit-000225,technical-statement,Covers the repository whose working copy the agent runs in. The agent connection MUST allow reading and changing its issues. The process MAY be run at any time; a starting question is not repeated while its answer stands.
+unit-000225,governed-by,unit-000001
+unit-000225,permission,unit-000049
+unit-000225,name-evidence,unit-000069: Appropriateness: triage is the catalogue's own term for the owner's decision on a new request.
+unit-000225,dependency,unit-000213
+unit-000225,dependency,unit-000210
+unit-000225,output,unit-000277
+unit-000225,member-of,unit-000209
+unit-000225,status,active
+unit-000278,unit-of-governance-type,call-activity
+unit-000278,value,Run `connect-agent-account`.
+unit-000278,technical-statement,Call activity in `triage-request`.
+unit-000278,governed-by,unit-000001
+unit-000278,permission,unit-000049
+unit-000278,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000278,member-of,unit-000209
+unit-000278,runs,unit-000170
+unit-000278,part-of,unit-000225
+unit-000279,unit-of-governance-type,call-activity
+unit-000279,value,Run `list-new-request`.
+unit-000279,technical-statement,Call activity in `triage-request`.
+unit-000279,governed-by,unit-000001
+unit-000279,permission,unit-000049
+unit-000279,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000279,member-of,unit-000209
+unit-000279,runs,unit-000227
+unit-000279,part-of,unit-000225
+unit-000279,predecessor,unit-000278
+unit-000280,unit-of-governance-type,call-activity
+unit-000280,value,Run `propose-triage`.
+unit-000280,technical-statement,Call activity in `triage-request`.
+unit-000280,governed-by,unit-000001
+unit-000280,permission,unit-000049
+unit-000280,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000280,member-of,unit-000209
+unit-000280,runs,unit-000228
+unit-000280,part-of,unit-000225
+unit-000280,predecessor,unit-000279
+unit-000281,unit-of-governance-type,call-activity
+unit-000281,value,Run `decide-triage`.
+unit-000281,technical-statement,Call activity in `triage-request`.
+unit-000281,governed-by,unit-000001
+unit-000281,permission,unit-000049
+unit-000281,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000281,member-of,unit-000209
+unit-000281,runs,unit-000229
+unit-000281,part-of,unit-000225
+unit-000281,predecessor,unit-000280
+unit-000282,unit-of-governance-type,call-activity
+unit-000282,value,Run `record-triage`.
+unit-000282,technical-statement,Call activity in `triage-request`.
+unit-000282,governed-by,unit-000001
+unit-000282,permission,unit-000049
+unit-000282,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000282,member-of,unit-000209
+unit-000282,runs,unit-000230
+unit-000282,part-of,unit-000225
+unit-000282,predecessor,unit-000281
+unit-000242,unit-of-governance-type,parameter
+unit-000242,value,"A text naming the accepted requests in the order they will be worked, set by the step that lists them."
+unit-000242,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000242,governed-by,unit-000001
+unit-000242,permission,unit-000049
+unit-000242,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000242,dependency,unit-000190
+unit-000242,dependency,unit-000214
+unit-000242,member-of,unit-000209
+unit-000242,value-type,text
+unit-000242,cardinality,exactly-one
+unit-000243,unit-of-governance-type,parameter
+unit-000243,value,"A text naming the pull request that holds a closing batch's cards and one request's last commit in it, set by the step that drafts it."
+unit-000243,technical-statement,"Form: the pull request's number, a slash, the request's issue number, an at sign, and the 40-character ID of that request's last commit when the cards are presented. One value for each request in the batch, in the batch's order. It has no value where no request could be made final."
+unit-000243,governed-by,unit-000001
+unit-000243,permission,unit-000049
+unit-000243,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000243,dependency,unit-000223
+unit-000243,dependency,unit-000056
+unit-000243,dependency,unit-000051
+unit-000243,member-of,unit-000209
+unit-000243,value-type,text
+unit-000243,cardinality,any
+unit-000245,unit-of-governance-type,parameter
+unit-000245,value,"A text naming one request of a closing batch and the owner's decision on its cards, set by the owner."
+unit-000245,technical-statement,"Form: the issue number of a request that `closing-batch-commit` names, a colon, then approved, rejected or deferred. Approved means the owner approved every card of that request, as rule `decide-each-change` requires. One rejected or deferred card makes the request rejected or deferred. One value for each request in the batch; a request with no value counts as not decided."
+unit-000245,governed-by,unit-000001
+unit-000245,permission,unit-000049
+unit-000245,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000245,dependency,unit-000223
+unit-000245,dependency,unit-000060
+unit-000245,dependency,unit-000085
+unit-000245,member-of,unit-000209
+unit-000245,value-type,text
+unit-000245,cardinality,any
+unit-000246,unit-of-governance-type,parameter
+unit-000246,value,"A text naming which requests of a closing batch were closed and which were not, set by the step that merges it."
+unit-000246,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000246,governed-by,unit-000001
+unit-000246,permission,unit-000049
+unit-000246,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000246,dependency,unit-000190
+unit-000246,dependency,unit-000223
+unit-000246,member-of,unit-000209
+unit-000246,value-type,text
+unit-000246,cardinality,exactly-one
+unit-000248,unit-of-governance-type,definition
+unit-000248,value,"A statement of the request queue, the batch drafted, the owner's decisions, and which requests were closed."
+unit-000248,technical-statement,The output of `close-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000248,governed-by,unit-000001
+unit-000248,permission,unit-000049
+unit-000248,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000248,dependency,unit-000223
+unit-000248,dependency,unit-000273
+unit-000248,contains,unit-000242
+unit-000248,contains,unit-000243
+unit-000248,contains,unit-000245
+unit-000248,contains,unit-000246
+unit-000248,member-of,unit-000209
+unit-000231,unit-of-governance-type,process-step
+unit-000231,value,List the accepted requests in the order they will be worked.
+unit-000231,technical-statement,Reads every page of the open issues of the repository whose working copy it runs in; writes nothing. Order: as `request-queue` states.
+unit-000231,governed-by,unit-000001
+unit-000231,permission,unit-000049
+unit-000231,name-evidence,unit-000072: An imperative verb names the action.
+unit-000231,dependency,unit-000214
+unit-000231,needs,unit-000147
+unit-000231,produces,unit-000242
+unit-000231,member-of,unit-000209
+unit-000231,status,active
+unit-000231,script,"set -uf
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+rows=""""; page=1
+while :; do
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 -f page=$page --jq '""\(length)"", (.[] | select(.pull_request == null and .parent_issue_url == null and any(.labels[]; .name == ""request: accepted"")) | ([.labels[].name | select(. == ""priority: now"" or . == ""priority: next"") | ltrimstr(""priority: "")][0] // ""later"") as $p | ""\(if $p == ""now"" then 0 elif $p == ""next"" then 1 else 2 end) \(.number) \($p)"")'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)).""; exit 1; }
+  rows=""$rows
+$(printf '%s\n' ""$out"" | tail -n +2)""
+  [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+  page=$((page + 1))
+done
+list=$(printf '%s\n' ""$rows"" | grep . | sort -n -k1,1 -k2,2 | awk '{printf ""%s#%s (%s)"", (NR > 1 ? "" "" : """"), $2, $3} END {printf ""\n%d"", NR}')
+count=$(printf '%s\n' ""$list"" | tail -n 1)
+if [ ""$count"" = ""0"" ]; then echo ""CONFIRMED: the request queue is empty.""; exit 0; fi
+echo ""CONFIRMED: $count in the request queue, in order: $(printf '%s\n' ""$list"" | head -n 1).""
+"
+unit-000232,unit-of-governance-type,process-step
+unit-000232,value,"Draft the final cards for each queued request you can finish, in queue order. Have each request's cards independently assessed. Put them in one pull request."
+unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: drafted, passing the validator, assessed as rule `independent-ai-agent-assessment` requires, and needing nothing further from the owner. A request that cannot be made final has no commit in the batch and MUST be set waiting, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. All commits MUST sit on one branch in queue order, each request's commits together. The branch's name MUST hold only letters, digits, dots, hyphens and slashes, and the batch MUST hold at most 250 commits. Each commit message MUST hold exactly one line of one of two forms: the word Request, a hash sign with the request's issue number, and a full stop; or the word Sub-issue, a hash sign with the record's sub-issue number, a comma, the word request, a hash sign with the request's issue number, and a full stop. The pull request MUST link each request by naming its number, without a closing keyword. The agent MUST close as not planned the sub-issue of each record it dropped. `closing-batch-commit` holds one value for each request in the batch, formed when the cards are presented. It has no cause to run when the queue is empty."
+unit-000232,governed-by,unit-000001
+unit-000232,permission,unit-000049
+unit-000232,name-evidence,unit-000072: An imperative verb names the action.
+unit-000232,dependency,unit-000223
+unit-000232,dependency,unit-000214
+unit-000232,dependency,unit-000086
+unit-000232,dependency,unit-000221
+unit-000232,dependency,unit-000220
+unit-000232,needs,unit-000242
+unit-000232,produces,unit-000243
+unit-000232,member-of,unit-000209
+unit-000232,status,active
+unit-000232,prerequisite,unit-000231
+unit-000232,performer,agent
+unit-000234,unit-of-governance-type,process-step
+unit-000234,value,Decide every card of the batch in one reply.
+unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each request it set waiting with the reason. The owner's reply gives approve, reject or defer for each card. A reply approves only cards that message presented. The agent MUST quote that reply, with the `closing-batch-commit` and `closing-batch-decision` values, on the pull request before `merge-closing-batch` runs. It has no cause to run when no batch was drafted."
+unit-000234,governed-by,unit-000001
+unit-000234,permission,unit-000049
+unit-000234,name-evidence,unit-000072: An imperative verb names the action.
+unit-000234,dependency,unit-000223
+unit-000234,dependency,unit-000060
+unit-000234,dependency,unit-000047
+unit-000234,needs,unit-000243
+unit-000234,produces,unit-000245
+unit-000234,member-of,unit-000209
+unit-000234,status,active
+unit-000234,performer,person
+unit-000234,manual-reason,Only the owner decides each change. This safeguard stops an agent merging work the owner has not approved.
+unit-000235,unit-of-governance-type,process-step
+unit-000235,value,Merge the approved requests of the batch and close them. Write on each other request why it was not closed.
+unit-000235,technical-statement,"Acts only where each request the pull request holds is a drafted one, in the drafted order, with the last commit `closing-batch-commit` names. It reads each commit's request, and its sub-issue where given, from the one line `draft-closing-batch` requires. It takes requests in order up to the first that is not approved. That request and each after it leave the pull request, because their commits were built on it: their commits are saved on a branch whose name starts with closing-batch, the pull request's branch is shortened, the check runs again and the result is WAITING. Before merging it requires each approved request to be in progress and each commit to change something, and records the owner's approval against each commit's patch identity on the pull request. It waits while a check on the latest commit is running, and while the repository host blocks the merge and no check has run. After the merge it closes each merged request and each sub-issue of it that a merged commit names, and removes the request's status and priority labels. Each request not closed gets a comment naming why and, where it is in progress, returns to accepted, as rule `track-request-status` requires. Where it finds the pull request already closed, requests it commented on in an earlier run still in progress, and another pull request open, it changes nothing and its result is ACTION naming them. The batch ends where nothing is approved, the pull request does not match what was drafted, holds more than 250 commits or sits on a branch with other characters in its name, an approved request is not in progress, a commit changes nothing, the commits left out cannot be saved, a check fails, or the repository host refuses the merge: nothing is merged, the pull request is closed, and the result names every request and says the pull request is closed. For its own comments it counts only those made by the connected account. It has no cause to run when no batch was decided."
+unit-000235,governed-by,unit-000001
+unit-000235,permission,unit-000049
+unit-000235,name-evidence,unit-000072: An imperative verb names the action.
+unit-000235,dependency,unit-000223
+unit-000235,dependency,unit-000052
+unit-000235,dependency,unit-000085
+unit-000235,dependency,unit-000221
+unit-000235,needs,unit-000147
+unit-000235,needs,unit-000243
+unit-000235,needs,unit-000245
+unit-000235,produces,unit-000246
+unit-000235,member-of,unit-000209
+unit-000235,status,active
+unit-000235,script,"set -uf
+for input in INPUT_CLOSING_BATCH_COMMIT INPUT_CLOSING_BATCH_DECISION; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+wrong_draft() { echo ""INVALID: give each closing batch commit as the pull request number, a slash, a request number, an at sign and the 40-character ID of that request's last commit, all for one pull request.""; exit 2; }
+wrong() { echo ""INVALID: give each closing batch decision as a request number the closing batch commits name, a colon, and approved, rejected or deferred.""; exit 2; }
+pull=""""; order=""""
+old=$IFS; IFS=,; set -- $INPUT_CLOSING_BATCH_COMMIT; IFS=$old
+for d in ""$@""; do
+  p=${d%%/*}; rest=${d#*/}; n=${rest%%@*}; sha=${rest#*@}
+  case ""$p"" in """"|*[!0-9]*|0*) wrong_draft;; esac
+  case ""$n"" in """"|*[!0-9]*|0*) wrong_draft;; esac
+  case ""$sha"" in *[!0-9a-f]*) wrong_draft;; esac
+  [ ${#sha} -eq 40 ] && [ ""$d"" = ""$p/$n@$sha"" ] || wrong_draft
+  [ -z ""$pull"" ] || [ ""$pull"" = ""$p"" ] || wrong_draft
+  case "" $order "" in *"" $n ""*) wrong_draft;; esac
+  pull=$p; order=""$order $n""
+done
+decided=""""
+old=$IFS; IFS=,; set -- $INPUT_CLOSING_BATCH_DECISION; IFS=$old
+for d in ""$@""; do
+  n=${d%%:*}
+  case ""$n"" in """"|*[!0-9]*|0*) wrong;; esac
+  case ""${d#*:}"" in approved|rejected|deferred) ;; *) wrong;; esac
+  case "" $decided "" in *"" $n ""*) wrong;; esac
+  case "" $order "" in *"" $n ""*) ;; *) wrong;; esac
+  decided=""$decided $n""
+done
+verdict() { printf '%s\n' ""$INPUT_CLOSING_BATCH_DECISION"" | tr ',' '\n' | sed -n ""s/^$1://p""; }
+tip_of() { printf '%s\n' ""$INPUT_CLOSING_BATCH_COMMIT"" | tr ',' '\n' | sed -n ""s|^$pull/$1@||p""; }
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+read_or_stop() {
+  ask ""$@""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository and its pull request #$pull ($(said)).""; exit 1; }
+}
+write() {
+  ask ""$@""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to change the issues, branches and pull requests of this repository ($(said)).""; exit 1; }
+}
+pages() {
+  all=""""; page=1
+  while :; do
+    read_or_stop -X GET ""$1"" -f per_page=100 -f page=$page --jq ""\""\\(${3:-.} | length)\"", ($2)""
+    all=""$all
+$(printf '%s\n' ""$out"" | tail -n +2)""
+    [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+    page=$((page + 1))
+  done
+  all=$(printf '%s\n' ""$all"" | grep .)
+}
+changed=no; report=""""
+tell() { echo ""$1${report:+ Not closed:$report.}""; }
+read_or_stop user --jq .login; me=$out
+note() {
+  line=""Not closed with pull request #$pull: $2. It stays in the request queue.""
+  pages ""$repo/issues/$1/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[0]""
+  if [ ""$state"" = closed ] && printf '%s\n' ""$all"" | grep -q ""^Not closed with pull request #$pull: ""; then return 1; fi
+  printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
+  return 0
+}
+requeue() {
+  read_or_stop ""$repo/issues/$1"" --jq '[.state, ([.labels[].name | select(. == ""request: accepted"")] | length | tostring), ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
+  was=$out
+  case ""$was"" in ""open ""*"" 1"") ;; *) return 0;; esac
+  case ""$was"" in ""open 0 ""*) write -X POST ""$repo/issues/$1/labels"" -f ""labels[]=request: accepted""; changed=yes;; esac
+  case ""$was"" in *"" 1"") write -X DELETE ""$repo/issues/$1/labels/request%3A%20in-progress""; changed=yes;; esac
+  read_or_stop ""$repo/issues/$1"" --jq '[.labels[].name | select(. == ""request: accepted"" or . == ""request: in-progress"")] | join("" "")'
+  [ ""$out"" = ""request: accepted"" ] || { echo ""ACTION: allow your agent to change the issues of this repository; request #$1 does not show as accepted.""; exit 1; }
+}
+shut() {
+  write -X PATCH ""$repo/pulls/$pull"" -f state=closed; changed=yes
+  read_or_stop ""$repo/pulls/$pull"" --jq .state
+  [ ""$out"" = closed ] || { echo ""ACTION: allow your agent to change the pull requests of this repository; pull request #$pull does not show as closed.""; exit 1; }
+}
+end_batch() {
+  for r in $order; do note ""$r"" ""$1""; report=""$report #$r ($1)""; done
+  [ ""$state"" = open ] && shut
+  for r in $order; do requeue ""$r""; done
+  tell ""ACTION: run close-request again when your agent has redrafted the batch; nothing was merged because $1, and pull request #$pull is closed.""; exit 1
+}
+read_or_stop ""$repo"" --jq .default_branch; main=$out
+ask ""$repo/pulls/$pull"" --jq .number; rc=$?
+[ $rc -eq 4 ] && { echo ""ACTION: have your agent run this step again with the pull request it drafted; this repository has no pull request #$pull.""; exit 1; }
+read_or_stop ""$repo/pulls/$pull"" --jq '[.state, (.merged | tostring), .base.ref, .head.ref, .head.sha, (.head.repo.full_name == .base.repo.full_name | tostring), (.commits | tostring)] | join("" "")'
+set -- $out; state=$1; merged=$2; base=$3; branch=$4; head=$5; count=$7
+if [ ""$base"" != ""$main"" ] || [ ""$6"" != true ]; then
+  echo ""ACTION: have your agent run this step again with the pull request it drafted; pull request #$pull does not merge a branch of this repository into $main.""; exit 1
+fi
+for r in $order; do
+  ask ""$repo/issues/$r"" --jq 'if .pull_request then ""pull request"" elif .parent_issue_url then ""sub-issue"" else ""request"" end'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ ""$rc$out"" = ""0request"" ] || { echo ""ACTION: have your agent run this step again with the batch it drafted; #$r is not a request of this repository, so nothing was changed.""; exit 1; }
+done
+strange() {
+  [ ""$merged"" = true ] && { echo ""ACTION: check pull request #$pull and close by hand each request whose work it holds; it was merged, yet $1, so your agent closed no request.""; exit 1; }
+  [ ""${related:-yes}"" = yes ] || { echo ""ACTION: have your agent run this step again with the pull request it drafted; pull request #$pull names none of the drafted requests, so nothing was changed.""; exit 1; }
+  end_batch ""$1""
+}
+pages ""$repo/pulls/$pull/commits"" '.[] | ""\(.sha) \([.commit.message | split(""\n"")[] | rtrimstr(""\r"") | select(test(""^(Sub-issue #[0-9]+, r|R)equest #[0-9]+\\.$""))] | if length == 1 then (.[0] | [(capture(""equest #(?<n>[0-9]+)"").n), ((capture(""^Sub-issue #(?<s>[0-9]+)"") // {s: ""0""}).s)] | join("" "")) else ""none 0"" end)""'
+commits=$all
+related=no
+for r in $(printf '%s\n' ""$commits"" | cut -d' ' -f2); do case "" $order "" in *"" $r ""*) related=yes;; esac; done
+[ ""$related"" = yes ] || strange ""the pull request names none of the drafted requests""
+case ""$branch"" in *[!A-Za-z0-9._/-]*) strange ""its branch name holds characters other than letters, digits, dots, hyphens and slashes"";; esac
+[ ""$count"" -le 250 ] || strange ""the pull request holds more than 250 commits""
+present=""""; last=""""
+for r in $(printf '%s\n' ""$commits"" | cut -d' ' -f2); do
+  [ ""$r"" = ""$last"" ] && continue
+  case ""$r| $present "" in none*|*"" $r ""*) strange ""each commit of the pull request must name its request on one line of its own, and each request's commits must sit together"";; esac
+  present=""$present $r""; last=$r
+done
+case ""$order "" in ""$present ""*) ;; *) strange ""the pull request does not hold the drafted requests in their order"";; esac
+for r in $present; do
+  [ ""$(printf '%s\n' ""$commits"" | grep ""^[0-9a-f]* $r "" | tail -n 1 | cut -d' ' -f1)"" = ""$(tip_of ""$r"")"" ] || strange ""the pull request changed after you decided""
+done
+[ -z ""$present"" ] || [ ""$head"" = ""$(tip_of ""$last"")"" ] || strange ""the pull request changed after you decided""
+kept=""""; tip=""""
+if [ ""$merged"" = true ]; then
+  for r in $present; do [ ""$(verdict ""$r"")"" = approved ] || strange ""you did not approve request #$r""; done
+  kept=$present
+elif [ ""$state"" = open ]; then
+  for r in $present; do
+    [ ""$(verdict ""$r"")"" = approved ] || break
+    kept=""$kept $r""; tip=$(tip_of ""$r"")
+  done
+fi
+left=""""; stopper=""""
+for r in $order; do case "" $kept "" in *"" $r ""*) ;; *) left=""$left $r"";; esac; done
+for r in $order; do [ ""$(verdict ""$r"")"" = approved ] || { stopper=$r; break; }; done
+why() {
+  [ ""$state"" = closed ] && [ ""$merged"" != true ] && { echo ""its pull request was closed without merging""; return; }
+  case ""$(verdict ""$1"")"" in
+    rejected) echo ""its cards were rejected"";;
+    deferred) echo ""its cards were deferred"";;
+    approved) if [ -n ""$stopper"" ]; then echo ""it was built on a request that was not approved""; else echo ""its commits were no longer in the pull request""; fi;;
+    *) echo ""its cards were not decided"";;
+  esac
+}
+if [ ""$merged"" != true ] && [ -n ""$kept"" ]; then
+  for r in $kept; do
+    read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
+    [ ""$out"" = ""open 1"" ] || end_batch ""request #$r is not in progress""
+  done
+  rows=""""
+  for sha in $(printf '%s\n' ""$commits"" | cut -d' ' -f1); do
+    read_or_stop -H ""Accept: application/vnd.github.patch"" ""$repo/commits/$sha""
+    id=$(printf '%s\n' ""$out"" | git patch-id --stable | cut -d' ' -f1)
+    [ -n ""$id"" ] || end_batch ""commit $sha changes nothing""
+    rows=""$rows
+| $sha | $id | approved |""
+    [ ""$sha"" = ""$tip"" ] && break
+  done
+fi
+fresh=""""
+for r in $left; do note ""$r"" ""$(why ""$r"")"" && fresh=""$fresh $r""; report=""$report #$r ($(why ""$r""))""; done
+stuck=""""
+if [ ""$state"" = closed ]; then
+  read_or_stop -X GET ""$repo/pulls"" -f state=open -f per_page=1 --jq length
+  if [ ""$out"" != 0 ]; then
+    for r in $left; do
+      case "" $fresh "" in *"" $r ""*) continue;; esac
+      read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
+      [ ""$out"" = ""open 1"" ] && stuck=""$stuck #$r""
+    done
+    left=$fresh
+  fi
+fi
+if [ ""$merged"" != true ]; then
+  if [ -z ""$kept"" ]; then
+    [ ""$state"" = open ] && shut
+    for r in $left; do requeue ""$r""; done
+    [ -z ""$stuck"" ] || { tell ""ACTION: check$stuck; pull request #$pull is closed and nothing was merged, yet they are still marked in progress and another pull request is open. Where that other pull request does not hold them, have your agent mark them accepted.""; exit 1; }
+    if [ $changed = yes ]; then tell ""FIXED: nothing was merged and pull request #$pull is closed.""; else tell ""CONFIRMED: nothing was merged and pull request #$pull is closed.""; fi
+    exit 0
+  fi
+  if [ ""$tip"" != ""$head"" ]; then
+    saved=""closing-batch-$pull-left-out-$(printf '%s' ""$head"" | cut -c 1-12)""
+    ask -X POST ""$repo/git/refs"" -f ref=""refs/heads/$saved"" -f sha=""$head""; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 0 ] || [ $rc -eq 6 ] || { echo ""ACTION: allow your agent to change the branches of this repository ($(said)).""; exit 1; }
+    read_or_stop ""$repo/git/ref/heads/$saved"" --jq .object.sha
+    [ ""$out"" = ""$head"" ] || end_batch ""the commits left out could not be saved on branch $saved""
+    write -X PATCH ""$repo/git/refs/heads/$branch"" -f sha=""$tip"" -F force=true
+    read_or_stop ""$repo/pulls/$pull"" --jq .head.sha
+    [ ""$out"" = ""$tip"" ] || { echo ""WAITING: the shortening of pull request #$pull has not shown yet. Your agent runs this step again later.""; exit 3; }
+    for r in $left; do requeue ""$r""; done
+    echo ""WAITING: pull request #$pull now holds only the approved requests, and its check runs again. The commits left out are kept on branch $saved. Your agent runs this step again later.""; exit 3
+  fi
+  for r in $left; do requeue ""$r""; done
+  pages ""$repo/issues/$pull/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[]""
+  missing=no
+  old=$IFS; IFS='
+'
+  for row in $rows; do printf '%s\n' ""$all"" | grep -qxF ""$row"" || missing=yes; done
+  IFS=$old
+  [ $missing = no ] || { write -X POST ""$repo/issues/$pull/comments"" -f body=""Owner approval record for pull request #$pull. Each approval is recorded against the commit's stable patch identity.
+
+| Commit | Patch identity | Decision |
+|---|---|---|$rows""; changed=yes; }
+  pages ""$repo/commits/$head/check-runs"" '.check_runs[] | if .status != ""completed"" then ""running"" elif (.conclusion == ""success"" or .conclusion == ""neutral"" or .conclusion == ""skipped"") then ""passed"" else ""failed"" end' .check_runs
+  case ""$all"" in
+    *failed*) order=$kept; end_batch ""a check failed on the pull request"";;
+    *running*) echo ""WAITING: the check on pull request #$pull has not finished. Your agent runs this step again later.""; exit 3;;
+  esac
+  checks=$all
+  read_or_stop ""$repo/pulls/$pull"" --jq .mergeable_state
+  case ""$out"" in
+    clean|unstable|has_hooks) ;;
+    unknown) echo ""WAITING: the repository host is still working out whether pull request #$pull can merge. Your agent runs this step again later.""; exit 3;;
+    blocked) [ -n ""$checks"" ] || { echo ""WAITING: the check on pull request #$pull has not started. Your agent runs this step again later.""; exit 3; }
+      order=$kept; end_batch ""the repository host refused the merge (blocked)"";;
+    *) refusal=$out; order=$kept; end_batch ""the repository host refused the merge ($refusal)"";;
+  esac
+  ask -X PUT ""$repo/pulls/$pull/merge"" -f merge_method=merge -f sha=""$head""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 3 ] && { echo ""ACTION: allow your agent to merge pull requests of this repository ($(said)).""; exit 1; }
+  [ $rc -eq 0 ] || { refusal=$(said); order=$kept; end_batch ""the repository host refused the merge ($refusal)""; }
+  read_or_stop ""$repo/pulls/$pull"" --jq '.merged | tostring'
+  [ ""$out"" = true ] || { echo ""WAITING: the merge of pull request #$pull has not shown yet. Your agent runs this step again later.""; exit 3; }
+  changed=yes
+fi
+for r in $left; do requeue ""$r""; done
+open_left=""""
+for r in $kept; do
+  for s in $(printf '%s\n' ""$commits"" | grep ""^[0-9a-f]* $r "" | cut -d' ' -f3 | sort -u); do
+    [ ""$s"" = 0 ] && continue
+    ask ""$repo/issues/$s"" --jq '[.state, ((.parent_issue_url // """") | split(""/"") | last)] | join("" "")'; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 4 ] && continue
+    [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)); pull request #$pull is merged and your agent then finishes closing its requests.""; exit 1; }
+    [ ""$out"" = ""open $r"" ] || continue
+    write -X PATCH ""$repo/issues/$s"" -f state=closed -f state_reason=completed; changed=yes
+  done
+  pages ""$repo/issues/$r/sub_issues"" '.[] | select(.state == ""open"") | .number'
+  for s in $all; do open_left=""$open_left #$s""; done
+  read_or_stop ""$repo/issues/$r"" --jq '.state, (.labels[].name | select(startswith(""request: "") or startswith(""priority: "")) | @uri)'
+  now=$(printf '%s\n' ""$out"" | head -n 1)
+  for l in $(printf '%s\n' ""$out"" | tail -n +2); do write -X DELETE ""$repo/issues/$r/labels/$l""; changed=yes; done
+  [ ""$now"" = open ] && { write -X PATCH ""$repo/issues/$r"" -f state=closed -f state_reason=completed; changed=yes; }
+  read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(startswith(""request: "") or startswith(""priority: ""))] | length | tostring)] | join("" "")'
+  [ ""$out"" = ""closed 0"" ] || { echo ""ACTION: allow your agent to change the issues of this repository; request #$r is not shown as closed.""; exit 1; }
+done
+closed=$(for r in $kept; do printf ' #%s' ""$r""; done)
+extra=""${open_left:+ Sub-issues no merged commit names stay open:$open_left.}""
+if [ $changed = yes ]; then tell ""FIXED: merged pull request #$pull and closed$closed.$extra""; else tell ""CONFIRMED: pull request #$pull is merged and$closed closed.$extra""; fi
+"
+unit-000226,unit-of-governance-type,governance-process
+unit-000226,value,Close a batch of requests after one decision by the owner.
+unit-000226,technical-statement,"Covers the repository whose working copy the agent runs in. The agent connection MUST allow changing its issues, branches and pull requests. A `closing-batch` is one review round, so rule `single-open-round` holds while it is open. The process MAY be run at any time; a starting question is not repeated while its answer stands. When `merge-closing-batch` reports WAITING the agent MUST run it again with the same values and MUST NOT ask the owner anything more. When it reports ACTION the agent MUST give the owner that line. Where the line says the pull request is closed, the batch has ended and the owner starts the process again. Where it says the pull request was merged, or names requests to check, the owner settles it by hand. Otherwise the agent MUST run `merge-closing-batch` again once what the line asks for is done, with the same values unless the line says they were wrong."
+unit-000226,governed-by,unit-000001
+unit-000226,permission,unit-000049
+unit-000226,name-evidence,"unit-000069: Appropriateness: close is the repository host's word for ending an issue, and the process ends requests."
+unit-000226,dependency,unit-000223
+unit-000226,dependency,unit-000210
+unit-000226,dependency,unit-000219
+unit-000226,output,unit-000248
+unit-000226,member-of,unit-000209
+unit-000226,status,active
+unit-000283,unit-of-governance-type,call-activity
+unit-000283,value,Run `connect-agent-account`.
+unit-000283,technical-statement,Call activity in `close-request`.
+unit-000283,governed-by,unit-000001
+unit-000283,permission,unit-000049
+unit-000283,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000283,member-of,unit-000209
+unit-000283,runs,unit-000170
+unit-000283,part-of,unit-000226
+unit-000284,unit-of-governance-type,call-activity
+unit-000284,value,Run `list-request-queue`.
+unit-000284,technical-statement,Call activity in `close-request`.
+unit-000284,governed-by,unit-000001
+unit-000284,permission,unit-000049
+unit-000284,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000284,member-of,unit-000209
+unit-000284,runs,unit-000231
+unit-000284,part-of,unit-000226
+unit-000284,predecessor,unit-000283
+unit-000285,unit-of-governance-type,call-activity
+unit-000285,value,Run `draft-closing-batch`.
+unit-000285,technical-statement,Call activity in `close-request`.
+unit-000285,governed-by,unit-000001
+unit-000285,permission,unit-000049
+unit-000285,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000285,member-of,unit-000209
+unit-000285,runs,unit-000232
+unit-000285,part-of,unit-000226
+unit-000285,predecessor,unit-000284
+unit-000286,unit-of-governance-type,call-activity
+unit-000286,value,Run `decide-closing-batch`.
+unit-000286,technical-statement,Call activity in `close-request`.
+unit-000286,governed-by,unit-000001
+unit-000286,permission,unit-000049
+unit-000286,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000286,member-of,unit-000209
+unit-000286,runs,unit-000234
+unit-000286,part-of,unit-000226
+unit-000286,predecessor,unit-000285
+unit-000287,unit-of-governance-type,call-activity
+unit-000287,value,Run `merge-closing-batch`.
+unit-000287,technical-statement,Call activity in `close-request`.
+unit-000287,governed-by,unit-000001
+unit-000287,permission,unit-000049
+unit-000287,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000287,member-of,unit-000209
+unit-000287,runs,unit-000235
+unit-000287,part-of,unit-000226
+unit-000287,predecessor,unit-000286
