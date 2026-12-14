@@ -1552,7 +1552,7 @@ unit-000166,dependency,unit-000155
 unit-000166,dependency,unit-000043
 unit-000166,dependency,unit-000153
 unit-000166,member-of,unit-000143
-unit-000166,scope,every-repository
+unit-000166,scope,wherever-adopted
 unit-000167,unit-of-governance-type,rule
 unit-000167,value,Each script that changes a setting must read the present state first and change only what differs from the required state.
 unit-000167,technical-statement,"A `script` that can write to a setting MUST read that setting's present state before any write, MUST NOT write when the state is already as required, and MUST read the state again after a write and report from that reading. It MUST leave unchanged anything it did not create that already meets or exceeds the required state."
