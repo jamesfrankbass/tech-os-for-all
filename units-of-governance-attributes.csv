@@ -473,7 +473,7 @@ unit-000046,name-evidence,unit-000069: Appropriateness: role is the established 
 unit-000046,member-of,unit-000110
 unit-000047,unit-of-governance-type,definition
 unit-000047,value,The role that decides on every change to a repository's records.
-unit-000047,technical-statement,The role that approves changes and alone amends FOUNDATION.md under its section 8.
+unit-000047,technical-statement,"The role that approves changes and names, under FOUNDATION.md section 8, the accounts that may amend it."
 unit-000047,governed-by,unit-000001
 unit-000047,permission,unit-000049
 unit-000047,name-evidence,unit-000069: Appropriateness: owner is the everyday term for the deciding party.
@@ -1445,7 +1445,7 @@ unit-000156,value-type,text
 unit-000156,cardinality,exactly-one
 unit-000158,unit-of-governance-type,parameter
 unit-000158,value,"A text naming one host account permitted to amend the foundation file, set by the owner."
-unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. A script receives all values joined by commas, with no spaces. Suggested value: the list already set on the repository where the agent can read it; otherwise the login that owns the repository, alone."
+unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. A script receives all values joined by commas, with no spaces. With no value, the only amendment author is the account that owns the repository. Suggested value: the list already set on the repository where the agent can read it; otherwise the login that owns the repository, alone."
 unit-000158,governed-by,unit-000001
 unit-000158,permission,unit-000049
 unit-000158,name-evidence,unit-000069: Transparency: names the value by what it holds.
