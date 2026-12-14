@@ -3043,3 +3043,14 @@ unit-000239,dependency,unit-000238
 unit-000239,member-of,unit-000209
 unit-000239,value-type,text
 unit-000239,cardinality,exactly-one
+unit-000240,unit-of-governance-type,parameter
+unit-000240,value,"A text naming one new request and the owner's triage of it, set by the owner."
+unit-000240,technical-statement,"Form: the request's issue number, a colon, then accepted-now, accepted-next, accepted-later or declined. One value for each request decided."
+unit-000240,governed-by,unit-000001
+unit-000240,permission,unit-000049
+unit-000240,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000240,dependency,unit-000213
+unit-000240,dependency,unit-000212
+unit-000240,member-of,unit-000209
+unit-000240,value-type,text
+unit-000240,cardinality,any
