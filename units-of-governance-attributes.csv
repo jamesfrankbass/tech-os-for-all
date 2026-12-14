@@ -879,7 +879,7 @@ unit-000091,dependency,unit-000085
 unit-000091,dependency,unit-000086
 unit-000091,dependency,unit-000087
 unit-000091,member-of,unit-000111
-unit-000091,scope,every-repository
+unit-000091,scope,wherever-adopted
 unit-000092,unit-of-governance-type,rule
 unit-000092,value,Each record value must follow the writing template for its type.
 unit-000092,technical-statement,Each `value` MUST satisfy the technical statement of the record whose variable is '<type>-template'.
