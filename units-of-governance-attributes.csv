@@ -2127,4 +2127,4 @@ unit-000191,rule-execution,unit-000161
 unit-000191,dependency,unit-000042
 unit-000191,dependency,unit-000014
 unit-000191,member-of,unit-000143
-unit-000191,scope,every-repository
+unit-000191,scope,wherever-adopted
