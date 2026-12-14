@@ -2157,3 +2157,15 @@ unit-000193,dependency,unit-000192
 unit-000193,member-of,unit-000142
 unit-000193,value-type,text
 unit-000193,cardinality,exactly-one
+unit-000194,unit-of-governance-type,parameter
+unit-000194,value,"A choice naming who may read the repository, set by the owner."
+unit-000194,technical-statement,public: anyone may read it. private: only accounts the owner invites may read it. Suggested value: private.
+unit-000194,governed-by,unit-000001
+unit-000194,permission,unit-000049
+unit-000194,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000194,dependency,unit-000145
+unit-000194,member-of,unit-000142
+unit-000194,value-type,enum
+unit-000194,cardinality,exactly-one
+unit-000194,allowed-value,public
+unit-000194,allowed-value,private
