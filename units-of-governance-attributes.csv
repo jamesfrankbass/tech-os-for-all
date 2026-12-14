@@ -3388,3 +3388,20 @@ count=$(printf '%s\n' ""$list"" | tail -n 1)
 if [ ""$count"" = ""0"" ]; then echo ""CONFIRMED: the request queue is empty.""; exit 0; fi
 echo ""CONFIRMED: $count in the request queue, in order: $(printf '%s\n' ""$list"" | head -n 1).""
 "
+unit-000232,unit-of-governance-type,process-step
+unit-000232,value,"Draft the final cards for each queued request you can finish, in queue order. Have each request's cards independently assessed. Put them in one pull request."
+unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: drafted, passing the validator, assessed as rule `independent-ai-agent-assessment` requires, and needing nothing further from the owner. A request that cannot be made final has no commit in the batch and MUST be set waiting, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. All commits MUST sit on one branch in queue order, each request's commits together. The branch's name MUST hold only letters, digits, dots, hyphens and slashes, and the batch MUST hold at most 250 commits. Each commit message MUST hold exactly one line of one of two forms: the word Request, a hash sign with the request's issue number, and a full stop; or the word Sub-issue, a hash sign with the record's sub-issue number, a comma, the word request, a hash sign with the request's issue number, and a full stop. The pull request MUST link each request by naming its number, without a closing keyword. The agent MUST close as not planned the sub-issue of each record it dropped. `closing-batch-commit` holds one value for each request in the batch, formed when the cards are presented. It has no cause to run when the queue is empty."
+unit-000232,governed-by,unit-000001
+unit-000232,permission,unit-000049
+unit-000232,name-evidence,unit-000072: An imperative verb names the action.
+unit-000232,dependency,unit-000223
+unit-000232,dependency,unit-000214
+unit-000232,dependency,unit-000086
+unit-000232,dependency,unit-000221
+unit-000232,dependency,unit-000220
+unit-000232,needs,unit-000242
+unit-000232,produces,unit-000243
+unit-000232,member-of,unit-000209
+unit-000232,status,active
+unit-000232,prerequisite,unit-000231
+unit-000232,performer,agent
