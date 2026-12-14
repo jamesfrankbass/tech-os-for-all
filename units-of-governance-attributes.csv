@@ -3031,3 +3031,15 @@ unit-000238,dependency,unit-000210
 unit-000238,member-of,unit-000209
 unit-000238,value-type,text
 unit-000238,cardinality,exactly-one
+unit-000239,unit-of-governance-type,parameter
+unit-000239,value,"A text naming a proposed triage and one reason for each new request, set by the step that proposes them."
+unit-000239,technical-statement,"One line for each request that `new-request-listing` names: the request, then accepted with a `request-priority` or declined, then one reason. A last line names the request the agent would start first."
+unit-000239,governed-by,unit-000001
+unit-000239,permission,unit-000049
+unit-000239,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000239,dependency,unit-000213
+unit-000239,dependency,unit-000212
+unit-000239,dependency,unit-000238
+unit-000239,member-of,unit-000209
+unit-000239,value-type,text
+unit-000239,cardinality,exactly-one
