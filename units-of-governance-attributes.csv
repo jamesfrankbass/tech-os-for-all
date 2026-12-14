@@ -1642,9 +1642,9 @@ esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
   out=$(gh api ""$@"" 2>&1) && return 0
-  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
-said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
 later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
 ask user --jq .login; rc=$?
 [ $rc -eq 5 ] && later
