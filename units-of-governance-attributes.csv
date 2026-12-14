@@ -909,7 +909,7 @@ unit-000093,rule-execution,unit-000129
 unit-000093,dependency,unit-000017
 unit-000093,dependency,unit-000023
 unit-000093,member-of,unit-000112
-unit-000093,scope,every-repository
+unit-000093,scope,wherever-adopted
 unit-000094,unit-of-governance-type,rule
 unit-000094,value,Each record value must be understandable by any adult without technical training.
 unit-000094,technical-statement,"A `value` MUST NOT contain code, record IDs or backticks, except the target name in backticks in a call activity. Technical detail MUST go in `technical-statement`."
