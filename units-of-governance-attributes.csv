@@ -3255,3 +3255,13 @@ unit-000278,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000278,member-of,unit-000209
 unit-000278,runs,unit-000170
 unit-000278,part-of,unit-000225
+unit-000279,unit-of-governance-type,call-activity
+unit-000279,value,Run `list-new-request`.
+unit-000279,technical-statement,Call activity in `triage-request`.
+unit-000279,governed-by,unit-000001
+unit-000279,permission,unit-000049
+unit-000279,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000279,member-of,unit-000209
+unit-000279,runs,unit-000227
+unit-000279,part-of,unit-000225
+unit-000279,predecessor,unit-000278
