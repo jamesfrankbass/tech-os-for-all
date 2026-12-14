@@ -3054,3 +3054,15 @@ unit-000240,dependency,unit-000212
 unit-000240,member-of,unit-000209
 unit-000240,value-type,text
 unit-000240,cardinality,any
+unit-000241,unit-of-governance-type,parameter
+unit-000241,value,"A text naming whether each triaged request shows its decided status and priority, set by the step that records them."
+unit-000241,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000241,governed-by,unit-000001
+unit-000241,permission,unit-000049
+unit-000241,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000241,dependency,unit-000190
+unit-000241,dependency,unit-000211
+unit-000241,dependency,unit-000212
+unit-000241,member-of,unit-000209
+unit-000241,value-type,text
+unit-000241,cardinality,exactly-one
