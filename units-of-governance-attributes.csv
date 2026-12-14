@@ -2705,7 +2705,7 @@ unit-000221,member-of,unit-000209
 unit-000221,scope,catalogue
 unit-000249,unit-of-governance-type,definition
 unit-000249,value,The attribute on a process step naming a record that defines something the step needs before it runs.
-unit-000249,technical-statement,"Key `needs`. Value: the record ID of a parameter, or of the definition of a thing that has to exist first. Allowed only on a process-step. Rule `supply-every-step-input` says where each comes from. Part of the graph that MUST stay acyclic."
+unit-000249,technical-statement,"Key `needs`. Value: the record ID of a parameter, or of the definition of a thing that has to exist first. It MUST NOT be the output of a governance process: a step names each value it uses. Allowed only on a process-step. Rule `supply-every-step-input` says where each comes from. Part of the graph that MUST stay acyclic."
 unit-000249,governed-by,unit-000001
 unit-000249,permission,unit-000049
 unit-000249,name-evidence,unit-000069: Appropriateness: the plain word for what has to be there before a step runs.
