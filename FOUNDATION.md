@@ -70,7 +70,7 @@ Every record in a governance dataset has exactly one type, in `unit-of-governanc
 | `definition` | Explains one concept |
 | `rule` | States one constraint |
 | `process-step` | Gives one action |
-| `governance-process` | Names an outcome; its steps are the call activities that are part of it |
+| `governance-process` | Names one piece of work; once designed, it has one output and the call activities that produce it |
 | `call-activity` | Runs one existing process step or governance process as a step of a governance process |
 | `parameter` | Names a value that a step or process uses or produces |
 | `collection` | Groups records under one topic |
@@ -83,7 +83,14 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - `predecessor` names the call activities in the same process that come directly before it. A call activity with none is a starting step.
 - `prerequisite` names the process steps that must be completed before a process step runs, in every process that uses it. In each process, a call activity running a step must have, among its predecessors followed back, one that runs each prerequisite, directly or within the process it runs.
 - Call activities with no predecessor path between them are concurrent: they may run in either order or at the same time.
-- `predecessor` and `prerequisite` never form a loop.
+- `predecessor`, `prerequisite`, `output`, `contains`, `needs` and `produces` never form a loop, alone or together with `dependency`, `runs` and `rule-execution`.
+- `output` names the one record that defines what a governance process produces, and `contains` names each value that record holds. `produces` names what a process step produces, and `needs` names what it needs. `output` names a definition; the other three each name a definition or a parameter.
+- One record is the `output` of at most one governance process, and no process step `produces` it.
+- No two call activities of one governance process run the same record.
+- An active governance process uses no placeholder: not its output, its call activities, or what they run.
+- In one run of an active governance process, counting the processes it runs, no two process steps produce the same record, and only a person's step that rule `single-pass-input` makes a starting step is reached more than once.
+- An active record does not become a placeholder.
+- The rules that compare a process's steps with each other and with its output (`produce-every-output-value`, `use-every-produced-value`, `single-pass-input` and the supply of each need in `supply-every-step-input`) apply to active governance processes; a process stays a placeholder while it is built.
 
 ## 6. Required attributes
 
@@ -101,6 +108,8 @@ A record's type may change. If its meaning changes too, it is retired and replac
 | `rule-execution` | rule | The record ID of the governance process that applies the rule |
 | `status` | `process-step`, `governance-process` | `active`, `placeholder` or `retired`. Any other record may hold it; with no value it is `active` |
 | `script` | `process-step`, unless its status is `placeholder` or its `performer` is `person` | The code that performs the step |
+| `output` | `governance-process` that is `active` or has steps | The record ID of the definition of the one thing it produces |
+| `produces` | `process-step`, unless its status is `placeholder` or `retired` | The record ID of something the step produces |
 | `runs` | `call-activity` | The record ID of the process step or governance process it runs |
 | `part-of` | `call-activity` | The record ID of the governance process it is a step of |
 | `value-type`, `cardinality` | `parameter`, and every key definition | The kind of value, and how many a record holding it may have |
@@ -109,7 +118,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - Every attribute key used in a table must have an active key definition.
 - The keys required on every record are exactly those whose key definitions declare `required`.
 - Where a key's values are fixed, its key definition lists each `allowed-value`.
-- `runs`, `part-of` and `predecessor` are allowed only on call activities, and `prerequisite` only on process steps.
+- `runs`, `part-of` and `predecessor` are allowed only on call activities, and `prerequisite` only on process steps. `needs` and `produces` are allowed only on process steps, `output` only on governance processes, and `contains` only on definitions.
 - The keys of another read dataset are declared by key definitions in its repository's governance dataset.
 
 ## 7. Domains
@@ -140,7 +149,8 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 **Running it.** It needs Python 3.8 or later and its standard library only; no network, packages or secrets. Run it with `python3 -I validate.py` from the root of a git checkout. A baseline commit must be present in that checkout.
 
 - `--catalogue` adds the rules whose scope is `catalogue`. The workflow sets it in the catalogue's own repository only.
-- `--baseline <commit>` checks section 3 against that commit: no record deleted, and no immutable value changed or removed. It may be given more than once.
+- `--interim` leaves out rule `use-every-produced-value`, which looks across records that change in separate commits. The workflow sets it for every commit of a pull request except the last, so a producer can be recorded one commit before what uses it.
+- `--baseline <commit>` checks against that commit what sections 2, 3 and 5 say never happens: no record deleted, no immutable value changed or removed, no column key dropped, and no active record made a placeholder. It may be given more than once.
 - `--dataset <prefix> <records file> <attributes file>` checks another read dataset's format against sections 2 and 3: columns, record IDs and row grouping.
 
 **The workflow** always comes from `main`, so a pull request cannot change the check that judges it. A branch must contain the latest `main` before it is checked. For a pull request into `main`, it checks every commit against `main` and against the commit before it, using `main`'s `validate.py`, or the pull request's own for an amendment. For a push to `main`, it checks the new commit against the previous one.
