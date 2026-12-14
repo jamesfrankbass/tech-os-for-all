@@ -773,7 +773,7 @@ unit-000083,rule-execution,unit-000119
 unit-000083,dependency,unit-000045
 unit-000083,dependency,unit-000031
 unit-000083,member-of,unit-000109
-unit-000083,scope,every-repository
+unit-000083,scope,wherever-adopted
 unit-000084,unit-of-governance-type,rule
 unit-000084,value,Each edit to a record must be assessed against every active record that references it.
 unit-000084,technical-statement,Every active record holding the edited record_id in a reference attribute MUST be assessed against the edited version; the count MUST appear on the change's decision card.
