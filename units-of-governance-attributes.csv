@@ -750,7 +750,7 @@ unit-000081,rationale,"Bundled changes cannot be assessed, approved or rejected 
 unit-000081,rule-execution,unit-000117
 unit-000081,dependency,unit-000051
 unit-000081,member-of,unit-000109
-unit-000081,scope,every-repository
+unit-000081,scope,wherever-adopted
 unit-000082,unit-of-governance-type,rule
 unit-000082,value,Each change to a record that keeps its meaning must edit its rows under the same record ID.
 unit-000082,technical-statement,A change that an assessor judges to preserve the concept MUST keep the record_id; immutable values follow FOUNDATION.md section 3.
