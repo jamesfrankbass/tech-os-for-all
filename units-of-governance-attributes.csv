@@ -2127,3 +2127,12 @@ unit-000191,dependency,unit-000042
 unit-000191,dependency,unit-000014
 unit-000191,member-of,unit-000143
 unit-000191,scope,wherever-adopted
+unit-000205,unit-of-governance-type,definition
+unit-000205,value,A governance dataset that its repository offers for other repositories to adopt.
+unit-000205,technical-statement,"The governance dataset of a repository whose validation workflow runs the validator with `--catalogue`, as FOUNDATION.md section 9 describes."
+unit-000205,governed-by,unit-000001
+unit-000205,permission,unit-000049
+unit-000205,name-evidence,unit-000069: Appropriateness: catalogue is the word the foundation file uses for the dataset that others adopt.
+unit-000205,dependency,unit-000005
+unit-000205,dependency,unit-000149
+unit-000205,member-of,unit-000142
