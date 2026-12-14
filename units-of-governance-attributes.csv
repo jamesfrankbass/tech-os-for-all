@@ -761,7 +761,7 @@ unit-000082,rationale,New IDs for small changes force every reference to change 
 unit-000082,rule-execution,unit-000118
 unit-000082,dependency,unit-000003
 unit-000082,member-of,unit-000109
-unit-000082,scope,every-repository
+unit-000082,scope,wherever-adopted
 unit-000083,unit-of-governance-type,rule
 unit-000083,value,Each record whose meaning changes must be retired and replaced by a new record.
 unit-000083,technical-statement,"The old record MUST get `status` retired and `replaced-by` naming the new record, in one commit that repoints references as FOUNDATION.md section 3 requires."
