@@ -2671,3 +2671,18 @@ unit-000220,dependency,unit-000210
 unit-000220,dependency,unit-000211
 unit-000220,member-of,unit-000209
 unit-000220,scope,catalogue
+unit-000221,unit-of-governance-type,rule
+unit-000221,value,Each request must show its present status on its issue.
+unit-000221,technical-statement,"The agent MUST set `request-status` accepted when the owner triages the request; in-progress when its review round's first commit is made; waiting when it cannot proceed, and only while no review round for it is open; and accepted again when what it waited for arrives or when its pull request closes without merging. The agent MUST close the request as done when its work is complete, which for a change is when its last pull request merges, and as declined when the owner declines it, and MUST then remove its request and priority labels."
+unit-000221,governed-by,unit-000001
+unit-000221,permission,unit-000049
+unit-000221,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000221,rationale,A status nobody updates tells the owner something untrue about their queue.
+unit-000221,rule-execution,unit-000215
+unit-000221,dependency,unit-000210
+unit-000221,dependency,unit-000211
+unit-000221,dependency,unit-000212
+unit-000221,dependency,unit-000213
+unit-000221,dependency,unit-000056
+unit-000221,member-of,unit-000209
+unit-000221,scope,catalogue
