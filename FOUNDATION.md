@@ -13,7 +13,7 @@ This file is the base that every row in this repository's datasets must conform 
 
 | Scope | Binds |
 |---|---|
-| `catalogue` | This repository only |
+| `catalogue` | The catalogue's own repository only |
 | `wherever-adopted` | This repository and every repository that adopts the rule |
 
 ## 2. One read format
@@ -139,12 +139,12 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 **Running it.** It needs Python 3.8 or later and its standard library only; no network, packages or secrets. Run it with `python3 -I validate.py` from the root of a git checkout. A baseline commit must be present in that checkout.
 
-- `--catalogue` adds the rules whose scope is `catalogue`. The workflow sets it in this repository only.
+- `--catalogue` adds the rules whose scope is `catalogue`. The workflow sets it in the catalogue's own repository only.
 - `--baseline <commit>` checks section 3 against that commit: no record deleted, and no immutable value changed or removed. It may be given more than once.
 - `--dataset <prefix> <records file> <attributes file>` checks another read dataset's format against sections 2 and 3: columns, record IDs and row grouping.
 
 **The workflow** always comes from `main`, so a pull request cannot change the check that judges it. A branch must contain the latest `main` before it is checked. For a pull request into `main`, it checks every commit against `main` and against the commit before it, using `main`'s `validate.py`, or the pull request's own for an amendment. For a push to `main`, it checks the new commit against the previous one.
 
-**The first run.** A founding merge has no workflow and no baseline on `main` yet. Before merging it, run `python3 -I validate.py --catalogue` in a clean checkout of the founding commit.
+**The first run.** A founding merge has no workflow and no baseline on `main` yet. Before merging it, run `python3 -I validate.py` with the repository's flags on the files of the founding commit.
 
 A commit that fails does not merge.
