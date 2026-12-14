@@ -798,7 +798,7 @@ unit-000085,dependency,unit-000057
 unit-000085,dependency,unit-000047
 unit-000085,dependency,unit-000060
 unit-000085,member-of,unit-000111
-unit-000085,scope,catalogue
+unit-000085,scope,wherever-adopted
 unit-000086,unit-of-governance-type,rule
 unit-000086,value,"Each change must be assessed by two fresh agents that did not draft it: one checking compliance, one arguing for rejection."
 unit-000086,technical-statement,"Each change MUST have two recorded assessments, each naming the model and session that made it; both sessions MUST differ from the drafting session, and the model MAY be the same. Assessors MUST see only the rules active at the baseline, the change, and the records it touches or that reference them."
