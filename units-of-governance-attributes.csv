@@ -278,7 +278,6 @@ unit-000028,member-of,unit-000108
 unit-000028,value-type,enum
 unit-000028,cardinality,exactly-one
 unit-000028,allowed-value,catalogue
-unit-000028,allowed-value,every-repository
 unit-000028,allowed-value,wherever-adopted
 unit-000029,unit-of-governance-type,definition
 unit-000029,value,The attribute on a rule naming the governance process that applies it.
