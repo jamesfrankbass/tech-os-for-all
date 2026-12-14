@@ -2272,11 +2272,12 @@ unit-000199,technical-statement,"Reads the connected account and the repository.
 unit-000199,governed-by,unit-000001
 unit-000199,permission,unit-000049
 unit-000199,name-evidence,unit-000072: An imperative verb names the action.
-unit-000199,dependency,unit-000147
-unit-000199,dependency,unit-000145
 unit-000199,dependency,unit-000148
-unit-000199,dependency,unit-000156
-unit-000199,dependency,unit-000194
+unit-000199,needs,unit-000147
+unit-000199,needs,unit-000156
+unit-000199,needs,unit-000194
+unit-000199,produces,unit-000145
+unit-000199,produces,unit-000271
 unit-000199,member-of,unit-000142
 unit-000199,status,active
 unit-000199,prerequisite,unit-000170
