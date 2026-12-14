@@ -2608,3 +2608,12 @@ unit-000214,dependency,unit-000211
 unit-000214,dependency,unit-000212
 unit-000214,member-of,unit-000209
 unit-000214,preferred-term,request queue
+unit-000215,unit-of-governance-type,governance-process
+unit-000215,value,Handle each request from capture to completion.
+unit-000215,technical-statement,"Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round, once the rules have been used."
+unit-000215,governed-by,unit-000001
+unit-000215,permission,unit-000049
+unit-000215,name-evidence,unit-000069: Appropriateness: handle is the everyday term for dealing with an item from receipt to closure.
+unit-000215,member-of,unit-000115
+unit-000215,member-of,unit-000209
+unit-000215,status,placeholder
