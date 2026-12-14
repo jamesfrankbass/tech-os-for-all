@@ -850,7 +850,7 @@ unit-000089,rule-execution,unit-000125
 unit-000089,dependency,unit-000057
 unit-000089,dependency,unit-000059
 unit-000089,member-of,unit-000111
-unit-000089,scope,every-repository
+unit-000089,scope,wherever-adopted
 unit-000090,unit-of-governance-type,rule
 unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and have an independent agent's review."
 unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags, MUST have one approve decision on every decision card, files included, and MUST have one review by an agent session that did not draft it."
