@@ -1674,7 +1674,9 @@ unit-000173,permission,unit-000049
 unit-000173,name-evidence,unit-000072: An imperative verb names the action.
 unit-000173,dependency,unit-000148
 unit-000173,dependency,unit-000058
-unit-000173,dependency,unit-000156
+unit-000173,needs,unit-000147
+unit-000173,needs,unit-000156
+unit-000173,produces,unit-000259
 unit-000173,member-of,unit-000142
 unit-000173,status,active
 unit-000173,prerequisite,unit-000172
