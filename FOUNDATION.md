@@ -83,7 +83,8 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - `predecessor` names the call activities in the same process that come directly before it. A call activity with none is a starting step.
 - `prerequisite` names the process steps that must be completed before a process step runs, in every process that uses it. In each process, a call activity running a step must have, among its predecessors followed back, one that runs each prerequisite, directly or within the process it runs.
 - Call activities with no predecessor path between them are concurrent: they may run in either order or at the same time.
-- `predecessor` and `prerequisite` never form a loop.
+- `predecessor`, `prerequisite`, `output`, `contains`, `needs` and `produces` never form a loop, alone or together with `dependency`, `runs` and `rule-execution`.
+- `output` names the one record that defines what a governance process produces, and `contains` names each value that record holds. `produces` names what a process step produces, and `needs` names what it needs. `output` names a definition; the other three each name a definition or a parameter.
 
 ## 6. Required attributes
 
@@ -109,7 +110,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - Every attribute key used in a table must have an active key definition.
 - The keys required on every record are exactly those whose key definitions declare `required`.
 - Where a key's values are fixed, its key definition lists each `allowed-value`.
-- `runs`, `part-of` and `predecessor` are allowed only on call activities, and `prerequisite` only on process steps.
+- `runs`, `part-of` and `predecessor` are allowed only on call activities, and `prerequisite` only on process steps. `needs` and `produces` are allowed only on process steps, `output` only on governance processes, and `contains` only on definitions.
 - The keys of another read dataset are declared by key definitions in its repository's governance dataset.
 
 ## 7. Domains

@@ -22,9 +22,11 @@ REQUIRED_BY_TYPE = {"rule": ["rationale", "rule-execution", "scope"], "process-s
                     "call-activity": ["runs", "part-of"], "parameter": ["value-type", "cardinality"]}
 REF_TARGET_TYPES = {"rule-execution": {"governance-process"}, "runs": {"process-step", "governance-process"}, "part-of": {"governance-process"},
                     "predecessor": {"call-activity"}, "prerequisite": {"process-step"}, "member-of": {"collection"},
-                    "permission": {"definition"}, "governed-by": {"domain"}}
-GRAPH_KEYS = {"dependency", "runs", "rule-execution", "predecessor", "prerequisite"}
-HOLDER_TYPES = {"runs": {"call-activity"}, "part-of": {"call-activity"}, "predecessor": {"call-activity"}, "prerequisite": {"process-step"}}
+                    "permission": {"definition"}, "governed-by": {"domain"}, "output": {"definition"},
+                    "contains": {"definition", "parameter"}, "needs": {"definition", "parameter"}, "produces": {"definition", "parameter"}}
+GRAPH_KEYS = {"dependency", "runs", "rule-execution", "predecessor", "prerequisite", "output", "contains", "needs", "produces"}
+HOLDER_TYPES = {"runs": {"call-activity"}, "part-of": {"call-activity"}, "predecessor": {"call-activity"}, "prerequisite": {"process-step"},
+                "needs": {"process-step"}, "produces": {"process-step"}, "output": {"governance-process"}, "contains": {"definition"}}
 ALLOWED_FILES = {"README.md", "FOUNDATION.md", "LICENSE", "validate.py", RECORDS, ATTRS}
 WORKFLOW = re.compile(r"\.github/workflows/[A-Za-z0-9._-]+\.ya?ml", re.ASCII)
 LICENSE_SHA256 = "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
