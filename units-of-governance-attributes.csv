@@ -269,7 +269,7 @@ unit-000027,value-type,text
 unit-000027,cardinality,exactly-one
 unit-000028,unit-of-governance-type,definition
 unit-000028,value,"The attribute on a rule naming where it binds, as the foundation's first section explains."
-unit-000028,technical-statement,"Key `scope`. Value: catalogue or every-repository, as FOUNDATION.md section 1 explains."
+unit-000028,technical-statement,"Key `scope`. Value: catalogue or wherever-adopted, as FOUNDATION.md section 1 explains."
 unit-000028,governed-by,unit-000001
 unit-000028,permission,unit-000049
 unit-000028,name-evidence,unit-000069: Appropriateness: scope is the established term for the range something applies to.
@@ -278,7 +278,7 @@ unit-000028,member-of,unit-000108
 unit-000028,value-type,enum
 unit-000028,cardinality,exactly-one
 unit-000028,allowed-value,catalogue
-unit-000028,allowed-value,every-repository
+unit-000028,allowed-value,wherever-adopted
 unit-000029,unit-of-governance-type,definition
 unit-000029,value,The attribute on a rule naming the governance process that applies it.
 unit-000029,technical-statement,Key `rule-execution`. Value: the record ID of a governance-process.
@@ -473,7 +473,7 @@ unit-000046,name-evidence,unit-000069: Appropriateness: role is the established 
 unit-000046,member-of,unit-000110
 unit-000047,unit-of-governance-type,definition
 unit-000047,value,The role that decides on every change to a repository's records.
-unit-000047,technical-statement,"The role that approves changes and names, under FOUNDATION.md section 8, the accounts that may amend it."
+unit-000047,technical-statement,The role that approves changes.
 unit-000047,governed-by,unit-000001
 unit-000047,permission,unit-000049
 unit-000047,name-evidence,unit-000069: Appropriateness: owner is the everyday term for the deciding party.
@@ -738,10 +738,10 @@ unit-000080,rule-execution,unit-000116
 unit-000080,dependency,unit-000003
 unit-000080,dependency,unit-000055
 unit-000080,member-of,unit-000109
-unit-000080,scope,every-repository
+unit-000080,scope,wherever-adopted
 unit-000081,unit-of-governance-type,rule
 unit-000081,value,"Each commit must add, edit, retire or replace one record."
-unit-000081,technical-statement,The record_ids whose rows change in a commit MUST be one record plus rows repointing references to it; retiring a record and adding its replacement count as one change.
+unit-000081,technical-statement,"The record_ids whose rows change in a commit MUST be one record, plus rows repointing references to it or, where it is a key definition replacing one `allowed-value`, the rows of that key restated from the old value to the new; retiring a record and adding its replacement count as one change."
 unit-000081,governed-by,unit-000001
 unit-000081,permission,unit-000049
 unit-000081,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -749,7 +749,7 @@ unit-000081,rationale,"Bundled changes cannot be assessed, approved or rejected 
 unit-000081,rule-execution,unit-000117
 unit-000081,dependency,unit-000051
 unit-000081,member-of,unit-000109
-unit-000081,scope,every-repository
+unit-000081,scope,wherever-adopted
 unit-000082,unit-of-governance-type,rule
 unit-000082,value,Each change to a record that keeps its meaning must edit its rows under the same record ID.
 unit-000082,technical-statement,A change that an assessor judges to preserve the concept MUST keep the record_id; immutable values follow FOUNDATION.md section 3.
@@ -760,7 +760,7 @@ unit-000082,rationale,New IDs for small changes force every reference to change 
 unit-000082,rule-execution,unit-000118
 unit-000082,dependency,unit-000003
 unit-000082,member-of,unit-000109
-unit-000082,scope,every-repository
+unit-000082,scope,wherever-adopted
 unit-000083,unit-of-governance-type,rule
 unit-000083,value,Each record whose meaning changes must be retired and replaced by a new record.
 unit-000083,technical-statement,"The old record MUST get `status` retired and `replaced-by` naming the new record, in one commit that repoints references as FOUNDATION.md section 3 requires."
@@ -772,7 +772,7 @@ unit-000083,rule-execution,unit-000119
 unit-000083,dependency,unit-000045
 unit-000083,dependency,unit-000031
 unit-000083,member-of,unit-000109
-unit-000083,scope,every-repository
+unit-000083,scope,wherever-adopted
 unit-000084,unit-of-governance-type,rule
 unit-000084,value,Each edit to a record must be assessed against every active record that references it.
 unit-000084,technical-statement,Every active record holding the edited record_id in a reference attribute MUST be assessed against the edited version; the count MUST appear on the change's decision card.
@@ -784,7 +784,7 @@ unit-000084,rule-execution,unit-000120
 unit-000084,dependency,unit-000082
 unit-000084,dependency,unit-000060
 unit-000084,member-of,unit-000109
-unit-000084,scope,catalogue
+unit-000084,scope,wherever-adopted
 unit-000085,unit-of-governance-type,rule
 unit-000085,value,"Each change in a review round must receive the owner's decision, recorded against its patch identity, before the round merges."
 unit-000085,technical-statement,Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Reject and defer remove the commit before merge.
@@ -798,7 +798,7 @@ unit-000085,dependency,unit-000057
 unit-000085,dependency,unit-000047
 unit-000085,dependency,unit-000060
 unit-000085,member-of,unit-000111
-unit-000085,scope,catalogue
+unit-000085,scope,wherever-adopted
 unit-000086,unit-of-governance-type,rule
 unit-000086,value,"Each change must be assessed by two fresh agents that did not draft it: one checking compliance, one arguing for rejection."
 unit-000086,technical-statement,"Each change MUST have two recorded assessments, each naming the model and session that made it; both sessions MUST differ from the drafting session, and the model MAY be the same. Assessors MUST see only the rules active at the baseline, the change, and the records it touches or that reference them."
@@ -812,7 +812,7 @@ unit-000086,dependency,unit-000050
 unit-000086,dependency,unit-000059
 unit-000086,member-of,unit-000111
 unit-000086,preferred-term,independent AI agent assessment
-unit-000086,scope,catalogue
+unit-000086,scope,wherever-adopted
 unit-000087,unit-of-governance-type,rule
 unit-000087,value,"Each request must have one issue before work starts, and each record drafted for it must have its own sub-issue."
 unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. Each drafted record MUST have one sub-issue, including rejected and deferred records."
@@ -824,7 +824,7 @@ unit-000087,rule-execution,unit-000123
 unit-000087,dependency,unit-000054
 unit-000087,dependency,unit-000055
 unit-000087,member-of,unit-000111
-unit-000087,scope,every-repository
+unit-000087,scope,wherever-adopted
 unit-000088,unit-of-governance-type,rule
 unit-000088,value,Each change to the main branch must arrive as a merge commit from a pull request that links its issue.
 unit-000088,technical-statement,The main branch MUST change only by merge commits of pull requests that link an issue.
@@ -837,7 +837,7 @@ unit-000088,dependency,unit-000053
 unit-000088,dependency,unit-000056
 unit-000088,dependency,unit-000054
 unit-000088,member-of,unit-000111
-unit-000088,scope,every-repository
+unit-000088,scope,wherever-adopted
 unit-000089,unit-of-governance-type,rule
 unit-000089,value,Each rule must apply only to review rounds whose baseline includes its merge.
 unit-000089,technical-statement,Assessments in a review round MUST use the rules active at its baseline.
@@ -849,7 +849,7 @@ unit-000089,rule-execution,unit-000125
 unit-000089,dependency,unit-000057
 unit-000089,dependency,unit-000059
 unit-000089,member-of,unit-000111
-unit-000089,scope,every-repository
+unit-000089,scope,wherever-adopted
 unit-000090,unit-of-governance-type,rule
 unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and have an independent agent's review."
 unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags, MUST have one approve decision on every decision card, files included, and MUST have one review by an agent session that did not draft it."
@@ -861,7 +861,7 @@ unit-000090,rule-execution,unit-000126
 unit-000090,dependency,unit-000058
 unit-000090,dependency,unit-000060
 unit-000090,member-of,unit-000111
-unit-000090,scope,every-repository
+unit-000090,scope,wherever-adopted
 unit-000091,unit-of-governance-type,rule
 unit-000091,value,Each review-round rule must apply only from the first review round after a repository's founding merge.
 unit-000091,technical-statement,"Rules `reserve-record-ids`, `one-change-per-commit`, `assess-dependants-on-edit`, `decide-each-change`, `independent-ai-agent-assessment`, `one-issue-per-request` MUST NOT apply to a founding merge."
@@ -878,7 +878,7 @@ unit-000091,dependency,unit-000085
 unit-000091,dependency,unit-000086
 unit-000091,dependency,unit-000087
 unit-000091,member-of,unit-000111
-unit-000091,scope,every-repository
+unit-000091,scope,wherever-adopted
 unit-000092,unit-of-governance-type,rule
 unit-000092,value,Each record value must follow the writing template for its type.
 unit-000092,technical-statement,Each `value` MUST satisfy the technical statement of the record whose variable is '<type>-template'.
@@ -896,7 +896,7 @@ unit-000092,dependency,unit-000066
 unit-000092,dependency,unit-000067
 unit-000092,dependency,unit-000068
 unit-000092,member-of,unit-000112
-unit-000092,scope,every-repository
+unit-000092,scope,wherever-adopted
 unit-000093,unit-of-governance-type,rule
 unit-000093,value,Each record name must meet the naming conventions of the foundation.
 unit-000093,technical-statement,Each `variable` MUST satisfy FOUNDATION.md section 4. validate.py checks its mechanical parts; assessors check the rest.
@@ -908,7 +908,7 @@ unit-000093,rule-execution,unit-000129
 unit-000093,dependency,unit-000017
 unit-000093,dependency,unit-000023
 unit-000093,member-of,unit-000112
-unit-000093,scope,every-repository
+unit-000093,scope,wherever-adopted
 unit-000094,unit-of-governance-type,rule
 unit-000094,value,Each record value must be understandable by any adult without technical training.
 unit-000094,technical-statement,"A `value` MUST NOT contain code, record IDs or backticks, except the target name in backticks in a call activity. Technical detail MUST go in `technical-statement`."
@@ -919,7 +919,7 @@ unit-000094,rationale,Governance only works if the people it binds can read it.
 unit-000094,rule-execution,unit-000130
 unit-000094,dependency,unit-000019
 unit-000094,member-of,unit-000112
-unit-000094,scope,every-repository
+unit-000094,scope,wherever-adopted
 unit-000095,unit-of-governance-type,rule
 unit-000095,value,"Each technical statement must state its record exactly, in structured English with requirement keywords and exact attribute names."
 unit-000095,technical-statement,"`technical-statement` MUST use RFC 2119 keywords for requirements, MUST name attributes and types by key, and MUST NOT contradict the value."
@@ -930,7 +930,7 @@ unit-000095,rationale,Plain values leave room for interpretation that agents and
 unit-000095,rule-execution,unit-000131
 unit-000095,dependency,unit-000020
 unit-000095,member-of,unit-000112
-unit-000095,scope,every-repository
+unit-000095,scope,wherever-adopted
 unit-000096,unit-of-governance-type,rule
 unit-000096,value,Each decision that can change independently must have its own record.
 unit-000096,technical-statement,"For each new or edited record, parts that an assessor judges could change for different reasons or at different times MUST be separate records."
@@ -943,7 +943,7 @@ unit-000096,dependency,unit-000002
 unit-000096,member-of,unit-000112
 unit-000096,preferred-term,easy to change
 unit-000096,alternative-term,ETC
-unit-000096,scope,every-repository
+unit-000096,scope,wherever-adopted
 unit-000097,unit-of-governance-type,rule
 unit-000097,value,"Each concept, value and position must be declared once and referred to everywhere else."
 unit-000097,technical-statement,"Content restating an existing record or FOUNDATION.md section MUST be replaced by a reference: a record ID in a reference attribute, the `variable` in backticks in text, or the section number."
@@ -956,7 +956,7 @@ unit-000097,dependency,unit-000003
 unit-000097,member-of,unit-000112
 unit-000097,preferred-term,don't repeat yourself
 unit-000097,alternative-term,DRY
-unit-000097,scope,every-repository
+unit-000097,scope,wherever-adopted
 unit-000098,unit-of-governance-type,rule
 unit-000098,value,"Each collection membership must leave unchanged who may read, approve or change a record."
 unit-000098,technical-statement,"Membership named in `member-of` MUST NOT change a record's `governed-by` or `permission`, and MUST NOT decide who approves it. A collection MUST NOT be named in `governed-by` or `permission`."
@@ -969,7 +969,7 @@ unit-000098,dependency,unit-000015
 unit-000098,dependency,unit-000021
 unit-000098,dependency,unit-000022
 unit-000098,member-of,unit-000110
-unit-000098,scope,every-repository
+unit-000098,scope,wherever-adopted
 unit-000099,unit-of-governance-type,rule
 unit-000099,value,Each collection must have no other collection as a member.
 unit-000099,technical-statement,A record whose `unit-of-governance-type` is collection MUST NOT hold `member-of`.
@@ -981,7 +981,7 @@ unit-000099,rule-execution,unit-000135
 unit-000099,dependency,unit-000015
 unit-000099,dependency,unit-000032
 unit-000099,member-of,unit-000106
-unit-000099,scope,every-repository
+unit-000099,scope,wherever-adopted
 unit-000100,unit-of-governance-type,rule
 unit-000100,value,Each dependency must name an existing record without forming a cycle.
 unit-000100,technical-statement,"The graph of `dependency`, `runs`, `rule-execution`, `predecessor` and `prerequisite` edges, with each governance process linked to its call activities, MUST be acyclic and every target MUST exist."
@@ -992,7 +992,7 @@ unit-000100,rationale,Circular dependencies leave declaration and execution orde
 unit-000100,rule-execution,unit-000136
 unit-000100,dependency,unit-000026
 unit-000100,member-of,unit-000113
-unit-000100,scope,every-repository
+unit-000100,scope,wherever-adopted
 unit-000101,unit-of-governance-type,rule
 unit-000101,value,"Each tracked file must be README.md, FOUNDATION.md, LICENSE, validate.py, the validation workflow or a dataset table."
 unit-000101,technical-statement,"Tracked paths MUST be README.md, FOUNDATION.md, LICENSE, validate.py, one host workflow file running validate.py, units-of-governance.csv and units-of-governance-attributes.csv."
@@ -1016,7 +1016,7 @@ unit-000102,member-of,unit-000113
 unit-000102,scope,catalogue
 unit-000103,unit-of-governance-type,rule
 unit-000103,value,"Each value and attribute in the tables must name no specific person or organisation, except when citing a published standard."
-unit-000103,technical-statement,"Tables MUST NOT contain names of people or organisations, usernames, email addresses, handles or links. Identifiers of published standards are citations."
+unit-000103,technical-statement,"Tables MUST NOT contain names of people or organisations, usernames, email addresses, handles or links. Identifiers of published standards are citations. The name of a command-line tool or host interface that a `script` calls is not the name of a person or organisation."
 unit-000103,governed-by,unit-000001
 unit-000103,permission,unit-000049
 unit-000103,name-evidence,unit-000069: Appropriateness: party is the established data term for a person or organisation.
@@ -1047,7 +1047,7 @@ unit-000105,rationale,Scattered rows hide a record's full declaration and fragme
 unit-000105,rule-execution,unit-000141
 unit-000105,dependency,unit-000004
 unit-000105,member-of,unit-000113
-unit-000105,scope,every-repository
+unit-000105,scope,wherever-adopted
 unit-000106,unit-of-governance-type,collection
 unit-000106,value,"A collection of the records about records, attributes and datasets."
 unit-000106,technical-statement,Collection. Members are the records whose `member-of` names this record.
@@ -1445,7 +1445,7 @@ unit-000156,value-type,text
 unit-000156,cardinality,exactly-one
 unit-000158,unit-of-governance-type,parameter
 unit-000158,value,"A text naming one host account permitted to amend the foundation file, set by the owner."
-unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. A script receives all values joined by commas, with no spaces. With no value, the only amendment author is the account that owns the repository. Suggested value: the list already set on the repository where the agent can read it; otherwise the login that owns the repository, alone."
+unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. A script receives all values joined by commas, with no spaces. Until the owner names any, the only amendment author is the account that owns the repository; naming any replaces that default. Suggested value: the list already set on the repository where the agent can read it; otherwise the login that owns the repository, alone."
 unit-000158,governed-by,unit-000001
 unit-000158,permission,unit-000049
 unit-000158,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -1512,7 +1512,7 @@ unit-000163,dependency,unit-000153
 unit-000163,dependency,unit-000155
 unit-000163,dependency,unit-000012
 unit-000163,member-of,unit-000143
-unit-000163,scope,every-repository
+unit-000163,scope,wherever-adopted
 unit-000164,unit-of-governance-type,rule
 unit-000164,value,"Each governance process must ask for every input, decision and access grant it can know in advance together, before its first action."
 unit-000164,technical-statement,"Every input a process uses MUST be a declared `parameter`. Every parameter value, decision and access grant that can be known in advance MUST be asked for in one message to each person, before any other step runs. A value the agent can work out MUST be offered as a suggestion, not asked as an open question. Decisions on separate changes MAY be recorded one by one, in the same sitting."
@@ -1525,7 +1525,7 @@ unit-000164,dependency,unit-000014
 unit-000164,dependency,unit-000152
 unit-000164,dependency,unit-000012
 unit-000164,member-of,unit-000143
-unit-000164,scope,every-repository
+unit-000164,scope,wherever-adopted
 unit-000165,unit-of-governance-type,rule
 unit-000165,value,Each failure a governance process meets must be recorded on an issue and then handled by a step of that process.
 unit-000165,technical-statement,"Applies to failures that have happened, not to every failure that could. When a run stops, or needs a human step its process does not declare, the cause MUST be recorded on an issue before the run is treated as finished. The process's next review round MUST propose a step that detects that cause and either corrects it or names the action that settles it. The process MAY run in the meantime."
@@ -1538,7 +1538,7 @@ unit-000165,dependency,unit-000012
 unit-000165,dependency,unit-000152
 unit-000165,dependency,unit-000054
 unit-000165,member-of,unit-000143
-unit-000165,scope,every-repository
+unit-000165,scope,wherever-adopted
 unit-000166,unit-of-governance-type,rule
 unit-000166,value,Each process step performed by a person must record why no script or agent performs it.
 unit-000166,technical-statement,"Each active `process-step` whose `performer` is person MUST hold `manual-reason`. Where the reason is a safeguard, the value MUST name the harm it prevents."
@@ -1551,7 +1551,7 @@ unit-000166,dependency,unit-000155
 unit-000166,dependency,unit-000043
 unit-000166,dependency,unit-000153
 unit-000166,member-of,unit-000143
-unit-000166,scope,every-repository
+unit-000166,scope,wherever-adopted
 unit-000167,unit-of-governance-type,rule
 unit-000167,value,Each script that changes a setting must read the present state first and change only what differs from the required state.
 unit-000167,technical-statement,"A `script` that can write to a setting MUST read that setting's present state before any write, MUST NOT write when the state is already as required, and MUST read the state again after a write and report from that reading. It MUST leave unchanged anything it did not create that already meets or exceeds the required state."
@@ -1563,7 +1563,7 @@ unit-000167,rule-execution,unit-000161
 unit-000167,dependency,unit-000042
 unit-000167,dependency,unit-000011
 unit-000167,member-of,unit-000143
-unit-000167,scope,every-repository
+unit-000167,scope,wherever-adopted
 unit-000168,unit-of-governance-type,rule
 unit-000168,value,Each check must have passed on the main branch's latest commit before branch protection requires it.
 unit-000168,technical-statement,Branch protection MUST NOT be given a required check until a check of that exact name has concluded success on the main branch's latest commit.
@@ -1576,7 +1576,7 @@ unit-000168,dependency,unit-000150
 unit-000168,dependency,unit-000151
 unit-000168,dependency,unit-000148
 unit-000168,member-of,unit-000142
-unit-000168,scope,every-repository
+unit-000168,scope,wherever-adopted
 unit-000169,unit-of-governance-type,rule
 unit-000169,value,"Each main branch must refuse deletion, forced changes, and any change that has not passed the required check in a pull request."
 unit-000169,technical-statement,"Branch protection on the main branch MUST refuse its deletion and any change that rewrites its history. It MUST admit a change only through a pull request that meets rule `merge-by-pull-request`, has passed the required check, and contains the latest main branch. The protection MUST NOT exempt any account. An account that administers the repository can still change the protection itself; this rule guards against mistakes, not against that account."
@@ -1590,7 +1590,7 @@ unit-000169,dependency,unit-000151
 unit-000169,dependency,unit-000150
 unit-000169,dependency,unit-000088
 unit-000169,member-of,unit-000142
-unit-000169,scope,every-repository
+unit-000169,scope,wherever-adopted
 unit-000170,unit-of-governance-type,process-step
 unit-000170,value,"Connect your host account to your agent. Allow it to change this repository, and its settings too if you want less to do."
 unit-000170,technical-statement,"The owner creates the agent connection from the host account that owns the repository named in `repository-name`. The connection MUST allow writing to the repository. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
@@ -2114,7 +2114,7 @@ unit-000190,dependency,unit-000011
 unit-000190,dependency,unit-000041
 unit-000190,dependency,unit-000160
 unit-000190,member-of,unit-000143
-unit-000190,scope,every-repository
+unit-000190,scope,wherever-adopted
 unit-000191,unit-of-governance-type,rule
 unit-000191,value,"Each script must read each parameter from the environment variable named after it, with a fixed prefix."
 unit-000191,technical-statement,"A `script` MUST read a `parameter` from the environment variable whose name is INPUT_ followed by the parameter's `variable` in upper case, with each hyphen replaced by an underscore. Values of a parameter that has several MUST be joined by commas, with no spaces, and MUST NOT themselves contain a comma."
@@ -2126,4 +2126,4 @@ unit-000191,rule-execution,unit-000161
 unit-000191,dependency,unit-000042
 unit-000191,dependency,unit-000014
 unit-000191,member-of,unit-000143
-unit-000191,scope,every-repository
+unit-000191,scope,wherever-adopted

@@ -14,7 +14,7 @@ This file is the base that every row in this repository's datasets must conform 
 | Scope | Binds |
 |---|---|
 | `catalogue` | This repository only |
-| `every-repository` | This repository and every repository that adopts the rule |
+| `wherever-adopted` | This repository and every repository that adopts the rule |
 
 ## 2. One read format
 
@@ -54,7 +54,7 @@ A record's `variable` is its name. Other records, scripts and text in backticks 
 1. **Meaning comes from the definition, never from the name.** A person, agent or script uses a key or record only after reading its definition: its `value` and `technical-statement`.
 2. **Name the concept, not its context.** A name holds no collection, domain, type, status, scope, owner, tool, vendor, version or date of the record it names. Those are attributes, and views show them.
 3. **Use the established term,** cited in `name-evidence` as a terminology source's record ID, `: `, and the reason.
-4. **Choose the word by what is named.** Definitions, parameters and other keys are nouns, except that a yes-or-no key names its property and a reference key names its relationship. Processes and steps start with a verb. Rules name their constraint. Collections name their topic.
+4. **Choose the word by what is named.** Definitions, parameters and other keys are nouns, except that a yes-or-no key names its property and a reference key names its relationship. Governance processes and process steps start with a verb. Call activities are nouns naming what they run. Rules name their constraint. Collections name their topic.
 5. **Keep names short and plain:** at most four words, lower case, joined by hyphens, singular for nouns other than collection topics, in British English. Abbreviate only when the abbreviation is the established term.
 6. **Keep names distinct.** No two names in a dataset are synonyms, or the same word in singular and plural.
 7. **Derive a name only from names that never change.** The only derived names are `apply-<rule>` for a rule's process and `<type>-template` for a type's writing template. Their own words are the parent name's.
@@ -97,7 +97,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 | `permission` | every record | The record ID of an access policy: a definition stating who may read, approve and change records |
 | `name-evidence` | every record | As in section 4, rule 3 |
 | `rationale` | rule | The problem the rule prevents |
-| `scope` | rule | `catalogue` or `every-repository`, as in section 1 |
+| `scope` | rule | `catalogue` or `wherever-adopted`, as in section 1 |
 | `rule-execution` | rule | The record ID of the governance process that applies the rule |
 | `status` | `process-step`, `governance-process` | `active`, `placeholder` or `retired`. Any other record may hold it; with no value it is `active` |
 | `script` | `process-step`, unless its status is `placeholder` or its `performer` is `person` | The code that performs the step |
@@ -126,7 +126,7 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 ## 8. Changing this file
 
-- Only an `amendment-author` amends this file. An **amendment** is a pull request that changes this file from a branch of this repository.
+- Only an account named in `amendment-author` amends this file. An **amendment** is a pull request that changes this file; one from outside this repository's own branches is refused.
 - `validate.py`, and anything under `.github/`, change only in an amendment. This file is never deleted.
 - An amendment may also change the tables, so a change of format and the data it needs land together. It is checked by its own `validate.py`.
 - A **founding merge** is the merge that first adds this file to `main`. It creates this file together with everything else.
