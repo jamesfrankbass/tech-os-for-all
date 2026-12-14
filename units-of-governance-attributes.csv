@@ -1591,7 +1591,7 @@ unit-000169,dependency,unit-000151
 unit-000169,dependency,unit-000150
 unit-000169,dependency,unit-000088
 unit-000169,member-of,unit-000142
-unit-000169,scope,every-repository
+unit-000169,scope,wherever-adopted
 unit-000170,unit-of-governance-type,process-step
 unit-000170,value,"Connect your host account to your agent. Allow it to change this repository, and its settings too if you want less to do."
 unit-000170,technical-statement,"The owner creates the agent connection from the host account that owns the repository named in `repository-name`. The connection MUST allow writing to the repository. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
