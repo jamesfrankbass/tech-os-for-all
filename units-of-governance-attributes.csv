@@ -2884,3 +2884,16 @@ unit-000267,contains,unit-000271
 unit-000267,contains,unit-000272
 unit-000267,contains,unit-000266
 unit-000267,member-of,unit-000142
+unit-000252,unit-of-governance-type,rule
+unit-000252,value,Each governance process must name its one output before it has steps.
+unit-000252,technical-statement,"FOUNDATION.md section 6 requires `output` on a governance process that is active or has steps. The record `output` names MUST hold at least one `contains`. The validator checks both at every commit, so a process's output is recorded before its first call activity."
+unit-000252,governed-by,unit-000001
+unit-000252,permission,unit-000049
+unit-000252,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000252,rationale,"Steps designed before the output is fixed do work the output never needed, and miss work it did."
+unit-000252,rule-execution,unit-000161
+unit-000252,dependency,unit-000012
+unit-000252,dependency,unit-000256
+unit-000252,dependency,unit-000257
+unit-000252,member-of,unit-000143
+unit-000252,scope,wherever-adopted
