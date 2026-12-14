@@ -1488,16 +1488,13 @@ unit-000161,member-of,unit-000143
 unit-000161,status,placeholder
 unit-000162,unit-of-governance-type,governance-process
 unit-000162,value,Confirm a repository is correctly set up for its owner and agent.
-unit-000162,technical-statement,"Covers one repository that the owner's own host account owns, after its founding merge. A repository owned by an organisation is not covered. Outcome: every step's result is CONFIRMED or FIXED, except an ACTION that the owner reports done and whose result the agent cannot read. A run with a WAITING result is unfinished; the agent runs the process again once the awaited event has happened. The agent's first message asks for the agent connection and every parameter value together. The agent then runs each script in step order and gives the owner every ACTION line of the run in one message. The process MAY be run again at any time; a starting step is not repeated while its result stands. The agent acts through the owner's host account, so the repository host cannot tell the two apart: branch protection guards against mistakes, and the agent's adherence to the rules, not the repository host, keeps decisions with the owner."
+unit-000162,technical-statement,"Covers one repository that the owner's own host account owns, after its founding merge. A repository owned by an organisation is not covered. The agent's first message asks for the agent connection and every parameter value together. The agent then runs each script in step order and gives the owner every ACTION line of the run in one message. The process MAY be run again at any time; a starting step is not repeated while its result stands. The agent acts through the owner's host account, so the repository host cannot tell the two apart: branch protection guards against mistakes, and the agent's adherence to the rules, not the repository host, keeps decisions with the owner."
 unit-000162,governed-by,unit-000001
 unit-000162,permission,unit-000049
 unit-000162,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
-unit-000162,dependency,unit-000156
-unit-000162,dependency,unit-000158
-unit-000162,dependency,unit-000159
 unit-000162,dependency,unit-000160
 unit-000162,dependency,unit-000058
-unit-000162,dependency,unit-000147
+unit-000162,output,unit-000266
 unit-000162,member-of,unit-000142
 unit-000162,status,active
 unit-000163,unit-of-governance-type,rule
