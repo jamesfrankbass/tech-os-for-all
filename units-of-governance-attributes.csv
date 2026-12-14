@@ -3066,3 +3066,15 @@ unit-000241,dependency,unit-000212
 unit-000241,member-of,unit-000209
 unit-000241,value-type,text
 unit-000241,cardinality,exactly-one
+unit-000277,unit-of-governance-type,definition
+unit-000277,value,"A statement of which requests were new, how the owner triaged each, and whether each issue shows it."
+unit-000277,technical-statement,The output of `triage-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000277,governed-by,unit-000001
+unit-000277,permission,unit-000049
+unit-000277,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000277,dependency,unit-000213
+unit-000277,dependency,unit-000273
+unit-000277,contains,unit-000238
+unit-000277,contains,unit-000240
+unit-000277,contains,unit-000241
+unit-000277,member-of,unit-000209
