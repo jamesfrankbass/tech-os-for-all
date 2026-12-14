@@ -2239,3 +2239,73 @@ unit-000198,member-of,unit-000142
 unit-000198,status,active
 unit-000198,performer,person
 unit-000198,manual-reason,"Only the owner can choose the repository's prefix and who may read it, and only the owner decides what it adopts. This safeguard stops an agent adopting a catalogue its owner has not approved."
+unit-000199,unit-of-governance-type,process-step
+unit-000199,value,Confirm the repository exists with the chosen visibility. Create it if it does not exist.
+unit-000199,technical-statement,"Reads the connected account and the repository. The result MUST be ACTION when the connected login is not the owning login in `repository-name`, when the repository belongs to an organisation, or when it exists with another visibility or with a default branch not named main. When it does not exist, the script creates it with one first file, and renames its first branch to main where the repository host named it otherwise. It MUST NOT change a repository that already exists."
+unit-000199,governed-by,unit-000001
+unit-000199,permission,unit-000049
+unit-000199,name-evidence,unit-000072: An imperative verb names the action.
+unit-000199,dependency,unit-000147
+unit-000199,dependency,unit-000145
+unit-000199,dependency,unit-000148
+unit-000199,dependency,unit-000156
+unit-000199,dependency,unit-000194
+unit-000199,member-of,unit-000142
+unit-000199,status,active
+unit-000199,prerequisite,unit-000170
+unit-000199,prerequisite,unit-000171
+unit-000199,prerequisite,unit-000198
+unit-000199,script,"set -u
+for input in INPUT_REPOSITORY_NAME INPUT_REPOSITORY_VISIBILITY; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_REPOSITORY_VISIBILITY"" in
+  public|private) ;;
+  *) echo ""INVALID: give the repository visibility as public or private.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
+owner=${INPUT_REPOSITORY_NAME%%/*}
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+if [ ""$(lower ""$out"")"" != ""$(lower ""$owner"")"" ]; then
+  echo ""ACTION: connect host account $owner to your agent, or correct the repository name; your agent is connected as $out.""; exit 1
+fi
+state() { ask ""$repo"" --jq '[.owner.type, .visibility, .default_branch] | join("" "")'; }
+state; rc=$?
+[ $rc -eq 5 ] && later
+created=no
+if [ $rc -eq 4 ]; then
+  private=true; [ ""$INPUT_REPOSITORY_VISIBILITY"" = ""public"" ] && private=false
+  ask -X POST user/repos -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true && created=yes
+  refusal=$(said)
+  state || { echo ""ACTION: create repository $INPUT_REPOSITORY_NAME on the repository host, as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main. Your agent could not create it ($refusal).""; exit 1; }
+  [ $created = yes ] || { echo ""ACTION: check the repository name; your agent could not create $INPUT_REPOSITORY_NAME ($refusal), yet a repository of that name answers.""; exit 1; }
+elif [ $rc -ne 0 ]; then
+  echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1
+fi
+set -- $out
+[ $# -eq 3 ] || later
+if [ ""$1"" != ""User"" ]; then echo ""ACTION: use a repository that your own host account owns; $INPUT_REPOSITORY_NAME belongs to an organisation, which this process does not cover.""; exit 1; fi
+if [ ""$2"" != ""$INPUT_REPOSITORY_VISIBILITY"" ]; then echo ""ACTION: decide which is right; repository $INPUT_REPOSITORY_NAME exists and is $2, and you chose $INPUT_REPOSITORY_VISIBILITY. Change it in the repository's settings, or correct your answer.""; exit 1; fi
+if [ ""$3"" != ""main"" ]; then
+  [ $created = yes ] && ask -X POST ""$repo/branches/$3/rename"" -f new_name=main
+  state && set -- $out
+  if [ ""${3:-}"" != ""main"" ]; then echo ""ACTION: in the settings of repository $INPUT_REPOSITORY_NAME, rename its default branch to main; it is ${3:-unknown}.""; exit 1; fi
+fi
+if [ $created = yes ]; then echo ""FIXED: repository $INPUT_REPOSITORY_NAME now exists and is $2.""; exit 0; fi
+echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
+"
