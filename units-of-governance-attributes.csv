@@ -2512,3 +2512,15 @@ unit-000201,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000201,member-of,unit-000142
 unit-000201,runs,unit-000198
 unit-000201,part-of,unit-000197
+unit-000202,unit-of-governance-type,call-activity
+unit-000202,value,Run `confirm-repository-existence`.
+unit-000202,technical-statement,Call activity in `adopt-catalogue`.
+unit-000202,governed-by,unit-000001
+unit-000202,permission,unit-000049
+unit-000202,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000202,member-of,unit-000142
+unit-000202,runs,unit-000199
+unit-000202,part-of,unit-000197
+unit-000202,predecessor,unit-000207
+unit-000202,predecessor,unit-000208
+unit-000202,predecessor,unit-000201
