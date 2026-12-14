@@ -897,7 +897,7 @@ unit-000092,dependency,unit-000066
 unit-000092,dependency,unit-000067
 unit-000092,dependency,unit-000068
 unit-000092,member-of,unit-000112
-unit-000092,scope,every-repository
+unit-000092,scope,wherever-adopted
 unit-000093,unit-of-governance-type,rule
 unit-000093,value,Each record name must meet the naming conventions of the foundation.
 unit-000093,technical-statement,Each `variable` MUST satisfy FOUNDATION.md section 4. validate.py checks its mechanical parts; assessors check the rest.
