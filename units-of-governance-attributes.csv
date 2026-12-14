@@ -2566,3 +2566,12 @@ unit-000210,name-evidence,unit-000069: Appropriateness: request is the word the 
 unit-000210,dependency,unit-000054
 unit-000210,dependency,unit-000055
 unit-000210,member-of,unit-000209
+unit-000211,unit-of-governance-type,definition
+unit-000211,value,"The stage a request has reached: new, accepted, in progress, waiting, done or declined."
+unit-000211,technical-statement,"new: the issue is open and carries no request label. accepted, in-progress and waiting: the issue is open and carries the label made of the word request, a colon, a space and that value. done and declined: the issue is closed, and its closing reason tells one from the other. A closed issue's state wins over any label it still carries."
+unit-000211,governed-by,unit-000001
+unit-000211,permission,unit-000049
+unit-000211,name-evidence,unit-000069: Appropriateness: status is the established term for a stage reached; request states whose.
+unit-000211,dependency,unit-000210
+unit-000211,member-of,unit-000209
+unit-000211,preferred-term,request status
