@@ -931,7 +931,7 @@ unit-000095,rationale,Plain values leave room for interpretation that agents and
 unit-000095,rule-execution,unit-000131
 unit-000095,dependency,unit-000020
 unit-000095,member-of,unit-000112
-unit-000095,scope,every-repository
+unit-000095,scope,wherever-adopted
 unit-000096,unit-of-governance-type,rule
 unit-000096,value,Each decision that can change independently must have its own record.
 unit-000096,technical-statement,"For each new or edited record, parts that an assessor judges could change for different reasons or at different times MUST be separate records."
