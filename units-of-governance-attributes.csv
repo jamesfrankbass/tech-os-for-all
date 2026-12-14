@@ -3111,3 +3111,17 @@ set -- $found
 if [ $# -eq 0 ]; then echo ""CONFIRMED: no request is new.""; exit 0; fi
 echo ""CONFIRMED: $# new, awaiting triage: $*.""
 "
+unit-000228,unit-of-governance-type,process-step
+unit-000228,value,Propose a status and a priority for every new request. Give one reason for each.
+unit-000228,technical-statement,"Covers every request that `new-request-listing` names. For each the agent MUST propose accepted with a `request-priority`, or declined, and MUST name the request it would start first. `triage-proposal` holds one line for each request and that last line, as its record states. It has no cause to run when no request is new."
+unit-000228,governed-by,unit-000001
+unit-000228,permission,unit-000049
+unit-000228,name-evidence,unit-000072: An imperative verb names the action.
+unit-000228,dependency,unit-000213
+unit-000228,dependency,unit-000212
+unit-000228,needs,unit-000238
+unit-000228,produces,unit-000239
+unit-000228,member-of,unit-000209
+unit-000228,status,active
+unit-000228,prerequisite,unit-000227
+unit-000228,performer,agent
