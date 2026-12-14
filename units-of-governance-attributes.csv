@@ -982,7 +982,7 @@ unit-000099,rule-execution,unit-000135
 unit-000099,dependency,unit-000015
 unit-000099,dependency,unit-000032
 unit-000099,member-of,unit-000106
-unit-000099,scope,every-repository
+unit-000099,scope,wherever-adopted
 unit-000100,unit-of-governance-type,rule
 unit-000100,value,Each dependency must name an existing record without forming a cycle.
 unit-000100,technical-statement,"The graph of `dependency`, `runs`, `rule-execution`, `predecessor` and `prerequisite` edges, with each governance process linked to its call activities, MUST be acyclic and every target MUST exist."
