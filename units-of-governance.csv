@@ -239,3 +239,5 @@ unit-000269,supply-every-step-input
 unit-000270,use-every-produced-value
 unit-000273,deliver-output-every-run
 unit-000274,declare-every-script-input
+unit-000275,wait-reason
+unit-000276,ask-input-earliest
