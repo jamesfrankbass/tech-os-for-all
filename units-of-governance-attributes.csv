@@ -920,7 +920,7 @@ unit-000094,rationale,Governance only works if the people it binds can read it.
 unit-000094,rule-execution,unit-000130
 unit-000094,dependency,unit-000019
 unit-000094,member-of,unit-000112
-unit-000094,scope,every-repository
+unit-000094,scope,wherever-adopted
 unit-000095,unit-of-governance-type,rule
 unit-000095,value,"Each technical statement must state its record exactly, in structured English with requirement keywords and exact attribute names."
 unit-000095,technical-statement,"`technical-statement` MUST use RFC 2119 keywords for requirements, MUST name attributes and types by key, and MUST NOT contradict the value."
