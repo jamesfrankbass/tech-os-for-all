@@ -84,7 +84,7 @@ unit-000010,name-evidence,unit-000071: Rule is the guidelines' term for a testab
 unit-000010,dependency,unit-000008
 unit-000010,member-of,unit-000107
 unit-000011,unit-of-governance-type,definition
-unit-000011,value,"A unit giving one action in plain instructions, carried out by its script or by a person."
+unit-000011,value,"A unit giving one action in plain instructions, carried out by its script, by an agent or by a person."
 unit-000011,technical-statement,A unit whose `unit-of-governance-type` is process-step. `needs` names what it needs and `produces` names what it produces.
 unit-000011,governed-by,unit-000001
 unit-000011,permission,unit-000049
