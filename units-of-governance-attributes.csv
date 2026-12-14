@@ -2855,3 +2855,16 @@ unit-000266,contains,unit-000263
 unit-000266,contains,unit-000264
 unit-000266,contains,unit-000265
 unit-000266,member-of,unit-000142
+unit-000267,unit-of-governance-type,definition
+unit-000267,value,"A statement of whether a repository exists, has adopted the catalogue and is set up."
+unit-000267,technical-statement,The adoption is complete when both states it holds are CONFIRMED or FIXED and its `setup-report` shows the setup confirmed.
+unit-000267,governed-by,unit-000001
+unit-000267,permission,unit-000049
+unit-000267,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000267,dependency,unit-000145
+unit-000267,dependency,unit-000192
+unit-000267,dependency,unit-000190
+unit-000267,contains,unit-000271
+unit-000267,contains,unit-000272
+unit-000267,contains,unit-000266
+unit-000267,member-of,unit-000142
