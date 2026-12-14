@@ -957,7 +957,7 @@ unit-000097,dependency,unit-000003
 unit-000097,member-of,unit-000112
 unit-000097,preferred-term,don't repeat yourself
 unit-000097,alternative-term,DRY
-unit-000097,scope,every-repository
+unit-000097,scope,wherever-adopted
 unit-000098,unit-of-governance-type,rule
 unit-000098,value,"Each collection membership must leave unchanged who may read, approve or change a record."
 unit-000098,technical-statement,"Membership named in `member-of` MUST NOT change a record's `governed-by` or `permission`, and MUST NOT decide who approves it. A collection MUST NOT be named in `governed-by` or `permission`."
