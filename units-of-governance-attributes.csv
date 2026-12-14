@@ -741,7 +741,7 @@ unit-000080,member-of,unit-000109
 unit-000080,scope,wherever-adopted
 unit-000081,unit-of-governance-type,rule
 unit-000081,value,"Each commit must add, edit, retire or replace one record."
-unit-000081,technical-statement,The record_ids whose rows change in a commit MUST be one record plus rows repointing references to it; retiring a record and adding its replacement count as one change.
+unit-000081,technical-statement,"The record_ids whose rows change in a commit MUST be one record, plus rows repointing references to it or, where it is a key definition replacing one `allowed-value`, the rows of that key restated from the old value to the new; retiring a record and adding its replacement count as one change."
 unit-000081,governed-by,unit-000001
 unit-000081,permission,unit-000049
 unit-000081,name-evidence,unit-000071: Names the rule by the constraint it states.
