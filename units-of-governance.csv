@@ -241,3 +241,4 @@ unit-000273,deliver-output-every-run
 unit-000274,declare-every-script-input
 unit-000275,wait-reason
 unit-000276,ask-input-earliest
+unit-000223,closing-batch
