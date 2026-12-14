@@ -2828,3 +2828,13 @@ unit-000271,dependency,unit-000190
 unit-000271,member-of,unit-000142
 unit-000271,value-type,text
 unit-000271,cardinality,exactly-one
+unit-000272,unit-of-governance-type,parameter
+unit-000272,value,"A text naming whether the main branch holds the foundation file through an adoption, set by the step that confirms it."
+unit-000272,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000272,governed-by,unit-000001
+unit-000272,permission,unit-000049
+unit-000272,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000272,dependency,unit-000190
+unit-000272,member-of,unit-000142
+unit-000272,value-type,text
+unit-000272,cardinality,exactly-one
