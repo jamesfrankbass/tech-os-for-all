@@ -944,7 +944,7 @@ unit-000096,dependency,unit-000002
 unit-000096,member-of,unit-000112
 unit-000096,preferred-term,easy to change
 unit-000096,alternative-term,ETC
-unit-000096,scope,every-repository
+unit-000096,scope,wherever-adopted
 unit-000097,unit-of-governance-type,rule
 unit-000097,value,"Each concept, value and position must be declared once and referred to everywhere else."
 unit-000097,technical-statement,"Content restating an existing record or FOUNDATION.md section MUST be replaced by a reference: a record ID in a reference attribute, the `variable` in backticks in text, or the section number."
