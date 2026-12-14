@@ -2232,19 +2232,14 @@ unit-000206,value-type,yes-no
 unit-000206,cardinality,exactly-one
 unit-000197,unit-of-governance-type,governance-process
 unit-000197,value,Adopt a catalogue into a new repository.
-unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. Outcome: the repository exists, its founding merge is the adoption, and `confirm-repository-setup` has reached its outcome. The agent's first message asks, together, for the agent connection, for every parameter value of this process and of `confirm-repository-setup`, and for the owner's approval; one reply answers the three starting steps. For this process the agent connection MUST also allow creating a repository, writing workflow files, and opening issues and pull requests, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it; the agent runs `confirm-repository-setup` again when each settles. When `confirm-catalogue-adoption` prints ACTION, the confirming steps after it report that the founding merge has not happened."
+unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. The agent's first message asks, together, for the agent connection, for every parameter value of this process and of `confirm-repository-setup`, and for the owner's approval; one reply answers the three starting steps. For this process the agent connection MUST also allow creating a repository, writing workflow files, and opening issues and pull requests, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it; the agent runs `confirm-repository-setup` again when each settles. When `confirm-catalogue-adoption` prints ACTION, the confirming steps after it report that the founding merge has not happened."
 unit-000197,governed-by,unit-000001
 unit-000197,permission,unit-000049
 unit-000197,name-evidence,"unit-000069: Appropriateness: adopt is the foundation file's word, and the process is named for what it does."
 unit-000197,dependency,unit-000192
 unit-000197,dependency,unit-000156
-unit-000197,dependency,unit-000193
-unit-000197,dependency,unit-000194
-unit-000197,dependency,unit-000195
-unit-000197,dependency,unit-000196
-unit-000197,dependency,unit-000206
-unit-000197,dependency,unit-000147
 unit-000197,dependency,unit-000162
+unit-000197,output,unit-000267
 unit-000197,member-of,unit-000142
 unit-000197,status,active
 unit-000198,unit-of-governance-type,process-step
