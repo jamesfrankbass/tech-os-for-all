@@ -784,7 +784,7 @@ unit-000084,rule-execution,unit-000120
 unit-000084,dependency,unit-000082
 unit-000084,dependency,unit-000060
 unit-000084,member-of,unit-000109
-unit-000084,scope,catalogue
+unit-000084,scope,wherever-adopted
 unit-000085,unit-of-governance-type,rule
 unit-000085,value,"Each change in a review round must receive the owner's decision, recorded against its patch identity, before the round merges."
 unit-000085,technical-statement,Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Reject and defer remove the commit before merge.
