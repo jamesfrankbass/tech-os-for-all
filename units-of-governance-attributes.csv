@@ -2169,3 +2169,15 @@ unit-000194,value-type,enum
 unit-000194,cardinality,exactly-one
 unit-000194,allowed-value,public
 unit-000194,allowed-value,private
+unit-000195,unit-of-governance-type,parameter
+unit-000195,value,"A text naming the repository whose catalogue is adopted, set by the owner."
+unit-000195,technical-statement,"The catalogue repository's full name on the repository host, written as `repository-name` is. It MUST differ from `repository-name`. Adopting a catalogue runs its validator on the machine the agent runs on, so a catalogue other than the suggested one deserves a second look. Suggested value: the repository this process is read from."
+unit-000195,governed-by,unit-000001
+unit-000195,permission,unit-000049
+unit-000195,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000195,dependency,unit-000205
+unit-000195,dependency,unit-000145
+unit-000195,dependency,unit-000156
+unit-000195,member-of,unit-000142
+unit-000195,value-type,text
+unit-000195,cardinality,exactly-one
