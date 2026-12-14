@@ -1863,7 +1863,7 @@ esac
 "
 unit-000177,unit-of-governance-type,process-step
 unit-000177,value,Confirm the required check passed on the main branch's latest commit.
-unit-000177,technical-statement,Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success.
+unit-000177,technical-statement,"Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success. Where the repository host did not run the check because the host account is locked, the result MUST name the account's billing settings as the place to act."
 unit-000177,governed-by,unit-000001
 unit-000177,permission,unit-000049
 unit-000177,name-evidence,unit-000072: An imperative verb names the action.
@@ -1891,20 +1891,25 @@ esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
   out=$(gh api ""$@"" 2>&1) && return 0
-  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
-said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
 later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
 passed() { ask -X GET ""$repo/commits/main/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
 passed; rc=$?
 [ $rc -eq 5 ] && later
-[ $rc -eq 4 ] && { echo ""ACTION: this repository has not had its founding merge, which comes first; it has no main branch.""; exit 1; }
+{ [ $rc -eq 4 ] || [ $rc -eq 6 ]; } && { echo ""ACTION: this repository has not had its founding merge, which comes first; it has no main branch.""; exit 1; }
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository's check results.""; exit 1; }
 case ""$out"" in
   success) echo ""CONFIRMED: check $INPUT_REQUIRED_CHECK_NAME passed on the main branch's latest commit."";;
   none) echo ""ACTION: give the exact name of the check; none named $INPUT_REQUIRED_CHECK_NAME ran on the main branch's latest commit.""; exit 1;;
   running) echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is still running on the main branch. Your agent runs this step again when it ends.""; exit 3;;
-  *) echo ""ACTION: decide with your agent how to repair the main branch; check $INPUT_REQUIRED_CHECK_NAME did not pass on it (result: $out). Your agent reads the check's log and explains it first. A problem with the host account, such as billing, also causes this.""; exit 1;;
+  *)
+    result=$out
+    ask -X GET ""$repo/commits/main/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '.check_runs[0].id' && ask ""$repo/check-runs/$out/annotations"" --jq '[.[].message] | join("" "")' || out=""""
+    case ""$(printf '%s' ""$out"" | tr 'A-Z' 'a-z')"" in *billing*|*""account is locked""*|*""spending limit""*) echo ""ACTION: open your host account's billing settings and resolve the notice shown there, then tell your agent. The repository host did not run check $INPUT_REQUIRED_CHECK_NAME because the account is locked.""; exit 1;; esac
+    out=$result
+    echo ""ACTION: decide with your agent how to repair the main branch; check $INPUT_REQUIRED_CHECK_NAME did not pass on it (result: $out). Your agent reads the check's log and explains it first. A problem with the host account also causes this.""; exit 1;;
 esac
 "
 unit-000178,unit-of-governance-type,process-step
