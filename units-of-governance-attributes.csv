@@ -437,8 +437,8 @@ unit-000042,member-of,unit-000108
 unit-000042,value-type,script
 unit-000042,cardinality,at-most-one
 unit-000043,unit-of-governance-type,definition
-unit-000043,value,The attribute on a process step naming who carries it out: its script or a person.
-unit-000043,technical-statement,Key `performer`. Value: script or person. No value means script.
+unit-000043,value,"The attribute on a process step naming who carries it out: its script, an agent or a person."
+unit-000043,technical-statement,"Key `performer`. Value: script, agent or person. No value means script. A step MUST have the value agent only where its work needs judgement that no script can give. Its `technical-statement` then MUST say what the agent does and what each record it produces holds."
 unit-000043,governed-by,unit-000001
 unit-000043,permission,unit-000049
 unit-000043,name-evidence,unit-000069: Appropriateness: performer is the established term for who carries out an action.
@@ -447,6 +447,7 @@ unit-000043,member-of,unit-000108
 unit-000043,value-type,enum
 unit-000043,cardinality,at-most-one
 unit-000043,allowed-value,script
+unit-000043,allowed-value,agent
 unit-000043,allowed-value,person
 unit-000044,unit-of-governance-type,definition
 unit-000044,value,A record whose structure is declared but whose working content is still to be built.
