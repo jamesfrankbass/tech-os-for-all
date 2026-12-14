@@ -838,7 +838,7 @@ unit-000088,dependency,unit-000053
 unit-000088,dependency,unit-000056
 unit-000088,dependency,unit-000054
 unit-000088,member-of,unit-000111
-unit-000088,scope,every-repository
+unit-000088,scope,wherever-adopted
 unit-000089,unit-of-governance-type,rule
 unit-000089,value,Each rule must apply only to review rounds whose baseline includes its merge.
 unit-000089,technical-statement,Assessments in a review round MUST use the rules active at its baseline.
