@@ -815,7 +815,7 @@ unit-000086,preferred-term,independent AI agent assessment
 unit-000086,scope,wherever-adopted
 unit-000087,unit-of-governance-type,rule
 unit-000087,value,"Each request must have one issue before work starts, and each record drafted for it must have its own sub-issue."
-unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. Each drafted record MUST have one sub-issue, including rejected and deferred records."
+unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. An agent told of a request in a session MUST open its issue in that session. Each drafted record MUST have one sub-issue, including rejected and deferred records."
 unit-000087,governed-by,unit-000001
 unit-000087,permission,unit-000049
 unit-000087,name-evidence,unit-000071: Names the rule by the constraint it states.
