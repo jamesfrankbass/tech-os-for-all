@@ -270,3 +270,4 @@ unit-000226,close-request
 unit-000283,closing-account-connection
 unit-000284,request-queue-search
 unit-000285,closing-batch-preparation
+unit-000286,closing-batch-reply

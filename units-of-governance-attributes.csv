@@ -3732,3 +3732,13 @@ unit-000285,member-of,unit-000209
 unit-000285,runs,unit-000232
 unit-000285,part-of,unit-000226
 unit-000285,predecessor,unit-000284
+unit-000286,unit-of-governance-type,call-activity
+unit-000286,value,Run `decide-closing-batch`.
+unit-000286,technical-statement,Call activity in `close-request`.
+unit-000286,governed-by,unit-000001
+unit-000286,permission,unit-000049
+unit-000286,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000286,member-of,unit-000209
+unit-000286,runs,unit-000234
+unit-000286,part-of,unit-000226
+unit-000286,predecessor,unit-000285
