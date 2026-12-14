@@ -2193,3 +2193,16 @@ unit-000196,dependency,unit-000148
 unit-000196,member-of,unit-000142
 unit-000196,value-type,text
 unit-000196,cardinality,exactly-one
+unit-000206,unit-of-governance-type,parameter
+unit-000206,value,"A yes or no naming whether the owner approves the adoption, set by the owner."
+unit-000206,technical-statement,"yes: the owner approves adopting `catalogue-repository` at `catalogue-commit` unchanged, on condition that the adopting script shows the copy equal. This is the one decision that rule `founding-merge-checks` requires for a verified adoption. Any other value stops the adoption."
+unit-000206,governed-by,unit-000001
+unit-000206,permission,unit-000049
+unit-000206,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000206,dependency,unit-000192
+unit-000206,dependency,unit-000047
+unit-000206,dependency,unit-000195
+unit-000206,dependency,unit-000196
+unit-000206,member-of,unit-000142
+unit-000206,value-type,yes-no
+unit-000206,cardinality,exactly-one
