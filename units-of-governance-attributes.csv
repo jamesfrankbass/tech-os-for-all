@@ -970,7 +970,7 @@ unit-000098,dependency,unit-000015
 unit-000098,dependency,unit-000021
 unit-000098,dependency,unit-000022
 unit-000098,member-of,unit-000110
-unit-000098,scope,every-repository
+unit-000098,scope,wherever-adopted
 unit-000099,unit-of-governance-type,rule
 unit-000099,value,Each collection must have no other collection as a member.
 unit-000099,technical-statement,A record whose `unit-of-governance-type` is collection MUST NOT hold `member-of`.
