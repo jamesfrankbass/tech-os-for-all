@@ -93,11 +93,11 @@ unit-000011,dependency,unit-000008
 unit-000011,member-of,unit-000107
 unit-000011,preferred-term,process step
 unit-000012,unit-of-governance-type,definition
-unit-000012,value,"A unit naming one outcome, achieved by the call activities that are part of it."
-unit-000012,technical-statement,"A unit whose `unit-of-governance-type` is governance-process. Its steps are the call activities whose `part-of` names it, ordered by `predecessor` (FOUNDATION.md section 5)."
+unit-000012,value,"A unit naming one piece of work that, once designed, has one output and the ordered steps that produce it."
+unit-000012,technical-statement,"A unit whose `unit-of-governance-type` is governance-process. `output` names the definition of its output, and that definition's `contains` names each value the output holds. Its steps are the call activities whose `part-of` names it, ordered by `predecessor` (FOUNDATION.md section 5). Its inputs are not listed on it: they are the records its steps name in `needs` that a process step whose `performer` is person produces."
 unit-000012,governed-by,unit-000001
 unit-000012,permission,unit-000049
-unit-000012,name-evidence,unit-000070: Process is the standard's term for activities that turn inputs into outcomes.
+unit-000012,name-evidence,unit-000070: Process is the standard's term for activities that use inputs to deliver an intended result.
 unit-000012,dependency,unit-000008
 unit-000012,member-of,unit-000107
 unit-000012,preferred-term,governance process
