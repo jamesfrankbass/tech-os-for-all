@@ -2712,3 +2712,15 @@ unit-000250,member-of,unit-000108
 unit-000250,member-of,unit-000143
 unit-000250,value-type,reference
 unit-000250,cardinality,any
+unit-000256,unit-of-governance-type,definition
+unit-000256,value,The attribute on a governance process naming the record that defines the one thing the process produces.
+unit-000256,technical-statement,Key `output`. Value: the record ID of a definition that holds `contains`. Allowed only on a governance-process. FOUNDATION.md section 6 says when it is required. Rule `deliver-output-every-run` says what a run that stops yields. Part of the graph that MUST stay acyclic.
+unit-000256,governed-by,unit-000001
+unit-000256,permission,unit-000049
+unit-000256,name-evidence,unit-000069: Appropriateness: output is the established term for the result of a process.
+unit-000256,dependency,unit-000004
+unit-000256,dependency,unit-000012
+unit-000256,member-of,unit-000108
+unit-000256,member-of,unit-000143
+unit-000256,value-type,reference
+unit-000256,cardinality,exactly-one
