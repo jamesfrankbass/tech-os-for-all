@@ -2897,3 +2897,18 @@ unit-000252,dependency,unit-000256
 unit-000252,dependency,unit-000257
 unit-000252,member-of,unit-000143
 unit-000252,scope,wherever-adopted
+unit-000268,unit-of-governance-type,rule
+unit-000268,value,Each value an output contains must be produced by exactly one step of its process.
+unit-000268,technical-statement,"For each active governance process: each record its output names in `contains` MUST be produced by exactly one of the process's call activities. A call activity produces what the process step it runs names in `produces`, or the `output` of the governance process it runs."
+unit-000268,governed-by,unit-000001
+unit-000268,permission,unit-000049
+unit-000268,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000268,rationale,A value no step produces is a promise nothing keeps. A value two steps produce leaves no one step answerable when it is wrong.
+unit-000268,rule-execution,unit-000161
+unit-000268,dependency,unit-000012
+unit-000268,dependency,unit-000013
+unit-000268,dependency,unit-000256
+unit-000268,dependency,unit-000257
+unit-000268,dependency,unit-000250
+unit-000268,member-of,unit-000143
+unit-000268,scope,wherever-adopted
