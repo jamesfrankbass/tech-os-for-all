@@ -49,7 +49,7 @@ jobs:
             if echo "$changed" | grep -qx 'FOUNDATION.md'; then
               allowed=",${AMENDERS:-$OWNER},"
               if [[ "$allowed" != *",$AUTHOR,"* ]]; then
-                echo "Only the owner amends FOUNDATION.md; $AUTHOR is not an amendment author (FOUNDATION.md section 8)"; exit 1
+                echo "Only an amendment author amends FOUNDATION.md; $AUTHOR is not an amendment author (FOUNDATION.md section 8)"; exit 1
               fi
               amendment=yes
             elif echo "$changed" | grep -qE '^(validate\.py|\.github/.*)$'; then

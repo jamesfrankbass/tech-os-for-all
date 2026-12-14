@@ -126,7 +126,7 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 ## 8. Changing this file
 
-- Only the owner amends this file. An **amendment** is a pull request that changes this file.
+- Only an `amendment-author` amends this file. An **amendment** is a pull request that changes this file from a branch of this repository.
 - `validate.py`, and anything under `.github/`, change only in an amendment. This file is never deleted.
 - An amendment may also change the tables, so a change of format and the data it needs land together. It is checked by its own `validate.py`.
 - A **founding merge** is the merge that first adds this file to `main`. It creates this file together with everything else.
@@ -143,7 +143,7 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 - `--baseline <commit>` checks section 3 against that commit: no record deleted, and no immutable value changed or removed. It may be given more than once.
 - `--dataset <prefix> <records file> <attributes file>` checks another read dataset's format against sections 2 and 3: columns, record IDs and row grouping.
 
-**The workflow** always comes from `main`, so a pull request cannot change the check that judges it. A branch must contain the latest `main` before it is checked. For a pull request into `main`, it checks every commit against `main` and against the commit before it, using `main`'s `validate.py`, or the pull request's own for an amendment by the owner. For a push to `main`, it checks the new commit against the previous one.
+**The workflow** always comes from `main`, so a pull request cannot change the check that judges it. A branch must contain the latest `main` before it is checked. For a pull request into `main`, it checks every commit against `main` and against the commit before it, using `main`'s `validate.py`, or the pull request's own for an amendment. For a push to `main`, it checks the new commit against the previous one.
 
 **The first run.** A founding merge has no workflow and no baseline on `main` yet. Before merging it, run `python3 -I validate.py --catalogue` in a clean checkout of the founding commit.
 
