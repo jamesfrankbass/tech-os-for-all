@@ -2494,3 +2494,12 @@ unit-000207,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000207,member-of,unit-000142
 unit-000207,runs,unit-000170
 unit-000207,part-of,unit-000197
+unit-000208,unit-of-governance-type,call-activity
+unit-000208,value,Run `give-setup-input`.
+unit-000208,technical-statement,Call activity in `adopt-catalogue`.
+unit-000208,governed-by,unit-000001
+unit-000208,permission,unit-000049
+unit-000208,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000208,member-of,unit-000142
+unit-000208,runs,unit-000171
+unit-000208,part-of,unit-000197
