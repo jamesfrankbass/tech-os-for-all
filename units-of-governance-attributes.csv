@@ -2551,3 +2551,9 @@ unit-000204,member-of,unit-000142
 unit-000204,runs,unit-000162
 unit-000204,part-of,unit-000197
 unit-000204,predecessor,unit-000203
+unit-000209,unit-of-governance-type,collection
+unit-000209,value,"A collection of the records about how requests are raised, triaged and ordered."
+unit-000209,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000209,governed-by,unit-000001
+unit-000209,permission,unit-000049
+unit-000209,name-evidence,unit-000075: Collections are labelled by their topic.
