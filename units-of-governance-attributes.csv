@@ -3712,3 +3712,13 @@ unit-000283,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000283,member-of,unit-000209
 unit-000283,runs,unit-000170
 unit-000283,part-of,unit-000226
+unit-000284,unit-of-governance-type,call-activity
+unit-000284,value,Run `list-request-queue`.
+unit-000284,technical-statement,Call activity in `close-request`.
+unit-000284,governed-by,unit-000001
+unit-000284,permission,unit-000049
+unit-000284,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000284,member-of,unit-000209
+unit-000284,runs,unit-000231
+unit-000284,part-of,unit-000226
+unit-000284,predecessor,unit-000283
