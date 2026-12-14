@@ -3139,3 +3139,99 @@ unit-000229,member-of,unit-000209
 unit-000229,status,active
 unit-000229,performer,person
 unit-000229,manual-reason,Only the owner decides which requests are accepted and how soon. This safeguard stops an agent choosing its own work.
+unit-000230,unit-of-governance-type,process-step
+unit-000230,value,Set each request's status and priority on its issue as the owner decided.
+unit-000230,technical-statement,"Reads each named issue before any write and changes only what differs. Accepted sets the labels that `request-status` and `request-priority` define, and keeps in-progress or waiting where the issue shows it. Declined closes the issue as not planned and removes both labels. It refuses a sub-issue, a pull request, the accepting of a closed request, the declining of a request closed for another reason or in progress, before it writes anything. Rule `triage-before-work` still requires the agent to quote the owner's reply on each issue. It has no cause to run when no triage was decided."
+unit-000230,governed-by,unit-000001
+unit-000230,permission,unit-000049
+unit-000230,name-evidence,unit-000072: An imperative verb names the action.
+unit-000230,dependency,unit-000211
+unit-000230,dependency,unit-000212
+unit-000230,dependency,unit-000217
+unit-000230,needs,unit-000147
+unit-000230,needs,unit-000240
+unit-000230,produces,unit-000241
+unit-000230,member-of,unit-000209
+unit-000230,status,active
+unit-000230,script,"set -uf
+[ -n ""${INPUT_TRIAGE_ENTRY:-}"" ] || { echo ""INVALID: TRIAGE_ENTRY is missing.""; exit 2; }
+wrong() { echo ""INVALID: give each triage entry as a request number, a colon, and accepted-now, accepted-next, accepted-later or declined.""; exit 2; }
+seen=""""
+old=$IFS; IFS=,; set -- $INPUT_TRIAGE_ENTRY; IFS=$old
+for d in ""$@""; do
+  n=${d%%:*}
+  case ""$n"" in """"|*[!0-9]*|0*) wrong;; esac
+  case ""${d#*:}"" in accepted-now|accepted-next|accepted-later|declined) ;; *) wrong;; esac
+  case "" $seen "" in *"" $n ""*) wrong;; esac
+  seen=""$seen $n""
+done
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+tab=$(printf '\t')
+look() {
+  ask ""$repo/issues/$1"" --jq '[.state, (.state_reason // ""none""), (if .pull_request then ""pull request"" elif .parent_issue_url then ""sub-issue"" else ""request"" end), ([.labels[].name | select(startswith(""request: "") or startswith(""priority: ""))] | sort | join(""|"")), ([.labels[].name | select(startswith(""request: "") or startswith(""priority: "")) | @uri] | sort | join("" ""))] | join(""\t"")'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 4 ] && { echo ""ACTION: decide the triage again without #$1; this repository has no such issue.""; exit 1; }
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)).""; exit 1; }
+  IFS=$tab read -r state reason kind labels coded <<END
+$out
+END
+}
+target() {
+  case ""$want"" in
+    declined) goal=""closed|not_planned|"";;
+    *) keep=""request: accepted""
+       case ""|$labels|"" in *""|request: in-progress|""*) keep=""request: in-progress"";; *""|request: waiting|""*) keep=""request: waiting"";; esac
+       ;;
+  esac
+}
+met() {
+  case ""$want"" in
+    declined) [ ""$state|$reason|$labels"" = ""$goal"" ];;
+    *) [ ""$state"" = open ] && [ ""$labels"" = ""priority: ${want#accepted-}|$keep"" ];;
+  esac
+}
+todo=""""; same=""""
+for d in ""$@""; do
+  n=${d%%:*}; want=${d#*:}
+  look ""$n""
+  [ ""$kind"" = request ] || { echo ""ACTION: decide the triage again without #$n; it is a $kind, not a request.""; exit 1; }
+  if [ ""$state"" = closed ]; then
+    case ""$want"" in
+      declined) [ ""$reason"" = not_planned ] || { echo ""ACTION: decide the triage again without #$n; it is already closed for another reason.""; exit 1; };;
+      *) echo ""ACTION: reopen request #$n before accepting it; it is closed.""; exit 1;;
+    esac
+  fi
+  target
+  case ""$want|$labels|"" in declined*""request: in-progress|""*) echo ""ACTION: decide the triage again without #$n; it is in progress, so close its review round before declining it.""; exit 1;; esac
+  if met; then same=""$same #$n""; else todo=""$todo $n""; fi
+done
+write() {
+  ask ""$@""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to change the issues of this repository ($(said)).""; exit 1; }
+}
+done_now=""""
+for n in $todo; do
+  want=$(printf '%s\n' ""$INPUT_TRIAGE_ENTRY"" | tr ',' '\n' | sed -n ""s/^$n://p"")
+  look ""$n""; target
+  for l in $coded; do
+    case ""$want|$l"" in ""declined|""*) ;; *""|priority%3A%20${want#accepted-}""|*""|$(printf '%s' ""$keep"" | sed 's/:/%3A/; s/ /%20/')"") continue;; esac
+    write -X DELETE ""$repo/issues/$n/labels/$l""
+  done
+  case ""$want"" in
+    declined) [ ""$state"" = open ] && write -X PATCH ""$repo/issues/$n"" -f state=closed -f state_reason=not_planned;;
+    *) write -X POST ""$repo/issues/$n/labels"" -f ""labels[]=$keep"" -f ""labels[]=priority: ${want#accepted-}"";;
+  esac
+  look ""$n""
+  met || { echo ""ACTION: allow your agent to change the issues of this repository; request #$n does not show the decided triage.""; exit 1; }
+  done_now=""$done_now #$n""
+done
+if [ -z ""$done_now"" ]; then echo ""CONFIRMED: the decided triage is already recorded on$same.""; exit 0; fi
+echo ""FIXED: recorded the decided triage on$done_now.${same:+ Already recorded on$same.}""
+"
