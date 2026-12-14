@@ -67,6 +67,7 @@ jobs:
             git show "$BASE:validate.py" > "$trusted"
             for c in $(git rev-list --reverse --topo-order "$BASE..$HEAD"); do
               baselines="--baseline $BASE"
+              if [ "$c" != "$HEAD" ]; then baselines="--interim $baselines"; fi
               for p in $(git rev-list --parents -n 1 "$c" | cut -d' ' -f2-); do
                 if [ "$p" != "$BASE" ] && git cat-file -e "$p:FOUNDATION.md" 2>/dev/null; then baselines="$baselines --baseline $p"; fi
               done

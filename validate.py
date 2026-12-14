@@ -2,9 +2,10 @@
 """Check FOUNDATION.md (sections 2 to 7) and the mechanically checkable rules.
 
 Run from the root of a git checkout, with Python 3.8 or later (standard library only):
-  python3 -I validate.py [--catalogue] [--baseline COMMIT]...
+  python3 -I validate.py [--catalogue] [--interim] [--baseline COMMIT]...
       check the governance dataset; --catalogue adds the rules whose scope is `catalogue`;
-      each --baseline adds FOUNDATION.md section 3 checks against COMMIT (no deleted record, no changed immutable value)
+      --interim leaves out rule use-every-produced-value, for a commit that is not the last of a pull request;
+      each --baseline adds the checks against COMMIT (no deleted record, no changed immutable value, no dropped column key, no active record made a placeholder)
   python3 -I validate.py --dataset PREFIX RECORDS ATTRIBUTES
       check another read dataset's format against FOUNDATION.md sections 2 and 3
 Exit code 0 means every check passed; 1 means at least one failed; 2 means it could not run.
@@ -240,6 +241,8 @@ for (ref,) in args_after("--baseline", 1):
     imm = {var[d] for d in order if flag(d, "immutable")} | {bvar[d] for d in border if flag(d, "immutable", B)}
     for r in border:
         if r not in ids: fail(f"{r} {bvar[r]}: deleted since {ref}; records are retired, never deleted"); continue
+        if (B[r]["status"] or ["active"])[0] == "active" and status(r) == "placeholder":
+            fail(f"{r} {bvar[r]}: was active at {ref} and is now a placeholder; an active record does not become a placeholder (FOUNDATION.md section 5)")
         for k in sorted(imm):
             if B[r][k] and sorted(B[r][k]) != sorted(A[r][k]):
                 fail(f"{r} {bvar[r]}: immutable '{k}' changed since {ref} from {sorted(B[r][k])} to {sorted(A[r][k])}; retire the record and replace it")
@@ -308,6 +311,97 @@ for proc, cas in steps_of.items():
         for pre in A[step]["prerequisite"]:
             if pre not in done:
                 fail(f"{c} {var[c]}: in {var[proc]}, prerequisite {var.get(pre, pre)} of {var[step]} is not run by an earlier call activity")
+
+# ---------------------------------------------------------------- section 5: outputs, and the rules on what steps need and produce
+INTERIM = "--interim" in ARGS
+is_output = collections.Counter(one(p, "output") for p in active if typ[p] == "governance-process" and one(p, "output") in ids)
+for o, n in is_output.items():
+    if n > 1: fail(f"{o} {var[o]}: is the output of {n} governance processes; one record is the output of at most one (FOUNDATION.md section 5)")
+def asks(s, scripted): return typ[s] == "process-step" and one(s, "performer") == "person" and not (set(A[s]["needs"]) & scripted)
+for rid in active:
+    if typ[rid] == "process-step":
+        if status(rid) != "placeholder" and not A[rid]["produces"]:
+            fail(f"{rid} {var[rid]}: a process step that is not a placeholder needs at least one 'produces' (FOUNDATION.md section 6)")
+        for v in A[rid]["produces"]:
+            if v in is_output: fail(f"{rid} {var[rid]}: produces {var[v]}, which is the output of a governance process; only that process produces it (FOUNDATION.md section 5)")
+            if v in ids and typ[v] == "parameter":
+                setter = (one(v, "value") or "").rsplit(", set by ", 1)[-1]
+                by_owner, by_step = setter.startswith("the owner"), setter.startswith(("a process step", "the step"))
+                if (by_owner or by_step) and by_step == (one(rid, "performer") == "person"):
+                    fail(f"{rid} {var[rid]}: produces {var[v]}, which its value says is set by {'a step' if by_step else 'the owner'}; its performer must {'not ' if by_step else ''}be person (rule supply-every-step-input)")
+        if len(A[rid]["script"]) == 1:
+            reads = set(re.findall(r"(?<![A-Za-z0-9_])INPUT_([A-Z0-9_]+)", A[rid]["script"][0]))
+            named = {var[n].upper().replace("-", "_") for n in A[rid]["needs"] if n in ids and typ[n] == "parameter"}
+            if reads != named: fail(f"{rid} {var[rid]}: its script reads {sorted(reads)} but its 'needs' names the parameters {sorted(named)} (rule declare-every-script-input)")
+    if typ[rid] == "governance-process":
+        out = one(rid, "output")
+        if out not in ids and (status(rid) != "placeholder" or steps_of.get(rid)):
+            fail(f"{rid} {var[rid]}: a governance process that is active or has steps needs 'output'; until its output is designed, keep it a placeholder without steps (rule define-output-first)")
+        if out in ids and not A[out]["contains"]: fail(f"{rid} {var[rid]}: its output {var[out]} needs at least one 'contains' (rule define-output-first)")
+def made(ca):
+    """What a call activity produces: its step's produces, or the output of the process it runs."""
+    t = one(ca, "runs")
+    if t not in ids: return set()
+    return set(A[t]["produces"]) if typ[t] == "process-step" else set(A[t]["output"])
+def supplied(ca):
+    """What a call activity makes available to later steps: what it produces, and each value an output among them contains, followed through."""
+    out, todo = set(), list(made(ca))
+    while todo:
+        v = todo.pop()
+        if v in ids and v not in out:
+            out.add(v)
+            if v in is_output: todo += A[v]["contains"]
+    return out
+def reached(ca, seen):
+    """Every run of a process step a call activity causes, directly or within the process it runs, counted each time."""
+    t = one(ca, "runs")
+    if t not in ids or t in seen: return []
+    if typ[t] == "process-step": return [t]
+    return [s for c in steps_of.get(t, []) for s in reached(c, seen | {t})]
+for proc in active:
+    if typ[proc] != "governance-process": continue
+    cas = steps_of.get(proc, [])
+    ran = collections.Counter(one(c, "runs") for c in cas)
+    for t, n in ran.items():
+        if n > 1 and t in ids: fail(f"{proc} {var[proc]}: {n} of its call activities run {var[t]}; a process runs a record at most once (FOUNDATION.md section 5)")
+    out = one(proc, "output")
+    if status(proc) != "active" or out not in ids: continue
+    for x in [out] + cas + [one(c, "runs") for c in cas]:
+        if x in ids and status(x) == "placeholder": fail(f"{proc} {var[proc]}: is active but uses the placeholder {var[x]} (FOUNDATION.md section 5)")
+    times = collections.Counter(s for c in cas for s in reached(c, {proc}))
+    starting = {one(c, "runs") for c in cas if not A[c]["predecessor"]}
+    scripted = {v for s in times if one(s, "performer") != "person" for v in A[s]["produces"]}
+    askers = {c for c in cas if one(c, "runs") in ids and asks(one(c, "runs"), scripted)}
+    for c in cas:
+        if c not in askers and not askers <= earlier(c): fail(f"{c} {var[c]}: in {var[proc]}, runs before every starting question to a person has been asked (rule single-pass-input)")
+    for s, n in sorted(times.items()):
+        if n > 1 and not asks(s, scripted): fail(f"{proc} {var[proc]}: {var[s]} runs {n} times in one run; only a person's starting step may be reached more than once (FOUNDATION.md section 5)")
+        if asks(s, scripted) and s not in starting: fail(f"{proc} {var[proc]}: {var[s]} asks a person for input but is not run by a starting call activity of this process (rule single-pass-input)")
+    held = set(A[out]["contains"])
+    for h in sorted(held):
+        makers = [c for c in cas if h in made(c)]
+        if len(makers) != 1:
+            fail(f"{proc} {var[proc]}: {var.get(h, h)}, which its output contains, is produced by {len(makers)} of its steps; exactly one is required (rule produce-every-output-value)")
+    producers = collections.defaultdict(set)
+    for s in times:
+        for v in A[s]["produces"]: producers[v].add(s)
+    for v, ss in sorted(producers.items()):
+        if len(ss) > 1: fail(f"{proc} {var[proc]}: {var.get(v, v)} is produced by {len(ss)} different steps ({', '.join(sorted(var[s] for s in ss))}); one value has one producing step (FOUNDATION.md section 5)")
+    before = {c: earlier(c) for c in cas}
+    for c in cas:
+        used = set(held)
+        for d in cas:
+            if c in before[d]:
+                for s in reached(d, {proc}): used |= set(A[s]["needs"])
+        if not INTERIM:
+            for m in sorted(made(c) - used):
+                fail(f"{c} {var[c]}: in {var[proc]}, {var.get(m, m)} is produced but neither contained in the output nor needed by a later step (rule use-every-produced-value)")
+        s = one(c, "runs")
+        if s not in ids or typ[s] != "process-step": continue
+        have = set()
+        for e in before[c]: have |= supplied(e)
+        for r in A[s]["needs"]:
+            if r not in have: fail(f"{c} {var[c]}: in {var[proc]}, {var.get(r, r)} is needed by {var[s]} but produced by no earlier step (rule supply-every-step-input)")
 
 # ---------------------------------------------------------------- section 4, rule 3: name evidence
 sources = by_var.get("terminology-sources")
