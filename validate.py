@@ -27,7 +27,7 @@ REF_TARGET_TYPES = {"rule-execution": {"governance-process"}, "runs": {"process-
                     "contains": {"definition", "parameter"}, "needs": {"definition", "parameter"}, "produces": {"definition", "parameter"}}
 GRAPH_KEYS = {"dependency", "runs", "rule-execution", "predecessor", "prerequisite", "output", "contains", "needs", "produces"}
 HOLDER_TYPES = {"runs": {"call-activity"}, "part-of": {"call-activity"}, "predecessor": {"call-activity"}, "prerequisite": {"process-step"},
-                "needs": {"process-step"}, "produces": {"process-step"}, "output": {"governance-process"}, "contains": {"definition"}}
+                "needs": {"process-step"}, "produces": {"process-step"}, "wait-reason": {"call-activity"}, "output": {"governance-process"}, "contains": {"definition"}}
 ALLOWED_FILES = {"README.md", "FOUNDATION.md", "LICENSE", "validate.py", RECORDS, ATTRS}
 WORKFLOW = re.compile(r"\.github/workflows/[A-Za-z0-9._-]+\.ya?ml", re.ASCII)
 LICENSE_SHA256 = "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
@@ -317,11 +317,13 @@ INTERIM = "--interim" in ARGS
 is_output = collections.Counter(one(p, "output") for p in active if typ[p] == "governance-process" and one(p, "output") in ids)
 for o, n in is_output.items():
     if n > 1: fail(f"{o} {var[o]}: is the output of {n} governance processes; one record is the output of at most one (FOUNDATION.md section 5)")
-def asks(s, scripted): return typ[s] == "process-step" and one(s, "performer") == "person" and not (set(A[s]["needs"]) & scripted)
+def asks(s, produced): return typ[s] == "process-step" and one(s, "performer") == "person" and not (set(A[s]["needs"]) & produced) and not A[s]["prerequisite"]
 for rid in active:
     if typ[rid] == "process-step":
         if status(rid) != "placeholder" and not A[rid]["produces"]:
             fail(f"{rid} {var[rid]}: a process step that is not a placeholder needs at least one 'produces' (FOUNDATION.md section 6)")
+        for v in A[rid]["needs"]:
+            if v in is_output: fail(f"{rid} {var[rid]}: needs {var[v]}, which is the output of a governance process; name each value it uses instead (FOUNDATION.md section 5)")
         for v in A[rid]["produces"]:
             if v in is_output: fail(f"{rid} {var[rid]}: produces {var[v]}, which is the output of a governance process; only that process produces it (FOUNDATION.md section 5)")
             if v in ids and typ[v] == "parameter":
@@ -361,6 +363,10 @@ def reached(ca, seen):
 for proc in active:
     if typ[proc] != "governance-process": continue
     cas = steps_of.get(proc, [])
+    for c in cas:
+        for w in A[c]["wait-reason"]:
+            if ": " not in w or not w.split(": ", 1)[1].strip() or w.split(": ", 1)[0] not in earlier(c):
+                fail(f"{c} {var[c]}: a wait-reason starts with the record ID of a call activity among its predecessors followed back, then ': ' and a reason (FOUNDATION.md section 5)")
     ran = collections.Counter(one(c, "runs") for c in cas)
     for t, n in ran.items():
         if n > 1 and t in ids: fail(f"{proc} {var[proc]}: {n} of its call activities run {var[t]}; a process runs a record at most once (FOUNDATION.md section 5)")
@@ -370,13 +376,43 @@ for proc in active:
         if x in ids and status(x) == "placeholder": fail(f"{proc} {var[proc]}: is active but uses the placeholder {var[x]} (FOUNDATION.md section 5)")
     times = collections.Counter(s for c in cas for s in reached(c, {proc}))
     starting = {one(c, "runs") for c in cas if not A[c]["predecessor"]}
-    scripted = {v for s in times if one(s, "performer") != "person" for v in A[s]["produces"]}
-    askers = {c for c in cas if one(c, "runs") in ids and asks(one(c, "runs"), scripted)}
+    produced = {v for s in times for v in A[s]["produces"]}
+    askers = {c for c in cas if one(c, "runs") in ids and asks(one(c, "runs"), produced)}
     for c in cas:
-        if c not in askers and not askers <= earlier(c): fail(f"{c} {var[c]}: in {var[proc]}, runs before every starting question to a person has been asked (rule single-pass-input)")
+        if c not in askers and not askers <= earlier(c): fail(f"{c} {var[c]}: in {var[proc]}, runs before every starting question to a person has been asked (rule ask-input-earliest)")
     for s, n in sorted(times.items()):
-        if n > 1 and not asks(s, scripted): fail(f"{proc} {var[proc]}: {var[s]} runs {n} times in one run; only a person's starting step may be reached more than once (FOUNDATION.md section 5)")
-        if asks(s, scripted) and s not in starting: fail(f"{proc} {var[proc]}: {var[s]} asks a person for input but is not run by a starting call activity of this process (rule single-pass-input)")
+        if n > 1 and not asks(s, produced): fail(f"{proc} {var[proc]}: {var[s]} runs {n} times in one run; only a person's starting step may be reached more than once (FOUNDATION.md section 5)")
+        if asks(s, produced) and s not in starting: fail(f"{proc} {var[proc]}: {var[s]} asks a person for input but is not run by a starting call activity of this process (rule ask-input-earliest)")
+    runs_steps, ahead, waits, maker = {}, collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
+    for s in times:
+        for v in A[s]["produces"]: maker[v].add(s)
+    def steps_run(c):
+        if c not in runs_steps: runs_steps[c] = set(reached(c, {proc}))
+        return runs_steps[c]
+    def walk(p, came, waited, seen):
+        """For each process step of process p, counting the processes it runs: the steps that come before it, and the steps a wait-reason says it waits for."""
+        for c in steps_of.get(p, []):
+            t = one(c, "runs")
+            if t not in ids or t in seen: continue
+            b, w = set(came), set(waited)
+            for e in earlier(c): b |= steps_run(e)
+            for e in [x.split(": ", 1)[0] for x in A[c]["wait-reason"]]:
+                if e in ids and typ[e] == "call-activity": w |= steps_run(e)
+            if typ[t] == "process-step": ahead[t] |= b; waits[t] |= w
+            else: walk(t, b, w, seen | {t})
+    walk(proc, set(), set(), {proc})
+    def depends(s):
+        """Every process step that step s depends on, as rule ask-input-earliest uses the word."""
+        out, todo = set(), [s]
+        while todo:
+            m = todo.pop()
+            for n in [x for v in A[m]["needs"] for x in maker[v]] + [x for x in A[m]["prerequisite"] if x in times] + list(waits[m]):
+                if n not in out: out.add(n); todo.append(n)
+        return out
+    later = {s for s in times if one(s, "performer") == "person" and not asks(s, produced)}
+    for s in sorted(later):
+        for q in sorted((ahead[s] & later) - depends(s) - {s}):
+            fail(f"{proc} {var[proc]}: {var[s]} is asked after {var[q]} without depending on it; ask for both together, or state what it waits for in a wait-reason (rule ask-input-earliest)")
     held = set(A[out]["contains"])
     for h in sorted(held):
         makers = [c for c in cas if h in made(c)]
@@ -395,6 +431,7 @@ for proc in active:
                 for s in reached(d, {proc}): used |= set(A[s]["needs"])
         if not INTERIM:
             for m in sorted(made(c) - used):
+                if m in is_output and (supplied(c) - {m}) & used: continue
                 fail(f"{c} {var[c]}: in {var[proc]}, {var.get(m, m)} is produced but neither contained in the output nor needed by a later step (rule use-every-produced-value)")
         s = one(c, "runs")
         if s not in ids or typ[s] != "process-step": continue
