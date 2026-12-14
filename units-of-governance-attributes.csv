@@ -2223,3 +2223,19 @@ unit-000197,dependency,unit-000147
 unit-000197,dependency,unit-000162
 unit-000197,member-of,unit-000142
 unit-000197,status,active
+unit-000198,unit-of-governance-type,process-step
+unit-000198,value,"Confirm or correct the suggested values for the new repository in one reply. Say in the same reply whether you approve adopting the catalogue unchanged, so that its rules bind your repository."
+unit-000198,technical-statement,"The agent MUST show its suggested value for `record-prefix`, `repository-visibility`, `catalogue-repository` and `catalogue-commit`. It MUST say how many rules the catalogue holds and that those whose scope is wherever-adopted will bind the repository. The owner's answer sets `adoption-approval`."
+unit-000198,governed-by,unit-000001
+unit-000198,permission,unit-000049
+unit-000198,name-evidence,unit-000072: An imperative verb names the action.
+unit-000198,dependency,unit-000193
+unit-000198,dependency,unit-000194
+unit-000198,dependency,unit-000195
+unit-000198,dependency,unit-000196
+unit-000198,dependency,unit-000206
+unit-000198,dependency,unit-000192
+unit-000198,member-of,unit-000142
+unit-000198,status,active
+unit-000198,performer,person
+unit-000198,manual-reason,"Only the owner can choose the repository's prefix and who may read it, and only the owner decides what it adopts. This safeguard stops an agent adopting a catalogue its owner has not approved."
