@@ -2557,3 +2557,12 @@ unit-000209,technical-statement,Collection. Members are the records whose `membe
 unit-000209,governed-by,unit-000001
 unit-000209,permission,unit-000049
 unit-000209,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000210,unit-of-governance-type,definition
+unit-000210,value,"An ask by a person for something to be added, changed or retired, recorded as one issue."
+unit-000210,technical-statement,The ask recorded by an issue that is not a sub-issue.
+unit-000210,governed-by,unit-000001
+unit-000210,permission,unit-000049
+unit-000210,name-evidence,unit-000069: Appropriateness: request is the word the existing rules use for what an issue records.
+unit-000210,dependency,unit-000054
+unit-000210,dependency,unit-000055
+unit-000210,member-of,unit-000209
