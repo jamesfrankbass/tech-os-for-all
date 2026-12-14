@@ -993,7 +993,7 @@ unit-000100,rationale,Circular dependencies leave declaration and execution orde
 unit-000100,rule-execution,unit-000136
 unit-000100,dependency,unit-000026
 unit-000100,member-of,unit-000113
-unit-000100,scope,every-repository
+unit-000100,scope,wherever-adopted
 unit-000101,unit-of-governance-type,rule
 unit-000101,value,"Each tracked file must be README.md, FOUNDATION.md, LICENSE, validate.py, the validation workflow or a dataset table."
 unit-000101,technical-statement,"Tracked paths MUST be README.md, FOUNDATION.md, LICENSE, validate.py, one host workflow file running validate.py, units-of-governance.csv and units-of-governance-attributes.csv."
