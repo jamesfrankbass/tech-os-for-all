@@ -2309,3 +2309,179 @@ fi
 if [ $created = yes ]; then echo ""FIXED: repository $INPUT_REPOSITORY_NAME now exists and is $2.""; exit 0; fi
 echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
+unit-000200,unit-of-governance-type,process-step
+unit-000200,value,Confirm the main branch holds the foundation file. Adopt the catalogue if it does not.
+unit-000200,technical-statement,"The result is CONFIRMED when FOUNDATION.md is on the main branch. Otherwise, before any write, the script MUST show all of these: `adoption-approval` is yes; `catalogue-commit` is on the main branch of `catalogue-repository`; the new repository's main branch holds nothing but its first file; the catalogue holds no file beyond those rule `file-allowlist` names; each file it copies matches the catalogue's own record of that file; restoring the prefix and the flags gives back the catalogue's tables and workflow exactly; and the copy passes its validator, run with an empty environment on the machine the agent runs on. It MUST write nothing to the main branch when any of these fails, and MUST stop when an open founding pull request or a branch named founding records a different adoption. It copies the foundation file, the validator, the two tables and the validation workflow, writes a README file naming the catalogue and the commit, and copies no licence. It records the owner's decision and these results on an issue, and makes the founding merge by merging a pull request that closes that issue."
+unit-000200,governed-by,unit-000001
+unit-000200,permission,unit-000049
+unit-000200,name-evidence,unit-000072: An imperative verb names the action.
+unit-000200,dependency,unit-000192
+unit-000200,dependency,unit-000148
+unit-000200,dependency,unit-000149
+unit-000200,dependency,unit-000156
+unit-000200,dependency,unit-000193
+unit-000200,dependency,unit-000195
+unit-000200,dependency,unit-000196
+unit-000200,dependency,unit-000206
+unit-000200,member-of,unit-000142
+unit-000200,status,active
+unit-000200,prerequisite,unit-000198
+unit-000200,prerequisite,unit-000199
+unit-000200,script,"set -u
+for input in INPUT_REPOSITORY_NAME INPUT_RECORD_PREFIX INPUT_CATALOGUE_REPOSITORY INPUT_CATALOGUE_COMMIT INPUT_ADOPTION_APPROVAL; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_RECORD_PREFIX"" in
+  *[!a-z]*) echo ""INVALID: give the record prefix as lower-case letters only.""; exit 2;;
+esac
+case ""$INPUT_CATALOGUE_REPOSITORY"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the catalogue repository as its owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the catalogue repository as its owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_CATALOGUE_COMMIT"" in
+  *[!0-9a-f]*) echo ""INVALID: give the catalogue commit as its full identifier.""; exit 2;;
+esac
+[ ${#INPUT_CATALOGUE_COMMIT} -eq 40 ] || { echo ""INVALID: give the catalogue commit as its full identifier.""; exit 2; }
+[ ${#INPUT_RECORD_PREFIX} -le 12 ] || { echo ""INVALID: give a record prefix of at most twelve letters.""; exit 2; }
+lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
+[ ""$(lower ""$INPUT_REPOSITORY_NAME"")"" != ""$(lower ""$INPUT_CATALOGUE_REPOSITORY"")"" ] || { echo ""INVALID: give a new repository, not the catalogue's own.""; exit 2; }
+[ ""$INPUT_ADOPTION_APPROVAL"" = ""yes"" ] || { echo ""INVALID: the adoption needs the owner's approval, given as yes.""; exit 2; }
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+source=""repos/$INPUT_CATALOGUE_REPOSITORY""
+set -f
+ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
+[ $rc -eq 5 ] && later
+if [ $rc -eq 0 ]; then echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME has had its founding merge.""; exit 0; fi
+[ $rc -eq 4 ] || { echo ""ACTION: allow your agent to read the files of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+stop() { echo ""ACTION: $1 The main branch of $INPUT_REPOSITORY_NAME was not changed.""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+command -v git >/dev/null 2>&1 || stop ""install the version-control tool on the machine your agent runs on; it is needed to check the copied files.""
+ask ""$source/compare/$INPUT_CATALOGUE_COMMIT...main"" --jq '.behind_by | tostring'
+need $? ""check the catalogue repository and commit; your agent could not find $INPUT_CATALOGUE_COMMIT in $INPUT_CATALOGUE_REPOSITORY""
+[ ""$out"" = ""0"" ] || stop ""choose a commit on the main branch of $INPUT_CATALOGUE_REPOSITORY; $INPUT_CATALOGUE_COMMIT is not on it.""
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""put one first file in repository $INPUT_REPOSITORY_NAME, on a branch named main; your agent found no main branch""
+parent=$out
+ask ""$repo/git/trees/$parent?recursive=1"" --jq '[.tree[].path] | join("" "")'
+need $? ""allow your agent to read the files of repository $INPUT_REPOSITORY_NAME""
+[ ""$out"" = ""README.md"" ] || stop ""choose a repository that holds nothing but its first file; $INPUT_REPOSITORY_NAME already holds: $out.""
+ask ""$source/git/trees/$INPUT_CATALOGUE_COMMIT?recursive=1"" --jq 'if .truncated then ""- - cut -"" else (.tree[] | select(.type != ""tree"") | [.path, .mode, .type, .sha] | join("" "")) end'
+need $? ""check the catalogue repository and commit; your agent could not list the files of $INPUT_CATALOGUE_REPOSITORY at $INPUT_CATALOGUE_COMMIT""
+listing=$out
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+trap 'echo ""WAITING: this step was interrupted. Your agent runs it again.""; exit 3' INT TERM HUP
+mkdir -p ""$work/old"" ""$work/new"" ""$work/back""
+copied=""""; flow=""""
+while read -r path mode kind sha; do
+  [ ""$kind"" = ""blob"" ] && [ ""$mode"" = ""100644"" ] || stop ""ask the catalogue's owner about its file $path; your agent copies only plain files.""
+  case ""$path"" in
+    FOUNDATION.md|validate.py|units-of-governance.csv|units-of-governance-attributes.csv) ;;
+    README.md|LICENSE) continue;;
+    .github/workflows/*/*) stop ""ask the catalogue's owner about its file $path; your agent copies one validation workflow and nothing else from that folder."";;
+    .github/workflows/*.yml|.github/workflows/*.yaml)
+      case ""$path"" in *[!A-Za-z0-9._/-]*|*..*) stop ""ask the catalogue's owner about its file $path; your agent copies only plainly named files."";; esac
+      [ -z ""$flow"" ] || stop ""ask the catalogue's owner why it holds two workflows; your agent copies exactly one validation workflow.""
+      flow=$path;;
+    *) stop ""ask the catalogue's owner about its file $path; your agent copies only the foundation file, the validator, the two tables and the validation workflow."";;
+  esac
+  ask -X GET ""$source/contents/$path"" -f ref=""$INPUT_CATALOGUE_COMMIT"" --jq .content
+  need $? ""check the catalogue commit; your agent could not read its file $path""
+  mkdir -p ""$work/old/.github/workflows"" ""$work/new/.github/workflows"" ""$work/back/.github/workflows""
+  printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/old/$path"" 2>/dev/null
+  [ ""$(git hash-object --no-filters ""$work/old/$path"" 2>/dev/null)"" = ""$sha"" ] || stop ""ask your agent to run this step again; the copy of $path it received does not match the catalogue's record of that file.""
+  copied=""$copied $path""
+done <<LIST
+$listing
+LIST
+for path in FOUNDATION.md validate.py units-of-governance.csv units-of-governance-attributes.csv; do
+  case "" $copied "" in *"" $path ""*) ;; *) stop ""check the catalogue repository and commit; at that commit it has no file $path."";; esac
+done
+[ -n ""$flow"" ] || stop ""check the catalogue repository and commit; at that commit it has no validation workflow.""
+from=$(sed -n '2p' ""$work/old/units-of-governance.csv"" | cut -d- -f1)
+case ""$from"" in """"|*[!a-z]*) stop ""check the catalogue commit; its records table has no readable record prefix."";; esac
+[ ""$from"" != ""$INPUT_RECORD_PREFIX"" ] || stop ""choose a record prefix other than $from, which the catalogue uses.""
+[ ""$(grep -c '^  VALIDATE_FLAGS: --catalogue$' ""$work/old/$flow"")"" = ""1"" ] || stop ""ask the catalogue's owner about its validation workflow; your agent could not find the one line that sets its flags.""
+swap() { sed -E ""s/(^|[^a-z])$1-([0-9]{6})/\\1$2-\\2/g""; }
+for path in $copied; do
+  case ""$path"" in
+    units-of-governance.csv|units-of-governance-attributes.csv)
+      swap ""$from"" ""$INPUT_RECORD_PREFIX"" < ""$work/old/$path"" > ""$work/new/$path""
+      swap ""$INPUT_RECORD_PREFIX"" ""$from"" < ""$work/new/$path"" > ""$work/back/$path"";;
+    ""$flow"")
+      sed 's/^  VALIDATE_FLAGS: --catalogue$/  VALIDATE_FLAGS: """"/' ""$work/old/$path"" > ""$work/new/$path""
+      sed 's/^  VALIDATE_FLAGS: """"$/  VALIDATE_FLAGS: --catalogue/' ""$work/new/$path"" > ""$work/back/$path"";;
+    *) cp ""$work/old/$path"" ""$work/new/$path""; continue;;
+  esac
+  cmp -s ""$work/old/$path"" ""$work/back/$path"" || stop ""choose another record prefix; with $INPUT_RECORD_PREFIX the copy of $path cannot be shown equal to the catalogue's.""
+  cmp -s ""$work/old/$path"" ""$work/new/$path"" && stop ""ask the catalogue's owner about its file $path; the change your agent makes to it had no effect.""
+done
+result=$(cd ""$work/new"" && env -i PATH=""$PATH"" python3 -I validate.py 2>&1); passed=$?
+result=$(printf '%s\n' ""$result"" | tail -n 1)
+{ [ $passed -eq 0 ] && case ""$result"" in PASSED*) true;; *) false;; esac; } || stop ""ask the catalogue's owner about commit $INPUT_CATALOGUE_COMMIT; its copy under prefix $INPUT_RECORD_PREFIX does not pass the validator ($result).""
+printf '# %s\n\nThis repository adopted the catalogue %s at commit %s, under the record prefix `%s`.\n\n- `FOUNDATION.md` sets the format of the records and the checks made on every change.\n- `units-of-governance.csv` and `units-of-governance-attributes.csv` hold the records. Each rule whose scope is `wherever-adopted` binds this repository.\n\nThis repository has no licence file. Its owner chooses one.\n' ""${INPUT_REPOSITORY_NAME#*/}"" ""$INPUT_CATALOGUE_REPOSITORY"" ""$INPUT_CATALOGUE_COMMIT"" ""$INPUT_RECORD_PREFIX"" > ""$work/new/README.md""
+send() {
+  out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+entries=""""
+for path in $copied README.md; do
+  { printf '{""encoding"":""base64"",""content"":""'; base64 < ""$work/new/$path"" | tr -d '\n'; printf '""}'; } > ""$work/body""
+  send POST ""$repo/git/blobs"" .sha
+  need $? ""allow your agent to write files, workflow files included, to $INPUT_REPOSITORY_NAME""
+  entries=""$entries,{\""path\"":\""$path\"",\""mode\"":\""100644\"",\""type\"":\""blob\"",\""sha\"":\""$out\""}""
+done
+printf '{""tree"":[%s]}' ""${entries#,}"" > ""$work/body""
+send POST ""$repo/git/trees"" .sha
+need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
+note=""Adopt $INPUT_CATALOGUE_REPOSITORY at $INPUT_CATALOGUE_COMMIT under prefix $INPUT_RECORD_PREFIX""
+printf '{""message"":""%s"",""tree"":""%s"",""parents"":[""%s""]}' ""$note"" ""$out"" ""$parent"" > ""$work/body""
+send POST ""$repo/git/commits"" .sha
+need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
+founding=$out
+title=""Founding merge: $note""
+ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:founding"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(.title)"" end'
+need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+request=${out%% *}
+[ ""$out"" = ""none"" ] || [ ""${out#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
+printf '{""ref"":""refs/heads/founding"",""sha"":""%s""}' ""$founding"" > ""$work/body""
+send POST ""$repo/git/refs"" .ref; rc=$?
+if [ $rc -eq 6 ]; then
+  ask ""$repo/commits/founding"" --jq '""\(.parents[0].sha) \(.commit.message)""'
+  need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+  [ ""$out"" = ""$parent $note"" ] || stop ""rename or remove the branch named founding in $INPUT_REPOSITORY_NAME, then tell your agent; your agent did not make it.""
+  printf '{""sha"":""%s"",""force"":true}' ""$founding"" > ""$work/body""
+  send PATCH ""$repo/git/refs/heads/founding"" .ref; rc=$?
+fi
+need $rc ""allow your agent to make a branch in $INPUT_REPOSITORY_NAME""
+if [ ""$request"" = ""none"" ]; then
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"")][0].number // \""none\""""
+  need $? ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME""
+  if [ ""$out"" = ""none"" ]; then
+    ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner approved adopting the catalogue unchanged, in one decision given in the reply that started this run. Catalogue: $INPUT_CATALOGUE_REPOSITORY at commit $INPUT_CATALOGUE_COMMIT, which the script showed to be on that catalogue's main branch. Record prefix: $INPUT_RECORD_PREFIX. Before writing, the script showed that each copied file matches the catalogue's record of it, that restoring the prefix and the workflow's flags gives back the catalogue's tables and workflow exactly, and that the copy passes its validator: $result The pull request that closes this issue holds the founding commit."" --jq .number
+    need $? ""allow your agent to open issues in $INPUT_REPOSITORY_NAME""
+  fi
+  ask -X POST ""$repo/pulls"" -f title=""$title"" -f head=founding -f base=main -f body=""Closes #$out."" --jq .number
+  need $? ""allow your agent to open pull requests in $INPUT_REPOSITORY_NAME""
+  request=$out
+fi
+ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge; refusal=$(said)
+ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] && [ ""$out"" = ""file"" ] || stop ""ask your agent to run this step again; the founding pull request is open but not merged ($refusal).""
+ask -X DELETE ""$repo/git/refs/heads/founding""
+echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $INPUT_CATALOGUE_REPOSITORY under prefix $INPUT_RECORD_PREFIX ($result).""
+"
