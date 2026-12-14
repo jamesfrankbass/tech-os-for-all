@@ -1016,7 +1016,7 @@ unit-000102,member-of,unit-000113
 unit-000102,scope,catalogue
 unit-000103,unit-of-governance-type,rule
 unit-000103,value,"Each value and attribute in the tables must name no specific person or organisation, except when citing a published standard."
-unit-000103,technical-statement,"Tables MUST NOT contain names of people or organisations, usernames, email addresses, handles or links. Identifiers of published standards are citations."
+unit-000103,technical-statement,"Tables MUST NOT contain names of people or organisations, usernames, email addresses, handles or links. Identifiers of published standards are citations. The name of a command-line tool or host interface that a `script` calls is not the name of a person or organisation."
 unit-000103,governed-by,unit-000001
 unit-000103,permission,unit-000049
 unit-000103,name-evidence,unit-000069: Appropriateness: party is the established data term for a person or organisation.
