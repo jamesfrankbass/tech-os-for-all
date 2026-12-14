@@ -3318,3 +3318,15 @@ unit-000243,dependency,unit-000051
 unit-000243,member-of,unit-000209
 unit-000243,value-type,text
 unit-000243,cardinality,any
+unit-000245,unit-of-governance-type,parameter
+unit-000245,value,"A text naming one request of a closing batch and the owner's decision on its cards, set by the owner."
+unit-000245,technical-statement,"Form: the issue number of a request that `closing-batch-commit` names, a colon, then approved, rejected or deferred. Approved means the owner approved every card of that request, as rule `decide-each-change` requires. One rejected or deferred card makes the request rejected or deferred. One value for each request in the batch; a request with no value counts as not decided."
+unit-000245,governed-by,unit-000001
+unit-000245,permission,unit-000049
+unit-000245,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000245,dependency,unit-000223
+unit-000245,dependency,unit-000060
+unit-000245,dependency,unit-000085
+unit-000245,member-of,unit-000209
+unit-000245,value-type,text
+unit-000245,cardinality,any
