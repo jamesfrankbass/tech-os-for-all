@@ -3420,3 +3420,274 @@ unit-000234,member-of,unit-000209
 unit-000234,status,active
 unit-000234,performer,person
 unit-000234,manual-reason,Only the owner decides each change. This safeguard stops an agent merging work the owner has not approved.
+unit-000235,unit-of-governance-type,process-step
+unit-000235,value,Merge the approved requests of the batch and close them. Write on each other request why it was not closed.
+unit-000235,technical-statement,"Acts only where each request the pull request holds is a drafted one, in the drafted order, with the last commit `closing-batch-commit` names. It reads each commit's request, and its sub-issue where given, from the one line `draft-closing-batch` requires. It takes requests in order up to the first that is not approved. That request and each after it leave the pull request, because their commits were built on it: their commits are saved on a branch whose name starts with closing-batch, the pull request's branch is shortened, the check runs again and the result is WAITING. Before merging it requires each approved request to be in progress and each commit to change something, and records the owner's approval against each commit's patch identity on the pull request. It waits while a check on the latest commit is running, and while the repository host blocks the merge and no check has run. After the merge it closes each merged request and each sub-issue of it that a merged commit names, and removes the request's status and priority labels. Each request not closed gets a comment naming why and, where it is in progress, returns to accepted, as rule `track-request-status` requires. Where it finds the pull request already closed, requests it commented on in an earlier run still in progress, and another pull request open, it changes nothing and its result is ACTION naming them. The batch ends where nothing is approved, the pull request does not match what was drafted, holds more than 250 commits or sits on a branch with other characters in its name, an approved request is not in progress, a commit changes nothing, the commits left out cannot be saved, a check fails, or the repository host refuses the merge: nothing is merged, the pull request is closed, and the result names every request and says the pull request is closed. For its own comments it counts only those made by the connected account. It has no cause to run when no batch was decided."
+unit-000235,governed-by,unit-000001
+unit-000235,permission,unit-000049
+unit-000235,name-evidence,unit-000072: An imperative verb names the action.
+unit-000235,dependency,unit-000223
+unit-000235,dependency,unit-000052
+unit-000235,dependency,unit-000085
+unit-000235,dependency,unit-000221
+unit-000235,needs,unit-000147
+unit-000235,needs,unit-000243
+unit-000235,needs,unit-000245
+unit-000235,produces,unit-000246
+unit-000235,member-of,unit-000209
+unit-000235,status,active
+unit-000235,script,"set -uf
+for input in INPUT_CLOSING_BATCH_COMMIT INPUT_CLOSING_BATCH_DECISION; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+wrong_draft() { echo ""INVALID: give each closing batch commit as the pull request number, a slash, a request number, an at sign and the 40-character ID of that request's last commit, all for one pull request.""; exit 2; }
+wrong() { echo ""INVALID: give each closing batch decision as a request number the closing batch commits name, a colon, and approved, rejected or deferred.""; exit 2; }
+pull=""""; order=""""
+old=$IFS; IFS=,; set -- $INPUT_CLOSING_BATCH_COMMIT; IFS=$old
+for d in ""$@""; do
+  p=${d%%/*}; rest=${d#*/}; n=${rest%%@*}; sha=${rest#*@}
+  case ""$p"" in """"|*[!0-9]*|0*) wrong_draft;; esac
+  case ""$n"" in """"|*[!0-9]*|0*) wrong_draft;; esac
+  case ""$sha"" in *[!0-9a-f]*) wrong_draft;; esac
+  [ ${#sha} -eq 40 ] && [ ""$d"" = ""$p/$n@$sha"" ] || wrong_draft
+  [ -z ""$pull"" ] || [ ""$pull"" = ""$p"" ] || wrong_draft
+  case "" $order "" in *"" $n ""*) wrong_draft;; esac
+  pull=$p; order=""$order $n""
+done
+decided=""""
+old=$IFS; IFS=,; set -- $INPUT_CLOSING_BATCH_DECISION; IFS=$old
+for d in ""$@""; do
+  n=${d%%:*}
+  case ""$n"" in """"|*[!0-9]*|0*) wrong;; esac
+  case ""${d#*:}"" in approved|rejected|deferred) ;; *) wrong;; esac
+  case "" $decided "" in *"" $n ""*) wrong;; esac
+  case "" $order "" in *"" $n ""*) ;; *) wrong;; esac
+  decided=""$decided $n""
+done
+verdict() { printf '%s\n' ""$INPUT_CLOSING_BATCH_DECISION"" | tr ',' '\n' | sed -n ""s/^$1://p""; }
+tip_of() { printf '%s\n' ""$INPUT_CLOSING_BATCH_COMMIT"" | tr ',' '\n' | sed -n ""s|^$pull/$1@||p""; }
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+read_or_stop() {
+  ask ""$@""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository and its pull request #$pull ($(said)).""; exit 1; }
+}
+write() {
+  ask ""$@""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to change the issues, branches and pull requests of this repository ($(said)).""; exit 1; }
+}
+pages() {
+  all=""""; page=1
+  while :; do
+    read_or_stop -X GET ""$1"" -f per_page=100 -f page=$page --jq ""\""\\(${3:-.} | length)\"", ($2)""
+    all=""$all
+$(printf '%s\n' ""$out"" | tail -n +2)""
+    [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+    page=$((page + 1))
+  done
+  all=$(printf '%s\n' ""$all"" | grep .)
+}
+changed=no; report=""""
+tell() { echo ""$1${report:+ Not closed:$report.}""; }
+read_or_stop user --jq .login; me=$out
+note() {
+  line=""Not closed with pull request #$pull: $2. It stays in the request queue.""
+  pages ""$repo/issues/$1/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[0]""
+  if [ ""$state"" = closed ] && printf '%s\n' ""$all"" | grep -q ""^Not closed with pull request #$pull: ""; then return 1; fi
+  printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
+  return 0
+}
+requeue() {
+  read_or_stop ""$repo/issues/$1"" --jq '[.state, ([.labels[].name | select(. == ""request: accepted"")] | length | tostring), ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
+  was=$out
+  case ""$was"" in ""open ""*"" 1"") ;; *) return 0;; esac
+  case ""$was"" in ""open 0 ""*) write -X POST ""$repo/issues/$1/labels"" -f ""labels[]=request: accepted""; changed=yes;; esac
+  case ""$was"" in *"" 1"") write -X DELETE ""$repo/issues/$1/labels/request%3A%20in-progress""; changed=yes;; esac
+  read_or_stop ""$repo/issues/$1"" --jq '[.labels[].name | select(. == ""request: accepted"" or . == ""request: in-progress"")] | join("" "")'
+  [ ""$out"" = ""request: accepted"" ] || { echo ""ACTION: allow your agent to change the issues of this repository; request #$1 does not show as accepted.""; exit 1; }
+}
+shut() {
+  write -X PATCH ""$repo/pulls/$pull"" -f state=closed; changed=yes
+  read_or_stop ""$repo/pulls/$pull"" --jq .state
+  [ ""$out"" = closed ] || { echo ""ACTION: allow your agent to change the pull requests of this repository; pull request #$pull does not show as closed.""; exit 1; }
+}
+end_batch() {
+  for r in $order; do note ""$r"" ""$1""; report=""$report #$r ($1)""; done
+  [ ""$state"" = open ] && shut
+  for r in $order; do requeue ""$r""; done
+  tell ""ACTION: run close-request again when your agent has redrafted the batch; nothing was merged because $1, and pull request #$pull is closed.""; exit 1
+}
+read_or_stop ""$repo"" --jq .default_branch; main=$out
+ask ""$repo/pulls/$pull"" --jq .number; rc=$?
+[ $rc -eq 4 ] && { echo ""ACTION: have your agent run this step again with the pull request it drafted; this repository has no pull request #$pull.""; exit 1; }
+read_or_stop ""$repo/pulls/$pull"" --jq '[.state, (.merged | tostring), .base.ref, .head.ref, .head.sha, (.head.repo.full_name == .base.repo.full_name | tostring), (.commits | tostring)] | join("" "")'
+set -- $out; state=$1; merged=$2; base=$3; branch=$4; head=$5; count=$7
+if [ ""$base"" != ""$main"" ] || [ ""$6"" != true ]; then
+  echo ""ACTION: have your agent run this step again with the pull request it drafted; pull request #$pull does not merge a branch of this repository into $main.""; exit 1
+fi
+for r in $order; do
+  ask ""$repo/issues/$r"" --jq 'if .pull_request then ""pull request"" elif .parent_issue_url then ""sub-issue"" else ""request"" end'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ ""$rc$out"" = ""0request"" ] || { echo ""ACTION: have your agent run this step again with the batch it drafted; #$r is not a request of this repository, so nothing was changed.""; exit 1; }
+done
+strange() {
+  [ ""$merged"" = true ] && { echo ""ACTION: check pull request #$pull and close by hand each request whose work it holds; it was merged, yet $1, so your agent closed no request.""; exit 1; }
+  [ ""${related:-yes}"" = yes ] || { echo ""ACTION: have your agent run this step again with the pull request it drafted; pull request #$pull names none of the drafted requests, so nothing was changed.""; exit 1; }
+  end_batch ""$1""
+}
+pages ""$repo/pulls/$pull/commits"" '.[] | ""\(.sha) \([.commit.message | split(""\n"")[] | rtrimstr(""\r"") | select(test(""^(Sub-issue #[0-9]+, r|R)equest #[0-9]+\\.$""))] | if length == 1 then (.[0] | [(capture(""equest #(?<n>[0-9]+)"").n), ((capture(""^Sub-issue #(?<s>[0-9]+)"") // {s: ""0""}).s)] | join("" "")) else ""none 0"" end)""'
+commits=$all
+related=no
+for r in $(printf '%s\n' ""$commits"" | cut -d' ' -f2); do case "" $order "" in *"" $r ""*) related=yes;; esac; done
+[ ""$related"" = yes ] || strange ""the pull request names none of the drafted requests""
+case ""$branch"" in *[!A-Za-z0-9._/-]*) strange ""its branch name holds characters other than letters, digits, dots, hyphens and slashes"";; esac
+[ ""$count"" -le 250 ] || strange ""the pull request holds more than 250 commits""
+present=""""; last=""""
+for r in $(printf '%s\n' ""$commits"" | cut -d' ' -f2); do
+  [ ""$r"" = ""$last"" ] && continue
+  case ""$r| $present "" in none*|*"" $r ""*) strange ""each commit of the pull request must name its request on one line of its own, and each request's commits must sit together"";; esac
+  present=""$present $r""; last=$r
+done
+case ""$order "" in ""$present ""*) ;; *) strange ""the pull request does not hold the drafted requests in their order"";; esac
+for r in $present; do
+  [ ""$(printf '%s\n' ""$commits"" | grep ""^[0-9a-f]* $r "" | tail -n 1 | cut -d' ' -f1)"" = ""$(tip_of ""$r"")"" ] || strange ""the pull request changed after you decided""
+done
+[ -z ""$present"" ] || [ ""$head"" = ""$(tip_of ""$last"")"" ] || strange ""the pull request changed after you decided""
+kept=""""; tip=""""
+if [ ""$merged"" = true ]; then
+  for r in $present; do [ ""$(verdict ""$r"")"" = approved ] || strange ""you did not approve request #$r""; done
+  kept=$present
+elif [ ""$state"" = open ]; then
+  for r in $present; do
+    [ ""$(verdict ""$r"")"" = approved ] || break
+    kept=""$kept $r""; tip=$(tip_of ""$r"")
+  done
+fi
+left=""""; stopper=""""
+for r in $order; do case "" $kept "" in *"" $r ""*) ;; *) left=""$left $r"";; esac; done
+for r in $order; do [ ""$(verdict ""$r"")"" = approved ] || { stopper=$r; break; }; done
+why() {
+  [ ""$state"" = closed ] && [ ""$merged"" != true ] && { echo ""its pull request was closed without merging""; return; }
+  case ""$(verdict ""$1"")"" in
+    rejected) echo ""its cards were rejected"";;
+    deferred) echo ""its cards were deferred"";;
+    approved) if [ -n ""$stopper"" ]; then echo ""it was built on a request that was not approved""; else echo ""its commits were no longer in the pull request""; fi;;
+    *) echo ""its cards were not decided"";;
+  esac
+}
+if [ ""$merged"" != true ] && [ -n ""$kept"" ]; then
+  for r in $kept; do
+    read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
+    [ ""$out"" = ""open 1"" ] || end_batch ""request #$r is not in progress""
+  done
+  rows=""""
+  for sha in $(printf '%s\n' ""$commits"" | cut -d' ' -f1); do
+    read_or_stop -H ""Accept: application/vnd.github.patch"" ""$repo/commits/$sha""
+    id=$(printf '%s\n' ""$out"" | git patch-id --stable | cut -d' ' -f1)
+    [ -n ""$id"" ] || end_batch ""commit $sha changes nothing""
+    rows=""$rows
+| $sha | $id | approved |""
+    [ ""$sha"" = ""$tip"" ] && break
+  done
+fi
+fresh=""""
+for r in $left; do note ""$r"" ""$(why ""$r"")"" && fresh=""$fresh $r""; report=""$report #$r ($(why ""$r""))""; done
+stuck=""""
+if [ ""$state"" = closed ]; then
+  read_or_stop -X GET ""$repo/pulls"" -f state=open -f per_page=1 --jq length
+  if [ ""$out"" != 0 ]; then
+    for r in $left; do
+      case "" $fresh "" in *"" $r ""*) continue;; esac
+      read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
+      [ ""$out"" = ""open 1"" ] && stuck=""$stuck #$r""
+    done
+    left=$fresh
+  fi
+fi
+if [ ""$merged"" != true ]; then
+  if [ -z ""$kept"" ]; then
+    [ ""$state"" = open ] && shut
+    for r in $left; do requeue ""$r""; done
+    [ -z ""$stuck"" ] || { tell ""ACTION: check$stuck; pull request #$pull is closed and nothing was merged, yet they are still marked in progress and another pull request is open. Where that other pull request does not hold them, have your agent mark them accepted.""; exit 1; }
+    if [ $changed = yes ]; then tell ""FIXED: nothing was merged and pull request #$pull is closed.""; else tell ""CONFIRMED: nothing was merged and pull request #$pull is closed.""; fi
+    exit 0
+  fi
+  if [ ""$tip"" != ""$head"" ]; then
+    saved=""closing-batch-$pull-left-out-$(printf '%s' ""$head"" | cut -c 1-12)""
+    ask -X POST ""$repo/git/refs"" -f ref=""refs/heads/$saved"" -f sha=""$head""; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 0 ] || [ $rc -eq 6 ] || { echo ""ACTION: allow your agent to change the branches of this repository ($(said)).""; exit 1; }
+    read_or_stop ""$repo/git/ref/heads/$saved"" --jq .object.sha
+    [ ""$out"" = ""$head"" ] || end_batch ""the commits left out could not be saved on branch $saved""
+    write -X PATCH ""$repo/git/refs/heads/$branch"" -f sha=""$tip"" -F force=true
+    read_or_stop ""$repo/pulls/$pull"" --jq .head.sha
+    [ ""$out"" = ""$tip"" ] || { echo ""WAITING: the shortening of pull request #$pull has not shown yet. Your agent runs this step again later.""; exit 3; }
+    for r in $left; do requeue ""$r""; done
+    echo ""WAITING: pull request #$pull now holds only the approved requests, and its check runs again. The commits left out are kept on branch $saved. Your agent runs this step again later.""; exit 3
+  fi
+  for r in $left; do requeue ""$r""; done
+  pages ""$repo/issues/$pull/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[]""
+  missing=no
+  old=$IFS; IFS='
+'
+  for row in $rows; do printf '%s\n' ""$all"" | grep -qxF ""$row"" || missing=yes; done
+  IFS=$old
+  [ $missing = no ] || { write -X POST ""$repo/issues/$pull/comments"" -f body=""Owner approval record for pull request #$pull. Each approval is recorded against the commit's stable patch identity.
+
+| Commit | Patch identity | Decision |
+|---|---|---|$rows""; changed=yes; }
+  pages ""$repo/commits/$head/check-runs"" '.check_runs[] | if .status != ""completed"" then ""running"" elif (.conclusion == ""success"" or .conclusion == ""neutral"" or .conclusion == ""skipped"") then ""passed"" else ""failed"" end' .check_runs
+  case ""$all"" in
+    *failed*) order=$kept; end_batch ""a check failed on the pull request"";;
+    *running*) echo ""WAITING: the check on pull request #$pull has not finished. Your agent runs this step again later.""; exit 3;;
+  esac
+  checks=$all
+  read_or_stop ""$repo/pulls/$pull"" --jq .mergeable_state
+  case ""$out"" in
+    clean|unstable|has_hooks) ;;
+    unknown) echo ""WAITING: the repository host is still working out whether pull request #$pull can merge. Your agent runs this step again later.""; exit 3;;
+    blocked) [ -n ""$checks"" ] || { echo ""WAITING: the check on pull request #$pull has not started. Your agent runs this step again later.""; exit 3; }
+      order=$kept; end_batch ""the repository host refused the merge (blocked)"";;
+    *) refusal=$out; order=$kept; end_batch ""the repository host refused the merge ($refusal)"";;
+  esac
+  ask -X PUT ""$repo/pulls/$pull/merge"" -f merge_method=merge -f sha=""$head""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 3 ] && { echo ""ACTION: allow your agent to merge pull requests of this repository ($(said)).""; exit 1; }
+  [ $rc -eq 0 ] || { refusal=$(said); order=$kept; end_batch ""the repository host refused the merge ($refusal)""; }
+  read_or_stop ""$repo/pulls/$pull"" --jq '.merged | tostring'
+  [ ""$out"" = true ] || { echo ""WAITING: the merge of pull request #$pull has not shown yet. Your agent runs this step again later.""; exit 3; }
+  changed=yes
+fi
+for r in $left; do requeue ""$r""; done
+open_left=""""
+for r in $kept; do
+  for s in $(printf '%s\n' ""$commits"" | grep ""^[0-9a-f]* $r "" | cut -d' ' -f3 | sort -u); do
+    [ ""$s"" = 0 ] && continue
+    ask ""$repo/issues/$s"" --jq '[.state, ((.parent_issue_url // """") | split(""/"") | last)] | join("" "")'; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 4 ] && continue
+    [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)); pull request #$pull is merged and your agent then finishes closing its requests.""; exit 1; }
+    [ ""$out"" = ""open $r"" ] || continue
+    write -X PATCH ""$repo/issues/$s"" -f state=closed -f state_reason=completed; changed=yes
+  done
+  pages ""$repo/issues/$r/sub_issues"" '.[] | select(.state == ""open"") | .number'
+  for s in $all; do open_left=""$open_left #$s""; done
+  read_or_stop ""$repo/issues/$r"" --jq '.state, (.labels[].name | select(startswith(""request: "") or startswith(""priority: "")) | @uri)'
+  now=$(printf '%s\n' ""$out"" | head -n 1)
+  for l in $(printf '%s\n' ""$out"" | tail -n +2); do write -X DELETE ""$repo/issues/$r/labels/$l""; changed=yes; done
+  [ ""$now"" = open ] && { write -X PATCH ""$repo/issues/$r"" -f state=closed -f state_reason=completed; changed=yes; }
+  read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(startswith(""request: "") or startswith(""priority: ""))] | length | tostring)] | join("" "")'
+  [ ""$out"" = ""closed 0"" ] || { echo ""ACTION: allow your agent to change the issues of this repository; request #$r is not shown as closed.""; exit 1; }
+done
+closed=$(for r in $kept; do printf ' #%s' ""$r""; done)
+extra=""${open_left:+ Sub-issues no merged commit names stay open:$open_left.}""
+if [ $changed = yes ]; then tell ""FIXED: merged pull request #$pull and closed$closed.$extra""; else tell ""CONFIRMED: pull request #$pull is merged and$closed closed.$extra""; fi
+"
