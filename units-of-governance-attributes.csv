@@ -1785,9 +1785,9 @@ esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
   out=$(gh api ""$@"" 2>&1) && return 0
-  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 401""*|*""HTTP 403""*) return 3;; *) return 5;; esac
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
-said() { printf '%s' ""$out"" | tail -n 1 | cut -c 1-160; }
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
 later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
 name=AMENDMENT_AUTHORS
 manual=""ACTION: in this repository's workflow variables, set $name to exactly $INPUT_AMENDMENT_AUTHOR.""
@@ -1809,6 +1809,7 @@ ask ""$repo/actions/variables/$name"" --jq .value; rc=$?
 if [ $rc -eq 0 ] && [ ""$out"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""CONFIRMED: only $INPUT_AMENDMENT_AUTHOR may amend the foundation file.""; exit 0; fi
 if [ $rc -eq 4 ] && [ ""$owner"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""CONFIRMED: no list is set, so only $owner, the account that owns the repository, may amend the foundation file.""; exit 0; fi
 before=""there was no list before""
+if [ $rc -ne 0 ] && [ $rc -ne 4 ]; then echo ""$manual Your agent could not read it ($(said)).""; exit 1; fi
 if [ $rc -eq 0 ]; then
   before=""the list was $(printf '%s' ""$out"" | cut -c 1-200) before""
   ask -X PATCH ""$repo/actions/variables/$name"" -f name=""$name"" -f value=""$INPUT_AMENDMENT_AUTHOR""
