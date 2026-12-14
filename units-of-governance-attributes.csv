@@ -2485,3 +2485,12 @@ ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 ask -X DELETE ""$repo/git/refs/heads/founding""
 echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $INPUT_CATALOGUE_REPOSITORY under prefix $INPUT_RECORD_PREFIX ($result).""
 "
+unit-000207,unit-of-governance-type,call-activity
+unit-000207,value,Run `connect-agent-account`.
+unit-000207,technical-statement,Call activity in `adopt-catalogue`.
+unit-000207,governed-by,unit-000001
+unit-000207,permission,unit-000049
+unit-000207,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000207,member-of,unit-000142
+unit-000207,runs,unit-000170
+unit-000207,part-of,unit-000197
