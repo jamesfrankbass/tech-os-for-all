@@ -851,8 +851,8 @@ unit-000089,dependency,unit-000059
 unit-000089,member-of,unit-000111
 unit-000089,scope,wherever-adopted
 unit-000090,unit-of-governance-type,rule
-unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and have an independent agent's review."
-unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags, MUST have one approve decision on every decision card, files included, and MUST have one review by an agent session that did not draft it."
+unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and be independently reviewed; a verified adoption needs one decision only."
+unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags. It MUST have one approve decision on every decision card, files included; or, where it is an `adoption` for which step `confirm-catalogue-adoption` has shown the catalogue commit to be on the catalogue's main branch and the copy to equal it apart from the record prefix and the validation workflow's flags, one approve decision on the adoption as a whole. It MUST have one review by an agent session that did not draft it, except such an adoption, which needs none: each change in the catalogue was assessed before it merged."
 unit-000090,governed-by,unit-000001
 unit-000090,permission,unit-000049
 unit-000090,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -860,6 +860,7 @@ unit-000090,rationale,A first merge cannot follow review-round rules that do not
 unit-000090,rule-execution,unit-000126
 unit-000090,dependency,unit-000058
 unit-000090,dependency,unit-000060
+unit-000090,dependency,unit-000192
 unit-000090,member-of,unit-000111
 unit-000090,scope,wherever-adopted
 unit-000091,unit-of-governance-type,rule
