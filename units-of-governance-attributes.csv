@@ -3235,3 +3235,14 @@ done
 if [ -z ""$done_now"" ]; then echo ""CONFIRMED: the decided triage is already recorded on$same.""; exit 0; fi
 echo ""FIXED: recorded the decided triage on$done_now.${same:+ Already recorded on$same.}""
 "
+unit-000225,unit-of-governance-type,governance-process
+unit-000225,value,Triage every new request in one reply.
+unit-000225,technical-statement,Covers the repository whose working copy the agent runs in. The agent connection MUST allow reading and changing its issues. The process MAY be run at any time; a starting question is not repeated while its answer stands.
+unit-000225,governed-by,unit-000001
+unit-000225,permission,unit-000049
+unit-000225,name-evidence,unit-000069: Appropriateness: triage is the catalogue's own term for the owner's decision on a new request.
+unit-000225,dependency,unit-000213
+unit-000225,dependency,unit-000210
+unit-000225,output,unit-000277
+unit-000225,member-of,unit-000209
+unit-000225,status,placeholder
