@@ -2659,3 +2659,15 @@ unit-000219,dependency,unit-000210
 unit-000219,member-of,unit-000209
 unit-000219,member-of,unit-000111
 unit-000219,scope,catalogue
+unit-000220,unit-of-governance-type,rule
+unit-000220,value,Each waiting request must name what it waits for.
+unit-000220,technical-statement,"A request whose `request-status` is waiting, and a request whose open review round cannot proceed, MUST name in its issue the request, decision or event it waits for."
+unit-000220,governed-by,unit-000001
+unit-000220,permission,unit-000049
+unit-000220,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000220,rationale,A request that waits for an unnamed reason waits for ever.
+unit-000220,rule-execution,unit-000215
+unit-000220,dependency,unit-000210
+unit-000220,dependency,unit-000211
+unit-000220,member-of,unit-000209
+unit-000220,scope,catalogue
