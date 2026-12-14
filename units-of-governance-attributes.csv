@@ -3354,3 +3354,37 @@ unit-000248,contains,unit-000243
 unit-000248,contains,unit-000245
 unit-000248,contains,unit-000246
 unit-000248,member-of,unit-000209
+unit-000231,unit-of-governance-type,process-step
+unit-000231,value,List the accepted requests in the order they will be worked.
+unit-000231,technical-statement,Reads every page of the open issues of the repository whose working copy it runs in; writes nothing. Order: as `request-queue` states.
+unit-000231,governed-by,unit-000001
+unit-000231,permission,unit-000049
+unit-000231,name-evidence,unit-000072: An imperative verb names the action.
+unit-000231,dependency,unit-000214
+unit-000231,needs,unit-000147
+unit-000231,produces,unit-000242
+unit-000231,member-of,unit-000209
+unit-000231,status,active
+unit-000231,script,"set -uf
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+rows=""""; page=1
+while :; do
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 -f page=$page --jq '""\(length)"", (.[] | select(.pull_request == null and .parent_issue_url == null and any(.labels[]; .name == ""request: accepted"")) | ([.labels[].name | select(. == ""priority: now"" or . == ""priority: next"") | ltrimstr(""priority: "")][0] // ""later"") as $p | ""\(if $p == ""now"" then 0 elif $p == ""next"" then 1 else 2 end) \(.number) \($p)"")'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)).""; exit 1; }
+  rows=""$rows
+$(printf '%s\n' ""$out"" | tail -n +2)""
+  [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+  page=$((page + 1))
+done
+list=$(printf '%s\n' ""$rows"" | grep . | sort -n -k1,1 -k2,2 | awk '{printf ""%s#%s (%s)"", (NR > 1 ? "" "" : """"), $2, $3} END {printf ""\n%d"", NR}')
+count=$(printf '%s\n' ""$list"" | tail -n 1)
+if [ ""$count"" = ""0"" ]; then echo ""CONFIRMED: the request queue is empty.""; exit 0; fi
+echo ""CONFIRMED: $count in the request queue, in order: $(printf '%s\n' ""$list"" | head -n 1).""
+"
