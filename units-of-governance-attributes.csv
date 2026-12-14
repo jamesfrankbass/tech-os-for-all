@@ -1539,7 +1539,7 @@ unit-000165,dependency,unit-000012
 unit-000165,dependency,unit-000152
 unit-000165,dependency,unit-000054
 unit-000165,member-of,unit-000143
-unit-000165,scope,every-repository
+unit-000165,scope,wherever-adopted
 unit-000166,unit-of-governance-type,rule
 unit-000166,value,Each process step performed by a person must record why no script or agent performs it.
 unit-000166,technical-statement,"Each active `process-step` whose `performer` is person MUST hold `manual-reason`. Where the reason is a safeguard, the value MUST name the harm it prevents."
