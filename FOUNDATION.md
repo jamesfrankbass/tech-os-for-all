@@ -54,7 +54,7 @@ A record's `variable` is its name. Other records, scripts and text in backticks 
 1. **Meaning comes from the definition, never from the name.** A person, agent or script uses a key or record only after reading its definition: its `value` and `technical-statement`.
 2. **Name the concept, not its context.** A name holds no collection, domain, type, status, scope, owner, tool, vendor, version or date of the record it names. Those are attributes, and views show them.
 3. **Use the established term,** cited in `name-evidence` as a terminology source's record ID, `: `, and the reason.
-4. **Choose the word by what is named.** Definitions, parameters and other keys are nouns, except that a yes-or-no key names its property and a reference key names its relationship. Processes and steps start with a verb. Rules name their constraint. Collections name their topic.
+4. **Choose the word by what is named.** Definitions, parameters and other keys are nouns, except that a yes-or-no key names its property and a reference key names its relationship. Governance processes and process steps start with a verb. Call activities are nouns naming what they run. Rules name their constraint. Collections name their topic.
 5. **Keep names short and plain:** at most four words, lower case, joined by hyphens, singular for nouns other than collection topics, in British English. Abbreviate only when the abbreviation is the established term.
 6. **Keep names distinct.** No two names in a dataset are synonyms, or the same word in singular and plural.
 7. **Derive a name only from names that never change.** The only derived names are `apply-<rule>` for a rule's process and `<type>-template` for a type's writing template. Their own words are the parent name's.
