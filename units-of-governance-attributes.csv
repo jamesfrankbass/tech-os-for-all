@@ -1930,8 +1930,10 @@ unit-000178,permission,unit-000049
 unit-000178,name-evidence,unit-000072: An imperative verb names the action.
 unit-000178,dependency,unit-000151
 unit-000178,dependency,unit-000148
-unit-000178,dependency,unit-000159
-unit-000178,dependency,unit-000156
+unit-000178,needs,unit-000147
+unit-000178,needs,unit-000156
+unit-000178,needs,unit-000159
+unit-000178,produces,unit-000264
 unit-000178,member-of,unit-000142
 unit-000178,status,active
 unit-000178,prerequisite,unit-000172
