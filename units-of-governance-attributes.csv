@@ -2632,3 +2632,16 @@ unit-000217,dependency,unit-000212
 unit-000217,dependency,unit-000051
 unit-000217,member-of,unit-000209
 unit-000217,scope,catalogue
+unit-000218,unit-of-governance-type,rule
+unit-000218,value,"Each review round must take the first request in the request queue, or the request the owner names."
+unit-000218,technical-statement,"When a review round's first commit is made, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
+unit-000218,governed-by,unit-000001
+unit-000218,permission,unit-000049
+unit-000218,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000218,rationale,"Without a stated order, the newest request displaces older ones the owner ranked higher."
+unit-000218,rule-execution,unit-000215
+unit-000218,dependency,unit-000214
+unit-000218,dependency,unit-000057
+unit-000218,dependency,unit-000051
+unit-000218,member-of,unit-000209
+unit-000218,scope,catalogue
