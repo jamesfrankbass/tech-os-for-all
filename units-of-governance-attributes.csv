@@ -611,7 +611,7 @@ unit-000063,name-evidence,unit-000072: The specification limits instructions to 
 unit-000063,dependency,unit-000011
 unit-000063,member-of,unit-000112
 unit-000064,unit-of-governance-type,definition
-unit-000064,value,A writing template for governance processes: at most 12 words naming the outcome.
+unit-000064,value,A writing template for governance processes: at most 12 words naming what the process does.
 unit-000064,technical-statement,A governance-process value has at most 12 words.
 unit-000064,governed-by,unit-000001
 unit-000064,permission,unit-000049
