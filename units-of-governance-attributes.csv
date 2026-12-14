@@ -3285,3 +3285,13 @@ unit-000281,member-of,unit-000209
 unit-000281,runs,unit-000229
 unit-000281,part-of,unit-000225
 unit-000281,predecessor,unit-000280
+unit-000282,unit-of-governance-type,call-activity
+unit-000282,value,Run `record-triage`.
+unit-000282,technical-statement,Call activity in `triage-request`.
+unit-000282,governed-by,unit-000001
+unit-000282,permission,unit-000049
+unit-000282,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000282,member-of,unit-000209
+unit-000282,runs,unit-000230
+unit-000282,part-of,unit-000225
+unit-000282,predecessor,unit-000281
