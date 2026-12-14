@@ -1594,14 +1594,13 @@ unit-000169,member-of,unit-000142
 unit-000169,scope,wherever-adopted
 unit-000170,unit-of-governance-type,process-step
 unit-000170,value,"Connect your host account to your agent. Allow it to change this repository, and its settings too if you want less to do."
-unit-000170,technical-statement,"The owner creates the agent connection from the host account that owns the repository named in `repository-name`. The connection MUST allow writing to the repository. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
+unit-000170,technical-statement,"The owner creates the agent connection from the host account that owns the repository to be confirmed. The connection MUST allow writing to the repository. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
 unit-000170,governed-by,unit-000001
 unit-000170,permission,unit-000049
 unit-000170,name-evidence,unit-000072: An imperative verb names the action.
-unit-000170,dependency,unit-000147
 unit-000170,dependency,unit-000146
-unit-000170,dependency,unit-000156
 unit-000170,dependency,unit-000160
+unit-000170,produces,unit-000147
 unit-000170,member-of,unit-000142
 unit-000170,status,active
 unit-000170,performer,person
