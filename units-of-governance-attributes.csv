@@ -739,7 +739,7 @@ unit-000080,rule-execution,unit-000116
 unit-000080,dependency,unit-000003
 unit-000080,dependency,unit-000055
 unit-000080,member-of,unit-000109
-unit-000080,scope,every-repository
+unit-000080,scope,wherever-adopted
 unit-000081,unit-of-governance-type,rule
 unit-000081,value,"Each commit must add, edit, retire or replace one record."
 unit-000081,technical-statement,The record_ids whose rows change in a commit MUST be one record plus rows repointing references to it; retiring a record and adding its replacement count as one change.
