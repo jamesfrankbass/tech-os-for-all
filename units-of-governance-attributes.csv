@@ -2838,3 +2838,20 @@ unit-000272,dependency,unit-000190
 unit-000272,member-of,unit-000142
 unit-000272,value-type,text
 unit-000272,cardinality,exactly-one
+unit-000266,unit-of-governance-type,definition
+unit-000266,value,A statement of whether each part of a repository's setup is as required.
+unit-000266,technical-statement,"The setup is confirmed when every state it holds is CONFIRMED or FIXED, except an ACTION that `owner-action-answer` covers and whose state the agent cannot read. A WAITING state means the report is unfinished; the agent runs `confirm-repository-setup` again once the awaited event has happened."
+unit-000266,governed-by,unit-000001
+unit-000266,permission,unit-000049
+unit-000266,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000266,dependency,unit-000145
+unit-000266,dependency,unit-000190
+unit-000266,contains,unit-000258
+unit-000266,contains,unit-000259
+unit-000266,contains,unit-000260
+unit-000266,contains,unit-000261
+unit-000266,contains,unit-000262
+unit-000266,contains,unit-000263
+unit-000266,contains,unit-000264
+unit-000266,contains,unit-000265
+unit-000266,member-of,unit-000142
