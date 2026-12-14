@@ -825,7 +825,7 @@ unit-000087,rule-execution,unit-000123
 unit-000087,dependency,unit-000054
 unit-000087,dependency,unit-000055
 unit-000087,member-of,unit-000111
-unit-000087,scope,every-repository
+unit-000087,scope,wherever-adopted
 unit-000088,unit-of-governance-type,rule
 unit-000088,value,Each change to the main branch must arrive as a merge commit from a pull request that links its issue.
 unit-000088,technical-statement,The main branch MUST change only by merge commits of pull requests that link an issue.
