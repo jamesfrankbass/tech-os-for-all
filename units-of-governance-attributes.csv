@@ -815,7 +815,7 @@ unit-000086,preferred-term,independent AI agent assessment
 unit-000086,scope,wherever-adopted
 unit-000087,unit-of-governance-type,rule
 unit-000087,value,"Each request must have one issue before work starts, and each record drafted for it must have its own sub-issue."
-unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. Each drafted record MUST have one sub-issue, including rejected and deferred records."
+unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. An agent told of a request in a session MUST open its issue in that session. Each drafted record MUST have one sub-issue, including rejected and deferred records."
 unit-000087,governed-by,unit-000001
 unit-000087,permission,unit-000049
 unit-000087,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -2551,3 +2551,138 @@ unit-000204,member-of,unit-000142
 unit-000204,runs,unit-000162
 unit-000204,part-of,unit-000197
 unit-000204,predecessor,unit-000203
+unit-000209,unit-of-governance-type,collection
+unit-000209,value,"A collection of the records about how requests are raised, triaged and ordered."
+unit-000209,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000209,governed-by,unit-000001
+unit-000209,permission,unit-000049
+unit-000209,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000210,unit-of-governance-type,definition
+unit-000210,value,"An ask by a person for something to be added, changed or retired, recorded as one issue."
+unit-000210,technical-statement,The ask recorded by an issue that is not a sub-issue.
+unit-000210,governed-by,unit-000001
+unit-000210,permission,unit-000049
+unit-000210,name-evidence,unit-000069: Appropriateness: request is the word the existing rules use for what an issue records.
+unit-000210,dependency,unit-000054
+unit-000210,dependency,unit-000055
+unit-000210,member-of,unit-000209
+unit-000211,unit-of-governance-type,definition
+unit-000211,value,"The stage a request has reached: new, accepted, in progress, waiting, done or declined."
+unit-000211,technical-statement,"new: the issue is open and carries no request label. accepted, in-progress and waiting: the issue is open and carries the label made of the word request, a colon, a space and that value. done and declined: the issue is closed, and its closing reason tells one from the other. A closed issue's state wins over any label it still carries."
+unit-000211,governed-by,unit-000001
+unit-000211,permission,unit-000049
+unit-000211,name-evidence,unit-000069: Appropriateness: status is the established term for a stage reached; request states whose.
+unit-000211,dependency,unit-000210
+unit-000211,member-of,unit-000209
+unit-000211,preferred-term,request status
+unit-000212,unit-of-governance-type,definition
+unit-000212,value,"The owner's ranking of an accepted request: now, next or later."
+unit-000212,technical-statement,"Shown on the request's issue by the label made of the word priority, a colon, a space and the value. The owner MAY change it at any time. A request that is new, done or declined has none."
+unit-000212,governed-by,unit-000001
+unit-000212,permission,unit-000049
+unit-000212,name-evidence,unit-000069: Appropriateness: priority is the established term for the order of importance; request states whose.
+unit-000212,dependency,unit-000210
+unit-000212,dependency,unit-000211
+unit-000212,dependency,unit-000047
+unit-000212,member-of,unit-000209
+unit-000212,preferred-term,request priority
+unit-000213,unit-of-governance-type,definition
+unit-000213,value,"The owner's decision on a new request: accept it with a priority, or decline it."
+unit-000213,technical-statement,"Its result is `request-status` accepted with a `request-priority`, or `request-status` declined."
+unit-000213,governed-by,unit-000001
+unit-000213,permission,unit-000049
+unit-000213,name-evidence,unit-000069: Appropriateness: triage is the established term for sorting incoming work by urgency.
+unit-000213,dependency,unit-000210
+unit-000213,dependency,unit-000211
+unit-000213,dependency,unit-000212
+unit-000213,dependency,unit-000047
+unit-000213,member-of,unit-000209
+unit-000214,unit-of-governance-type,definition
+unit-000214,value,"The accepted requests of a repository, in the order they will be worked."
+unit-000214,technical-statement,"The requests whose `request-status` is accepted. Order: `request-priority` now, then next, then later; within one priority, the lower issue number first."
+unit-000214,governed-by,unit-000001
+unit-000214,permission,unit-000049
+unit-000214,name-evidence,unit-000069: Appropriateness: queue is the established term for items waiting in order.
+unit-000214,dependency,unit-000210
+unit-000214,dependency,unit-000211
+unit-000214,dependency,unit-000212
+unit-000214,member-of,unit-000209
+unit-000214,preferred-term,request queue
+unit-000215,unit-of-governance-type,governance-process
+unit-000215,value,Handle each request from capture to completion.
+unit-000215,technical-statement,"Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round, once the rules have been used."
+unit-000215,governed-by,unit-000001
+unit-000215,permission,unit-000049
+unit-000215,name-evidence,unit-000069: Appropriateness: handle is the everyday term for dealing with an item from receipt to closure.
+unit-000215,member-of,unit-000115
+unit-000215,member-of,unit-000209
+unit-000215,status,placeholder
+unit-000217,unit-of-governance-type,rule
+unit-000217,value,Each request must have the owner's triage before work on it starts.
+unit-000217,technical-statement,"A commit for a request MUST NOT be made while its `request-status` is new or declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
+unit-000217,governed-by,unit-000001
+unit-000217,permission,unit-000049
+unit-000217,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000217,rationale,Work started on a request the owner has not accepted spends effort the owner may not want spent.
+unit-000217,rule-execution,unit-000215
+unit-000217,dependency,unit-000210
+unit-000217,dependency,unit-000213
+unit-000217,dependency,unit-000211
+unit-000217,dependency,unit-000212
+unit-000217,dependency,unit-000051
+unit-000217,member-of,unit-000209
+unit-000217,scope,catalogue
+unit-000218,unit-of-governance-type,rule
+unit-000218,value,"Each review round must take the first request in the request queue, or the request the owner names."
+unit-000218,technical-statement,"When a review round's first commit is made, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
+unit-000218,governed-by,unit-000001
+unit-000218,permission,unit-000049
+unit-000218,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000218,rationale,"Without a stated order, the newest request displaces older ones the owner ranked higher."
+unit-000218,rule-execution,unit-000215
+unit-000218,dependency,unit-000214
+unit-000218,dependency,unit-000057
+unit-000218,dependency,unit-000051
+unit-000218,member-of,unit-000209
+unit-000218,scope,catalogue
+unit-000219,unit-of-governance-type,rule
+unit-000219,value,"Each repository must have at most one review round open at a time, unless the owner names a request to start now."
+unit-000219,technical-statement,"A review round MUST NOT start while another is open, unless the owner has named its request to start now. A review round is open from its first commit until its pull request is merged or closed. When the owner names a request to start while a round is open, the agent MUST say which open round will then need rebuilding on the latest main branch. When the open round waits on the owner, the agent MUST say so and offer the next request in the same message."
+unit-000219,governed-by,unit-000001
+unit-000219,permission,unit-000049
+unit-000219,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000219,rationale,"Each branch has to contain the latest main branch, so a second open round forces one of the two to be rebuilt."
+unit-000219,rule-execution,unit-000215
+unit-000219,dependency,unit-000057
+unit-000219,dependency,unit-000056
+unit-000219,dependency,unit-000210
+unit-000219,member-of,unit-000209
+unit-000219,member-of,unit-000111
+unit-000219,scope,catalogue
+unit-000220,unit-of-governance-type,rule
+unit-000220,value,Each waiting request must name what it waits for.
+unit-000220,technical-statement,"A request whose `request-status` is waiting, and a request whose open review round cannot proceed, MUST name in its issue the request, decision or event it waits for."
+unit-000220,governed-by,unit-000001
+unit-000220,permission,unit-000049
+unit-000220,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000220,rationale,A request that waits for an unnamed reason waits for ever.
+unit-000220,rule-execution,unit-000215
+unit-000220,dependency,unit-000210
+unit-000220,dependency,unit-000211
+unit-000220,member-of,unit-000209
+unit-000220,scope,catalogue
+unit-000221,unit-of-governance-type,rule
+unit-000221,value,Each request must show its present status on its issue.
+unit-000221,technical-statement,"The agent MUST set `request-status` accepted when the owner triages the request; in-progress when its review round's first commit is made; waiting when it cannot proceed, and only while no review round for it is open; and accepted again when what it waited for arrives or when its pull request closes without merging. The agent MUST close the request as done when its work is complete, which for a change is when its last pull request merges, and as declined when the owner declines it, and MUST then remove its request and priority labels."
+unit-000221,governed-by,unit-000001
+unit-000221,permission,unit-000049
+unit-000221,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000221,rationale,A status nobody updates tells the owner something untrue about their queue.
+unit-000221,rule-execution,unit-000215
+unit-000221,dependency,unit-000210
+unit-000221,dependency,unit-000211
+unit-000221,dependency,unit-000212
+unit-000221,dependency,unit-000213
+unit-000221,dependency,unit-000056
+unit-000221,member-of,unit-000209
+unit-000221,scope,catalogue

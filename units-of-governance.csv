@@ -205,3 +205,15 @@ unit-000201,adoption-input-request
 unit-000202,repository-existence-confirmation
 unit-000203,catalogue-adoption-confirmation
 unit-000204,repository-setup-confirmation
+unit-000209,request-handling
+unit-000210,request
+unit-000211,request-status
+unit-000212,request-priority
+unit-000213,triage
+unit-000214,request-queue
+unit-000215,handle-request
+unit-000217,triage-before-work
+unit-000218,work-in-queue-order
+unit-000219,single-open-round
+unit-000220,state-what-blocks
+unit-000221,track-request-status
