@@ -229,3 +229,4 @@ unit-000262,validation-trigger-state
 unit-000263,check-pass-state
 unit-000264,branch-protection-state
 unit-000265,owner-action-answer
+unit-000271,repository-existence-state
