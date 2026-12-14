@@ -1048,7 +1048,7 @@ unit-000105,rationale,Scattered rows hide a record's full declaration and fragme
 unit-000105,rule-execution,unit-000141
 unit-000105,dependency,unit-000004
 unit-000105,member-of,unit-000113
-unit-000105,scope,every-repository
+unit-000105,scope,wherever-adopted
 unit-000106,unit-of-governance-type,collection
 unit-000106,value,"A collection of the records about records, attributes and datasets."
 unit-000106,technical-statement,Collection. Members are the records whose `member-of` names this record.
