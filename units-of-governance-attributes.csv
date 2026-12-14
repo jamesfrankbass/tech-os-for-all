@@ -555,7 +555,7 @@ unit-000056,dependency,unit-000051
 unit-000056,member-of,unit-000111
 unit-000057,unit-of-governance-type,definition
 unit-000057,value,"A set of candidate commits on one branch, decided commit by commit and merged once."
-unit-000057,technical-statement,One pull request whose commits each receive one decision; it merges by one merge commit.
+unit-000057,technical-statement,One pull request whose commits each receive one decision; it merges by one merge commit. A review round MAY cover several requests; the first commit made for a request is then the round's first commit for that request.
 unit-000057,governed-by,unit-000001
 unit-000057,permission,unit-000049
 unit-000057,name-evidence,unit-000069: Appropriateness: review round is the plain term for one cycle of review.
