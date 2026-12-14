@@ -2928,3 +2928,18 @@ unit-000269,dependency,unit-000257
 unit-000269,dependency,unit-000040
 unit-000269,member-of,unit-000143
 unit-000269,scope,wherever-adopted
+unit-000270,unit-of-governance-type,rule
+unit-000270,value,Each value a call activity produces must be held by the process's output or needed by a later step.
+unit-000270,technical-statement,"In each active governance process, each record a call activity produces, as rule `produce-every-output-value` defines it, MUST be named in `contains` by the process's output, or in `needs` by a process step that a later call activity runs, directly or within the process it runs. FOUNDATION.md section 9 says at which commits the validator checks this."
+unit-000270,governed-by,unit-000001
+unit-000270,permission,unit-000049
+unit-000270,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000270,rationale,"A step whose product nothing uses is work the output never needed, and a human step of that kind is a question asked for nothing."
+unit-000270,rule-execution,unit-000161
+unit-000270,dependency,unit-000013
+unit-000270,dependency,unit-000249
+unit-000270,dependency,unit-000250
+unit-000270,dependency,unit-000257
+unit-000270,dependency,unit-000268
+unit-000270,member-of,unit-000143
+unit-000270,scope,wherever-adopted
