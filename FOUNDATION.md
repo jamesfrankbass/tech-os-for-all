@@ -14,7 +14,7 @@ This file is the base that every row in this repository's datasets must conform 
 | Scope | Binds |
 |---|---|
 | `catalogue` | This repository only |
-| `every-repository` | This repository and every repository that adopts the rule |
+| `wherever-adopted` | This repository and every repository that adopts the rule |
 
 ## 2. One read format
 
@@ -97,7 +97,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 | `permission` | every record | The record ID of an access policy: a definition stating who may read, approve and change records |
 | `name-evidence` | every record | As in section 4, rule 3 |
 | `rationale` | rule | The problem the rule prevents |
-| `scope` | rule | `catalogue` or `every-repository`, as in section 1 |
+| `scope` | rule | `catalogue` or `wherever-adopted`, as in section 1 |
 | `rule-execution` | rule | The record ID of the governance process that applies the rule |
 | `status` | `process-step`, `governance-process` | `active`, `placeholder` or `retired`. Any other record may hold it; with no value it is `active` |
 | `script` | `process-step`, unless its status is `placeholder` or its `performer` is `person` | The code that performs the step |

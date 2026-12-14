@@ -269,7 +269,7 @@ unit-000027,value-type,text
 unit-000027,cardinality,exactly-one
 unit-000028,unit-of-governance-type,definition
 unit-000028,value,"The attribute on a rule naming where it binds, as the foundation's first section explains."
-unit-000028,technical-statement,"Key `scope`. Value: catalogue or every-repository, as FOUNDATION.md section 1 explains."
+unit-000028,technical-statement,"Key `scope`. Value: catalogue or wherever-adopted, as FOUNDATION.md section 1 explains."
 unit-000028,governed-by,unit-000001
 unit-000028,permission,unit-000049
 unit-000028,name-evidence,unit-000069: Appropriateness: scope is the established term for the range something applies to.
@@ -279,6 +279,7 @@ unit-000028,value-type,enum
 unit-000028,cardinality,exactly-one
 unit-000028,allowed-value,catalogue
 unit-000028,allowed-value,every-repository
+unit-000028,allowed-value,wherever-adopted
 unit-000029,unit-of-governance-type,definition
 unit-000029,value,The attribute on a rule naming the governance process that applies it.
 unit-000029,technical-statement,Key `rule-execution`. Value: the record ID of a governance-process.
