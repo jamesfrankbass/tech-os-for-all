@@ -120,7 +120,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - Every attribute key used in a table must have an active key definition.
 - The keys required on every record are exactly those whose key definitions declare `required`.
 - Where a key's values are fixed, its key definition lists each `allowed-value`.
-- `runs`, `part-of` and `predecessor` are allowed only on call activities, `wait-reason` only on call activities, and `prerequisite` only on process steps. `needs` and `produces` are allowed only on process steps, `output` only on governance processes, and `contains` only on definitions.
+- `runs`, `part-of` and `predecessor` are allowed only on call activities, `wait-reason` only on call activities, and `prerequisite` only on process steps. A process step whose `performer` is `person` or `agent` holds no `script`. `needs` and `produces` are allowed only on process steps, `output` only on governance processes, and `contains` only on definitions.
 - The keys of another read dataset are declared by key definitions in its repository's governance dataset.
 
 ## 7. Domains
@@ -159,4 +159,4 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 **The first run.** A founding merge has no workflow and no baseline on `main` yet. Before merging it, run `python3 -I validate.py` with the repository's flags on the files of the founding commit.
 
-A commit that fails does not merge.
+A commit that fails its checks does not merge. For a commit that is not the last of its pull request, those checks leave out what `--interim` leaves out.
