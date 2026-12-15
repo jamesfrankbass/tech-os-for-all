@@ -2266,7 +2266,7 @@ unit-000198,performer,person
 unit-000198,manual-reason,"Only the owner can choose the repository's prefix and who may read it, and only the owner decides what it adopts. This safeguard stops an agent adopting a catalogue its owner has not approved."
 unit-000199,unit-of-governance-type,process-step
 unit-000199,value,Confirm the repository exists with the chosen visibility. Create it if it does not exist.
-unit-000199,technical-statement,"Reads the connected account and the repository. The result MUST be ACTION when the connected login is not the owning login in `repository-name`, when the repository belongs to an organisation, or when it exists with another visibility or with a default branch not named main. When it does not exist, the script creates it with one first file, and renames its first branch to main where the repository host named it otherwise. It MUST NOT change a repository that already exists."
+unit-000199,technical-statement,"The result MUST be ACTION when the connected login is not the owning login in `repository-name`, when the repository belongs to an organisation, or when it exists with another visibility or with a default branch not named main. When the repository is not found or reading it is refused, the step MUST try to create it with one first file on a first branch named main. It MUST NOT change a repository that already exists."
 unit-000199,governed-by,unit-000001
 unit-000199,permission,unit-000049
 unit-000199,name-evidence,unit-000072: An imperative verb names the action.
@@ -2314,12 +2314,22 @@ state() { ask ""$repo"" --jq '[.owner.type, .visibility, .default_branch] | join
 state; rc=$?
 [ $rc -eq 5 ] && later
 created=no
-if [ $rc -eq 4 ]; then
+if [ $rc -eq 4 ] || [ $rc -eq 3 ]; then
+  first=$rc; reach=$(said)
   private=true; [ ""$INPUT_REPOSITORY_VISIBILITY"" = ""public"" ] && private=false
-  ask -X POST user/repos -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true && created=yes
-  refusal=$(said)
-  state || { echo ""ACTION: create repository $INPUT_REPOSITORY_NAME on the repository host, as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main. Your agent could not create it ($refusal).""; exit 1; }
-  [ $created = yes ] || { echo ""ACTION: check the repository name; your agent could not create $INPUT_REPOSITORY_NAME ($refusal), yet a repository of that name answers.""; exit 1; }
+  ask -X POST user/repos -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] && created=yes
+  refusal=$(said); taken=no
+  case ""$refusal"" in *""HTTP 422""*) taken=yes;; esac
+  state; rc=$?
+  [ $rc -eq 5 ] && later
+  if [ $rc -ne 0 ]; then
+    [ $created = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; your agent created it as $INPUT_REPOSITORY_VISIBILITY, but cannot read it yet ($(said)).""; exit 1; }
+    [ $taken = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; a repository of that name exists, and your agent could not read it ($reach) or create it ($refusal).""; exit 1; }
+    echo ""ACTION: create repository $INPUT_REPOSITORY_NAME as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main, or allow your agent to reach it; your agent could not read it ($reach) or create it ($refusal).""; exit 1
+  fi
+  [ $created = yes ] || [ $first -eq 3 ] || { echo ""ACTION: check the repository name; your agent could not create $INPUT_REPOSITORY_NAME ($refusal), yet a repository of that name answers.""; exit 1; }
 elif [ $rc -ne 0 ]; then
   echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1
 fi
