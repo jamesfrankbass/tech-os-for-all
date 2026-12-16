@@ -2515,10 +2515,16 @@ send() {
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
 title=""Founding merge: $note""
-ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:founding"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(.title)"" end'
+ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:founding"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(((.body // """") | capture(""^Closes #(?<n>[0-9]+)\\.\\s*$"").n) // ""0"") \(.title)"" end'
 need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
-request=${out%% *}
-[ ""$out"" = ""none"" ] || [ ""${out#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
+request=${out%% *}; found=${out#* }
+[ ""$out"" = ""none"" ] || [ ""${found#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
+if [ ""$out"" != ""none"" ]; then
+  ask ""$repo/issues/${found%% *}"" --jq ""if .pull_request == null and .state == \""open\"" and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")\"" then \""yes\"" else \""no\"" end""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || [ $rc -eq 4 ] || stop ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME ($(said)).""
+  [ ""$rc$out"" = ""0yes"" ] || stop ""close the earlier founding pull request in $INPUT_REPOSITORY_NAME, then tell your agent; it closes no open issue of yours that records this adoption.""
+fi
 ours() {
   [ ""$out"" = ""$parent $note"" ] || stop ""rename or remove the branch named founding in $INPUT_REPOSITORY_NAME, then tell your agent; your agent did not make it.""
 }
