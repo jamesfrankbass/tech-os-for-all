@@ -3002,7 +3002,7 @@ unit-000268,member-of,unit-000143
 unit-000268,scope,wherever-adopted
 unit-000269,unit-of-governance-type,rule
 unit-000269,value,Each value a process step needs must be produced earlier in the same process.
-unit-000269,technical-statement,"In each active governance process, each record a process step names in `needs` MUST be produced by a call activity among its own call activity's predecessors followed back. A call activity that runs a governance process also supplies each value that process's output contains, followed through. A process step that names in `produces` a parameter whose `value` says the owner sets it MUST have `performer` person; where the value says a step sets it, the step MUST NOT."
+unit-000269,technical-statement,"In each active governance process, each record a process step names in `needs` MUST be produced by a call activity among its own call activity's predecessors followed back. A call activity that runs a governance process also supplies each value that process's output contains, followed through."
 unit-000269,governed-by,unit-000001
 unit-000269,permission,unit-000049
 unit-000269,name-evidence,unit-000071: Names the rule by the constraint it states.
