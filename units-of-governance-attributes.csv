@@ -2018,7 +2018,7 @@ echo ""$manual Your agent could not do it ($refusal).""; exit 1
 "
 unit-000179,unit-of-governance-type,process-step
 unit-000179,value,"Do each action your agent lists, exactly as written. Tell your agent when all are done."
-unit-000179,technical-statement,"Runs only when at least one state the run produced holds an `owner-action`. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every `owner-action` in a single message. The agent then runs the process again."
+unit-000179,technical-statement,"Runs only when at least one state the run produced holds an `owner-action` that no earlier yes `owner-action-answer` covers. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. The agent then runs the process again."
 unit-000179,governed-by,unit-000001
 unit-000179,permission,unit-000049
 unit-000179,name-evidence,unit-000072: An imperative verb names the action.
