@@ -3961,3 +3961,16 @@ unit-000297,cardinality,exactly-one
 unit-000297,allowed-value,shortest
 unit-000297,allowed-value,standard
 unit-000297,allowed-value,detailed
+unit-000298,unit-of-governance-type,parameter
+unit-000298,value,"A choice naming how much technical knowledge an agent's messages assume of a person, set by the owner."
+unit-000298,technical-statement,"plain: any adult without technical training understands the message, and a technical term it cannot avoid is explained where first used. technical: technical terms are used unexplained. Suggested value: plain."
+unit-000298,governed-by,unit-000001
+unit-000298,permission,unit-000049
+unit-000298,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000298,dependency,unit-000050
+unit-000298,dependency,unit-000047
+unit-000298,member-of,unit-000295
+unit-000298,value-type,enum
+unit-000298,cardinality,exactly-one
+unit-000298,allowed-value,plain
+unit-000298,allowed-value,technical
