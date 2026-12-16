@@ -1629,8 +1629,8 @@ unit-000171,status,active
 unit-000171,performer,person
 unit-000171,manual-reason,"Only the owner can say that the suggested repository, accounts and check are the ones they intend. This safeguard stops an agent choosing its own target."
 unit-000172,unit-of-governance-type,process-step
-unit-000172,value,Confirm the agent acts as the account that owns the repository. Confirm it may change the repository.
-unit-000172,technical-statement,"Reads the connected account and the repository; writes nothing. The result MUST be ACTION when no account is connected, when the repository belongs to an organisation, when the connected login differs from the owning login apart from letter case, or when the connection cannot write to the repository."
+unit-000172,value,Confirm the agent acts as the account that owns the repository. Confirm that account may change the repository.
+unit-000172,technical-statement,"Reads the connected account and the repository; writes nothing. The result MUST be ACTION when no account is connected, when the repository belongs to an organisation, when the connected login differs from the owning login apart from letter case, or when that account may not write to the repository."
 unit-000172,governed-by,unit-000001
 unit-000172,permission,unit-000049
 unit-000172,name-evidence,unit-000072: An imperative verb names the action.
@@ -1672,9 +1672,9 @@ if [ ""$(lower ""$login"")"" != ""$(lower ""$1"")"" ]; then
   echo ""ACTION: connect host account $1 to your agent; it is connected as $login.""; exit 1
 fi
 if [ ""$3"" != ""true"" ]; then
-  echo ""ACTION: allow your agent to change repository $INPUT_REPOSITORY_NAME; it can only read it.""; exit 1
+  echo ""ACTION: allow host account $1 to change repository $INPUT_REPOSITORY_NAME; it can only read it.""; exit 1
 fi
-echo ""CONFIRMED: your agent acts as $1, the account that owns $INPUT_REPOSITORY_NAME, and may change it.""
+echo ""CONFIRMED: your agent acts as $1, the account that owns $INPUT_REPOSITORY_NAME and may change it.""
 "
 unit-000173,unit-of-governance-type,process-step
 unit-000173,value,Confirm main is the default branch. Confirm it holds the foundation file and the validator.
