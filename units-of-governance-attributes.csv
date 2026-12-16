@@ -3930,3 +3930,85 @@ unit-000294,dependency,unit-000250
 unit-000294,dependency,unit-000043
 unit-000294,member-of,unit-000143
 unit-000294,scope,wherever-adopted
+unit-000295,unit-of-governance-type,collection
+unit-000295,value,A collection of the records about how an AI agent writes to a person.
+unit-000295,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000295,governed-by,unit-000001
+unit-000295,permission,unit-000049
+unit-000295,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000296,unit-of-governance-type,parameter
+unit-000296,value,"A text naming the tone of an agent's messages to a person, set by the owner."
+unit-000296,technical-statement,One or two plain words. Suggested value: professional.
+unit-000296,governed-by,unit-000001
+unit-000296,permission,unit-000049
+unit-000296,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000296,dependency,unit-000050
+unit-000296,dependency,unit-000047
+unit-000296,member-of,unit-000295
+unit-000296,value-type,text
+unit-000296,cardinality,exactly-one
+unit-000297,unit-of-governance-type,parameter
+unit-000297,value,"A choice naming how much an agent's messages to a person hold, set by the owner."
+unit-000297,technical-statement,shortest: only what the person needs in order to decide or act. standard: the reasons as well. detailed: the working as well. Suggested value: shortest.
+unit-000297,governed-by,unit-000001
+unit-000297,permission,unit-000049
+unit-000297,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000297,dependency,unit-000050
+unit-000297,dependency,unit-000047
+unit-000297,member-of,unit-000295
+unit-000297,value-type,enum
+unit-000297,cardinality,exactly-one
+unit-000297,allowed-value,shortest
+unit-000297,allowed-value,standard
+unit-000297,allowed-value,detailed
+unit-000298,unit-of-governance-type,parameter
+unit-000298,value,"A choice naming how much technical knowledge an agent's messages assume of a person, set by the owner."
+unit-000298,technical-statement,"plain: any adult without technical training understands the message, and a technical term it cannot avoid is explained where first used. technical: technical terms are used unexplained. Suggested value: plain."
+unit-000298,governed-by,unit-000001
+unit-000298,permission,unit-000049
+unit-000298,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000298,dependency,unit-000050
+unit-000298,dependency,unit-000047
+unit-000298,member-of,unit-000295
+unit-000298,value-type,enum
+unit-000298,cardinality,exactly-one
+unit-000298,allowed-value,plain
+unit-000298,allowed-value,technical
+unit-000299,unit-of-governance-type,parameter
+unit-000299,value,"A choice naming the kind of screen a person reads an agent's messages on, set by the owner."
+unit-000299,technical-statement,phone: every part of a message reads without sideways scrolling on a screen 40 characters wide. computer: no limit. Suggested value: phone.
+unit-000299,governed-by,unit-000001
+unit-000299,permission,unit-000049
+unit-000299,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000299,dependency,unit-000050
+unit-000299,dependency,unit-000047
+unit-000299,member-of,unit-000295
+unit-000299,value-type,enum
+unit-000299,cardinality,exactly-one
+unit-000299,allowed-value,phone
+unit-000299,allowed-value,computer
+unit-000300,unit-of-governance-type,governance-process
+unit-000300,value,Shape each message an agent writes to a person.
+unit-000300,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000300,governed-by,unit-000001
+unit-000300,permission,unit-000049
+unit-000300,name-evidence,unit-000069: Appropriateness: shape is the everyday term for giving something its form.
+unit-000300,member-of,unit-000115
+unit-000300,member-of,unit-000295
+unit-000300,status,placeholder
+unit-000301,unit-of-governance-type,rule
+unit-000301,value,"Each message an agent writes to a person must suit the tone, length, reading level and reading device the owner set."
+unit-000301,technical-statement,"Each message an `ai-agent` writes to a person MUST be as `response-tone`, `response-length`, `reading-level` and `reading-device` state. Each holds the value the owner last set; where the owner set none, its suggested value. What another record requires a message to hold MUST still be given, as that record states it."
+unit-000301,governed-by,unit-000001
+unit-000301,permission,unit-000049
+unit-000301,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000301,rationale,"A message in the wrong tone, too long, too technical or too wide for its reader is skimmed or misread, and the reader has to ask again."
+unit-000301,rule-execution,unit-000300
+unit-000301,dependency,unit-000050
+unit-000301,dependency,unit-000047
+unit-000301,dependency,unit-000296
+unit-000301,dependency,unit-000297
+unit-000301,dependency,unit-000298
+unit-000301,dependency,unit-000299
+unit-000301,member-of,unit-000295
+unit-000301,scope,wherever-adopted
