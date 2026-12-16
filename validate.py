@@ -342,7 +342,7 @@ for rid in active:
                 setter = (one(v, "value") or "").rsplit(", set by ", 1)[-1]
                 by_owner, by_step = setter.startswith("the owner"), setter.startswith(("a process step", "the step"))
                 if (by_owner or by_step) and by_step == (one(rid, "performer") == "person"):
-                    fail(f"{rid} {var[rid]}: produces {var[v]}, which its value says is set by {'a step' if by_step else 'the owner'}; its performer must {'not ' if by_step else ''}be person (rule supply-every-step-input)")
+                    fail(f"{rid} {var[rid]}: produces {var[v]}, which its value says is set by {'a step' if by_step else 'the owner'}; its performer must {'not ' if by_step else ''}be person (rule match-setter-to-performer)")
         if len(A[rid]["script"]) == 1:
             reads = set(re.findall(r"(?<![A-Za-z0-9_])INPUT_([A-Z0-9_]+)", A[rid]["script"][0]))
             named = {var[n].upper().replace("-", "_") for n in A[rid]["needs"] if n in ids and typ[n] == "parameter"}

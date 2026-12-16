@@ -634,11 +634,12 @@ unit-000065,dependency,unit-000013
 unit-000065,member-of,unit-000112
 unit-000066,unit-of-governance-type,definition
 unit-000066,value,"A writing template for parameters: 'A value type naming what, set by step or actor'."
-unit-000066,technical-statement,"A parameter value matches 'A/An <value type> naming <what>, set by <step or actor>.'"
+unit-000066,technical-statement,"A parameter value matches 'A/An <value type> naming <what>, set by <step or actor>.' The value type MUST be the parameter's `value-type` in plain words: text for text, yes or no for yes-no, choice for enum, and its own name otherwise."
 unit-000066,governed-by,unit-000001
 unit-000066,permission,unit-000049
 unit-000066,name-evidence,"unit-000069: Transparency: states the class, then what distinguishes it."
 unit-000066,dependency,unit-000014
+unit-000066,dependency,unit-000035
 unit-000066,member-of,unit-000112
 unit-000067,unit-of-governance-type,definition
 unit-000067,value,A writing template for collections: the words 'A collection of the records about' followed by the topic.
@@ -860,11 +861,11 @@ unit-000089,member-of,unit-000111
 unit-000089,scope,wherever-adopted
 unit-000090,unit-of-governance-type,rule
 unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and be independently reviewed; a verified adoption needs one decision only."
-unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags. It MUST have one approve decision on every decision card, files included; or, where it is an `adoption` for which step `confirm-catalogue-adoption` has shown the catalogue commit to be on the catalogue's main branch and the copy to equal it apart from the record prefix and the validation workflow's flags, one approve decision on the adoption as a whole. It MUST have one review by an agent that meets what rule `independent-ai-agent-assessment` requires of an assessing agent, except such an adoption, which needs none: each change in the catalogue was assessed before it merged."
+unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags. It MUST have one approve decision on every decision card, files included; or, where it is an `adoption` for which step `confirm-catalogue-adoption` has shown the catalogue commit to be on the catalogue's main branch and the copy to equal it apart from the record prefix and the validation workflow's flags, one approve decision on the adoption as a whole. It MUST have one review by an agent that meets what rule `independent-ai-agent-assessment` requires of an assessing agent, except such an adoption, which needs none."
 unit-000090,governed-by,unit-000001
 unit-000090,permission,unit-000049
 unit-000090,name-evidence,unit-000071: Names the rule by the constraint it states.
-unit-000090,rationale,A first merge cannot follow review-round rules that do not yet exist in the repository.
+unit-000090,rationale,A first merge cannot follow review-round rules that do not yet exist in the repository. A verified adoption copies a catalogue whose every change was assessed before it merged.
 unit-000090,rule-execution,unit-000126
 unit-000090,dependency,unit-000058
 unit-000090,dependency,unit-000060
@@ -3001,7 +3002,7 @@ unit-000268,member-of,unit-000143
 unit-000268,scope,wherever-adopted
 unit-000269,unit-of-governance-type,rule
 unit-000269,value,Each value a process step needs must be produced earlier in the same process.
-unit-000269,technical-statement,"In each active governance process, each record a process step names in `needs` MUST be produced by a call activity among its own call activity's predecessors followed back. A call activity that runs a governance process also supplies each value that process's output contains, followed through. A process step that names in `produces` a parameter whose `value` says the owner sets it MUST have `performer` person; where the value says a step sets it, the step MUST NOT."
+unit-000269,technical-statement,"In each active governance process, each record a process step names in `needs` MUST be produced by a call activity among its own call activity's predecessors followed back. A call activity that runs a governance process also supplies each value that process's output contains, followed through."
 unit-000269,governed-by,unit-000001
 unit-000269,permission,unit-000049
 unit-000269,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -3032,7 +3033,7 @@ unit-000270,member-of,unit-000143
 unit-000270,scope,wherever-adopted
 unit-000273,unit-of-governance-type,rule
 unit-000273,value,"Each run of a governance process must end with its output given to the owner, with a reason for each missing value."
-unit-000273,technical-statement,"At the end of every run, finished or not, the agent MUST give the owner the process's output. Where a value the output contains was not produced, the agent MUST give in its place a text saying why: the result line of the step that did not complete, the step whose result stopped it from running, that a person has not yet answered, or that its step had no cause to run."
+unit-000273,technical-statement,"At the end of every run, finished or not, the agent MUST give the owner the process's output. Where a value the output contains was not produced, the agent MUST leave the value unset and give in its place a text saying why: the result line of the step that did not complete, the step whose result stopped it from running, that a person has not yet answered, or that its step had no cause to run."
 unit-000273,governed-by,unit-000001
 unit-000273,permission,unit-000049
 unit-000273,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -3905,3 +3906,17 @@ unit-000293,permission,unit-000049
 unit-000293,name-evidence,unit-000069: Transparency: names the scheme by what its colours show.
 unit-000293,dependency,unit-000059
 unit-000293,member-of,unit-000111
+unit-000294,unit-of-governance-type,rule
+unit-000294,value,Each process step producing a parameter must have a performer matching who that parameter's value says sets it.
+unit-000294,technical-statement,"A process step that names in `produces` a parameter whose `value` says the owner sets it MUST have `performer` person; where the value says a step sets it, the step MUST NOT."
+unit-000294,governed-by,unit-000001
+unit-000294,permission,unit-000049
+unit-000294,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000294,rationale,A value the owner should set but another step sets is decided without them; one a step could set but a person must give is an avoidable question.
+unit-000294,rule-execution,unit-000161
+unit-000294,dependency,unit-000011
+unit-000294,dependency,unit-000014
+unit-000294,dependency,unit-000250
+unit-000294,dependency,unit-000043
+unit-000294,member-of,unit-000143
+unit-000294,scope,wherever-adopted
