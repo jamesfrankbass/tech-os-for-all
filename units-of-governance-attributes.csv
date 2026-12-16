@@ -3416,7 +3416,7 @@ unit-000245,value-type,text
 unit-000245,cardinality,any
 unit-000246,unit-of-governance-type,parameter
 unit-000246,value,"A text naming which requests of a closing batch were closed and which were not, set by the step that merges it."
-unit-000246,technical-statement,"Holds the result line rule `report-step-result` gives. After CONFIRMED or FIXED, each merged request, and each open sub-issue of it that a merged commit names, MUST be closed, and every other request MUST carry a comment naming why. After ACTION the pull request MUST be closed, except where the step changed nothing, access was refused, or no check started within 10 minutes after the recorded approval. Where it was already merged, only requests it would have merged MUST be closed. A request not merged that another open pull request names MUST keep its status."
+unit-000246,technical-statement,"Holds the result line rule `report-step-result` gives. After CONFIRMED or FIXED, each merged request that no other open pull request names, and each open sub-issue of a merged request that a merged commit names, MUST be closed, and every other request MUST carry a comment naming why. After ACTION the pull request MUST be closed, unless the step changed nothing, access was refused, or no check started within 10 minutes after the recorded approval. Where it was already merged, only requests it would have merged MUST be closed. A request that another open pull request names MUST keep its status."
 unit-000246,governed-by,unit-000001
 unit-000246,permission,unit-000049
 unit-000246,name-evidence,unit-000069: Transparency: names the value by what it holds.
