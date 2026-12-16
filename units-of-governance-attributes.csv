@@ -3840,3 +3840,16 @@ unit-000288,dependency,unit-000020
 unit-000288,dependency,unit-000089
 unit-000288,dependency,unit-000292
 unit-000288,member-of,unit-000111
+unit-000289,unit-of-governance-type,rule
+unit-000289,value,"Each change must be checked for compliance by the agent that drafted it, and fixed, before its assessors start."
+unit-000289,technical-statement,"Before starting the assessments that rule `independent-ai-agent-assessment` requires, the drafting agent MUST check the change for what `assessment-brief` lists to check, MUST fix each finding it would mark blocking as `assessor` defines, and MUST record on the change's sub-issue that it did so. This check is not one of those assessments."
+unit-000289,governed-by,unit-000001
+unit-000289,permission,unit-000049
+unit-000289,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000289,rationale,"Changes reached the owner long and restating other records, so the owner had to ask for checks the rules already required."
+unit-000289,rule-execution,unit-000215
+unit-000289,dependency,unit-000086
+unit-000289,dependency,unit-000288
+unit-000289,dependency,unit-000292
+unit-000289,member-of,unit-000111
+unit-000289,scope,wherever-adopted
