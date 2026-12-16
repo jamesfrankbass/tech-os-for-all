@@ -39,7 +39,7 @@ A **read dataset** is any dataset that is read or processed, here or in an adopt
 ## 3. Record IDs and change
 
 - A record ID is the dataset's prefix, a hyphen and six digits from 0 to 9, such as `unit-000001`.
-- Each dataset chooses one short lower-case prefix and uses it for every record. This catalogue's prefix is `unit`. An adopting repository must choose another, so its IDs never collide with the catalogue's.
+- Each dataset chooses one short lower-case prefix and uses it for every record. The catalogue's own prefix is `unit`; an adopting repository chooses another, so its IDs never collide with the catalogue's.
 - A record ID never changes and is never reused, even after a record is retired or a draft is rejected.
 - A record is never deleted. It is retired instead, by setting its `status` to `retired`.
 - A **reference attribute** is a key whose `value-type` is `reference`. It holds a record ID. When a record is retired, every active record that references it is repointed in the same commit.
@@ -152,7 +152,7 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 - `--catalogue` adds the rules whose scope is `catalogue`. The workflow sets it in the catalogue's own repository only.
 - `--interim` leaves out rule `use-every-produced-value`, which looks across records that change in separate commits. The workflow sets it for every commit of a pull request except the last, so a producer can be recorded one commit before what uses it.
-- `--baseline <commit>` checks against that commit what sections 2, 3 and 5 say never happens: no record deleted, no immutable value changed or removed, no column key dropped, and no active record made a placeholder. It may be given more than once.
+- `--baseline <commit>` checks against that commit what sections 2, 3 and 5 say never happens: no record deleted, no immutable value changed or removed, no column key dropped, and no active record made a placeholder. It may be given more than once. The first `--baseline` also checks rule `short-technical-statement` on each `technical-statement` added or edited since that commit.
 - `--dataset <prefix> <records file> <attributes file>` checks another read dataset's format against sections 2 and 3: columns, record IDs and row grouping.
 
 **The workflow** always comes from `main`, so a pull request cannot change the check that judges it. A branch must contain the latest `main` before it is checked. For a pull request into `main`, it checks every commit against `main` and against the commit before it, using `main`'s `validate.py`, or the pull request's own for an amendment. For a push to `main`, it checks the new commit against the previous one.

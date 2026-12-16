@@ -2018,7 +2018,7 @@ echo ""$manual Your agent could not do it ($refusal).""; exit 1
 "
 unit-000179,unit-of-governance-type,process-step
 unit-000179,value,"Do each action your agent lists, exactly as written. Tell your agent when all are done."
-unit-000179,technical-statement,"Runs only when at least one state the run produced holds an `owner-action`. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every `owner-action` in a single message. The agent then runs the process again."
+unit-000179,technical-statement,"Runs only when at least one state the run produced holds an `owner-action` that no earlier yes `owner-action-answer` covers. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. The agent then runs the process again."
 unit-000179,governed-by,unit-000001
 unit-000179,permission,unit-000049
 unit-000179,name-evidence,unit-000072: An imperative verb names the action.
@@ -2903,7 +2903,7 @@ unit-000264,value-type,text
 unit-000264,cardinality,exactly-one
 unit-000265,unit-of-governance-type,parameter
 unit-000265,value,"A yes or no naming whether the owner says every listed action is done, set by the owner."
-unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. It has no value where the run listed no action."
+unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. A yes covers each listed action, in later runs too, until the agent can read the setting it names. It has no value where the run listed no action."
 unit-000265,governed-by,unit-000001
 unit-000265,permission,unit-000049
 unit-000265,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -3862,7 +3862,7 @@ unit-000289,member-of,unit-000111
 unit-000289,scope,wherever-adopted
 unit-000290,unit-of-governance-type,rule
 unit-000290,value,Each technical statement that a change adds or edits must hold at most 100 words.
-unit-000290,technical-statement,"A `technical-statement` that a change adds or edits MUST hold at most 100 words, a word being a maximal run of non-whitespace characters. Assessors check it until validate.py does."
+unit-000290,technical-statement,"A `technical-statement` that a change adds or edits MUST hold at most 100 words, a word being a maximal run of non-whitespace characters."
 unit-000290,governed-by,unit-000001
 unit-000290,permission,unit-000049
 unit-000290,name-evidence,unit-000071: Names the rule by the constraint it states.
