@@ -35,10 +35,12 @@ LICENSE_SHA256 = "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf04
 ID = re.compile(r"([a-z]+)-[0-9]{6}", re.ASCII)
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.ASCII)
 PERSONAL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|(?<![\w`])@[A-Za-z0-9-]{2,}|https?://", re.I)
-def personal(text):
-    """Email addresses, handles and links, checked in a window around each '@' and '://' so long values stay fast."""
+PERSONAL_CODE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|https?://", re.I)
+def personal(text, pattern=PERSONAL):
+    """Email addresses, handles and links, checked in a window around each '@' and '://' so long values stay fast.
+    In a script, '@' also marks code, so a script is checked for email addresses and links only."""
     for m in re.finditer(r"@|://", text):
-        if PERSONAL.search(text[max(0, m.start() - 64):m.end() + 64]): return True
+        if pattern.search(text[max(0, m.start() - 64):m.end() + 64]): return True
     return False
 ARGS = sys.argv[1:]
 CATALOGUE = "--catalogue" in ARGS
@@ -480,7 +482,9 @@ if CATALOGUE:
         for c in COLUMNS:
             if personal(recs[rid][c]): fail(f"{rid}: '{c}' contains an email address, handle or link")
     for rid, k, v in attr_rows:
-        if k != "script" and personal(v): fail(f"{rid}: '{k}' contains an email address, handle or link")
+        if k == "script":
+            if personal(v, PERSONAL_CODE): fail(f"{rid}: 'script' contains an email address or link")
+        elif personal(v): fail(f"{rid}: '{k}' contains an email address, handle or link")
 
 # ---------------------------------------------------------------- rule: no-nested-collections
 for rid in active:
