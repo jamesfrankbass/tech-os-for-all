@@ -581,11 +581,16 @@ unit-000059,dependency,unit-000051
 unit-000059,member-of,unit-000111
 unit-000060,unit-of-governance-type,definition
 unit-000060,value,"A card presenting one change, its assessments and the records relying on it, on which the owner records one decision."
-unit-000060,technical-statement,"One card per change in a review round or founding merge, showing value, technical statement, assessments and dependants, taking approve, reject or defer. A verified adoption is one change."
+unit-000060,technical-statement,"One card per change in a review round or founding merge. It MUST open with the change in one plain sentence and the word count, as rule `short-technical-statement` counts words, of each changed `value` and `technical-statement` at the baseline and as proposed, 0 where there is none, marking each count that grows; then show each changed attribute and, for an edit, the `value` and `technical-statement`, coloured as `ratification-colour` sets; then assessments and dependants; and take approve, reject or defer. A verified adoption is one change."
 unit-000060,governed-by,unit-000001
 unit-000060,permission,unit-000049
 unit-000060,name-evidence,unit-000069: Transparency: names the card by the decision it takes.
 unit-000060,dependency,unit-000057
+unit-000060,dependency,unit-000019
+unit-000060,dependency,unit-000020
+unit-000060,dependency,unit-000059
+unit-000060,dependency,unit-000290
+unit-000060,dependency,unit-000293
 unit-000060,member-of,unit-000111
 unit-000061,unit-of-governance-type,definition
 unit-000061,value,"A writing template for definitions: one sentence of at most 25 words naming a broader class, then what sets the concept apart."
