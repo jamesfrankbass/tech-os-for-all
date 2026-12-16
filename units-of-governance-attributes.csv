@@ -634,11 +634,12 @@ unit-000065,dependency,unit-000013
 unit-000065,member-of,unit-000112
 unit-000066,unit-of-governance-type,definition
 unit-000066,value,"A writing template for parameters: 'A value type naming what, set by step or actor'."
-unit-000066,technical-statement,"A parameter value matches 'A/An <value type> naming <what>, set by <step or actor>.'"
+unit-000066,technical-statement,"A parameter value matches 'A/An <value type> naming <what>, set by <step or actor>.' The value type MUST be the parameter's `value-type` in plain words: text for text, yes or no for yes-no, choice for enum, and its own name otherwise."
 unit-000066,governed-by,unit-000001
 unit-000066,permission,unit-000049
 unit-000066,name-evidence,"unit-000069: Transparency: states the class, then what distinguishes it."
 unit-000066,dependency,unit-000014
+unit-000066,dependency,unit-000035
 unit-000066,member-of,unit-000112
 unit-000067,unit-of-governance-type,definition
 unit-000067,value,A writing template for collections: the words 'A collection of the records about' followed by the topic.
