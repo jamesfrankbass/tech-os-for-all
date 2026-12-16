@@ -3862,7 +3862,7 @@ unit-000289,member-of,unit-000111
 unit-000289,scope,wherever-adopted
 unit-000290,unit-of-governance-type,rule
 unit-000290,value,Each technical statement that a change adds or edits must hold at most 100 words.
-unit-000290,technical-statement,"A `technical-statement` that a change adds or edits MUST hold at most 100 words, a word being a maximal run of non-whitespace characters. Assessors check it until validate.py does."
+unit-000290,technical-statement,"A `technical-statement` that a change adds or edits MUST hold at most 100 words, a word being a maximal run of non-whitespace characters."
 unit-000290,governed-by,unit-000001
 unit-000290,permission,unit-000049
 unit-000290,name-evidence,unit-000071: Names the rule by the constraint it states.
