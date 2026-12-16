@@ -3864,3 +3864,15 @@ unit-000290,rule-execution,unit-000215
 unit-000290,dependency,unit-000020
 unit-000290,member-of,unit-000112
 unit-000290,scope,wherever-adopted
+unit-000291,unit-of-governance-type,rule
+unit-000291,value,"Each technical statement that a change adds or edits must state the required outcome, never how a script works."
+unit-000291,technical-statement,"A `technical-statement` that a change adds or edits MUST state the required outcome, and MUST NOT describe how a `script` achieves it."
+unit-000291,governed-by,unit-000001
+unit-000291,permission,unit-000049
+unit-000291,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000291,rationale,"A statement that retells its script drifts from it, and cannot show the script is wrong."
+unit-000291,rule-execution,unit-000215
+unit-000291,dependency,unit-000020
+unit-000291,dependency,unit-000042
+unit-000291,member-of,unit-000112
+unit-000291,scope,wherever-adopted
