@@ -3947,3 +3947,17 @@ unit-000296,dependency,unit-000047
 unit-000296,member-of,unit-000295
 unit-000296,value-type,text
 unit-000296,cardinality,exactly-one
+unit-000297,unit-of-governance-type,parameter
+unit-000297,value,"A choice naming how much an agent's messages to a person hold, set by the owner."
+unit-000297,technical-statement,shortest: only what the person needs in order to decide or act. standard: the reasons as well. detailed: the working as well. Suggested value: shortest.
+unit-000297,governed-by,unit-000001
+unit-000297,permission,unit-000049
+unit-000297,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000297,dependency,unit-000050
+unit-000297,dependency,unit-000047
+unit-000297,member-of,unit-000295
+unit-000297,value-type,enum
+unit-000297,cardinality,exactly-one
+unit-000297,allowed-value,shortest
+unit-000297,allowed-value,standard
+unit-000297,allowed-value,detailed
