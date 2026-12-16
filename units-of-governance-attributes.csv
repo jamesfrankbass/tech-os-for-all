@@ -3033,7 +3033,7 @@ unit-000270,member-of,unit-000143
 unit-000270,scope,wherever-adopted
 unit-000273,unit-of-governance-type,rule
 unit-000273,value,"Each run of a governance process must end with its output given to the owner, with a reason for each missing value."
-unit-000273,technical-statement,"At the end of every run, finished or not, the agent MUST give the owner the process's output. Where a value the output contains was not produced, the agent MUST give in its place a text saying why: the result line of the step that did not complete, the step whose result stopped it from running, that a person has not yet answered, or that its step had no cause to run."
+unit-000273,technical-statement,"At the end of every run, finished or not, the agent MUST give the owner the process's output. Where a value the output contains was not produced, the agent MUST leave the value unset and give in its place a text saying why: the result line of the step that did not complete, the step whose result stopped it from running, that a person has not yet answered, or that its step had no cause to run."
 unit-000273,governed-by,unit-000001
 unit-000273,permission,unit-000049
 unit-000273,name-evidence,unit-000071: Names the rule by the constraint it states.
