@@ -2238,7 +2238,7 @@ unit-000206,value-type,yes-no
 unit-000206,cardinality,exactly-one
 unit-000197,unit-of-governance-type,governance-process
 unit-000197,value,Adopt a catalogue into a new repository.
-unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. The agent's first message asks, together, for the agent connection, for every parameter value of this process and of `confirm-repository-setup`, and for the owner's approval; one reply answers the three starting steps. For this process the agent connection MUST also allow creating a repository, writing workflow files, and opening issues and pull requests, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it; the agent runs `confirm-repository-setup` again when each settles. When `confirm-catalogue-adoption` prints ACTION, the confirming steps after it report that the founding merge has not happened."
+unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. The agent's first message asks, together, for the agent connection, for every parameter value of this process and of `confirm-repository-setup`, and for the owner's approval; one reply answers the three starting steps. For this process the agent connection MUST also allow creating a repository, writing workflow files, opening issues, opening and merging pull requests, and deleting a branch, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it; the agent runs `confirm-repository-setup` again when each settles. When `confirm-catalogue-adoption` gives ACTION and FOUNDATION.md is not on the main branch, the confirming steps after it report that the founding merge has not happened."
 unit-000197,governed-by,unit-000001
 unit-000197,permission,unit-000049
 unit-000197,name-evidence,"unit-000069: Appropriateness: adopt is the foundation file's word, and the process is named for what it does."
@@ -2266,7 +2266,7 @@ unit-000198,performer,person
 unit-000198,manual-reason,"Only the owner can choose the repository's prefix and who may read it, and only the owner decides what it adopts. This safeguard stops an agent adopting a catalogue its owner has not approved."
 unit-000199,unit-of-governance-type,process-step
 unit-000199,value,Confirm the repository exists with the chosen visibility. Create it if it does not exist.
-unit-000199,technical-statement,"Reads the connected account and the repository. The result MUST be ACTION when the connected login is not the owning login in `repository-name`, when the repository belongs to an organisation, or when it exists with another visibility or with a default branch not named main. When it does not exist, the script creates it with one first file, and renames its first branch to main where the repository host named it otherwise. It MUST NOT change a repository that already exists."
+unit-000199,technical-statement,"The result MUST be ACTION when the connected login is not the owning login in `repository-name`, when the repository belongs to an organisation, or when it exists with another visibility or with a default branch not named main. When the repository is not found or reading it is refused, the step MUST try to create it with one first file on a first branch named main. It MUST NOT change a repository that already exists."
 unit-000199,governed-by,unit-000001
 unit-000199,permission,unit-000049
 unit-000199,name-evidence,unit-000072: An imperative verb names the action.
@@ -2314,12 +2314,22 @@ state() { ask ""$repo"" --jq '[.owner.type, .visibility, .default_branch] | join
 state; rc=$?
 [ $rc -eq 5 ] && later
 created=no
-if [ $rc -eq 4 ]; then
+if [ $rc -eq 4 ] || [ $rc -eq 3 ]; then
+  first=$rc; reach=$(said)
   private=true; [ ""$INPUT_REPOSITORY_VISIBILITY"" = ""public"" ] && private=false
-  ask -X POST user/repos -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true && created=yes
-  refusal=$(said)
-  state || { echo ""ACTION: create repository $INPUT_REPOSITORY_NAME on the repository host, as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main. Your agent could not create it ($refusal).""; exit 1; }
-  [ $created = yes ] || { echo ""ACTION: check the repository name; your agent could not create $INPUT_REPOSITORY_NAME ($refusal), yet a repository of that name answers.""; exit 1; }
+  ask -X POST user/repos -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] && created=yes
+  refusal=$(said); taken=no
+  case ""$refusal"" in *""HTTP 422""*) taken=yes;; esac
+  state; rc=$?
+  [ $rc -eq 5 ] && later
+  if [ $rc -ne 0 ]; then
+    [ $created = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; your agent created it as $INPUT_REPOSITORY_VISIBILITY, but cannot read it yet ($(said)).""; exit 1; }
+    [ $taken = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; a repository of that name exists, and your agent could not read it ($reach) or create it ($refusal).""; exit 1; }
+    echo ""ACTION: create repository $INPUT_REPOSITORY_NAME as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main, or allow your agent to reach it; your agent could not read it ($reach) or create it ($refusal).""; exit 1
+  fi
+  [ $created = yes ] || [ $first -eq 3 ] || { echo ""ACTION: check the repository name; your agent could not create $INPUT_REPOSITORY_NAME ($refusal), yet a repository of that name answers.""; exit 1; }
 elif [ $rc -ne 0 ]; then
   echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1
 fi
@@ -2336,8 +2346,8 @@ if [ $created = yes ]; then echo ""FIXED: repository $INPUT_REPOSITORY_NAME now 
 echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
 unit-000200,unit-of-governance-type,process-step
-unit-000200,value,Confirm the main branch holds the foundation file. Adopt the catalogue if it does not.
-unit-000200,technical-statement,"The result is CONFIRMED when FOUNDATION.md is on the main branch. Otherwise, before any write, the script MUST show all of these: `adoption-approval` is yes; `catalogue-commit` is on the main branch of `catalogue-repository`; the new repository's main branch holds nothing but its first file; the catalogue holds no file beyond those rule `file-allowlist` names; each file it copies matches the catalogue's own record of that file; restoring the prefix and the flags gives back the catalogue's tables and workflow exactly; and the copy passes its validator, run with an empty environment on the machine the agent runs on. It MUST write nothing to the main branch when any of these fails, and MUST stop when an open founding pull request or a branch named founding records a different adoption. It copies the foundation file, the validator, the two tables and the validation workflow, writes a README file naming the catalogue and the commit, and copies no licence. It records the owner's decision and these results on an issue, and makes the founding merge by merging a pull request that closes that issue."
+unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
+unit-000200,technical-statement,"When FOUNDATION.md is on the main branch, the step MUST change nothing except deleting a branch named founding whose commit is on the main branch and whose message names this run's `catalogue-repository`, `catalogue-commit` and `record-prefix`, and its result MUST NOT be CONFIRMED or FIXED while that branch remains. Otherwise, before any write, the script MUST show all of these: `adoption-approval` is yes; `catalogue-commit` is on the main branch of `catalogue-repository`; the new repository's main branch holds nothing but its first file; the catalogue holds no file beyond those rule `file-allowlist` names; each file it copies matches the catalogue's own record of that file; restoring the prefix and the flags gives back the catalogue's tables and workflow exactly; and the copy passes its validator, run with an empty environment on the machine the agent runs on. It MUST write nothing to the main branch when any of these fails, and MUST stop when an open founding pull request or a branch named founding records a different adoption. It copies the foundation file, the validator, the two tables and the validation workflow, writes a README file naming the catalogue and the commit, and copies no licence. The founding merge MUST be of a commit that holds exactly the copied files and that README file, and whose parent is the main branch's commit. It records the owner's decision and these results on an issue, makes the founding merge by merging a pull request that closes that issue, and MUST then delete the branch named founding."
 unit-000200,governed-by,unit-000001
 unit-000200,permission,unit-000049
 unit-000200,name-evidence,unit-000072: An imperative verb names the action.
@@ -2391,9 +2401,34 @@ said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 
 later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
 source=""repos/$INPUT_CATALOGUE_REPOSITORY""
 set -f
+note=""Adopt $INPUT_CATALOGUE_REPOSITORY at $INPUT_CATALOGUE_COMMIT under prefix $INPUT_RECORD_PREFIX""
+removed=no
+tidy() {
+  unread() { echo ""ACTION: allow your agent to read the branches of $INPUT_REPOSITORY_NAME ($(said)); the founding merge is done.""; exit 1; }
+  ask ""$repo/branches/founding"" --jq '""\(.commit.sha) \(.commit.commit.message)""'; rc=$?
+  [ $rc -eq 4 ] && return 0
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || unread
+  [ ""${out#* }"" = ""$note"" ] || return 0
+  ask ""$repo/compare/main...${out%% *}"" --jq '.ahead_by | tostring'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || unread
+  [ ""$out"" = ""0"" ] || return 0
+  ask -X DELETE ""$repo/git/refs/heads/founding""; refusal=$(said)
+  [ -n ""$refusal"" ] || refusal=""it still shows""
+  ask ""$repo/branches/founding"" --jq .name; rc=$?
+  [ $rc -eq 4 ] && { removed=yes; return 0; }
+  [ $rc -eq 5 ] && later
+  echo ""ACTION: delete the branch named founding in $INPUT_REPOSITORY_NAME; the founding merge is done, and your agent could not delete the branch ($refusal).""; exit 1
+}
+gone() { [ $removed = yes ] && echo "" The branch named founding, which the adoption used, is removed.""; }
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 5 ] && later
-if [ $rc -eq 0 ]; then echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME has had its founding merge.""; exit 0; fi
+if [ $rc -eq 0 ]; then
+  tidy
+  [ $removed = yes ] && { echo ""FIXED: repository $INPUT_REPOSITORY_NAME has had its founding merge.$(gone)""; exit 0; }
+  echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME has had its founding merge.""; exit 0
+fi
 [ $rc -eq 4 ] || { echo ""ACTION: allow your agent to read the files of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
 stop() { echo ""ACTION: $1 The main branch of $INPUT_REPOSITORY_NAME was not changed.""; exit 1; }
 need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
@@ -2466,36 +2501,66 @@ send() {
   out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
-entries=""""
-for path in $copied README.md; do
-  { printf '{""encoding"":""base64"",""content"":""'; base64 < ""$work/new/$path"" | tr -d '\n'; printf '""}'; } > ""$work/body""
-  send POST ""$repo/git/blobs"" .sha
-  need $? ""allow your agent to write files, workflow files included, to $INPUT_REPOSITORY_NAME""
-  entries=""$entries,{\""path\"":\""$path\"",\""mode\"":\""100644\"",\""type\"":\""blob\"",\""sha\"":\""$out\""}""
-done
-printf '{""tree"":[%s]}' ""${entries#,}"" > ""$work/body""
-send POST ""$repo/git/trees"" .sha
-need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
-note=""Adopt $INPUT_CATALOGUE_REPOSITORY at $INPUT_CATALOGUE_COMMIT under prefix $INPUT_RECORD_PREFIX""
-printf '{""message"":""%s"",""tree"":""%s"",""parents"":[""%s""]}' ""$note"" ""$out"" ""$parent"" > ""$work/body""
-send POST ""$repo/git/commits"" .sha
-need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
-founding=$out
 title=""Founding merge: $note""
 ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:founding"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(.title)"" end'
 need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
 request=${out%% *}
 [ ""$out"" = ""none"" ] || [ ""${out#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
-printf '{""ref"":""refs/heads/founding"",""sha"":""%s""}' ""$founding"" > ""$work/body""
-send POST ""$repo/git/refs"" .ref; rc=$?
-if [ $rc -eq 6 ]; then
-  ask ""$repo/commits/founding"" --jq '""\(.parents[0].sha) \(.commit.message)""'
-  need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+ours() {
   [ ""$out"" = ""$parent $note"" ] || stop ""rename or remove the branch named founding in $INPUT_REPOSITORY_NAME, then tell your agent; your agent did not make it.""
-  printf '{""sha"":""%s"",""force"":true}' ""$founding"" > ""$work/body""
-  send PATCH ""$repo/git/refs/heads/founding"" .ref; rc=$?
+}
+entries=""""; via=interface
+for path in $copied README.md; do
+  { printf '{""encoding"":""base64"",""content"":""'; base64 < ""$work/new/$path"" | tr -d '\n'; printf '""}'; } > ""$work/body""
+  send POST ""$repo/git/blobs"" .sha; rc=$?
+  [ $rc -eq 3 ] && [ -z ""$entries"" ] && { via=push; break; }
+  need $rc ""allow your agent to write files, workflow files included, to $INPUT_REPOSITORY_NAME""
+  [ ""$out"" = ""$(git hash-object --no-filters ""$work/new/$path"")"" ] || stop ""ask your agent to run this step again; the host's copy of $path differs from the verified copy.""
+  entries=""$entries,{\""path\"":\""$path\"",\""mode\"":\""100644\"",\""type\"":\""blob\"",\""sha\"":\""$out\""}""
+done
+if [ $via = interface ]; then
+  printf '{""tree"":[%s]}' ""${entries#,}"" > ""$work/body""
+  send POST ""$repo/git/trees"" .sha
+  need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
+  tree=$out
+  printf '{""message"":""%s"",""tree"":""%s"",""parents"":[""%s""]}' ""$note"" ""$tree"" ""$parent"" > ""$work/body""
+  send POST ""$repo/git/commits"" .sha
+  need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
+  founding=$out
+  printf '{""ref"":""refs/heads/founding"",""sha"":""%s""}' ""$founding"" > ""$work/body""
+  send POST ""$repo/git/refs"" .ref; rc=$?
+  if [ $rc -eq 6 ]; then
+    ask ""$repo/commits/founding"" --jq '""\(.parents[0].sha) \(.commit.message)""'
+    need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+    ours
+    printf '{""sha"":""%s"",""force"":true}' ""$founding"" > ""$work/body""
+    send PATCH ""$repo/git/refs/heads/founding"" .ref; rc=$?
+  fi
+  need $rc ""allow your agent to make a branch in $INPUT_REPOSITORY_NAME""
+else
+  me=${INPUT_REPOSITORY_NAME%%/*}
+  g() { GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' GIT_AUTHOR_NAME=$me GIT_AUTHOR_EMAIL= GIT_COMMITTER_NAME=$me GIT_COMMITTER_EMAIL= git -C ""$work/git"" -c core.autocrlf=false -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' ""$@""; }
+  told() { why=$(printf '%s\n' ""$1"" | grep -E '^(remote:| ! \[)' | head -n 1); [ -n ""$why"" ] || why=$(printf '%s\n' ""$1"" | grep . | tail -n 1); printf '%s' ""$why"" | cut -c 1-160; }
+  ask ""$repo"" --jq .clone_url
+  need $? ""allow your agent to read repository $INPUT_REPOSITORY_NAME""
+  url=$out
+  git init -q ""$work/git"" 2>/dev/null || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+  err=$(g fetch -q --depth=1 ""$url"" refs/heads/main 2>&1) || stop ""allow your agent to fetch from $INPUT_REPOSITORY_NAME with the version-control tool, through its connection ($(told ""$err"")).""
+  [ ""$(g rev-parse FETCH_HEAD 2>/dev/null)"" = ""$parent"" ] || stop ""ask your agent to run this step again; the main branch of $INPUT_REPOSITORY_NAME changed while it ran.""
+  for path in $copied README.md; do
+    sha=$(git -C ""$work/git"" hash-object -w --no-filters ""$work/new/$path"" 2>/dev/null) && g update-index --add --cacheinfo ""100644,$sha,$path"" >/dev/null 2>&1 || stop ""ask your agent to run this step again; it could not stage $path.""
+  done
+  tree=$(g write-tree 2>/dev/null) && founding=$(g commit-tree ""$tree"" -p ""$parent"" -m ""$note"" 2>/dev/null) || stop ""ask your agent to run this step again; it could not make the founding commit.""
+  ask ""$repo/branches/founding"" --jq '""\(.commit.sha) \(.commit.parents[0].sha) \(.commit.commit.message)""'; rc=$?
+  [ $rc -eq 5 ] && later
+  lease=""""
+  if [ $rc -eq 0 ]; then lease=${out%% *}; out=${out#* }; ours; elif [ $rc -ne 4 ]; then need $rc ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""; fi
+  err=$(g push -q --force-with-lease=""refs/heads/founding:$lease"" ""$url"" ""$founding:refs/heads/founding"" 2>&1) || stop ""allow your agent to push to $INPUT_REPOSITORY_NAME with the version-control tool, through its connection, workflow files included ($(told ""$err"")).""
 fi
-need $rc ""allow your agent to make a branch in $INPUT_REPOSITORY_NAME""
+ask ""$repo/branches/founding"" --jq '""\(.commit.sha) \(.commit.commit.tree.sha) \(.commit.parents[0].sha) \(.commit.commit.message)""'
+need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+head=${out%% *}
+[ ""${out#* }"" = ""$tree $parent $note"" ] || stop ""ask your agent to run this step again; the branch named founding does not hold exactly the verified copy.""
 if [ ""$request"" = ""none"" ]; then
   ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"")][0].number // \""none\""""
   need $? ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME""
@@ -2507,12 +2572,12 @@ if [ ""$request"" = ""none"" ]; then
   need $? ""allow your agent to open pull requests in $INPUT_REPOSITORY_NAME""
   request=$out
 fi
-ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge; refusal=$(said)
+ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] && [ ""$out"" = ""file"" ] || stop ""ask your agent to run this step again; the founding pull request is open but not merged ($refusal).""
-ask -X DELETE ""$repo/git/refs/heads/founding""
-echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $INPUT_CATALOGUE_REPOSITORY under prefix $INPUT_RECORD_PREFIX ($result).""
+tidy
+echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $INPUT_CATALOGUE_REPOSITORY under prefix $INPUT_RECORD_PREFIX ($result).$(gone)""
 "
 unit-000207,unit-of-governance-type,call-activity
 unit-000207,value,Run `connect-agent-account`.
@@ -3423,8 +3488,8 @@ unit-000234,status,active
 unit-000234,performer,person
 unit-000234,manual-reason,Only the owner decides each change. This safeguard stops an agent merging work the owner has not approved.
 unit-000235,unit-of-governance-type,process-step
-unit-000235,value,Merge the approved requests of the batch and close them. Write on each other request why it was not closed.
-unit-000235,technical-statement,"Acts only where each request the pull request holds is a drafted one, in the drafted order, with the last commit `closing-batch-commit` names. It reads each commit's request, and its sub-issue where given, from the one line `draft-closing-batch` requires. It takes requests in order up to the first that is not approved. That request and each after it leave the pull request, because their commits were built on it: their commits are saved on a branch whose name starts with closing-batch, the pull request's branch is shortened, the check runs again and the result is WAITING. Before merging it requires each approved request to be in progress and each commit to change something, and records the owner's approval against each commit's patch identity on the pull request. It waits while a check on the latest commit is running, and while the repository host blocks the merge and no check has run. After the merge it closes each merged request and each sub-issue of it that a merged commit names, and removes the request's status and priority labels. Each request not closed gets a comment naming why and, where it is in progress, returns to accepted, as rule `track-request-status` requires. Where it finds the pull request already closed, requests it commented on in an earlier run still in progress, and another pull request open, it changes nothing and its result is ACTION naming them. The batch ends where nothing is approved, the pull request does not match what was drafted, holds more than 250 commits or sits on a branch with other characters in its name, an approved request is not in progress, a commit changes nothing, the commits left out cannot be saved, a check fails, or the repository host refuses the merge: nothing is merged, the pull request is closed, and the result names every request and says the pull request is closed. For its own comments it counts only those made by the connected account. It has no cause to run when no batch was decided."
+unit-000235,value,Merge the approved requests at the front of the batch and close them. Write on each other request why it was not closed.
+unit-000235,technical-statement,"Where the pull request does not merge a branch of this repository into the main branch, names none of the drafted requests, or a drafted number is not a request, the step MUST change nothing. The pull request matches the draft where it holds a leading run of the drafted requests, in drafted order, each ending at the commit `closing-batch-commit` names, within the limits and commit lines `draft-closing-batch` sets. The step MUST merge only a matching pull request, and only the requests before the first that is not approved, after moving the later requests' commits to a branch whose name starts with closing-batch. Before merging, each request merged MUST be in progress, each of its commits MUST change something, and the owner's approval MUST be recorded as rule `decide-each-change` requires. It MUST merge only when no check on the latest commit is running or has failed and the repository host allows the merge. Afterwards each merged request, and each open sub-issue of it that a merged commit names, MUST be closed; every other request of the batch MUST carry a comment naming why it was not closed; and each request's status MUST be as rule `track-request-status` requires. Where keeping the later commits or the merge is refused for the agent's access, the pull request MUST stay open. Otherwise the step MUST NOT merge, and MUST close the pull request, where the first request is not approved, the pull request does not match the draft, a request it would merge is not in progress, a commit changes nothing, a check fails, or keeping the later commits or the merge is refused. Where the pull request is already merged, the step MUST close only requests it would have merged. Where it is closed and another is open, the step MUST change nothing for requests an earlier run commented on. Its own comments are those of the connected account. It has no cause to run when no batch was decided."
 unit-000235,governed-by,unit-000001
 unit-000235,permission,unit-000049
 unit-000235,name-evidence,unit-000072: An imperative verb names the action.
@@ -3550,7 +3615,7 @@ commits=$all
 related=no
 for r in $(printf '%s\n' ""$commits"" | cut -d' ' -f2); do case "" $order "" in *"" $r ""*) related=yes;; esac; done
 [ ""$related"" = yes ] || strange ""the pull request names none of the drafted requests""
-case ""$branch"" in *[!A-Za-z0-9._/-]*) strange ""its branch name holds characters other than letters, digits, dots, hyphens and slashes"";; esac
+case ""$branch"" in *[!A-Za-z0-9./-]*) strange ""its branch name holds characters other than letters, digits, dots, hyphens and slashes"";; esac
 [ ""$count"" -le 250 ] || strange ""the pull request holds more than 250 commits""
 present=""""; last=""""
 for r in $(printf '%s\n' ""$commits"" | cut -d' ' -f2); do
