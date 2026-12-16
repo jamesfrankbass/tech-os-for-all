@@ -1478,7 +1478,7 @@ unit-000159,member-of,unit-000142
 unit-000159,value-type,text
 unit-000159,cardinality,exactly-one
 unit-000160,unit-of-governance-type,parameter
-unit-000160,value,"A text naming one action that only the owner can take, set by a script in its result line."
+unit-000160,value,"A text naming one action that only the owner can take, set by the step whose result line holds it."
 unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do."
 unit-000160,governed-by,unit-000001
 unit-000160,permission,unit-000049
