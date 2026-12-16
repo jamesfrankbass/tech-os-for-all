@@ -3496,7 +3496,7 @@ unit-000234,performer,person
 unit-000234,manual-reason,Only the owner decides each change. This safeguard stops an agent merging work the owner has not approved.
 unit-000235,unit-of-governance-type,process-step
 unit-000235,value,Merge the approved requests at the front of the batch and close them. Write on each other request why it was not closed.
-unit-000235,technical-statement,"Where the pull request does not merge a branch of this repository into the main branch, names none of the drafted requests, or a drafted number is not a request, the step MUST change nothing. The pull request matches the draft where it holds a leading run of the drafted requests, in drafted order, each ending at the commit `closing-batch-commit` names, within the limits and commit lines `draft-closing-batch` sets. The step MUST merge only a matching pull request, and only the requests before the first that is not approved, after moving the later requests' commits to a branch whose name starts with closing-batch. Before merging, each request merged MUST be in progress, each of its commits MUST change something, and the owner's approval MUST be recorded as rule `decide-each-change` requires. It MUST merge only when no check on the latest commit is running or has failed and the repository host allows the merge. Afterwards each merged request, and each open sub-issue of it that a merged commit names, MUST be closed; every other request of the batch MUST carry a comment naming why it was not closed; and each request's status MUST be as rule `track-request-status` requires. Where keeping the later commits or the merge is refused for the agent's access, the pull request MUST stay open. Otherwise the step MUST NOT merge, and MUST close the pull request, where the first request is not approved, the pull request does not match the draft, a request it would merge is not in progress, a commit changes nothing, a check fails, or keeping the later commits or the merge is refused. Where the pull request is already merged, the step MUST close only requests it would have merged. Where it is closed and another is open, the step MUST change nothing for requests an earlier run commented on. Its own comments are those of the connected account. It has no cause to run when no batch was decided."
+unit-000235,technical-statement,"It has no cause to run when no batch was decided. It MUST change nothing where the pull request does not merge this repository's branch into its main branch, names no drafted request, or a drafted number is not a request. It MUST merge only a pull request matching `closing-batch-commit`, and only its leading approved requests in progress, with approval recorded as `decide-each-change` requires, no check running or failed, and the host allowing it. Commits it removes from the pull request MUST first be kept on a branch whose name starts with closing-batch. Its result MUST be as `batch-closure-state` states."
 unit-000235,governed-by,unit-000001
 unit-000235,permission,unit-000049
 unit-000235,name-evidence,unit-000072: An imperative verb names the action.
@@ -3579,7 +3579,21 @@ note() {
   printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
   return 0
 }
+held=unset
+holds() {
+  if [ ""$held"" = unset ]; then
+    pages ""$repo/pulls?state=open"" "".[] | select(.number != $pull) | .number""
+    held=""""
+    for p in $all; do
+      pages ""$repo/pulls/$p/commits"" '.[] | [.commit.message | split(""\n"")[] | rtrimstr(""\r"") | select(test(""^(Sub-issue #[0-9]+, r|R)equest #[0-9]+\\.$""))] | if length == 1 then (.[0] | capture(""equest #(?<n>[0-9]+)"").n) else empty end'
+      held=""$held $(printf '%s\n' ""$all"" | tr '\n' ' ')""
+    done
+  fi
+  case "" $held "" in *"" $1 ""*) return 0;; esac
+  return 1
+}
 requeue() {
+  holds ""$1"" && return 0
   read_or_stop ""$repo/issues/$1"" --jq '[.state, ([.labels[].name | select(. == ""request: accepted"")] | length | tostring), ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
   was=$out
   case ""$was"" in ""open ""*"" 1"") ;; *) return 0;; esac
@@ -3610,6 +3624,7 @@ fi
 for r in $order; do
   ask ""$repo/issues/$r"" --jq 'if .pull_request then ""pull request"" elif .parent_issue_url then ""sub-issue"" else ""request"" end'; rc=$?
   [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || [ $rc -eq 4 ] || { echo ""ACTION: allow your agent to read the issues of this repository ($(said)); nothing was changed.""; exit 1; }
   [ ""$rc$out"" = ""0request"" ] || { echo ""ACTION: have your agent run this step again with the batch it drafted; #$r is not a request of this repository, so nothing was changed.""; exit 1; }
 done
 strange() {
@@ -3672,25 +3687,11 @@ if [ ""$merged"" != true ] && [ -n ""$kept"" ]; then
     [ ""$sha"" = ""$tip"" ] && break
   done
 fi
-fresh=""""
-for r in $left; do note ""$r"" ""$(why ""$r"")"" && fresh=""$fresh $r""; report=""$report #$r ($(why ""$r""))""; done
-stuck=""""
-if [ ""$state"" = closed ]; then
-  read_or_stop -X GET ""$repo/pulls"" -f state=open -f per_page=1 --jq length
-  if [ ""$out"" != 0 ]; then
-    for r in $left; do
-      case "" $fresh "" in *"" $r ""*) continue;; esac
-      read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(. == ""request: in-progress"")] | length | tostring)] | join("" "")'
-      [ ""$out"" = ""open 1"" ] && stuck=""$stuck #$r""
-    done
-    left=$fresh
-  fi
-fi
+for r in $left; do note ""$r"" ""$(why ""$r"")""; report=""$report #$r ($(why ""$r""))""; done
 if [ ""$merged"" != true ]; then
   if [ -z ""$kept"" ]; then
     [ ""$state"" = open ] && shut
     for r in $left; do requeue ""$r""; done
-    [ -z ""$stuck"" ] || { tell ""ACTION: check$stuck; pull request #$pull is closed and nothing was merged, yet they are still marked in progress and another pull request is open. Where that other pull request does not hold them, have your agent mark them accepted.""; exit 1; }
     if [ $changed = yes ]; then tell ""FIXED: nothing was merged and pull request #$pull is closed.""; else tell ""CONFIRMED: nothing was merged and pull request #$pull is closed.""; fi
     exit 0
   fi
@@ -3728,7 +3729,11 @@ if [ ""$merged"" != true ]; then
   case ""$out"" in
     clean|unstable|has_hooks) ;;
     unknown) echo ""WAITING: the repository host is still working out whether pull request #$pull can merge. Your agent runs this step again later.""; exit 3;;
-    blocked) [ -n ""$checks"" ] || { echo ""WAITING: the check on pull request #$pull has not started. Your agent runs this step again later.""; exit 3; }
+    blocked) if [ -z ""$checks"" ]; then
+        pages ""$repo/issues/$pull/comments"" "".[] | select(.user.login == \""$me\"" and (.body | startswith(\""Owner approval record for pull request #$pull.\""))) | (now - (.created_at | fromdateiso8601) > 600 | tostring)""
+        case ""$all"" in *false*) ;; *true*) echo ""ACTION: find why pull request #$pull cannot merge, then tell your agent; the repository host blocks the merge, and no check has started in the 10 minutes after your approval was recorded, so nothing was merged.""; exit 1;; esac
+        echo ""WAITING: the check on pull request #$pull has not started. Your agent runs this step again later.""; exit 3
+      fi
       order=$kept; end_batch ""the repository host refused the merge (blocked)"";;
     *) refusal=$out; order=$kept; end_batch ""the repository host refused the merge ($refusal)"";;
   esac
