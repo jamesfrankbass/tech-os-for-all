@@ -3878,3 +3878,11 @@ unit-000291,dependency,unit-000020
 unit-000291,dependency,unit-000042
 unit-000291,member-of,unit-000112
 unit-000291,scope,wherever-adopted
+unit-000293,unit-of-governance-type,definition
+unit-000293,value,"A colour scheme for review cards that shows each value as current or proposed, current in green and proposed in red."
+unit-000293,technical-statement,"Each attribute value on a card MUST be labelled current or proposed. Where colour shows, current values, those at the baseline, MUST be green and proposed values red."
+unit-000293,governed-by,unit-000001
+unit-000293,permission,unit-000049
+unit-000293,name-evidence,unit-000069: Transparency: names the scheme by what its colours show.
+unit-000293,dependency,unit-000059
+unit-000293,member-of,unit-000111
