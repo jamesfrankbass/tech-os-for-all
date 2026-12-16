@@ -5,7 +5,8 @@ Run from the root of a git checkout, with Python 3.8 or later (standard library 
   python3 -I validate.py [--catalogue] [--interim] [--baseline COMMIT]...
       check the governance dataset; --catalogue adds the rules whose scope is `catalogue`;
       --interim leaves out rule use-every-produced-value, for a commit that is not the last of a pull request;
-      each --baseline adds the checks against COMMIT (no deleted record, no changed immutable value, no dropped column key, no active record made a placeholder)
+      each --baseline adds the checks against COMMIT (no deleted record, no changed immutable value, no dropped column key, no active record made a placeholder);
+      the first --baseline also limits each technical-statement added or edited since it (rule short-technical-statement)
   python3 -I validate.py --dataset PREFIX RECORDS ATTRIBUTES
       check another read dataset's format against FOUNDATION.md sections 2 and 3
 Exit code 0 means every check passed; 1 means at least one failed; 2 means it could not run.
@@ -229,7 +230,8 @@ def git_show(ref, path):
     except (OSError, subprocess.CalledProcessError):
         fail(f"--baseline {ref}: cannot read {path} at that commit"); return None
     return decode(out, f"{ref}:{path}")
-for (ref,) in args_after("--baseline", 1):
+WORD_CAP = 100
+for k_ref, (ref,) in enumerate(args_after("--baseline", 1)):
     bt, ba = git_show(ref, RECORDS), git_show(ref, ATTRS)
     if bt is None or ba is None: continue
     n0 = len(errors)
@@ -241,6 +243,12 @@ for (ref,) in args_after("--baseline", 1):
     for c in column_keys(B, bvar, border, bact):
         if c not in COLUMNS: fail(f"column key '{c}' at {ref} is no longer a column key; a column key never stops being one")
     imm = {var[d] for d in order if flag(d, "immutable")} | {bvar[d] for d in border if flag(d, "immutable", B)}
+    if k_ref == 0:
+        for r in order:
+            ts = (A[r]["technical-statement"] or [""])[0]
+            if r in border and (B[r]["technical-statement"] or [""])[0] == ts: continue
+            n = len(ts.split())
+            if n > WORD_CAP: fail(f"{r} {var[r]}: its technical-statement, added or edited since {ref}, has {n} words; at most {WORD_CAP} (rule short-technical-statement)")
     for r in border:
         if r not in ids: fail(f"{r} {bvar[r]}: deleted since {ref}; records are retired, never deleted"); continue
         if (B[r]["status"] or ["active"])[0] == "active" and status(r) == "placeholder":
