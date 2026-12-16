@@ -3819,3 +3819,11 @@ unit-000287,member-of,unit-000209
 unit-000287,runs,unit-000235
 unit-000287,part-of,unit-000226
 unit-000287,predecessor,unit-000286
+unit-000292,unit-of-governance-type,definition
+unit-000292,value,A person or AI agent that judges one or more changes from one stance and reports a verdict with findings.
+unit-000292,technical-statement,"A person or `ai-agent` that judges one or more changes from one stance, such as checking compliance or arguing for rejection, and reports a verdict, then findings, each marked blocking or not, with its record, exact text and fix."
+unit-000292,governed-by,unit-000001
+unit-000292,permission,unit-000049
+unit-000292,name-evidence,unit-000069: Transparency: assessor is the plain term for one who assesses.
+unit-000292,dependency,unit-000050
+unit-000292,member-of,unit-000111
