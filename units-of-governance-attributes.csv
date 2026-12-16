@@ -3987,3 +3987,12 @@ unit-000299,value-type,enum
 unit-000299,cardinality,exactly-one
 unit-000299,allowed-value,phone
 unit-000299,allowed-value,computer
+unit-000300,unit-of-governance-type,governance-process
+unit-000300,value,Shape each message an agent writes to a person.
+unit-000300,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000300,governed-by,unit-000001
+unit-000300,permission,unit-000049
+unit-000300,name-evidence,unit-000069: Appropriateness: shape is the everyday term for giving something its form.
+unit-000300,member-of,unit-000115
+unit-000300,member-of,unit-000295
+unit-000300,status,placeholder
