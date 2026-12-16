@@ -3582,13 +3582,6 @@ $(printf '%s\n' ""$out"" | tail -n +2)""
 changed=no; report=""""
 tell() { echo ""$1${report:+ Not closed:$report.}""; }
 read_or_stop user --jq .login; me=$out
-note() {
-  line=""Not closed with pull request #$pull: $2. It stays in the request queue.""
-  pages ""$repo/issues/$1/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[0]""
-  if [ ""$state"" = closed ] && printf '%s\n' ""$all"" | grep -q ""^Not closed with pull request #$pull: ""; then return 1; fi
-  printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
-  return 0
-}
 held=unset
 holds() {
   if [ ""$held"" = unset ]; then
@@ -3601,6 +3594,14 @@ holds() {
   fi
   case "" $held "" in *"" $1 ""*) return 0;; esac
   return 1
+}
+note() {
+  if holds ""$1""; then stays=""It stays in progress.""; else stays=""It stays in the request queue.""; fi
+  line=""Not closed with pull request #$pull: $2. $stays""
+  pages ""$repo/issues/$1/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[0]""
+  if [ ""$state"" = closed ] && printf '%s\n' ""$all"" | grep -q ""^Not closed with pull request #$pull: ""; then return 1; fi
+  printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
+  return 0
 }
 requeue() {
   holds ""$1"" && return 0
@@ -3756,7 +3757,7 @@ if [ ""$merged"" != true ]; then
   changed=yes
 fi
 for r in $left; do requeue ""$r""; done
-open_left=""""
+open_left=""""; shut_list=""""
 for r in $kept; do
   for s in $(printf '%s\n' ""$commits"" | grep ""^[0-9a-f]* $r "" | cut -d' ' -f3 | sort -u); do
     [ ""$s"" = 0 ] && continue
@@ -3767,6 +3768,9 @@ for r in $kept; do
     [ ""$out"" = ""open $r"" ] || continue
     write -X PATCH ""$repo/issues/$s"" -f state=closed -f state_reason=completed; changed=yes
   done
+  read_or_stop ""$repo/issues/$r"" --jq .state
+  if [ ""$out"" = open ] && holds ""$r""; then note ""$r"" ""another open pull request also names it""; report=""$report #$r (another open pull request also names it)""; continue; fi
+  shut_list=""$shut_list #$r""
   pages ""$repo/issues/$r/sub_issues"" '.[] | select(.state == ""open"") | .number'
   for s in $all; do open_left=""$open_left #$s""; done
   read_or_stop ""$repo/issues/$r"" --jq '.state, (.labels[].name | select(startswith(""request: "") or startswith(""priority: "")) | @uri)'
@@ -3776,7 +3780,7 @@ for r in $kept; do
   read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(startswith(""request: "") or startswith(""priority: ""))] | length | tostring)] | join("" "")'
   [ ""$out"" = ""closed 0"" ] || { echo ""ACTION: allow your agent to change the issues of this repository; request #$r is not shown as closed.""; exit 1; }
 done
-closed=$(for r in $kept; do printf ' #%s' ""$r""; done)
+closed=${shut_list:- no request}
 extra=""${open_left:+ Sub-issues no merged commit names stay open:$open_left.}""
 if [ $changed = yes ]; then tell ""FIXED: merged pull request #$pull and closed$closed.$extra""; else tell ""CONFIRMED: pull request #$pull is merged and$closed closed.$extra""; fi
 "
