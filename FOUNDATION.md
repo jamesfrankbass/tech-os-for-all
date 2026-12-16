@@ -137,7 +137,7 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 ## 8. Changing this file
 
-- Only an account named in `amendment-author` amends this file. An **amendment** is a pull request that changes this file; one from outside this repository's own branches is refused.
+- Only an account named in `amendment-author` amends this file; while none is named, only the account that owns the repository does. An **amendment** is a pull request that changes this file; one from outside this repository's own branches is refused.
 - `validate.py`, and anything under `.github/`, change only in an amendment. This file is never deleted.
 - An amendment may also change the tables, so a change of format and the data it needs land together. It is checked by its own `validate.py`.
 - A **founding merge** is the merge that first adds this file to `main`. It creates this file together with everything else.
