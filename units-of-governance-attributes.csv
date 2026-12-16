@@ -3827,3 +3827,16 @@ unit-000292,permission,unit-000049
 unit-000292,name-evidence,unit-000069: Transparency: assessor is the plain term for one who assesses.
 unit-000292,dependency,unit-000050
 unit-000292,member-of,unit-000111
+unit-000288,unit-of-governance-type,definition
+unit-000288,value,"The fixed text that starts each agent assessing a change, with blanks for the change, request, baseline, stance and the checks to re-run."
+unit-000288,technical-statement,"<change> names the branch and head commit; <replay> is FOUNDATION.md section 9's check per commit; <stance> is ""checking compliance"" or ""arguing for rejection"". A founding merge has <request> and <baseline> ""none"" and <stance> ""checking compliance"". Text: ""Assess <change> for request <request> as <stance>, against baseline <baseline>. Read only the request and the repository at the baseline and at each commit of the change. Judge by the rules `effective-next-round` applies (for a founding merge, its own). Run <replay>. Check each changed attribute value against those rules, and each `technical-statement` against its record's `script`. Change and post nothing. Report as `assessor` defines."""
+unit-000288,governed-by,unit-000001
+unit-000288,permission,unit-000049
+unit-000288,name-evidence,unit-000069: Transparency: names the text by the work it starts.
+unit-000288,dependency,unit-000057
+unit-000288,dependency,unit-000059
+unit-000288,dependency,unit-000042
+unit-000288,dependency,unit-000020
+unit-000288,dependency,unit-000089
+unit-000288,dependency,unit-000292
+unit-000288,member-of,unit-000111
