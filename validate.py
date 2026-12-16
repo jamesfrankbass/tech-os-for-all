@@ -331,6 +331,9 @@ for o, n in is_output.items():
     if n > 1: fail(f"{o} {var[o]}: is the output of {n} governance processes; one record is the output of at most one (FOUNDATION.md section 5)")
 def asks(s, produced): return typ[s] == "process-step" and one(s, "performer") == "person" and not (set(A[s]["needs"]) & produced) and not A[s]["prerequisite"]
 for rid in active:
+    for k in ("output", "contains", "needs", "produces"):
+        for v in A[rid][k]:
+            if v in ids and typ[v] == "definition" and A[v]["value-type"]: fail(f"{rid} {var[rid]}: {k} names {var[v]}, which is a key definition; name a value or a thing, never an attribute key (FOUNDATION.md section 5)")
     if typ[rid] == "process-step":
         if status(rid) != "placeholder" and not A[rid]["produces"]:
             fail(f"{rid} {var[rid]}: a process step that is not a placeholder needs at least one 'produces' (FOUNDATION.md section 6)")

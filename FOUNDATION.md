@@ -84,7 +84,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - `prerequisite` names the process steps that must be completed before a process step runs, in every process that uses it. In each process, a call activity running a step must have, among its predecessors followed back, one that runs each prerequisite, directly or within the process it runs.
 - Call activities with no predecessor path between them are concurrent: they may run in either order or at the same time.
 - `predecessor`, `prerequisite`, `output`, `contains`, `needs` and `produces` never form a loop, alone or together with `dependency`, `runs` and `rule-execution`.
-- `output` names the one record that defines what a governance process produces, and `contains` names each value that record holds. `produces` names what a process step produces, and `needs` names what it needs. `output` names a definition; the other three each name a definition or a parameter.
+- `output` names the one record that defines what a governance process produces, and `contains` names each value that record holds. `produces` names what a process step produces, and `needs` names what it needs. `output` names a definition; the other three each name a definition or a parameter. None of the four names a key definition (section 6).
 - One record is the `output` of at most one governance process, and no process step `produces` or `needs` it.
 - No two call activities of one governance process run the same record.
 - An active governance process uses no placeholder: not its output, its call activities, or what they run.

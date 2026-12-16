@@ -1478,7 +1478,7 @@ unit-000159,member-of,unit-000142
 unit-000159,value-type,text
 unit-000159,cardinality,exactly-one
 unit-000160,unit-of-governance-type,parameter
-unit-000160,value,"A text naming one action that only the owner can take, set by a script in its result line."
+unit-000160,value,"A text naming one action that only the owner can take, set by the step whose result line holds it."
 unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do."
 unit-000160,governed-by,unit-000001
 unit-000160,permission,unit-000049
@@ -2515,10 +2515,16 @@ send() {
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
 title=""Founding merge: $note""
-ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:founding"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(.title)"" end'
+ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:founding"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(((.body // """") | capture(""^Closes #(?<n>[0-9]+)\\.\\s*$"").n) // ""0"") \(.title)"" end'
 need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
-request=${out%% *}
-[ ""$out"" = ""none"" ] || [ ""${out#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
+request=${out%% *}; found=${out#* }
+[ ""$out"" = ""none"" ] || [ ""${found#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
+if [ ""$out"" != ""none"" ]; then
+  ask ""$repo/issues/${found%% *}"" --jq ""if .pull_request == null and .state == \""open\"" and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")\"" then \""yes\"" else \""no\"" end""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || [ $rc -eq 4 ] || stop ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME ($(said)).""
+  [ ""$rc$out"" = ""0yes"" ] || stop ""close the earlier founding pull request in $INPUT_REPOSITORY_NAME, then tell your agent; it closes no open issue of yours that records this adoption.""
+fi
 ours() {
   [ ""$out"" = ""$parent $note"" ] || stop ""rename or remove the branch named founding in $INPUT_REPOSITORY_NAME, then tell your agent; your agent did not make it.""
 }
@@ -2791,7 +2797,7 @@ unit-000221,member-of,unit-000209
 unit-000221,scope,catalogue
 unit-000249,unit-of-governance-type,definition
 unit-000249,value,The attribute on a process step naming a record that defines something the step needs before it runs.
-unit-000249,technical-statement,"Key `needs`. Value: the record ID of a parameter, or of the definition of a thing that has to exist first. It MUST NOT be the output of a governance process: a step names each value it uses. Allowed only on a process-step. Rule `supply-every-step-input` says where each comes from. Part of the graph that MUST stay acyclic."
+unit-000249,technical-statement,"Key `needs`. Value: the record ID of a parameter, or of the definition of a thing that has to exist first. FOUNDATION.md section 5 says what it MUST NOT name. Allowed only on a process-step. Rule `supply-every-step-input` says where each comes from. Part of the graph that MUST stay acyclic."
 unit-000249,governed-by,unit-000001
 unit-000249,permission,unit-000049
 unit-000249,name-evidence,unit-000069: Appropriateness: the plain word for what has to be there before a step runs.
@@ -3062,7 +3068,7 @@ unit-000274,member-of,unit-000143
 unit-000274,scope,wherever-adopted
 unit-000275,unit-of-governance-type,definition
 unit-000275,value,"The attribute on a call activity naming an earlier call activity it waits for, and why."
-unit-000275,technical-statement,"Key `wait-reason`. The value MUST be the record ID of a call activity among the holder's predecessors followed back, then a colon and a space, then one or two plain sentences saying what goes wrong if the holder does not wait. Allowed only on a call-activity."
+unit-000275,technical-statement,Key `wait-reason`. The value MUST be as FOUNDATION.md section 5 sets; its reason MUST be one or two plain sentences saying what goes wrong if the holder does not wait. Allowed only on a call-activity.
 unit-000275,governed-by,unit-000001
 unit-000275,permission,unit-000049
 unit-000275,name-evidence,unit-000069: Appropriateness: wait is the plain word for holding one thing until another is done.
@@ -3416,7 +3422,7 @@ unit-000245,value-type,text
 unit-000245,cardinality,any
 unit-000246,unit-of-governance-type,parameter
 unit-000246,value,"A text naming which requests of a closing batch were closed and which were not, set by the step that merges it."
-unit-000246,technical-statement,"Holds the result line rule `report-step-result` gives. After CONFIRMED or FIXED, each merged request, and each open sub-issue of it that a merged commit names, MUST be closed, and every other request MUST carry a comment naming why. After ACTION the pull request MUST be closed, except where the step changed nothing, access was refused, or no check started within 10 minutes after the recorded approval. Where it was already merged, only requests it would have merged MUST be closed. A request not merged that another open pull request names MUST keep its status."
+unit-000246,technical-statement,"Holds the result line rule `report-step-result` gives. After CONFIRMED or FIXED, each merged request that no other open pull request names, and each open sub-issue of a merged request that a merged commit names, MUST be closed, and every other request MUST carry a comment naming why. After ACTION the pull request MUST be closed, unless the step changed nothing, access was refused, or no check started within 10 minutes after the recorded approval. Where it was already merged, only requests it would have merged MUST be closed. A request that another open pull request names MUST keep its status."
 unit-000246,governed-by,unit-000001
 unit-000246,permission,unit-000049
 unit-000246,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -3582,13 +3588,6 @@ $(printf '%s\n' ""$out"" | tail -n +2)""
 changed=no; report=""""
 tell() { echo ""$1${report:+ Not closed:$report.}""; }
 read_or_stop user --jq .login; me=$out
-note() {
-  line=""Not closed with pull request #$pull: $2. It stays in the request queue.""
-  pages ""$repo/issues/$1/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[0]""
-  if [ ""$state"" = closed ] && printf '%s\n' ""$all"" | grep -q ""^Not closed with pull request #$pull: ""; then return 1; fi
-  printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
-  return 0
-}
 held=unset
 holds() {
   if [ ""$held"" = unset ]; then
@@ -3601,6 +3600,14 @@ holds() {
   fi
   case "" $held "" in *"" $1 ""*) return 0;; esac
   return 1
+}
+note() {
+  if holds ""$1""; then stays=""It stays in progress.""; else stays=""It stays in the request queue.""; fi
+  line=""Not closed with pull request #$pull: $2. $stays""
+  pages ""$repo/issues/$1/comments"" "".[] | select(.user.login == \""$me\"") | .body | split(\""\\n\"")[0]""
+  if [ ""$state"" = closed ] && printf '%s\n' ""$all"" | grep -q ""^Not closed with pull request #$pull: ""; then return 1; fi
+  printf '%s\n' ""$all"" | grep -qxF ""$line"" || { write -X POST ""$repo/issues/$1/comments"" -f body=""$line""; changed=yes; }
+  return 0
 }
 requeue() {
   holds ""$1"" && return 0
@@ -3756,7 +3763,7 @@ if [ ""$merged"" != true ]; then
   changed=yes
 fi
 for r in $left; do requeue ""$r""; done
-open_left=""""
+open_left=""""; shut_list=""""
 for r in $kept; do
   for s in $(printf '%s\n' ""$commits"" | grep ""^[0-9a-f]* $r "" | cut -d' ' -f3 | sort -u); do
     [ ""$s"" = 0 ] && continue
@@ -3767,6 +3774,9 @@ for r in $kept; do
     [ ""$out"" = ""open $r"" ] || continue
     write -X PATCH ""$repo/issues/$s"" -f state=closed -f state_reason=completed; changed=yes
   done
+  read_or_stop ""$repo/issues/$r"" --jq .state
+  if [ ""$out"" = open ] && holds ""$r""; then note ""$r"" ""another open pull request also names it""; report=""$report #$r (another open pull request also names it)""; continue; fi
+  shut_list=""$shut_list #$r""
   pages ""$repo/issues/$r/sub_issues"" '.[] | select(.state == ""open"") | .number'
   for s in $all; do open_left=""$open_left #$s""; done
   read_or_stop ""$repo/issues/$r"" --jq '.state, (.labels[].name | select(startswith(""request: "") or startswith(""priority: "")) | @uri)'
@@ -3776,7 +3786,7 @@ for r in $kept; do
   read_or_stop ""$repo/issues/$r"" --jq '[.state, ([.labels[].name | select(startswith(""request: "") or startswith(""priority: ""))] | length | tostring)] | join("" "")'
   [ ""$out"" = ""closed 0"" ] || { echo ""ACTION: allow your agent to change the issues of this repository; request #$r is not shown as closed.""; exit 1; }
 done
-closed=$(for r in $kept; do printf ' #%s' ""$r""; done)
+closed=${shut_list:- no request}
 extra=""${open_left:+ Sub-issues no merged commit names stay open:$open_left.}""
 if [ $changed = yes ]; then tell ""FIXED: merged pull request #$pull and closed$closed.$extra""; else tell ""CONFIRMED: pull request #$pull is merged and$closed closed.$extra""; fi
 "
