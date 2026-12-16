@@ -3936,3 +3936,14 @@ unit-000295,technical-statement,Collection. Members are the records whose `membe
 unit-000295,governed-by,unit-000001
 unit-000295,permission,unit-000049
 unit-000295,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000296,unit-of-governance-type,parameter
+unit-000296,value,"A text naming the tone of an agent's messages to a person, set by the owner."
+unit-000296,technical-statement,One or two plain words. Suggested value: professional.
+unit-000296,governed-by,unit-000001
+unit-000296,permission,unit-000049
+unit-000296,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000296,dependency,unit-000050
+unit-000296,dependency,unit-000047
+unit-000296,member-of,unit-000295
+unit-000296,value-type,text
+unit-000296,cardinality,exactly-one
