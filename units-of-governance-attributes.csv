@@ -1498,7 +1498,7 @@ unit-000161,member-of,unit-000143
 unit-000161,status,placeholder
 unit-000162,unit-of-governance-type,governance-process
 unit-000162,value,Confirm a repository is correctly set up for its owner and agent.
-unit-000162,technical-statement,"Covers one repository that the owner's own host account owns, after its founding merge. A repository owned by an organisation is not covered. The agent's first message asks for the agent connection and every parameter value together. The agent then runs each script in step order and gives the owner every ACTION line of the run in one message. The process MAY be run again at any time; a starting step is not repeated while its result stands. The agent acts through the owner's host account, so the repository host cannot tell the two apart: branch protection guards against mistakes, and the agent's adherence to the rules, not the repository host, keeps decisions with the owner."
+unit-000162,technical-statement,"Covers one repository that the owner's own host account owns, after its founding merge; not one an organisation owns. The agent MUST run each script in step order. The process MAY be run again at any time; a starting step is not repeated while its result stands. The agent acts through the owner's host account, so the repository host cannot tell the two apart: branch protection guards against mistakes, and the agent's adherence to the rules, not the repository host, keeps decisions with the owner."
 unit-000162,governed-by,unit-000001
 unit-000162,permission,unit-000049
 unit-000162,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
