@@ -802,7 +802,7 @@ unit-000085,member-of,unit-000111
 unit-000085,scope,wherever-adopted
 unit-000086,unit-of-governance-type,rule
 unit-000086,value,"Each change must be assessed by two fresh agents that did not draft it: one checking compliance, one arguing for rejection."
-unit-000086,technical-statement,"Each change MUST have two recorded assessments, each naming the model that made it, how its agent was started, and where its brief and its full report can be read. Every assessment started for the change MUST be recorded. Each assessing agent MUST start with a fresh context that holds none of the drafting agent's reasoning; it MAY be started from the drafting session, and the model MAY be the same. The drafting agent MUST NOT tell an assessor which verdict it expects. Assessors MUST see only the rules active at the baseline, the change, and the records it touches or that reference them."
+unit-000086,technical-statement,"Each change MUST have two recorded assessments, one from each stance `assessment-brief` names, each naming its model, how it was started, and where its brief and report are. Every assessment started MUST be recorded. Each `assessor` MUST be an `ai-agent` that starts with a fresh context holding none of the drafting agent's reasoning, MUST be given only `assessment-brief`, filled, and read only what that brief allows; anything the software running it adds MUST be recorded. It MAY use the same model and be started from the drafting session. The drafting agent MUST NOT tell an `assessor` which verdict it expects."
 unit-000086,governed-by,unit-000001
 unit-000086,permission,unit-000049
 unit-000086,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -811,6 +811,8 @@ unit-000086,rule-execution,unit-000122
 unit-000086,dependency,unit-000057
 unit-000086,dependency,unit-000050
 unit-000086,dependency,unit-000059
+unit-000086,dependency,unit-000288
+unit-000086,dependency,unit-000292
 unit-000086,member-of,unit-000111
 unit-000086,preferred-term,independent AI agent assessment
 unit-000086,scope,wherever-adopted
