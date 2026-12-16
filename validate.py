@@ -393,7 +393,7 @@ for proc in active:
     for c in cas:
         if c not in askers and not askers <= earlier(c): fail(f"{c} {var[c]}: in {var[proc]}, runs before every starting question to a person has been asked (rule ask-input-earliest)")
     for s, n in sorted(times.items()):
-        if n > 1 and not asks(s, produced): fail(f"{proc} {var[proc]}: {var[s]} runs {n} times in one run; only a person's starting step may be reached more than once (FOUNDATION.md section 5)")
+        if n > 1 and not asks(s, produced): fail(f"{proc} {var[proc]}: {var[s]} runs {n} times in one run; only a person's starting question may be reached more than once (FOUNDATION.md section 5)")
         if asks(s, produced) and s not in starting: fail(f"{proc} {var[proc]}: {var[s]} asks a person for input but is not run by a starting call activity of this process (rule ask-input-earliest)")
     runs_steps, ahead, waits, maker = {}, collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
     for s in times:
