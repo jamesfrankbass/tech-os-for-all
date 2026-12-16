@@ -2903,7 +2903,7 @@ unit-000264,value-type,text
 unit-000264,cardinality,exactly-one
 unit-000265,unit-of-governance-type,parameter
 unit-000265,value,"A yes or no naming whether the owner says every listed action is done, set by the owner."
-unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. It has no value where the run listed no action."
+unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. A yes covers each listed action, in later runs too, until the agent can read the setting it names. It has no value where the run listed no action."
 unit-000265,governed-by,unit-000001
 unit-000265,permission,unit-000049
 unit-000265,name-evidence,unit-000069: Transparency: names the value by what it holds.
