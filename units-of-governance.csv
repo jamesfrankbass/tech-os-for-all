@@ -272,3 +272,9 @@ unit-000284,request-queue-search
 unit-000285,closing-batch-preparation
 unit-000286,closing-batch-reply
 unit-000287,closing-batch-merging
+unit-000292,assessor
+unit-000288,assessment-brief
+unit-000289,check-own-draft
+unit-000290,short-technical-statement
+unit-000291,state-what-must-hold
+unit-000293,ratification-colour

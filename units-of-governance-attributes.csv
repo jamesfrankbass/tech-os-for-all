@@ -581,11 +581,16 @@ unit-000059,dependency,unit-000051
 unit-000059,member-of,unit-000111
 unit-000060,unit-of-governance-type,definition
 unit-000060,value,"A card presenting one change, its assessments and the records relying on it, on which the owner records one decision."
-unit-000060,technical-statement,"One card per change in a review round or founding merge, showing value, technical statement, assessments and dependants, taking approve, reject or defer. A verified adoption is one change."
+unit-000060,technical-statement,"One card per change in a review round or founding merge. It MUST open with the change in one plain sentence and the word count, as rule `short-technical-statement` counts words, of each changed `value` and `technical-statement` at the baseline and as proposed, 0 where there is none, marking each count that grows; then show each changed attribute and, for an edit, the `value` and `technical-statement`, coloured as `ratification-colour` sets; then assessments and dependants; and take approve, reject or defer. A verified adoption is one change."
 unit-000060,governed-by,unit-000001
 unit-000060,permission,unit-000049
 unit-000060,name-evidence,unit-000069: Transparency: names the card by the decision it takes.
 unit-000060,dependency,unit-000057
+unit-000060,dependency,unit-000019
+unit-000060,dependency,unit-000020
+unit-000060,dependency,unit-000059
+unit-000060,dependency,unit-000290
+unit-000060,dependency,unit-000293
 unit-000060,member-of,unit-000111
 unit-000061,unit-of-governance-type,definition
 unit-000061,value,"A writing template for definitions: one sentence of at most 25 words naming a broader class, then what sets the concept apart."
@@ -802,7 +807,7 @@ unit-000085,member-of,unit-000111
 unit-000085,scope,wherever-adopted
 unit-000086,unit-of-governance-type,rule
 unit-000086,value,"Each change must be assessed by two fresh agents that did not draft it: one checking compliance, one arguing for rejection."
-unit-000086,technical-statement,"Each change MUST have two recorded assessments, each naming the model that made it, how its agent was started, and where its brief and its full report can be read. Every assessment started for the change MUST be recorded. Each assessing agent MUST start with a fresh context that holds none of the drafting agent's reasoning; it MAY be started from the drafting session, and the model MAY be the same. The drafting agent MUST NOT tell an assessor which verdict it expects. Assessors MUST see only the rules active at the baseline, the change, and the records it touches or that reference them."
+unit-000086,technical-statement,"Each change MUST have two recorded assessments, one from each stance `assessment-brief` names, each naming its model, how it was started, and where its brief and report are. Every assessment started MUST be recorded. Each `assessor` MUST be an `ai-agent` that starts with a fresh context holding none of the drafting agent's reasoning, MUST be given only `assessment-brief`, filled, and read only what that brief allows; anything the software running it adds MUST be recorded. It MAY use the same model and be started from the drafting session. The drafting agent MUST NOT tell an `assessor` which verdict it expects."
 unit-000086,governed-by,unit-000001
 unit-000086,permission,unit-000049
 unit-000086,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -811,6 +816,8 @@ unit-000086,rule-execution,unit-000122
 unit-000086,dependency,unit-000057
 unit-000086,dependency,unit-000050
 unit-000086,dependency,unit-000059
+unit-000086,dependency,unit-000288
+unit-000086,dependency,unit-000292
 unit-000086,member-of,unit-000111
 unit-000086,preferred-term,independent AI agent assessment
 unit-000086,scope,wherever-adopted
@@ -3819,3 +3826,68 @@ unit-000287,member-of,unit-000209
 unit-000287,runs,unit-000235
 unit-000287,part-of,unit-000226
 unit-000287,predecessor,unit-000286
+unit-000292,unit-of-governance-type,definition
+unit-000292,value,A person or AI agent that judges one or more changes from one stance and reports a verdict with findings.
+unit-000292,technical-statement,"A person or `ai-agent` that judges one or more changes from one stance, such as checking compliance or arguing for rejection, and reports a verdict, then findings, each marked blocking or not, with its record, exact text and fix."
+unit-000292,governed-by,unit-000001
+unit-000292,permission,unit-000049
+unit-000292,name-evidence,unit-000069: Transparency: assessor is the plain term for one who assesses.
+unit-000292,dependency,unit-000050
+unit-000292,member-of,unit-000111
+unit-000288,unit-of-governance-type,definition
+unit-000288,value,"The fixed text that starts each agent assessing a change, with blanks for the change, request, baseline, stance and the checks to re-run."
+unit-000288,technical-statement,"<change> names the branch and head commit; <replay> is FOUNDATION.md section 9's check per commit; <stance> is ""checking compliance"" or ""arguing for rejection"". A founding merge has <request> and <baseline> ""none"" and <stance> ""checking compliance"". Text: ""Assess <change> for request <request> as <stance>, against baseline <baseline>. Read only the request and the repository at the baseline and at each commit of the change. Judge by the rules `effective-next-round` applies (for a founding merge, its own). Run <replay>. Check each changed attribute value against those rules, and each `technical-statement` against its record's `script`. Change and post nothing. Report as `assessor` defines."""
+unit-000288,governed-by,unit-000001
+unit-000288,permission,unit-000049
+unit-000288,name-evidence,unit-000069: Transparency: names the text by the work it starts.
+unit-000288,dependency,unit-000057
+unit-000288,dependency,unit-000059
+unit-000288,dependency,unit-000042
+unit-000288,dependency,unit-000020
+unit-000288,dependency,unit-000089
+unit-000288,dependency,unit-000292
+unit-000288,member-of,unit-000111
+unit-000289,unit-of-governance-type,rule
+unit-000289,value,"Each change must be checked for compliance by the agent that drafted it, and fixed, before its assessors start."
+unit-000289,technical-statement,"Before starting the assessments that rule `independent-ai-agent-assessment` requires, the drafting agent MUST check the change for what `assessment-brief` lists to check, MUST fix each finding it would mark blocking as `assessor` defines, and MUST record on the change's sub-issue that it did so. This check is not one of those assessments."
+unit-000289,governed-by,unit-000001
+unit-000289,permission,unit-000049
+unit-000289,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000289,rationale,"Changes reached the owner long and restating other records, so the owner had to ask for checks the rules already required."
+unit-000289,rule-execution,unit-000215
+unit-000289,dependency,unit-000086
+unit-000289,dependency,unit-000288
+unit-000289,dependency,unit-000292
+unit-000289,member-of,unit-000111
+unit-000289,scope,wherever-adopted
+unit-000290,unit-of-governance-type,rule
+unit-000290,value,Each technical statement that a change adds or edits must hold at most 100 words.
+unit-000290,technical-statement,"A `technical-statement` that a change adds or edits MUST hold at most 100 words, a word being a maximal run of non-whitespace characters. Assessors check it until validate.py does."
+unit-000290,governed-by,unit-000001
+unit-000290,permission,unit-000049
+unit-000290,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000290,rationale,Long technical statements hide what must hold and reach the owner as long cards.
+unit-000290,rule-execution,unit-000215
+unit-000290,dependency,unit-000020
+unit-000290,member-of,unit-000112
+unit-000290,scope,wherever-adopted
+unit-000291,unit-of-governance-type,rule
+unit-000291,value,"Each technical statement that a change adds or edits must state the required outcome, never how a script works."
+unit-000291,technical-statement,"A `technical-statement` that a change adds or edits MUST state the required outcome, and MUST NOT describe how a `script` achieves it."
+unit-000291,governed-by,unit-000001
+unit-000291,permission,unit-000049
+unit-000291,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000291,rationale,"A statement that retells its script drifts from it, and cannot show the script is wrong."
+unit-000291,rule-execution,unit-000215
+unit-000291,dependency,unit-000020
+unit-000291,dependency,unit-000042
+unit-000291,member-of,unit-000112
+unit-000291,scope,wherever-adopted
+unit-000293,unit-of-governance-type,definition
+unit-000293,value,"A colour scheme for review cards that shows each value as current or proposed, current in green and proposed in red."
+unit-000293,technical-statement,"Each attribute value on a card MUST be labelled current or proposed. Where colour shows, current values, those at the baseline, MUST be green and proposed values red."
+unit-000293,governed-by,unit-000001
+unit-000293,permission,unit-000049
+unit-000293,name-evidence,unit-000069: Transparency: names the scheme by what its colours show.
+unit-000293,dependency,unit-000059
+unit-000293,member-of,unit-000111
