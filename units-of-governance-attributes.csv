@@ -3062,7 +3062,7 @@ unit-000274,member-of,unit-000143
 unit-000274,scope,wherever-adopted
 unit-000275,unit-of-governance-type,definition
 unit-000275,value,"The attribute on a call activity naming an earlier call activity it waits for, and why."
-unit-000275,technical-statement,"Key `wait-reason`. The value MUST be the record ID of a call activity among the holder's predecessors followed back, then a colon and a space, then one or two plain sentences saying what goes wrong if the holder does not wait. Allowed only on a call-activity."
+unit-000275,technical-statement,Key `wait-reason`. The value MUST be as FOUNDATION.md section 5 sets; its reason MUST be one or two plain sentences saying what goes wrong if the holder does not wait. Allowed only on a call-activity.
 unit-000275,governed-by,unit-000001
 unit-000275,permission,unit-000049
 unit-000275,name-evidence,unit-000069: Appropriateness: wait is the plain word for holding one thing until another is done.
