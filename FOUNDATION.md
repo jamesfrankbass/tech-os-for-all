@@ -39,7 +39,7 @@ A **read dataset** is any dataset that is read or processed, here or in an adopt
 ## 3. Record IDs and change
 
 - A record ID is the dataset's prefix, a hyphen and six digits from 0 to 9, such as `unit-000001`.
-- Each dataset chooses one short lower-case prefix and uses it for every record. This catalogue's prefix is `unit`. An adopting repository must choose another, so its IDs never collide with the catalogue's.
+- Each dataset chooses one short lower-case prefix and uses it for every record. The catalogue's own prefix is `unit`; an adopting repository chooses another, so its IDs never collide with the catalogue's.
 - A record ID never changes and is never reused, even after a record is retired or a draft is rejected.
 - A record is never deleted. It is retired instead, by setting its `status` to `retired`.
 - A **reference attribute** is a key whose `value-type` is `reference`. It holds a record ID. When a record is retired, every active record that references it is repointed in the same commit.
