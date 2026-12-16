@@ -3906,3 +3906,17 @@ unit-000293,permission,unit-000049
 unit-000293,name-evidence,unit-000069: Transparency: names the scheme by what its colours show.
 unit-000293,dependency,unit-000059
 unit-000293,member-of,unit-000111
+unit-000294,unit-of-governance-type,rule
+unit-000294,value,Each process step producing a parameter must have a performer matching who that parameter's value says sets it.
+unit-000294,technical-statement,"A process step that names in `produces` a parameter whose `value` says the owner sets it MUST have `performer` person; where the value says a step sets it, the step MUST NOT."
+unit-000294,governed-by,unit-000001
+unit-000294,permission,unit-000049
+unit-000294,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000294,rationale,A value the owner should set but another step sets is decided without them; one a step could set but a person must give is an avoidable question.
+unit-000294,rule-execution,unit-000161
+unit-000294,dependency,unit-000011
+unit-000294,dependency,unit-000014
+unit-000294,dependency,unit-000250
+unit-000294,dependency,unit-000043
+unit-000294,member-of,unit-000143
+unit-000294,scope,wherever-adopted
