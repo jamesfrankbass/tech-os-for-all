@@ -2354,7 +2354,7 @@ echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
 unit-000200,unit-of-governance-type,process-step
 unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
-unit-000200,technical-statement,"When FOUNDATION.md is on the main branch, the step MUST change nothing except deleting a branch named founding whose commit is on the main branch and whose message names this run's `catalogue-repository`, `catalogue-commit` and `record-prefix`, and its result MUST NOT be CONFIRMED or FIXED while that branch remains. Otherwise, before any write, the script MUST show all of these: `adoption-approval` is yes; `catalogue-commit` is on the main branch of `catalogue-repository`; the new repository's main branch holds nothing but its first file; the catalogue holds no file beyond those rule `file-allowlist` names; each file it copies matches the catalogue's own record of that file; restoring the prefix and the flags gives back the catalogue's tables and workflow exactly; and the copy passes its validator, run with an empty environment on the machine the agent runs on. It MUST write nothing to the main branch when any of these fails, and MUST stop when an open founding pull request or a branch named founding records a different adoption. It copies the foundation file, the validator, the two tables and the validation workflow, writes a README file naming the catalogue and the commit, and copies no licence. The founding merge MUST be of a commit that holds exactly the copied files and that README file, and whose parent is the main branch's commit. It records the owner's decision and these results on an issue, makes the founding merge by merging a pull request that closes that issue, and MUST then delete the branch named founding."
+unit-000200,technical-statement,"Before copying, it MUST show `adoption-approval` is yes, `catalogue-commit` is on `catalogue-repository`'s main branch, the new repository holds only its first file, the catalogue holds only files rule `file-allowlist` names, each copied file equals the catalogue's apart from prefix and workflow flags, and the copy passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly the foundation file, validator, tables, workflow and a README, onto the main branch's commit, by a pull request closing an issue recording the owner's decision. Its result MUST be as `catalogue-adoption-state` states."
 unit-000200,governed-by,unit-000001
 unit-000200,permission,unit-000049
 unit-000200,name-evidence,unit-000072: An imperative verb names the action.
@@ -2432,6 +2432,11 @@ gone() { [ $removed = yes ] && echo "" The branch named founding, which the adop
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 5 ] && later
 if [ $rc -eq 0 ]; then
+  ask -X GET ""$repo/contents/units-of-governance.csv"" -f ref=main -H ""Accept: application/vnd.github.raw""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || [ $rc -eq 4 ] || { echo ""ACTION: allow your agent to read the files of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+  have=""""; [ $rc -eq 0 ] && have=$(printf '%s\n' ""$out"" | sed -n '2p' | cut -d- -f1)
+  [ ""$have"" = ""$INPUT_RECORD_PREFIX"" ] || { echo ""ACTION: correct the record prefix or the repository name; repository $INPUT_REPOSITORY_NAME has had a founding merge, and its records use prefix ${have:-none}, not $INPUT_RECORD_PREFIX.""; exit 1; }
   tidy
   [ $removed = yes ] && { echo ""FIXED: repository $INPUT_REPOSITORY_NAME has had its founding merge.$(gone)""; exit 0; }
   echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME has had its founding merge.""; exit 0
@@ -2569,7 +2574,7 @@ need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
 head=${out%% *}
 [ ""${out#* }"" = ""$tree $parent $note"" ] || stop ""ask your agent to run this step again; the branch named founding does not hold exactly the verified copy.""
 if [ ""$request"" = ""none"" ]; then
-  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"")][0].number // \""none\""""
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")\"")][0].number // \""none\""""
   need $? ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME""
   if [ ""$out"" = ""none"" ]; then
     ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner approved adopting the catalogue unchanged, in one decision given in the reply that started this run. Catalogue: $INPUT_CATALOGUE_REPOSITORY at commit $INPUT_CATALOGUE_COMMIT, which the script showed to be on that catalogue's main branch. Record prefix: $INPUT_RECORD_PREFIX. Before writing, the script showed that each copied file matches the catalogue's record of it, that restoring the prefix and the workflow's flags gives back the catalogue's tables and workflow exactly, and that the copy passes its validator: $result The pull request that closes this issue holds the founding commit."" --jq .number
@@ -2582,7 +2587,10 @@ fi
 ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 5 ] && later
-[ $rc -eq 0 ] && [ ""$out"" = ""file"" ] || stop ""ask your agent to run this step again; the founding pull request is open but not merged ($refusal).""
+if [ $rc -ne 0 ] || [ ""$out"" != ""file"" ]; then
+  case ""$refusal"" in *""erge commits are not allowed""*) stop ""in the settings of repository $INPUT_REPOSITORY_NAME, allow merge commits, then tell your agent; the founding pull request is open, and the repository host refuses merge commits."";; esac
+  stop ""ask your agent to run this step again; the founding pull request is open but not merged ($refusal).""
+fi
 tidy
 echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $INPUT_CATALOGUE_REPOSITORY under prefix $INPUT_RECORD_PREFIX ($result).$(gone)""
 "
