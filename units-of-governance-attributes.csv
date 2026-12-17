@@ -3988,7 +3988,7 @@ unit-000299,cardinality,exactly-one
 unit-000299,allowed-value,phone
 unit-000299,allowed-value,computer
 unit-000300,unit-of-governance-type,governance-process
-unit-000300,value,Shape each message an agent writes to a person.
+unit-000300,value,Shape each response.
 unit-000300,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
 unit-000300,governed-by,unit-000001
 unit-000300,permission,unit-000049
@@ -3996,6 +3996,7 @@ unit-000300,name-evidence,unit-000069: Appropriateness: shape is the everyday te
 unit-000300,member-of,unit-000115
 unit-000300,member-of,unit-000295
 unit-000300,status,placeholder
+unit-000300,dependency,unit-000303
 unit-000301,unit-of-governance-type,rule
 unit-000301,value,"Each response must suit the tone, length, reading level and reading device the owner set."
 unit-000301,technical-statement,"Each `response` MUST be as `response-tone`, `response-length`, `reading-level` and `reading-device` state, each at the value last set or, where none was set, its suggested value. What another record requires a `response` to hold MUST still be given, as that record states it."
