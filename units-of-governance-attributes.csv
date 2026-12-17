@@ -4225,3 +4225,16 @@ unit-000323,dependency,unit-000315
 unit-000323,dependency,unit-000316
 unit-000323,dependency,unit-000317
 unit-000323,scope,wherever-adopted
+unit-000324,unit-of-governance-type,rule
+unit-000324,value,Each choice of estate asset must state the tech risk it reduces and the tech risk it adds.
+unit-000324,technical-statement,"Whoever proposes adding, keeping, replacing or closing an `estate-asset`, a person or an `ai-agent`, MUST name each kind of `tech-risk` the choice reduces and each kind it adds, before its `owner` decides."
+unit-000324,governed-by,unit-000001
+unit-000324,permission,unit-000049
+unit-000324,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000324,rationale,"A choice justified by habit or by a provider's claims hides the outage, loss, leak, cost or lock-in it brings until the harm has happened."
+unit-000324,rule-execution,unit-000318
+unit-000324,dependency,unit-000316
+unit-000324,dependency,unit-000317
+unit-000324,dependency,unit-000050
+unit-000324,dependency,unit-000047
+unit-000324,scope,wherever-adopted
