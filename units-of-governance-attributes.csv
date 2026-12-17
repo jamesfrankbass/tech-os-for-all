@@ -4300,3 +4300,15 @@ unit-000329,dependency,unit-000326
 unit-000329,member-of,unit-000142
 unit-000329,value-type,text
 unit-000329,cardinality,exactly-one
+unit-000330,unit-of-governance-type,definition
+unit-000330,value,A statement of whether a repository holds its catalogue at the chosen commit and is still set up.
+unit-000330,technical-statement,"The update is complete when its state is CONFIRMED or FIXED and its `setup-report` shows the setup confirmed. A WAITING state means the report is unfinished; once the awaited event has happened the agent runs the process again from `confirm-catalogue-update`, asking the owner nothing again."
+unit-000330,governed-by,unit-000001
+unit-000330,permission,unit-000049
+unit-000330,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000330,dependency,unit-000145
+unit-000330,dependency,unit-000326
+unit-000330,dependency,unit-000190
+unit-000330,contains,unit-000329
+unit-000330,contains,unit-000266
+unit-000330,member-of,unit-000142
