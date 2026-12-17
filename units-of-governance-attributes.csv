@@ -4213,3 +4213,15 @@ unit-000322,dependency,unit-000050
 unit-000322,dependency,unit-000047
 unit-000322,dependency,unit-000317
 unit-000322,scope,wherever-adopted
+unit-000323,unit-of-governance-type,rule
+unit-000323,value,Each purpose must be served by no more than one estate asset.
+unit-000323,technical-statement,"Within one `tech-estate`, a purpose MUST NOT be served by more than one `estate-asset`. Two estate assets serve the same purpose when either could be closed and the other would do its work unchanged. An estate asset kept only to restore or stand in for another serves a different purpose from it."
+unit-000323,governed-by,unit-000001
+unit-000323,permission,unit-000049
+unit-000323,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000323,rationale,Two estate assets for one purpose are paid for twice (cost) and give two places to break in (leak).
+unit-000323,rule-execution,unit-000318
+unit-000323,dependency,unit-000315
+unit-000323,dependency,unit-000316
+unit-000323,dependency,unit-000317
+unit-000323,scope,wherever-adopted
