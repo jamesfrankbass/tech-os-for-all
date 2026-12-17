@@ -736,7 +736,7 @@ unit-000079,name-evidence,"unit-000079: Named by the source's own identifier, CC
 unit-000079,member-of,unit-000114
 unit-000080,unit-of-governance-type,rule
 unit-000080,value,Each record ID must be reserved on the record's sub-issue when drafting starts.
-unit-000080,technical-statement,"When drafting starts, and before its first commit, each record MUST take the next number unused on main and on every open sub-issue, recorded on its sub-issue. IDs then follow FOUNDATION.md section 3."
+unit-000080,technical-statement,"When drafting starts, and before its first commit, each record MUST take the next number unused on main and on every open sub-issue, among the numbers rule `number-own-record-apart` allows its repository, recorded on its sub-issue. IDs then follow FOUNDATION.md section 3."
 unit-000080,governed-by,unit-000001
 unit-000080,permission,unit-000049
 unit-000080,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -744,6 +744,7 @@ unit-000080,rationale,Allocating IDs only at merge renumbers later drafts and in
 unit-000080,rule-execution,unit-000116
 unit-000080,dependency,unit-000003
 unit-000080,dependency,unit-000055
+unit-000080,dependency,unit-000327
 unit-000080,member-of,unit-000109
 unit-000080,scope,wherever-adopted
 unit-000081,unit-of-governance-type,rule
@@ -2220,14 +2221,15 @@ unit-000195,member-of,unit-000142
 unit-000195,value-type,text
 unit-000195,cardinality,exactly-one
 unit-000196,unit-of-governance-type,parameter
-unit-000196,value,"A text naming the catalogue commit that is adopted, set by the owner."
-unit-000196,technical-statement,The full identifier of one commit on the main branch of `catalogue-repository`. Suggested value: the latest.
+unit-000196,value,"A text naming the catalogue commit that is adopted or taken, set by the owner."
+unit-000196,technical-statement,"The full identifier of one commit on the main branch of the catalogue: of `catalogue-repository` in an adoption; in a `catalogue-update`, of the catalogue the repository adopted, where it is or follows the commit the repository holds. Suggested value: the latest."
 unit-000196,governed-by,unit-000001
 unit-000196,permission,unit-000049
 unit-000196,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000196,dependency,unit-000205
 unit-000196,dependency,unit-000195
 unit-000196,dependency,unit-000148
+unit-000196,dependency,unit-000326
 unit-000196,member-of,unit-000142
 unit-000196,value-type,text
 unit-000196,cardinality,exactly-one
@@ -2246,7 +2248,7 @@ unit-000206,value-type,yes-no
 unit-000206,cardinality,exactly-one
 unit-000197,unit-of-governance-type,governance-process
 unit-000197,value,Adopt a catalogue into a new repository.
-unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. The agent's first message asks, together, for the agent connection, for every parameter value of this process and of `confirm-repository-setup`, and for the owner's approval; one reply answers the three starting steps. For this process the agent connection MUST also allow creating a repository, writing workflow files, opening issues, opening and merging pull requests, and deleting a branch, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it; the agent runs `confirm-repository-setup` again when each settles. When `confirm-catalogue-adoption` gives ACTION and FOUNDATION.md is not on the main branch, the confirming steps after it report that the founding merge has not happened."
+unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. For this process the agent connection MUST also allow creating a repository, writing workflow files, opening issues, opening and merging pull requests, and deleting a branch, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it. When `confirm-catalogue-adoption` gives ACTION and FOUNDATION.md is not on the main branch, the confirming steps after it report that the founding merge has not happened."
 unit-000197,governed-by,unit-000001
 unit-000197,permission,unit-000049
 unit-000197,name-evidence,"unit-000069: Appropriateness: adopt is the foundation file's word, and the process is named for what it does."
@@ -4251,3 +4253,490 @@ unit-000325,dependency,unit-000316
 unit-000325,dependency,unit-000027
 unit-000325,dependency,unit-000317
 unit-000325,scope,wherever-adopted
+unit-000326,unit-of-governance-type,definition
+unit-000326,value,The act by which a repository that adopted a catalogue takes a later commit of that catalogue.
+unit-000326,technical-statement,"One merge into the main branch of one commit that replaces the adopted files and records with the catalogue's at a later commit of its main branch, changed only as `adoption` allows, and keeps each record the repository added itself, repointing only its references to retired records. That commit's message is the word Take, the catalogue's full name, the word at, the later commit's full identifier, the words under prefix and the record prefix. The latest such message in the main branch's history, or the adoption's, which starts Adopt in place of Take, names the commit the repository holds."
+unit-000326,governed-by,unit-000001
+unit-000326,permission,unit-000049
+unit-000326,name-evidence,unit-000069: Appropriateness: update is the everyday word for a later version taken in place of an earlier one.
+unit-000326,dependency,unit-000192
+unit-000326,dependency,unit-000205
+unit-000326,dependency,unit-000148
+unit-000326,dependency,unit-000058
+unit-000326,member-of,unit-000142
+unit-000327,unit-of-governance-type,rule
+unit-000327,value,Each record that an adopting repository adds itself must be numbered from 500001.
+unit-000327,technical-statement,"A record's number is the six digits of its `record-id`. Each `record` of a `catalogue` MUST take a number up to 500000. In a repository whose dataset came by `adoption`, each record the repository adds itself MUST take a number from 500001 up. A record added under a lower number before the repository held this rule keeps it, as FOUNDATION.md section 3 requires; that repository takes no `catalogue-update`, and its owner adopts the catalogue afresh. The rule does not cover a repository whose dataset came by `adoption` and is itself a `catalogue`."
+unit-000327,governed-by,unit-000001
+unit-000327,permission,unit-000049
+unit-000327,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000327,rationale,"A later catalogue record given the number of a record the repository added would force one of the two to be renumbered, breaking every reference to it, or would block the update."
+unit-000327,rule-execution,unit-000215
+unit-000327,dependency,unit-000003
+unit-000327,dependency,unit-000192
+unit-000327,dependency,unit-000205
+unit-000327,dependency,unit-000326
+unit-000327,member-of,unit-000109
+unit-000327,scope,wherever-adopted
+unit-000328,unit-of-governance-type,parameter
+unit-000328,value,"A yes or no naming whether the owner approves the catalogue update, set by the owner."
+unit-000328,technical-statement,"yes: the owner approves taking the adopted catalogue at `catalogue-commit` unchanged and repointing the references the agent listed, on condition that the updating script shows the repository's present copy exact and the chosen commit to be or follow the one it holds. This is the one decision that rule `catalogue-update-checks` requires; where the repository does not yet hold that rule, it also approves taking this update under it. Any other value stops the update."
+unit-000328,governed-by,unit-000001
+unit-000328,permission,unit-000049
+unit-000328,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000328,dependency,unit-000326
+unit-000328,dependency,unit-000047
+unit-000328,dependency,unit-000196
+unit-000328,member-of,unit-000142
+unit-000328,value-type,yes-no
+unit-000328,cardinality,exactly-one
+unit-000329,unit-of-governance-type,parameter
+unit-000329,value,"A text naming whether the main branch holds the catalogue at the chosen commit, set by the step that confirms it."
+unit-000329,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when the repository's copy equals the catalogue's at `catalogue-commit` as rule `keep-adoption-exact` requires, and each record the repository added itself is unchanged, apart from each reference repointed from a record the catalogue retired to the record that replaces it."
+unit-000329,governed-by,unit-000001
+unit-000329,permission,unit-000049
+unit-000329,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000329,dependency,unit-000190
+unit-000329,dependency,unit-000196
+unit-000329,dependency,unit-000326
+unit-000329,member-of,unit-000142
+unit-000329,value-type,text
+unit-000329,cardinality,exactly-one
+unit-000330,unit-of-governance-type,definition
+unit-000330,value,A statement of whether a repository holds its catalogue at the chosen commit and is still set up.
+unit-000330,technical-statement,"The update is complete when its state is CONFIRMED or FIXED and its `setup-report` shows the setup confirmed. A WAITING state means the report is unfinished; once the awaited event has happened the agent runs the process again from `confirm-catalogue-update`, asking the owner nothing again."
+unit-000330,governed-by,unit-000001
+unit-000330,permission,unit-000049
+unit-000330,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000330,dependency,unit-000145
+unit-000330,dependency,unit-000326
+unit-000330,dependency,unit-000190
+unit-000330,contains,unit-000329
+unit-000330,contains,unit-000266
+unit-000330,member-of,unit-000142
+unit-000331,unit-of-governance-type,process-step
+unit-000331,value,"Say in one reply whether you approve taking the later catalogue commit unchanged, so its rules bind your repository."
+unit-000331,technical-statement,"For the repository its suggested `repository-name` names, the agent MUST show the catalogue and the commit held, read from the main branch's history, with its suggested `catalogue-commit`. It MUST say how many records the update adds, changes and retires, that each added or changed rule of scope wherever-adopted will bind the repository, and each of the repository's own references the update repoints, with its new target. Where the repository does not yet hold rule `catalogue-update-checks`, it MUST say that approving takes this update under that rule. Where the owner corrects `repository-name`, the agent asks again. The owner's answer sets `catalogue-update-approval`."
+unit-000331,governed-by,unit-000001
+unit-000331,permission,unit-000049
+unit-000331,name-evidence,unit-000072: An imperative verb names the action.
+unit-000331,dependency,unit-000326
+unit-000331,dependency,unit-000156
+unit-000331,produces,unit-000196
+unit-000331,produces,unit-000328
+unit-000331,member-of,unit-000142
+unit-000331,status,active
+unit-000331,performer,person
+unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
+unit-000332,unit-of-governance-type,process-step
+unit-000332,value,"Confirm the main branch holds the catalogue at the chosen commit, exactly as given. Take that commit if it does not, keeping the repository's own records."
+unit-000332,technical-statement,"Before writing, it MUST show `catalogue-update-approval` is yes; `catalogue-commit` is on the adopted catalogue's main branch and is or follows the commit held; the repository meets rules `keep-adoption-exact` and `number-own-record-apart`; and the new copy passes its validator against the main branch, with the repository's own records kept, repointed from each retired record. The merge MUST change only the foundation file, validator, tables and workflow, by a pull request closing an issue recording the approval, after check `required-check-name` passes. It MUST NOT merge while its branch has an open pull request for another update. Its result MUST be as `catalogue-update-state` states."
+unit-000332,governed-by,unit-000001
+unit-000332,permission,unit-000049
+unit-000332,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000332,dependency,unit-000326
+unit-000332,dependency,unit-000148
+unit-000332,dependency,unit-000149
+unit-000332,dependency,unit-000327
+unit-000332,needs,unit-000147
+unit-000332,needs,unit-000156
+unit-000332,needs,unit-000196
+unit-000332,needs,unit-000328
+unit-000332,needs,unit-000159
+unit-000332,produces,unit-000329
+unit-000332,member-of,unit-000142
+unit-000332,status,active
+unit-000332,prerequisite,unit-000170
+unit-000332,prerequisite,unit-000171
+unit-000332,prerequisite,unit-000331
+unit-000332,script,"set -u
+for input in INPUT_REPOSITORY_NAME INPUT_CATALOGUE_COMMIT INPUT_CATALOGUE_UPDATE_APPROVAL INPUT_REQUIRED_CHECK_NAME; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_CATALOGUE_COMMIT"" in
+  *[!0-9a-f]*) echo ""INVALID: give the catalogue commit as its full identifier.""; exit 2;;
+esac
+[ ${#INPUT_CATALOGUE_COMMIT} -eq 40 ] || { echo ""INVALID: give the catalogue commit as its full identifier.""; exit 2; }
+case ""$INPUT_REQUIRED_CHECK_NAME"" in
+  *[!A-Za-z0-9\ ._/-]*) echo ""INVALID: give the required check name using letters, digits, spaces, dots, slashes, hyphens and underscores only.""; exit 2;;
+esac
+[ ""$INPUT_CATALOGUE_UPDATE_APPROVAL"" = ""yes"" ] || { echo ""INVALID: the update needs the owner's approval, given as yes.""; exit 2; }
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1 The main branch of $INPUT_REPOSITORY_NAME was not changed.""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+set -f
+ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
+[ $rc -eq 4 ] && stop ""run adopt-catalogue first; repository $INPUT_REPOSITORY_NAME has had no founding merge.""
+need $rc ""allow your agent to read the files of repository $INPUT_REPOSITORY_NAME""
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+parent=$out
+page=1; line=""""
+while [ $page -le 10 ] && [ -z ""$line"" ]; do
+  ask -X GET ""$repo/commits"" -f sha=""$parent"" -f per_page=100 -f page=$page --jq '.[].commit.message | split(""\n"")[0]'
+  need $? ""allow your agent to read the history of $INPUT_REPOSITORY_NAME""
+  [ -n ""$out"" ] || break
+  line=$(printf '%s\n' ""$out"" | grep -E '^(Adopt|Take) [A-Za-z0-9._-]+/[A-Za-z0-9._-]+ at [0-9a-f]{40} under prefix [a-z]+$' | head -n 1)
+  page=$((page + 1))
+done
+[ -n ""$line"" ] || stop ""ask your agent how $INPUT_REPOSITORY_NAME got its records; its last thousand commits record no adoption of a catalogue.""
+set -- $line
+catalogue=$2; held=$4; prefix=$7
+case ""$catalogue"" in *..*|./*|*/.) stop ""ask your agent how $INPUT_REPOSITORY_NAME got its records; its history names a catalogue that cannot be read."";; esac
+source=""repos/$catalogue""
+note=""Take $catalogue at $INPUT_CATALOGUE_COMMIT under prefix $prefix""
+title=""Catalogue update: $note""
+removed=no
+tidy() {
+  ask ""$repo/branches/catalogue-update"" --jq .commit.sha || return 0
+  ask ""$repo/compare/main...$out"" --jq '.ahead_by | tostring' || return 0
+  [ ""$out"" = ""0"" ] || return 0
+  ask -X DELETE ""$repo/git/refs/heads/catalogue-update"" && removed=yes
+  return 0
+}
+gone() { [ $removed = yes ] && echo "" The branch the update used is removed.""; }
+command -v git >/dev/null 2>&1 || stop ""install the version-control tool on the machine your agent runs on; it is needed to check the copied files.""
+passed() { ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
+sides=old; request=none
+if [ ""$held"" != ""$INPUT_CATALOGUE_COMMIT"" ]; then
+  sides=""old new""
+  ask ""$source/compare/$INPUT_CATALOGUE_COMMIT...main"" --jq '.behind_by | tostring'
+  need $? ""check the catalogue commit; your agent could not find $INPUT_CATALOGUE_COMMIT in $catalogue""
+  [ ""$out"" = ""0"" ] || stop ""choose a commit on the main branch of $catalogue; $INPUT_CATALOGUE_COMMIT is not on it.""
+  ask ""$source/compare/$held...$INPUT_CATALOGUE_COMMIT"" --jq '.behind_by | tostring'
+  need $? ""check the catalogue commit; your agent could not compare it with $held, which $INPUT_REPOSITORY_NAME holds""
+  [ ""$out"" = ""0"" ] || stop ""choose a commit that follows $held, which $INPUT_REPOSITORY_NAME holds; $INPUT_CATALOGUE_COMMIT does not.""
+  passed ""$parent""
+  need $? ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME""
+  [ ""$out"" != ""none"" ] || stop ""give the exact name of the check; none named $INPUT_REQUIRED_CHECK_NAME ran on the main branch's latest commit.""
+  ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:catalogue-update"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(.title)"" end'
+  need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+  request=${out%% *}
+  [ ""$out"" = ""none"" ] || [ ""${out#* }"" = ""$title"" ] || stop ""close pull request #$request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different catalogue update.""
+fi
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+trap 'echo ""WAITING: this step was interrupted. Your agent runs it again.""; exit 3' INT TERM HUP
+files='if .truncated then ""- - cut -"" else (.tree[] | select(.type != ""tree"") | [.path, .mode, .type, .sha] | join("" "")) end'
+pull() {
+  ask ""$1/git/blobs/$4"" --jq .content
+  need $? ""allow your agent to read the file $3""
+  printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$2/$3"" 2>/dev/null
+  [ ""$(git hash-object --no-filters ""$2/$3"" 2>/dev/null)"" = ""$4"" ] || stop ""ask your agent to run this step again; the copy of $3 it received does not match the host's record of that file.""
+}
+catalogued() {
+  ask ""$source/git/trees/$1?recursive=1"" --jq ""$files""
+  need $? ""check the catalogue commit; your agent could not list the files of $catalogue at $1""
+  seen=""""; flow=""""
+  mkdir -p ""$2/.github/workflows""
+  while read -r path mode kind sha; do
+    [ ""$kind"" = ""blob"" ] && [ ""$mode"" = ""100644"" ] || stop ""ask the catalogue's owner about its file $path; your agent copies only plain files.""
+    case ""$path"" in
+      FOUNDATION.md|validate.py|units-of-governance.csv|units-of-governance-attributes.csv) ;;
+      README.md|LICENSE) continue;;
+      .github/workflows/*/*) stop ""ask the catalogue's owner about its file $path; your agent copies one validation workflow and nothing else from that folder."";;
+      .github/workflows/*.yml|.github/workflows/*.yaml)
+        case ""$path"" in *[!A-Za-z0-9._/-]*|*..*) stop ""ask the catalogue's owner about its file $path; your agent copies only plainly named files."";; esac
+        [ -z ""$flow"" ] || stop ""ask the catalogue's owner why it holds two workflows; your agent copies exactly one validation workflow.""
+        flow=$path;;
+      *) stop ""ask the catalogue's owner about its file $path; your agent copies only the foundation file, the validator, the two tables and the validation workflow."";;
+    esac
+    pull ""$source"" ""$2"" ""$path"" ""$sha""
+    seen=""$seen $path""
+  done <<LIST
+$out
+LIST
+  for path in FOUNDATION.md validate.py units-of-governance.csv units-of-governance-attributes.csv; do
+    case "" $seen "" in *"" $path ""*) ;; *) stop ""check the catalogue commit; at $1 the catalogue has no file $path."";; esac
+  done
+  [ -n ""$flow"" ] || stop ""check the catalogue commit; at $1 the catalogue has no validation workflow.""
+  [ ""$(grep -c '^  VALIDATE_FLAGS: --catalogue$' ""$2/$flow"")"" = ""1"" ] || stop ""ask the catalogue's owner about its validation workflow; your agent could not find the one line that sets its flags.""
+}
+catalogued ""$held"" ""$work/old""; was=$flow
+from=$(sed -n '2p' ""$work/old/units-of-governance.csv"" | cut -d- -f1)
+case ""$from"" in """"|*[!a-z]*) stop ""check the catalogue; its records table has no readable record prefix."";; esac
+[ ""$from"" != ""$prefix"" ] || stop ""ask your agent how $INPUT_REPOSITORY_NAME got its records; its prefix $prefix is the catalogue's own.""
+if [ ""$sides"" != old ]; then
+  catalogued ""$INPUT_CATALOGUE_COMMIT"" ""$work/new""
+  [ ""$flow"" = ""$was"" ] || stop ""ask the catalogue's owner about its validation workflow; it moved from $was to $flow, and your agent does not move it.""
+  [ ""$(sed -n '2p' ""$work/new/units-of-governance.csv"" | cut -d- -f1)"" = ""$from"" ] || stop ""ask the catalogue's owner about commit $INPUT_CATALOGUE_COMMIT; its record prefix is no longer $from.""
+fi
+tables=""units-of-governance.csv units-of-governance-attributes.csv""
+swap() { sed -E ""s/(^|[^a-z])$1-([0-9]{6})/\\1$2-\\2/g""; }
+numbered='import csv, io, sys
+for row in csv.reader(io.TextIOWrapper(sys.stdin.buffer, encoding=""utf-8"", newline="""")):
+    lead, _, digits = (row[0] if row else """").partition(""-"")
+    if lead != sys.argv[1] or len(digits) != 6 or not digits.isdigit() or (int(digits) > 500000) != (sys.argv[2] == ""own""):
+        sys.exit((row[0] if row else """")[:40] or ""an empty row"")'
+for side in $sides; do
+  mkdir -p ""$work/$side-as/.github/workflows""
+  cp ""$work/$side/FOUNDATION.md"" ""$work/$side/validate.py"" ""$work/$side-as/""
+  sed 's/^  VALIDATE_FLAGS: --catalogue$/  VALIDATE_FLAGS: """"/' ""$work/$side/$flow"" > ""$work/$side-as/$flow""
+  for table in $tables; do
+    swap ""$from"" ""$prefix"" < ""$work/$side/$table"" > ""$work/$side-as/$table""
+    swap ""$prefix"" ""$from"" < ""$work/$side-as/$table"" | cmp -s - ""$work/$side/$table"" || stop ""ask the catalogue's owner about its file $table; under prefix $prefix its copy cannot be shown equal to the catalogue's.""
+    odd=$(sed '1d' ""$work/$side/$table"" | python3 -I -c ""$numbered"" ""$from"" adopted 2>&1) || stop ""ask the catalogue's owner about its record $odd; a catalogue's records are numbered up to 500000.""
+  done
+done
+ask ""$repo/git/trees/$parent?recursive=1"" --jq ""$files""
+need $? ""allow your agent to read the files of repository $INPUT_REPOSITORY_NAME""
+mine=$out
+[ ""$mine"" != ""- - cut -"" ] || stop ""ask your agent how to list the files of $INPUT_REPOSITORY_NAME; it holds more than the repository host lists at once.""
+mkdir -p ""$work/mine/.github/workflows"" ""$work/next/.github/workflows""
+for path in FOUNDATION.md validate.py $tables ""$flow""; do
+  sha=$(printf '%s\n' ""$mine"" | awk -v p=""$path"" '$1 == p && $3 == ""blob"" { print $4 }')
+  [ -n ""$sha"" ] || stop ""restore the file $path in $INPUT_REPOSITORY_NAME from the catalogue; your agent did not find it on the main branch.""
+  pull ""$repo"" ""$work/mine"" ""$path"" ""$sha""
+done
+for path in FOUNDATION.md validate.py ""$flow""; do
+  cmp -s ""$work/mine/$path"" ""$work/old-as/$path"" || stop ""restore the file $path in $INPUT_REPOSITORY_NAME to the catalogue's at $held, and ask for the change in $catalogue; it differs from the copy the repository took.""
+done
+for table in $tables; do
+  size=$(wc -c < ""$work/old-as/$table"" | tr -d ' ')
+  head -c ""$size"" ""$work/mine/$table"" | cmp -s - ""$work/old-as/$table"" || stop ""restore the adopted records in $table of $INPUT_REPOSITORY_NAME to the catalogue's at $held, and ask for the change in $catalogue; they differ from the copy the repository took.""
+  tail -c ""+$((size + 1))"" ""$work/mine/$table"" > ""$work/own-$table""
+  odd=$(python3 -I -c ""$numbered"" ""$prefix"" own < ""$work/own-$table"" 2>&1) || stop ""adopt the catalogue afresh into a new repository and add your own records there, numbered from 500001; in $table of $INPUT_REPOSITORY_NAME your agent found $odd among the catalogue's numbers, and a record's number never changes.""
+done
+if [ ""$sides"" = old ]; then
+  tidy
+  [ $removed = yes ] && { echo ""FIXED: repository $INPUT_REPOSITORY_NAME holds the catalogue from $catalogue at commit $held, exactly as given.$(gone)""; exit 0; }
+  echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME holds the catalogue from $catalogue at commit $held, exactly as given.""; exit 0
+fi
+repoint='import csv, io, sys
+def rows(p): return list(csv.reader(io.open(p, encoding=""utf-8"", newline="""")))
+adopted, own = rows(sys.argv[1])[1:], rows(sys.argv[2])
+names = dict(r[:2] for r in rows(sys.argv[3])[1:] + rows(sys.argv[4]))
+gone = {r for r, k, v in adopted if k == ""status"" and v == ""retired""}
+to = {r: v for r, k, v in adopted if k == ""replaced-by""}
+keys = {names.get(r) for r, k, v in adopted + own if k == ""value-type"" and v == ""reference""} - {""replaced-by""}
+idle = {r for r, k, v in own if k == ""status"" and v == ""retired""}
+out, moved = [], []
+for r, k, v in own:
+    cited = k == ""name-evidence"" and "": "" in v
+    old = v.split("": "", 1)[0] if cited else v
+    if r not in idle and (cited or k in keys) and old in gone:
+        new, seen = old, set()
+        while new in gone and new not in seen: seen.add(new); new = to.get(new)
+        if not new or new in gone: sys.exit(r + "" away from "" + old)
+        v = new + v[len(old):]; moved.append(r + "" "" + k + "" from "" + old + "" to "" + new)
+    if moved and [r, k, v] in out: continue
+    out.append([r, k, v])
+if moved: csv.writer(io.open(sys.argv[2], ""w"", encoding=""utf-8"", newline=""""), lineterminator=""\r\n"").writerows(out)
+print(str(len(moved)) + ""|"" + (""; "".join(moved) or ""none""))'
+moved=$(python3 -I -c ""$repoint"" ""$work/new-as/units-of-governance-attributes.csv"" ""$work/own-units-of-governance-attributes.csv"" ""$work/new-as/units-of-governance.csv"" ""$work/own-units-of-governance.csv"" 2>&1) || stop ""repoint your record $moved, which $catalogue retires at commit $INPUT_CATALOGUE_COMMIT without a replacement, then tell your agent.""
+list=${moved#*|}; moved=${moved%%|*}
+first=""""; grep -q '^[a-z]*-[0-9]*,catalogue-update-checks' ""$work/mine/units-of-governance.csv"" || first="" This repository did not yet hold rule catalogue-update-checks; the owner's approval takes this update under that rule, as an exception to rule effective-next-round.""
+changed=""""
+for path in FOUNDATION.md validate.py $tables ""$flow""; do
+  case ""$path"" in *.csv) cat ""$work/new-as/$path"" ""$work/own-$path"" > ""$work/next/$path"";; *) cp ""$work/new-as/$path"" ""$work/next/$path"";; esac
+  cmp -s ""$work/mine/$path"" ""$work/next/$path"" || changed=""$changed $path""
+done
+[ -n ""$changed"" ] || { echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME already holds the same files as $catalogue has at commit $INPUT_CATALOGUE_COMMIT.""; exit 0; }
+me=${INPUT_REPOSITORY_NAME%%/*}
+g() { GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' GIT_AUTHOR_NAME=$me GIT_AUTHOR_EMAIL= GIT_COMMITTER_NAME=$me GIT_COMMITTER_EMAIL= git -C ""$work/git"" -c core.autocrlf=false -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' ""$@""; }
+git init -q ""$work/git"" 2>/dev/null || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+for side in mine next; do
+  mkdir -p ""$work/git/.github/workflows""
+  for path in FOUNDATION.md validate.py $tables ""$flow""; do cp ""$work/$side/$path"" ""$work/git/$path""; done
+  g add -A >/dev/null 2>&1 && g commit -q -m ""$side"" >/dev/null 2>&1 || stop ""ask your agent to run this step again; it could not prepare the check of the update.""
+done
+result=$(cd ""$work/git"" && env -i PATH=""$PATH"" python3 -I validate.py --baseline HEAD~1 2>&1); ok=$?
+result=$(printf '%s\n' ""$result"" | tail -n 1)
+{ [ $ok -eq 0 ] && case ""$result"" in PASSED*) true;; *) false;; esac; } || stop ""ask your agent to explain the validator's result, and the catalogue's owner to correct it if the fault is the catalogue's; with commit $INPUT_CATALOGUE_COMMIT taken, $INPUT_REPOSITORY_NAME does not pass ($result).""
+send() {
+  out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+entries=""""; via=interface
+for path in $changed; do
+  { printf '{""encoding"":""base64"",""content"":""'; base64 < ""$work/next/$path"" | tr -d '\n'; printf '""}'; } > ""$work/body""
+  send POST ""$repo/git/blobs"" .sha; rc=$?
+  [ $rc -eq 3 ] && [ -z ""$entries"" ] && { via=push; break; }
+  need $rc ""allow your agent to write files, workflow files included, to $INPUT_REPOSITORY_NAME""
+  [ ""$out"" = ""$(git hash-object --no-filters ""$work/next/$path"")"" ] || stop ""ask your agent to run this step again; the host's copy of $path differs from the verified copy.""
+  entries=""$entries,{\""path\"":\""$path\"",\""mode\"":\""100644\"",\""type\"":\""blob\"",\""sha\"":\""$out\""}""
+done
+if [ $via = interface ]; then
+  ask ""$repo/git/commits/$parent"" --jq .tree.sha
+  need $? ""allow your agent to read the history of $INPUT_REPOSITORY_NAME""
+  printf '{""base_tree"":""%s"",""tree"":[%s]}' ""$out"" ""${entries#,}"" > ""$work/body""
+  send POST ""$repo/git/trees"" .sha
+  need $? ""allow your agent to write files, workflow files included, to $INPUT_REPOSITORY_NAME""
+  tree=$out
+else
+  told() { why=$(printf '%s\n' ""$1"" | grep -E '^(remote:| ! \[)' | head -n 1); [ -n ""$why"" ] || why=$(printf '%s\n' ""$1"" | grep . | tail -n 1); printf '%s' ""$why"" | cut -c 1-160; }
+  ask ""$repo"" --jq .clone_url
+  need $? ""allow your agent to read repository $INPUT_REPOSITORY_NAME""
+  url=$out
+  err=$(g fetch -q --depth=1 ""$url"" refs/heads/main 2>&1) || stop ""allow your agent to fetch from $INPUT_REPOSITORY_NAME with the version-control tool, through its connection ($(told ""$err"")).""
+  [ ""$(g rev-parse FETCH_HEAD 2>/dev/null)"" = ""$parent"" ] || stop ""ask your agent to run this step again; the main branch of $INPUT_REPOSITORY_NAME changed while it ran.""
+  g read-tree FETCH_HEAD >/dev/null 2>&1 || stop ""ask your agent to run this step again; it could not read the main branch's files.""
+  for path in $changed; do
+    sha=$(g hash-object -w --no-filters ""$work/next/$path"" 2>/dev/null) && g update-index --add --cacheinfo ""100644,$sha,$path"" >/dev/null 2>&1 || stop ""ask your agent to run this step again; it could not stage $path.""
+  done
+  tree=$(g write-tree 2>/dev/null) || stop ""ask your agent to run this step again; it could not make the update's commit.""
+fi
+ask ""$repo/branches/catalogue-update"" --jq '""\(.commit.sha) \(.commit.commit.tree.sha) \(.commit.parents[0].sha) \(.commit.commit.message | split(""\n"")[0])""'; found=$?
+[ $found -eq 5 ] && later
+head=""""; lease=""""
+if [ $found -eq 0 ]; then
+  lease=${out%% *}
+  if [ ""${out#* }"" = ""$tree $parent $note"" ]; then head=$lease; else
+    case ""${out#* * * }"" in
+      ""Take ""*"" under prefix $prefix"") ;;
+      *) ask ""$repo/compare/main...$lease"" --jq '.ahead_by | tostring'
+         need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+         [ ""$out"" = ""0"" ] || stop ""rename or remove the branch named catalogue-update in $INPUT_REPOSITORY_NAME, then tell your agent; your agent did not make it."";;
+    esac
+  fi
+elif [ $found -ne 4 ]; then need $found ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""; fi
+if [ -z ""$head"" ] && [ $via = interface ]; then
+  printf '{""message"":""%s"",""tree"":""%s"",""parents"":[""%s""]}' ""$note"" ""$tree"" ""$parent"" > ""$work/body""
+  send POST ""$repo/git/commits"" .sha
+  need $? ""allow your agent to write files to $INPUT_REPOSITORY_NAME""
+  head=$out
+  if [ $found -eq 0 ]; then
+    printf '{""sha"":""%s"",""force"":true}' ""$head"" > ""$work/body""
+    send PATCH ""$repo/git/refs/heads/catalogue-update"" .ref
+  else
+    printf '{""ref"":""refs/heads/catalogue-update"",""sha"":""%s""}' ""$head"" > ""$work/body""
+    send POST ""$repo/git/refs"" .ref
+  fi
+  need $? ""allow your agent to make a branch in $INPUT_REPOSITORY_NAME""
+elif [ -z ""$head"" ]; then
+  head=$(g commit-tree ""$tree"" -p ""$parent"" -m ""$note"" 2>/dev/null) || stop ""ask your agent to run this step again; it could not make the update's commit.""
+  err=$(g push -q --force-with-lease=""refs/heads/catalogue-update:$lease"" ""$url"" ""$head:refs/heads/catalogue-update"" 2>&1) || stop ""allow your agent to push to $INPUT_REPOSITORY_NAME with the version-control tool, through its connection, workflow files included ($(told ""$err"")).""
+fi
+ask ""$repo/branches/catalogue-update"" --jq '""\(.commit.sha) \(.commit.commit.tree.sha) \(.commit.parents[0].sha) \(.commit.commit.message | split(""\n"")[0])""'
+need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
+[ ""$out"" = ""$head $tree $parent $note"" ] || stop ""ask your agent to run this step again; the branch named catalogue-update does not hold exactly the verified copy.""
+if [ ""$request"" = ""none"" ]; then
+  me=$(printf '%s' ""${INPUT_REPOSITORY_NAME%%/*}"" | tr 'A-Z' 'a-z')
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$me\"")][0].number // \""none\""""
+  need $? ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME""
+  if [ ""$out"" = ""none"" ]; then
+    ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner approved taking a later copy of the catalogue, in one decision given in the reply that started this run. Catalogue: $catalogue, from commit $held to commit $INPUT_CATALOGUE_COMMIT, which the script showed to follow it on that catalogue's main branch. Before writing, the script showed that this repository's copy equalled the catalogue's at the earlier commit, apart from the record prefix, the workflow's flags and the records this repository added itself; that restoring the prefix gives back the catalogue's tables exactly; and that the new copy, with this repository's own records kept, passes its validator against the main branch: $result. References of this repository's own records repointed from records the catalogue retired to the records that replace them: $list.$first The pull request that closes this issue holds the update."" --jq .number
+    need $? ""allow your agent to open issues in $INPUT_REPOSITORY_NAME""
+  fi
+  ask -X POST ""$repo/pulls"" -f title=""$title"" -f head=catalogue-update -f base=main -f body=""Closes #$out."" --jq .number
+  need $? ""allow your agent to open pull requests in $INPUT_REPOSITORY_NAME""
+  request=$out
+fi
+passed ""$head""
+need $? ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME""
+case ""$out"" in
+  success) ;;
+  none|running) echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is running on pull request #$request of $INPUT_REPOSITORY_NAME, which holds the update. Your agent runs this step again when it ends.""; exit 3;;
+  *) stop ""ask your agent to read the log of check $INPUT_REQUIRED_CHECK_NAME on pull request #$request and explain it; the check did not pass (result: $out)."";;
+esac
+ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
+ask ""$repo/compare/main...$head"" --jq '.ahead_by | tostring'; rc=$?
+[ $rc -eq 5 ] && later
+if [ $rc -ne 0 ] || [ ""$out"" != ""0"" ]; then
+  case ""$refusal"" in *""erge commits are not allowed""*) stop ""in the settings of repository $INPUT_REPOSITORY_NAME, allow merge commits, then tell your agent; pull request #$request holds the update, and the repository host refuses merge commits."";; esac
+  stop ""ask your agent to run this step again; pull request #$request holds the update and is open but not merged ($refusal).""
+fi
+tidy
+echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $catalogue at commit $INPUT_CATALOGUE_COMMIT, with its own records kept and $moved of their references repointed from retired records ($result).$(gone)""
+"
+unit-000333,unit-of-governance-type,governance-process
+unit-000333,value,Take a later commit of the catalogue a repository adopted.
+unit-000333,technical-statement,"Placeholder until it has been run in an adopting repository; its steps are complete. Covers a repository that adopted a catalogue, that the owner's own host account owns, and whose own records are numbered as rule `number-own-record-apart` requires. The agent reads this process from the catalogue's main branch, since the repository's own copy may be older. For this process the agent connection MUST also allow writing workflow files, opening issues, and opening and merging pull requests, and the first message says so; it MAY allow deleting a branch. A run ends with a WAITING result while the update's check runs."
+unit-000333,governed-by,unit-000001
+unit-000333,permission,unit-000049
+unit-000333,name-evidence,"unit-000069: Appropriateness: take is the everyday word for accepting what is offered, and the process is named for what it does."
+unit-000333,dependency,unit-000326
+unit-000333,dependency,unit-000162
+unit-000333,output,unit-000330
+unit-000333,member-of,unit-000142
+unit-000333,member-of,unit-000115
+unit-000333,status,placeholder
+unit-000334,unit-of-governance-type,call-activity
+unit-000334,value,Run `connect-agent-account`.
+unit-000334,technical-statement,Call activity in `take-catalogue-update`.
+unit-000334,governed-by,unit-000001
+unit-000334,permission,unit-000049
+unit-000334,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000334,member-of,unit-000142
+unit-000334,runs,unit-000170
+unit-000334,part-of,unit-000333
+unit-000335,unit-of-governance-type,call-activity
+unit-000335,value,Run `give-setup-input`.
+unit-000335,technical-statement,Call activity in `take-catalogue-update`.
+unit-000335,governed-by,unit-000001
+unit-000335,permission,unit-000049
+unit-000335,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000335,member-of,unit-000142
+unit-000335,runs,unit-000171
+unit-000335,part-of,unit-000333
+unit-000336,unit-of-governance-type,call-activity
+unit-000336,value,Run `give-update-input`.
+unit-000336,technical-statement,Call activity in `take-catalogue-update`.
+unit-000336,governed-by,unit-000001
+unit-000336,permission,unit-000049
+unit-000336,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000336,member-of,unit-000142
+unit-000336,runs,unit-000331
+unit-000336,part-of,unit-000333
+unit-000337,unit-of-governance-type,call-activity
+unit-000337,value,Run `confirm-catalogue-update`.
+unit-000337,technical-statement,Call activity in `take-catalogue-update`.
+unit-000337,governed-by,unit-000001
+unit-000337,permission,unit-000049
+unit-000337,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000337,member-of,unit-000142
+unit-000337,runs,unit-000332
+unit-000337,part-of,unit-000333
+unit-000337,predecessor,unit-000334
+unit-000337,predecessor,unit-000335
+unit-000337,predecessor,unit-000336
+unit-000338,unit-of-governance-type,call-activity
+unit-000338,value,Run `confirm-repository-setup`.
+unit-000338,technical-statement,Call activity in `take-catalogue-update`.
+unit-000338,governed-by,unit-000001
+unit-000338,permission,unit-000049
+unit-000338,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000338,member-of,unit-000142
+unit-000338,runs,unit-000162
+unit-000338,part-of,unit-000333
+unit-000338,predecessor,unit-000337
+unit-000339,unit-of-governance-type,rule
+unit-000339,value,Each adopted record and file must stay exactly as the catalogue gave it.
+unit-000339,technical-statement,"In a repository whose dataset came by `adoption`, the foundation file, validator, validation workflow and each adopted `record` MUST equal the catalogue's at the commit the repository holds, changed only as `adoption` allows. A change to any of them MUST be requested in the catalogue and reach the repository by a `catalogue-update`. The records the repository adds itself are its owner's own, as are the files `adoption` leaves to its owner."
+unit-000339,governed-by,unit-000001
+unit-000339,permission,unit-000049
+unit-000339,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000339,rationale,"A copy changed in place cannot take a later catalogue commit without a merge by hand, so the repository either stops receiving corrections or has its change overwritten."
+unit-000339,rule-execution,unit-000333
+unit-000339,dependency,unit-000192
+unit-000339,dependency,unit-000205
+unit-000339,dependency,unit-000326
+unit-000339,member-of,unit-000142
+unit-000339,scope,wherever-adopted
+unit-000340,unit-of-governance-type,rule
+unit-000340,value,Each catalogue update must pass the validator and have one approval from the owner for the whole update.
+unit-000340,technical-statement,"A `catalogue-update` MUST pass `python3 -I validate.py` with the repository's flags, against the main branch. Where step `confirm-catalogue-update` has shown what its technical statement requires, the update MUST have one approve decision on the update as a whole, repointed references included, given as `catalogue-update-approval`; it needs no review by an assessing agent, and the rules that rule `founding-merge-exemptions` names MUST NOT apply to it. A repository that does not yet hold this rule takes an update under it only where that approval says so, as an exception to rule `effective-next-round` that the update's issue records."
+unit-000340,governed-by,unit-000001
+unit-000340,permission,unit-000049
+unit-000340,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000340,rationale,"Each change in a catalogue update was assessed and decided in the catalogue before it merged. Repeating that work in every adopting repository would add cost and delay corrections without finding more. A repointed reference follows a replacement the catalogue assessed, and the owner sees each one before approving."
+unit-000340,rule-execution,unit-000333
+unit-000340,dependency,unit-000326
+unit-000340,dependency,unit-000091
+unit-000340,dependency,unit-000332
+unit-000340,dependency,unit-000328
+unit-000340,dependency,unit-000089
+unit-000340,member-of,unit-000111
+unit-000340,scope,wherever-adopted
