@@ -4679,3 +4679,12 @@ unit-000335,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000335,member-of,unit-000142
 unit-000335,runs,unit-000171
 unit-000335,part-of,unit-000333
+unit-000336,unit-of-governance-type,call-activity
+unit-000336,value,Run `give-update-input`.
+unit-000336,technical-statement,Call activity in `take-catalogue-update`.
+unit-000336,governed-by,unit-000001
+unit-000336,permission,unit-000049
+unit-000336,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000336,member-of,unit-000142
+unit-000336,runs,unit-000331
+unit-000336,part-of,unit-000333
