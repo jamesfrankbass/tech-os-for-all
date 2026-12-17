@@ -4048,3 +4048,17 @@ unit-000304,allowed-value,person-message
 unit-000304,allowed-value,pre-action
 unit-000304,allowed-value,pre-response
 unit-000304,allowed-value,closing
+unit-000305,unit-of-governance-type,parameter
+unit-000305,value,"A choice naming what a session is for, set by the person and the agent together."
+unit-000305,technical-statement,goal: the agent works until an outcome the person stated is reached. grill: the agent questions the person to test a plan or record before it is decided. single-response: the agent answers the person's message in one `response` and starts no other work.
+unit-000305,governed-by,unit-000001
+unit-000305,permission,unit-000049
+unit-000305,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000305,dependency,unit-000302
+unit-000305,dependency,unit-000303
+unit-000305,member-of,unit-000295
+unit-000305,value-type,enum
+unit-000305,cardinality,exactly-one
+unit-000305,allowed-value,goal
+unit-000305,allowed-value,grill
+unit-000305,allowed-value,single-response
