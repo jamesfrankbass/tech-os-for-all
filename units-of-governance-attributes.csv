@@ -4888,3 +4888,125 @@ unit-000346,dependency,unit-000341
 unit-000346,member-of,unit-000142
 unit-000346,value-type,text
 unit-000346,cardinality,at-most-one
+unit-000347,unit-of-governance-type,process-step
+unit-000347,value,"Enter the owner's yes in the owner answer log, with each action it covers."
+unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the repository has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-entry-state` states."
+unit-000347,governed-by,unit-000001
+unit-000347,permission,unit-000049
+unit-000347,name-evidence,unit-000072: An imperative verb names the action.
+unit-000347,dependency,unit-000341
+unit-000347,needs,unit-000147
+unit-000347,needs,unit-000156
+unit-000347,needs,unit-000265
+unit-000347,needs,unit-000258
+unit-000347,needs,unit-000259
+unit-000347,needs,unit-000260
+unit-000347,needs,unit-000261
+unit-000347,needs,unit-000262
+unit-000347,needs,unit-000263
+unit-000347,needs,unit-000264
+unit-000347,produces,unit-000346
+unit-000347,member-of,unit-000142
+unit-000347,status,active
+unit-000347,prerequisite,unit-000172
+unit-000347,script,"set -u
+states=""INPUT_AGENT_CONNECTION_STATE INPUT_FOUNDATION_FILE_STATE INPUT_WORKFLOW_PERMISSION_STATE INPUT_AMENDMENT_AUTHOR_STATE INPUT_VALIDATION_TRIGGER_STATE INPUT_CHECK_PASS_STATE INPUT_BRANCH_PROTECTION_STATE""
+nl='
+'
+for input in INPUT_REPOSITORY_NAME INPUT_OWNER_ACTION_ANSWER $states; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+  case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_OWNER_ACTION_ANSWER"" in
+  yes) ;;
+  *) echo ""INVALID: OWNER_ACTION_ANSWER must be yes; this step runs only after the owner's yes.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+title=""Owner's answers on actions the agent cannot check""
+mark=""so tell it when this is done.""
+start=""Yes from the owner, ""
+count=0
+for input in $states; do
+  eval ""line=\${$input}""
+  case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
+done
+[ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check, so there is nothing to enter.""; exit 0; }
+ask ""$repo"" --jq .owner.login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
+owner=$out
+unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+log=""""; open=""""; page=1
+while [ -z ""$log"" ] && [ $page -le 50 ]; do
+  ask -X GET ""$repo/issues"" -f state=all -f creator=""$owner"" -f sort=created -f direction=asc -f per_page=100 -f page=$page --jq ""\""\\(length) \"" + ([.[] | select(.pull_request == null and .title == \""$title\"") | \""\(.number) \(.state)\""][0] // \""\"")""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || unread
+  found=${out#* }
+  [ -n ""$found"" ] && { log=${found% *}; open=${found#* }; }
+  [ ""${out%% *}"" -lt 100 ] && break
+  page=$((page+1))
+done
+entries=""""
+read_entries() {
+  entries=""""; page=1
+  while [ -n ""$log"" ] && [ $page -le 50 ]; do
+    ask -X GET ""$repo/issues/$log/comments"" -f per_page=100 -f page=$page --jq ""\""\\(length)\"", (.[] | select(.user.login == \""$owner\"" and (.body | startswith(\""$start\""))) | .body)""; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 0 ] || unread
+    entries=""$entries$nl$(printf '%s\n' ""$out"" | sed 1d | tr -d '\r')""
+    [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+    page=$((page+1))
+  done
+}
+read_entries
+uncovered() {
+  missing=0; from=""""; lines=""""
+  for input in $states; do
+    eval ""line=\${$input}""
+    case ""$line"" in ""ACTION: ""*""$mark"") ;; *) continue;; esac
+    printf '%s\n' ""$entries"" | grep -Fxq -- ""${line#ACTION: }"" && continue
+    missing=$((missing+1)); from=""$from, $(printf '%s' ""${input#INPUT_}"" | tr 'A-Z_' 'a-z-')""; lines=""$lines$nl$nl${line#ACTION: }""
+  done
+}
+uncovered
+shut() {
+  [ ""$open"" = closed ] && return 0
+  ask -X PATCH ""$repo/issues/$log"" -f state=closed -f state_reason=not_planned --jq .state; rc=$?
+  [ $rc -eq 5 ] && later
+  ask ""$repo/issues/$log"" --jq .state; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] && [ ""$out"" = closed ] && { open=closed; return 1; }
+  echo ""ACTION: close issue #$log of repository $INPUT_REPOSITORY_NAME, the owner answer log, which your agent could not close.""; exit 1
+}
+if [ $missing -eq 0 ]; then
+  if shut; then echo ""CONFIRMED: the owner answer log already holds your yes for each of the $count listed actions your agent cannot check.""; exit 0; fi
+  echo ""FIXED: closed the owner answer log, issue #$log, which already holds your yes for each of the $count listed actions your agent cannot check.""; exit 0
+fi
+if [ -z ""$log"" ]; then
+  ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner answer log of this repository. Each comment by the account that owns the repository that starts \""$start\"" records a yes the owner gave on actions the agent cannot check. The issue is kept closed. Removing a comment withdraws that yes."" --jq .number; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to open issues in repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+  log=$out; open=open
+fi
+shut
+today=$(date -u +%Y-%m-%d)
+ask -X POST ""$repo/issues/$log/comments"" -f body=""$start$today. The owner says each action below is done. This is the owner's word, not a reading by the agent.$lines"" --jq .id; rc=$?; refusal=$(said)
+[ $rc -eq 5 ] && later
+entered=$missing
+read_entries
+uncovered
+if [ $missing -eq 0 ]; then echo ""FIXED: entered your yes of $today for $entered of the $count listed actions your agent cannot check, in the owner answer log, issue #$log.""; exit 0; fi
+echo ""ACTION: allow your agent to comment on issue #$log of repository $INPUT_REPOSITORY_NAME ($refusal).""; exit 1
+"
