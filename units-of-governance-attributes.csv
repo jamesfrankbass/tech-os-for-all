@@ -4774,3 +4774,94 @@ unit-000343,dependency,unit-000341
 unit-000343,member-of,unit-000142
 unit-000343,value-type,text
 unit-000343,cardinality,exactly-one
+unit-000344,unit-of-governance-type,process-step
+unit-000344,value,Confirm the owner answer log covers each listed action the agent cannot check.
+unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-state` states."
+unit-000344,governed-by,unit-000001
+unit-000344,permission,unit-000049
+unit-000344,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000344,dependency,unit-000341
+unit-000344,needs,unit-000147
+unit-000344,needs,unit-000156
+unit-000344,needs,unit-000258
+unit-000344,needs,unit-000259
+unit-000344,needs,unit-000260
+unit-000344,needs,unit-000261
+unit-000344,needs,unit-000262
+unit-000344,needs,unit-000263
+unit-000344,needs,unit-000264
+unit-000344,produces,unit-000343
+unit-000344,member-of,unit-000142
+unit-000344,status,active
+unit-000344,prerequisite,unit-000172
+unit-000344,script,"set -u
+states=""INPUT_AGENT_CONNECTION_STATE INPUT_FOUNDATION_FILE_STATE INPUT_WORKFLOW_PERMISSION_STATE INPUT_AMENDMENT_AUTHOR_STATE INPUT_VALIDATION_TRIGGER_STATE INPUT_CHECK_PASS_STATE INPUT_BRANCH_PROTECTION_STATE""
+nl='
+'
+for input in INPUT_REPOSITORY_NAME $states; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+  case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+title=""Owner's answers on actions the agent cannot check""
+mark=""so tell it when this is done.""
+start=""Yes from the owner, ""
+count=0
+for input in $states; do
+  eval ""line=\${$input}""
+  case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
+done
+[ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check.""; exit 0; }
+ask ""$repo"" --jq .owner.login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
+owner=$out
+unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+log=""""; open=""""; page=1
+while [ -z ""$log"" ] && [ $page -le 50 ]; do
+  ask -X GET ""$repo/issues"" -f state=all -f creator=""$owner"" -f sort=created -f direction=asc -f per_page=100 -f page=$page --jq ""\""\\(length) \"" + ([.[] | select(.pull_request == null and .title == \""$title\"") | \""\(.number) \(.state)\""][0] // \""\"")""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || unread
+  found=${out#* }
+  [ -n ""$found"" ] && { log=${found% *}; open=${found#* }; }
+  [ ""${out%% *}"" -lt 100 ] && break
+  page=$((page+1))
+done
+entries=""""
+read_entries() {
+  entries=""""; page=1
+  while [ -n ""$log"" ] && [ $page -le 50 ]; do
+    ask -X GET ""$repo/issues/$log/comments"" -f per_page=100 -f page=$page --jq ""\""\\(length)\"", (.[] | select(.user.login == \""$owner\"" and (.body | startswith(\""$start\""))) | .body)""; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 0 ] || unread
+    entries=""$entries$nl$(printf '%s\n' ""$out"" | sed 1d | tr -d '\r')""
+    [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+    page=$((page+1))
+  done
+}
+read_entries
+uncovered() {
+  missing=0; from=""""
+  for input in $states; do
+    eval ""line=\${$input}""
+    case ""$line"" in ""ACTION: ""*""$mark"") ;; *) continue;; esac
+    printf '%s\n' ""$entries"" | grep -Fxq -- ""${line#ACTION: }"" && continue
+    missing=$((missing+1)); from=""$from, $(printf '%s' ""${input#INPUT_}"" | tr 'A-Z_' 'a-z-')""
+  done
+}
+uncovered
+if [ $missing -eq 0 ]; then echo ""CONFIRMED: the owner answer log holds your yes for each of the $count listed actions your agent cannot check.""; exit 0; fi
+echo ""ACTION: tell your agent when each listed action it cannot check is done; the owner answer log holds no yes for $missing of $count, from ${from#, }.""; exit 1
+"
