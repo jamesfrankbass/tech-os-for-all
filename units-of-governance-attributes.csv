@@ -5010,3 +5010,13 @@ uncovered
 if [ $missing -eq 0 ]; then echo ""FIXED: entered your yes of $today for $entered of the $count listed actions your agent cannot check, in the owner answer log, issue #$log.""; exit 0; fi
 echo ""ACTION: allow your agent to comment on issue #$log of repository $INPUT_REPOSITORY_NAME ($refusal).""; exit 1
 "
+unit-000348,unit-of-governance-type,call-activity
+unit-000348,value,Run `enter-owner-answer`.
+unit-000348,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000348,governed-by,unit-000001
+unit-000348,permission,unit-000049
+unit-000348,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000348,member-of,unit-000142
+unit-000348,runs,unit-000347
+unit-000348,part-of,unit-000162
+unit-000348,predecessor,unit-000189
