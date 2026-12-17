@@ -4012,3 +4012,10 @@ unit-000301,dependency,unit-000298
 unit-000301,dependency,unit-000299
 unit-000301,member-of,unit-000295
 unit-000301,scope,wherever-adopted
+unit-000302,unit-of-governance-type,definition
+unit-000302,value,"An exchange of messages between a person and an AI agent, in which the agent can draw on what was said earlier in it."
+unit-000302,technical-statement,It opens at the first message of the exchange and closes when its work ends or the person ends it.
+unit-000302,governed-by,unit-000001
+unit-000302,permission,unit-000049
+unit-000302,name-evidence,unit-000069: Appropriateness: session is the everyday term for one sitting of work with an agent.
+unit-000302,dependency,unit-000050
