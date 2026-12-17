@@ -4048,3 +4048,15 @@ unit-000304,allowed-value,person-message
 unit-000304,allowed-value,pre-action
 unit-000304,allowed-value,pre-response
 unit-000304,allowed-value,closing
+unit-000305,unit-of-governance-type,parameter
+unit-000305,value,"A reference naming what a session is for, set by the person or the agent."
+unit-000305,technical-statement,"The record ID of an active record whose `unit-of-governance-type` is definition, whose `dependency` names this record and whose `value` states what a `session` is for."
+unit-000305,governed-by,unit-000001
+unit-000305,permission,unit-000049
+unit-000305,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000305,dependency,unit-000302
+unit-000305,dependency,unit-000018
+unit-000305,dependency,unit-000026
+unit-000305,dependency,unit-000019
+unit-000305,value-type,reference
+unit-000305,cardinality,exactly-one
