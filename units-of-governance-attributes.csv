@@ -4133,3 +4133,11 @@ unit-000315,name-evidence,unit-000069: Appropriateness: tech estate is the every
 unit-000315,dependency,unit-000047
 unit-000315,dependency,unit-000050
 unit-000315,dependency,unit-000145
+unit-000316,unit-of-governance-type,definition
+unit-000316,value,"An item of a tech estate that can be held, replaced or closed on its own."
+unit-000316,technical-statement,"One service, data store, tool or `ai-agent` of a `tech-estate`. Two items that can be replaced separately are two estate assets."
+unit-000316,governed-by,unit-000001
+unit-000316,permission,unit-000049
+unit-000316,name-evidence,unit-000069: Appropriateness: asset is the established term for one item of an estate.
+unit-000316,dependency,unit-000315
+unit-000316,dependency,unit-000050
