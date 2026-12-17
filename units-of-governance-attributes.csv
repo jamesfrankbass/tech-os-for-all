@@ -4158,3 +4158,17 @@ unit-000318,name-evidence,unit-000070: Confirm follows the standard's term for v
 unit-000318,dependency,unit-000315
 unit-000318,member-of,unit-000115
 unit-000318,status,placeholder
+unit-000319,unit-of-governance-type,rule
+unit-000319,value,Each estate asset must be held in an account that its owner controls and can recover.
+unit-000319,technical-statement,"The account that holds an `estate-asset` MUST be one in which the `owner` of its `tech-estate` holds the highest level of access the provider gives a customer, and in which no other person or `ai-agent` holds access the owner did not grant. The owner MUST hold a second way into that account that does not depend on the first."
+unit-000319,governed-by,unit-000001
+unit-000319,permission,unit-000049
+unit-000319,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000319,rationale,"An estate asset in an account that a provider, a past helper or one lost password controls is gone when they are (loss), or stays open to them after they should have left (leak)."
+unit-000319,rule-execution,unit-000318
+unit-000319,dependency,unit-000316
+unit-000319,dependency,unit-000315
+unit-000319,dependency,unit-000047
+unit-000319,dependency,unit-000050
+unit-000319,dependency,unit-000317
+unit-000319,scope,wherever-adopted
