@@ -33,7 +33,7 @@ You are asked for at most three things:
 2. Confirm or correct three suggested values, in one reply.
 3. Do the actions your agent lists, if any are left that only you can do.
 
-Your agent does everything else. Ask it to "run `confirm-repository-setup`" whenever you like: a run changes nothing that is already correct.
+Your agent does everything else. Ask it to "run `confirm-repository-setup`" whenever you like: a run changes nothing that is already correct. Where your agent cannot check an action, it keeps your yes in the repository, so a later run does not ask you again.
 
 To start a new repository, ask your agent to "run `adopt-catalogue`". You confirm a few suggested values and approve adopting this catalogue, in one reply. Your agent creates the repository and copies the catalogue in under your own record prefix, after showing that the copy is exact. It then runs the checks above. Some of them can only finish once the new repository's first check has run, so your agent runs them again.
 
