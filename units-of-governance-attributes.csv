@@ -4740,3 +4740,14 @@ unit-000340,dependency,unit-000328
 unit-000340,dependency,unit-000089
 unit-000340,member-of,unit-000111
 unit-000340,scope,wherever-adopted
+unit-000341,unit-of-governance-type,definition
+unit-000341,value,The place in a repository that keeps each yes the owner gives on an action the agent cannot check.
+unit-000341,technical-statement,"One issue in the repository, opened by the account that owns it, titled ""Owner's answers on actions the agent cannot check"", and kept closed so that no step that lists open issues reads it. Each entry is a comment by that account that starts with the words ""Yes from the owner,"" and the date, then holds, each on its own line, the exact text of every `owner-action` the yes covers. An entry covers an `owner-action` of a later run only where the two texts are equal, and only until its comment is removed. No other comment is an entry."
+unit-000341,governed-by,unit-000001
+unit-000341,permission,unit-000049
+unit-000341,name-evidence,unit-000069: Appropriateness: log is the everyday word for a dated list of entries.
+unit-000341,dependency,unit-000160
+unit-000341,dependency,unit-000145
+unit-000341,dependency,unit-000146
+unit-000341,dependency,unit-000054
+unit-000341,member-of,unit-000142
