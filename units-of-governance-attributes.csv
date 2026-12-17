@@ -4649,3 +4649,15 @@ fi
 tidy
 echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $catalogue at commit $INPUT_CATALOGUE_COMMIT, with its own records kept and $moved of their references repointed from retired records ($result).$(gone)""
 "
+unit-000333,unit-of-governance-type,governance-process
+unit-000333,value,Take a later commit of the catalogue a repository adopted.
+unit-000333,technical-statement,"Placeholder until it has been run in an adopting repository; its steps are complete. Covers a repository that adopted a catalogue, that the owner's own host account owns, and whose own records are numbered as rule `number-own-record-apart` requires. The agent reads this process from the catalogue's main branch, since the repository's own copy may be older. For this process the agent connection MUST also allow writing workflow files, opening issues, and opening and merging pull requests, and the first message says so; it MAY allow deleting a branch. A run ends with a WAITING result while the update's check runs."
+unit-000333,governed-by,unit-000001
+unit-000333,permission,unit-000049
+unit-000333,name-evidence,"unit-000069: Appropriateness: take is the everyday word for accepting what is offered, and the process is named for what it does."
+unit-000333,dependency,unit-000326
+unit-000333,dependency,unit-000162
+unit-000333,output,unit-000330
+unit-000333,member-of,unit-000142
+unit-000333,member-of,unit-000115
+unit-000333,status,placeholder
