@@ -1480,7 +1480,7 @@ unit-000159,value-type,text
 unit-000159,cardinality,exactly-one
 unit-000160,unit-of-governance-type,parameter
 unit-000160,value,"A text naming one action that only the owner can take, set by the step whose result line holds it."
-unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do."
+unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do. The agent cannot check an action whose text ends with the words ""so tell it when this is done."" A step MUST end an action's text with them only where it cannot read what the action names and the text is the same in every run."
 unit-000160,governed-by,unit-000001
 unit-000160,permission,unit-000049
 unit-000160,name-evidence,unit-000069: Transparency: names the value by what it holds.
