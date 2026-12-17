@@ -4238,3 +4238,16 @@ unit-000324,dependency,unit-000317
 unit-000324,dependency,unit-000050
 unit-000324,dependency,unit-000047
 unit-000324,scope,wherever-adopted
+unit-000325,unit-of-governance-type,rule
+unit-000325,value,Each added or edited rule that requires or limits an estate asset must give as its reason the tech risk it reduces.
+unit-000325,technical-statement,"Each `rule` that a change adds or edits, and that requires or limits an `estate-asset`, MUST name in its `rationale` each kind of `tech-risk` it reduces."
+unit-000325,governed-by,unit-000001
+unit-000325,permission,unit-000049
+unit-000325,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000325,rationale,"A rule whose reason names no tech risk cannot be weighed, so the outage, loss, leak, cost or lock-in it was meant to prevent goes unchecked."
+unit-000325,rule-execution,unit-000215
+unit-000325,dependency,unit-000010
+unit-000325,dependency,unit-000316
+unit-000325,dependency,unit-000027
+unit-000325,dependency,unit-000317
+unit-000325,scope,wherever-adopted
