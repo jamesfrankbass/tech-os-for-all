@@ -4751,3 +4751,15 @@ unit-000341,dependency,unit-000145
 unit-000341,dependency,unit-000146
 unit-000341,dependency,unit-000054
 unit-000341,member-of,unit-000142
+unit-000342,unit-of-governance-type,rule
+unit-000342,value,Each yes the owner gives on an action the agent cannot check must be entered in the owner answer log in the same run.
+unit-000342,technical-statement,"Where `owner-action-answer` is yes, the run MUST enter in the `owner-answer-log` every `owner-action` it listed that the agent cannot check, before the process runs again. A run MUST NOT ask the owner about an `owner-action` that an entry covers."
+unit-000342,governed-by,unit-000001
+unit-000342,permission,unit-000049
+unit-000342,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000342,rationale,"An answer held only in one session is lost with it. Every later session then asks the owner again, or assumes a yes that nobody can show."
+unit-000342,rule-execution,unit-000162
+unit-000342,dependency,unit-000341
+unit-000342,dependency,unit-000265
+unit-000342,member-of,unit-000142
+unit-000342,scope,wherever-adopted
