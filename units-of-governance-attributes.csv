@@ -4262,3 +4262,17 @@ unit-000326,dependency,unit-000205
 unit-000326,dependency,unit-000148
 unit-000326,dependency,unit-000058
 unit-000326,member-of,unit-000142
+unit-000327,unit-of-governance-type,rule
+unit-000327,value,Each record that an adopting repository adds itself must be numbered from 500001.
+unit-000327,technical-statement,"A record's number is the six digits of its `record-id`. Each `record` of a `catalogue` MUST take a number up to 500000. In a repository whose dataset came by `adoption`, each record the repository adds itself MUST take a number from 500001 up. A record added under a lower number before the repository held this rule keeps it, as FOUNDATION.md section 3 requires; that repository takes no `catalogue-update`, and its owner adopts the catalogue afresh. The rule does not cover a repository whose dataset came by `adoption` and is itself a `catalogue`."
+unit-000327,governed-by,unit-000001
+unit-000327,permission,unit-000049
+unit-000327,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000327,rationale,"A later catalogue record given the number of a record the repository added would force one of the two to be renumbered, breaking every reference to it, or would block the update."
+unit-000327,rule-execution,unit-000215
+unit-000327,dependency,unit-000003
+unit-000327,dependency,unit-000192
+unit-000327,dependency,unit-000205
+unit-000327,dependency,unit-000326
+unit-000327,member-of,unit-000109
+unit-000327,scope,wherever-adopted
