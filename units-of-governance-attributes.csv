@@ -4288,3 +4288,15 @@ unit-000328,dependency,unit-000196
 unit-000328,member-of,unit-000142
 unit-000328,value-type,yes-no
 unit-000328,cardinality,exactly-one
+unit-000329,unit-of-governance-type,parameter
+unit-000329,value,"A text naming whether the main branch holds the catalogue at the chosen commit, set by the step that confirms it."
+unit-000329,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when the repository's copy equals the catalogue's at `catalogue-commit` as rule `keep-adoption-exact` requires, and each record the repository added itself is unchanged, apart from each reference repointed from a record the catalogue retired to the record that replaces it."
+unit-000329,governed-by,unit-000001
+unit-000329,permission,unit-000049
+unit-000329,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000329,dependency,unit-000190
+unit-000329,dependency,unit-000196
+unit-000329,dependency,unit-000326
+unit-000329,member-of,unit-000142
+unit-000329,value-type,text
+unit-000329,cardinality,exactly-one
