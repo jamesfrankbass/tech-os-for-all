@@ -2221,14 +2221,15 @@ unit-000195,member-of,unit-000142
 unit-000195,value-type,text
 unit-000195,cardinality,exactly-one
 unit-000196,unit-of-governance-type,parameter
-unit-000196,value,"A text naming the catalogue commit that is adopted, set by the owner."
-unit-000196,technical-statement,The full identifier of one commit on the main branch of `catalogue-repository`. Suggested value: the latest.
+unit-000196,value,"A text naming the catalogue commit that is adopted or taken, set by the owner."
+unit-000196,technical-statement,"The full identifier of one commit on the main branch of the catalogue: of `catalogue-repository` in an adoption; in a `catalogue-update`, of the catalogue the repository adopted, where it is or follows the commit the repository holds. Suggested value: the latest."
 unit-000196,governed-by,unit-000001
 unit-000196,permission,unit-000049
 unit-000196,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000196,dependency,unit-000205
 unit-000196,dependency,unit-000195
 unit-000196,dependency,unit-000148
+unit-000196,dependency,unit-000326
 unit-000196,member-of,unit-000142
 unit-000196,value-type,text
 unit-000196,cardinality,exactly-one
