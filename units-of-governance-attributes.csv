@@ -4172,3 +4172,19 @@ unit-000319,dependency,unit-000047
 unit-000319,dependency,unit-000050
 unit-000319,dependency,unit-000317
 unit-000319,scope,wherever-adopted
+unit-000320,unit-of-governance-type,rule
+unit-000320,value,"Each estate asset must be declared with its location, its purpose and its owning account."
+unit-000320,technical-statement,"Each `estate-asset` MUST have exactly one `record`, in one `dataset` that its `owner` keeps for the whole `tech-estate`, stating where the asset is held, what it is used for and which account holds it. That dataset MAY be in any `repository` of that owner."
+unit-000320,governed-by,unit-000001
+unit-000320,permission,unit-000049
+unit-000320,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000320,rationale,"An estate asset nobody wrote down is paid for after it is forgotten (cost), cannot be found when it fails (outage), and is lost when the person who set it up moves on (loss)."
+unit-000320,rule-execution,unit-000318
+unit-000320,dependency,unit-000316
+unit-000320,dependency,unit-000315
+unit-000320,dependency,unit-000047
+unit-000320,dependency,unit-000002
+unit-000320,dependency,unit-000005
+unit-000320,dependency,unit-000145
+unit-000320,dependency,unit-000317
+unit-000320,scope,wherever-adopted
