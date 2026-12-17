@@ -3937,23 +3937,23 @@ unit-000295,governed-by,unit-000001
 unit-000295,permission,unit-000049
 unit-000295,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000296,unit-of-governance-type,parameter
-unit-000296,value,"A text naming the tone of an agent's messages to a person, set by the owner."
+unit-000296,value,"A text naming the tone of responses, set by the owner."
 unit-000296,technical-statement,One or two plain words. Suggested value: professional.
 unit-000296,governed-by,unit-000001
 unit-000296,permission,unit-000049
 unit-000296,name-evidence,unit-000069: Transparency: names the value by what it holds.
-unit-000296,dependency,unit-000050
+unit-000296,dependency,unit-000303
 unit-000296,dependency,unit-000047
 unit-000296,member-of,unit-000295
 unit-000296,value-type,text
 unit-000296,cardinality,exactly-one
 unit-000297,unit-of-governance-type,parameter
-unit-000297,value,"A choice naming how much an agent's messages to a person hold, set by the owner."
+unit-000297,value,"A choice naming how much a response holds, set by the owner."
 unit-000297,technical-statement,shortest: only what the person needs in order to decide or act. standard: the reasons as well. detailed: the working as well. Suggested value: shortest.
 unit-000297,governed-by,unit-000001
 unit-000297,permission,unit-000049
 unit-000297,name-evidence,unit-000069: Transparency: names the value by what it holds.
-unit-000297,dependency,unit-000050
+unit-000297,dependency,unit-000303
 unit-000297,dependency,unit-000047
 unit-000297,member-of,unit-000295
 unit-000297,value-type,enum
@@ -3962,12 +3962,12 @@ unit-000297,allowed-value,shortest
 unit-000297,allowed-value,standard
 unit-000297,allowed-value,detailed
 unit-000298,unit-of-governance-type,parameter
-unit-000298,value,"A choice naming how much technical knowledge an agent's messages assume of a person, set by the owner."
-unit-000298,technical-statement,"plain: any adult without technical training understands the message, and a technical term it cannot avoid is explained where first used. technical: technical terms are used unexplained. Suggested value: plain."
+unit-000298,value,"A choice naming how much technical knowledge a response assumes of its reader, set by the owner."
+unit-000298,technical-statement,"plain: any adult without technical training understands the response, and a technical term it cannot avoid is explained where first used. technical: technical terms are used unexplained. Suggested value: plain."
 unit-000298,governed-by,unit-000001
 unit-000298,permission,unit-000049
 unit-000298,name-evidence,unit-000069: Transparency: names the value by what it holds.
-unit-000298,dependency,unit-000050
+unit-000298,dependency,unit-000303
 unit-000298,dependency,unit-000047
 unit-000298,member-of,unit-000295
 unit-000298,value-type,enum
@@ -3975,12 +3975,12 @@ unit-000298,cardinality,exactly-one
 unit-000298,allowed-value,plain
 unit-000298,allowed-value,technical
 unit-000299,unit-of-governance-type,parameter
-unit-000299,value,"A choice naming the kind of screen a person reads an agent's messages on, set by the owner."
-unit-000299,technical-statement,phone: every part of a message reads without sideways scrolling on a screen 40 characters wide. computer: no limit. Suggested value: phone.
+unit-000299,value,"A choice naming the kind of screen a person reads responses on, set by the owner."
+unit-000299,technical-statement,phone: every part of a response reads without sideways scrolling on a screen 40 characters wide. computer: no limit. Suggested value: phone.
 unit-000299,governed-by,unit-000001
 unit-000299,permission,unit-000049
 unit-000299,name-evidence,unit-000069: Transparency: names the value by what it holds.
-unit-000299,dependency,unit-000050
+unit-000299,dependency,unit-000303
 unit-000299,dependency,unit-000047
 unit-000299,member-of,unit-000295
 unit-000299,value-type,enum
@@ -3988,7 +3988,7 @@ unit-000299,cardinality,exactly-one
 unit-000299,allowed-value,phone
 unit-000299,allowed-value,computer
 unit-000300,unit-of-governance-type,governance-process
-unit-000300,value,Shape each message an agent writes to a person.
+unit-000300,value,Shape each response.
 unit-000300,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
 unit-000300,governed-by,unit-000001
 unit-000300,permission,unit-000049
@@ -3996,15 +3996,16 @@ unit-000300,name-evidence,unit-000069: Appropriateness: shape is the everyday te
 unit-000300,member-of,unit-000115
 unit-000300,member-of,unit-000295
 unit-000300,status,placeholder
+unit-000300,dependency,unit-000303
 unit-000301,unit-of-governance-type,rule
-unit-000301,value,"Each message an agent writes to a person must suit the tone, length, reading level and reading device the owner set."
-unit-000301,technical-statement,"Each message an `ai-agent` writes to a person MUST be as `response-tone`, `response-length`, `reading-level` and `reading-device` state. Each holds the value the owner last set; where the owner set none, its suggested value. What another record requires a message to hold MUST still be given, as that record states it."
+unit-000301,value,"Each response must suit the tone, length, reading level and reading device the owner set."
+unit-000301,technical-statement,"Each `response` MUST be as `response-tone`, `response-length`, `reading-level` and `reading-device` state, each at the value last set or, where none was set, its suggested value. What another record requires a `response` to hold MUST still be given, as that record states it."
 unit-000301,governed-by,unit-000001
 unit-000301,permission,unit-000049
 unit-000301,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000301,rationale,"A message in the wrong tone, too long, too technical or too wide for its reader is skimmed or misread, and the reader has to ask again."
 unit-000301,rule-execution,unit-000300
-unit-000301,dependency,unit-000050
+unit-000301,dependency,unit-000303
 unit-000301,dependency,unit-000047
 unit-000301,dependency,unit-000296
 unit-000301,dependency,unit-000297
@@ -4012,3 +4013,114 @@ unit-000301,dependency,unit-000298
 unit-000301,dependency,unit-000299
 unit-000301,member-of,unit-000295
 unit-000301,scope,wherever-adopted
+unit-000301,session-hook,pre-response
+unit-000302,unit-of-governance-type,definition
+unit-000302,value,"An exchange of messages between a person and an AI agent, in which the agent can draw on what was said earlier in it."
+unit-000302,technical-statement,It opens at the first message of the exchange and closes when its work ends or the person ends it.
+unit-000302,governed-by,unit-000001
+unit-000302,permission,unit-000049
+unit-000302,name-evidence,unit-000069: Appropriateness: session is the everyday term for one sitting of work with an agent.
+unit-000302,dependency,unit-000050
+unit-000303,unit-of-governance-type,definition
+unit-000303,value,A message an AI agent writes to a person.
+unit-000303,technical-statement,"Includes one sent outside a `session`, such as a comment on an `issue`."
+unit-000303,governed-by,unit-000001
+unit-000303,permission,unit-000049
+unit-000303,name-evidence,unit-000069: Appropriateness: response is the everyday term for what an agent writes to a person.
+unit-000303,dependency,unit-000050
+unit-000303,dependency,unit-000302
+unit-000303,dependency,unit-000054
+unit-000303,member-of,unit-000295
+unit-000304,unit-of-governance-type,definition
+unit-000304,value,The attribute on a rule or process step naming each moment at which it applies while an agent works.
+unit-000304,technical-statement,"Key `session-hook`. Allowed only on a rule or process-step. opening: when the `session` opens, before the agent acts. person-message: on each message from the person. pre-action: before each action the agent takes, such as running a command or changing a file. pre-response: before each `response` is sent, in a `session` or not. closing: when the `session` closes. A rule that holds none applies at every moment."
+unit-000304,governed-by,unit-000001
+unit-000304,permission,unit-000049
+unit-000304,name-evidence,unit-000069: Appropriateness: hook is the everyday software term for a point in a run where added actions attach.
+unit-000304,dependency,unit-000004
+unit-000304,dependency,unit-000010
+unit-000304,dependency,unit-000011
+unit-000304,dependency,unit-000302
+unit-000304,dependency,unit-000303
+unit-000304,member-of,unit-000108
+unit-000304,value-type,enum
+unit-000304,cardinality,any
+unit-000304,allowed-value,opening
+unit-000304,allowed-value,person-message
+unit-000304,allowed-value,pre-action
+unit-000304,allowed-value,pre-response
+unit-000304,allowed-value,closing
+unit-000305,unit-of-governance-type,parameter
+unit-000305,value,"A reference naming what a session is for, set by the person or the agent."
+unit-000305,technical-statement,"The record ID of an active record whose `unit-of-governance-type` is definition, whose `dependency` names this record and whose `value` states what a `session` is for."
+unit-000305,governed-by,unit-000001
+unit-000305,permission,unit-000049
+unit-000305,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000305,dependency,unit-000302
+unit-000305,dependency,unit-000018
+unit-000305,dependency,unit-000026
+unit-000305,dependency,unit-000019
+unit-000305,value-type,reference
+unit-000305,cardinality,exactly-one
+unit-000310,unit-of-governance-type,definition
+unit-000310,value,A session in which the agent works until an outcome the person stated is reached.
+unit-000310,technical-statement,"Until the person has stated the outcome, the only work in the `session` is asking for it."
+unit-000310,governed-by,unit-000001
+unit-000310,permission,unit-000049
+unit-000310,name-evidence,unit-000069: Transparency: names the session by what it is for.
+unit-000310,dependency,unit-000302
+unit-000310,dependency,unit-000305
+unit-000311,unit-of-governance-type,definition
+unit-000311,value,A session in which the agent questions the person to test a plan or record before it is decided.
+unit-000311,technical-statement,The plan or record is the one the person named.
+unit-000311,governed-by,unit-000001
+unit-000311,permission,unit-000049
+unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
+unit-000311,dependency,unit-000302
+unit-000311,dependency,unit-000305
+unit-000312,unit-of-governance-type,definition
+unit-000312,value,"A session in which the agent answers the person's message, then stops until the person writes again."
+unit-000312,technical-statement,The `session` stays open between messages.
+unit-000312,governed-by,unit-000001
+unit-000312,permission,unit-000049
+unit-000312,name-evidence,unit-000069: Transparency: names the session by what it is for.
+unit-000312,dependency,unit-000302
+unit-000312,dependency,unit-000305
+unit-000313,unit-of-governance-type,governance-process
+unit-000313,value,Conduct each session.
+unit-000313,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000313,governed-by,unit-000001
+unit-000313,permission,unit-000049
+unit-000313,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
+unit-000313,dependency,unit-000302
+unit-000313,member-of,unit-000115
+unit-000313,status,placeholder
+unit-000306,unit-of-governance-type,rule
+unit-000306,value,"Each session must run as the session type the person named, or the agent proposed and the person did not reject."
+unit-000306,technical-statement,"Each `session` MUST run as the `session-type` last named by the person or proposed by the `ai-agent`, a proposal the person rejected not counting. Where there is none, the agent MUST propose one."
+unit-000306,governed-by,unit-000001
+unit-000306,permission,unit-000049
+unit-000306,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000306,rationale,"An agent that guesses what a session is for keeps working when one answer was wanted, or stops when the work was wanted."
+unit-000306,rule-execution,unit-000313
+unit-000306,dependency,unit-000050
+unit-000306,dependency,unit-000302
+unit-000306,dependency,unit-000305
+unit-000306,scope,wherever-adopted
+unit-000307,unit-of-governance-type,rule
+unit-000307,value,Each term with a special meaning that a change adds must be defined by a record or the foundation and used only in that meaning.
+unit-000307,technical-statement,"A word or phrase that a change adds to a record, other than in its `script`, in a sense narrower than or different from its everyday one, MUST be the `variable` or a `preferred-term` of a record that is not `retired`, an `allowed-value` whose key definition or `parameter` states its meaning, or a term that FOUNDATION.md or such a record's `technical-statement` defines, and MUST carry that meaning. Plurals, and spaces for hyphens, still match."
+unit-000307,governed-by,unit-000001
+unit-000307,permission,unit-000049
+unit-000307,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000307,rationale,"Terms used undefined, or in a sense other than the defined one, are read differently by people and agents."
+unit-000307,rule-execution,unit-000215
+unit-000307,dependency,unit-000042
+unit-000307,dependency,unit-000017
+unit-000307,dependency,unit-000033
+unit-000307,dependency,unit-000037
+unit-000307,dependency,unit-000045
+unit-000307,dependency,unit-000014
+unit-000307,dependency,unit-000020
+unit-000307,member-of,unit-000112
+unit-000307,scope,wherever-adopted

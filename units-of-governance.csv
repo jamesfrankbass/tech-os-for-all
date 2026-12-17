@@ -286,3 +286,13 @@ unit-000298,reading-level
 unit-000299,reading-device
 unit-000300,shape-agent-response
 unit-000301,respond-as-owner-set
+unit-000302,session
+unit-000303,response
+unit-000304,session-hook
+unit-000305,session-type
+unit-000310,goal-session
+unit-000311,grill-session
+unit-000312,single-response-session
+unit-000313,conduct-session
+unit-000306,run-as-session-type
+unit-000307,define-term-before-use
