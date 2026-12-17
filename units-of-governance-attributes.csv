@@ -4710,3 +4710,16 @@ unit-000338,member-of,unit-000142
 unit-000338,runs,unit-000162
 unit-000338,part-of,unit-000333
 unit-000338,predecessor,unit-000337
+unit-000339,unit-of-governance-type,rule
+unit-000339,value,Each adopted record and file must stay exactly as the catalogue gave it.
+unit-000339,technical-statement,"In a repository whose dataset came by `adoption`, the foundation file, validator, validation workflow and each adopted `record` MUST equal the catalogue's at the commit the repository holds, changed only as `adoption` allows. A change to any of them MUST be requested in the catalogue and reach the repository by a `catalogue-update`. The records the repository adds itself are its owner's own, as are the files `adoption` leaves to its owner."
+unit-000339,governed-by,unit-000001
+unit-000339,permission,unit-000049
+unit-000339,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000339,rationale,"A copy changed in place cannot take a later catalogue commit without a merge by hand, so the repository either stops receiving corrections or has its change overwritten."
+unit-000339,rule-execution,unit-000333
+unit-000339,dependency,unit-000192
+unit-000339,dependency,unit-000205
+unit-000339,dependency,unit-000326
+unit-000339,member-of,unit-000142
+unit-000339,scope,wherever-adopted
