@@ -4276,3 +4276,15 @@ unit-000327,dependency,unit-000205
 unit-000327,dependency,unit-000326
 unit-000327,member-of,unit-000109
 unit-000327,scope,wherever-adopted
+unit-000328,unit-of-governance-type,parameter
+unit-000328,value,"A yes or no naming whether the owner approves the catalogue update, set by the owner."
+unit-000328,technical-statement,"yes: the owner approves taking the adopted catalogue at `catalogue-commit` unchanged and repointing the references the agent listed, on condition that the updating script shows the repository's present copy exact and the chosen commit to be or follow the one it holds. This is the one decision that rule `catalogue-update-checks` requires; where the repository does not yet hold that rule, it also approves taking this update under it. Any other value stops the update."
+unit-000328,governed-by,unit-000001
+unit-000328,permission,unit-000049
+unit-000328,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000328,dependency,unit-000326
+unit-000328,dependency,unit-000047
+unit-000328,dependency,unit-000196
+unit-000328,member-of,unit-000142
+unit-000328,value-type,yes-no
+unit-000328,cardinality,exactly-one
