@@ -3997,14 +3997,14 @@ unit-000300,member-of,unit-000115
 unit-000300,member-of,unit-000295
 unit-000300,status,placeholder
 unit-000301,unit-of-governance-type,rule
-unit-000301,value,"Each message an agent writes to a person must suit the tone, length, reading level and reading device the owner set."
-unit-000301,technical-statement,"Each message an `ai-agent` writes to a person MUST be as `response-tone`, `response-length`, `reading-level` and `reading-device` state. Each holds the value the owner last set; where the owner set none, its suggested value. What another record requires a message to hold MUST still be given, as that record states it."
+unit-000301,value,"Each response must suit the tone, length, reading level and reading device the owner set."
+unit-000301,technical-statement,"Each `response` MUST be as `response-tone`, `response-length`, `reading-level` and `reading-device` state, each at the value last set or, where none was set, its suggested value. What another record requires a `response` to hold MUST still be given, as that record states it."
 unit-000301,governed-by,unit-000001
 unit-000301,permission,unit-000049
 unit-000301,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000301,rationale,"A message in the wrong tone, too long, too technical or too wide for its reader is skimmed or misread, and the reader has to ask again."
 unit-000301,rule-execution,unit-000300
-unit-000301,dependency,unit-000050
+unit-000301,dependency,unit-000303
 unit-000301,dependency,unit-000047
 unit-000301,dependency,unit-000296
 unit-000301,dependency,unit-000297
@@ -4012,6 +4012,7 @@ unit-000301,dependency,unit-000298
 unit-000301,dependency,unit-000299
 unit-000301,member-of,unit-000295
 unit-000301,scope,wherever-adopted
+unit-000301,session-hook,pre-response
 unit-000302,unit-of-governance-type,definition
 unit-000302,value,"An exchange of messages between a person and an AI agent, in which the agent can draw on what was said earlier in it."
 unit-000302,technical-statement,It opens at the first message of the exchange and closes when its work ends or the person ends it.
