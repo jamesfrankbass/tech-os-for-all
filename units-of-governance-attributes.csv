@@ -1480,7 +1480,7 @@ unit-000159,value-type,text
 unit-000159,cardinality,exactly-one
 unit-000160,unit-of-governance-type,parameter
 unit-000160,value,"A text naming one action that only the owner can take, set by the step whose result line holds it."
-unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do."
+unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do. The agent cannot check an action whose text ends with the words ""so tell it when this is done."" A step MUST end an action's text with them only where it cannot read what the action names and the text is the same in every run."
 unit-000160,governed-by,unit-000001
 unit-000160,permission,unit-000049
 unit-000160,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -2020,12 +2020,13 @@ echo ""$manual Your agent could not do it ($refusal).""; exit 1
 "
 unit-000179,unit-of-governance-type,process-step
 unit-000179,value,"Do each action your agent lists, exactly as written. Tell your agent when all are done."
-unit-000179,technical-statement,"Runs only when at least one state the run produced holds an `owner-action` that no earlier yes `owner-action-answer` covers. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. The agent then runs the process again."
+unit-000179,technical-statement,"Runs only when a state the run produced holds an `owner-action` that no entry of the `owner-answer-log` covers. An action the agent cannot check counts as covered only where `owner-answer-state` is CONFIRMED, or names the states whose actions no entry covers and its state is not among them. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. After the owner's answer the agent MUST run the steps that follow, then the process again."
 unit-000179,governed-by,unit-000001
 unit-000179,permission,unit-000049
 unit-000179,name-evidence,unit-000072: An imperative verb names the action.
 unit-000179,dependency,unit-000160
 unit-000179,dependency,unit-000047
+unit-000179,dependency,unit-000341
 unit-000179,needs,unit-000258
 unit-000179,needs,unit-000259
 unit-000179,needs,unit-000260
@@ -2033,6 +2034,7 @@ unit-000179,needs,unit-000261
 unit-000179,needs,unit-000262
 unit-000179,needs,unit-000263
 unit-000179,needs,unit-000264
+unit-000179,needs,unit-000343
 unit-000179,produces,unit-000265
 unit-000179,member-of,unit-000142
 unit-000179,status,active
@@ -2136,10 +2138,7 @@ unit-000189,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000189,member-of,unit-000142
 unit-000189,runs,unit-000179
 unit-000189,part-of,unit-000162
-unit-000189,predecessor,unit-000184
-unit-000189,predecessor,unit-000185
-unit-000189,predecessor,unit-000186
-unit-000189,predecessor,unit-000188
+unit-000189,predecessor,unit-000345
 unit-000190,unit-of-governance-type,rule
 unit-000190,value,"Each script must report its result in one line that starts with CONFIRMED, FIXED, WAITING, ACTION or INVALID."
 unit-000190,technical-statement,"A `script` MUST print exactly one line. CONFIRMED means the state was already as required; FIXED means this run corrected it; WAITING means a later event settles it and the owner has nothing to do; ACTION means only the owner can settle it, and the line says how; INVALID means an input is unusable. The script MUST exit 0 for CONFIRMED and FIXED, 1 for ACTION, 2 for INVALID and 3 for WAITING, and MUST refuse an unusable input before any call. A result other than CONFIRMED or FIXED leaves unrun only the steps that name the step in `prerequisite`."
@@ -2920,12 +2919,13 @@ unit-000264,value-type,text
 unit-000264,cardinality,exactly-one
 unit-000265,unit-of-governance-type,parameter
 unit-000265,value,"A yes or no naming whether the owner says every listed action is done, set by the owner."
-unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. A yes covers each listed action, in later runs too, until the agent can read the setting it names. It has no value where the run listed no action."
+unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. A yes covers each listed action the agent cannot check, in later runs too, while an entry of the `owner-answer-log` covers it. It has no value where the run asked the owner about no action."
 unit-000265,governed-by,unit-000001
 unit-000265,permission,unit-000049
 unit-000265,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000265,dependency,unit-000160
 unit-000265,dependency,unit-000047
+unit-000265,dependency,unit-000341
 unit-000265,member-of,unit-000142
 unit-000265,value-type,yes-no
 unit-000265,cardinality,at-most-one
@@ -2952,7 +2952,7 @@ unit-000272,value-type,text
 unit-000272,cardinality,exactly-one
 unit-000266,unit-of-governance-type,definition
 unit-000266,value,A statement of whether each part of a repository's setup is as required.
-unit-000266,technical-statement,"The setup is confirmed when every state it holds is CONFIRMED or FIXED, except an ACTION that `owner-action-answer` covers and whose state the agent cannot read. A WAITING state means the report is unfinished; the agent runs `confirm-repository-setup` again once the awaited event has happened."
+unit-000266,technical-statement,"The setup is confirmed when every state it holds is CONFIRMED or FIXED. Two exceptions: an ACTION the agent cannot check, while `owner-answer-state` is CONFIRMED; and `owner-answer-entry-state`, where its step had no cause to run. A WAITING state means the report is unfinished; the agent runs `confirm-repository-setup` again once the awaited event has happened."
 unit-000266,governed-by,unit-000001
 unit-000266,permission,unit-000049
 unit-000266,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -2966,6 +2966,8 @@ unit-000266,contains,unit-000262
 unit-000266,contains,unit-000263
 unit-000266,contains,unit-000264
 unit-000266,contains,unit-000265
+unit-000266,contains,unit-000343
+unit-000266,contains,unit-000346
 unit-000266,member-of,unit-000142
 unit-000267,unit-of-governance-type,definition
 unit-000267,value,"A statement of whether a repository exists, has adopted the catalogue and is set up."
@@ -4740,3 +4742,284 @@ unit-000340,dependency,unit-000328
 unit-000340,dependency,unit-000089
 unit-000340,member-of,unit-000111
 unit-000340,scope,wherever-adopted
+unit-000341,unit-of-governance-type,definition
+unit-000341,value,The place in a repository that keeps each yes the owner gives on an action the agent cannot check.
+unit-000341,technical-statement,"One issue in the repository, opened by the account that owns it, titled ""Owner's answers on actions the agent cannot check"", and kept closed so that no step that lists open issues reads it. Each entry is a comment by that account that starts with the words ""Yes from the owner,"" and the date, then holds, each on its own line, the exact text of every `owner-action` the yes covers. An entry covers an `owner-action` of a later run only where the two texts are equal, and only until its comment is removed. No other comment is an entry."
+unit-000341,governed-by,unit-000001
+unit-000341,permission,unit-000049
+unit-000341,name-evidence,unit-000069: Appropriateness: log is the everyday word for a dated list of entries.
+unit-000341,dependency,unit-000160
+unit-000341,dependency,unit-000145
+unit-000341,dependency,unit-000146
+unit-000341,dependency,unit-000054
+unit-000341,member-of,unit-000142
+unit-000342,unit-of-governance-type,rule
+unit-000342,value,Each yes the owner gives on an action the agent cannot check must be entered in the owner answer log in the same run.
+unit-000342,technical-statement,"Where `owner-action-answer` is yes, the run MUST enter in the `owner-answer-log` every `owner-action` it listed that the agent cannot check, before the process runs again. A run MUST NOT ask the owner about an `owner-action` that an entry covers."
+unit-000342,governed-by,unit-000001
+unit-000342,permission,unit-000049
+unit-000342,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000342,rationale,"An answer held only in one session is lost with it. Every later session then asks the owner again, or assumes a yes that nobody can show."
+unit-000342,rule-execution,unit-000162
+unit-000342,dependency,unit-000341
+unit-000342,dependency,unit-000265
+unit-000342,member-of,unit-000142
+unit-000342,scope,wherever-adopted
+unit-000343,unit-of-governance-type,parameter
+unit-000343,value,"A text naming whether the owner answer log covers each listed action the agent cannot check, set by the step that confirms it."
+unit-000343,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when the run listed no `owner-action` the agent cannot check, or an entry of the `owner-answer-log` covers each one. Where an entry is missing, it MUST be ACTION, name each state whose action no entry covers, and ask the owner to say when each is done."
+unit-000343,governed-by,unit-000001
+unit-000343,permission,unit-000049
+unit-000343,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000343,dependency,unit-000190
+unit-000343,dependency,unit-000341
+unit-000343,member-of,unit-000142
+unit-000343,value-type,text
+unit-000343,cardinality,exactly-one
+unit-000344,unit-of-governance-type,process-step
+unit-000344,value,Confirm the owner answer log covers each listed action the agent cannot check.
+unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-state` states."
+unit-000344,governed-by,unit-000001
+unit-000344,permission,unit-000049
+unit-000344,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000344,dependency,unit-000341
+unit-000344,needs,unit-000147
+unit-000344,needs,unit-000156
+unit-000344,needs,unit-000258
+unit-000344,needs,unit-000259
+unit-000344,needs,unit-000260
+unit-000344,needs,unit-000261
+unit-000344,needs,unit-000262
+unit-000344,needs,unit-000263
+unit-000344,needs,unit-000264
+unit-000344,produces,unit-000343
+unit-000344,member-of,unit-000142
+unit-000344,status,active
+unit-000344,prerequisite,unit-000172
+unit-000344,script,"set -u
+states=""INPUT_AGENT_CONNECTION_STATE INPUT_FOUNDATION_FILE_STATE INPUT_WORKFLOW_PERMISSION_STATE INPUT_AMENDMENT_AUTHOR_STATE INPUT_VALIDATION_TRIGGER_STATE INPUT_CHECK_PASS_STATE INPUT_BRANCH_PROTECTION_STATE""
+nl='
+'
+for input in INPUT_REPOSITORY_NAME $states; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+  case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+title=""Owner's answers on actions the agent cannot check""
+mark=""so tell it when this is done.""
+start=""Yes from the owner, ""
+count=0
+for input in $states; do
+  eval ""line=\${$input}""
+  case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
+done
+[ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check.""; exit 0; }
+ask ""$repo"" --jq .owner.login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
+owner=$out
+unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+log=""""; open=""""; page=1
+while [ -z ""$log"" ] && [ $page -le 50 ]; do
+  ask -X GET ""$repo/issues"" -f state=all -f creator=""$owner"" -f sort=created -f direction=asc -f per_page=100 -f page=$page --jq ""\""\\(length) \"" + ([.[] | select(.pull_request == null and .title == \""$title\"") | \""\(.number) \(.state)\""][0] // \""\"")""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || unread
+  found=${out#* }
+  [ -n ""$found"" ] && { log=${found% *}; open=${found#* }; }
+  [ ""${out%% *}"" -lt 100 ] && break
+  page=$((page+1))
+done
+entries=""""
+read_entries() {
+  entries=""""; page=1
+  while [ -n ""$log"" ] && [ $page -le 50 ]; do
+    ask -X GET ""$repo/issues/$log/comments"" -f per_page=100 -f page=$page --jq ""\""\\(length)\"", (.[] | select(.user.login == \""$owner\"" and (.body | startswith(\""$start\""))) | .body)""; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 0 ] || unread
+    entries=""$entries$nl$(printf '%s\n' ""$out"" | sed 1d | tr -d '\r')""
+    [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+    page=$((page+1))
+  done
+}
+read_entries
+uncovered() {
+  missing=0; from=""""
+  for input in $states; do
+    eval ""line=\${$input}""
+    case ""$line"" in ""ACTION: ""*""$mark"") ;; *) continue;; esac
+    printf '%s\n' ""$entries"" | grep -Fxq -- ""${line#ACTION: }"" && continue
+    missing=$((missing+1)); from=""$from, $(printf '%s' ""${input#INPUT_}"" | tr 'A-Z_' 'a-z-')""
+  done
+}
+uncovered
+if [ $missing -eq 0 ]; then echo ""CONFIRMED: the owner answer log holds your yes for each of the $count listed actions your agent cannot check.""; exit 0; fi
+echo ""ACTION: tell your agent when each listed action it cannot check is done; the owner answer log holds no yes for $missing of $count, from ${from#, }.""; exit 1
+"
+unit-000345,unit-of-governance-type,call-activity
+unit-000345,value,Run `confirm-owner-answer`.
+unit-000345,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000345,governed-by,unit-000001
+unit-000345,permission,unit-000049
+unit-000345,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000345,member-of,unit-000142
+unit-000345,runs,unit-000344
+unit-000345,part-of,unit-000162
+unit-000345,predecessor,unit-000184
+unit-000345,predecessor,unit-000185
+unit-000345,predecessor,unit-000186
+unit-000345,predecessor,unit-000188
+unit-000346,unit-of-governance-type,parameter
+unit-000346,value,"A text naming whether the owner's yes was entered in the owner answer log, set by the step that enters it."
+unit-000346,technical-statement,Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when an entry of the `owner-answer-log` covers every `owner-action` the run listed that the agent cannot check.
+unit-000346,governed-by,unit-000001
+unit-000346,permission,unit-000049
+unit-000346,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000346,dependency,unit-000190
+unit-000346,dependency,unit-000341
+unit-000346,member-of,unit-000142
+unit-000346,value-type,text
+unit-000346,cardinality,at-most-one
+unit-000347,unit-of-governance-type,process-step
+unit-000347,value,"Enter the owner's yes in the owner answer log, with each action it covers."
+unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the repository has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-entry-state` states."
+unit-000347,governed-by,unit-000001
+unit-000347,permission,unit-000049
+unit-000347,name-evidence,unit-000072: An imperative verb names the action.
+unit-000347,dependency,unit-000341
+unit-000347,needs,unit-000147
+unit-000347,needs,unit-000156
+unit-000347,needs,unit-000265
+unit-000347,needs,unit-000258
+unit-000347,needs,unit-000259
+unit-000347,needs,unit-000260
+unit-000347,needs,unit-000261
+unit-000347,needs,unit-000262
+unit-000347,needs,unit-000263
+unit-000347,needs,unit-000264
+unit-000347,produces,unit-000346
+unit-000347,member-of,unit-000142
+unit-000347,status,active
+unit-000347,prerequisite,unit-000172
+unit-000347,script,"set -u
+states=""INPUT_AGENT_CONNECTION_STATE INPUT_FOUNDATION_FILE_STATE INPUT_WORKFLOW_PERMISSION_STATE INPUT_AMENDMENT_AUTHOR_STATE INPUT_VALIDATION_TRIGGER_STATE INPUT_CHECK_PASS_STATE INPUT_BRANCH_PROTECTION_STATE""
+nl='
+'
+for input in INPUT_REPOSITORY_NAME INPUT_OWNER_ACTION_ANSWER $states; do
+  eval ""given=\${$input:-}""
+  [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
+  case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
+done
+case ""$INPUT_REPOSITORY_NAME"" in
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*) ;;
+  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+esac
+case ""$INPUT_OWNER_ACTION_ANSWER"" in
+  yes) ;;
+  *) echo ""INVALID: OWNER_ACTION_ANSWER must be yes; this step runs only after the owner's yes.""; exit 2;;
+esac
+repo=""repos/$INPUT_REPOSITORY_NAME""
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+title=""Owner's answers on actions the agent cannot check""
+mark=""so tell it when this is done.""
+start=""Yes from the owner, ""
+count=0
+for input in $states; do
+  eval ""line=\${$input}""
+  case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
+done
+[ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check, so there is nothing to enter.""; exit 0; }
+ask ""$repo"" --jq .owner.login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
+owner=$out
+unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+log=""""; open=""""; page=1
+while [ -z ""$log"" ] && [ $page -le 50 ]; do
+  ask -X GET ""$repo/issues"" -f state=all -f creator=""$owner"" -f sort=created -f direction=asc -f per_page=100 -f page=$page --jq ""\""\\(length) \"" + ([.[] | select(.pull_request == null and .title == \""$title\"") | \""\(.number) \(.state)\""][0] // \""\"")""; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || unread
+  found=${out#* }
+  [ -n ""$found"" ] && { log=${found% *}; open=${found#* }; }
+  [ ""${out%% *}"" -lt 100 ] && break
+  page=$((page+1))
+done
+entries=""""
+read_entries() {
+  entries=""""; page=1
+  while [ -n ""$log"" ] && [ $page -le 50 ]; do
+    ask -X GET ""$repo/issues/$log/comments"" -f per_page=100 -f page=$page --jq ""\""\\(length)\"", (.[] | select(.user.login == \""$owner\"" and (.body | startswith(\""$start\""))) | .body)""; rc=$?
+    [ $rc -eq 5 ] && later
+    [ $rc -eq 0 ] || unread
+    entries=""$entries$nl$(printf '%s\n' ""$out"" | sed 1d | tr -d '\r')""
+    [ ""$(printf '%s\n' ""$out"" | head -n 1)"" -lt 100 ] && break
+    page=$((page+1))
+  done
+}
+read_entries
+uncovered() {
+  missing=0; from=""""; lines=""""
+  for input in $states; do
+    eval ""line=\${$input}""
+    case ""$line"" in ""ACTION: ""*""$mark"") ;; *) continue;; esac
+    printf '%s\n' ""$entries"" | grep -Fxq -- ""${line#ACTION: }"" && continue
+    missing=$((missing+1)); from=""$from, $(printf '%s' ""${input#INPUT_}"" | tr 'A-Z_' 'a-z-')""; lines=""$lines$nl$nl${line#ACTION: }""
+  done
+}
+uncovered
+shut() {
+  [ ""$open"" = closed ] && return 0
+  ask -X PATCH ""$repo/issues/$log"" -f state=closed -f state_reason=not_planned --jq .state; rc=$?
+  [ $rc -eq 5 ] && later
+  ask ""$repo/issues/$log"" --jq .state; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] && [ ""$out"" = closed ] && { open=closed; return 1; }
+  echo ""ACTION: close issue #$log of repository $INPUT_REPOSITORY_NAME, the owner answer log, which your agent could not close.""; exit 1
+}
+if [ $missing -eq 0 ]; then
+  if shut; then echo ""CONFIRMED: the owner answer log already holds your yes for each of the $count listed actions your agent cannot check.""; exit 0; fi
+  echo ""FIXED: closed the owner answer log, issue #$log, which already holds your yes for each of the $count listed actions your agent cannot check.""; exit 0
+fi
+if [ -z ""$log"" ]; then
+  ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner answer log of this repository. Each comment by the account that owns the repository that starts \""$start\"" records a yes the owner gave on actions the agent cannot check. The issue is kept closed. Removing a comment withdraws that yes."" --jq .number; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to open issues in repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+  log=$out; open=open
+fi
+shut
+today=$(date -u +%Y-%m-%d)
+ask -X POST ""$repo/issues/$log/comments"" -f body=""$start$today. The owner says each action below is done. This is the owner's word, not a reading by the agent.$lines"" --jq .id; rc=$?; refusal=$(said)
+[ $rc -eq 5 ] && later
+entered=$missing
+read_entries
+uncovered
+if [ $missing -eq 0 ]; then echo ""FIXED: entered your yes of $today for $entered of the $count listed actions your agent cannot check, in the owner answer log, issue #$log.""; exit 0; fi
+echo ""ACTION: allow your agent to comment on issue #$log of repository $INPUT_REPOSITORY_NAME ($refusal).""; exit 1
+"
+unit-000348,unit-of-governance-type,call-activity
+unit-000348,value,Run `enter-owner-answer`.
+unit-000348,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000348,governed-by,unit-000001
+unit-000348,permission,unit-000049
+unit-000348,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000348,member-of,unit-000142
+unit-000348,runs,unit-000347
+unit-000348,part-of,unit-000162
+unit-000348,predecessor,unit-000189
