@@ -4149,3 +4149,12 @@ unit-000317,permission,unit-000049
 unit-000317,name-evidence,unit-000069: Appropriateness: tech risk is the everyday term for the harm technology can do to the work that relies on it.
 unit-000317,dependency,unit-000316
 unit-000317,dependency,unit-000047
+unit-000318,unit-of-governance-type,governance-process
+unit-000318,value,Confirm a tech estate is set up as its rules require.
+unit-000318,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000318,governed-by,unit-000001
+unit-000318,permission,unit-000049
+unit-000318,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000318,dependency,unit-000315
+unit-000318,member-of,unit-000115
+unit-000318,status,placeholder
