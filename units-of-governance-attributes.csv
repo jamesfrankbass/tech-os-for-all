@@ -4062,3 +4062,22 @@ unit-000305,cardinality,exactly-one
 unit-000305,allowed-value,goal
 unit-000305,allowed-value,grill
 unit-000305,allowed-value,single-response
+unit-000306,unit-of-governance-type,rule
+unit-000306,value,"Each session must have a session type that the person and the agent agreed, which either may propose at the opening or after any response."
+unit-000306,technical-statement,"At the opening of each `session`, the `ai-agent` MUST state the `session-type` the person named or, where none was named, propose one. Either MAY propose another later: the person in any message, the agent in any `response`. A proposed type holds at once and stays agreed unless the other rejects it in their next message; one who rejects MUST propose another. The agent MUST work as the agreed type states, and MUST still do what another rule requires of it."
+unit-000306,governed-by,unit-000001
+unit-000306,permission,unit-000049
+unit-000306,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000306,rationale,"An agent that guesses what a session is for keeps working when one answer was wanted, or stops when the work was wanted."
+unit-000306,rule-execution,unit-000300
+unit-000306,dependency,unit-000050
+unit-000306,dependency,unit-000302
+unit-000306,dependency,unit-000303
+unit-000306,dependency,unit-000305
+unit-000306,member-of,unit-000295
+unit-000306,scope,wherever-adopted
+unit-000306,session-hook,opening
+unit-000306,session-hook,person-message
+unit-000306,session-hook,pre-action
+unit-000306,session-hook,pre-response
+unit-000306,session-hook,closing
