@@ -4107,3 +4107,20 @@ unit-000306,dependency,unit-000050
 unit-000306,dependency,unit-000302
 unit-000306,dependency,unit-000305
 unit-000306,scope,wherever-adopted
+unit-000307,unit-of-governance-type,rule
+unit-000307,value,Each term with a special meaning that a change adds must be defined by a record or the foundation and used only in that meaning.
+unit-000307,technical-statement,"A word or phrase that a change adds to a record, other than in its `script`, in a sense narrower than or different from its everyday one, MUST be the `variable` or a `preferred-term` of a record that is not `retired`, an `allowed-value` whose key definition or `parameter` states its meaning, or a term that FOUNDATION.md or such a record's `technical-statement` defines, and MUST carry that meaning. Plurals, and spaces for hyphens, still match."
+unit-000307,governed-by,unit-000001
+unit-000307,permission,unit-000049
+unit-000307,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000307,rationale,"Terms used undefined, or in a sense other than the defined one, are read differently by people and agents."
+unit-000307,rule-execution,unit-000215
+unit-000307,dependency,unit-000042
+unit-000307,dependency,unit-000017
+unit-000307,dependency,unit-000033
+unit-000307,dependency,unit-000037
+unit-000307,dependency,unit-000045
+unit-000307,dependency,unit-000014
+unit-000307,dependency,unit-000020
+unit-000307,member-of,unit-000112
+unit-000307,scope,wherever-adopted
