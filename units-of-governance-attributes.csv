@@ -4251,3 +4251,14 @@ unit-000325,dependency,unit-000316
 unit-000325,dependency,unit-000027
 unit-000325,dependency,unit-000317
 unit-000325,scope,wherever-adopted
+unit-000326,unit-of-governance-type,definition
+unit-000326,value,The act by which a repository that adopted a catalogue takes a later commit of that catalogue.
+unit-000326,technical-statement,"One merge into the main branch of one commit that replaces the adopted files and records with the catalogue's at a later commit of its main branch, changed only as `adoption` allows, and keeps each record the repository added itself, repointing only its references to retired records. That commit's message is the word Take, the catalogue's full name, the word at, the later commit's full identifier, the words under prefix and the record prefix. The latest such message in the main branch's history, or the adoption's, which starts Adopt in place of Take, names the commit the repository holds."
+unit-000326,governed-by,unit-000001
+unit-000326,permission,unit-000049
+unit-000326,name-evidence,unit-000069: Appropriateness: update is the everyday word for a later version taken in place of an earlier one.
+unit-000326,dependency,unit-000192
+unit-000326,dependency,unit-000205
+unit-000326,dependency,unit-000148
+unit-000326,dependency,unit-000058
+unit-000326,member-of,unit-000142
