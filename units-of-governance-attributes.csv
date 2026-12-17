@@ -2020,12 +2020,13 @@ echo ""$manual Your agent could not do it ($refusal).""; exit 1
 "
 unit-000179,unit-of-governance-type,process-step
 unit-000179,value,"Do each action your agent lists, exactly as written. Tell your agent when all are done."
-unit-000179,technical-statement,"Runs only when at least one state the run produced holds an `owner-action` that no earlier yes `owner-action-answer` covers. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. The agent then runs the process again."
+unit-000179,technical-statement,"Runs only when a state the run produced holds an `owner-action` that no entry of the `owner-answer-log` covers. An action the agent cannot check counts as covered only where `owner-answer-state` is CONFIRMED, or names the states whose actions no entry covers and its state is not among them. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. After the owner's answer the agent MUST run the steps that follow, then the process again."
 unit-000179,governed-by,unit-000001
 unit-000179,permission,unit-000049
 unit-000179,name-evidence,unit-000072: An imperative verb names the action.
 unit-000179,dependency,unit-000160
 unit-000179,dependency,unit-000047
+unit-000179,dependency,unit-000341
 unit-000179,needs,unit-000258
 unit-000179,needs,unit-000259
 unit-000179,needs,unit-000260
@@ -2033,6 +2034,7 @@ unit-000179,needs,unit-000261
 unit-000179,needs,unit-000262
 unit-000179,needs,unit-000263
 unit-000179,needs,unit-000264
+unit-000179,needs,unit-000343
 unit-000179,produces,unit-000265
 unit-000179,member-of,unit-000142
 unit-000179,status,active
