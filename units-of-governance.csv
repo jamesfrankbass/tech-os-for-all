@@ -288,3 +288,4 @@ unit-000300,shape-agent-response
 unit-000301,respond-as-owner-set
 unit-000302,session
 unit-000303,response
+unit-000304,session-hook

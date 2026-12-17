@@ -4028,3 +4028,23 @@ unit-000303,permission,unit-000049
 unit-000303,name-evidence,unit-000069: Appropriateness: response is the everyday term for what an agent writes to a person.
 unit-000303,dependency,unit-000050
 unit-000303,member-of,unit-000295
+unit-000304,unit-of-governance-type,definition
+unit-000304,value,The attribute on a rule or process step naming each moment in a session at which it applies.
+unit-000304,technical-statement,"Key `session-hook`. It MUST be held only by a rule or process-step. opening: when the `session` opens, before the agent acts. person-message: on each message from the person. pre-action: before each action the agent takes, such as running a command or changing a file. pre-response: before each `response` is sent. closing: when the `session` closes."
+unit-000304,governed-by,unit-000001
+unit-000304,permission,unit-000049
+unit-000304,name-evidence,unit-000069: Appropriateness: hook is the everyday software term for a point in a run where added actions attach.
+unit-000304,dependency,unit-000004
+unit-000304,dependency,unit-000010
+unit-000304,dependency,unit-000011
+unit-000304,dependency,unit-000302
+unit-000304,dependency,unit-000303
+unit-000304,member-of,unit-000108
+unit-000304,member-of,unit-000295
+unit-000304,value-type,enum
+unit-000304,cardinality,any
+unit-000304,allowed-value,opening
+unit-000304,allowed-value,person-message
+unit-000304,allowed-value,pre-action
+unit-000304,allowed-value,pre-response
+unit-000304,allowed-value,closing
