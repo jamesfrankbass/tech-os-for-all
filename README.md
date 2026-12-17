@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `triage-request` and `close-request` are the working processes. The other processes are **placeholders**, and their steps are added in later releases.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request` and `close-request` are the working processes. The other processes are **placeholders**, and their steps are added in later releases.
 
 ## Confirm your repository is set up
 
@@ -37,9 +37,11 @@ Your agent does everything else. Ask it to "run `confirm-repository-setup`" when
 
 To start a new repository, ask your agent to "run `adopt-catalogue`". You confirm a few suggested values and approve adopting this catalogue, in one reply. Your agent creates the repository and copies the catalogue in under your own record prefix, after showing that the copy is exact. It then runs the checks above. Some of them can only finish once the new repository's first check has run, so your agent runs them again.
 
+To bring a repository that adopted this catalogue up to date, ask your agent to "run `take-catalogue-update`". Your agent tells you what the later copy adds, changes and retires. You confirm a few suggested values and approve the update, in one reply. Your agent then shows that your copy is untouched, takes the later copy and runs the checks above again. Your own records are kept. Only a reference to a record the catalogue retired is pointed at its replacement, and you see each one before you approve. Your own records are numbered from 500001, so they never clash with the catalogue's. A repository whose own records have lower numbers adopts the catalogue afresh instead of taking an update.
+
 **One thing to know.** Your agent works through your account, so the repository host cannot tell the two of you apart. The protection guards against mistakes. What keeps decisions with you is that your agent follows these rules and leaves a record of every change.
 
-The process covers a repository owned by your own account, not one owned by an organisation. Its records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
+Each of these processes covers a repository owned by your own account, not one owned by an organisation. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
 
 ## Changing this repository
 
