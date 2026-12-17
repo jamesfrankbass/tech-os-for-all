@@ -4084,3 +4084,12 @@ unit-000312,permission,unit-000049
 unit-000312,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000312,dependency,unit-000302
 unit-000312,dependency,unit-000305
+unit-000313,unit-of-governance-type,governance-process
+unit-000313,value,Conduct each session.
+unit-000313,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000313,governed-by,unit-000001
+unit-000313,permission,unit-000049
+unit-000313,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
+unit-000313,dependency,unit-000302
+unit-000313,member-of,unit-000115
+unit-000313,status,placeholder
