@@ -4700,3 +4700,13 @@ unit-000337,part-of,unit-000333
 unit-000337,predecessor,unit-000334
 unit-000337,predecessor,unit-000335
 unit-000337,predecessor,unit-000336
+unit-000338,unit-of-governance-type,call-activity
+unit-000338,value,Run `confirm-repository-setup`.
+unit-000338,technical-statement,Call activity in `take-catalogue-update`.
+unit-000338,governed-by,unit-000001
+unit-000338,permission,unit-000049
+unit-000338,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000338,member-of,unit-000142
+unit-000338,runs,unit-000162
+unit-000338,part-of,unit-000333
+unit-000338,predecessor,unit-000337
