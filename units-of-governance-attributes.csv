@@ -4865,3 +4865,16 @@ uncovered
 if [ $missing -eq 0 ]; then echo ""CONFIRMED: the owner answer log holds your yes for each of the $count listed actions your agent cannot check.""; exit 0; fi
 echo ""ACTION: tell your agent when each listed action it cannot check is done; the owner answer log holds no yes for $missing of $count, from ${from#, }.""; exit 1
 "
+unit-000345,unit-of-governance-type,call-activity
+unit-000345,value,Run `confirm-owner-answer`.
+unit-000345,technical-statement,Call activity in `confirm-repository-setup`.
+unit-000345,governed-by,unit-000001
+unit-000345,permission,unit-000049
+unit-000345,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000345,member-of,unit-000142
+unit-000345,runs,unit-000344
+unit-000345,part-of,unit-000162
+unit-000345,predecessor,unit-000184
+unit-000345,predecessor,unit-000185
+unit-000345,predecessor,unit-000186
+unit-000345,predecessor,unit-000188
