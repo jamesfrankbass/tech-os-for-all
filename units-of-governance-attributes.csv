@@ -4141,3 +4141,11 @@ unit-000316,permission,unit-000049
 unit-000316,name-evidence,unit-000069: Appropriateness: asset is the established term for one item of an estate.
 unit-000316,dependency,unit-000315
 unit-000316,dependency,unit-000050
+unit-000317,unit-of-governance-type,definition
+unit-000317,value,"The chance that an estate asset fails, is lost, leaks, costs more than needed or planned, or cannot be left."
+unit-000317,technical-statement,"It has five kinds. Outage: the `estate-asset` does not work when it is needed. Loss: its data, or every way into it, is gone and cannot be restored. Leak: someone its `owner` did not allow reads or uses it. Cost: it costs its owner more than the owner needs or agreed to pay, as when its fee rises or it is paid for unused or twice. Lock-in: it cannot be replaced without loss of data or of work done with it."
+unit-000317,governed-by,unit-000001
+unit-000317,permission,unit-000049
+unit-000317,name-evidence,unit-000069: Appropriateness: tech risk is the everyday term for the harm technology can do to the work that relies on it.
+unit-000317,dependency,unit-000316
+unit-000317,dependency,unit-000047
