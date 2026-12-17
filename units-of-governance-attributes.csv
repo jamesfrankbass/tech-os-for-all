@@ -4723,3 +4723,18 @@ unit-000339,dependency,unit-000205
 unit-000339,dependency,unit-000326
 unit-000339,member-of,unit-000142
 unit-000339,scope,wherever-adopted
+unit-000340,unit-of-governance-type,rule
+unit-000340,value,Each catalogue update must pass the validator and have one approval from the owner for the whole update.
+unit-000340,technical-statement,"A `catalogue-update` MUST pass `python3 -I validate.py` with the repository's flags, against the main branch. Where step `confirm-catalogue-update` has shown what its technical statement requires, the update MUST have one approve decision on the update as a whole, repointed references included, given as `catalogue-update-approval`; it needs no review by an assessing agent, and the rules that rule `founding-merge-exemptions` names MUST NOT apply to it. A repository that does not yet hold this rule takes an update under it only where that approval says so, as an exception to rule `effective-next-round` that the update's issue records."
+unit-000340,governed-by,unit-000001
+unit-000340,permission,unit-000049
+unit-000340,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000340,rationale,"Each change in a catalogue update was assessed and decided in the catalogue before it merged. Repeating that work in every adopting repository would add cost and delay corrections without finding more. A repointed reference follows a replacement the catalogue assessed, and the owner sees each one before approving."
+unit-000340,rule-execution,unit-000333
+unit-000340,dependency,unit-000326
+unit-000340,dependency,unit-000091
+unit-000340,dependency,unit-000332
+unit-000340,dependency,unit-000328
+unit-000340,dependency,unit-000089
+unit-000340,member-of,unit-000111
+unit-000340,scope,wherever-adopted
