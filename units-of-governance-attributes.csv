@@ -4312,3 +4312,17 @@ unit-000330,dependency,unit-000190
 unit-000330,contains,unit-000329
 unit-000330,contains,unit-000266
 unit-000330,member-of,unit-000142
+unit-000331,unit-of-governance-type,process-step
+unit-000331,value,"Say in one reply whether you approve taking the later catalogue commit unchanged, so its rules bind your repository."
+unit-000331,technical-statement,"For the repository its suggested `repository-name` names, the agent MUST show the catalogue and the commit held, read from the main branch's history, with its suggested `catalogue-commit`. It MUST say how many records the update adds, changes and retires, that each added or changed rule of scope wherever-adopted will bind the repository, and each of the repository's own references the update repoints, with its new target. Where the repository does not yet hold rule `catalogue-update-checks`, it MUST say that approving takes this update under that rule. Where the owner corrects `repository-name`, the agent asks again. The owner's answer sets `catalogue-update-approval`."
+unit-000331,governed-by,unit-000001
+unit-000331,permission,unit-000049
+unit-000331,name-evidence,unit-000072: An imperative verb names the action.
+unit-000331,dependency,unit-000326
+unit-000331,dependency,unit-000156
+unit-000331,produces,unit-000196
+unit-000331,produces,unit-000328
+unit-000331,member-of,unit-000142
+unit-000331,status,active
+unit-000331,performer,person
+unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
