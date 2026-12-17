@@ -4200,3 +4200,16 @@ unit-000321,dependency,unit-000316
 unit-000321,dependency,unit-000047
 unit-000321,dependency,unit-000317
 unit-000321,scope,wherever-adopted
+unit-000322,unit-of-governance-type,rule
+unit-000322,value,Each estate asset other than an AI agent must be usable by every AI agent its owner grants access to.
+unit-000322,technical-statement,"Each `estate-asset` that is not itself an `ai-agent` MUST be usable by any `ai-agent` its `owner` grants access to, whichever provider supplies that agent. An estate asset that only one provider's `ai-agent` can use does not meet this rule."
+unit-000322,governed-by,unit-000001
+unit-000322,permission,unit-000049
+unit-000322,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000322,rationale,"Work that only one provider's AI agent can use stops when that agent is withdrawn or changed (outage), and keeps its owner with that provider (lock-in)."
+unit-000322,rule-execution,unit-000318
+unit-000322,dependency,unit-000316
+unit-000322,dependency,unit-000050
+unit-000322,dependency,unit-000047
+unit-000322,dependency,unit-000317
+unit-000322,scope,wherever-adopted
