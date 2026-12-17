@@ -4124,3 +4124,130 @@ unit-000307,dependency,unit-000014
 unit-000307,dependency,unit-000020
 unit-000307,member-of,unit-000112
 unit-000307,scope,wherever-adopted
+unit-000315,unit-of-governance-type,definition
+unit-000315,value,"The set of services, data stores, tools and AI agents that an owner relies on to work."
+unit-000315,technical-statement,"A service, data store, tool or `ai-agent` is part of it when the `owner` relies on it to work. One owner has one tech estate across every `repository` that owner holds, unless the owner keeps bodies of work apart, such as personal and business work; each then has its own."
+unit-000315,governed-by,unit-000001
+unit-000315,permission,unit-000049
+unit-000315,name-evidence,unit-000069: Appropriateness: tech estate is the everyday term for all the technology one party runs; tech is an everyday word in its own right.
+unit-000315,dependency,unit-000047
+unit-000315,dependency,unit-000050
+unit-000315,dependency,unit-000145
+unit-000316,unit-of-governance-type,definition
+unit-000316,value,"An item of a tech estate that can be held, replaced or closed on its own."
+unit-000316,technical-statement,"One service, data store, tool or `ai-agent` of a `tech-estate`. Two items that can be replaced separately are two estate assets."
+unit-000316,governed-by,unit-000001
+unit-000316,permission,unit-000049
+unit-000316,name-evidence,unit-000069: Appropriateness: asset is the established term for one item of an estate.
+unit-000316,dependency,unit-000315
+unit-000316,dependency,unit-000050
+unit-000317,unit-of-governance-type,definition
+unit-000317,value,"The chance that an estate asset fails, is lost, leaks, costs more than needed or planned, or cannot be left."
+unit-000317,technical-statement,"It has five kinds. Outage: the `estate-asset` does not work when it is needed. Loss: its data, or every way into it, is gone and cannot be restored. Leak: someone its `owner` did not allow reads or uses it. Cost: it costs its owner more than the owner needs or agreed to pay, as when its fee rises or it is paid for unused or twice. Lock-in: it cannot be replaced without loss of data or of work done with it."
+unit-000317,governed-by,unit-000001
+unit-000317,permission,unit-000049
+unit-000317,name-evidence,unit-000069: Appropriateness: tech risk is the everyday term for the harm technology can do to the work that relies on it.
+unit-000317,dependency,unit-000316
+unit-000317,dependency,unit-000047
+unit-000318,unit-of-governance-type,governance-process
+unit-000318,value,Confirm a tech estate is set up as its rules require.
+unit-000318,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000318,governed-by,unit-000001
+unit-000318,permission,unit-000049
+unit-000318,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000318,dependency,unit-000315
+unit-000318,member-of,unit-000115
+unit-000318,status,placeholder
+unit-000319,unit-of-governance-type,rule
+unit-000319,value,Each estate asset must be held in an account that its owner controls and can recover.
+unit-000319,technical-statement,"The account that holds an `estate-asset` MUST be one in which the `owner` of its `tech-estate` holds the highest level of access the provider gives a customer, and in which no other person or `ai-agent` holds access the owner did not grant. The owner MUST hold a second way into that account that does not depend on the first."
+unit-000319,governed-by,unit-000001
+unit-000319,permission,unit-000049
+unit-000319,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000319,rationale,"An estate asset in an account that a provider, a past helper or one lost password controls is gone when they are (loss), or stays open to them after they should have left (leak)."
+unit-000319,rule-execution,unit-000318
+unit-000319,dependency,unit-000316
+unit-000319,dependency,unit-000315
+unit-000319,dependency,unit-000047
+unit-000319,dependency,unit-000050
+unit-000319,dependency,unit-000317
+unit-000319,scope,wherever-adopted
+unit-000320,unit-of-governance-type,rule
+unit-000320,value,"Each estate asset must be declared with its location, its purpose and its owning account."
+unit-000320,technical-statement,"Each `estate-asset` MUST have exactly one `record`, in one `dataset` that its `owner` keeps for the whole `tech-estate`, stating where the asset is held, what it is used for and which account holds it. That dataset MAY be in any `repository` of that owner."
+unit-000320,governed-by,unit-000001
+unit-000320,permission,unit-000049
+unit-000320,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000320,rationale,"An estate asset nobody wrote down is paid for after it is forgotten (cost), cannot be found when it fails (outage), and is lost when the person who set it up moves on (loss)."
+unit-000320,rule-execution,unit-000318
+unit-000320,dependency,unit-000316
+unit-000320,dependency,unit-000315
+unit-000320,dependency,unit-000047
+unit-000320,dependency,unit-000002
+unit-000320,dependency,unit-000005
+unit-000320,dependency,unit-000145
+unit-000320,dependency,unit-000317
+unit-000320,scope,wherever-adopted
+unit-000321,unit-of-governance-type,rule
+unit-000321,value,Each estate asset must be replaceable at another provider without loss of the owner's data.
+unit-000321,technical-statement,"For each `estate-asset`, its `owner` MUST be able to take out all data the owner put into it or made with it, in a format that another provider's software reads."
+unit-000321,governed-by,unit-000001
+unit-000321,permission,unit-000049
+unit-000321,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000321,rationale,"An estate asset that holds data in a form only its provider reads cannot be left (lock-in), so its owner must accept every price rise (cost) and loses the data if the provider closes (loss)."
+unit-000321,rule-execution,unit-000318
+unit-000321,dependency,unit-000316
+unit-000321,dependency,unit-000047
+unit-000321,dependency,unit-000317
+unit-000321,scope,wherever-adopted
+unit-000322,unit-of-governance-type,rule
+unit-000322,value,Each estate asset other than an AI agent must be usable by every AI agent its owner grants access to.
+unit-000322,technical-statement,"Each `estate-asset` that is not itself an `ai-agent` MUST be usable by any `ai-agent` its `owner` grants access to, whichever provider supplies that agent. An estate asset that only one provider's `ai-agent` can use does not meet this rule."
+unit-000322,governed-by,unit-000001
+unit-000322,permission,unit-000049
+unit-000322,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000322,rationale,"Work that only one provider's AI agent can use stops when that agent is withdrawn or changed (outage), and keeps its owner with that provider (lock-in)."
+unit-000322,rule-execution,unit-000318
+unit-000322,dependency,unit-000316
+unit-000322,dependency,unit-000050
+unit-000322,dependency,unit-000047
+unit-000322,dependency,unit-000317
+unit-000322,scope,wherever-adopted
+unit-000323,unit-of-governance-type,rule
+unit-000323,value,Each purpose must be served by no more than one estate asset.
+unit-000323,technical-statement,"Within one `tech-estate`, a purpose MUST NOT be served by more than one `estate-asset`. Two estate assets serve the same purpose when either could be closed and the other would do its work unchanged. An estate asset kept only to restore or stand in for another serves a different purpose from it."
+unit-000323,governed-by,unit-000001
+unit-000323,permission,unit-000049
+unit-000323,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000323,rationale,Two estate assets for one purpose are paid for twice (cost) and give two places to break in (leak).
+unit-000323,rule-execution,unit-000318
+unit-000323,dependency,unit-000315
+unit-000323,dependency,unit-000316
+unit-000323,dependency,unit-000317
+unit-000323,scope,wherever-adopted
+unit-000324,unit-of-governance-type,rule
+unit-000324,value,Each choice of estate asset must state the tech risk it reduces and the tech risk it adds.
+unit-000324,technical-statement,"Whoever proposes adding, keeping, replacing or closing an `estate-asset`, a person or an `ai-agent`, MUST name each kind of `tech-risk` the choice reduces and each kind it adds, before its `owner` decides."
+unit-000324,governed-by,unit-000001
+unit-000324,permission,unit-000049
+unit-000324,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000324,rationale,"A choice justified by habit or by a provider's claims hides the outage, loss, leak, cost or lock-in it brings until the harm has happened."
+unit-000324,rule-execution,unit-000318
+unit-000324,dependency,unit-000316
+unit-000324,dependency,unit-000317
+unit-000324,dependency,unit-000050
+unit-000324,dependency,unit-000047
+unit-000324,scope,wherever-adopted
+unit-000325,unit-of-governance-type,rule
+unit-000325,value,Each added or edited rule that requires or limits an estate asset must give as its reason the tech risk it reduces.
+unit-000325,technical-statement,"Each `rule` that a change adds or edits, and that requires or limits an `estate-asset`, MUST name in its `rationale` each kind of `tech-risk` it reduces."
+unit-000325,governed-by,unit-000001
+unit-000325,permission,unit-000049
+unit-000325,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000325,rationale,"A rule whose reason names no tech risk cannot be weighed, so the outage, loss, leak, cost or lock-in it was meant to prevent goes unchecked."
+unit-000325,rule-execution,unit-000215
+unit-000325,dependency,unit-000010
+unit-000325,dependency,unit-000316
+unit-000325,dependency,unit-000027
+unit-000325,dependency,unit-000317
+unit-000325,scope,wherever-adopted
