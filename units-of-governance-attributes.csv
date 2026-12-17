@@ -4188,3 +4188,15 @@ unit-000320,dependency,unit-000005
 unit-000320,dependency,unit-000145
 unit-000320,dependency,unit-000317
 unit-000320,scope,wherever-adopted
+unit-000321,unit-of-governance-type,rule
+unit-000321,value,Each estate asset must be replaceable at another provider without loss of the owner's data.
+unit-000321,technical-statement,"For each `estate-asset`, its `owner` MUST be able to take out all data the owner put into it or made with it, in a format that another provider's software reads."
+unit-000321,governed-by,unit-000001
+unit-000321,permission,unit-000049
+unit-000321,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000321,rationale,"An estate asset that holds data in a form only its provider reads cannot be left (lock-in), so its owner must accept every price rise (cost) and loses the data if the provider closes (loss)."
+unit-000321,rule-execution,unit-000318
+unit-000321,dependency,unit-000316
+unit-000321,dependency,unit-000047
+unit-000321,dependency,unit-000317
+unit-000321,scope,wherever-adopted
