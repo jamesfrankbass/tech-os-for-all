@@ -736,7 +736,7 @@ unit-000079,name-evidence,"unit-000079: Named by the source's own identifier, CC
 unit-000079,member-of,unit-000114
 unit-000080,unit-of-governance-type,rule
 unit-000080,value,Each record ID must be reserved on the record's sub-issue when drafting starts.
-unit-000080,technical-statement,"When drafting starts, and before its first commit, each record MUST take the next number unused on main and on every open sub-issue, recorded on its sub-issue. IDs then follow FOUNDATION.md section 3."
+unit-000080,technical-statement,"When drafting starts, and before its first commit, each record MUST take the next number unused on main and on every open sub-issue, among the numbers rule `number-own-record-apart` allows its repository, recorded on its sub-issue. IDs then follow FOUNDATION.md section 3."
 unit-000080,governed-by,unit-000001
 unit-000080,permission,unit-000049
 unit-000080,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -744,6 +744,7 @@ unit-000080,rationale,Allocating IDs only at merge renumbers later drafts and in
 unit-000080,rule-execution,unit-000116
 unit-000080,dependency,unit-000003
 unit-000080,dependency,unit-000055
+unit-000080,dependency,unit-000327
 unit-000080,member-of,unit-000109
 unit-000080,scope,wherever-adopted
 unit-000081,unit-of-governance-type,rule
