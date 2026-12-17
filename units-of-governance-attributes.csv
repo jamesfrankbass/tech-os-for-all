@@ -4020,3 +4020,11 @@ unit-000302,permission,unit-000049
 unit-000302,name-evidence,unit-000069: Appropriateness: session is the everyday term for one sitting of work with an agent.
 unit-000302,dependency,unit-000050
 unit-000302,member-of,unit-000295
+unit-000303,unit-of-governance-type,definition
+unit-000303,value,A message an AI agent writes to a person.
+unit-000303,technical-statement,"Any message an `ai-agent` writes to a person, wherever it is sent."
+unit-000303,governed-by,unit-000001
+unit-000303,permission,unit-000049
+unit-000303,name-evidence,unit-000069: Appropriateness: response is the everyday term for what an agent writes to a person.
+unit-000303,dependency,unit-000050
+unit-000303,member-of,unit-000295
