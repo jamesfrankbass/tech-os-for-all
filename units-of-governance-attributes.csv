@@ -4661,3 +4661,12 @@ unit-000333,output,unit-000330
 unit-000333,member-of,unit-000142
 unit-000333,member-of,unit-000115
 unit-000333,status,placeholder
+unit-000334,unit-of-governance-type,call-activity
+unit-000334,value,Run `connect-agent-account`.
+unit-000334,technical-statement,Call activity in `take-catalogue-update`.
+unit-000334,governed-by,unit-000001
+unit-000334,permission,unit-000049
+unit-000334,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000334,member-of,unit-000142
+unit-000334,runs,unit-000170
+unit-000334,part-of,unit-000333
