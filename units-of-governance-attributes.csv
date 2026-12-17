@@ -2136,10 +2136,7 @@ unit-000189,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000189,member-of,unit-000142
 unit-000189,runs,unit-000179
 unit-000189,part-of,unit-000162
-unit-000189,predecessor,unit-000184
-unit-000189,predecessor,unit-000185
-unit-000189,predecessor,unit-000186
-unit-000189,predecessor,unit-000188
+unit-000189,predecessor,unit-000345
 unit-000190,unit-of-governance-type,rule
 unit-000190,value,"Each script must report its result in one line that starts with CONFIRMED, FIXED, WAITING, ACTION or INVALID."
 unit-000190,technical-statement,"A `script` MUST print exactly one line. CONFIRMED means the state was already as required; FIXED means this run corrected it; WAITING means a later event settles it and the owner has nothing to do; ACTION means only the owner can settle it, and the line says how; INVALID means an input is unusable. The script MUST exit 0 for CONFIRMED and FIXED, 1 for ACTION, 2 for INVALID and 3 for WAITING, and MUST refuse an unusable input before any call. A result other than CONFIRMED or FIXED leaves unrun only the steps that name the step in `prerequisite`."
