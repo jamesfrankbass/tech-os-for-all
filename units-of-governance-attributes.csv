@@ -5051,3 +5051,15 @@ unit-000350,dependency,unit-000047
 unit-000350,member-of,unit-000108
 unit-000350,value-type,text
 unit-000350,cardinality,at-most-one
+unit-000351,unit-of-governance-type,definition
+unit-000351,value,The attribute on an estate asset's record naming the party that supplies the asset.
+unit-000351,technical-statement,"Key `provider`. Value: the name of the person or organisation that supplies the `estate-asset` to its `owner`, written as that party writes it."
+unit-000351,governed-by,unit-000001
+unit-000351,permission,unit-000049
+unit-000351,name-evidence,unit-000069: Appropriateness: provider is the everyday word for the party that supplies a service.
+unit-000351,dependency,unit-000004
+unit-000351,dependency,unit-000316
+unit-000351,dependency,unit-000047
+unit-000351,member-of,unit-000108
+unit-000351,value-type,text
+unit-000351,cardinality,at-most-one
