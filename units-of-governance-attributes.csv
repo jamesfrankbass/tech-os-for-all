@@ -5189,7 +5189,7 @@ unit-000359,dependency,unit-000031
 unit-000359,dependency,unit-000327
 unit-000360,unit-of-governance-type,parameter
 unit-000360,value,"A text naming each estate asset found, with the details known of it, set by the step that drafts it."
-unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line holds the asset's `variable`, each key that `estate-register` names with the value held or suggested, and each of those keys still without a value."
+unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line holds the asset's `variable`, each key that `estate-register` names with the value held or suggested, and each of those keys still without a value. Lines come in two groups. First, each new asset for which the agent can give every value its record needs to declare it, as `estate-register` defines. Then every other line."
 unit-000360,governed-by,unit-000001
 unit-000360,permission,unit-000049
 unit-000360,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -5246,7 +5246,7 @@ unit-000364,contains,unit-000362
 unit-000364,contains,unit-000363
 unit-000369,unit-of-governance-type,governance-process
 unit-000369,value,Confirm the estate register declares each asset its owner holds.
-unit-000369,technical-statement,"Placeholder until it has been run in an adopting repository; its steps are complete. Covers the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. The agent connection MUST allow reading and writing that repository's files, opening issues, and opening and merging pull requests, and the first message MUST say so. The process MAY be run at any time; a starting question is not repeated while its answer stands."
+unit-000369,technical-statement,"Covers the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. The agent connection MUST allow reading and writing that repository's files, opening issues, and opening and merging pull requests, and the first message MUST say so. The process MAY be run at any time; a starting question is not repeated while its answer stands."
 unit-000369,governed-by,unit-000001
 unit-000369,permission,unit-000049
 unit-000369,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -5254,7 +5254,7 @@ unit-000369,dependency,unit-000359
 unit-000369,dependency,unit-000315
 unit-000369,output,unit-000364
 unit-000369,member-of,unit-000115
-unit-000369,status,placeholder
+unit-000369,status,active
 unit-000375,unit-of-governance-type,rule
 unit-000375,value,Each estate register must be kept only in a private repository.
 unit-000375,technical-statement,"The `estate-register` MUST be held only in a `repository` whose `repository-visibility` is private. A `script` that reads or writes the register MUST give an ACTION result, and write nothing, where the repository is not private. A copy of the register, or of a value from it, MUST NOT be placed where anyone its `owner` has not chosen to show it to may read it."
@@ -5299,8 +5299,8 @@ unit-000365,produces,unit-000360
 unit-000365,status,active
 unit-000365,performer,agent
 unit-000366,unit-of-governance-type,process-step
-unit-000366,value,Confirm or correct each line of the checklist in one reply. Add each asset it misses. Leave blank each detail you do not know.
-unit-000366,technical-statement,"The agent MUST show `asset-checklist`, and MUST say that the reply is the one approval rule `estate-register-checks` requires for writing every line it confirms to the `estate-register`. The owner's reply sets one `asset-entry` for each asset it confirms, corrects or adds, and none for any other. The agent MUST give each value in the owner's words, changing only what the form of `asset-entry` forbids. It MUST NOT ask again for a detail the reply leaves without a value; `register-gap-listing` names it."
+unit-000366,value,"Confirm the first group of the checklist with one word, or correct any line in one reply. Add each asset it misses. Leave blank each detail you do not know."
+unit-000366,technical-statement,"The agent MUST show `asset-checklist`, and MUST say that the reply is the one approval rule `estate-register-checks` requires for writing each confirmed line to the `estate-register`, and that confirming the first group alone completes this step. The owner's reply sets one `asset-entry` for each asset it confirms, corrects or adds, and none for any other. The agent MUST give each value in the owner's words, changing only what the form of `asset-entry` forbids. It MUST NOT ask again for a detail the reply leaves without a value; `register-gap-listing` names it. It MUST then name once each line left unconfirmed."
 unit-000366,governed-by,unit-000001
 unit-000366,permission,unit-000049
 unit-000366,name-evidence,unit-000072: An imperative verb names the action.
