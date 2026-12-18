@@ -5112,3 +5112,15 @@ unit-000355,dependency,unit-000351
 unit-000355,member-of,unit-000108
 unit-000355,value-type,text
 unit-000355,cardinality,at-most-one
+unit-000356,unit-of-governance-type,definition
+unit-000356,value,The attribute on an estate asset's record stating what the asset costs its owner each month.
+unit-000356,technical-statement,"Key `monthly-fee`. Value: a number with at most two decimal places, a space, and the three-letter code of the currency charged, such as 0 USD for an asset that costs nothing. A fee charged once a year is divided by twelve and rounded to two decimal places."
+unit-000356,governed-by,unit-000001
+unit-000356,permission,unit-000049
+unit-000356,name-evidence,unit-000069: Transparency: names the amount by what it is and how often it falls due.
+unit-000356,dependency,unit-000004
+unit-000356,dependency,unit-000316
+unit-000356,dependency,unit-000047
+unit-000356,member-of,unit-000108
+unit-000356,value-type,text
+unit-000356,cardinality,at-most-one
