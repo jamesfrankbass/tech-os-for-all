@@ -5688,3 +5688,12 @@ unit-000372,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000372,runs,unit-000366
 unit-000372,part-of,unit-000369
 unit-000372,predecessor,unit-000371
+unit-000373,unit-of-governance-type,call-activity
+unit-000373,value,Run `record-estate-asset`.
+unit-000373,technical-statement,Call activity in `confirm-estate-register`.
+unit-000373,governed-by,unit-000001
+unit-000373,permission,unit-000049
+unit-000373,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000373,runs,unit-000367
+unit-000373,part-of,unit-000369
+unit-000373,predecessor,unit-000372
