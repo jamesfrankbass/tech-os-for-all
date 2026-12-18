@@ -5254,3 +5254,19 @@ unit-000369,dependency,unit-000315
 unit-000369,output,unit-000364
 unit-000369,member-of,unit-000115
 unit-000369,status,placeholder
+unit-000375,unit-of-governance-type,rule
+unit-000375,value,Each estate register must be kept only in a private repository.
+unit-000375,technical-statement,"The `estate-register` MUST be held only in a `repository` whose `repository-visibility` is private. A `script` that reads or writes the register MUST give an ACTION result, and write nothing, where the repository is not private. A copy of the register, or of a value from it, MUST NOT be placed where anyone its `owner` has not chosen to show it to may read it."
+unit-000375,governed-by,unit-000001
+unit-000375,permission,unit-000049
+unit-000375,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000375,rationale,"An estate register lists every estate asset, the account that holds it and who can get in. Whoever reads it learns what to attack and whom to pose as (leak)."
+unit-000375,rule-execution,unit-000369
+unit-000375,dependency,unit-000359
+unit-000375,dependency,unit-000145
+unit-000375,dependency,unit-000194
+unit-000375,dependency,unit-000047
+unit-000375,dependency,unit-000042
+unit-000375,dependency,unit-000190
+unit-000375,dependency,unit-000317
+unit-000375,scope,wherever-adopted
