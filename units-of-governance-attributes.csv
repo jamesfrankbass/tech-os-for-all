@@ -5023,3 +5023,19 @@ unit-000348,member-of,unit-000142
 unit-000348,runs,unit-000347
 unit-000348,part-of,unit-000162
 unit-000348,predecessor,unit-000189
+unit-000349,unit-of-governance-type,definition
+unit-000349,value,The attribute on an estate asset's record naming which kind of item the asset is.
+unit-000349,technical-statement,Key `asset-kind`. Value: the first of these that fits. ai-agent: the `estate-asset` is an `ai-agent`. data-store: its main use is to hold its owner's data or files. tool: it is software running on a machine its owner holds. service: a provider runs it for its owner.
+unit-000349,governed-by,unit-000001
+unit-000349,permission,unit-000049
+unit-000349,name-evidence,"unit-000069: Appropriateness: kind is the everyday word for a class of item, and asset states what is classed."
+unit-000349,dependency,unit-000004
+unit-000349,dependency,unit-000316
+unit-000349,dependency,unit-000050
+unit-000349,member-of,unit-000108
+unit-000349,value-type,enum
+unit-000349,cardinality,at-most-one
+unit-000349,allowed-value,ai-agent
+unit-000349,allowed-value,data-store
+unit-000349,allowed-value,tool
+unit-000349,allowed-value,service
