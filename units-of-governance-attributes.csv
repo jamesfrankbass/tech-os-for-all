@@ -5574,3 +5574,76 @@ for path in $tables; do
 done
 tidy
 echo ""FIXED: the estate register of $name now holds each asset as given: $added added, $changed changed and $same already as given, of $total records in all ($result).$(gone)"""
+unit-000368,unit-of-governance-type,process-step
+unit-000368,value,List each detail the estate register still lacks.
+unit-000368,technical-statement,Reads the `estate-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `register-gap-listing` states. It runs whether or not `record-estate-asset` had cause to run.
+unit-000368,governed-by,unit-000001
+unit-000368,permission,unit-000049
+unit-000368,name-evidence,unit-000072: An imperative verb names the action.
+unit-000368,dependency,unit-000359
+unit-000368,dependency,unit-000148
+unit-000368,dependency,unit-000367
+unit-000368,needs,unit-000147
+unit-000368,produces,unit-000363
+unit-000368,status,active
+unit-000368,prerequisite,unit-000170
+unit-000368,script,"set -uf
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else ([.tree[] | select(.type == ""blob"" and (.path == ""estate-register.csv"" or .path == ""estate-register-attributes.csv"")) | ""\(.path) \(.sha)""] | join(""\n"")) end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+[ -n ""$listed"" ] || { echo ""CONFIRMED: the main branch of $name holds no estate register, so no detail is missing from one.""; exit 0; }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move the estate register to a private repository; rule keep-register-private allows no other place.""
+[ ""$(printf '%s\n' ""$listed"" | wc -l | tr -d ' ')"" = ""2"" ] || stop ""ask your agent to restore the missing table of the estate register of $name; the main branch holds only one of its two tables.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+while read -r path sha; do
+  ask ""$repo/git/blobs/$sha"" --jq .content
+  need $? ""allow your agent to read the file $path""
+  printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+done <<LIST
+$listed
+LIST
+program='import csv, io, sys
+NEEDED = [""asset-kind"", ""purpose"", ""location"", ""owning-account""]
+OTHER = [""provider"", ""access-holder"", ""plan"", ""monthly-fee"", ""renewal-date"", ""recovery-route"", ""exit-route""]
+NONE = [""plan"", ""renewal-date"", ""recovery-route""]
+def table(path):
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+records, rows = table(sys.argv[1] + ""/estate-register.csv""), table(sys.argv[1] + ""/estate-register-attributes.csv"")
+held = {}
+for number, key, text in rows: held.setdefault(number, {})[key] = text
+def lacking(keys):
+    found = []
+    for number, name in records:
+        mine = held.get(number, {})
+        if mine.get(""status"") == ""retired"": continue
+        missing = [key for key in keys if key not in mine or (mine[key].strip().lower() == ""none"" and key not in NONE)]
+        if missing: found.append(""%s (%s)"" % (name, "", "".join(missing)))
+    return ""; "".join(found)
+live = len([1 for number, name in records if held.get(number, {}).get(""status"") != ""retired""])
+print(""%d|%s|%s"" % (live, lacking(NEEDED) or ""none"", lacking(OTHER) or ""none""))'
+found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the estate register of $name; its tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+old=$IFS; IFS='|'; set -- $found; IFS=$old
+live=$1; needed=$2; other=$3
+rest="" Each also holds every other detail.""
+[ ""$other"" = ""none"" ] || rest="" Still without a value: $other.""
+if [ ""$needed"" != ""none"" ]; then
+  [ ""$other"" = ""none"" ] && rest=""""
+  stop ""give your agent the details without which these assets are not declared: $needed.$rest""
+fi
+echo ""CONFIRMED: each of the $live assets in the estate register of $name is declared.$rest"""
