@@ -5099,3 +5099,16 @@ unit-000354,dependency,unit-000047
 unit-000354,member-of,unit-000108
 unit-000354,value-type,text
 unit-000354,cardinality,any
+unit-000355,unit-of-governance-type,definition
+unit-000355,value,The attribute on an estate asset's record naming the level of service its owner has from the provider.
+unit-000355,technical-statement,Key `plan`. Value: the provider's own name for the level of service the `owner` has for the `estate-asset`; none where the provider offers one level only.
+unit-000355,governed-by,unit-000001
+unit-000355,permission,unit-000049
+unit-000355,name-evidence,unit-000069: Appropriateness: plan is the everyday word providers use for a level of service.
+unit-000355,dependency,unit-000004
+unit-000355,dependency,unit-000316
+unit-000355,dependency,unit-000047
+unit-000355,dependency,unit-000351
+unit-000355,member-of,unit-000108
+unit-000355,value-type,text
+unit-000355,cardinality,at-most-one
