@@ -5074,3 +5074,15 @@ unit-000352,dependency,unit-000316
 unit-000352,member-of,unit-000108
 unit-000352,value-type,text
 unit-000352,cardinality,at-most-one
+unit-000353,unit-of-governance-type,definition
+unit-000353,value,The attribute on an estate asset's record naming the account that holds the asset.
+unit-000353,technical-statement,"Key `owning-account`. Value: the name under which the `owner` signs in to the account that holds the `estate-asset`, written as its provider shows it."
+unit-000353,governed-by,unit-000001
+unit-000353,permission,unit-000049
+unit-000353,name-evidence,"unit-000069: Transparency: names the account by what sets it apart, that it holds the asset."
+unit-000353,dependency,unit-000004
+unit-000353,dependency,unit-000316
+unit-000353,dependency,unit-000047
+unit-000353,member-of,unit-000108
+unit-000353,value-type,text
+unit-000353,cardinality,at-most-one
