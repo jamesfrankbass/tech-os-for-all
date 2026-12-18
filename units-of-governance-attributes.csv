@@ -5063,3 +5063,14 @@ unit-000351,dependency,unit-000047
 unit-000351,member-of,unit-000108
 unit-000351,value-type,text
 unit-000351,cardinality,at-most-one
+unit-000352,unit-of-governance-type,definition
+unit-000352,value,The attribute on an estate asset's record stating where the asset is held.
+unit-000352,technical-statement,"Key `location`. Value: where the `estate-asset` is reached: its web address, or the machine and folder that hold it."
+unit-000352,governed-by,unit-000001
+unit-000352,permission,unit-000049
+unit-000352,name-evidence,unit-000069: Appropriateness: location is the everyday word for where a thing is held.
+unit-000352,dependency,unit-000004
+unit-000352,dependency,unit-000316
+unit-000352,member-of,unit-000108
+unit-000352,value-type,text
+unit-000352,cardinality,at-most-one
