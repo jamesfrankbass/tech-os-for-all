@@ -5221,3 +5221,15 @@ unit-000362,dependency,unit-000361
 unit-000362,dependency,unit-000148
 unit-000362,value-type,text
 unit-000362,cardinality,at-most-one
+unit-000363,unit-of-governance-type,parameter
+unit-000363,value,"A text naming each detail the estate register still lacks, set by the step that lists them."
+unit-000363,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register` was read whole from the main branch, it MUST be ACTION when a `record` does not declare its asset, as `estate-register` defines, naming each such record with the keys it lacks, and CONFIRMED otherwise; either line MUST also name each record that is not complete, with the keys it lacks. It MUST be CONFIRMED where that branch holds no register. A line MUST NOT name a `retired` record."
+unit-000363,governed-by,unit-000001
+unit-000363,permission,unit-000049
+unit-000363,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000363,dependency,unit-000190
+unit-000363,dependency,unit-000359
+unit-000363,dependency,unit-000148
+unit-000363,dependency,unit-000045
+unit-000363,value-type,text
+unit-000363,cardinality,exactly-one
