@@ -5670,3 +5670,12 @@ unit-000370,permission,unit-000049
 unit-000370,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000370,runs,unit-000170
 unit-000370,part-of,unit-000369
+unit-000371,unit-of-governance-type,call-activity
+unit-000371,value,Run `draft-asset-checklist`.
+unit-000371,technical-statement,Call activity in `confirm-estate-register`.
+unit-000371,governed-by,unit-000001
+unit-000371,permission,unit-000049
+unit-000371,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000371,runs,unit-000365
+unit-000371,part-of,unit-000369
+unit-000371,predecessor,unit-000370
