@@ -5662,3 +5662,11 @@ unit-000377,dependency,unit-000361
 unit-000377,dependency,unit-000317
 unit-000377,member-of,unit-000111
 unit-000377,scope,wherever-adopted
+unit-000370,unit-of-governance-type,call-activity
+unit-000370,value,Run `connect-agent-account`.
+unit-000370,technical-statement,Call activity in `confirm-estate-register`.
+unit-000370,governed-by,unit-000001
+unit-000370,permission,unit-000049
+unit-000370,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000370,runs,unit-000170
+unit-000370,part-of,unit-000369
