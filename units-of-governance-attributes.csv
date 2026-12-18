@@ -5697,3 +5697,12 @@ unit-000373,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000373,runs,unit-000367
 unit-000373,part-of,unit-000369
 unit-000373,predecessor,unit-000372
+unit-000374,unit-of-governance-type,call-activity
+unit-000374,value,Run `list-register-gap`.
+unit-000374,technical-statement,Call activity in `confirm-estate-register`.
+unit-000374,governed-by,unit-000001
+unit-000374,permission,unit-000049
+unit-000374,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000374,runs,unit-000368
+unit-000374,part-of,unit-000369
+unit-000374,predecessor,unit-000373
