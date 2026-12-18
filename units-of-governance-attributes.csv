@@ -5197,3 +5197,15 @@ unit-000360,dependency,unit-000316
 unit-000360,dependency,unit-000045
 unit-000360,value-type,text
 unit-000360,cardinality,exactly-one
+unit-000361,unit-of-governance-type,parameter
+unit-000361,value,"A text naming one estate asset and the details its owner confirmed for it, set by the owner."
+unit-000361,technical-statement,"Form: the asset's `variable`, then at least one detail. A detail is a vertical bar, a key by which `estate-register` says a record declares its asset or is complete, an equals sign and a value its key definition allows. A value MUST NOT hold a comma, a vertical bar or a line break. `access-holder` MAY be given more than once; any other key MUST be given at most once. A key the entry does not give keeps the value the register holds. One value for each asset the owner confirmed, corrected or added."
+unit-000361,governed-by,unit-000001
+unit-000361,permission,unit-000049
+unit-000361,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000361,dependency,unit-000359
+unit-000361,dependency,unit-000316
+unit-000361,dependency,unit-000047
+unit-000361,dependency,unit-000354
+unit-000361,value-type,text
+unit-000361,cardinality,any
