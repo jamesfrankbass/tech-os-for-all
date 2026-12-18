@@ -5270,3 +5270,15 @@ unit-000375,dependency,unit-000042
 unit-000375,dependency,unit-000190
 unit-000375,dependency,unit-000317
 unit-000375,scope,wherever-adopted
+unit-000376,unit-of-governance-type,rule
+unit-000376,value,Each value in the estate register must hold no secret.
+unit-000376,technical-statement,"A secret is a password, token, recovery code or other text that by itself lets its holder into an account or service. A value in the `estate-register`, and any text an agent or `script` writes about the register, MUST NOT hold a secret; it MAY name where a secret is kept. A `script` that writes the register MUST refuse a value holding a run of 32 or more letters and digits, as a likely secret."
+unit-000376,governed-by,unit-000001
+unit-000376,permission,unit-000049
+unit-000376,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000376,rationale,A repository keeps every earlier version of its files. A secret written once into the register can be read for ever by each person and AI agent that can read the repository (leak).
+unit-000376,rule-execution,unit-000369
+unit-000376,dependency,unit-000359
+unit-000376,dependency,unit-000042
+unit-000376,dependency,unit-000317
+unit-000376,scope,wherever-adopted
