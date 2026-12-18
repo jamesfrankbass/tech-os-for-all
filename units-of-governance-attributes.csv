@@ -5233,3 +5233,13 @@ unit-000363,dependency,unit-000148
 unit-000363,dependency,unit-000045
 unit-000363,value-type,text
 unit-000363,cardinality,exactly-one
+unit-000364,unit-of-governance-type,definition
+unit-000364,value,A statement of whether the estate register holds each asset its owner gave and which details it still lacks.
+unit-000364,technical-statement,"The output of `confirm-estate-register`. The register is confirmed when `estate-register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `register-gap-listing` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-estate-asset`, and MUST NOT ask the owner anything again."
+unit-000364,governed-by,unit-000001
+unit-000364,permission,unit-000049
+unit-000364,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000364,dependency,unit-000359
+unit-000364,dependency,unit-000190
+unit-000364,contains,unit-000362
+unit-000364,contains,unit-000363
