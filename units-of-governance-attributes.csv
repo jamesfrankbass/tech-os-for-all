@@ -5186,3 +5186,14 @@ unit-000359,dependency,unit-000378
 unit-000359,dependency,unit-000030
 unit-000359,dependency,unit-000031
 unit-000359,dependency,unit-000327
+unit-000360,unit-of-governance-type,parameter
+unit-000360,value,"A text naming each estate asset found, with the details known of it, set by the step that drafts it."
+unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line holds the asset's `variable`, each key that `estate-register` names with the value held or suggested, and each of those keys still without a value."
+unit-000360,governed-by,unit-000001
+unit-000360,permission,unit-000049
+unit-000360,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000360,dependency,unit-000359
+unit-000360,dependency,unit-000316
+unit-000360,dependency,unit-000045
+unit-000360,value-type,text
+unit-000360,cardinality,exactly-one
