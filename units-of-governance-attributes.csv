@@ -5124,3 +5124,15 @@ unit-000356,dependency,unit-000047
 unit-000356,member-of,unit-000108
 unit-000356,value-type,text
 unit-000356,cardinality,at-most-one
+unit-000357,unit-of-governance-type,definition
+unit-000357,value,The attribute on an estate asset's record stating when its plan next renews or ends.
+unit-000357,technical-statement,"Key `renewal-date`. Value: the next day on which the `plan` is charged again or ends, as four-digit year, two-digit month and two-digit day joined by hyphens; monthly where it is charged every month; none where it is never charged and never ends."
+unit-000357,governed-by,unit-000001
+unit-000357,permission,unit-000049
+unit-000357,name-evidence,unit-000069: Appropriateness: renewal date is the everyday term for the day a paid service is charged again.
+unit-000357,dependency,unit-000004
+unit-000357,dependency,unit-000316
+unit-000357,dependency,unit-000355
+unit-000357,member-of,unit-000108
+unit-000357,value-type,text
+unit-000357,cardinality,at-most-one
