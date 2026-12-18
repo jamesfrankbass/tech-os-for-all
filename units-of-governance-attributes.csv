@@ -5136,3 +5136,15 @@ unit-000357,dependency,unit-000355
 unit-000357,member-of,unit-000108
 unit-000357,value-type,text
 unit-000357,cardinality,at-most-one
+unit-000358,unit-of-governance-type,definition
+unit-000358,value,The attribute on an estate asset's record stating how its owner takes their data out and closes the asset.
+unit-000358,technical-statement,"Key `exit-route`. Value: one or two sentences saying how the `owner` takes their data out of the `estate-asset`, and how the asset is then closed."
+unit-000358,governed-by,unit-000001
+unit-000358,permission,unit-000049
+unit-000358,name-evidence,unit-000069: Transparency: names the way out by what it is; route is the everyday word for a way to get somewhere.
+unit-000358,dependency,unit-000004
+unit-000358,dependency,unit-000316
+unit-000358,dependency,unit-000047
+unit-000358,member-of,unit-000108
+unit-000358,value-type,text
+unit-000358,cardinality,at-most-one
