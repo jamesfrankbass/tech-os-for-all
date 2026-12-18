@@ -4178,7 +4178,7 @@ unit-000319,dependency,unit-000317
 unit-000319,scope,wherever-adopted
 unit-000320,unit-of-governance-type,rule
 unit-000320,value,"Each estate asset must be declared with its location, its purpose and its owning account."
-unit-000320,technical-statement,"Each `estate-asset` MUST have exactly one `record`, in one `dataset` that its `owner` keeps for the whole `tech-estate`, stating where the asset is held, what it is used for and which account holds it. That dataset MAY be in any `repository` of that owner."
+unit-000320,technical-statement,"Each `estate-asset` MUST have exactly one `record`, in one `dataset` that its `owner` keeps for the whole `tech-estate`, stating where the asset is held, what it is used for and which account holds it. Rule `keep-register-private` states which `repository` may hold that dataset."
 unit-000320,governed-by,unit-000001
 unit-000320,permission,unit-000049
 unit-000320,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -4191,6 +4191,7 @@ unit-000320,dependency,unit-000002
 unit-000320,dependency,unit-000005
 unit-000320,dependency,unit-000145
 unit-000320,dependency,unit-000317
+unit-000320,dependency,unit-000375
 unit-000320,scope,wherever-adopted
 unit-000321,unit-of-governance-type,rule
 unit-000321,value,Each estate asset must be replaceable at another provider without loss of the owner's data.
