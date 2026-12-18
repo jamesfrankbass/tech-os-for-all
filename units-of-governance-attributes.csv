@@ -5243,3 +5243,14 @@ unit-000364,dependency,unit-000359
 unit-000364,dependency,unit-000190
 unit-000364,contains,unit-000362
 unit-000364,contains,unit-000363
+unit-000369,unit-of-governance-type,governance-process
+unit-000369,value,Confirm the estate register declares each asset its owner holds.
+unit-000369,technical-statement,"Placeholder until it has been run in an adopting repository; its steps are complete. Covers the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. The agent connection MUST allow reading and writing that repository's files, opening issues, and opening and merging pull requests, and the first message MUST say so. The process MAY be run at any time; a starting question is not repeated while its answer stands."
+unit-000369,governed-by,unit-000001
+unit-000369,permission,unit-000049
+unit-000369,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000369,dependency,unit-000359
+unit-000369,dependency,unit-000315
+unit-000369,output,unit-000364
+unit-000369,member-of,unit-000115
+unit-000369,status,placeholder
