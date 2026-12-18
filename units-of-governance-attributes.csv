@@ -5297,3 +5297,16 @@ unit-000365,needs,unit-000147
 unit-000365,produces,unit-000360
 unit-000365,status,active
 unit-000365,performer,agent
+unit-000366,unit-of-governance-type,process-step
+unit-000366,value,Confirm or correct each line of the checklist in one reply. Add each asset it misses. Leave blank each detail you do not know.
+unit-000366,technical-statement,"The agent MUST show `asset-checklist`, and MUST say that the reply is the one approval rule `estate-register-checks` requires for writing every line it confirms to the `estate-register`. The owner's reply sets one `asset-entry` for each asset it confirms, corrects or adds, and none for any other. The agent MUST give each value in the owner's words, changing only what the form of `asset-entry` forbids. It MUST NOT ask again for a detail the reply leaves without a value; `register-gap-listing` names it."
+unit-000366,governed-by,unit-000001
+unit-000366,permission,unit-000049
+unit-000366,name-evidence,unit-000072: An imperative verb names the action.
+unit-000366,dependency,unit-000359
+unit-000366,dependency,unit-000047
+unit-000366,needs,unit-000360
+unit-000366,produces,unit-000361
+unit-000366,status,active
+unit-000366,performer,person
+unit-000366,manual-reason,Only the owner knows which assets they rely on and can say that each detail is true. This safeguard stops an agent declaring assets its owner does not hold.
