@@ -5647,3 +5647,18 @@ if [ ""$needed"" != ""none"" ]; then
   stop ""give your agent the details without which these assets are not declared: $needed.$rest""
 fi
 echo ""CONFIRMED: each of the $live assets in the estate register of $name is declared.$rest"""
+unit-000377,unit-of-governance-type,rule
+unit-000377,value,Each change to the estate register must pass the format check and have one approval from the owner for the whole run.
+unit-000377,technical-statement,"A change to the `estate-register` MUST pass `python3 -I validate.py --dataset` with the register's prefix and tables. Where step `record-estate-asset` has shown what its technical statement requires, the change MUST have one approve decision on the run as a whole: the owner's reply that sets its `asset-entry` values. It then needs no review by an assessing agent, and the rules that rule `founding-merge-exemptions` names MUST NOT apply to it."
+unit-000377,governed-by,unit-000001
+unit-000377,permission,unit-000049
+unit-000377,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000377,rationale,"Each record of an estate register states facts that only its owner can confirm, so an assessing agent would add nothing to the owner's reply and a format check. Deciding every asset on its own card would cost the owner many sittings, and assets would stay undeclared meanwhile (loss, cost)."
+unit-000377,rule-execution,unit-000369
+unit-000377,dependency,unit-000359
+unit-000377,dependency,unit-000091
+unit-000377,dependency,unit-000367
+unit-000377,dependency,unit-000361
+unit-000377,dependency,unit-000317
+unit-000377,member-of,unit-000111
+unit-000377,scope,wherever-adopted
