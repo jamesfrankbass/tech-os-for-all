@@ -5925,3 +5925,12 @@ unit-000402,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000402,runs,unit-000386
 unit-000402,part-of,unit-000318
 unit-000402,predecessor,unit-000401
+unit-000403,unit-of-governance-type,call-activity
+unit-000403,value,Run `confirm-dataset-store`.
+unit-000403,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000403,governed-by,unit-000001
+unit-000403,permission,unit-000049
+unit-000403,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000403,runs,unit-000387
+unit-000403,part-of,unit-000318
+unit-000403,predecessor,unit-000402
