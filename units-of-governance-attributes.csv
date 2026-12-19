@@ -6706,3 +6706,15 @@ unit-000435,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000435,runs,unit-000429
 unit-000435,part-of,unit-000380
 unit-000435,predecessor,unit-000434
+unit-000436,unit-of-governance-type,definition
+unit-000436,value,A machine that runs work with no person present.
+unit-000436,technical-statement,"An `estate-asset` that a `record` of the `estate-register` declares with `asset-kind` service. No person signs in to it for routine work. Its `owner` MUST be able to create it again from nothing. It MAY be the only holder of its own key, of a sign-in that an `ai-agent` running on it needs, of working files that its work can make again, and of what its tasks printed and results it has yet to report; it MUST be the only holder of nothing else. When it is created again, its owner removes the old machine's key from the repository."
+unit-000436,governed-by,unit-000001
+unit-000436,permission,unit-000049
+unit-000436,name-evidence,unit-000069: Appropriateness: server is the established computing term for a machine that works unattended.
+unit-000436,dependency,unit-000316
+unit-000436,dependency,unit-000002
+unit-000436,dependency,unit-000359
+unit-000436,dependency,unit-000349
+unit-000436,dependency,unit-000047
+unit-000436,dependency,unit-000050
