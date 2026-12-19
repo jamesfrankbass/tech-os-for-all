@@ -5784,3 +5784,12 @@ unit-000386,dependency,unit-000315
 unit-000386,dependency,unit-000050
 unit-000386,dependency,unit-000005
 unit-000386,status,placeholder
+unit-000387,unit-of-governance-type,governance-process
+unit-000387,value,Confirm each dataset is kept in a declared store its owner controls.
+unit-000387,technical-statement,Placeholder. A dataset store is a place an owner declares for keeping each `dataset`. Its output and steps are added in a later review round.
+unit-000387,governed-by,unit-000001
+unit-000387,permission,unit-000049
+unit-000387,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000387,dependency,unit-000315
+unit-000387,dependency,unit-000005
+unit-000387,status,placeholder
