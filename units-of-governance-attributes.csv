@@ -6810,3 +6810,21 @@ unit-000443,dependency,unit-000145
 unit-000443,dependency,unit-000017
 unit-000443,dependency,unit-000002
 unit-000443,dependency,unit-000411
+unit-000444,unit-of-governance-type,rule
+unit-000444,value,"Each scheduled task must be declared in the task register, and a server must run no other."
+unit-000444,technical-statement,"A `server` MUST run only each `scheduled-task` that a `record` of the `task-register` on the `main-branch` declares, is not `retired`, and names that server in `task-server`. While no task runs, it MUST look for changes to that register at least every ten minutes. It MUST run one task at a time, MUST start each within ten minutes after the time its `schedule` gives or, where tasks due earlier run or wait, after the last of them ends, and MUST write each result to the `task-log`. What a server runs changes only by a change to that `main-branch`."
+unit-000444,governed-by,unit-000001
+unit-000444,permission,unit-000049
+unit-000444,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000444,rationale,"Work that a machine does unseen can fail, cost money or send data out without its owner knowing. A task that is not declared cannot be reviewed, stopped or moved to another machine (outage, leak, cost, lock-in)."
+unit-000444,rule-execution,unit-000385
+unit-000444,dependency,unit-000436
+unit-000444,dependency,unit-000437
+unit-000444,dependency,unit-000442
+unit-000444,dependency,unit-000148
+unit-000444,dependency,unit-000002
+unit-000444,dependency,unit-000045
+unit-000444,dependency,unit-000440
+unit-000444,dependency,unit-000439
+unit-000444,dependency,unit-000443
+unit-000444,scope,wherever-adopted
