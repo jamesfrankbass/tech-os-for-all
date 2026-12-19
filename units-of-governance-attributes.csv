@@ -6007,3 +6007,18 @@ unit-000410,dependency,unit-000002
 unit-000410,member-of,unit-000295
 unit-000410,scope,wherever-adopted
 unit-000410,session-hook,pre-response
+unit-000411,unit-of-governance-type,definition
+unit-000411,value,A dataset in which an owner declares every item of one kind for one tech estate.
+unit-000411,technical-statement,"A `read-dataset` that a definition names a register. Its two tables are named after that definition's `variable`, ending .csv and -attributes.csv, and kept at the root of one `repository`. The definition states the prefix of its record IDs, whose numbers rule `number-own-record-apart` requires; what each `record` describes; the keys a record must hold to declare its item; and the keys that make it complete. A record MUST NOT hold any other key, apart from `status` and `replaced-by` as FOUNDATION.md section 3 uses them. The word none is a value only where a key's definition names it."
+unit-000411,governed-by,unit-000001
+unit-000411,permission,unit-000049
+unit-000411,name-evidence,unit-000069: Appropriateness: register is the everyday word for an official list of items.
+unit-000411,dependency,unit-000006
+unit-000411,dependency,unit-000145
+unit-000411,dependency,unit-000002
+unit-000411,dependency,unit-000017
+unit-000411,dependency,unit-000030
+unit-000411,dependency,unit-000031
+unit-000411,dependency,unit-000327
+unit-000411,dependency,unit-000315
+unit-000411,dependency,unit-000047
