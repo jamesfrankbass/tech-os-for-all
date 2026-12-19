@@ -5332,7 +5332,7 @@ unit-000367,dependency,unit-000054
 unit-000367,needs,unit-000147
 unit-000367,needs,unit-000361
 unit-000367,produces,unit-000421
-unit-000367,status,active
+unit-000367,status,retired
 unit-000367,prerequisite,unit-000170
 unit-000367,prerequisite,unit-000366
 unit-000367,script,"set -u
@@ -5583,6 +5583,7 @@ for path in $tables; do
 done
 tidy
 echo ""FIXED: the estate register of $name now holds each asset as given: $added added, $changed changed and $same already as given, of $total records in all ($result).$(gone)"""
+unit-000367,replaced-by,unit-000422
 unit-000368,unit-of-governance-type,process-step
 unit-000368,value,List each detail the estate register still lacks.
 unit-000368,technical-statement,Reads the `estate-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `register-gap-listing` states. It runs whether or not `record-estate-asset` had cause to run.
@@ -5591,7 +5592,7 @@ unit-000368,permission,unit-000049
 unit-000368,name-evidence,unit-000072: An imperative verb names the action.
 unit-000368,dependency,unit-000359
 unit-000368,dependency,unit-000148
-unit-000368,dependency,unit-000367
+unit-000368,dependency,unit-000422
 unit-000368,needs,unit-000147
 unit-000368,produces,unit-000363
 unit-000368,status,active
