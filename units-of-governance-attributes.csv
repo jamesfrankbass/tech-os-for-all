@@ -7219,3 +7219,14 @@ fi
 [ -z ""$points"" ] || stop ""settle each point for the servers of $name.$points""
 [ ""$unproved"" = ""none"" ] || { echo ""WAITING: each server the task register of $name names wrote to the task log within three hours, but these have not yet run a scheduled task: $unproved. Your agent runs this step again after the next time one is due.""; exit 3; }
 echo ""CONFIRMED: each of the $servers servers the task register of $name names wrote to the task log within three hours, each has run a scheduled task, and none of its $tasks scheduled tasks last failed: $passed passed and $unrun not yet run."""
+unit-000450,unit-of-governance-type,definition
+unit-000450,value,A statement of whether each server is declared and working and each scheduled task last passed.
+unit-000450,technical-statement,"The output of `confirm-server`. The servers are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `server-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000450,governed-by,unit-000001
+unit-000450,permission,unit-000049
+unit-000450,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000450,dependency,unit-000436
+unit-000450,dependency,unit-000442
+unit-000450,dependency,unit-000190
+unit-000450,contains,unit-000421
+unit-000450,contains,unit-000448
