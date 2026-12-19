@@ -5740,3 +5740,12 @@ unit-000381,name-evidence,unit-000070: Confirm follows the standard's term for v
 unit-000381,dependency,unit-000315
 unit-000381,dependency,unit-000050
 unit-000381,status,placeholder
+unit-000382,unit-of-governance-type,governance-process
+unit-000382,value,Confirm each secret is held only in the declared secret store.
+unit-000382,technical-statement,"Placeholder. A secret store is the one place an owner declares for holding each secret, as rule `no-secret-in-register` defines a secret. Its output and steps are added in a later review round."
+unit-000382,governed-by,unit-000001
+unit-000382,permission,unit-000049
+unit-000382,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000382,dependency,unit-000315
+unit-000382,dependency,unit-000376
+unit-000382,status,placeholder
