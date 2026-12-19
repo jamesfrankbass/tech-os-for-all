@@ -5774,3 +5774,13 @@ unit-000385,permission,unit-000049
 unit-000385,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000385,dependency,unit-000315
 unit-000385,status,placeholder
+unit-000386,unit-of-governance-type,governance-process
+unit-000386,value,Confirm each call an AI agent makes to another service is declared.
+unit-000386,technical-statement,Placeholder. A tool register is the `dataset` that declares each call an `ai-agent` may make to a service. Its output and steps are added in a later review round.
+unit-000386,governed-by,unit-000001
+unit-000386,permission,unit-000049
+unit-000386,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000386,dependency,unit-000315
+unit-000386,dependency,unit-000050
+unit-000386,dependency,unit-000005
+unit-000386,status,placeholder
