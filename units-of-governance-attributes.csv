@@ -5970,3 +5970,12 @@ unit-000407,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000407,runs,unit-000391
 unit-000407,part-of,unit-000318
 unit-000407,predecessor,unit-000406
+unit-000408,unit-of-governance-type,call-activity
+unit-000408,value,Run `confirm-page-host`.
+unit-000408,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000408,governed-by,unit-000001
+unit-000408,permission,unit-000049
+unit-000408,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000408,runs,unit-000392
+unit-000408,part-of,unit-000318
+unit-000408,predecessor,unit-000407
