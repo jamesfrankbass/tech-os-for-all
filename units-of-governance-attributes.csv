@@ -6726,3 +6726,15 @@ unit-000437,permission,unit-000049
 unit-000437,name-evidence,unit-000069: Appropriateness: scheduled task is the established term for work a machine starts by the clock.
 unit-000437,dependency,unit-000436
 unit-000437,dependency,unit-000145
+unit-000438,unit-of-governance-type,definition
+unit-000438,value,The attribute on a scheduled task's record stating what the task is for.
+unit-000438,technical-statement,"Key `task-purpose`. Value: one sentence naming what the `scheduled-task` does for its `owner`, exact enough to tell whether another task does the same work."
+unit-000438,governed-by,unit-000001
+unit-000438,permission,unit-000049
+unit-000438,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the purpose of a task."
+unit-000438,dependency,unit-000004
+unit-000438,dependency,unit-000437
+unit-000438,dependency,unit-000047
+unit-000438,member-of,unit-000108
+unit-000438,value-type,text
+unit-000438,cardinality,at-most-one
