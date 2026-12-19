@@ -4155,11 +4155,16 @@ unit-000317,dependency,unit-000316
 unit-000317,dependency,unit-000047
 unit-000318,unit-of-governance-type,governance-process
 unit-000318,value,Confirm a tech estate is set up as its rules require.
-unit-000318,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000318,technical-statement,"Placeholder until every process it runs is active and its steps meet rule `ask-input-earliest`. Covers one `tech-estate`, whose `estate-register` is kept in the repository whose working copy the agent runs in; `adopt-catalogue` makes that repository for a new estate. The agent MUST run, in step order, each call activity whose `runs` target is active. It MUST show `tech-estate-report` each time it stops for the owner, as well as when rule `deliver-output-every-run` requires. It MUST NOT ask a question again while its answer stands. The process MAY be run at any time. It applies each rule that names it in `rule-execution`."
 unit-000318,governed-by,unit-000001
 unit-000318,permission,unit-000049
 unit-000318,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000318,dependency,unit-000315
+unit-000318,dependency,unit-000197
+unit-000318,dependency,unit-000359
+unit-000318,dependency,unit-000276
+unit-000318,dependency,unit-000273
+unit-000318,output,unit-000379
 unit-000318,member-of,unit-000115
 unit-000318,status,placeholder
 unit-000319,unit-of-governance-type,rule
@@ -5707,3 +5712,283 @@ unit-000374,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000374,runs,unit-000368
 unit-000374,part-of,unit-000369
 unit-000374,predecessor,unit-000373
+unit-000379,unit-of-governance-type,definition
+unit-000379,value,"A statement of which steps of setting up a tech estate are confirmed, which wait and which are not built."
+unit-000379,technical-statement,"The output of `confirm-tech-estate`. It holds one numbered line for each call activity of that process that runs a governance process, in step order: that process's `value`, then the first state that fits. Not built: the process is a `placeholder`. Confirmed: its `output` shows it confirmed. Waiting on the owner: that output holds an ACTION result or an unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: any other case. Its first line counts the confirmed lines out of all lines. The estate is confirmed when every line is confirmed."
+unit-000379,governed-by,unit-000001
+unit-000379,permission,unit-000049
+unit-000379,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000379,dependency,unit-000315
+unit-000379,dependency,unit-000013
+unit-000379,dependency,unit-000012
+unit-000379,dependency,unit-000190
+unit-000379,dependency,unit-000044
+unit-000379,dependency,unit-000047
+unit-000379,dependency,unit-000256
+unit-000379,contains,unit-000266
+unit-000379,contains,unit-000364
+unit-000380,unit-of-governance-type,governance-process
+unit-000380,value,Confirm each person's access to an estate asset matches a declared role.
+unit-000380,technical-statement,Placeholder. A role is the named set of access that one person holds across a `tech-estate`. Its output and steps are added in a later review round.
+unit-000380,governed-by,unit-000001
+unit-000380,permission,unit-000049
+unit-000380,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000380,dependency,unit-000315
+unit-000380,dependency,unit-000316
+unit-000380,status,placeholder
+unit-000381,unit-of-governance-type,governance-process
+unit-000381,value,Confirm each AI agent is declared with what it may reach.
+unit-000381,technical-statement,Placeholder. Its output and steps are added in a later review round.
+unit-000381,governed-by,unit-000001
+unit-000381,permission,unit-000049
+unit-000381,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000381,dependency,unit-000315
+unit-000381,dependency,unit-000050
+unit-000381,status,placeholder
+unit-000382,unit-of-governance-type,governance-process
+unit-000382,value,Confirm each secret is held only in the declared secret store.
+unit-000382,technical-statement,"Placeholder. A secret store is the one place an owner declares for holding each secret, as rule `no-secret-in-register` defines a secret. Its output and steps are added in a later review round."
+unit-000382,governed-by,unit-000001
+unit-000382,permission,unit-000049
+unit-000382,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000382,dependency,unit-000315
+unit-000382,dependency,unit-000376
+unit-000382,status,placeholder
+unit-000383,unit-of-governance-type,governance-process
+unit-000383,value,Confirm each published page is built only from the declared design system.
+unit-000383,technical-statement,"Placeholder. A design system is the declared set of colours, typefaces, spacing and building blocks from which pages are built. Its output and steps are added in a later review round."
+unit-000383,governed-by,unit-000001
+unit-000383,permission,unit-000049
+unit-000383,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000383,dependency,unit-000315
+unit-000383,status,placeholder
+unit-000384,unit-of-governance-type,governance-process
+unit-000384,value,Confirm a dataset view shows one read dataset and holds no data.
+unit-000384,technical-statement,Placeholder. A dataset view is a display of records and keys chosen from one `read-dataset`. Its output and steps are added in a later review round.
+unit-000384,governed-by,unit-000001
+unit-000384,permission,unit-000049
+unit-000384,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000384,dependency,unit-000315
+unit-000384,dependency,unit-000006
+unit-000384,status,placeholder
+unit-000385,unit-of-governance-type,governance-process
+unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
+unit-000385,technical-statement,Placeholder. A server is a machine that runs tasks with no person present. Its output and steps are added in a later review round.
+unit-000385,governed-by,unit-000001
+unit-000385,permission,unit-000049
+unit-000385,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000385,dependency,unit-000315
+unit-000385,status,placeholder
+unit-000386,unit-of-governance-type,governance-process
+unit-000386,value,Confirm each call an AI agent makes to another service is declared.
+unit-000386,technical-statement,Placeholder. A tool register is the `dataset` that declares each call an `ai-agent` may make to a service. Its output and steps are added in a later review round.
+unit-000386,governed-by,unit-000001
+unit-000386,permission,unit-000049
+unit-000386,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000386,dependency,unit-000315
+unit-000386,dependency,unit-000050
+unit-000386,dependency,unit-000005
+unit-000386,status,placeholder
+unit-000387,unit-of-governance-type,governance-process
+unit-000387,value,Confirm each dataset is kept in a declared store its owner controls.
+unit-000387,technical-statement,Placeholder. A dataset store is a place an owner declares for keeping each `dataset`. Its output and steps are added in a later review round.
+unit-000387,governed-by,unit-000001
+unit-000387,permission,unit-000049
+unit-000387,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000387,dependency,unit-000315
+unit-000387,dependency,unit-000005
+unit-000387,status,placeholder
+unit-000388,unit-of-governance-type,governance-process
+unit-000388,value,"Confirm a dataset declares its source, its mirror and its read dataset."
+unit-000388,technical-statement,Placeholder. A source is where a `dataset` is first made. A mirror is the full copy of a source that its owner keeps. Its output and steps are added in a later review round.
+unit-000388,governed-by,unit-000001
+unit-000388,permission,unit-000049
+unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000388,dependency,unit-000315
+unit-000388,dependency,unit-000005
+unit-000388,dependency,unit-000006
+unit-000388,status,placeholder
+unit-000389,unit-of-governance-type,governance-process
+unit-000389,value,Confirm each file the owner keeps is in a declared file store.
+unit-000389,technical-statement,Placeholder. A file store is a place an owner declares for keeping files. Its output and steps are added in a later review round.
+unit-000389,governed-by,unit-000001
+unit-000389,permission,unit-000049
+unit-000389,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000389,dependency,unit-000315
+unit-000389,status,placeholder
+unit-000390,unit-of-governance-type,governance-process
+unit-000390,value,Confirm each domain name is registered in an account its owner controls.
+unit-000390,technical-statement,Placeholder. A domain name host is the provider account in which a domain name is registered. Its output and steps are added in a later review round.
+unit-000390,governed-by,unit-000001
+unit-000390,permission,unit-000049
+unit-000390,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000390,dependency,unit-000315
+unit-000390,status,placeholder
+unit-000391,unit-of-governance-type,governance-process
+unit-000391,value,Confirm a domain name declares its purpose and where it points.
+unit-000391,technical-statement,Placeholder. Its output and steps are added in a later review round.
+unit-000391,governed-by,unit-000001
+unit-000391,permission,unit-000049
+unit-000391,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000391,dependency,unit-000315
+unit-000391,status,placeholder
+unit-000392,unit-of-governance-type,governance-process
+unit-000392,value,Confirm where pages are served from and who approves them.
+unit-000392,technical-statement,Placeholder. A page host is the service that serves published pages. Its output and steps are added in a later review round.
+unit-000392,governed-by,unit-000001
+unit-000392,permission,unit-000049
+unit-000392,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000392,dependency,unit-000315
+unit-000392,status,placeholder
+unit-000393,unit-of-governance-type,governance-process
+unit-000393,value,"Publish one page built from the design system, after its owner approves."
+unit-000393,technical-statement,Placeholder. It has cause to run only when the owner names a page to publish. Design system is as `confirm-design-system` defines it. Its output and steps are added in a later review round.
+unit-000393,governed-by,unit-000001
+unit-000393,permission,unit-000049
+unit-000393,name-evidence,unit-000069: Appropriateness: publish is the everyday word for making a page available to its readers.
+unit-000393,dependency,unit-000315
+unit-000393,dependency,unit-000383
+unit-000393,status,placeholder
+unit-000394,unit-of-governance-type,call-activity
+unit-000394,value,Run `confirm-repository-setup`.
+unit-000394,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000394,governed-by,unit-000001
+unit-000394,permission,unit-000049
+unit-000394,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000394,runs,unit-000162
+unit-000394,part-of,unit-000318
+unit-000395,unit-of-governance-type,call-activity
+unit-000395,value,Run `confirm-estate-register`.
+unit-000395,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000395,governed-by,unit-000001
+unit-000395,permission,unit-000049
+unit-000395,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000395,runs,unit-000369
+unit-000395,part-of,unit-000318
+unit-000395,predecessor,unit-000394
+unit-000396,unit-of-governance-type,call-activity
+unit-000396,value,Run `confirm-person-access`.
+unit-000396,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000396,governed-by,unit-000001
+unit-000396,permission,unit-000049
+unit-000396,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000396,runs,unit-000380
+unit-000396,part-of,unit-000318
+unit-000396,predecessor,unit-000395
+unit-000397,unit-of-governance-type,call-activity
+unit-000397,value,Run `confirm-ai-agent`.
+unit-000397,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000397,governed-by,unit-000001
+unit-000397,permission,unit-000049
+unit-000397,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000397,runs,unit-000381
+unit-000397,part-of,unit-000318
+unit-000397,predecessor,unit-000396
+unit-000398,unit-of-governance-type,call-activity
+unit-000398,value,Run `confirm-secret-store`.
+unit-000398,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000398,governed-by,unit-000001
+unit-000398,permission,unit-000049
+unit-000398,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000398,runs,unit-000382
+unit-000398,part-of,unit-000318
+unit-000398,predecessor,unit-000397
+unit-000399,unit-of-governance-type,call-activity
+unit-000399,value,Run `confirm-design-system`.
+unit-000399,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000399,governed-by,unit-000001
+unit-000399,permission,unit-000049
+unit-000399,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000399,runs,unit-000383
+unit-000399,part-of,unit-000318
+unit-000399,predecessor,unit-000398
+unit-000400,unit-of-governance-type,call-activity
+unit-000400,value,Run `confirm-dataset-view`.
+unit-000400,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000400,governed-by,unit-000001
+unit-000400,permission,unit-000049
+unit-000400,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000400,runs,unit-000384
+unit-000400,part-of,unit-000318
+unit-000400,predecessor,unit-000399
+unit-000401,unit-of-governance-type,call-activity
+unit-000401,value,Run `confirm-server`.
+unit-000401,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000401,governed-by,unit-000001
+unit-000401,permission,unit-000049
+unit-000401,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000401,runs,unit-000385
+unit-000401,part-of,unit-000318
+unit-000401,predecessor,unit-000400
+unit-000402,unit-of-governance-type,call-activity
+unit-000402,value,Run `confirm-tool-register`.
+unit-000402,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000402,governed-by,unit-000001
+unit-000402,permission,unit-000049
+unit-000402,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000402,runs,unit-000386
+unit-000402,part-of,unit-000318
+unit-000402,predecessor,unit-000401
+unit-000403,unit-of-governance-type,call-activity
+unit-000403,value,Run `confirm-dataset-store`.
+unit-000403,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000403,governed-by,unit-000001
+unit-000403,permission,unit-000049
+unit-000403,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000403,runs,unit-000387
+unit-000403,part-of,unit-000318
+unit-000403,predecessor,unit-000402
+unit-000404,unit-of-governance-type,call-activity
+unit-000404,value,Run `confirm-dataset`.
+unit-000404,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000404,governed-by,unit-000001
+unit-000404,permission,unit-000049
+unit-000404,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000404,runs,unit-000388
+unit-000404,part-of,unit-000318
+unit-000404,predecessor,unit-000403
+unit-000405,unit-of-governance-type,call-activity
+unit-000405,value,Run `confirm-file-store`.
+unit-000405,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000405,governed-by,unit-000001
+unit-000405,permission,unit-000049
+unit-000405,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000405,runs,unit-000389
+unit-000405,part-of,unit-000318
+unit-000405,predecessor,unit-000404
+unit-000406,unit-of-governance-type,call-activity
+unit-000406,value,Run `confirm-domain-name-host`.
+unit-000406,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000406,governed-by,unit-000001
+unit-000406,permission,unit-000049
+unit-000406,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000406,runs,unit-000390
+unit-000406,part-of,unit-000318
+unit-000406,predecessor,unit-000405
+unit-000407,unit-of-governance-type,call-activity
+unit-000407,value,Run `confirm-domain-name`.
+unit-000407,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000407,governed-by,unit-000001
+unit-000407,permission,unit-000049
+unit-000407,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000407,runs,unit-000391
+unit-000407,part-of,unit-000318
+unit-000407,predecessor,unit-000406
+unit-000408,unit-of-governance-type,call-activity
+unit-000408,value,Run `confirm-page-host`.
+unit-000408,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000408,governed-by,unit-000001
+unit-000408,permission,unit-000049
+unit-000408,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000408,runs,unit-000392
+unit-000408,part-of,unit-000318
+unit-000408,predecessor,unit-000407
+unit-000409,unit-of-governance-type,call-activity
+unit-000409,value,Run `publish-page`.
+unit-000409,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000409,governed-by,unit-000001
+unit-000409,permission,unit-000049
+unit-000409,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000409,runs,unit-000393
+unit-000409,part-of,unit-000318
+unit-000409,predecessor,unit-000408
