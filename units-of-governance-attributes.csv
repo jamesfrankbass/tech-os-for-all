@@ -6116,3 +6116,18 @@ unit-000417,dependency,unit-000050
 unit-000417,dependency,unit-000349
 unit-000417,dependency,unit-000317
 unit-000417,scope,wherever-adopted
+unit-000418,unit-of-governance-type,rule
+unit-000418,value,Each account that holds an estate asset must ask for a second proof at sign-in.
+unit-000418,technical-statement,"For each `estate-asset` whose `record` in the `estate-register` is not `retired`, that record MUST hold `two-step-sign-in` with the value on, or none where the asset needs no sign-in."
+unit-000418,governed-by,unit-000001
+unit-000418,permission,unit-000049
+unit-000418,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000418,rationale,"A password alone can be guessed, reused or stolen. Whoever holds it then holds the account and everything in it (leak, loss)."
+unit-000418,rule-execution,unit-000380
+unit-000418,dependency,unit-000316
+unit-000418,dependency,unit-000002
+unit-000418,dependency,unit-000359
+unit-000418,dependency,unit-000045
+unit-000418,dependency,unit-000415
+unit-000418,dependency,unit-000317
+unit-000418,scope,wherever-adopted
