@@ -5845,3 +5845,11 @@ unit-000393,name-evidence,unit-000069: Appropriateness: publish is the everyday 
 unit-000393,dependency,unit-000315
 unit-000393,dependency,unit-000383
 unit-000393,status,placeholder
+unit-000394,unit-of-governance-type,call-activity
+unit-000394,value,Run `confirm-repository-setup`.
+unit-000394,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000394,governed-by,unit-000001
+unit-000394,permission,unit-000049
+unit-000394,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000394,runs,unit-000162
+unit-000394,part-of,unit-000318
