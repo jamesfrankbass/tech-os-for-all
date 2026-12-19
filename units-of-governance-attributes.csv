@@ -6022,3 +6022,21 @@ unit-000411,dependency,unit-000031
 unit-000411,dependency,unit-000327
 unit-000411,dependency,unit-000315
 unit-000411,dependency,unit-000047
+unit-000412,unit-of-governance-type,definition
+unit-000412,value,The attribute on a person's record naming the role the person holds in a tech estate.
+unit-000412,technical-statement,"Key `person-role`. Value: the one `role` the person holds, the first of these that fits. owner: the person is the `owner` of the `tech-estate`. administrator: the person may give and withdraw other people's access to an `estate-asset`. member: the person works within the estate and may not change anyone's access. outside-helper: the person works for another party and holds access for a stated task."
+unit-000412,governed-by,unit-000001
+unit-000412,permission,unit-000049
+unit-000412,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the role of a person."
+unit-000412,dependency,unit-000004
+unit-000412,dependency,unit-000046
+unit-000412,dependency,unit-000047
+unit-000412,dependency,unit-000315
+unit-000412,dependency,unit-000316
+unit-000412,member-of,unit-000108
+unit-000412,value-type,enum
+unit-000412,cardinality,at-most-one
+unit-000412,allowed-value,owner
+unit-000412,allowed-value,administrator
+unit-000412,allowed-value,member
+unit-000412,allowed-value,outside-helper
