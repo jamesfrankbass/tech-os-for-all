@@ -6040,3 +6040,14 @@ unit-000412,allowed-value,owner
 unit-000412,allowed-value,administrator
 unit-000412,allowed-value,member
 unit-000412,allowed-value,outside-helper
+unit-000413,unit-of-governance-type,definition
+unit-000413,value,The attribute on a person's record stating what the person does that needs their access.
+unit-000413,technical-statement,Key `duty`. Value: one sentence saying what the person does in the `tech-estate` that needs the access they hold.
+unit-000413,governed-by,unit-000001
+unit-000413,permission,unit-000049
+unit-000413,name-evidence,unit-000069: Appropriateness: duty is the everyday word for the work a person is expected to do.
+unit-000413,dependency,unit-000004
+unit-000413,dependency,unit-000315
+unit-000413,member-of,unit-000108
+unit-000413,value-type,text
+unit-000413,cardinality,at-most-one
