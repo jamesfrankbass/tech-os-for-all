@@ -6836,7 +6836,7 @@ unit-000444,dependency,unit-000443
 unit-000444,scope,wherever-adopted
 unit-000445,unit-of-governance-type,parameter
 unit-000445,value,"A text naming the commands that turn a new machine into a server, set by the step that prepares it."
-unit-000445,technical-statement,"A file of commands for a new machine whose system installs packages with apt-get. The machine's provider takes it, when the machine is ordered, as the text the machine runs at its first start. It runs once, as the administrator, and prints one result line as rule `report-step-result` states, which the provider shows with what the machine printed at that start. Its second line names the `repository` that holds the `task-register`. It MUST hold no secret, and MUST be given to the machine whole and unchanged."
+unit-000445,technical-statement,"A file of commands for a new machine whose system installs packages with apt-get. The provider takes it as the text the machine runs at first start. It runs once, as the administrator, and prints one result line as rule `report-step-result` states, which the provider shows with what the machine printed. Its second line names the `repository` that holds the `task-register`. It MUST hold no secret, and MUST reach the machine whole and unchanged. Where a provider refuses it plain, it MAY be given packed: compressed, inside a text that makes the machine's first-start software write and run it once."
 unit-000445,governed-by,unit-000001
 unit-000445,permission,unit-000049
 unit-000445,name-evidence,unit-000069: Transparency: names the value by what it holds.
