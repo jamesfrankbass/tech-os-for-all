@@ -6131,3 +6131,22 @@ unit-000418,dependency,unit-000045
 unit-000418,dependency,unit-000415
 unit-000418,dependency,unit-000317
 unit-000418,scope,wherever-adopted
+unit-000419,unit-of-governance-type,rule
+unit-000419,value,Each estate asset must name one declared person who takes over when its owner cannot act.
+unit-000419,technical-statement,"For each `estate-asset` whose `record` in the `estate-register` is not `retired`, that record MUST hold one `successor`. The successor MUST have a record in the `person-register` that is not retired and holds `person-role` and `duty`, and that `person-role` MUST NOT be owner."
+unit-000419,governed-by,unit-000001
+unit-000419,permission,unit-000049
+unit-000419,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000419,rationale,"An account only one person can open stays shut when that person cannot act. Its data, and the work that depends on it, are then out of reach (loss, outage)."
+unit-000419,rule-execution,unit-000380
+unit-000419,dependency,unit-000316
+unit-000419,dependency,unit-000002
+unit-000419,dependency,unit-000359
+unit-000419,dependency,unit-000045
+unit-000419,dependency,unit-000416
+unit-000419,dependency,unit-000414
+unit-000419,dependency,unit-000412
+unit-000419,dependency,unit-000413
+unit-000419,dependency,unit-000047
+unit-000419,dependency,unit-000317
+unit-000419,scope,wherever-adopted
