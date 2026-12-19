@@ -5737,13 +5737,17 @@ unit-000379,dependency,unit-000256
 unit-000379,contains,unit-000266
 unit-000379,contains,unit-000364
 unit-000380,unit-of-governance-type,governance-process
-unit-000380,value,Confirm each person's access to an estate asset matches a declared role.
-unit-000380,technical-statement,Placeholder. A role is the named set of access that one person holds across a `tech-estate`. Its output and steps are added in a later review round.
+unit-000380,value,Confirm each person with access is declared and each asset is protected.
+unit-000380,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `person-register` and the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
 unit-000380,governed-by,unit-000001
 unit-000380,permission,unit-000049
 unit-000380,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000380,dependency,unit-000315
 unit-000380,dependency,unit-000316
+unit-000380,dependency,unit-000414
+unit-000380,dependency,unit-000359
+unit-000380,dependency,unit-000369
+unit-000380,output,unit-000430
 unit-000380,status,placeholder
 unit-000381,unit-of-governance-type,governance-process
 unit-000381,value,Confirm each AI agent is declared with what it may reach.
