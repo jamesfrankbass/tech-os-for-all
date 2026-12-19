@@ -5587,7 +5587,7 @@ echo ""FIXED: the estate register of $name now holds each asset as given: $added
 unit-000367,replaced-by,unit-000422
 unit-000368,unit-of-governance-type,process-step
 unit-000368,value,List each detail the estate register still lacks.
-unit-000368,technical-statement,Reads the `estate-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `register-gap-listing` states. It runs whether or not `record-estate-asset` had cause to run.
+unit-000368,technical-statement,Reads the `estate-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `register-gap-listing` states. It runs whether or not `record-register-entry` had cause to run.
 unit-000368,governed-by,unit-000001
 unit-000368,permission,unit-000049
 unit-000368,name-evidence,unit-000072: An imperative verb names the action.
@@ -5631,8 +5631,8 @@ $listed
 LIST
 program='import csv, io, sys
 NEEDED = [""asset-kind"", ""purpose"", ""location"", ""owning-account""]
-OTHER = [""provider"", ""access-holder"", ""plan"", ""monthly-fee"", ""renewal-date"", ""recovery-route"", ""exit-route""]
-NONE = [""plan"", ""renewal-date"", ""recovery-route""]
+OTHER = [""provider"", ""access-holder"", ""plan"", ""monthly-fee"", ""renewal-date"", ""recovery-route"", ""exit-route"", ""two-step-sign-in"", ""successor""]
+NONE = [""plan"", ""renewal-date"", ""recovery-route"", ""two-step-sign-in""]
 def table(path):
     with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
 records, rows = table(sys.argv[1] + ""/estate-register.csv""), table(sys.argv[1] + ""/estate-register-attributes.csv"")
