@@ -7334,3 +7334,15 @@ unit-000459,value-type,enum
 unit-000459,cardinality,at-most-one
 unit-000459,allowed-value,passed
 unit-000459,allowed-value,failed
+unit-000460,unit-of-governance-type,rule
+unit-000460,value,Each step in which a person acts on a provider's screens must be guided by the agent one screen at a time.
+unit-000460,technical-statement,"Where a `process-step` has a person act on a provider's screens, the agent MUST first give every action the step requires in one message, then, within the same stop, guide one screen at a time, saying whether each screen shown is right before the next instruction. It MUST ask for only the lines it needs of a provider's text, and MUST NOT ask for a secret, as rule `no-secret-in-register` defines one. Where the provider requires something the step does not name, such as a sign-in key, it MUST say what the person does with it and where to keep it."
+unit-000460,governed-by,unit-000001
+unit-000460,permission,unit-000049
+unit-000460,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000460,rationale,"A person given a list of steps for a provider's screens loses their place, cannot tell whether a screen is right, and may paste a secret into a conversation that keeps it; the sitting then ends unfinished or unsafe (cost, leak)."
+unit-000460,rule-execution,unit-000300
+unit-000460,dependency,unit-000011
+unit-000460,dependency,unit-000376
+unit-000460,member-of,unit-000295
+unit-000460,scope,wherever-adopted
