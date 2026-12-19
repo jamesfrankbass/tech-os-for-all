@@ -5168,12 +5168,11 @@ unit-000378,value-type,text
 unit-000378,cardinality,at-most-one
 unit-000359,unit-of-governance-type,definition
 unit-000359,value,The dataset in which an owner declares every estate asset of one tech estate.
-unit-000359,technical-statement,"The `read-dataset` that rule `declare-every-asset` requires: estate-register.csv and estate-register-attributes.csv at the root of one `repository`, whose record IDs take the prefix asset and the numbers rule `number-own-record-apart` requires. Each `record` describes one `estate-asset`, which its `variable` names. A record declares its asset only when it holds `asset-kind`, `purpose`, `location` and `owning-account`. It is complete when it also holds `provider`, `access-holder`, `plan`, `monthly-fee`, `renewal-date`, `recovery-route` and `exit-route`. A record MUST NOT hold any other key, apart from `status` and `replaced-by` as FOUNDATION.md section 3 uses them. The word none is a value only where a key's definition names it."
+unit-000359,technical-statement,"The `register` that rule `declare-every-asset` requires, with the prefix asset. Each `record` describes one `estate-asset`, which its `variable` names. A record declares its asset only when it holds `asset-kind`, `purpose`, `location` and `owning-account`. It is complete when it also holds `provider`, `access-holder`, `plan`, `monthly-fee`, `renewal-date`, `recovery-route`, `exit-route`, `two-step-sign-in` and `successor`."
 unit-000359,governed-by,unit-000001
 unit-000359,permission,unit-000049
 unit-000359,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list of items, and estate states what it lists."
-unit-000359,dependency,unit-000006
-unit-000359,dependency,unit-000145
+unit-000359,dependency,unit-000411
 unit-000359,dependency,unit-000002
 unit-000359,dependency,unit-000316
 unit-000359,dependency,unit-000315
@@ -5189,9 +5188,8 @@ unit-000359,dependency,unit-000356
 unit-000359,dependency,unit-000357
 unit-000359,dependency,unit-000358
 unit-000359,dependency,unit-000378
-unit-000359,dependency,unit-000030
-unit-000359,dependency,unit-000031
-unit-000359,dependency,unit-000327
+unit-000359,dependency,unit-000415
+unit-000359,dependency,unit-000416
 unit-000360,unit-of-governance-type,parameter
 unit-000360,value,"A text naming each estate asset found, with the details known of it, set by the step that drafts it."
 unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line holds the asset's `variable`, each key that `estate-register` names with the value held or suggested, and each of those keys still without a value. Lines come in two groups. First, each new asset for which the agent can give every value its record needs to declare it, as `estate-register` defines. Then every other line."
