@@ -6505,3 +6505,17 @@ unit-000424,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000424,runs,unit-000422
 unit-000424,part-of,unit-000369
 unit-000424,predecessor,unit-000372
+unit-000425,unit-of-governance-type,parameter
+unit-000425,value,"A text naming each estate asset whose access breaks a rule, set by the step that lists them."
+unit-000425,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register` and the `person-register` were read whole from the main branch, it MUST be ACTION when a `record` that is not `retired` breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`, or does not declare its person as `person-register` states, naming each such record and what it lacks, and CONFIRMED otherwise. It MUST be CONFIRMED where that branch holds no estate register."
+unit-000425,governed-by,unit-000001
+unit-000425,permission,unit-000049
+unit-000425,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000425,dependency,unit-000190
+unit-000425,dependency,unit-000359
+unit-000425,dependency,unit-000414
+unit-000425,dependency,unit-000148
+unit-000425,dependency,unit-000002
+unit-000425,dependency,unit-000045
+unit-000425,value-type,text
+unit-000425,cardinality,exactly-one
