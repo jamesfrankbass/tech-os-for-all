@@ -7307,3 +7307,16 @@ unit-000457,dependency,unit-000443
 unit-000457,member-of,unit-000108
 unit-000457,value-type,text
 unit-000457,cardinality,at-most-one
+unit-000458,unit-of-governance-type,definition
+unit-000458,value,The attribute on a scheduled task's record in the task log stating when its latest run ended.
+unit-000458,technical-statement,"Key `end-time`. Value: the time at which the latest run of the `scheduled-task` ended, written as `look-time` is."
+unit-000458,governed-by,unit-000001
+unit-000458,permission,unit-000049
+unit-000458,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the time a run ended."
+unit-000458,dependency,unit-000004
+unit-000458,dependency,unit-000437
+unit-000458,dependency,unit-000443
+unit-000458,dependency,unit-000457
+unit-000458,member-of,unit-000108
+unit-000458,value-type,text
+unit-000458,cardinality,at-most-one
