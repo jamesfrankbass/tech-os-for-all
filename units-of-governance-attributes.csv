@@ -5819,3 +5819,11 @@ unit-000390,permission,unit-000049
 unit-000390,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000390,dependency,unit-000315
 unit-000390,status,placeholder
+unit-000391,unit-of-governance-type,governance-process
+unit-000391,value,Confirm a domain name declares its purpose and where it points.
+unit-000391,technical-statement,Placeholder. Its output and steps are added in a later review round.
+unit-000391,governed-by,unit-000001
+unit-000391,permission,unit-000049
+unit-000391,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000391,dependency,unit-000315
+unit-000391,status,placeholder
