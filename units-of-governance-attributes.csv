@@ -6647,3 +6647,14 @@ if [ ""$faults"" != ""none"" ] || [ -n ""$partial"" ]; then
   stop ""settle each point for these estate assets, turning on two-step sign-in yourself where it is off, then give your agent the new details: $faults.$partial""
 fi
 echo ""CONFIRMED: each of the $assets estate assets of $name names only declared access holders, has two-step sign-in on or needs no sign-in, and names a successor; each of its $people people is declared."""
+unit-000430,unit-of-governance-type,definition
+unit-000430,value,A statement of whether each person's access is declared and each estate asset is protected and has a successor.
+unit-000430,technical-statement,"The output of `confirm-person-access`. Access is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `access-gap-listing` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000430,governed-by,unit-000001
+unit-000430,permission,unit-000049
+unit-000430,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000430,dependency,unit-000414
+unit-000430,dependency,unit-000359
+unit-000430,dependency,unit-000190
+unit-000430,contains,unit-000421
+unit-000430,contains,unit-000425
