@@ -5992,3 +5992,18 @@ unit-000409,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000409,runs,unit-000393
 unit-000409,part-of,unit-000318
 unit-000409,predecessor,unit-000408
+unit-000410,unit-of-governance-type,rule
+unit-000410,value,"Each item that a response refers to by a number, code or name must be explained in one sentence in that same response."
+unit-000410,technical-statement,"A `response` that refers to a `request`, an `issue`, a step of a process or plan, a `record` or any other item by a number, code or name, such as #372 or T21, MUST say what that item is in one sentence, in the same `response`, at or before the first such reference. A reference the reader can only resolve by reading an earlier `response` does not meet this rule. One explanation serves every later reference to the item in that response. The rule covers every `response`, including one that answers a message naming the item."
+unit-000410,governed-by,unit-000001
+unit-000410,permission,unit-000049
+unit-000410,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000410,rationale,"A bare number or name makes the reader search earlier messages for its meaning, which costs time and invites a decision about the wrong item."
+unit-000410,rule-execution,unit-000300
+unit-000410,dependency,unit-000303
+unit-000410,dependency,unit-000210
+unit-000410,dependency,unit-000054
+unit-000410,dependency,unit-000002
+unit-000410,member-of,unit-000295
+unit-000410,scope,wherever-adopted
+unit-000410,session-hook,pre-response
