@@ -5786,11 +5786,15 @@ unit-000384,dependency,unit-000006
 unit-000384,status,placeholder
 unit-000385,unit-of-governance-type,governance-process
 unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
-unit-000385,technical-statement,Placeholder. A server is a machine that runs tasks with no person present. Its output and steps are added in a later review round.
+unit-000385,technical-statement,"Placeholder until it has run in an adopting repository. Covers each `server` of one `tech-estate` and its `task-register`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. Creating a server again, and adding, changing or retiring a `scheduled-task`, are each a further run."
 unit-000385,governed-by,unit-000001
 unit-000385,permission,unit-000049
 unit-000385,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000385,dependency,unit-000315
+unit-000385,dependency,unit-000436
+unit-000385,dependency,unit-000442
+unit-000385,dependency,unit-000369
+unit-000385,output,unit-000450
 unit-000385,status,placeholder
 unit-000386,unit-of-governance-type,governance-process
 unit-000386,value,Confirm each call an AI agent makes to another service is declared.
@@ -6208,7 +6212,7 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!"")}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!"")}
 CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""]}
 def bad(text):
     print(text); sys.exit(1)
@@ -6240,6 +6244,8 @@ def entries():
         if not given: bad(""give at least one detail of %s; no value may hold a comma."" % item)
         for text in given.get(""monthly-fee"", []):
             if not re.fullmatch(""(0|[1-9][0-9]*)([.][0-9]{1,2})? [A-Z]{3}"", text): bad(""give the monthly-fee of %s as a number, a space and a three-letter currency code."" % item)
+        for text in given.get(""schedule"", []):
+            if not re.fullmatch(""hourly|daily at CLOCK|weekly on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) at CLOCK|monthly on day ([1-9]|1[0-9]|2[0-8]) at CLOCK"".replace(""CLOCK"", ""([01][0-9]|2[0-3]):[0-5][0-9]""), text): bad(""give the schedule of %s as hourly, daily at 02:30, weekly on monday at 02:30 or monthly on day 1 at 02:30, with the time in Coordinated Universal Time."" % item)
         for text in given.get(""renewal-date"", []):
             try: dated = text in (""monthly"", ""none"") or bool(re.fullmatch(""[0-9]{4}-[0-9]{2}-[0-9]{2}"", text) and datetime.date(int(text[0:4]), int(text[5:7]), int(text[8:10])))
             except ValueError: dated = False
@@ -6706,3 +6712,625 @@ unit-000435,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000435,runs,unit-000429
 unit-000435,part-of,unit-000380
 unit-000435,predecessor,unit-000434
+unit-000436,unit-of-governance-type,definition
+unit-000436,value,A machine that runs work with no person present.
+unit-000436,technical-statement,"An `estate-asset` that a `record` of the `estate-register` declares with `asset-kind` service. No person signs in to it for routine work. Its `owner` MUST be able to create it again from nothing. It MAY be the only holder of its own key, of a sign-in that an `ai-agent` running on it needs, of working files that its work can make again, and of what its tasks printed and results it has yet to report; it MUST be the only holder of nothing else. When it is created again, its owner removes the old machine's key from the repository."
+unit-000436,governed-by,unit-000001
+unit-000436,permission,unit-000049
+unit-000436,name-evidence,unit-000069: Appropriateness: server is the established computing term for a machine that works unattended.
+unit-000436,dependency,unit-000316
+unit-000436,dependency,unit-000002
+unit-000436,dependency,unit-000359
+unit-000436,dependency,unit-000349
+unit-000436,dependency,unit-000047
+unit-000436,dependency,unit-000050
+unit-000437,unit-of-governance-type,definition
+unit-000437,value,A piece of work that a server runs at set times with no person present.
+unit-000437,technical-statement,"One command that one `server` runs at set times, in its copy of the files of the `repository` that declares the task. A run passes when the command ends with exit status 0. It fails otherwise, and when it has not ended after six hours. Where several of its times pass before it can start, it runs once for them all."
+unit-000437,governed-by,unit-000001
+unit-000437,permission,unit-000049
+unit-000437,name-evidence,unit-000069: Appropriateness: scheduled task is the established term for work a machine starts by the clock.
+unit-000437,dependency,unit-000436
+unit-000437,dependency,unit-000145
+unit-000438,unit-of-governance-type,definition
+unit-000438,value,The attribute on a scheduled task's record stating what the task is for.
+unit-000438,technical-statement,"Key `task-purpose`. Value: one sentence naming what the `scheduled-task` does for its `owner`, exact enough to tell whether another task does the same work."
+unit-000438,governed-by,unit-000001
+unit-000438,permission,unit-000049
+unit-000438,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the purpose of a task."
+unit-000438,dependency,unit-000004
+unit-000438,dependency,unit-000437
+unit-000438,dependency,unit-000047
+unit-000438,member-of,unit-000108
+unit-000438,value-type,text
+unit-000438,cardinality,at-most-one
+unit-000439,unit-of-governance-type,definition
+unit-000439,value,The attribute on a scheduled task's record stating when the task runs.
+unit-000439,technical-statement,"Key `schedule`. Value: one of four forms, in lower case, with each time in 24-hour form in Coordinated Universal Time. hourly: at the start of every hour. daily at 02:30. weekly on monday at 02:30, with the day's full English name. monthly on day 1 at 02:30, with a day from 1 to 28. A `scheduled-task` first runs at the first such time after its `server` first reads its record."
+unit-000439,governed-by,unit-000001
+unit-000439,permission,unit-000049
+unit-000439,name-evidence,unit-000069: Appropriateness: schedule is the everyday word for the times at which something happens.
+unit-000439,dependency,unit-000004
+unit-000439,dependency,unit-000437
+unit-000439,dependency,unit-000436
+unit-000439,member-of,unit-000108
+unit-000439,value-type,text
+unit-000439,cardinality,at-most-one
+unit-000440,unit-of-governance-type,definition
+unit-000440,value,The attribute on a scheduled task's record naming the server that runs the task.
+unit-000440,technical-statement,Key `task-server`. Value: the `variable` of the one `record` in the `estate-register` that declares the `server` that runs the `scheduled-task`. The machine's own name MUST be that `variable`; a server takes only the tasks that name it.
+unit-000440,governed-by,unit-000001
+unit-000440,permission,unit-000049
+unit-000440,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the server of a task."
+unit-000440,dependency,unit-000004
+unit-000440,dependency,unit-000437
+unit-000440,dependency,unit-000436
+unit-000440,dependency,unit-000359
+unit-000440,dependency,unit-000017
+unit-000440,dependency,unit-000002
+unit-000440,member-of,unit-000108
+unit-000440,value-type,text
+unit-000440,cardinality,at-most-one
+unit-000441,unit-of-governance-type,definition
+unit-000441,value,The attribute on a scheduled task's record holding the command the server runs.
+unit-000441,technical-statement,"Key `task-command`. Value: one line that the `server` gives to the bash shell, under an account without administrator rights, in its copy of the `main-branch` of the `repository`. There TASK_NAME holds the task's `variable` and TASK_DATA names a folder for working files, which the task MUST be able to make again. Longer work, and any line that would hold a comma or a vertical bar, is a file in the repository that the line runs. The value MUST NOT hold a secret."
+unit-000441,governed-by,unit-000001
+unit-000441,permission,unit-000049
+unit-000441,name-evidence,unit-000069: Appropriateness: command is the established computing term for an instruction given to a shell.
+unit-000441,dependency,unit-000004
+unit-000441,dependency,unit-000437
+unit-000441,dependency,unit-000436
+unit-000441,dependency,unit-000145
+unit-000441,dependency,unit-000148
+unit-000441,dependency,unit-000017
+unit-000441,member-of,unit-000108
+unit-000441,value-type,text
+unit-000441,cardinality,at-most-one
+unit-000442,unit-of-governance-type,definition
+unit-000442,value,The dataset in which an owner declares every scheduled task of one tech estate.
+unit-000442,technical-statement,"The `register` that rule `declare-every-task` requires, with the prefix task. Each `record` describes one `scheduled-task`, which its `variable` names. A record declares its task only when it holds `task-purpose`, `schedule`, `task-server` and `task-command`, and is then complete."
+unit-000442,governed-by,unit-000001
+unit-000442,permission,unit-000049
+unit-000442,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and task states what it lists."
+unit-000442,dependency,unit-000411
+unit-000442,dependency,unit-000002
+unit-000442,dependency,unit-000017
+unit-000442,dependency,unit-000437
+unit-000442,dependency,unit-000438
+unit-000442,dependency,unit-000439
+unit-000442,dependency,unit-000440
+unit-000442,dependency,unit-000441
+unit-000442,dependency,unit-000315
+unit-000442,dependency,unit-000047
+unit-000443,unit-of-governance-type,definition
+unit-000443,value,The dataset in which a server states when it last worked and how each scheduled task last ended.
+unit-000443,technical-statement,"The `read-dataset` of two tables, task-log.csv and task-log-attributes.csv, on the branch named task-log of the `repository` that holds the `task-register`, with the prefix log. A `server` writes it; no person does. It holds one `record` for each server that has looked for work and each `scheduled-task` that has run, whose `variable` is that server's or task's; a server and a task of one name share a record. A server's record holds `look-time`; a task's holds `end-time` and `run-result`. It is not a `register`, and holds nothing a task printed."
+unit-000443,governed-by,unit-000001
+unit-000443,permission,unit-000049
+unit-000443,name-evidence,unit-000069: Appropriateness: log is the established computing term for a machine's own record of what it did.
+unit-000443,dependency,unit-000006
+unit-000443,dependency,unit-000436
+unit-000443,dependency,unit-000437
+unit-000443,dependency,unit-000442
+unit-000443,dependency,unit-000145
+unit-000443,dependency,unit-000017
+unit-000443,dependency,unit-000002
+unit-000443,dependency,unit-000411
+unit-000444,unit-of-governance-type,rule
+unit-000444,value,"Each scheduled task must be declared in the task register, and a server must run no other."
+unit-000444,technical-statement,"A `server` MUST run only each `scheduled-task` that a `record` of the `task-register` on the `main-branch` declares, is not `retired`, and names that server in `task-server`. While no task runs, it MUST look for changes to that register at least every ten minutes. It MUST run one task at a time, MUST start each within ten minutes after the time its `schedule` gives or, where tasks due earlier run or wait, after the last of them ends, and MUST write each result to the `task-log`. What a server runs changes only by a change to that `main-branch`."
+unit-000444,governed-by,unit-000001
+unit-000444,permission,unit-000049
+unit-000444,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000444,rationale,"Work that a machine does unseen can fail, cost money or send data out without its owner knowing. A task that is not declared cannot be reviewed, stopped or moved to another machine (outage, leak, cost, lock-in)."
+unit-000444,rule-execution,unit-000385
+unit-000444,dependency,unit-000436
+unit-000444,dependency,unit-000437
+unit-000444,dependency,unit-000442
+unit-000444,dependency,unit-000148
+unit-000444,dependency,unit-000002
+unit-000444,dependency,unit-000045
+unit-000444,dependency,unit-000440
+unit-000444,dependency,unit-000439
+unit-000444,dependency,unit-000443
+unit-000444,scope,wherever-adopted
+unit-000445,unit-of-governance-type,parameter
+unit-000445,value,"A text naming the commands that turn a new machine into a server, set by the step that prepares it."
+unit-000445,technical-statement,"A file of commands for a new machine whose system installs packages with apt-get. The machine's provider takes it, when the machine is ordered, as the text the machine runs at its first start. It runs once, as the administrator, and prints one result line as rule `report-step-result` states, which the provider shows with what the machine printed at that start. Its second line names the `repository` that holds the `task-register`. It MUST hold no secret, and MUST be given to the machine whole and unchanged."
+unit-000445,governed-by,unit-000001
+unit-000445,permission,unit-000049
+unit-000445,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000445,preferred-term,build text
+unit-000445,dependency,unit-000436
+unit-000445,dependency,unit-000145
+unit-000445,dependency,unit-000442
+unit-000445,dependency,unit-000190
+unit-000445,value-type,text
+unit-000445,cardinality,exactly-one
+unit-000446,unit-of-governance-type,process-step
+unit-000446,value,Write the text that builds a server for this repository.
+unit-000446,technical-statement,"Covers the repository whose working copy it runs in; writes nothing to the repository host. It MUST give ACTION where rule `keep-register-private` does not allow that repository, CONFIRMED once the text is written. Its `server-build-text` MUST make a machine that accepts no sign-in by password over the network; installs security updates itself; makes its own key pair and shows only the public half, in its result line; trusts only the repository host's key, as published or else as first met, and shows its fingerprint there; and, under an account without administrator rights, does what rule `declare-every-task` requires of a `server`."
+unit-000446,governed-by,unit-000001
+unit-000446,permission,unit-000049
+unit-000446,name-evidence,unit-000072: An imperative verb names the action.
+unit-000446,dependency,unit-000436
+unit-000446,dependency,unit-000445
+unit-000446,needs,unit-000147
+unit-000446,produces,unit-000445
+unit-000446,status,active
+unit-000446,prerequisite,unit-000170
+unit-000446,script,"set -uf
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+stop() { echo ""ACTION: $1""; exit 1; }
+ask ""$repo"" --jq '""\(.full_name) \(.private) \(.ssh_url)""'; rc=$?
+[ $rc -ne 5 ] || { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+[ $rc -eq 0 ] || stop ""allow your agent to read the repository it is working in ($(said)).""
+address=${out##* }; out=${out% *}; name=${out% *}; private=${out#* }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or run this step in a private repository; rule keep-register-private allows no other place for the task register a server reads.""
+case ""$name"" in *[!A-Za-z0-9._/-]*|*/*/*) stop ""ask your agent to explain the name of repository $name; this step cannot write it into the build text."";; esac
+# The address the host gives for reading the repository with a key: an account, the host's name, and the repository.
+user=${address%%@*}; host=${address#*@}; host=${host%%:*}
+case ""$user$host"" in """"|*[!A-Za-z0-9._-]*) stop ""ask your agent to explain the address the repository host gives for $name; this step cannot write it into the build text."";; esac
+[ ""$address"" = ""$user@$host:$name.git"" ] || stop ""ask your agent to explain the address the repository host gives for $name; this step cannot write it into the build text.""
+# The host's own keys, where the agent may read them; without them the server holds the key it first meets.
+keys=""""; kept=""the key the server first meets, whose fingerprint its result line shows""
+if ask meta --jq '.ssh_keys | join(""|"")'; then
+  case ""$out"" in """"|*[!A-Za-z0-9+/=\|\ -]*) ;; *) keys=$out; kept=""the keys the repository host publishes"";; esac
+fi
+folder=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+file=$folder/server-build.txt
+cat > ""$file"" <<'BUILD'
+#!/bin/bash
+REPOSITORY='@REPOSITORY@'
+HOST='@HOST@'
+HOST_USER='@USER@'
+HOST_KEYS='@KEYS@'
+# Builds this machine into a server. It runs once, as the administrator, at the machine's first start.
+set -u
+fail() { echo ""ACTION: delete this machine and create it again with the same text, or ask your agent to read its start-up log; $1.""; exit 1; }
+[ ""$(id -u)"" = 0 ] || fail ""the build did not run as the administrator""
+command -v apt-get >/dev/null 2>&1 || fail ""this text needs a machine whose system installs packages with apt-get""
+export DEBIAN_FRONTEND=noninteractive
+{ apt-get update -q && apt-get install -y -q git python3 openssh-client unattended-upgrades; } >/dev/null 2>&1 || fail ""the machine could not install its tools""
+printf 'APT::Periodic::Update-Package-Lists ""1"";\nAPT::Periodic::Unattended-Upgrade ""1"";\n' > /etc/apt/apt.conf.d/20auto-upgrades
+mkdir -p /etc/ssh/sshd_config.d
+printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n' > /etc/ssh/sshd_config.d/00-server-build.conf
+systemctl reload ssh >/dev/null 2>&1 || systemctl reload sshd >/dev/null 2>&1 || true
+id tasks >/dev/null 2>&1 || useradd --create-home --shell /bin/bash tasks || fail ""the account that runs tasks could not be made""
+install -d -m 700 -o tasks -g tasks /home/tasks/.ssh
+made=CONFIRMED
+if [ ! -f /home/tasks/.ssh/id_ed25519 ]; then
+  ssh-keygen -q -t ed25519 -N '' -C ""$(hostname)"" -f /home/tasks/.ssh/id_ed25519 || fail ""the machine could not make its key""
+  made=FIXED
+fi
+# The repository host's key: as the build text gives it, or else as this machine first meets it. It is then held, and no other is accepted.
+met=""given by the build text""
+if [ -n ""$HOST_KEYS"" ]; then printf '%s\n' ""$HOST_KEYS"" | tr '|' '\n' | sed ""s|^|$HOST |"" > /home/tasks/.ssh/known_hosts
+elif [ ! -s /home/tasks/.ssh/known_hosts ]; then
+  ssh-keyscan -T 30 ""$HOST"" > /home/tasks/.ssh/known_hosts 2>/dev/null
+  met=""as this machine first met it""
+else met=""as this machine first met it""
+fi
+[ -s /home/tasks/.ssh/known_hosts ] || fail ""the machine could not reach the repository host $HOST""
+marks=$(ssh-keygen -l -f /home/tasks/.ssh/known_hosts 2>/dev/null | awk '{ print $2 }' | sort | tr '\n' ' ' | sed 's/ $//')
+[ -n ""$marks"" ] || fail ""the machine could not read the key of the repository host $HOST""
+printf 'Host %s\n  User %s\n  IdentityFile /home/tasks/.ssh/id_ed25519\n  IdentitiesOnly yes\n' ""$HOST"" ""$HOST_USER"" > /home/tasks/.ssh/config
+chown -R tasks:tasks /home/tasks/.ssh
+mkdir -p /etc/task-runner
+printf '%s:%s.git\n' ""$HOST"" ""$REPOSITORY"" > /etc/task-runner/source
+cat > /usr/local/bin/task-runner <<'RUNNER'
+#!/usr/bin/env python3
+# Runs each due scheduled task that the task register declares for this server, then writes the task log.
+import csv, datetime, fcntl, io, json, os, re, signal, socket, subprocess, sys, threading, time
+HOME = os.path.expanduser(""~"")
+URL = os.environ.get(""TASK_RUNNER_URL"") or io.open(""/etc/task-runner/source"").read().strip()
+NAME = os.environ.get(""TASK_RUNNER_NAME"") or socket.gethostname().split(""."")[0].lower()
+MAIN, LOG, STATE, UNWRITTEN = HOME + ""/main"", HOME + ""/log"", HOME + ""/state.json"", HOME + ""/unwritten.json""
+KEYS = (""task-purpose"", ""schedule"", ""task-server"", ""task-command"")
+CLOCK = ""([01][0-9]|2[0-3]):([0-5][0-9])""
+LIMIT, BEAT, FRESH = 6 * 3600, 300, 55 * 60  # seconds: the longest a task may run; how often a running task is looked at; how old the server's row may grow
+DAYS = [""monday"", ""tuesday"", ""wednesday"", ""thursday"", ""friday"", ""saturday"", ""sunday""]
+def git(where, *words):
+    # One git command; a command that does not end in fifteen minutes counts as failed.
+    try: return subprocess.run([""git"", ""-C"", where] + list(words), capture_output=True, text=True, timeout=900)
+    except subprocess.TimeoutExpired: return subprocess.CompletedProcess(words, 124, """", """")
+def present(): return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None, microsecond=0)
+def stamp(moment): return moment.strftime(""%Y-%m-%dT%H:%M:%SZ"")
+def read(text): return datetime.datetime.strptime(text, ""%Y-%m-%dT%H:%M:%SZ"")
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source))[1:]
+def latest_due(schedule, now):
+    # The latest moment at or before now at which the schedule says the task runs; None where the schedule is not in its form.
+    if schedule == ""hourly"": return now.replace(minute=0, second=0, microsecond=0)
+    found = re.fullmatch(""daily at "" + CLOCK, schedule)
+    if found:
+        due = now.replace(hour=int(found.group(1)), minute=int(found.group(2)), second=0, microsecond=0)
+        return due if due <= now else due - datetime.timedelta(days=1)
+    found = re.fullmatch(""weekly on (%s) at %s"" % (""|"".join(DAYS), CLOCK), schedule)
+    if found:
+        due = now.replace(hour=int(found.group(2)), minute=int(found.group(3)), second=0, microsecond=0)
+        due -= datetime.timedelta(days=(now.weekday() - DAYS.index(found.group(1))) % 7)
+        return due if due <= now else due - datetime.timedelta(days=7)
+    found = re.fullmatch(""monthly on day ([1-9]|1[0-9]|2[0-8]) at "" + CLOCK, schedule)
+    if found:
+        due = now.replace(day=int(found.group(1)), hour=int(found.group(2)), minute=int(found.group(3)), second=0, microsecond=0)
+        if due > now: due = (due.replace(day=1) - datetime.timedelta(days=1)).replace(day=int(found.group(1)))
+        return due
+    return None
+def declared():
+    # Each task the register on main declares for this server, as name -> details.
+    # A record declares its task only when it holds each of the four keys once.
+    held = {}
+    for number, key, text in table(MAIN + ""/task-register-attributes.csv""): held.setdefault(number, {}).setdefault(key, []).append(text)
+    mine = {}
+    for number, name in table(MAIN + ""/task-register.csv""):
+        details = held.get(number, {})
+        if details.get(""status"") == [""retired""]: continue
+        if details.get(""task-server"") == [NAME] and all(len(details.get(key, [])) == 1 for key in KEYS): mine[name] = details
+    return mine
+def owe(name, when, result):
+    # A result stays in a file from the moment its task ends until the task log holds it.
+    owed = json.load(io.open(UNWRITTEN)) if os.path.exists(UNWRITTEN) else {}
+    owed[name] = [when, result]
+    json.dump(owed, io.open(UNWRITTEN, ""w""))
+def write_log(now):
+    # The task log, a read dataset of two tables: this server's record says when it looked for work,
+    # and the record of each task it has run says when the latest run ended and how. No record is ever removed.
+    gate = io.open(HOME + ""/log-lock"", ""w""); fcntl.flock(gate, fcntl.LOCK_EX)
+    owed = json.load(io.open(UNWRITTEN)) if os.path.exists(UNWRITTEN) else {}
+    for attempt in (1, 2):
+        if os.path.isdir(LOG + ""/.git""):
+            if git(LOG, ""fetch"", ""-q"", ""origin"", ""task-log"").returncode == 0: git(LOG, ""reset"", ""-q"", ""--hard"", ""FETCH_HEAD"")
+        elif git(HOME, ""clone"", ""-q"", ""--branch"", ""task-log"", ""--single-branch"", URL, LOG).returncode:
+            git(HOME, ""init"", ""-q"", LOG); git(LOG, ""checkout"", ""-q"", ""--orphan"", ""task-log""); git(LOG, ""remote"", ""add"", ""origin"", URL)
+        names = [row for row in table(LOG + ""/task-log.csv"") if len(row) == 2]
+        number = {name: record for record, name in names}
+        held = {}
+        for row in table(LOG + ""/task-log-attributes.csv""):
+            if len(row) == 3: held.setdefault(row[0], {})[row[1]] = row[2]
+        def record(name):
+            if name not in number:
+                number[name] = ""log-%06d"" % (max([500000] + [int(found[4:]) for found in number.values() if re.fullmatch(""log-[0-9]{6}"", found)]) + 1)
+                names.append([number[name], name])
+            return held.setdefault(number[name], {})
+        try: fresh = (now - read(held.get(number.get(NAME), {}).get(""look-time"", """"))).total_seconds() < FRESH
+        except ValueError: fresh = False
+        if not owed and fresh: return True
+        for name, (when, result) in owed.items(): record(name).update({""end-time"": when, ""run-result"": result})
+        record(NAME)[""look-time""] = stamp(now)
+        with io.open(LOG + ""/task-log.csv"", ""w"", encoding=""utf-8"", newline="""") as target: csv.writer(target, lineterminator=""\r\n"").writerows([[""record_id"", ""variable""]] + names)
+        with io.open(LOG + ""/task-log-attributes.csv"", ""w"", encoding=""utf-8"", newline="""") as target:
+            csv.writer(target, lineterminator=""\r\n"").writerows([[""record_id"", ""attribute"", ""value""]] + [[found, key, held[found][key]] for found, name in names for key in (""look-time"", ""end-time"", ""run-result"") if key in held.get(found, {})])
+        git(LOG, ""add"", ""task-log.csv"", ""task-log-attributes.csv"")
+        git(LOG, ""-c"", ""user.name="" + NAME, ""-c"", ""user.email="", ""commit"", ""-q"", ""-m"", ""Task log of %s at %s"" % (NAME, stamp(now)))
+        if git(LOG, ""push"", ""-q"", ""origin"", ""HEAD:refs/heads/task-log"").returncode == 0:
+            if os.path.exists(UNWRITTEN): os.remove(UNWRITTEN)
+            return True
+        # Another server may have written first: read the log again and try once more.
+    return False
+def main():
+    lock = io.open(HOME + ""/lock"", ""w"")
+    try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: return ""an earlier run is still working""
+    if not os.path.isdir(MAIN + ""/.git""):
+        if git(HOME, ""clone"", ""-q"", ""--branch"", ""main"", ""--single-branch"", URL, MAIN).returncode: return ""the repository does not yet admit this server's key""
+    elif git(MAIN, ""fetch"", ""-q"", ""origin"", ""main"").returncode or git(MAIN, ""reset"", ""-q"", ""--hard"", ""origin/main"").returncode: return ""the repository could not be read""
+    git(MAIN, ""clean"", ""-q"", ""-fd"")
+    now, started = present(), time.monotonic()
+    state = json.load(io.open(STATE)) if os.path.exists(STATE) else {}
+    mine = declared()
+    # Each task is first seen at this reading, whether or not this start reaches it.
+    for name in mine: state.setdefault(name, {""seen"": stamp(now)})
+    json.dump(state, io.open(STATE, ""w""))
+    if not write_log(now): return ""the task log could not be written; the key needs write access""
+    ended = 0
+    os.makedirs(HOME + ""/output"", exist_ok=True); os.makedirs(HOME + ""/data"", exist_ok=True)
+    # The task whose time came first runs first.
+    times = {name: latest_due(mine[name][""schedule""][0], now) for name in mine}
+    for name in sorted(mine, key=lambda name: (times[name] or datetime.datetime.min, name)):
+        entry = state[name]
+        schedule, command, due = mine[name][""schedule""][0], mine[name][""task-command""][0], times[name]
+        if entry.get(""form"") == schedule + ""|"" + command and due is None: continue
+        if due is not None and command and read(entry.get(""ran"") or entry[""seen""]) >= due: continue
+        entry[""form""] = schedule + ""|"" + command
+        if due is None or not command: result = ""failed""
+        else:
+            with io.open(""%s/output/%s.txt"" % (HOME, name), ""w"") as output:
+                task = subprocess.Popen([""bash"", ""-c"", command], cwd=MAIN, stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, env={""PATH"": ""/usr/local/bin:/usr/bin:/bin"", ""HOME"": HOME, ""TASK_NAME"": name, ""TASK_DATA"": HOME + ""/data"", ""LANG"": ""C.UTF-8""})
+                # At its limit the task is stopped with all it started, whatever else this program is doing then.
+                over = threading.Event()
+                def stop(group=task.pid):
+                    over.set()
+                    try: os.killpg(group, signal.SIGKILL)
+                    except OSError: pass
+                watch = threading.Timer(LIMIT, stop); watch.daemon = True; watch.start()
+                while True:
+                    try: code = task.wait(timeout=BEAT); break
+                    except subprocess.TimeoutExpired: write_log(present())  # the task still runs: say that the server works
+                watch.cancel()
+                if over.is_set(): code = 124
+            result = ""passed"" if code == 0 else ""failed""
+        entry[""ran""] = stamp(present())
+        owe(name, entry[""ran""], result); ended += 1
+        json.dump(state, io.open(STATE, ""w""))
+        # After a long task the register may have changed: end here, so that the next start reads it again before any other task runs.
+        if time.monotonic() - started > BEAT: break
+    for name in [name for name in state if name not in mine]: del state[name]
+    json.dump(state, io.open(STATE, ""w""))
+    if not ended: return ""nothing was due""
+    if not write_log(present()): return ""the task log could not be written; the key needs write access""
+    return ""%d task(s) ran"" % ended
+if __name__ == ""__main__"": print(main())
+RUNNER
+chmod 755 /usr/local/bin/task-runner
+printf '[Unit]\nDescription=Run each due scheduled task\nAfter=network-online.target\nWants=network-online.target\n[Service]\nType=oneshot\nUser=tasks\nExecStart=/usr/local/bin/task-runner\nTimeoutStartSec=7h\n' > /etc/systemd/system/task-runner.service
+printf '[Unit]\nDescription=Look for due scheduled tasks every five minutes\n[Timer]\nOnCalendar=*:0/5\nPersistent=true\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/task-runner.timer
+systemctl daemon-reload && systemctl enable --now task-runner.timer >/dev/null 2>&1 || fail ""the task runner could not be switched on""
+echo ""$made: this machine is the server $(hostname | cut -d. -f1 | tr 'A-Z' 'a-z'), and takes its tasks from $REPOSITORY at $HOST, whose key ($met) has the fingerprint $marks. Add this key to that repository as a deploy key with write access: $(cat /home/tasks/.ssh/id_ed25519.pub)""
+BUILD
+text=$(awk -v name=""$name"" -v host=""$host"" -v user=""$user"" -v keys=""$keys"" 'NR == 2 { sub(/@REPOSITORY@/, name) } NR == 3 { sub(/@HOST@/, host) } NR == 4 { sub(/@USER@/, user) } NR == 5 { print ""HOST_KEYS=\047"" keys ""\047""; next } { print }' ""$file"") && printf '%s\n' ""$text"" > ""$file"" || stop ""ask your agent to run this step again; it could not write the build text.""
+[ ""$(sed -n 2,4p ""$file"" | tr '\n' ' ')"" = ""REPOSITORY='$name' HOST='$host' HOST_USER='$user' "" ] || stop ""ask your agent to run this step again; the build text does not name repository $name.""
+echo ""CONFIRMED: repository $name is private, as rule keep-register-private requires of the place a server takes its tasks from. The text that builds a server for it is in the file $file, $(wc -l < ""$file"" | tr -d ' ') lines long; it holds no secret, and makes the server trust $kept. Your agent gives it to you whole and unchanged."""
+unit-000447,unit-of-governance-type,process-step
+unit-000447,value,"Create a machine at your provider, giving the build text as the text it runs at first start. Add the key it shows to this repository with write access, then reply. Reply alone where your agent says your server already works."
+unit-000447,technical-statement,"The agent MUST give `server-build-text` whole; MUST name the system, the machine name, and a size of at least 8 GB of memory where an `ai-agent` will run on the `server`; and MUST show each `register-entry` it will write: for a new server, its record and one `scheduled-task` proving it works. It MUST say the reply is the approval rule `register-checks` requires. Where the `task-log` shows a declared server working, it MUST show only the entries. The reply sets those entries, corrected as it says; a reply wanting no server sets none. The machine prints the key at first start."
+unit-000447,governed-by,unit-000001
+unit-000447,permission,unit-000049
+unit-000447,name-evidence,unit-000072: An imperative verb names the action.
+unit-000447,dependency,unit-000436
+unit-000447,dependency,unit-000437
+unit-000447,dependency,unit-000443
+unit-000447,dependency,unit-000050
+unit-000447,dependency,unit-000047
+unit-000447,needs,unit-000445
+unit-000447,produces,unit-000420
+unit-000447,status,active
+unit-000447,performer,person
+unit-000447,manual-reason,"Only the owner can order and pay for a machine, and only the owner may let a machine write to the repository. This safeguard stops an agent creating machines or granting access by itself."
+unit-000448,unit-of-governance-type,parameter
+unit-000448,value,"A text naming whether each server that has tasks works and each scheduled task last passed, set by the step that reads the task log."
+unit-000448,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when the `task-register` holds no `record` that is not `retired`, or when every such record is complete, its `schedule` in form and its `task-server` a `server` the `estate-register` declares; the `task-log` shows that each such server worked within three hours and has run a task; and no task last failed. It MUST be WAITING where no other point stands and a server has run no task yet, or has not worked and either register changed within thirty minutes. Otherwise it MUST be ACTION, naming each fault."
+unit-000448,governed-by,unit-000001
+unit-000448,permission,unit-000049
+unit-000448,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000448,dependency,unit-000190
+unit-000448,dependency,unit-000442
+unit-000448,dependency,unit-000443
+unit-000448,dependency,unit-000436
+unit-000448,dependency,unit-000148
+unit-000448,dependency,unit-000439
+unit-000448,dependency,unit-000440
+unit-000448,dependency,unit-000359
+unit-000448,dependency,unit-000002
+unit-000448,dependency,unit-000045
+unit-000448,value-type,text
+unit-000448,cardinality,exactly-one
+unit-000449,unit-of-governance-type,process-step
+unit-000449,value,Confirm each server is working and each scheduled task last passed.
+unit-000449,technical-statement,"Reads the `task-register` and the `estate-register` on the main branch of the repository whose working copy it runs in, and the `task-log`; writes nothing. Its result MUST be as `server-state` states, and MUST be ACTION where rule `keep-register-private` does not allow that repository. It runs whether or not `record-register-entry` had cause to run. After a machine is created, the agent MUST run it no sooner than ten minutes after the owner's reply."
+unit-000449,governed-by,unit-000001
+unit-000449,permission,unit-000049
+unit-000449,name-evidence,unit-000072: An imperative verb names the action.
+unit-000449,dependency,unit-000442
+unit-000449,dependency,unit-000359
+unit-000449,dependency,unit-000443
+unit-000449,dependency,unit-000148
+unit-000449,dependency,unit-000422
+unit-000449,dependency,unit-000375
+unit-000449,needs,unit-000147
+unit-000449,produces,unit-000448
+unit-000449,status,active
+unit-000449,prerequisite,unit-000170
+unit-000449,script,"set -uf
+program='import csv, datetime, io, os, re, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+def read(text): return datetime.datetime.strptime(text, ""%Y-%m-%dT%H:%M:%SZ"")
+CLOCK = ""([01][0-9]|2[0-3]):[0-5][0-9]""
+FORM = ""hourly|daily at %s|weekly on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) at %s|monthly on day ([1-9]|1[0-9]|2[0-8]) at %s"" % (CLOCK, CLOCK, CLOCK)
+now, changed = read(sys.argv[2]), sys.argv[3]
+assets, tasks = {name: mine for name, mine in load(""estate-register"")}, load(""task-register"")
+log = dict(load(""task-log""))
+faults, late, failed, passed, unrun, servers, proved = [], [], [], 0, 0, [], set()
+for name, mine in tasks:
+    wrong = [""no %s"" % key for key in (""task-purpose"", ""schedule"", ""task-server"", ""task-command"") if not mine.get(key)]
+    if mine.get(""schedule"") and not re.fullmatch(FORM, mine[""schedule""][0]): wrong.append(""schedule is not in its form"")
+    server = (mine.get(""task-server"") or [""""])[0]
+    if server and server not in assets: wrong.append(""server %s is not declared in the estate register"" % server)
+    elif server and assets[server].get(""asset-kind"") != [""service""]: wrong.append(""server %s is not declared in the estate register with the asset kind service"" % server)
+    if wrong: faults.append(""%s (%s)"" % (name, ""; "".join(wrong))); continue
+    if server not in servers: servers.append(server)
+    result = (log.get(name, {}).get(""run-result"") or [""""])[0]
+    if result: proved.add(server)
+    if not result: unrun += 1
+    elif result == ""passed"": passed += 1
+    else: failed.append(""%s (ended %s)"" % (name, (log[name].get(""end-time"") or [""at a time the log does not give""])[0]))
+for server in servers:
+    looked = (log.get(server, {}).get(""look-time"") or [""""])[0]
+    try: age = (now - read(looked)).total_seconds()
+    except ValueError: age = None
+    if age is None: late.append(""%s (has never written to the task log)"" % server)
+    elif age > 3 * 3600: late.append(""%s (last worked at %s)"" % (server, looked))
+fresh = changed != ""none"" and (now - read(changed)).total_seconds() < 1800
+print(""%d|%d|%d|%d|%s|%s|%s|%s|%s"" % (len(tasks), len(servers), passed, unrun, "". "".join(faults) or ""none"", "". "".join(late) or ""none"", "". "".join(failed) or ""none"", ""fresh"" if fresh else ""settled"", "", "".join(server for server in servers if server not in proved) or ""none""))'
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or run this step in a private repository; rule keep-register-private allows no other place for a register.""
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+unpack() { printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$1"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $1 it received.""; }
+for reg in estate-register task-register; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(printf '%s' ""$reg"" | tr - ' ') of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    unpack ""$path""
+  done
+done
+[ -f ""$work/task-register.csv"" ] || { echo ""CONFIRMED: the main branch of $name holds no task register, so no server has work to confirm.""; exit 0; }
+# When either register last changed: a server needs a little time after that before it has written.
+changed=none
+for path in task-register-attributes.csv estate-register-attributes.csv; do
+  ask -X GET ""$repo/commits"" -f sha=main -f path=$path -f per_page=1 --jq '.[0].commit.committer.date // ""none""'
+  need $? ""allow your agent to read the history of $name""
+  if [ ""$out"" != ""none"" ] && { [ ""$changed"" = ""none"" ] || [ ""$(printf '%s\n%s\n' ""$out"" ""$changed"" | sort | tail -n 1)"" = ""$out"" ]; }; then changed=$out; fi
+done
+for path in task-log.csv task-log-attributes.csv; do
+  ask -X GET ""$repo/contents/$path"" -f ref=task-log --jq .content; rc=$?
+  if [ $rc -eq 0 ]; then unpack ""$path""; elif [ $rc -ne 4 ]; then need $rc ""allow your agent to read the branches of $name""; fi
+done
+[ -f ""$work/task-log.csv"" ] && [ -f ""$work/task-log-attributes.csv"" ] || rm -f ""$work/task-log.csv"" ""$work/task-log-attributes.csv""
+now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+read_out=$(python3 -I -c ""$program"" ""$work"" ""$now"" ""$changed"" 2>&1) || stop ""ask your agent to correct the registers or the task log of $name; this step could not read them ($(printf '%s\n' ""$read_out"" | tail -n 1 | cut -c 1-160)).""
+old=$IFS; IFS='|'; set -- $read_out; IFS=$old
+tasks=$1; servers=$2; passed=$3; unrun=$4; faults=$5; late=$6; failed=$7; age=$8; unproved=$9
+[ ""$tasks"" != ""0"" ] || { echo ""CONFIRMED: the task register of $name holds no scheduled task that is not retired, so no server has work to confirm.""; exit 0; }
+points=""""
+[ ""$faults"" = ""none"" ] || points=""$points Give your agent the correct details of these scheduled tasks: $faults.""
+if [ ""$late"" != ""none"" ]; then
+  if [ ""$age"" = ""fresh"" ] && [ -z ""$points"" ] && [ ""$failed"" = ""none"" ]; then echo ""WAITING: a register of $name changed less than thirty minutes ago, and these servers have not written to the task log within three hours: $late. Your agent runs this step again in ten minutes.""; exit 3; fi
+  points=""$points Check at its provider that each of these servers is running, and that its key is among the deploy keys of $name with write access; where both hold, create the server again with the text step prepare-server-build gives, and remove the old machine's key from those deploy keys: $late.""
+fi
+[ ""$failed"" = ""none"" ] || points=""$points Ask your agent to correct the command of each scheduled task that last failed, or to retire it: $failed.""
+[ -z ""$points"" ] || stop ""settle each point for the servers of $name.$points""
+[ ""$unproved"" = ""none"" ] || { echo ""WAITING: each server the task register of $name names wrote to the task log within three hours, but these have not yet run a scheduled task: $unproved. Your agent runs this step again after the next time one is due.""; exit 3; }
+echo ""CONFIRMED: each of the $servers servers the task register of $name names wrote to the task log within three hours, each has run a scheduled task, and none of its $tasks scheduled tasks last failed: $passed passed and $unrun not yet run."""
+unit-000450,unit-of-governance-type,definition
+unit-000450,value,A statement of whether each server is declared and working and each scheduled task last passed.
+unit-000450,technical-statement,"The output of `confirm-server`. The servers are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `server-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000450,governed-by,unit-000001
+unit-000450,permission,unit-000049
+unit-000450,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000450,dependency,unit-000436
+unit-000450,dependency,unit-000442
+unit-000450,dependency,unit-000190
+unit-000450,contains,unit-000421
+unit-000450,contains,unit-000448
+unit-000451,unit-of-governance-type,call-activity
+unit-000451,value,Run `connect-agent-account`.
+unit-000451,technical-statement,Call activity in `confirm-server`.
+unit-000451,governed-by,unit-000001
+unit-000451,permission,unit-000049
+unit-000451,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000451,runs,unit-000170
+unit-000451,part-of,unit-000385
+unit-000452,unit-of-governance-type,call-activity
+unit-000452,value,Run `prepare-server-build`.
+unit-000452,technical-statement,Call activity in `confirm-server`.
+unit-000452,governed-by,unit-000001
+unit-000452,permission,unit-000049
+unit-000452,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000452,runs,unit-000446
+unit-000452,part-of,unit-000385
+unit-000452,predecessor,unit-000451
+unit-000453,unit-of-governance-type,call-activity
+unit-000453,value,Run `create-server`.
+unit-000453,technical-statement,Call activity in `confirm-server`.
+unit-000453,governed-by,unit-000001
+unit-000453,permission,unit-000049
+unit-000453,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000453,runs,unit-000447
+unit-000453,part-of,unit-000385
+unit-000453,predecessor,unit-000452
+unit-000454,unit-of-governance-type,call-activity
+unit-000454,value,Run `record-register-entry`.
+unit-000454,technical-statement,Call activity in `confirm-server`.
+unit-000454,governed-by,unit-000001
+unit-000454,permission,unit-000049
+unit-000454,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000454,runs,unit-000422
+unit-000454,part-of,unit-000385
+unit-000454,predecessor,unit-000453
+unit-000455,unit-of-governance-type,call-activity
+unit-000455,value,Run `confirm-task-log`.
+unit-000455,technical-statement,Call activity in `confirm-server`.
+unit-000455,governed-by,unit-000001
+unit-000455,permission,unit-000049
+unit-000455,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000455,runs,unit-000449
+unit-000455,part-of,unit-000385
+unit-000455,predecessor,unit-000454
+unit-000456,unit-of-governance-type,rule
+unit-000456,value,Each piece of work that runs with no person present must run on a declared server.
+unit-000456,technical-statement,"Work that runs for an `owner` with no person present MUST run on a `server` that the `estate-register` declares, and nowhere else. Where it runs at set times it MUST be a `scheduled-task`. This covers everything an `ai-agent` does with no person present. It does not cover a check that a repository host runs on a change to a `repository`. Nor does it cover a function that a provider builds into what it offers, such as forwarding mail or keeping its own backups, and that runs no code or prompt of the owner's."
+unit-000456,governed-by,unit-000001
+unit-000456,permission,unit-000049
+unit-000456,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000456,rationale,"Work that a vendor's own schedule runs does only what that vendor offers, stops or changes price when the vendor decides, and cannot be listed, reviewed or moved with the rest (lock-in, outage, cost)."
+unit-000456,rule-execution,unit-000385
+unit-000456,dependency,unit-000047
+unit-000456,dependency,unit-000437
+unit-000456,dependency,unit-000436
+unit-000456,dependency,unit-000359
+unit-000456,dependency,unit-000050
+unit-000456,dependency,unit-000145
+unit-000456,scope,wherever-adopted
+unit-000457,unit-of-governance-type,definition
+unit-000457,value,The attribute on a server's record in the task log stating when the server last worked.
+unit-000457,technical-statement,"Key `look-time`. Value: a time at which the `server` looked for work or ran a task, no more than an hour before the latest such time, in Coordinated Universal Time, written as 2026-01-31T02:30:00Z."
+unit-000457,governed-by,unit-000001
+unit-000457,permission,unit-000049
+unit-000457,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the time of a look for work."
+unit-000457,dependency,unit-000004
+unit-000457,dependency,unit-000436
+unit-000457,dependency,unit-000443
+unit-000457,member-of,unit-000108
+unit-000457,value-type,text
+unit-000457,cardinality,at-most-one
+unit-000458,unit-of-governance-type,definition
+unit-000458,value,The attribute on a scheduled task's record in the task log stating when its latest run ended.
+unit-000458,technical-statement,"Key `end-time`. Value: the time at which the latest run of the `scheduled-task` ended, written as `look-time` is."
+unit-000458,governed-by,unit-000001
+unit-000458,permission,unit-000049
+unit-000458,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the time a run ended."
+unit-000458,dependency,unit-000004
+unit-000458,dependency,unit-000437
+unit-000458,dependency,unit-000443
+unit-000458,dependency,unit-000457
+unit-000458,member-of,unit-000108
+unit-000458,value-type,text
+unit-000458,cardinality,at-most-one
+unit-000459,unit-of-governance-type,definition
+unit-000459,value,The attribute on a scheduled task's record in the task log stating how its latest run ended.
+unit-000459,technical-statement,"Key `run-result`. Value: passed where the latest run of the `scheduled-task` passed, as that definition states; failed otherwise."
+unit-000459,governed-by,unit-000001
+unit-000459,permission,unit-000049
+unit-000459,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the result of a run."
+unit-000459,dependency,unit-000004
+unit-000459,dependency,unit-000437
+unit-000459,dependency,unit-000443
+unit-000459,member-of,unit-000108
+unit-000459,value-type,enum
+unit-000459,cardinality,at-most-one
+unit-000459,allowed-value,passed
+unit-000459,allowed-value,failed
