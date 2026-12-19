@@ -7295,3 +7295,15 @@ unit-000456,dependency,unit-000359
 unit-000456,dependency,unit-000050
 unit-000456,dependency,unit-000145
 unit-000456,scope,wherever-adopted
+unit-000457,unit-of-governance-type,definition
+unit-000457,value,The attribute on a server's record in the task log stating when the server last worked.
+unit-000457,technical-statement,"Key `look-time`. Value: a time at which the `server` looked for work or ran a task, no more than an hour before the latest such time, in Coordinated Universal Time, written as 2026-01-31T02:30:00Z."
+unit-000457,governed-by,unit-000001
+unit-000457,permission,unit-000049
+unit-000457,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the time of a look for work."
+unit-000457,dependency,unit-000004
+unit-000457,dependency,unit-000436
+unit-000457,dependency,unit-000443
+unit-000457,member-of,unit-000108
+unit-000457,value-type,text
+unit-000457,cardinality,at-most-one
