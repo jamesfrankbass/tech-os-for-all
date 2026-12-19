@@ -5094,7 +5094,7 @@ unit-000353,value-type,text
 unit-000353,cardinality,at-most-one
 unit-000354,unit-of-governance-type,definition
 unit-000354,value,The attribute on an estate asset's record naming one person or AI agent that can use the asset.
-unit-000354,technical-statement,"Key `access-holder`. Value: one person or `ai-agent` that can sign in to the `estate-asset` or act on it, its `owner` included, named as the owner knows them. One row for each."
+unit-000354,technical-statement,"Key `access-holder`. Value: one person or `ai-agent` that can sign in to the `estate-asset` or act on it, its `owner` included, named by the `variable` of the `record` that declares them. One row for each."
 unit-000354,governed-by,unit-000001
 unit-000354,permission,unit-000049
 unit-000354,name-evidence,unit-000069: Transparency: names the party by what it holds.
@@ -5102,6 +5102,8 @@ unit-000354,dependency,unit-000004
 unit-000354,dependency,unit-000316
 unit-000354,dependency,unit-000050
 unit-000354,dependency,unit-000047
+unit-000354,dependency,unit-000017
+unit-000354,dependency,unit-000002
 unit-000354,member-of,unit-000108
 unit-000354,value-type,text
 unit-000354,cardinality,any
