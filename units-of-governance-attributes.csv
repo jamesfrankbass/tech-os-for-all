@@ -6519,3 +6519,16 @@ unit-000425,dependency,unit-000002
 unit-000425,dependency,unit-000045
 unit-000425,value-type,text
 unit-000425,cardinality,exactly-one
+unit-000426,unit-of-governance-type,parameter
+unit-000426,value,"A text naming each person found and each estate asset whose access needs a detail, set by the step that drafts it."
+unit-000426,technical-statement,"One numbered line for each `record` of the `person-register` that is not `retired`; one for each other person the agent found, marked new; and one for each `estate-asset` whose record breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`. A line holds the item's `variable`, each key concerned with the value held or suggested, and each of those keys still without a value."
+unit-000426,governed-by,unit-000001
+unit-000426,permission,unit-000049
+unit-000426,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000426,dependency,unit-000414
+unit-000426,dependency,unit-000002
+unit-000426,dependency,unit-000045
+unit-000426,dependency,unit-000316
+unit-000426,dependency,unit-000017
+unit-000426,value-type,text
+unit-000426,cardinality,exactly-one
