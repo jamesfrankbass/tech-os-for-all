@@ -5979,3 +5979,12 @@ unit-000408,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000408,runs,unit-000392
 unit-000408,part-of,unit-000318
 unit-000408,predecessor,unit-000407
+unit-000409,unit-of-governance-type,call-activity
+unit-000409,value,Run `publish-page`.
+unit-000409,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000409,governed-by,unit-000001
+unit-000409,permission,unit-000049
+unit-000409,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000409,runs,unit-000393
+unit-000409,part-of,unit-000318
+unit-000409,predecessor,unit-000408
