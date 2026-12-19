@@ -7320,3 +7320,17 @@ unit-000458,dependency,unit-000457
 unit-000458,member-of,unit-000108
 unit-000458,value-type,text
 unit-000458,cardinality,at-most-one
+unit-000459,unit-of-governance-type,definition
+unit-000459,value,The attribute on a scheduled task's record in the task log stating how its latest run ended.
+unit-000459,technical-statement,"Key `run-result`. Value: passed where the latest run of the `scheduled-task` passed, as that definition states; failed otherwise."
+unit-000459,governed-by,unit-000001
+unit-000459,permission,unit-000049
+unit-000459,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the result of a run."
+unit-000459,dependency,unit-000004
+unit-000459,dependency,unit-000437
+unit-000459,dependency,unit-000443
+unit-000459,member-of,unit-000108
+unit-000459,value-type,enum
+unit-000459,cardinality,at-most-one
+unit-000459,allowed-value,passed
+unit-000459,allowed-value,failed
