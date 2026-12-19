@@ -7105,3 +7105,117 @@ unit-000448,dependency,unit-000002
 unit-000448,dependency,unit-000045
 unit-000448,value-type,text
 unit-000448,cardinality,exactly-one
+unit-000449,unit-of-governance-type,process-step
+unit-000449,value,Confirm each server is working and each scheduled task last passed.
+unit-000449,technical-statement,"Reads the `task-register` and the `estate-register` on the main branch of the repository whose working copy it runs in, and the `task-log`; writes nothing. Its result MUST be as `server-state` states, and MUST be ACTION where rule `keep-register-private` does not allow that repository. It runs whether or not `record-register-entry` had cause to run. After a machine is created, the agent MUST run it no sooner than ten minutes after the owner's reply."
+unit-000449,governed-by,unit-000001
+unit-000449,permission,unit-000049
+unit-000449,name-evidence,unit-000072: An imperative verb names the action.
+unit-000449,dependency,unit-000442
+unit-000449,dependency,unit-000359
+unit-000449,dependency,unit-000443
+unit-000449,dependency,unit-000148
+unit-000449,dependency,unit-000422
+unit-000449,dependency,unit-000375
+unit-000449,needs,unit-000147
+unit-000449,produces,unit-000448
+unit-000449,status,active
+unit-000449,prerequisite,unit-000170
+unit-000449,script,"set -uf
+program='import csv, datetime, io, os, re, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+def read(text): return datetime.datetime.strptime(text, ""%Y-%m-%dT%H:%M:%SZ"")
+CLOCK = ""([01][0-9]|2[0-3]):[0-5][0-9]""
+FORM = ""hourly|daily at %s|weekly on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) at %s|monthly on day ([1-9]|1[0-9]|2[0-8]) at %s"" % (CLOCK, CLOCK, CLOCK)
+now, changed = read(sys.argv[2]), sys.argv[3]
+assets, tasks = {name: mine for name, mine in load(""estate-register"")}, load(""task-register"")
+log = dict(load(""task-log""))
+faults, late, failed, passed, unrun, servers, proved = [], [], [], 0, 0, [], set()
+for name, mine in tasks:
+    wrong = [""no %s"" % key for key in (""task-purpose"", ""schedule"", ""task-server"", ""task-command"") if not mine.get(key)]
+    if mine.get(""schedule"") and not re.fullmatch(FORM, mine[""schedule""][0]): wrong.append(""schedule is not in its form"")
+    server = (mine.get(""task-server"") or [""""])[0]
+    if server and server not in assets: wrong.append(""server %s is not declared in the estate register"" % server)
+    elif server and assets[server].get(""asset-kind"") != [""service""]: wrong.append(""server %s is not declared in the estate register with the asset kind service"" % server)
+    if wrong: faults.append(""%s (%s)"" % (name, ""; "".join(wrong))); continue
+    if server not in servers: servers.append(server)
+    result = (log.get(name, {}).get(""run-result"") or [""""])[0]
+    if result: proved.add(server)
+    if not result: unrun += 1
+    elif result == ""passed"": passed += 1
+    else: failed.append(""%s (ended %s)"" % (name, (log[name].get(""end-time"") or [""at a time the log does not give""])[0]))
+for server in servers:
+    looked = (log.get(server, {}).get(""look-time"") or [""""])[0]
+    try: age = (now - read(looked)).total_seconds()
+    except ValueError: age = None
+    if age is None: late.append(""%s (has never written to the task log)"" % server)
+    elif age > 3 * 3600: late.append(""%s (last worked at %s)"" % (server, looked))
+fresh = changed != ""none"" and (now - read(changed)).total_seconds() < 1800
+print(""%d|%d|%d|%d|%s|%s|%s|%s|%s"" % (len(tasks), len(servers), passed, unrun, "". "".join(faults) or ""none"", "". "".join(late) or ""none"", "". "".join(failed) or ""none"", ""fresh"" if fresh else ""settled"", "", "".join(server for server in servers if server not in proved) or ""none""))'
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or run this step in a private repository; rule keep-register-private allows no other place for a register.""
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+unpack() { printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$1"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $1 it received.""; }
+for reg in estate-register task-register; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(printf '%s' ""$reg"" | tr - ' ') of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    unpack ""$path""
+  done
+done
+[ -f ""$work/task-register.csv"" ] || { echo ""CONFIRMED: the main branch of $name holds no task register, so no server has work to confirm.""; exit 0; }
+# When either register last changed: a server needs a little time after that before it has written.
+changed=none
+for path in task-register-attributes.csv estate-register-attributes.csv; do
+  ask -X GET ""$repo/commits"" -f sha=main -f path=$path -f per_page=1 --jq '.[0].commit.committer.date // ""none""'
+  need $? ""allow your agent to read the history of $name""
+  if [ ""$out"" != ""none"" ] && { [ ""$changed"" = ""none"" ] || [ ""$(printf '%s\n%s\n' ""$out"" ""$changed"" | sort | tail -n 1)"" = ""$out"" ]; }; then changed=$out; fi
+done
+for path in task-log.csv task-log-attributes.csv; do
+  ask -X GET ""$repo/contents/$path"" -f ref=task-log --jq .content; rc=$?
+  if [ $rc -eq 0 ]; then unpack ""$path""; elif [ $rc -ne 4 ]; then need $rc ""allow your agent to read the branches of $name""; fi
+done
+[ -f ""$work/task-log.csv"" ] && [ -f ""$work/task-log-attributes.csv"" ] || rm -f ""$work/task-log.csv"" ""$work/task-log-attributes.csv""
+now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+read_out=$(python3 -I -c ""$program"" ""$work"" ""$now"" ""$changed"" 2>&1) || stop ""ask your agent to correct the registers or the task log of $name; this step could not read them ($(printf '%s\n' ""$read_out"" | tail -n 1 | cut -c 1-160)).""
+old=$IFS; IFS='|'; set -- $read_out; IFS=$old
+tasks=$1; servers=$2; passed=$3; unrun=$4; faults=$5; late=$6; failed=$7; age=$8; unproved=$9
+[ ""$tasks"" != ""0"" ] || { echo ""CONFIRMED: the task register of $name holds no scheduled task that is not retired, so no server has work to confirm.""; exit 0; }
+points=""""
+[ ""$faults"" = ""none"" ] || points=""$points Give your agent the correct details of these scheduled tasks: $faults.""
+if [ ""$late"" != ""none"" ]; then
+  if [ ""$age"" = ""fresh"" ] && [ -z ""$points"" ] && [ ""$failed"" = ""none"" ]; then echo ""WAITING: a register of $name changed less than thirty minutes ago, and these servers have not written to the task log within three hours: $late. Your agent runs this step again in ten minutes.""; exit 3; fi
+  points=""$points Check at its provider that each of these servers is running, and that its key is among the deploy keys of $name with write access; where both hold, create the server again with the text step prepare-server-build gives, and remove the old machine's key from those deploy keys: $late.""
+fi
+[ ""$failed"" = ""none"" ] || points=""$points Ask your agent to correct the command of each scheduled task that last failed, or to retire it: $failed.""
+[ -z ""$points"" ] || stop ""settle each point for the servers of $name.$points""
+[ ""$unproved"" = ""none"" ] || { echo ""WAITING: each server the task register of $name names wrote to the task log within three hours, but these have not yet run a scheduled task: $unproved. Your agent runs this step again after the next time one is due.""; exit 3; }
+echo ""CONFIRMED: each of the $servers servers the task register of $name names wrote to the task log within three hours, each has run a scheduled task, and none of its $tasks scheduled tasks last failed: $passed passed and $unrun not yet run."""
