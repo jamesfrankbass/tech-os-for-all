@@ -6738,3 +6738,15 @@ unit-000438,dependency,unit-000047
 unit-000438,member-of,unit-000108
 unit-000438,value-type,text
 unit-000438,cardinality,at-most-one
+unit-000439,unit-of-governance-type,definition
+unit-000439,value,The attribute on a scheduled task's record stating when the task runs.
+unit-000439,technical-statement,"Key `schedule`. Value: one of four forms, in lower case, with each time in 24-hour form in Coordinated Universal Time. hourly: at the start of every hour. daily at 02:30. weekly on monday at 02:30, with the day's full English name. monthly on day 1 at 02:30, with a day from 1 to 28. A `scheduled-task` first runs at the first such time after its `server` first reads its record."
+unit-000439,governed-by,unit-000001
+unit-000439,permission,unit-000049
+unit-000439,name-evidence,unit-000069: Appropriateness: schedule is the everyday word for the times at which something happens.
+unit-000439,dependency,unit-000004
+unit-000439,dependency,unit-000437
+unit-000439,dependency,unit-000436
+unit-000439,member-of,unit-000108
+unit-000439,value-type,text
+unit-000439,cardinality,at-most-one
