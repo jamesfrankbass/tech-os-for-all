@@ -7262,3 +7262,12 @@ unit-000453,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000453,runs,unit-000447
 unit-000453,part-of,unit-000385
 unit-000453,predecessor,unit-000452
+unit-000454,unit-of-governance-type,call-activity
+unit-000454,value,Run `record-register-entry`.
+unit-000454,technical-statement,Call activity in `confirm-server`.
+unit-000454,governed-by,unit-000001
+unit-000454,permission,unit-000049
+unit-000454,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000454,runs,unit-000422
+unit-000454,part-of,unit-000385
+unit-000454,predecessor,unit-000453
