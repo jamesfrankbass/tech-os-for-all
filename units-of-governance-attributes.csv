@@ -7071,3 +7071,19 @@ BUILD
 text=$(awk -v name=""$name"" -v host=""$host"" -v user=""$user"" -v keys=""$keys"" 'NR == 2 { sub(/@REPOSITORY@/, name) } NR == 3 { sub(/@HOST@/, host) } NR == 4 { sub(/@USER@/, user) } NR == 5 { print ""HOST_KEYS=\047"" keys ""\047""; next } { print }' ""$file"") && printf '%s\n' ""$text"" > ""$file"" || stop ""ask your agent to run this step again; it could not write the build text.""
 [ ""$(sed -n 2,4p ""$file"" | tr '\n' ' ')"" = ""REPOSITORY='$name' HOST='$host' HOST_USER='$user' "" ] || stop ""ask your agent to run this step again; the build text does not name repository $name.""
 echo ""CONFIRMED: repository $name is private, as rule keep-register-private requires of the place a server takes its tasks from. The text that builds a server for it is in the file $file, $(wc -l < ""$file"" | tr -d ' ') lines long; it holds no secret, and makes the server trust $kept. Your agent gives it to you whole and unchanged."""
+unit-000447,unit-of-governance-type,process-step
+unit-000447,value,"Create a machine at your provider, giving the build text as the text it runs at first start. Add the key it shows to this repository with write access, then reply. Reply alone where your agent says your server already works."
+unit-000447,technical-statement,"The agent MUST give `server-build-text` whole; MUST name the system, the machine name, and a size of at least 8 GB of memory where an `ai-agent` will run on the `server`; and MUST show each `register-entry` it will write: for a new server, its record and one `scheduled-task` proving it works. It MUST say the reply is the approval rule `register-checks` requires. Where the `task-log` shows a declared server working, it MUST show only the entries. The reply sets those entries, corrected as it says; a reply wanting no server sets none. The machine prints the key at first start."
+unit-000447,governed-by,unit-000001
+unit-000447,permission,unit-000049
+unit-000447,name-evidence,unit-000072: An imperative verb names the action.
+unit-000447,dependency,unit-000436
+unit-000447,dependency,unit-000437
+unit-000447,dependency,unit-000443
+unit-000447,dependency,unit-000050
+unit-000447,dependency,unit-000047
+unit-000447,needs,unit-000445
+unit-000447,produces,unit-000420
+unit-000447,status,active
+unit-000447,performer,person
+unit-000447,manual-reason,"Only the owner can order and pay for a machine, and only the owner may let a machine write to the repository. This safeguard stops an agent creating machines or granting access by itself."
