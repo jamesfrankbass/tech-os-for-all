@@ -5227,6 +5227,8 @@ unit-000362,dependency,unit-000361
 unit-000362,dependency,unit-000148
 unit-000362,value-type,text
 unit-000362,cardinality,at-most-one
+unit-000362,status,retired
+unit-000362,replaced-by,unit-000421
 unit-000363,unit-of-governance-type,parameter
 unit-000363,value,"A text naming each detail the estate register still lacks, set by the step that lists them."
 unit-000363,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register` was read whole from the main branch, it MUST be ACTION when a `record` does not declare its asset, as `estate-register` defines, naming each such record with the keys it lacks, and CONFIRMED otherwise; either line MUST also name each record that is not complete, with the keys it lacks. It MUST be CONFIRMED where that branch holds no register. A line MUST NOT name a `retired` record."
@@ -5247,7 +5249,7 @@ unit-000364,permission,unit-000049
 unit-000364,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-000364,dependency,unit-000359
 unit-000364,dependency,unit-000190
-unit-000364,contains,unit-000362
+unit-000364,contains,unit-000421
 unit-000364,contains,unit-000363
 unit-000369,unit-of-governance-type,governance-process
 unit-000369,value,Confirm the estate register declares each asset its owner holds.
@@ -5328,7 +5330,7 @@ unit-000367,dependency,unit-000056
 unit-000367,dependency,unit-000054
 unit-000367,needs,unit-000147
 unit-000367,needs,unit-000361
-unit-000367,produces,unit-000362
+unit-000367,produces,unit-000421
 unit-000367,status,active
 unit-000367,prerequisite,unit-000170
 unit-000367,prerequisite,unit-000366
@@ -6163,3 +6165,17 @@ unit-000420,dependency,unit-000036
 unit-000420,dependency,unit-000045
 unit-000420,value-type,text
 unit-000420,cardinality,any
+unit-000421,unit-of-governance-type,parameter
+unit-000421,value,"A text naming whether each register holds each item as its owner gave it, set by the step that records them."
+unit-000421,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when, for every `register-entry`, the `register` it names holds on the main branch one `record` with each value the entry gives, or a `retired` record where the entry retires it; each register named still holds every other record, and every value of each key an entry does not give for its record; and each passes the check rule `register-checks` names."
+unit-000421,governed-by,unit-000001
+unit-000421,permission,unit-000049
+unit-000421,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000421,dependency,unit-000190
+unit-000421,dependency,unit-000411
+unit-000421,dependency,unit-000420
+unit-000421,dependency,unit-000148
+unit-000421,dependency,unit-000002
+unit-000421,dependency,unit-000045
+unit-000421,value-type,text
+unit-000421,cardinality,at-most-one
