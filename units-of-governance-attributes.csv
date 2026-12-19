@@ -5871,3 +5871,12 @@ unit-000396,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000396,runs,unit-000380
 unit-000396,part-of,unit-000318
 unit-000396,predecessor,unit-000395
+unit-000397,unit-of-governance-type,call-activity
+unit-000397,value,Run `confirm-ai-agent`.
+unit-000397,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000397,governed-by,unit-000001
+unit-000397,permission,unit-000049
+unit-000397,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000397,runs,unit-000381
+unit-000397,part-of,unit-000318
+unit-000397,predecessor,unit-000396
