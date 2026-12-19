@@ -5749,3 +5749,11 @@ unit-000382,name-evidence,unit-000070: Confirm follows the standard's term for v
 unit-000382,dependency,unit-000315
 unit-000382,dependency,unit-000376
 unit-000382,status,placeholder
+unit-000383,unit-of-governance-type,governance-process
+unit-000383,value,Confirm each published page is built only from the declared design system.
+unit-000383,technical-statement,"Placeholder. A design system is the declared set of colours, typefaces, spacing and building blocks from which pages are built. Its output and steps are added in a later review round."
+unit-000383,governed-by,unit-000001
+unit-000383,permission,unit-000049
+unit-000383,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000383,dependency,unit-000315
+unit-000383,status,placeholder
