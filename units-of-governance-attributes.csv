@@ -5294,7 +5294,7 @@ unit-000376,dependency,unit-000317
 unit-000376,scope,wherever-adopted
 unit-000365,unit-of-governance-type,process-step
 unit-000365,value,List each asset the estate register holds and each other asset you can find. Fill in every detail you can work out.
-unit-000365,technical-statement,"The agent MUST read the `estate-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other `estate-asset` in what it can reach: the repositories of the connected host account, its own connections and tools, and what the owner said in the `session`. It MUST name each new asset by its use, under FOUNDATION.md section 4 rules 2, 5, 6 and 8, and MUST suggest each value it can work out, in the form `asset-entry` allows. It MUST NOT write a secret, as rule `no-secret-in-register` defines. `asset-checklist` holds what its record states."
+unit-000365,technical-statement,"The agent MUST read the `estate-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other `estate-asset` in what it can reach: the repositories of the connected host account, its own connections and tools, and what the owner said in the `session`. It MUST name each new asset by its use, under FOUNDATION.md section 4 rules 2, 5, 6 and 8, and MUST suggest each value it can work out, in the form `register-entry` allows. It MUST NOT write a secret, as rule `no-secret-in-register` defines. `asset-checklist` holds what its record states."
 unit-000365,governed-by,unit-000001
 unit-000365,permission,unit-000049
 unit-000365,name-evidence,unit-000072: An imperative verb names the action.
