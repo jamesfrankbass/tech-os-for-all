@@ -5916,3 +5916,12 @@ unit-000401,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000401,runs,unit-000385
 unit-000401,part-of,unit-000318
 unit-000401,predecessor,unit-000400
+unit-000402,unit-of-governance-type,call-activity
+unit-000402,value,Run `confirm-tool-register`.
+unit-000402,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000402,governed-by,unit-000001
+unit-000402,permission,unit-000049
+unit-000402,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000402,runs,unit-000386
+unit-000402,part-of,unit-000318
+unit-000402,predecessor,unit-000401
