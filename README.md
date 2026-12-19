@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request` and `confirm-estate-register` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register` and `confirm-server` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -46,6 +46,10 @@ Each of these processes covers a repository owned by your own account, not one o
 ## Keep a register of what you rely on
 
 In a private repository that adopted this catalogue, ask your agent to "run `confirm-estate-register`". Your agent shows one checklist of the services, data stores, tools and AI agents it can find, with the ones it can fill in listed first. You confirm those with one word, or correct and add lines, in one reply. Your agent writes the register, which never holds a password or code, and lists the details still missing.
+
+## Run work on a server you control
+
+In a private repository that adopted this catalogue, ask your agent to "run `confirm-server`". Your agent gives you a text that builds a server, and guides you through your provider's screens. You create the machine, add the key it shows to your repository, and reply when both are done. The server then runs the scheduled tasks in your task register with nobody present and reports each result, which your agent checks.
 
 ## Set up everything you rely on
 

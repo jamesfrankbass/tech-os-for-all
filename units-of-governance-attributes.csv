@@ -5786,7 +5786,7 @@ unit-000384,dependency,unit-000006
 unit-000384,status,placeholder
 unit-000385,unit-of-governance-type,governance-process
 unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
-unit-000385,technical-statement,"Placeholder until it has run in an adopting repository. Covers each `server` of one `tech-estate` and its `task-register`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. Creating a server again, and adding, changing or retiring a `scheduled-task`, are each a further run."
+unit-000385,technical-statement,"Covers each `server` of one `tech-estate` and its `task-register`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`. Creating a server again, and adding, changing or retiring a `scheduled-task`, are each a further run."
 unit-000385,governed-by,unit-000001
 unit-000385,permission,unit-000049
 unit-000385,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -5795,7 +5795,7 @@ unit-000385,dependency,unit-000436
 unit-000385,dependency,unit-000442
 unit-000385,dependency,unit-000369
 unit-000385,output,unit-000450
-unit-000385,status,placeholder
+unit-000385,status,active
 unit-000386,unit-of-governance-type,governance-process
 unit-000386,value,Confirm each call an AI agent makes to another service is declared.
 unit-000386,technical-statement,Placeholder. A tool register is the `dataset` that declares each call an `ai-agent` may make to a service. Its output and steps are added in a later review round.
@@ -6836,7 +6836,7 @@ unit-000444,dependency,unit-000443
 unit-000444,scope,wherever-adopted
 unit-000445,unit-of-governance-type,parameter
 unit-000445,value,"A text naming the commands that turn a new machine into a server, set by the step that prepares it."
-unit-000445,technical-statement,"A file of commands for a new machine whose system installs packages with apt-get. The machine's provider takes it, when the machine is ordered, as the text the machine runs at its first start. It runs once, as the administrator, and prints one result line as rule `report-step-result` states, which the provider shows with what the machine printed at that start. Its second line names the `repository` that holds the `task-register`. It MUST hold no secret, and MUST be given to the machine whole and unchanged."
+unit-000445,technical-statement,"A file of commands for a new machine whose system installs packages with apt-get. The provider takes it as the text the machine runs at first start. It runs once, as the administrator, and prints one result line as rule `report-step-result` states, which the provider shows with what the machine printed. Its second line names the `repository` that holds the `task-register`. It MUST hold no secret, and MUST reach the machine whole and unchanged. Where a provider refuses it plain, it MAY be given packed: compressed, inside a text that makes the machine's first-start software write and run it once."
 unit-000445,governed-by,unit-000001
 unit-000445,permission,unit-000049
 unit-000445,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -6849,7 +6849,7 @@ unit-000445,value-type,text
 unit-000445,cardinality,exactly-one
 unit-000446,unit-of-governance-type,process-step
 unit-000446,value,Write the text that builds a server for this repository.
-unit-000446,technical-statement,"Covers the repository whose working copy it runs in; writes nothing to the repository host. It MUST give ACTION where rule `keep-register-private` does not allow that repository, CONFIRMED once the text is written. Its `server-build-text` MUST make a machine that accepts no sign-in by password over the network; installs security updates itself; makes its own key pair and shows only the public half, in its result line; trusts only the repository host's key, as published or else as first met, and shows its fingerprint there; and, under an account without administrator rights, does what rule `declare-every-task` requires of a `server`."
+unit-000446,technical-statement,"Covers the repository whose working copy it runs in; writes nothing to the repository host. It MUST give ACTION where rule `keep-register-private` does not allow it, CONFIRMED once `server-build-text` is written, plain and packed. That text MUST make a machine that accepts no sign-in by password over the network; installs security updates itself; makes its own key pair and shows only the public half, in its result line; trusts only that host's key, as published or else first met, and shows its fingerprint there; and, under an account without administrator rights, does what rule `declare-every-task` requires of a `server`."
 unit-000446,governed-by,unit-000001
 unit-000446,permission,unit-000049
 unit-000446,name-evidence,unit-000072: An imperative verb names the action.
@@ -7076,7 +7076,12 @@ echo ""$made: this machine is the server $(hostname | cut -d. -f1 | tr 'A-Z' 'a-
 BUILD
 text=$(awk -v name=""$name"" -v host=""$host"" -v user=""$user"" -v keys=""$keys"" 'NR == 2 { sub(/@REPOSITORY@/, name) } NR == 3 { sub(/@HOST@/, host) } NR == 4 { sub(/@USER@/, user) } NR == 5 { print ""HOST_KEYS=\047"" keys ""\047""; next } { print }' ""$file"") && printf '%s\n' ""$text"" > ""$file"" || stop ""ask your agent to run this step again; it could not write the build text.""
 [ ""$(sed -n 2,4p ""$file"" | tr '\n' ' ')"" = ""REPOSITORY='$name' HOST='$host' HOST_USER='$user' "" ] || stop ""ask your agent to run this step again; the build text does not name repository $name.""
-echo ""CONFIRMED: repository $name is private, as rule keep-register-private requires of the place a server takes its tasks from. The text that builds a server for it is in the file $file, $(wc -l < ""$file"" | tr -d ' ') lines long; it holds no secret, and makes the server trust $kept. Your agent gives it to you whole and unchanged."""
+# The same text packed, for a provider whose console refuses it plain: a text of six lines that makes the
+# machine's first-start software write the build text out and run it once.
+packed=$folder/server-build-packed.txt
+{ printf '#cloud-config\nwrite_files:\n- path: /var/lib/cloud/scripts/per-instance/server-build\n  permissions: ""0700""\n  encoding: gz+b64\n  content: '; gzip -9 -n -c ""$file"" | base64 | tr -d '\n'; echo; } > ""$packed"" 2>/dev/null
+sed -n '6s/^  content: //p' ""$packed"" | base64 --decode 2>/dev/null | gzip -d -c 2>/dev/null | cmp -s - ""$file"" || stop ""ask your agent to run this step again; it could not pack the build text.""
+echo ""CONFIRMED: repository $name is private, as rule keep-register-private requires of the place a server takes its tasks from. The text that builds a server for it is in the file $file, $(wc -l < ""$file"" | tr -d ' ') lines long; it holds no secret, and makes the server trust $kept. The same text packed, for a provider whose console refuses it plain, is in the file $packed, $(wc -c < ""$packed"" | tr -d ' ') characters long. Your agent gives you the plain text, or the packed one where your provider refuses the plain, whole and unchanged."""
 unit-000447,unit-of-governance-type,process-step
 unit-000447,value,"Create a machine at your provider, giving the build text as the text it runs at first start. Add the key it shows to this repository with write access, then reply. Reply alone where your agent says your server already works."
 unit-000447,technical-statement,"The agent MUST give `server-build-text` whole; MUST name the system, the machine name, and a size of at least 8 GB of memory where an `ai-agent` will run on the `server`; and MUST show each `register-entry` it will write: for a new server, its record and one `scheduled-task` proving it works. It MUST say the reply is the approval rule `register-checks` requires. Where the `task-log` shows a declared server working, it MUST show only the entries. The reply sets those entries, corrected as it says; a reply wanting no server sets none. The machine prints the key at first start."
@@ -7334,3 +7339,15 @@ unit-000459,value-type,enum
 unit-000459,cardinality,at-most-one
 unit-000459,allowed-value,passed
 unit-000459,allowed-value,failed
+unit-000460,unit-of-governance-type,rule
+unit-000460,value,Each step in which a person acts on a provider's screens must be guided by the agent one screen at a time.
+unit-000460,technical-statement,"Where a `process-step` has a person act on a provider's screens, the agent MUST first give every action the step requires in one message, then, within the same stop, guide one screen at a time, saying whether each screen shown is right before the next instruction. It MUST ask for only the lines it needs of a provider's text, and MUST NOT ask for a secret, as rule `no-secret-in-register` defines one. Where the provider requires something the step does not name, such as a sign-in key, it MUST say what the person does with it and where to keep it."
+unit-000460,governed-by,unit-000001
+unit-000460,permission,unit-000049
+unit-000460,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000460,rationale,"A person given a list of steps for a provider's screens loses their place, cannot tell whether a screen is right, and may paste a secret into a conversation that keeps it; the sitting then ends unfinished or unsafe (cost, leak)."
+unit-000460,rule-execution,unit-000300
+unit-000460,dependency,unit-000011
+unit-000460,dependency,unit-000376
+unit-000460,member-of,unit-000295
+unit-000460,scope,wherever-adopted
