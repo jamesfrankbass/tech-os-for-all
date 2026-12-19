@@ -5880,3 +5880,12 @@ unit-000397,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000397,runs,unit-000381
 unit-000397,part-of,unit-000318
 unit-000397,predecessor,unit-000396
+unit-000398,unit-of-governance-type,call-activity
+unit-000398,value,Run `confirm-secret-store`.
+unit-000398,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000398,governed-by,unit-000001
+unit-000398,permission,unit-000049
+unit-000398,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000398,runs,unit-000382
+unit-000398,part-of,unit-000318
+unit-000398,predecessor,unit-000397
