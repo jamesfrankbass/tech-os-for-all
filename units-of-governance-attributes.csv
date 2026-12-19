@@ -6051,3 +6051,17 @@ unit-000413,dependency,unit-000315
 unit-000413,member-of,unit-000108
 unit-000413,value-type,text
 unit-000413,cardinality,at-most-one
+unit-000414,unit-of-governance-type,definition
+unit-000414,value,The dataset in which an owner declares every person who can use an estate asset of one tech estate.
+unit-000414,technical-statement,"The `register` that rule `declare-every-person` requires, with the prefix person. Each `record` describes one person, whom its `variable` names. A record declares its person only when it holds `person-role` and `duty`, and is then complete."
+unit-000414,governed-by,unit-000001
+unit-000414,permission,unit-000049
+unit-000414,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and person states what it lists."
+unit-000414,dependency,unit-000411
+unit-000414,dependency,unit-000002
+unit-000414,dependency,unit-000017
+unit-000414,dependency,unit-000412
+unit-000414,dependency,unit-000413
+unit-000414,dependency,unit-000315
+unit-000414,dependency,unit-000316
+unit-000414,dependency,unit-000047
