@@ -4155,11 +4155,15 @@ unit-000317,dependency,unit-000316
 unit-000317,dependency,unit-000047
 unit-000318,unit-of-governance-type,governance-process
 unit-000318,value,Confirm a tech estate is set up as its rules require.
-unit-000318,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000318,technical-statement,"Placeholder until every process it runs is active and its steps meet rule `ask-input-earliest`. Covers one `tech-estate`, whose `estate-register` is kept in the repository whose working copy the agent runs in; `adopt-catalogue` makes that repository for a new estate. The agent MUST run, in step order, each call activity whose `runs` target is active. It MUST show `tech-estate-report` each time it stops for the owner, as well as when rule `deliver-output-every-run` requires. It MUST NOT ask a question again while its answer stands. The process MAY be run at any time. It applies each rule that names it in `rule-execution`."
 unit-000318,governed-by,unit-000001
 unit-000318,permission,unit-000049
 unit-000318,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000318,dependency,unit-000315
+unit-000318,dependency,unit-000197
+unit-000318,dependency,unit-000359
+unit-000318,dependency,unit-000276
+unit-000318,dependency,unit-000273
 unit-000318,output,unit-000379
 unit-000318,member-of,unit-000115
 unit-000318,status,placeholder

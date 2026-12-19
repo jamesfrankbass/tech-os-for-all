@@ -47,6 +47,10 @@ Each of these processes covers a repository owned by your own account, not one o
 
 In a private repository that adopted this catalogue, ask your agent to "run `confirm-estate-register`". Your agent shows one checklist of the services, data stores, tools and AI agents it can find, with the ones it can fill in listed first. You confirm those with one word, or correct and add lines, in one reply. Your agent writes the register, which never holds a password or code, and lists the details still missing.
 
+## Set up everything you rely on
+
+In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent runs each step that is built, in order, and does not ask again for an answer you gave. Whenever it stops for you, and when it finishes, it shows every step of setting up what you rely on as one numbered list, each marked confirmed, waiting on you, waiting, not run or not built. The process is a placeholder until every step is built; the list shows how far it has come.
+
 ## Changing this repository
 
 Ask for something to be added, changed or retired by opening an issue, or by telling your agent, which opens it for you. The owner decides on each request: accepts it with a priority of now, next or later, or declines it. Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Their records are in the collection `request-handling`.
