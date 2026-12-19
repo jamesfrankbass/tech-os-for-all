@@ -6096,3 +6096,23 @@ unit-000416,dependency,unit-000002
 unit-000416,member-of,unit-000108
 unit-000416,value-type,text
 unit-000416,cardinality,at-most-one
+unit-000417,unit-of-governance-type,rule
+unit-000417,value,Each person who can use an estate asset must be declared with one role and what they do.
+unit-000417,technical-statement,"Each person who can sign in to an `estate-asset` or act on it MUST be named in an `access-holder` value of its `record` in the `estate-register`, by the `variable` of exactly one record in the `person-register` that is not `retired` and holds `person-role` and `duty`. An `ai-agent` named in an `access-holder` value MUST have a record in the `estate-register` whose `asset-kind` is ai-agent. A person whose record is retired MUST NOT be named in any `access-holder` value."
+unit-000417,governed-by,unit-000001
+unit-000417,permission,unit-000049
+unit-000417,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000417,rationale,"Access that nobody remembers granting stays open after the work ends. Someone who has left, or was never meant to get in, can then read or change what they should not (leak)."
+unit-000417,rule-execution,unit-000380
+unit-000417,dependency,unit-000354
+unit-000417,dependency,unit-000359
+unit-000417,dependency,unit-000414
+unit-000417,dependency,unit-000002
+unit-000417,dependency,unit-000045
+unit-000417,dependency,unit-000412
+unit-000417,dependency,unit-000413
+unit-000417,dependency,unit-000017
+unit-000417,dependency,unit-000050
+unit-000417,dependency,unit-000349
+unit-000417,dependency,unit-000317
+unit-000417,scope,wherever-adopted
