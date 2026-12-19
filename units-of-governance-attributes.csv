@@ -5961,3 +5961,12 @@ unit-000406,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000406,runs,unit-000390
 unit-000406,part-of,unit-000318
 unit-000406,predecessor,unit-000405
+unit-000407,unit-of-governance-type,call-activity
+unit-000407,value,Run `confirm-domain-name`.
+unit-000407,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000407,governed-by,unit-000001
+unit-000407,permission,unit-000049
+unit-000407,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000407,runs,unit-000391
+unit-000407,part-of,unit-000318
+unit-000407,predecessor,unit-000406
