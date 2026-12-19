@@ -6750,3 +6750,18 @@ unit-000439,dependency,unit-000436
 unit-000439,member-of,unit-000108
 unit-000439,value-type,text
 unit-000439,cardinality,at-most-one
+unit-000440,unit-of-governance-type,definition
+unit-000440,value,The attribute on a scheduled task's record naming the server that runs the task.
+unit-000440,technical-statement,Key `task-server`. Value: the `variable` of the one `record` in the `estate-register` that declares the `server` that runs the `scheduled-task`. The machine's own name MUST be that `variable`; a server takes only the tasks that name it.
+unit-000440,governed-by,unit-000001
+unit-000440,permission,unit-000049
+unit-000440,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the server of a task."
+unit-000440,dependency,unit-000004
+unit-000440,dependency,unit-000437
+unit-000440,dependency,unit-000436
+unit-000440,dependency,unit-000359
+unit-000440,dependency,unit-000017
+unit-000440,dependency,unit-000002
+unit-000440,member-of,unit-000108
+unit-000440,value-type,text
+unit-000440,cardinality,at-most-one
