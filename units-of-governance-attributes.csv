@@ -6662,3 +6662,11 @@ unit-000430,dependency,unit-000359
 unit-000430,dependency,unit-000190
 unit-000430,contains,unit-000421
 unit-000430,contains,unit-000425
+unit-000431,unit-of-governance-type,call-activity
+unit-000431,value,Run `connect-agent-account`.
+unit-000431,technical-statement,Call activity in `confirm-person-access`.
+unit-000431,governed-by,unit-000001
+unit-000431,permission,unit-000049
+unit-000431,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000431,runs,unit-000170
+unit-000431,part-of,unit-000380
