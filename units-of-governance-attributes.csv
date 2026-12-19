@@ -5827,3 +5827,11 @@ unit-000391,permission,unit-000049
 unit-000391,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000391,dependency,unit-000315
 unit-000391,status,placeholder
+unit-000392,unit-of-governance-type,governance-process
+unit-000392,value,Confirm where pages are served from and who approves them.
+unit-000392,technical-statement,Placeholder. A page host is the service that serves published pages. Its output and steps are added in a later review round.
+unit-000392,governed-by,unit-000001
+unit-000392,permission,unit-000049
+unit-000392,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000392,dependency,unit-000315
+unit-000392,status,placeholder
