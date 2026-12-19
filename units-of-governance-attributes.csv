@@ -5722,3 +5722,12 @@ unit-000379,dependency,unit-000047
 unit-000379,dependency,unit-000256
 unit-000379,contains,unit-000266
 unit-000379,contains,unit-000364
+unit-000380,unit-of-governance-type,governance-process
+unit-000380,value,Confirm each person's access to an estate asset matches a declared role.
+unit-000380,technical-statement,Placeholder. A role is the named set of access that one person holds across a `tech-estate`. Its output and steps are added in a later review round.
+unit-000380,governed-by,unit-000001
+unit-000380,permission,unit-000049
+unit-000380,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000380,dependency,unit-000315
+unit-000380,dependency,unit-000316
+unit-000380,status,placeholder
