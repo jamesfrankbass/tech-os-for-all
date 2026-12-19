@@ -6563,3 +6563,87 @@ unit-000428,produces,unit-000420
 unit-000428,status,active
 unit-000428,performer,person
 unit-000428,manual-reason,Only the owner knows who should have access and can say that each detail is true. This safeguard stops an agent declaring a person its owner did not approve.
+unit-000429,unit-of-governance-type,process-step
+unit-000429,value,List each estate asset whose access breaks a rule.
+unit-000429,technical-statement,Reads the `estate-register` and the `person-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `access-gap-listing` states. It runs whether or not `record-register-entry` had cause to run.
+unit-000429,governed-by,unit-000001
+unit-000429,permission,unit-000049
+unit-000429,name-evidence,unit-000072: An imperative verb names the action.
+unit-000429,dependency,unit-000359
+unit-000429,dependency,unit-000414
+unit-000429,dependency,unit-000148
+unit-000429,dependency,unit-000422
+unit-000429,needs,unit-000147
+unit-000429,produces,unit-000425
+unit-000429,status,active
+unit-000429,prerequisite,unit-000170
+unit-000429,script,"set -uf
+program='import csv, io, os, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+assets, people = load(""estate-register""), load(""person-register"")
+declared = {name: mine for name, mine in people if mine.get(""person-role"") and mine.get(""duty"")}
+agents = {name for name, mine in assets if mine.get(""asset-kind"") == [""ai-agent""]}
+faults = []
+for name, mine in assets:
+    wrong = [""access-holder %s is not declared"" % holder for holder in mine.get(""access-holder"", []) if holder not in declared and holder not in agents]
+    if mine.get(""two-step-sign-in"", [""""])[0] not in (""on"", ""none""): wrong.append(""two-step-sign-in is not on"")
+    heir = mine.get(""successor"", [""""])[0]
+    if not heir: wrong.append(""no successor"")
+    elif heir not in declared: wrong.append(""successor %s is not declared"" % heir)
+    elif declared[heir][""person-role""] == [""owner""]: wrong.append(""successor %s is the owner"" % heir)
+    if wrong: faults.append(""%s (%s)"" % (name, ""; "".join(wrong)))
+partial = [""%s (%s)"" % (name, "", "".join(key for key in (""person-role"", ""duty"") if not mine.get(key))) for name, mine in people if name not in declared]
+print(""%d|%d|%s|%s"" % (len(assets), len(people), "". "".join(faults) or ""none"", ""; "".join(partial) or ""none""))'
+registers=""estate-register person-register""
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+plain() { printf '%s' ""$1"" | tr - ' '; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+held=""""
+for reg in $registers; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done
+  held=""$held $reg""
+done
+case "" $held "" in *"" estate-register ""*) ;; *) echo ""CONFIRMED: the main branch of $name holds no estate register, so it records no access to check.""; exit 0;; esac
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
+found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the registers of $name; their tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+old=$IFS; IFS='|'; set -- $found; IFS=$old
+assets=$1; people=$2; faults=$3; partial=$4
+[ ""$partial"" = ""none"" ] || partial="" People not yet declared with a role and a duty: $partial.""
+[ ""$partial"" != ""none"" ] || partial=""""
+if [ ""$faults"" != ""none"" ] || [ -n ""$partial"" ]; then
+  [ ""$faults"" = ""none"" ] && stop ""give your agent the missing details of these people.$partial""
+  stop ""settle each point for these estate assets, turning on two-step sign-in yourself where it is off, then give your agent the new details: $faults.$partial""
+fi
+echo ""CONFIRMED: each of the $assets estate assets of $name names only declared access holders, has two-step sign-in on or needs no sign-in, and names a successor; each of its $people people is declared."""
