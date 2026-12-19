@@ -6670,3 +6670,12 @@ unit-000431,permission,unit-000049
 unit-000431,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000431,runs,unit-000170
 unit-000431,part-of,unit-000380
+unit-000432,unit-of-governance-type,call-activity
+unit-000432,value,Run `draft-person-checklist`.
+unit-000432,technical-statement,Call activity in `confirm-person-access`.
+unit-000432,governed-by,unit-000001
+unit-000432,permission,unit-000049
+unit-000432,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000432,runs,unit-000427
+unit-000432,part-of,unit-000380
+unit-000432,predecessor,unit-000431
