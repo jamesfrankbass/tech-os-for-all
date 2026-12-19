@@ -7271,3 +7271,12 @@ unit-000454,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000454,runs,unit-000422
 unit-000454,part-of,unit-000385
 unit-000454,predecessor,unit-000453
+unit-000455,unit-of-governance-type,call-activity
+unit-000455,value,Run `confirm-task-log`.
+unit-000455,technical-statement,Call activity in `confirm-server`.
+unit-000455,governed-by,unit-000001
+unit-000455,permission,unit-000049
+unit-000455,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000455,runs,unit-000449
+unit-000455,part-of,unit-000385
+unit-000455,predecessor,unit-000454
