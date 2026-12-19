@@ -6150,3 +6150,16 @@ unit-000419,dependency,unit-000413
 unit-000419,dependency,unit-000047
 unit-000419,dependency,unit-000317
 unit-000419,scope,wherever-adopted
+unit-000420,unit-of-governance-type,parameter
+unit-000420,value,"A text naming one item of a register and the details its owner confirmed for it, set by the owner."
+unit-000420,technical-statement,"Form: the `variable` of a `register`'s definition, a colon, the item's `variable`, then at least one detail. A detail is a vertical bar, a key that definition names, an equals sign and a value its key definition allows. The single detail status=retired instead makes the item's record `retired`. A value MUST NOT hold a comma, a vertical bar or a line break. Only a key whose `cardinality` is any MAY be given more than once. A key the entry does not give keeps the value held. One value for each item the owner confirmed, corrected, added or removed."
+unit-000420,governed-by,unit-000001
+unit-000420,permission,unit-000049
+unit-000420,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000420,dependency,unit-000411
+unit-000420,dependency,unit-000017
+unit-000420,dependency,unit-000047
+unit-000420,dependency,unit-000036
+unit-000420,dependency,unit-000045
+unit-000420,value-type,text
+unit-000420,cardinality,any
