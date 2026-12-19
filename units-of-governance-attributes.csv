@@ -5811,3 +5811,11 @@ unit-000389,permission,unit-000049
 unit-000389,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000389,dependency,unit-000315
 unit-000389,status,placeholder
+unit-000390,unit-of-governance-type,governance-process
+unit-000390,value,Confirm each domain name is registered in an account its owner controls.
+unit-000390,technical-statement,Placeholder. A domain name host is the provider account in which a domain name is registered. Its output and steps are added in a later review round.
+unit-000390,governed-by,unit-000001
+unit-000390,permission,unit-000049
+unit-000390,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000390,dependency,unit-000315
+unit-000390,status,placeholder
