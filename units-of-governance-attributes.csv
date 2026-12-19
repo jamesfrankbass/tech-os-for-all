@@ -5907,3 +5907,12 @@ unit-000400,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000400,runs,unit-000384
 unit-000400,part-of,unit-000318
 unit-000400,predecessor,unit-000399
+unit-000401,unit-of-governance-type,call-activity
+unit-000401,value,Run `confirm-server`.
+unit-000401,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000401,governed-by,unit-000001
+unit-000401,permission,unit-000049
+unit-000401,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000401,runs,unit-000385
+unit-000401,part-of,unit-000318
+unit-000401,predecessor,unit-000400
