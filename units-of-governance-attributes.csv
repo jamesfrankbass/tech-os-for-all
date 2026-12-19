@@ -5215,6 +5215,8 @@ unit-000361,dependency,unit-000047
 unit-000361,dependency,unit-000354
 unit-000361,value-type,text
 unit-000361,cardinality,any
+unit-000361,status,retired
+unit-000361,replaced-by,unit-000420
 unit-000362,unit-of-governance-type,parameter
 unit-000362,value,"A text naming whether the estate register holds each asset as its owner gave it, set by the step that records them."
 unit-000362,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when the `estate-register` on the main branch holds, for every `asset-entry`, one `record` with each value the entry gives; still holds every other record, and every value of each key an entry does not give for its record; and passes the check rule `estate-register-checks` names."
@@ -5300,7 +5302,7 @@ unit-000365,dependency,unit-000359
 unit-000365,dependency,unit-000316
 unit-000365,dependency,unit-000146
 unit-000365,dependency,unit-000302
-unit-000365,dependency,unit-000361
+unit-000365,dependency,unit-000420
 unit-000365,needs,unit-000147
 unit-000365,produces,unit-000360
 unit-000365,status,active
@@ -5314,7 +5316,6 @@ unit-000366,name-evidence,unit-000072: An imperative verb names the action.
 unit-000366,dependency,unit-000359
 unit-000366,dependency,unit-000047
 unit-000366,needs,unit-000360
-unit-000366,produces,unit-000361
 unit-000366,produces,unit-000420
 unit-000366,status,active
 unit-000366,performer,person
