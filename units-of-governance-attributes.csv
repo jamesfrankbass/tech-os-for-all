@@ -6065,3 +6065,19 @@ unit-000414,dependency,unit-000413
 unit-000414,dependency,unit-000315
 unit-000414,dependency,unit-000316
 unit-000414,dependency,unit-000047
+unit-000415,unit-of-governance-type,definition
+unit-000415,value,The attribute on an estate asset's record stating whether its account asks for a second proof at sign-in.
+unit-000415,technical-statement,"Key `two-step-sign-in`. Value: on where no one can sign in to the account that holds the `estate-asset` without a second proof beyond the password, such as a code from a device; off where a password alone is enough; none where the asset needs no sign-in."
+unit-000415,governed-by,unit-000001
+unit-000415,permission,unit-000049
+unit-000415,name-evidence,unit-000069: Appropriateness: two-step sign-in is the everyday term for asking a second proof after the password.
+unit-000415,dependency,unit-000004
+unit-000415,dependency,unit-000316
+unit-000415,alternative-term,two-factor authentication
+unit-000415,alternative-term,multi-factor authentication
+unit-000415,member-of,unit-000108
+unit-000415,value-type,enum
+unit-000415,cardinality,at-most-one
+unit-000415,allowed-value,on
+unit-000415,allowed-value,off
+unit-000415,allowed-value,none
