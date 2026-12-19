@@ -5786,11 +5786,15 @@ unit-000384,dependency,unit-000006
 unit-000384,status,placeholder
 unit-000385,unit-of-governance-type,governance-process
 unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
-unit-000385,technical-statement,Placeholder. A server is a machine that runs tasks with no person present. Its output and steps are added in a later review round.
+unit-000385,technical-statement,"Placeholder until it has run in an adopting repository. Covers each `server` of one `tech-estate` and its `task-register`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. Creating a server again, and adding, changing or retiring a `scheduled-task`, are each a further run."
 unit-000385,governed-by,unit-000001
 unit-000385,permission,unit-000049
 unit-000385,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000385,dependency,unit-000315
+unit-000385,dependency,unit-000436
+unit-000385,dependency,unit-000442
+unit-000385,dependency,unit-000369
+unit-000385,output,unit-000450
 unit-000385,status,placeholder
 unit-000386,unit-of-governance-type,governance-process
 unit-000386,value,Confirm each call an AI agent makes to another service is declared.
