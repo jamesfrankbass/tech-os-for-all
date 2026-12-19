@@ -7244,3 +7244,12 @@ unit-000451,permission,unit-000049
 unit-000451,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000451,runs,unit-000170
 unit-000451,part-of,unit-000385
+unit-000452,unit-of-governance-type,call-activity
+unit-000452,value,Run `prepare-server-build`.
+unit-000452,technical-statement,Call activity in `confirm-server`.
+unit-000452,governed-by,unit-000001
+unit-000452,permission,unit-000049
+unit-000452,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000452,runs,unit-000446
+unit-000452,part-of,unit-000385
+unit-000452,predecessor,unit-000451
