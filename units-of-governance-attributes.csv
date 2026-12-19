@@ -5898,3 +5898,12 @@ unit-000399,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000399,runs,unit-000383
 unit-000399,part-of,unit-000318
 unit-000399,predecessor,unit-000398
+unit-000400,unit-of-governance-type,call-activity
+unit-000400,value,Run `confirm-dataset-view`.
+unit-000400,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000400,governed-by,unit-000001
+unit-000400,permission,unit-000049
+unit-000400,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000400,runs,unit-000384
+unit-000400,part-of,unit-000318
+unit-000400,predecessor,unit-000399
