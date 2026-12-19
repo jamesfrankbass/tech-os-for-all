@@ -7087,3 +7087,21 @@ unit-000447,produces,unit-000420
 unit-000447,status,active
 unit-000447,performer,person
 unit-000447,manual-reason,"Only the owner can order and pay for a machine, and only the owner may let a machine write to the repository. This safeguard stops an agent creating machines or granting access by itself."
+unit-000448,unit-of-governance-type,parameter
+unit-000448,value,"A text naming whether each server that has tasks works and each scheduled task last passed, set by the step that reads the task log."
+unit-000448,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when the `task-register` holds no `record` that is not `retired`, or when every such record is complete, its `schedule` in form and its `task-server` a `server` the `estate-register` declares; the `task-log` shows that each such server worked within three hours and has run a task; and no task last failed. It MUST be WAITING where no other point stands and a server has run no task yet, or has not worked and either register changed within thirty minutes. Otherwise it MUST be ACTION, naming each fault."
+unit-000448,governed-by,unit-000001
+unit-000448,permission,unit-000049
+unit-000448,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000448,dependency,unit-000190
+unit-000448,dependency,unit-000442
+unit-000448,dependency,unit-000443
+unit-000448,dependency,unit-000436
+unit-000448,dependency,unit-000148
+unit-000448,dependency,unit-000439
+unit-000448,dependency,unit-000440
+unit-000448,dependency,unit-000359
+unit-000448,dependency,unit-000002
+unit-000448,dependency,unit-000045
+unit-000448,value-type,text
+unit-000448,cardinality,exactly-one
