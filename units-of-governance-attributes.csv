@@ -7280,3 +7280,18 @@ unit-000455,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000455,runs,unit-000449
 unit-000455,part-of,unit-000385
 unit-000455,predecessor,unit-000454
+unit-000456,unit-of-governance-type,rule
+unit-000456,value,Each piece of work that runs with no person present must run on a declared server.
+unit-000456,technical-statement,"Work that runs for an `owner` with no person present MUST run on a `server` that the `estate-register` declares, and nowhere else. Where it runs at set times it MUST be a `scheduled-task`. This covers everything an `ai-agent` does with no person present. It does not cover a check that a repository host runs on a change to a `repository`. Nor does it cover a function that a provider builds into what it offers, such as forwarding mail or keeping its own backups, and that runs no code or prompt of the owner's."
+unit-000456,governed-by,unit-000001
+unit-000456,permission,unit-000049
+unit-000456,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000456,rationale,"Work that a vendor's own schedule runs does only what that vendor offers, stops or changes price when the vendor decides, and cannot be listed, reviewed or moved with the rest (lock-in, outage, cost)."
+unit-000456,rule-execution,unit-000385
+unit-000456,dependency,unit-000047
+unit-000456,dependency,unit-000437
+unit-000456,dependency,unit-000436
+unit-000456,dependency,unit-000359
+unit-000456,dependency,unit-000050
+unit-000456,dependency,unit-000145
+unit-000456,scope,wherever-adopted
