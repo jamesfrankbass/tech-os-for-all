@@ -6718,3 +6718,11 @@ unit-000436,dependency,unit-000359
 unit-000436,dependency,unit-000349
 unit-000436,dependency,unit-000047
 unit-000436,dependency,unit-000050
+unit-000437,unit-of-governance-type,definition
+unit-000437,value,A piece of work that a server runs at set times with no person present.
+unit-000437,technical-statement,"One command that one `server` runs at set times, in its copy of the files of the `repository` that declares the task. A run passes when the command ends with exit status 0. It fails otherwise, and when it has not ended after six hours. Where several of its times pass before it can start, it runs once for them all."
+unit-000437,governed-by,unit-000001
+unit-000437,permission,unit-000049
+unit-000437,name-evidence,unit-000069: Appropriateness: scheduled task is the established term for work a machine starts by the clock.
+unit-000437,dependency,unit-000436
+unit-000437,dependency,unit-000145
