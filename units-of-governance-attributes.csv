@@ -5670,6 +5670,8 @@ unit-000377,dependency,unit-000361
 unit-000377,dependency,unit-000317
 unit-000377,member-of,unit-000111
 unit-000377,scope,wherever-adopted
+unit-000377,status,retired
+unit-000377,replaced-by,unit-000423
 unit-000370,unit-of-governance-type,call-activity
 unit-000370,value,Run `connect-agent-account`.
 unit-000370,technical-statement,Call activity in `confirm-estate-register`.
@@ -6474,3 +6476,18 @@ for path in $tables; do
 done
 tidy
 echo ""FIXED: the registers of $name now hold each item as given: $added added, $changed changed, $retired retired and $same already as given, of $total records in the registers named ($result).$(gone)"""
+unit-000423,unit-of-governance-type,rule
+unit-000423,value,Each change to a register must pass the format check and have one approval from the owner for the whole run.
+unit-000423,technical-statement,"A change to a `register` MUST pass `python3 -I validate.py --dataset` with the register's prefix and tables. Where step `record-register-entry` has shown what its technical statement requires, the change MUST have one approve decision on the run as a whole: the owner's reply that sets its `register-entry` values. It then needs no review by an assessing agent, and the rules that rule `founding-merge-exemptions` names MUST NOT apply to it."
+unit-000423,governed-by,unit-000001
+unit-000423,permission,unit-000049
+unit-000423,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000423,rationale,"Each record of a register states facts that only its owner can confirm, so an assessing agent would add nothing to the owner's reply and a format check. Deciding every item on its own card would cost the owner many sittings, and items would stay undeclared meanwhile (loss, cost)."
+unit-000423,rule-execution,unit-000369
+unit-000423,dependency,unit-000411
+unit-000423,dependency,unit-000091
+unit-000423,dependency,unit-000422
+unit-000423,dependency,unit-000420
+unit-000423,dependency,unit-000317
+unit-000423,member-of,unit-000111
+unit-000423,scope,wherever-adopted
