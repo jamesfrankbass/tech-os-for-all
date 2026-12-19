@@ -6532,3 +6532,19 @@ unit-000426,dependency,unit-000316
 unit-000426,dependency,unit-000017
 unit-000426,value-type,text
 unit-000426,cardinality,exactly-one
+unit-000427,unit-of-governance-type,process-step
+unit-000427,value,List each person the person register holds and each other person who can use an estate asset. Fill in every detail you can work out.
+unit-000427,technical-statement,"The agent MUST read the `person-register` and the `estate-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other person who can use an `estate-asset` in what it can reach: whom the connected host account lets into its repositories, and what the owner said in the `session`. It MUST name each new person under FOUNDATION.md section 4 rules 5, 6 and 8, and MUST suggest each value it can work out, in the form `register-entry` allows. It MUST NOT write a secret, as `no-secret-in-register` defines. `person-checklist` holds what its record states."
+unit-000427,governed-by,unit-000001
+unit-000427,permission,unit-000049
+unit-000427,name-evidence,unit-000072: An imperative verb names the action.
+unit-000427,dependency,unit-000414
+unit-000427,dependency,unit-000359
+unit-000427,dependency,unit-000316
+unit-000427,dependency,unit-000146
+unit-000427,dependency,unit-000302
+unit-000427,dependency,unit-000420
+unit-000427,needs,unit-000147
+unit-000427,produces,unit-000426
+unit-000427,status,active
+unit-000427,performer,agent
