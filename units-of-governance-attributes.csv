@@ -6208,7 +6208,7 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!"")}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!"")}
 CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""]}
 def bad(text):
     print(text); sys.exit(1)
@@ -6240,6 +6240,8 @@ def entries():
         if not given: bad(""give at least one detail of %s; no value may hold a comma."" % item)
         for text in given.get(""monthly-fee"", []):
             if not re.fullmatch(""(0|[1-9][0-9]*)([.][0-9]{1,2})? [A-Z]{3}"", text): bad(""give the monthly-fee of %s as a number, a space and a three-letter currency code."" % item)
+        for text in given.get(""schedule"", []):
+            if not re.fullmatch(""hourly|daily at CLOCK|weekly on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) at CLOCK|monthly on day ([1-9]|1[0-9]|2[0-8]) at CLOCK"".replace(""CLOCK"", ""([01][0-9]|2[0-3]):[0-5][0-9]""), text): bad(""give the schedule of %s as hourly, daily at 02:30, weekly on monday at 02:30 or monthly on day 1 at 02:30, with the time in Coordinated Universal Time."" % item)
         for text in given.get(""renewal-date"", []):
             try: dated = text in (""monthly"", ""none"") or bool(re.fullmatch(""[0-9]{4}-[0-9]{2}-[0-9]{2}"", text) and datetime.date(int(text[0:4]), int(text[5:7]), int(text[8:10])))
             except ValueError: dated = False
