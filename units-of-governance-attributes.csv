@@ -5708,6 +5708,8 @@ unit-000373,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000373,runs,unit-000367
 unit-000373,part-of,unit-000369
 unit-000373,predecessor,unit-000372
+unit-000373,status,retired
+unit-000373,replaced-by,unit-000424
 unit-000374,unit-of-governance-type,call-activity
 unit-000374,value,Run `list-register-gap`.
 unit-000374,technical-statement,Call activity in `confirm-estate-register`.
@@ -5716,7 +5718,7 @@ unit-000374,permission,unit-000049
 unit-000374,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000374,runs,unit-000368
 unit-000374,part-of,unit-000369
-unit-000374,predecessor,unit-000373
+unit-000374,predecessor,unit-000424
 unit-000379,unit-of-governance-type,definition
 unit-000379,value,"A statement of which steps of setting up a tech estate are confirmed, which wait and which are not built."
 unit-000379,technical-statement,"The output of `confirm-tech-estate`. It holds one numbered line for each call activity of that process that runs a governance process, in step order: that process's `value`, then the first state that fits. Not built: the process is a `placeholder`. Confirmed: its `output` shows it confirmed. Waiting on the owner: that output holds an ACTION result or an unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: any other case. Its first line counts the confirmed lines out of all lines. The estate is confirmed when every line is confirmed."
@@ -6492,3 +6494,12 @@ unit-000423,dependency,unit-000420
 unit-000423,dependency,unit-000317
 unit-000423,member-of,unit-000111
 unit-000423,scope,wherever-adopted
+unit-000424,unit-of-governance-type,call-activity
+unit-000424,value,Run `record-register-entry`.
+unit-000424,technical-statement,Call activity in `confirm-estate-register`.
+unit-000424,governed-by,unit-000001
+unit-000424,permission,unit-000049
+unit-000424,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000424,runs,unit-000422
+unit-000424,part-of,unit-000369
+unit-000424,predecessor,unit-000372
