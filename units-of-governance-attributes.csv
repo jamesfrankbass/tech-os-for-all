@@ -7591,13 +7591,15 @@ unit-000480,status,active
 unit-000480,performer,agent
 unit-000481,unit-of-governance-type,process-step
 unit-000481,value,"Confirm the recommended design values with one word, or name each one you want changed. Answer in one reply."
-unit-000481,technical-statement,"The agent MUST show `design-choice-list`, and MUST say that the reply is the one approval rule `register-checks` requires for writing each value chosen to the `design-register`. The owner's reply sets one `register-entry` for each `design-value` it confirms or changes, and none for a value the register holds unchanged. The agent MUST give each amount as the owner chose it, in the form `register-entry` allows. A reply that changes nothing in a register holding every design value sets none."
+unit-000481,technical-statement,"The agent MUST show `design-choice-list`, and MUST say that the reply is the one approval rule `register-checks` requires for writing each value chosen to the `design-register`. The owner's reply sets one `register-entry` for each `design-value` it confirms or changes, and none for a value the register holds unchanged. The agent MUST give each amount as the owner chose it, in the form `register-entry` allows. It MUST NOT set a `register-entry` that `amount` or `dark-amount` does not allow, or that breaks rule `meet-contrast-minimum`, `smallest-text-size` or `least-finger-height`; it MUST say why and ask again within the same stop."
 unit-000481,governed-by,unit-000001
 unit-000481,permission,unit-000049
 unit-000481,name-evidence,unit-000072: An imperative verb names the action.
 unit-000481,dependency,unit-000466
 unit-000481,dependency,unit-000462
 unit-000481,dependency,unit-000047
+unit-000481,dependency,unit-000464
+unit-000481,dependency,unit-000465
 unit-000481,needs,unit-000476
 unit-000481,produces,unit-000420
 unit-000481,status,active
