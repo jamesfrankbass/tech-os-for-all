@@ -8194,3 +8194,15 @@ if wrote: end(""FIXED"", ""wrote %d of the %d files of the design system beside 
 end(""CONFIRMED"", ""this step found %s built only from the design system, and its %d files beside the page were already as built (%s)."" % (checked, len(wanted), state))
 PROGRAM
 "
+unit-000484,unit-of-governance-type,process-step
+unit-000484,value,"Look at the sample page on your phone and on a wide screen. Approve it, or say what to change."
+unit-000484,technical-statement,"The agent MUST show the sample page only where `page-design-state` is CONFIRMED or FIXED, in a way the owner can open on a phone, and MUST give that result line with it. The owner's reply sets `sample-answer`. The agent MUST NOT take silence, or a reply about something else, as yes."
+unit-000484,governed-by,unit-000001
+unit-000484,permission,unit-000049
+unit-000484,name-evidence,unit-000072: An imperative verb names the action.
+unit-000484,dependency,unit-000047
+unit-000484,needs,unit-000478
+unit-000484,produces,unit-000479
+unit-000484,status,active
+unit-000484,performer,person
+unit-000484,manual-reason,Only the owner can judge whether a page looks right to them. A script can measure contrast and size but not taste. This safeguard stops an agent settling the owner's look by itself.
