@@ -7929,9 +7929,11 @@ PLAIN = r""[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*""
 OLDS = ""bgcolor|color|face|background|border|cellpadding|cellspacing|align|valign|width|height|size|rows|cols|nowrap|vlink|alink""
 # What the check refuses in a page's code. It reads code as text: it refuses code that holds one of these words or patterns, and cannot see one that code forms while it runs.
 STYLES = re.compile(r""""""(?i)style|css|font|animat|keyframe|shadow|HTMLUnsafe|insertRule|deleteRule|replaceSync|setProperty|\.sheet\b|(?:fg|bg|link|vlink|alink)color|[""'`](?:%s)[""'`]|\s(?:%s)=(?!=)|\.(?:%s|text|link)\s*=(?!=)"""""" % (OLDS, OLDS, OLDS))
-LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\b|\bReflect\b|\.\s*constructor\b|[""'`]constructor[""'`]|(?<!location)\.href\s*=(?!=)|[""'`]href[""'`]|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|set(?:Timeout|Interval)\s*\(\s*[""'`]|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
+LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\b|\bReflect\b|\.\s*constructor\b|[""'`]constructor[""'`]|(?<!location)\.href\s*=(?!=)|[""'`]href[""'`]|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|set(?:Timeout|Interval)\s*\(\s*(?!function\b|async\b|\(|[A-Za-z_$][\w$]*\s*=>)|(?i:javascript)\s*:|createContextualFragment|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
 WRITTEN = re.compile(r""""""(?:[""'`>}]|\\n)\s*<\s*([A-Za-z][A-Za-z0-9-]*)|createElement(?:NS)?\([^)]*?[""'`]([A-Za-z][A-Za-z0-9-]*)[""'`]\s*[,)]"""""")
 UNWRITTEN = {""script"", ""link"", ""meta"", ""html"", ""head"", ""body"", ""title""}
+ASKS = {""input"", ""select"", ""textarea""}
+CHOSEN = re.compile(r""""""(?:class\s*=\s*\\?[""'`][^""'`<>]*|class(?:Name|List)\b[^;\n]*?[""'`][^""'`]*)(?<![\w.-])choice(?![\w-])"""""")
 PRESSED = {""button"", ""select"", ""textarea"", ""input""}
 ROLES = {""button"", ""link"", ""tab"", ""checkbox"", ""radio"", ""switch"", ""menuitem"", ""option""}
 LINES = {""p"", ""li"", ""td"", ""th"", ""h1"", ""h2"", ""h3"", ""figcaption"", ""label"", ""legend""}
@@ -7944,7 +7946,9 @@ def code(text):
     if found: out.append(""code holds %s, which can load a file or run text as code; only a script element with a plain address may load code"" % found.group(0))
     for found in WRITTEN.finditer(text):
         tag = (found.group(1) or found.group(2)).lower()
+        if tag in ASKS: out.append(""code writes <%s>; a field is written in the page, inside its response pane, where a template may hold it"" % tag); break
         if tag not in (tags | FRAME) - UNWRITTEN: out.append(""code writes <%s>, which is not a design element that code may add"" % tag); break
+    if CHOSEN.search(text): out.append(""code gives an element the class choice; a choice is written in the page, inside its response pane, where a template may hold it"")
     return out
 def end(word, text):
     print(""%s: %s"" % (word, "" "".join(text.split()))); sys.exit(0 if word in (""CONFIRMED"", ""FIXED"") else 1)
@@ -8107,7 +8111,12 @@ try:
         with os.fdopen(os.open(full + "".part"", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), ""wb"") as target: target.write(wanted[path])
         os.replace(full + "".part"", full)
 except OSError: pass
-if differing(): end(""ACTION"", ""ask your agent to make the page folder writable; this step could not write the design stylesheet and typeface files beside the page."")
+for path in wrote:
+    part = os.path.join(folder, path) + "".part""
+    try:
+        if os.path.lexists(part): os.unlink(part)
+    except OSError: pass
+if differing(): end(""ACTION"", ""ask your agent to make the page folder writable, and to remove anything in it that is not a file at these places: %s. This step could not write them beside the page."" % some(differing()))
 # 5. Each page in the folder, and each file of code in it.
 def inside(path):
     full = os.path.realpath(os.path.join(folder, path))
@@ -8119,6 +8128,8 @@ class Page(html.parser.HTMLParser):
     def note(self, text, line=0): self.found.append(""line %d: %s"" % (line or self.getpos()[0], text))
     def shut(self, entry):
         if entry[3] and not entry[2]:
+            outer = [other for other in self.open if other[0] in LINES]
+            if outer: outer[-1][3] += entry[3]; return
             for line in entry[3]: self.note(""a link stands alone in its <%s>, so it needs a class that gives a link the finger height: %s"" % (entry[0], "", "".join(sorted(linkable))), line)
     def handle_starttag(self, tag, attrs):
         held = {key: text or """" for key, text in attrs}
@@ -8153,7 +8164,7 @@ class Page(html.parser.HTMLParser):
             elif not mine & finger: self.note(""<%s> can be pressed but has no class that gives it the finger height"" % tag)
         if tag in (""select"", ""textarea"") or (tag == ""input"" and held.get(""type"") != ""hidden"") or ""choice"" in mine:
             self.asks = True
-            if not [1 for entry in self.open if {""pane"", ""response""} <= entry[1] or entry[0] == ""template""]: self.note(""<%s> asks for a response outside the response pane"" % tag)
+            if not [1 for entry in self.open if {""pane"", ""response""} <= entry[1]]: self.note(""<%s> asks for a response outside the response pane; a template that holds one sits inside that pane too"" % tag)
         if ""panes"" in mine: self.panes.add(""panes"")
         if ""pane"" in mine: self.panes |= mine & {""list"", ""context"", ""response""}
         if [1 for shape in bare if fits(shape, tag, mine)] and not [1 for shape in filled + paired if fits(shape, tag, mine)]:
