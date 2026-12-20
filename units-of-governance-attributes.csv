@@ -8277,3 +8277,12 @@ unit-000491,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000491,runs,unit-000483
 unit-000491,part-of,unit-000383
 unit-000491,predecessor,unit-000490
+unit-000492,unit-of-governance-type,call-activity
+unit-000492,value,Run `approve-sample-page`.
+unit-000492,technical-statement,Call activity in `confirm-design-system`.
+unit-000492,governed-by,unit-000001
+unit-000492,permission,unit-000049
+unit-000492,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000492,runs,unit-000484
+unit-000492,part-of,unit-000383
+unit-000492,predecessor,unit-000491
