@@ -7597,3 +7597,19 @@ unit-000481,produces,unit-000420
 unit-000481,status,active
 unit-000481,performer,person
 unit-000481,manual-reason,"Only the owner can say how their pages should look. This safeguard stops an agent choosing the owner's colours, typefaces and layout by itself."
+unit-000482,unit-of-governance-type,process-step
+unit-000482,value,Build one sample page that shows every design element in the three-pane layout. Place each typeface file where its record states.
+unit-000482,technical-statement,"The agent MUST make `page-folder` hold one page that shows each `design-element` in each state it has, laid out as `three-pane-layout` states, whose response pane asks whether the owner approves the look. For each `design-value` whose kind is typeface, it MUST place each `typeface-file` as that record states, taken from the typeface's publisher, where the branch does not hold it. It MUST NOT write a style into the page. It MUST run only where `register-state` is CONFIRMED or FIXED, or `record-register-entry` had no cause to run."
+unit-000482,governed-by,unit-000001
+unit-000482,permission,unit-000049
+unit-000482,name-evidence,unit-000072: An imperative verb names the action.
+unit-000482,dependency,unit-000461
+unit-000482,dependency,unit-000469
+unit-000482,dependency,unit-000462
+unit-000482,dependency,unit-000463
+unit-000482,dependency,unit-000422
+unit-000482,dependency,unit-000421
+unit-000482,needs,unit-000147
+unit-000482,produces,unit-000477
+unit-000482,status,active
+unit-000482,performer,agent
