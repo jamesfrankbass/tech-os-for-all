@@ -7496,3 +7496,15 @@ unit-000473,dependency,unit-000461
 unit-000473,dependency,unit-000467
 unit-000473,dependency,unit-000470
 unit-000473,scope,wherever-adopted
+unit-000474,unit-of-governance-type,rule
+unit-000474,value,Each thing on a page that is pressed must be at least 44 pixels tall.
+unit-000474,technical-statement,"Each `design-value` whose kind is finger height MUST hold an `amount` of at least 44 px, counted in the pixels a stylesheet uses. A `design-element` that a person presses, such as a button, a field or a tab, MUST take its least height from such a design value. A page MUST give each thing a person presses an element that does so. A link is not counted where the paragraph, list item, table cell, heading, caption or field name that holds it also holds other words. A tick box is counted by the label that holds it."
+unit-000474,governed-by,unit-000001
+unit-000474,permission,unit-000049
+unit-000474,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000474,rationale,"A button smaller than a fingertip is missed, or the one beside it is pressed instead. The owner then sends an answer they did not mean, or removes something by mistake (loss, cost)."
+unit-000474,rule-execution,unit-000383
+unit-000474,dependency,unit-000462
+unit-000474,dependency,unit-000464
+unit-000474,dependency,unit-000461
+unit-000474,scope,wherever-adopted
