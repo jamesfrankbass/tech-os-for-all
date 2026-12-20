@@ -7401,3 +7401,16 @@ unit-000465,dependency,unit-000464
 unit-000465,member-of,unit-000108
 unit-000465,value-type,text
 unit-000465,cardinality,at-most-one
+unit-000466,unit-of-governance-type,definition
+unit-000466,value,The dataset in which an owner declares every design value of one design system.
+unit-000466,technical-statement,"The `register` that rule `name-every-amount` requires, with the prefix design. Each `record` describes one `design-value`, which its `variable` names. A record declares its design value only when it holds `amount`, and is complete when it also holds `dark-amount` where that key's definition requires it. It holds one record for each design value that the `script` of step `confirm-page-design` names; that step uses no other record."
+unit-000466,governed-by,unit-000001
+unit-000466,permission,unit-000049
+unit-000466,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and design states what it lists."
+unit-000466,dependency,unit-000411
+unit-000466,dependency,unit-000002
+unit-000466,dependency,unit-000017
+unit-000466,dependency,unit-000462
+unit-000466,dependency,unit-000464
+unit-000466,dependency,unit-000465
+unit-000466,dependency,unit-000047
