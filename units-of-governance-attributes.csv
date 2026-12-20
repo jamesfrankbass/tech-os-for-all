@@ -7558,3 +7558,13 @@ unit-000478,dependency,unit-000463
 unit-000478,dependency,unit-000148
 unit-000478,value-type,text
 unit-000478,cardinality,exactly-one
+unit-000479,unit-of-governance-type,parameter
+unit-000479,value,"A yes or no naming whether the owner approves the look of the sample page, set by the owner."
+unit-000479,technical-statement,"yes: the `owner` approves the look of the sample page, and so of the `design-system` it was built from. Any other value is no; the owner's reply says what to change. The agent MUST then run `confirm-design-system` again from step `draft-design-choices`, offering only the choices that the change concerns."
+unit-000479,governed-by,unit-000001
+unit-000479,permission,unit-000049
+unit-000479,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000479,dependency,unit-000047
+unit-000479,dependency,unit-000467
+unit-000479,value-type,yes-no
+unit-000479,cardinality,exactly-one
