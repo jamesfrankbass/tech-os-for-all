@@ -8268,3 +8268,12 @@ unit-000490,runs,unit-000482
 unit-000490,part-of,unit-000383
 unit-000490,predecessor,unit-000489
 unit-000490,wait-reason,unit-000489: A sample page drafted before the owner's values are written shows the old look. The owner would then approve a look they did not choose.
+unit-000491,unit-of-governance-type,call-activity
+unit-000491,value,Run `confirm-page-design`.
+unit-000491,technical-statement,Call activity in `confirm-design-system`.
+unit-000491,governed-by,unit-000001
+unit-000491,permission,unit-000049
+unit-000491,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000491,runs,unit-000483
+unit-000491,part-of,unit-000383
+unit-000491,predecessor,unit-000490
