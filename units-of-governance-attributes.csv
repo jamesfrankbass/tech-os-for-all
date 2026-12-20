@@ -7926,8 +7926,8 @@ KINDS = {"""", ""text/javascript"", ""module"", ""application/json""}
 PLAIN = r""[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*""
 OLDS = ""bgcolor|color|face|background|border|cellpadding|cellspacing|align|valign|width|height|size|rows|cols|nowrap|vlink|alink""
 # What the check refuses in a page's code. It reads code as text: it refuses code that holds one of these words or patterns, and cannot see one that code forms while it runs.
-STYLES = re.compile(r""""""(?i)style|css|font|animat|keyframe|insertRule|deleteRule|replaceSync|setProperty|\.sheet\b|(?:fg|bg|link|vlink|alink)color|[""'`](?:%s)[""'`]|\s(?:%s)=\\?[""']|\.(?:%s|text|link)\s*=(?!=)"""""" % (OLDS, OLDS, OLDS))
-LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\s*\(|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|set(?:Timeout|Interval)\s*\(\s*[""'`]|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
+STYLES = re.compile(r""""""(?i)style|css|font|animat|keyframe|shadow|HTMLUnsafe|insertRule|deleteRule|replaceSync|setProperty|\.sheet\b|(?:fg|bg|link|vlink|alink)color|[""'`](?:%s)[""'`]|\s(?:%s)=(?!=)|\.(?:%s|text|link)\s*=(?!=)"""""" % (OLDS, OLDS, OLDS))
+LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\b|\bReflect\b|\.\s*constructor\b|[""'`]constructor[""'`]|(?<!location)\.href\s*=(?!=)|[""'`]href[""'`]|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|set(?:Timeout|Interval)\s*\(\s*[""'`]|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
 WRITTEN = re.compile(r""""""(?:[""'`>}]|\\n)\s*<\s*([A-Za-z][A-Za-z0-9-]*)|createElement(?:NS)?\([^)]*?[""'`]([A-Za-z][A-Za-z0-9-]*)[""'`]\s*[,)]"""""")
 UNWRITTEN = {""script"", ""link"", ""meta"", ""html"", ""head"", ""body"", ""title""}
 PRESSED = {""button"", ""select"", ""textarea"", ""input""}
@@ -8093,11 +8093,17 @@ def differing():
         except OSError: same = False
         if not same: out.append(path)
     return out
+linked = [path for path in [""typefaces""] + sorted(wanted) if os.path.islink(os.path.join(folder, path))]
+if linked: end(""ACTION"", ""ask your agent to replace each shortcut in the page folder with a real file or folder, or to remove it: %s. This step writes nothing through a shortcut."" % some(linked))
 wrote = differing()
 try:
     for path in wrote:
-        os.makedirs(os.path.dirname(os.path.join(folder, path)), exist_ok=True)
-        with open(os.path.join(folder, path), ""wb"") as target: target.write(wanted[path])
+        # Each file is written beside its place and then moved into it, so nothing outside the folder is written through a file shared with it.
+        full = os.path.join(folder, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        if os.path.lexists(full + "".part""): os.unlink(full + "".part"")
+        with os.fdopen(os.open(full + "".part"", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), ""wb"") as target: target.write(wanted[path])
+        os.replace(full + "".part"", full)
 except OSError: pass
 if differing(): end(""ACTION"", ""ask your agent to make the page folder writable; this step could not write the design stylesheet and typeface files beside the page."")
 # 5. Each page in the folder, and each file of code in it.
@@ -8119,6 +8125,7 @@ class Page(html.parser.HTMLParser):
         elif tag not in tags | FRAME: self.note(""<%s> is not a design element"" % tag)
         for key in held:
             if key in OLD: self.note(""a style or a size is written on the element itself (%s)"" % key)
+            if key.startswith(""shadowroot""): self.note(""%s makes the browser show this <%s> where the design stylesheet does not reach"" % (key, tag))
             if key.startswith(""on"") or re.match(""(javascript|vbscript|data):"", re.sub(r""[\x00-\x20]"", """", held[key]).lower()):
                 for text in code(held[key]): self.note(text)
         for word in sorted(mine - classes): self.note(""class %s is not a design element"" % word)
@@ -8165,7 +8172,7 @@ class Page(html.parser.HTMLParser):
         if self.script: self.script.append(data)
         elif data.strip() and not [1 for entry in self.open if entry[0] == ""a""]:
             for entry in reversed(self.open):
-                if entry[0] in LINES: entry[2] = True; break
+                if entry[0] in LINES: entry[2] = True
     def finish(self):
         self.close()
         if self.script:
@@ -8173,9 +8180,12 @@ class Page(html.parser.HTMLParser):
         while self.open: self.shut(self.open.pop())
 faults, pages, codes, others = [], [], set(), set()
 for base, folders, files in os.walk(folder):
-    for name in files + [name for name in folders if os.path.islink(os.path.join(base, name))]:
+    if base != folder and not folders and not files: others.add(os.path.relpath(base, folder).replace(os.sep, ""/"") + ""/"")
+    for name in files + folders:
         path = os.path.relpath(os.path.join(base, name), folder).replace(os.sep, ""/"")
-        if base == folder and name.endswith("".html""): pages.append(name)
+        if os.path.islink(os.path.join(base, name)): faults.append(""%s: remove it; the page folder may hold no shortcut"" % path)
+        elif name in folders: continue
+        elif base == folder and name.endswith("".html""): pages.append(name)
         elif path not in wanted: others.add(path)
 for file in sorted(pages):
     page = Page()
@@ -8187,7 +8197,7 @@ for file in sorted(pages):
     if page.asks and page.panes != {""panes"", ""list"", ""context"", ""response""}: page.found.append(""it asks for a response, so rule ask-in-three-panes requires the list, the context and the response pane"")
     faults += [""%s %s"" % (file, text) for text in page.found]
     codes |= page.loaded
-faults += [""%s: the page folder may hold only pages named .html directly in it, files of code that a page loads with a script element, and the files this step writes"" % path for path in sorted(others - codes)]
+faults += [""%s: remove it; the page folder may hold only pages named .html directly in it, files of code that a page loads with a script element, and the files this step now writes"" % path for path in sorted(others - codes)]
 for path in sorted(codes):
     try:
         with io.open(os.path.join(folder, path), encoding=""utf-8"") as source: lines = source.read()
