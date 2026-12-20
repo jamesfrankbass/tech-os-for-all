@@ -7482,3 +7482,17 @@ unit-000472,dependency,unit-000464
 unit-000472,dependency,unit-000465
 unit-000472,dependency,unit-000042
 unit-000472,scope,wherever-adopted
+unit-000473,unit-of-governance-type,rule
+unit-000473,value,Each text on a page must be at least 14 pixels in size.
+unit-000473,technical-statement,"Each `design-value` whose kind is text size MUST hold an `amount` of at least 14 px, counted in the pixels a stylesheet uses. Rule `name-every-amount` makes each `design-element` take its text size from such a design value, so no page built only from the `design-system` shows smaller text."
+unit-000473,governed-by,unit-000001
+unit-000473,permission,unit-000049
+unit-000473,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000473,rationale,"Small text cannot be read on a phone without zooming, and a reader who zooms loses the layout and misses part of the page. The owner then answers without having read what was asked (cost)."
+unit-000473,rule-execution,unit-000383
+unit-000473,dependency,unit-000462
+unit-000473,dependency,unit-000464
+unit-000473,dependency,unit-000461
+unit-000473,dependency,unit-000467
+unit-000473,dependency,unit-000470
+unit-000473,scope,wherever-adopted
