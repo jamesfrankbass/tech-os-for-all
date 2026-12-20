@@ -8249,3 +8249,12 @@ unit-000488,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000488,runs,unit-000481
 unit-000488,part-of,unit-000383
 unit-000488,predecessor,unit-000487
+unit-000489,unit-of-governance-type,call-activity
+unit-000489,value,Run `record-register-entry`.
+unit-000489,technical-statement,Call activity in `confirm-design-system`.
+unit-000489,governed-by,unit-000001
+unit-000489,permission,unit-000049
+unit-000489,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000489,runs,unit-000422
+unit-000489,part-of,unit-000383
+unit-000489,predecessor,unit-000488
