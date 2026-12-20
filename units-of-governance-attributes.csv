@@ -7367,3 +7367,13 @@ unit-000462,name-evidence,"unit-000069: Transparency: names the item by what it 
 unit-000462,dependency,unit-000461
 unit-000462,dependency,unit-000042
 unit-000462,dependency,unit-000047
+unit-000463,unit-of-governance-type,definition
+unit-000463,value,"A file that holds the letter shapes of one typeface, kept so that pages can show it."
+unit-000463,technical-statement,"One file for one `design-value` whose kind is typeface. It is kept on the branch design-files of the `repository` that holds the `design-register`, in the folder typefaces. Its name is that design value's `variable`, a hyphen, upright or italic, optionally a hyphen and one weight in hundreds from 100 to 900, then .woff2, .woff, .ttf or .otf; a file naming no weight holds every weight. Each typeface MUST have an upright file, and its licence text in a file named that `variable` and -licence.txt. The licence MUST allow the `owner` to keep the files and serve them with pages."
+unit-000463,governed-by,unit-000001
+unit-000463,permission,unit-000049
+unit-000463,name-evidence,unit-000069: Transparency: names the file by what it holds.
+unit-000463,dependency,unit-000462
+unit-000463,dependency,unit-000145
+unit-000463,dependency,unit-000017
+unit-000463,dependency,unit-000047
