@@ -7454,3 +7454,17 @@ unit-000470,dependency,unit-000047
 unit-000470,dependency,unit-000145
 unit-000470,dependency,unit-000002
 unit-000470,scope,wherever-adopted
+unit-000471,unit-of-governance-type,rule
+unit-000471,value,"Each page made for an owner whose design register is complete must use only the design system, unless it is for choosing design values."
+unit-000471,technical-statement,"A page MUST load the design stylesheet of the `design-system`, once, and no other stylesheet or typeface. It MUST use only each `design-element`; MUST NOT state a style or a size, in a style block, on an element or through code; and MUST run only code written in it or in files of its folder that a script element loads. An agent MUST get CONFIRMED or FIXED from step `confirm-page-design` for each page it makes or changes, before showing or publishing it. It binds an `owner` once their `design-register` holds every design value, but not a page for choosing them."
+unit-000471,governed-by,unit-000001
+unit-000471,permission,unit-000049
+unit-000471,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000471,rationale,"A page styled by hand looks and behaves unlike the others, so its reader must learn it afresh, and no check can show that it can be read. A page that loads styles or typefaces from another party stops working when that party changes or closes them, and tells that party who reads the page (outage, leak, lock-in, cost)."
+unit-000471,rule-execution,unit-000383
+unit-000471,dependency,unit-000467
+unit-000471,dependency,unit-000461
+unit-000471,dependency,unit-000466
+unit-000471,dependency,unit-000047
+unit-000471,dependency,unit-000050
+unit-000471,scope,wherever-adopted
