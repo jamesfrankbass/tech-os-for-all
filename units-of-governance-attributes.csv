@@ -7397,7 +7397,7 @@ unit-000464,value-type,text
 unit-000464,cardinality,at-most-one
 unit-000465,unit-of-governance-type,definition
 unit-000465,value,The attribute on a design value's record stating the amount used where a page is shown dark.
-unit-000465,technical-statement,"Key `dark-amount`. Value: the colour, written as `amount` is, that replaces `amount` where the page asks for a dark page, or where the reader's device asks for one and the page does not ask for a light page. A `design-value` whose kind is colour needs it and no other takes it; step `confirm-page-design` gives ACTION where that does not hold."
+unit-000465,technical-statement,"Key `dark-amount`. Value: the colour, written as `amount` is, that replaces `amount` where the page asks for a dark page, or where the reader's device asks for one and the page does not ask for a light page. A `design-value` whose kind is colour MUST hold it, and any other MUST NOT; step `confirm-page-design` gives ACTION where that does not hold."
 unit-000465,governed-by,unit-000001
 unit-000465,permission,unit-000049
 unit-000465,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the amount used on a dark page."
