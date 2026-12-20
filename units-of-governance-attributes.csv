@@ -7542,7 +7542,7 @@ unit-000476,value-type,text
 unit-000476,cardinality,exactly-one
 unit-000477,unit-of-governance-type,parameter
 unit-000477,value,"A text naming the folder that holds one page and the files it loads, set by the step that drafts the page."
-unit-000477,technical-statement,"The path of a folder on the machine the agent runs on. The folder holds the page as the file index.html. It MAY hold further pages, each a file directly in it whose name ends .html; files of code, each loaded by a script element of one of its pages; and the design stylesheet and each `typeface-file` with its licence text, which step `confirm-page-design` writes into it as `design-system` states. It MUST hold nothing else."
+unit-000477,technical-statement,"The path of a folder on the machine the agent runs on. The folder holds the page as the file index.html. It MAY hold further pages, each a file directly in it whose name ends .html; files of code, each loaded by a script element of one of its pages; and the design stylesheet and each `typeface-file` with its licence text, which step `confirm-page-design` writes into it as `design-system` states. It MUST hold nothing else, and no shortcut to a file or folder; the agent removes a file the step no longer writes."
 unit-000477,governed-by,unit-000001
 unit-000477,permission,unit-000049
 unit-000477,name-evidence,unit-000069: Transparency: names the value by what it holds.
