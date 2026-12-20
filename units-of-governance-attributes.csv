@@ -7385,7 +7385,7 @@ unit-000463,dependency,unit-000017
 unit-000463,dependency,unit-000047
 unit-000464,unit-of-governance-type,definition
 unit-000464,value,The attribute on a design value's record stating the amount its owner chose.
-unit-000464,technical-statement,"Key `amount`. Value: the amount of the `design-value`, as text. Step `confirm-page-design` gives ACTION for an amount not written as its `script` states for the kind. A colour is written as # and six digits or lower-case letters a to f, or eight for the colour of a shadow, and is the colour used where a page is shown light."
+unit-000464,technical-statement,"Key `amount`. Value: the amount of the `design-value`, as text. It MUST be written as the `script` of step `confirm-page-design` states for its kind; that step gives ACTION where it is not. A colour is written as # and six digits or lower-case letters a to f, or eight for the colour of a shadow, and is the colour used where a page is shown light."
 unit-000464,governed-by,unit-000001
 unit-000464,permission,unit-000049
 unit-000464,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the amount of a design value."
