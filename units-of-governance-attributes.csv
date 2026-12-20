@@ -7568,3 +7568,18 @@ unit-000479,dependency,unit-000047
 unit-000479,dependency,unit-000467
 unit-000479,value-type,yes-no
 unit-000479,cardinality,exactly-one
+unit-000480,unit-of-governance-type,process-step
+unit-000480,value,List each design value the elements need. Recommend an amount for each one the design register lacks. Show every choice rendered on one page.
+unit-000480,technical-statement,"The agent MUST read the `design-register` on the main branch of the repository whose working copy it runs in, and the design values that the `script` of step `confirm-page-design` names. It MUST recommend one set of values and MAY show others beside it. It MUST offer only a typeface whose licence meets what `typeface-file` requires. Where the register holds every `design-value`, it MUST offer a choice only where the owner asked for a change. `design-choice-list` holds what its record states."
+unit-000480,governed-by,unit-000001
+unit-000480,permission,unit-000049
+unit-000480,name-evidence,unit-000072: An imperative verb names the action.
+unit-000480,dependency,unit-000466
+unit-000480,dependency,unit-000462
+unit-000480,dependency,unit-000463
+unit-000480,dependency,unit-000148
+unit-000480,dependency,unit-000042
+unit-000480,needs,unit-000147
+unit-000480,produces,unit-000476
+unit-000480,status,active
+unit-000480,performer,agent
