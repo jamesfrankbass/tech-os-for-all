@@ -7431,3 +7431,10 @@ unit-000468,technical-statement,"For two colours, (L1 + 0.05) / (L2 + 0.05), whe
 unit-000468,governed-by,unit-000001
 unit-000468,permission,unit-000049
 unit-000468,name-evidence,"unit-000069: Appropriateness: contrast ratio is the established term, as the published standard ISO/IEC 40500 uses it."
+unit-000469,unit-of-governance-type,definition
+unit-000469,value,"A page layout of three parts: a list, the context of the item chosen, and the response asked for."
+unit-000469,technical-statement,"Three panes in a fixed order. The list pane holds the items to work through and marks the one chosen. The context pane holds what the person needs to read about that item. The response pane holds every field and choice the person answers with, each filled in with the agent's recommendation, and one button that sends the response once the person confirms it there. On a wide screen the panes sit side by side. On a middle one the list slides in over the others. On a narrow one the person swipes between panes. Each width is a `design-value`."
+unit-000469,governed-by,unit-000001
+unit-000469,permission,unit-000049
+unit-000469,name-evidence,unit-000069: Transparency: names the layout by its three parts.
+unit-000469,dependency,unit-000462
