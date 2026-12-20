@@ -5768,12 +5768,17 @@ unit-000382,dependency,unit-000315
 unit-000382,dependency,unit-000376
 unit-000382,status,placeholder
 unit-000383,unit-of-governance-type,governance-process
-unit-000383,value,Confirm each published page is built only from the declared design system.
-unit-000383,technical-statement,"Placeholder. A design system is the declared set of colours, typefaces, spacing and building blocks from which pages are built. Its output and steps are added in a later review round."
+unit-000383,value,Confirm the owner chose a design system and approved its sample page.
+unit-000383,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `design-system` of one `tech-estate`, whose `design-register` is kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. A page made afterwards is confirmed by step `confirm-page-design` alone, as rule `build-page-from-system` requires. Changing a `design-value` is a further run."
 unit-000383,governed-by,unit-000001
 unit-000383,permission,unit-000049
 unit-000383,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000383,dependency,unit-000315
+unit-000383,dependency,unit-000467
+unit-000383,dependency,unit-000466
+unit-000383,dependency,unit-000462
+unit-000383,dependency,unit-000369
+unit-000383,output,unit-000485
 unit-000383,status,placeholder
 unit-000384,unit-of-governance-type,governance-process
 unit-000384,value,Confirm a dataset view shows one read dataset and holds no data.
