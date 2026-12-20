@@ -7351,3 +7351,10 @@ unit-000460,dependency,unit-000011
 unit-000460,dependency,unit-000376
 unit-000460,member-of,unit-000295
 unit-000460,scope,wherever-adopted
+unit-000461,unit-of-governance-type,definition
+unit-000461,value,"A building block of a page, such as a button, a card or a table."
+unit-000461,technical-statement,"A tag or a class that the design stylesheet of a `design-system` styles, in each form it offers. The elements are stated once, in the `script` of step `confirm-page-design`, which also names each `design-value` they need. Rule `name-every-amount` states where an element takes its amounts."
+unit-000461,governed-by,unit-000001
+unit-000461,permission,unit-000049
+unit-000461,name-evidence,unit-000069: Appropriateness: element is the established term for a building block of a page.
+unit-000461,dependency,unit-000042
