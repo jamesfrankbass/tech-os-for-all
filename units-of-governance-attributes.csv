@@ -7613,3 +7613,584 @@ unit-000482,needs,unit-000147
 unit-000482,produces,unit-000477
 unit-000482,status,active
 unit-000482,performer,agent
+unit-000483,unit-of-governance-type,process-step
+unit-000483,value,Confirm one page is built only from the design system. Write the design stylesheet and typeface files beside it where they differ.
+unit-000483,technical-statement,"Reads the `design-register` on the main branch of the repository whose working copy it runs in, and each `typeface-file` on its branch; writes only into `page-folder` and a working folder it removes. Its result MUST be as `page-design-state` states, and MUST be ACTION where rule `keep-register-private` does not allow that repository. Its `script` alone states each `design-element`, each `design-value` they need, how the design stylesheet is built, and the words and patterns it refuses in a page's code. It MUST give ACTION for code holding one, and MAY give CONFIRMED for code that forms one while it runs."
+unit-000483,governed-by,unit-000001
+unit-000483,permission,unit-000049
+unit-000483,name-evidence,unit-000072: An imperative verb names the action.
+unit-000483,dependency,unit-000466
+unit-000483,dependency,unit-000463
+unit-000483,dependency,unit-000461
+unit-000483,dependency,unit-000462
+unit-000483,dependency,unit-000467
+unit-000483,dependency,unit-000148
+unit-000483,dependency,unit-000375
+unit-000483,dependency,unit-000042
+unit-000483,needs,unit-000147
+unit-000483,needs,unit-000477
+unit-000483,produces,unit-000478
+unit-000483,status,active
+unit-000483,prerequisite,unit-000170
+unit-000483,script,"set -uf
+[ -n ""${INPUT_PAGE_FOLDER:-}"" ] || { echo ""INVALID: PAGE_FOLDER is missing.""; exit 2; }
+[ -f ""$INPUT_PAGE_FOLDER/index.html"" ] || { echo ""INVALID: PAGE_FOLDER must name a folder that holds the page as the file index.html.""; exit 2; }
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or run this step in a private repository; rule keep-register-private allows no other place for a register.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+mkdir ""$work/typefaces""
+files_of() {
+  ask ""$repo/git/ref/heads/$1"" --jq .object.sha || return $?
+  ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+}
+fetch() {
+  ask ""$repo/git/blobs/$2"" --jq .content
+  need $? ""allow your agent to read the file $1 of $name""
+  printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$1"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $1 it received.""
+}
+files_of main
+need $? ""allow your agent to read the main branch of $name""
+[ ""$out"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+found=0
+while read -r path sha; do
+  case ""$path"" in design-register.csv|design-register-attributes.csv) fetch ""$path"" ""$sha""; found=$((found + 1));; esac
+done <<LIST
+$out
+LIST
+[ $found -eq 2 ] || stop ""choose your design values by running confirm-design-system; the main branch of $name does not hold both tables of a design register.""
+files_of design-files; rc=$?
+[ $rc -eq 0 ] || [ $rc -eq 4 ] || need $rc ""allow your agent to read the branch design-files of $name""
+if [ $rc -eq 0 ]; then
+  while read -r path sha; do
+    case ""$path"" in typefaces/*/*|typefaces/*[!A-Za-z0-9._-]*) ;; typefaces/?*) fetch ""$path"" ""$sha"";; esac
+  done <<LIST
+$out
+LIST
+fi
+python3 -I - ""$work"" ""$INPUT_PAGE_FOLDER"" <<'PROGRAM'
+import csv, html.parser, io, os, re, sys
+work, folder = sys.argv[1], sys.argv[2]
+TEXT_LEAST, MARK_LEAST, SIZE_LEAST, FINGER_LEAST = 4.5, 3.0, 14, 44  # the least contrast of text and of a mark; the least text size and finger height in pixels
+# Each design value the elements need: its name, its kind, then its colour role, its choices or its fallback, the colour it is read on, and what it is for.
+NEEDS = """"""colour-page|colour|ground||the background of a page
+colour-surface|colour|ground||the background of a card, a field and a table
+colour-text|colour|text||text
+colour-text-soft|colour|text|colour-line|small print and the edge of a field
+colour-line|colour|edge||a dividing line and a button that is switched off
+colour-action|colour|fill||a button, a header bar and whatever is selected
+colour-on-action|colour|on|colour-action|text on the action colour
+colour-link|colour|text||a link and the keyboard ring
+colour-done|colour|text||the status done
+colour-done-back|colour|ground||the background behind the status done
+colour-attention|colour|text||the status attention
+colour-attention-back|colour|ground||the background behind the status attention
+colour-problem|colour|text||the status problem and a button that removes something
+colour-problem-back|colour|ground||the background behind the status problem
+colour-on-problem|colour|on|colour-problem|text on a button that removes something
+colour-idle|colour|text||the status not started
+colour-idle-back|colour|ground||the background behind the status not started and behind a record number
+colour-shadow|colour|shade||the shadow under a raised card, written as # and eight digits
+size-small|text-size|||small print
+size-body|text-size|||text
+size-subheading|text-size|||a subheading
+size-heading|text-size|||a heading
+size-title|text-size|||a page title
+size-symbol|length|||the width and height of a symbol
+space-hair|length|||the smallest space
+space-tight|length|||the space between a field and its name
+space-row|length|||the space above and below a table row
+space-between|length|||the space between items
+space-inside|length|||the space inside a card
+space-edge|length|||the space at the edge of the screen
+space-section|length|||the space between sections
+width-page|length|||the width of a page of one column on a desktop
+width-line|length|||the greatest length of a line of text
+width-card-least|length|||the least width of a card before cards stack
+width-list|length|||the width of the list pane on a desktop
+width-response|length|||the width of the response pane on a desktop and a tablet
+width-context-least|length|||the least width of the context pane
+width-drawer|length|||the greatest width of the list when it slides in on a tablet
+height-finger|finger-height|||the least height of anything pressed with a finger
+height-tab|finger-height|||the height of the tabs on a phone
+breakpoint-phone|breakpoint|||the width below which a page uses the phone layout
+breakpoint-wide|breakpoint|||the width from which three panes sit side by side
+corner|length|||the roundness of a corner
+corner-label|length|||the roundness of a status label and a pill
+line-thin|length|||the thickness of a dividing line
+line-strong|length|||the thickness of the edge of a button
+line-focus|length|||the thickness of the keyboard ring
+line-mark|length|||the thickness of the mark beside a header or a notice
+shadow-drop|length|||how far the shadow falls below a raised card
+shadow-blur|length|||how soft the shadow under a raised card is
+weight-text|number|||the weight of text
+weight-strong|number|||the weight of a button, a label and a field name
+weight-heading|number|||the weight of a heading
+leading-text|number|||the height of a line of text, as a multiple of its size
+leading-heading|number|||the height of a line of a heading, as a multiple of its size
+shade-scrim|number|||how dark the page behind the list is when the list slides in
+time-move|time|||how long the list takes to slide in
+face-text|typeface|system-ui, sans-serif||the typeface of all text
+face-record|typeface|ui-monospace, monospace||the typeface of a record number and a block to paste
+form-header|choice|plain/bar/marked||the form of the header
+form-label|choice|tint/symbol/dot||the form of a status label
+form-card|choice|outline/raised/tinted||the form of a card
+form-field|choice|boxed/underlined||the form of a field
+form-table|choice|lines/striped||the form of a table
+form-notice|choice|tint/stripe||the form of a notice""""""
+SIZE = ""(0|[1-9][0-9]*)([.][0-9]+)?""
+FORMS = {""colour"": ""#[0-9a-f]{6}"", ""shade"": ""#[0-9a-f]{8}"", ""text-size"": SIZE + ""px"", ""finger-height"": SIZE + ""px"", ""breakpoint"": SIZE + ""px"", ""length"": SIZE + ""(px|ch|rem)"", ""number"": SIZE, ""time"": SIZE + ""s"", ""typeface"": ""[A-Za-z0-9]+( [A-Za-z0-9]+)*""}
+SAY = {""colour"": ""# and six digits or lower-case letters a to f"", ""shade"": ""# and eight digits or lower-case letters a to f"", ""text-size"": ""a number and px"", ""finger-height"": ""a number and px"", ""breakpoint"": ""a number and px"", ""length"": ""a number and px, ch or rem"", ""number"": ""a number"", ""time"": ""a number and s"", ""typeface"": ""the name of the typeface in letters, digits and single spaces""}
+SHAPES = {""tick"": ""polygon(8% 52%, 22% 38%, 40% 58%, 80% 16%, 94% 30%, 40% 86%)"", ""cross"": ""polygon(20% 8%, 50% 38%, 80% 8%, 92% 20%, 62% 50%, 92% 80%, 80% 92%, 50% 62%, 20% 92%, 8% 80%, 38% 50%, 8% 20%)"", ""mark"": ""polygon(40% 4%, 60% 4%, 60% 62%, 40% 62%, 40% 4%, 40% 76%, 60% 76%, 60% 96%, 40% 96%, 40% 76%)""}
+FILES = {""woff2"": ""woff2"", ""woff"": ""woff"", ""ttf"": ""truetype"", ""otf"": ""opentype""}
+# The design elements. A line that starts with a choice in square brackets is kept only where the design register holds that choice.
+ELEMENTS = r""""""* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--colour-page); color: var(--colour-text); font-family: var(--face-text); font-size: var(--size-body); font-weight: var(--weight-text); line-height: var(--leading-text); display: flex; flex-direction: column; }
+h1, h2, h3, p, ul, ol, figure, fieldset, pre { margin: 0; }
+h1 { font-size: var(--size-title); line-height: var(--leading-heading); font-weight: var(--weight-heading); text-wrap: balance; }
+h2 { font-size: var(--size-heading); line-height: var(--leading-heading); font-weight: var(--weight-heading); text-wrap: balance; }
+h3 { font-size: var(--size-subheading); line-height: var(--leading-heading); font-weight: var(--weight-heading); }
+p, li { max-width: var(--width-line); }
+b, strong { font-weight: var(--weight-heading); }
+a { color: var(--colour-link); font-weight: var(--weight-strong); text-decoration: underline; text-underline-offset: var(--space-hair); }
+ul, ol { padding-left: var(--space-section); display: flex; flex-direction: column; gap: var(--space-tight); }
+hr { border: 0; border-top: var(--line-thin) solid var(--colour-line); margin: 0; width: 100%; }
+pre { font-family: var(--face-record); font-size: var(--size-small); line-height: var(--leading-text); overflow-x: auto; }
+figcaption { font-size: var(--size-small); color: var(--colour-text-soft); }
+.link { display: inline-flex; align-items: center; min-height: var(--height-finger); }
+.soft { color: var(--colour-text-soft); }
+.small { font-size: var(--size-small); }
+.record { font-family: var(--face-record); font-size: var(--size-small); background: var(--colour-idle-back); color: var(--colour-text); border-radius: var(--space-tight); padding: 0 var(--space-tight); overflow-wrap: anywhere; }
+.stack { display: flex; flex-direction: column; gap: var(--space-between); min-width: 0; }
+.stack.wide { gap: var(--space-section); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-between); }
+:focus-visible { outline: var(--line-focus) solid var(--colour-link); outline-offset: var(--space-hair); }
+.page { flex: 1 1 auto; overflow-y: auto; padding: var(--space-section) max(var(--space-edge), calc((100% - var(--width-page)) / 2)); display: flex; flex-direction: column; gap: var(--space-section); }
+.header { flex: none; padding: var(--space-inside) var(--space-edge); display: flex; align-items: center; justify-content: space-between; gap: var(--space-inside); }
+.header.narrow { padding: var(--space-inside) max(var(--space-edge), calc((100% - var(--width-page)) / 2)); }
+.header-text { display: flex; flex-direction: column; gap: var(--space-hair); min-width: 0; }
+.header-title { font-size: var(--size-heading); line-height: var(--leading-heading); font-weight: var(--weight-heading); }
+.header-line { font-size: var(--size-small); }
+.header-button { display: none; flex: none; font: inherit; font-weight: var(--weight-strong); min-height: var(--height-finger); padding: var(--space-row) var(--space-section); border-radius: var(--corner); cursor: pointer; }
+[form-header=plain] .header { background: var(--colour-page); color: var(--colour-text); border-bottom: var(--line-thin) solid var(--colour-line); }
+[form-header=marked] .header { background: var(--colour-surface); color: var(--colour-text); border-left: var(--line-mark) solid var(--colour-action); }
+[form-header=plain/marked] .header-button { border: var(--line-strong) solid var(--colour-link); background: var(--colour-surface); color: var(--colour-link); }
+[form-header=bar] .header { background: var(--colour-action); color: var(--colour-on-action); }
+[form-header=bar] .header-button { border: var(--line-strong) solid var(--colour-on-action); background: var(--colour-action); color: var(--colour-on-action); }
+[form-header=bar] .header-button:focus-visible { outline-color: var(--colour-on-action); }
+.button { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: var(--weight-strong); min-height: var(--height-finger); padding: var(--space-row) var(--space-section); border-radius: var(--corner); border: var(--line-strong) solid var(--colour-action); background: var(--colour-action); color: var(--colour-on-action); cursor: pointer; text-decoration: none; }
+.button.second { background: var(--colour-surface); color: var(--colour-link); border-color: var(--colour-link); }
+.button.remove { background: var(--colour-problem); border-color: var(--colour-problem); color: var(--colour-on-problem); }
+.button[disabled] { background: var(--colour-line); border-color: var(--colour-line); color: var(--colour-text-soft); cursor: not-allowed; }
+.label { display: inline-flex; align-items: center; gap: var(--space-tight); font-size: var(--size-small); font-weight: var(--weight-strong); line-height: var(--leading-heading); white-space: nowrap; }
+[form-label=tint/symbol] .label { padding: var(--space-hair) var(--space-between); border-radius: var(--corner-label); }
+[form-label=tint/symbol] .label.done { color: var(--colour-done); background: var(--colour-done-back); }
+[form-label=tint/symbol] .label.attention { color: var(--colour-attention); background: var(--colour-attention-back); }
+[form-label=tint/symbol] .label.problem { color: var(--colour-problem); background: var(--colour-problem-back); }
+[form-label=tint/symbol] .label.idle { color: var(--colour-idle); background: var(--colour-idle-back); }
+[form-label=dot] .label.done { color: var(--colour-done); }
+[form-label=dot] .label.attention { color: var(--colour-attention); }
+[form-label=dot] .label.problem { color: var(--colour-problem); }
+[form-label=dot] .label.idle { color: var(--colour-idle); }
+[form-label=dot] .label::before { content: """"; flex: none; width: var(--space-between); height: var(--space-between); border-radius: 50%; background: currentColor; }
+[form-label=symbol] .label::before { content: """"; flex: none; width: var(--size-symbol); height: var(--size-symbol); background: currentColor; }
+[form-label=symbol] .label.done::before { clip-path: {tick}; }
+[form-label=symbol] .label.attention::before { clip-path: {mark}; }
+[form-label=symbol] .label.problem::before { clip-path: {cross}; }
+[form-label=symbol] .label.idle::before { background: none; border: var(--line-strong) solid currentColor; border-radius: 50%; }
+.error::before, .choice::before, .facts li::before { content: """"; flex: none; width: var(--size-symbol); height: var(--size-symbol); background: currentColor; clip-path: {tick}; }
+.error::before { clip-path: {cross}; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--width-card-least), 1fr)); gap: var(--space-between); }
+.card { background: var(--colour-surface); color: var(--colour-text); border: var(--line-strong) solid transparent; border-radius: var(--corner); padding: var(--space-inside); display: flex; flex-direction: column; gap: var(--space-between); min-width: 0; }
+[form-card=outline] .card { border-color: var(--colour-line); }
+[form-card=raised] .card { box-shadow: 0 var(--shadow-drop) var(--shadow-blur) var(--colour-shadow); }
+[form-card=tinted] .card { background: var(--colour-idle-back); color: var(--colour-text); }
+.card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-between); }
+.form { display: flex; flex-direction: column; gap: var(--space-section); }
+.field { display: flex; flex-direction: column; gap: var(--space-tight); border: 0; padding: 0; min-width: 0; }
+.field label, .field legend, .question { font-weight: var(--weight-strong); padding: 0; }
+.help { font-size: var(--size-small); color: var(--colour-text-soft); }
+.error { display: flex; align-items: center; gap: var(--space-tight); font-size: var(--size-small); font-weight: var(--weight-strong); color: var(--colour-problem); }
+.input { font: inherit; min-height: var(--height-finger); width: 100%; }
+[form-field=boxed] .input { color: var(--colour-text); background: var(--colour-surface); border: var(--line-thin) solid var(--colour-text-soft); border-radius: var(--corner); padding: var(--space-row) var(--space-inside); }
+[form-field=boxed] .input.wrong { border: var(--line-strong) solid var(--colour-problem); }
+[form-field=underlined] .input { color: inherit; background: transparent; border: 0; border-bottom: var(--line-strong) solid var(--colour-text-soft); border-radius: 0; padding: var(--space-row) 0; }
+[form-field=underlined] .input.wrong { border-bottom-color: var(--colour-problem); }
+.input.tall { min-height: calc(var(--height-finger) * 2); resize: vertical; }
+.tick { display: flex; align-items: flex-start; gap: var(--space-between); min-height: var(--height-finger); padding: var(--space-between) 0; cursor: pointer; }
+.tick input { width: var(--space-section); height: var(--space-section); margin: var(--space-tight) 0 0; flex: none; accent-color: var(--colour-action); }
+.table { overflow-x: auto; background: var(--colour-surface); color: var(--colour-text); border: var(--line-thin) solid var(--colour-line); border-radius: var(--corner); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: var(--size-small); font-weight: var(--weight-strong); color: var(--colour-text-soft); padding: var(--space-row) var(--space-inside); border-bottom: var(--line-thin) solid var(--colour-line); white-space: nowrap; }
+td { padding: var(--space-row) var(--space-inside); vertical-align: top; }
+[form-table=lines] td { border-bottom: var(--line-thin) solid var(--colour-line); }
+[form-table=striped] tbody tr:nth-child(odd) { background: var(--colour-page); color: var(--colour-text); }
+.number { text-align: right; }
+.notice { display: flex; align-items: baseline; gap: var(--space-between); padding: var(--space-inside); border-radius: var(--corner); }
+[form-notice=tint] .notice::before { content: """"; flex: none; width: var(--size-symbol); height: var(--size-symbol); background: currentColor; border-radius: 50%; }
+[form-notice=tint] .notice.done::before { border-radius: 0; clip-path: {tick}; }
+[form-notice=tint] .notice.attention::before { border-radius: 0; clip-path: {mark}; }
+[form-notice=tint] .notice.problem::before { border-radius: 0; clip-path: {cross}; }
+[form-notice=tint] .notice { background: var(--colour-idle-back); color: var(--colour-text); }
+[form-notice=tint] .notice.done { background: var(--colour-done-back); color: var(--colour-text); }
+[form-notice=tint] .notice.attention { background: var(--colour-attention-back); color: var(--colour-text); }
+[form-notice=tint] .notice.problem { background: var(--colour-problem-back); color: var(--colour-text); }
+[form-notice=stripe] .notice { background: var(--colour-surface); color: var(--colour-text); border: var(--line-thin) solid var(--colour-line); border-left: var(--line-mark) solid var(--colour-text-soft); }
+[form-notice=stripe] .notice.done { border-left-color: var(--colour-done); }
+[form-notice=stripe] .notice.attention { border-left-color: var(--colour-attention); }
+[form-notice=stripe] .notice.problem { border-left-color: var(--colour-problem); }
+.copy-block { background: var(--colour-surface); color: var(--colour-text); border: var(--line-thin) solid var(--colour-line); border-radius: var(--corner); display: flex; flex-direction: column; }
+.copy-block-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-between); padding: var(--space-row) var(--space-row) var(--space-row) var(--space-inside); border-bottom: var(--line-thin) solid var(--colour-line); font-size: var(--size-small); font-weight: var(--weight-strong); color: var(--colour-text-soft); }
+.copy-block pre { padding: var(--space-inside); }
+.answer { font-family: var(--face-record); font-size: var(--size-small); background: var(--colour-surface); color: var(--colour-text); border: var(--line-thin) solid var(--colour-line); border-radius: var(--corner); padding: var(--space-inside); overflow-wrap: anywhere; white-space: pre-wrap; }
+.current, .proposed { border-radius: var(--corner); padding: var(--space-row) var(--space-inside); display: flex; flex-direction: column; gap: var(--space-hair); }
+.current { background: var(--colour-done-back); color: var(--colour-text); }
+.proposed { background: var(--colour-problem-back); color: var(--colour-text); }
+.tag { font-size: var(--size-small); font-weight: var(--weight-heading); }
+.current .tag { color: var(--colour-done); }
+.proposed .tag { color: var(--colour-problem); }
+.facts { list-style: none; padding: 0; }
+.facts li { display: flex; align-items: baseline; gap: var(--space-between); }
+.facts li::before { color: var(--colour-done); }
+.panes { flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pane { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-inside); padding: var(--space-section) var(--space-edge); }
+.pane.context { background: var(--colour-surface); color: var(--colour-text); }
+.pane.response { padding-bottom: 0; }
+.on-wide { display: none; }
+.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); height: var(--height-tab); background: var(--colour-surface); color: var(--colour-text); border-top: var(--line-thin) solid var(--colour-line); }
+.tab { font: inherit; font-size: var(--size-small); font-weight: var(--weight-strong); min-height: var(--height-tab); color: var(--colour-text-soft); background: var(--colour-surface); border: 0; border-top: var(--line-focus) solid transparent; cursor: pointer; }
+.tab[aria-current=""true""] { color: var(--colour-text); background: var(--colour-surface); border-top-color: var(--colour-action); font-weight: var(--weight-heading); }
+.scrim { display: none; min-height: var(--height-finger); cursor: pointer; }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-between); }
+.pill { font: inherit; font-size: var(--size-small); font-weight: var(--weight-strong); min-height: var(--height-finger); padding: var(--space-row) var(--space-section); border-radius: var(--corner-label); border: var(--line-thin) solid var(--colour-text-soft); background: var(--colour-surface); color: var(--colour-text); cursor: pointer; text-align: left; }
+.pill[aria-pressed=""true""] { background: var(--colour-action); border-color: var(--colour-action); color: var(--colour-on-action); }
+.group-name { font-size: var(--size-small); font-weight: var(--weight-heading); color: var(--colour-text-soft); }
+.items { list-style: none; padding: 0; gap: var(--space-between); }
+.item { width: 100%; min-height: var(--height-finger); font: inherit; text-align: left; align-items: flex-start; cursor: pointer; }
+.item[aria-current=""true""] { border-color: var(--colour-action); box-shadow: inset calc(var(--line-strong) * 2) 0 0 var(--colour-action); }
+.item-title { font-weight: var(--weight-strong); }
+.choices { display: flex; flex-direction: column; gap: var(--space-between); }
+.choice { display: flex; align-items: center; gap: var(--space-between); width: 100%; font: inherit; font-weight: var(--weight-strong); text-align: left; min-height: var(--height-finger); padding: var(--space-inside); border-radius: var(--corner); border: var(--line-thin) solid var(--colour-text-soft); background: var(--colour-surface); color: var(--colour-text); cursor: pointer; }
+.choice::before { visibility: hidden; }
+.choice[aria-pressed=""true""] { background: var(--colour-action); border-color: var(--colour-action); color: var(--colour-on-action); }
+.choice[aria-pressed=""true""]::before { visibility: visible; }
+.save-bar { position: sticky; bottom: 0; margin-top: auto; background: var(--colour-page); color: var(--colour-text); border-top: var(--line-thin) solid var(--colour-line); padding: var(--space-inside) 0; display: flex; flex-direction: column; gap: var(--space-between); }
+.button-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-between); }
+@media (min-width: {breakpoint-phone}) {
+  .tabs { display: none; }
+  .on-wide { display: inline; }
+  .on-phone { display: none; }
+  .header-button { display: block; }
+  .panes { display: grid; grid-template-columns: minmax(var(--width-context-least), 1fr) var(--width-response); overflow: hidden; }
+  .pane.response { border-left: var(--line-thin) solid var(--colour-line); }
+  .pane.list { position: fixed; top: 0; bottom: 0; left: 0; width: min(var(--width-drawer), 90%); z-index: 5; background: var(--colour-page); color: var(--colour-text); transform: translateX(-100%); transition: transform var(--time-move) ease; }
+  :root[data-drawer=""open""] .pane.list { transform: none; box-shadow: 0 var(--shadow-drop) var(--shadow-blur) var(--colour-shadow); }
+  :root[data-drawer=""open""] .scrim { display: block; position: fixed; inset: 0; z-index: 4; width: 100%; border: 0; padding: 0; background: var(--colour-line); color: var(--colour-text-soft); opacity: var(--shade-scrim); }
+}
+@media (min-width: {breakpoint-wide}) {
+  .header-button { display: none; }
+  .panes { grid-template-columns: var(--width-list) minmax(var(--width-context-least), 1fr) var(--width-response); }
+  .pane.list { position: static; width: auto; transform: none; border-right: var(--line-thin) solid var(--colour-line); }
+  :root[data-drawer=""open""] .pane.list { box-shadow: none; }
+  :root[data-drawer=""open""] .scrim { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane.list { transition: none; }
+}
+[hidden] { display: none; }""""""
+FUNCTIONS = {""calc"", ""min"", ""max"", ""minmax"", ""repeat"", ""translateX"", ""polygon""}
+COUNTED = {""flex"", ""z-index"", ""order""}
+WORDS = set(""anywhere auto auto-fit balance baseline block border-box center collapse column contain currentColor ease fixed flex flex-start grid hidden inherit inline inline-flex inset left mandatory none not-allowed nowrap pointer pre-wrap right solid space-between start static sticky tabular-nums top transform transparent underline vertical visible wrap x"".split())  # each word an element may state; none names a colour or a typeface
+FRAME = {""html"", ""head"", ""body"", ""title"", ""meta"", ""link"", ""script"", ""template"", ""div"", ""span"", ""section"", ""header"", ""main"", ""nav"", ""form"", ""label"", ""legend"", ""option"", ""thead"", ""tbody"", ""tr"", ""br"", ""button"", ""input"", ""select"", ""textarea""}
+OLD = {""style"", ""bgcolor"", ""color"", ""face"", ""background"", ""border"", ""cellpadding"", ""cellspacing"", ""align"", ""valign"", ""width"", ""height"", ""size"", ""rows"", ""cols"", ""nowrap"", ""text"", ""link"", ""vlink"", ""alink""}
+META = {""theme-color"", ""color-scheme"", ""supported-color-schemes""}
+KINDS = {"""", ""text/javascript"", ""module"", ""application/json""}
+PLAIN = r""[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*""
+OLDS = ""bgcolor|color|face|background|border|cellpadding|cellspacing|align|valign|width|height|size|rows|cols|nowrap|vlink|alink""
+# What the check refuses in a page's code. It reads code as text: it refuses code that holds one of these words or patterns, and cannot see one that code forms while it runs.
+STYLES = re.compile(r""""""(?i)style|css|font|animat|keyframe|insertRule|deleteRule|replaceSync|setProperty|\.sheet\b|(?:fg|bg|link|vlink|alink)color|[""'`](?:%s)[""'`]|\s(?:%s)=\\?[""']|\.(?:%s|text|link)\s*=(?!=)"""""" % (OLDS, OLDS, OLDS))
+LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\s*\(|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|set(?:Timeout|Interval)\s*\(\s*[""'`]|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
+WRITTEN = re.compile(r""""""(?:[""'`>}]|\\n)\s*<\s*([A-Za-z][A-Za-z0-9-]*)|createElement(?:NS)?\([^)]*?[""'`]([A-Za-z][A-Za-z0-9-]*)[""'`]\s*[,)]"""""")
+UNWRITTEN = {""script"", ""link"", ""meta"", ""html"", ""head"", ""body"", ""title""}
+PRESSED = {""button"", ""select"", ""textarea"", ""input""}
+ROLES = {""button"", ""link"", ""tab"", ""checkbox"", ""radio"", ""switch"", ""menuitem"", ""option""}
+LINES = {""p"", ""li"", ""td"", ""th"", ""h1"", ""h2"", ""h3"", ""figcaption"", ""label"", ""legend""}
+def code(text):
+    # What is wrong with one piece of a page's code.
+    out = []
+    found = STYLES.search(text)
+    if found: out.append(""code holds %s, which can write a style, a size or a typeface"" % found.group(0))
+    found = LOADS.search(text)
+    if found: out.append(""code holds %s, which can load a file or run text as code; only a script element with a plain address may load code"" % found.group(0))
+    for found in WRITTEN.finditer(text):
+        tag = (found.group(1) or found.group(2)).lower()
+        if tag not in (tags | FRAME) - UNWRITTEN: out.append(""code writes <%s>, which is not a design element that code may add"" % tag); break
+    return out
+def end(word, text):
+    print(""%s: %s"" % (word, "" "".join(text.split()))); sys.exit(0 if word in (""CONFIRMED"", ""FIXED"") else 1)
+def some(items, most=10):
+    items = list(items)
+    return ""; "".join(items[:most]) + (""; and %d more"" % (len(items) - most) if len(items) > most else """")
+def table(path):
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def light(colour):
+    parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    parts = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts]
+    return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+def contrast(one, other):
+    high, low = sorted((light(one), light(other)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+def pixels(text): return float(text[:-2])
+def named(text):
+    found = re.fullmatch(r""var\(--([a-z0-9-]+)\)"", text.strip())
+    return found.group(1) if found else """"
+def rules(text):
+    # Each rule of a stylesheet: whether a screen-size condition holds it, its selector and its declarations.
+    inside = False
+    for found in re.finditer(r""([^{}]+)\{([^{}]*)\}|([^{}]+)\{|\}"", text):
+        if found.group(0) == ""}"": inside = False
+        elif found.group(3): inside = True
+        else:
+            held = {}
+            for part in found.group(2).split("";""):
+                if "":"" in part: held[part.split("":"", 1)[0].strip()] = part.split("":"", 1)[1].strip()
+            yield inside, found.group(1).strip(), held
+def last(selector):
+    # The tag and the classes of the element a selector styles; nothing where it styles only a part drawn before or after it.
+    if ""::"" in selector: return None
+    word = re.sub(r""\[[^\]]*\]|:[a-z-]+(\([^)]*\))?"", """", selector).replace("">"", "" "").split()
+    if not word: return None
+    return (re.match(""[a-z0-9]*"", word[-1]).group(0), frozenset(re.findall(r""\.([a-z][a-z0-9-]*)"", word[-1])))
+def fits(shape, tag, classes): return (not shape[0] or shape[0] == tag) and shape[1] <= classes and (shape[0] or shape[1])
+# 1. The design register.
+try:
+    held = {}
+    for number, key, text in table(work + ""/design-register-attributes.csv""): held.setdefault(number, {})[key] = text
+    mine = {name: held.get(number, {}) for number, name in table(work + ""/design-register.csv"") if held.get(number, {}).get(""status"") != ""retired""}
+except (ValueError, csv.Error, UnicodeError):
+    end(""ACTION"", ""ask your agent to correct the design register; its tables on the main branch cannot be read."")
+needs = [row.split(""|"") for row in NEEDS.splitlines()]
+kind, role, behind = {n[0]: n[1] for n in needs}, {n[0]: n[2] for n in needs}, {n[0]: n[3] for n in needs}
+amount, dark = {name: mine.get(name, {}).get(""amount"", """") for name in kind}, {name: mine.get(name, {}).get(""dark-amount"", """") for name in kind}
+lacking = [name for name in kind if not amount[name]]
+if lacking: end(""ACTION"", ""choose a value for each design value the design register lacks, by running confirm-design-system: %s."" % "", "".join(lacking))
+faults = []
+for name in kind:
+    if kind[name] == ""choice"":
+        if amount[name] not in role[name].split(""/""): faults.append(""give %s as %s"" % (name, "" or "".join(role[name].split(""/""))))
+        continue
+    form = ""shade"" if role[name] == ""shade"" else kind[name]
+    for text in [amount[name]] + ([dark[name]] if kind[name] == ""colour"" else []):
+        if not re.fullmatch(FORMS[form], text): faults.append(""give %s%s as %s"" % (name, """" if text else "" a dark amount too,"", SAY[form])); break
+    else:
+        if kind[name] == ""text-size"" and pixels(amount[name]) < SIZE_LEAST: faults.append(""give %s at least %d px, the smallest text rule smallest-text-size allows"" % (name, SIZE_LEAST))
+        if kind[name] == ""finger-height"" and pixels(amount[name]) < FINGER_LEAST: faults.append(""give %s at least %d px, the least height rule least-finger-height allows"" % (name, FINGER_LEAST))
+    if kind[name] != ""colour"" and dark[name]: faults.append(""give %s no dark amount; only a colour has one"" % name)
+if faults: end(""ACTION"", ""correct the design register by running confirm-design-system: %s."" % some(faults))
+# 2. Contrast, in light and in dark.
+grounds, pairs, lowest = [name for name in kind if role[name] == ""ground""], [], 99.0
+for name in kind:
+    if kind[name] != ""colour"": continue
+    if role[name] == ""text"": pairs += [(name, ground, TEXT_LEAST) for ground in grounds]
+    if role[name] == ""fill"": pairs += [(name, ground, MARK_LEAST) for ground in (""colour-page"", ""colour-surface"")]
+    if behind[name]: pairs.append((name, behind[name], TEXT_LEAST))
+for fore, back, least in pairs:
+    for theme, values in ((""light"", amount), (""dark"", dark)):
+        ratio = contrast(values[fore], values[back])
+        if least == TEXT_LEAST: lowest = min(lowest, ratio)
+        if ratio < least: faults.append(""%s on %s in %s has contrast %.1f, below %.1f"" % (fore, back, theme, ratio, least))
+if faults: end(""ACTION"", ""choose colours that meet rule meet-contrast-minimum, by running confirm-design-system: %s."" % some(faults))
+# 3. The elements under the choices the register holds; each amount in them must be a design value.
+kept = []
+for line in ELEMENTS.splitlines():
+    found = re.fullmatch(r""(\s*)\[([a-z-]+)=([a-z/]+)\] (.*)"", line)
+    if found and amount[found.group(2)] not in found.group(3).split(""/""): continue
+    kept.append(found.group(1) + found.group(4) if found else line)
+elements = re.sub(r""\{([a-z-]+)\}"", lambda found: SHAPES.get(found.group(1)) or amount[found.group(1)], ""\n"".join(kept))
+classes, tags, finger, linkable, filled, paired, bare = set(), set(), set(), set(), [], [], []
+for inside, selector, held in rules(elements):
+    classes |= set(re.findall(r""\.([a-z][a-z0-9-]*)"", selector))
+    tags |= set(re.findall(r""(?:^|[\s,>+~(])([a-z][a-z0-9]*)(?=[\s,.:\[>+~)]|$)"", re.sub(r""\[[^\]]*\]|::?[a-z-]+(\([^)]*\))?"", "" "", selector)))
+    for prop, text in held.items():
+        used = re.findall(r""var\(--([a-z0-9-]+)\)"", text)
+        rest = re.sub(r""var\(--[a-z0-9-]+\)"", "" "", text)
+        wrong = [""%s is not a design value"" % name for name in used if name not in kind or kind[name] in (""choice"", ""breakpoint"")]
+        used = [name for name in used if name in kind]
+        if prop != ""content"":
+            if re.search(r""#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|lab|color)\("", rest): wrong.append(""a colour is written instead of a design value"")
+            count = prop in COUNTED or ""calc("" in text or ""repeat("" in text
+            for function, number, unit, word in re.findall(r""([A-Za-z-]+)\(|(-?\d*\.?\d+)([a-z%]*)|([A-Za-z][A-Za-z-]*)"", rest):
+                if function and function not in FUNCTIONS: wrong.append(""%s() is not allowed"" % function)
+                elif number and unit not in (""%"", ""fr"") and not (unit == """" and (float(number) == 0 or count)): wrong.append(""%s%s is written instead of a design value"" % (number, unit))
+                elif word and word not in WORDS: wrong.append(""the word %s is not one an element may state"" % word)
+        if prop == ""font-family"" and not (used and all(kind[name] == ""typeface"" for name in used) and not rest.strip()): wrong.append(""a typeface must be a design value"")
+        if prop == ""font"" and text != ""inherit"": wrong.append(""font may only be inherit"")
+        if prop == ""font-size"" and not (len(used) == 1 and kind[used[0]] == ""text-size"" and not rest.strip()): wrong.append(""a text size must be one design value"")
+        if prop in (""line-height"", ""font-weight"", ""opacity"") and not (len(used) == 1 and not rest.strip()): wrong.append(""must be one design value"")
+        if prop != ""box-shadow"" and [name for name in used if role[name] == ""shade""]: wrong.append(""a shadow colour may only colour a shadow"")
+        faults += [""%s %s: %s"" % (selector, prop, text) for text in wrong]
+    text, back = named(held.get(""color"", """")), named(held.get(""background"", """"))
+    if text and role.get(text) == ""on"" and back != behind[text]: faults.append(""%s: %s is text for %s only"" % (selector, text, behind[text]))
+    elif text and role.get(text) not in (""text"", ""on""): faults.append(""%s: %s is not a text colour"" % (selector, text))
+    if back and role.get(back) != ""ground"" and behind.get(text) != back: faults.append(""%s: background %s needs, in the same rule, the text colour read on it"" % (selector, back))
+    if back and role.get(back) == ""ground"" and ""color"" not in held: faults.append(""%s: background %s needs a text colour in the same rule"" % (selector, back))
+    tall = [named(held.get(prop, """")) for prop in (""min-height"", ""height"")]
+    safe = bool([name for name in tall if kind.get(name) == ""finger-height""])
+    if held.get(""cursor"") == ""pointer"" and not safe: faults.append(""%s: can be pressed, but sets no finger height"" % selector)
+    if safe and not inside: finger |= set(re.findall(r""^\.([a-z][a-z0-9-]*)"", selector))
+    if safe and not inside and held.get(""display"", ""inline"") not in (""inline"", ""none"", ""contents""): linkable |= set(re.findall(r""^\.([a-z][a-z0-9-]*)"", selector))
+    for one in selector.split("",""):
+        shape = last(one)
+        if shape and back and role.get(back) != ""ground"": filled.append(shape)
+        elif shape and back: paired.append(shape)
+        elif shape and text: bare.append(shape)
+if faults: end(""ACTION"", ""ask your agent to report a fault in the design elements of step confirm-page-design to the catalogue this repository adopted: %s."" % some(faults, 5))
+# 4. The stylesheet and the typeface files, as built.
+have = sorted(os.listdir(work + ""/typefaces"")) if os.path.isdir(work + ""/typefaces"") else []
+faces, wanted, lacking = [], {}, []
+stray = [file for file in have if not re.fullmatch(""(%s)-((upright|italic)(-[1-9]00)?[.](woff2|woff|ttf|otf)|licence[.]txt)"" % ""|"".join(name for name in kind if kind[name] == ""typeface""), file)]
+if stray: end(""ACTION"", ""ask your agent to name each file in the folder typefaces of the branch design-files as the record typeface-file states, or to remove it: %s."" % some(stray))
+for name in kind:
+    if kind[name] != ""typeface"": continue
+    got = [(file, re.fullmatch(re.escape(name) + r""-(upright|italic)(-[1-9]00)?[.](woff2|woff|ttf|otf)"", file)) for file in have]
+    got = [(file, found) for file, found in got if found]
+    if not [1 for file, found in got if found.group(1) == ""upright""] or name + ""-licence.txt"" not in have: lacking.append(""%s (%s)"" % (name, amount[name])); continue
+    for file, found in got:
+        faces.append(""@font-face { font-family: \""%s\""; font-style: %s; font-weight: %s; font-display: swap; src: url(\""typefaces/%s\"") format(\""%s\""); }"" % (amount[name], ""italic"" if found.group(1) == ""italic"" else ""normal"", found.group(2)[1:] if found.group(2) else ""1 1000"", file, FILES[found.group(3)]))
+    for file in [file for file, found in got] + [name + ""-licence.txt""]:
+        with open(work + ""/typefaces/"" + file, ""rb"") as source: wanted[""typefaces/"" + file] = source.read()
+if lacking: end(""ACTION"", ""ask your agent to place the typeface files of %s on the branch design-files, in the folder typefaces, each named as the record typeface-file states, with its licence text."" % "", "".join(lacking))
+def value(name, values): return ""\""%s\"", %s"" % (values[name], role[name]) if kind[name] == ""typeface"" else values[name]
+sheet = [""/* The design stylesheet. Step confirm-page-design builds it from the design register. Never edit it by hand. */""] + faces
+sheet += ["":root {""] + [""  --%s: %s;"" % (name, value(name, amount)) for name in kind if kind[name] not in (""choice"", ""breakpoint"")] + [""}""]
+night = [""  --%s: %s;"" % (name, dark[name]) for name in kind if kind[name] == ""colour""]
+sheet += [""@media (prefers-color-scheme: dark) {"", ""  :root:not([data-theme=\""light\""]) {"", ""    color-scheme: dark;""] + [""  "" + line for line in night] + [""  }"", ""}""]
+sheet += ["":root[data-theme=\""dark\""] {"", ""  color-scheme: dark;""] + night + [""}"", elements, """"]
+wanted[""design-system.css""] = ""\n"".join(sheet).encode(""utf-8"")
+def differing():
+    out = []
+    for path in sorted(wanted):
+        try:
+            with open(os.path.join(folder, path), ""rb"") as source: same = source.read() == wanted[path]
+        except OSError: same = False
+        if not same: out.append(path)
+    return out
+wrote = differing()
+try:
+    for path in wrote:
+        os.makedirs(os.path.dirname(os.path.join(folder, path)), exist_ok=True)
+        with open(os.path.join(folder, path), ""wb"") as target: target.write(wanted[path])
+except OSError: pass
+if differing(): end(""ACTION"", ""ask your agent to make the page folder writable; this step could not write the design stylesheet and typeface files beside the page."")
+# 5. Each page in the folder, and each file of code in it.
+def inside(path):
+    full = os.path.realpath(os.path.join(folder, path))
+    return os.path.isfile(full) and full.startswith(os.path.realpath(folder) + os.sep)
+class Page(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.found, self.sheets, self.open, self.script, self.asks, self.panes, self.loaded = [], 0, [], None, False, set(), set()
+    def note(self, text, line=0): self.found.append(""line %d: %s"" % (line or self.getpos()[0], text))
+    def shut(self, entry):
+        if entry[3] and not entry[2]:
+            for line in entry[3]: self.note(""a link stands alone in its <%s>, so it needs a class that gives a link the finger height: %s"" % (entry[0], "", "".join(sorted(linkable))), line)
+    def handle_starttag(self, tag, attrs):
+        held = {key: text or """" for key, text in attrs}
+        mine = frozenset(held.get(""class"", """").split())
+        if tag == ""style"": self.note(""a style is written inside the page"")
+        elif tag not in tags | FRAME: self.note(""<%s> is not a design element"" % tag)
+        for key in held:
+            if key in OLD: self.note(""a style or a size is written on the element itself (%s)"" % key)
+            if key.startswith(""on"") or re.match(""(javascript|vbscript|data):"", re.sub(r""[\x00-\x20]"", """", held[key]).lower()):
+                for text in code(held[key]): self.note(text)
+        for word in sorted(mine - classes): self.note(""class %s is not a design element"" % word)
+        if tag == ""link"":
+            if held.get(""rel"") == ""stylesheet"" and held.get(""href"") == ""design-system.css"": self.sheets += 1
+            else: self.note(""a link loads something other than the design stylesheet (%s)"" % (held.get(""href"") or held.get(""rel"") or ""no address""))
+        if tag == ""meta"" and held.get(""name"", """").lower() in META: self.note(""a <meta> states a colour on the page itself (%s)"" % held[""name""])
+        if tag == ""script"":
+            if held.get(""type"", """") not in KINDS: self.note(""a script of type %s is not allowed"" % held[""type""])
+            if ""src"" in held:
+                if re.fullmatch(PLAIN, held[""src""]) and inside(held[""src""]): self.loaded.add(held[""src""])
+                else: self.note(""a script address must be a plain path to a file inside the page folder (%s)"" % held[""src""][:60])
+        elif ""src"" in held: self.note(""<%s> loads a file; only a script element may"" % tag)
+        pressed = tag in PRESSED or ""onclick"" in held or held.get(""role"") in ROLES
+        if tag == ""a"":
+            line = [entry for entry in self.open if entry[0] in LINES]
+            if mine & linkable: pass
+            elif pressed or mine & finger or not line: self.note(""<a> stands outside a line of text, so it needs a class that gives a link the finger height: %s"" % "", "".join(sorted(linkable)))
+            else: line[-1][3].append(self.getpos()[0])
+        elif pressed and held.get(""type"") != ""hidden"":
+            if tag == ""input"" and held.get(""type"") in (""checkbox"", ""radio""):
+                if not [1 for entry in self.open if ""tick"" in entry[1]]: self.note(""a tick box must sit inside a label of class tick"")
+            elif not mine & finger: self.note(""<%s> can be pressed but has no class that gives it the finger height"" % tag)
+        if tag in (""select"", ""textarea"") or (tag == ""input"" and held.get(""type"") != ""hidden"") or ""choice"" in mine:
+            self.asks = True
+            if not [1 for entry in self.open if {""pane"", ""response""} <= entry[1] or entry[0] == ""template""]: self.note(""<%s> asks for a response outside the response pane"" % tag)
+        if ""panes"" in mine: self.panes.add(""panes"")
+        if ""pane"" in mine: self.panes |= mine & {""list"", ""context"", ""response""}
+        if [1 for shape in bare if fits(shape, tag, mine)] and not [1 for shape in filled + paired if fits(shape, tag, mine)]:
+            for entry in reversed(self.open):
+                if [1 for shape in filled if fits(shape, entry[0], entry[1])]: self.note(""<%s%s> has a text colour for a plain background but sits inside a filled <%s%s>"" % (tag, """".join(""."" + word for word in sorted(mine)), entry[0], """".join(""."" + word for word in sorted(entry[1])))); break
+                if [1 for shape in paired if fits(shape, entry[0], entry[1])]: break
+        if tag == ""script"": self.script = [self.getpos()[0]]
+        if tag not in (""meta"", ""link"", ""br"", ""input"", ""hr""): self.open.append([tag, mine, False, []])
+    def handle_endtag(self, tag):
+        if self.script and tag == ""script"":
+            for text in code("""".join(self.script[1:])): self.note(text, self.script[0])
+            self.script = None
+        while self.open:
+            entry = self.open.pop()
+            self.shut(entry)
+            if entry[0] == tag: break
+    def handle_data(self, data):
+        if self.script: self.script.append(data)
+        elif data.strip() and not [1 for entry in self.open if entry[0] == ""a""]:
+            for entry in reversed(self.open):
+                if entry[0] in LINES: entry[2] = True; break
+    def finish(self):
+        self.close()
+        if self.script:
+            for text in code("""".join(self.script[1:])): self.note(text, self.script[0])
+        while self.open: self.shut(self.open.pop())
+faults, pages, codes, others = [], [], set(), set()
+for base, folders, files in os.walk(folder):
+    for name in files + [name for name in folders if os.path.islink(os.path.join(base, name))]:
+        path = os.path.relpath(os.path.join(base, name), folder).replace(os.sep, ""/"")
+        if base == folder and name.endswith("".html""): pages.append(name)
+        elif path not in wanted: others.add(path)
+for file in sorted(pages):
+    page = Page()
+    try:
+        with io.open(os.path.join(folder, file), encoding=""utf-8"") as source: page.feed(source.read())
+        page.finish()
+    except (OSError, UnicodeError): faults.append(""%s cannot be read as text"" % file); continue
+    if page.sheets != 1: page.found.append(""it must load design-system.css exactly once; it loads it %d times"" % page.sheets)
+    if page.asks and page.panes != {""panes"", ""list"", ""context"", ""response""}: page.found.append(""it asks for a response, so rule ask-in-three-panes requires the list, the context and the response pane"")
+    faults += [""%s %s"" % (file, text) for text in page.found]
+    codes |= page.loaded
+faults += [""%s: the page folder may hold only pages named .html directly in it, files of code that a page loads with a script element, and the files this step writes"" % path for path in sorted(others - codes)]
+for path in sorted(codes):
+    try:
+        with io.open(os.path.join(folder, path), encoding=""utf-8"") as source: lines = source.read()
+    except (OSError, UnicodeError): faults.append(""%s cannot be read as text"" % path); continue
+    faults += [""%s: %s"" % (path, text) for text in code(lines)]
+state = ""%d design values, lowest contrast of text %.1f, smallest text %d px, least finger height %d px"" % (len(kind), lowest, min(pixels(amount[name]) for name in kind if kind[name] == ""text-size""), min(pixels(amount[name]) for name in kind if kind[name] == ""finger-height""))
+checked = ""each of the %d pages and %d files of code in the folder"" % (len(pages), len(codes))
+if faults: end(""ACTION"", ""ask your agent to correct the page so that it is built only from the design system, then to run this step again: %s. The stylesheet and typeface files beside it are as built."" % some(faults))
+if wrote: end(""FIXED"", ""wrote %d of the %d files of the design system beside the page; this step found %s built only from it (%s)."" % (len(wrote), len(wanted), checked, state))
+end(""CONFIRMED"", ""this step found %s built only from the design system, and its %d files beside the page were already as built (%s)."" % (checked, len(wanted), state))
+PROGRAM
+"
