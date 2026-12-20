@@ -8258,3 +8258,13 @@ unit-000489,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000489,runs,unit-000422
 unit-000489,part-of,unit-000383
 unit-000489,predecessor,unit-000488
+unit-000490,unit-of-governance-type,call-activity
+unit-000490,value,Run `draft-sample-page`.
+unit-000490,technical-statement,Call activity in `confirm-design-system`.
+unit-000490,governed-by,unit-000001
+unit-000490,permission,unit-000049
+unit-000490,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000490,runs,unit-000482
+unit-000490,part-of,unit-000383
+unit-000490,predecessor,unit-000489
+unit-000490,wait-reason,unit-000489: A sample page drafted before the owner's values are written shows the old look. The owner would then approve a look they did not choose.
