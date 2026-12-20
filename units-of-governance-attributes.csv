@@ -6218,7 +6218,7 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!"")}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount"")}
 CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""]}
 def bad(text):
     print(text); sys.exit(1)
