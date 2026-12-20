@@ -7468,3 +7468,17 @@ unit-000471,dependency,unit-000466
 unit-000471,dependency,unit-000047
 unit-000471,dependency,unit-000050
 unit-000471,scope,wherever-adopted
+unit-000472,unit-of-governance-type,rule
+unit-000472,value,"Each text must stand out from its background by the contrast minimum, on light and on dark pages."
+unit-000472,technical-statement,"In a `design-register`, the `contrast-ratio` MUST be at least 4.5 between each text colour and each background it can be read on, and at least 3 between the colour filling a button that can be pressed and the background of a page and of a card. Each MUST hold among the `amount` values, and again among the `dark-amount` values. The `script` of step `confirm-page-design` states which colour is read on which. A page MUST NOT place text whose colour is read on a background inside an element filled with another colour. The numbers are from the published standard ISO/IEC 40500."
+unit-000472,governed-by,unit-000001
+unit-000472,permission,unit-000049
+unit-000472,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000472,rationale,"Text that barely differs from its background cannot be read by a person with weak sight, on a phone in sunlight or on a poor screen. The owner then misreads or misses what a page asks, and acts on the wrong thing (cost)."
+unit-000472,rule-execution,unit-000383
+unit-000472,dependency,unit-000466
+unit-000472,dependency,unit-000468
+unit-000472,dependency,unit-000464
+unit-000472,dependency,unit-000465
+unit-000472,dependency,unit-000042
+unit-000472,scope,wherever-adopted
