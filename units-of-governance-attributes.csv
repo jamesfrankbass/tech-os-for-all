@@ -7516,7 +7516,7 @@ unit-000474,dependency,unit-000461
 unit-000474,scope,wherever-adopted
 unit-000475,unit-of-governance-type,rule
 unit-000475,value,Each page that asks its owner for a response must use the three-pane layout.
-unit-000475,technical-statement,"A page that holds a field or a choice for a person to answer MUST be laid out as `three-pane-layout` states, and MUST hold each such field and choice in its response pane. Where one page asks several things, it MUST list each as one item of its list pane. A page whose buttons only copy text or move within the page MAY be one column. Step `confirm-page-design` MUST give ACTION for a page that holds a field, or an element of the class choice, outside both a response pane and a template, or holds one without all three panes."
+unit-000475,technical-statement,"A page that holds a field or a choice for a person to answer MUST be laid out as `three-pane-layout` states, and MUST hold each of them in its response pane. Where one page asks several things, it MUST list each as one item of its list pane. A page whose buttons only copy text or move within the page MAY be one column. Step `confirm-page-design` MUST give ACTION for a page that holds a field, or an element of the class choice, outside both a response pane and a template never shown, or holds one without all three panes."
 unit-000475,governed-by,unit-000001
 unit-000475,permission,unit-000049
 unit-000475,name-evidence,unit-000071: Names the rule by the constraint it states.
