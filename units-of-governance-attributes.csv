@@ -8231,3 +8231,12 @@ unit-000486,permission,unit-000049
 unit-000486,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000486,runs,unit-000170
 unit-000486,part-of,unit-000383
+unit-000487,unit-of-governance-type,call-activity
+unit-000487,value,Run `draft-design-choices`.
+unit-000487,technical-statement,Call activity in `confirm-design-system`.
+unit-000487,governed-by,unit-000001
+unit-000487,permission,unit-000049
+unit-000487,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000487,runs,unit-000480
+unit-000487,part-of,unit-000383
+unit-000487,predecessor,unit-000486
