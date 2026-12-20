@@ -7438,3 +7438,19 @@ unit-000469,governed-by,unit-000001
 unit-000469,permission,unit-000049
 unit-000469,name-evidence,unit-000069: Transparency: names the layout by its three parts.
 unit-000469,dependency,unit-000462
+unit-000470,unit-of-governance-type,rule
+unit-000470,value,Each amount that a design element uses must be a design value held in the design register.
+unit-000470,technical-statement,"A `design-element` MUST take each colour, typeface, text size, length, weight, time and choice of form from a `design-value`, and MUST NOT state one itself. A percentage, a fraction or a share of a size, a multiple of a design value, zero, a count, a stacking order, and a word naming no colour or typeface are not amounts. An `owner` whose pages are built from a `design-system` MUST hold, in a `design-register` on the main branch of a private `repository`, one `record` for each design value the elements need."
+unit-000470,governed-by,unit-000001
+unit-000470,permission,unit-000049
+unit-000470,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000470,rationale,"An amount written into an element or a page cannot be found or changed in one place. Pages then drift apart, and changing the look means editing every page, which costs time and leaves some pages wrong (cost)."
+unit-000470,rule-execution,unit-000383
+unit-000470,dependency,unit-000461
+unit-000470,dependency,unit-000462
+unit-000470,dependency,unit-000466
+unit-000470,dependency,unit-000467
+unit-000470,dependency,unit-000047
+unit-000470,dependency,unit-000145
+unit-000470,dependency,unit-000002
+unit-000470,scope,wherever-adopted
