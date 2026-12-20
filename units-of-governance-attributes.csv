@@ -7544,3 +7544,17 @@ unit-000477,dependency,unit-000463
 unit-000477,dependency,unit-000467
 unit-000477,value-type,text
 unit-000477,cardinality,exactly-one
+unit-000478,unit-of-governance-type,parameter
+unit-000478,value,"A text naming whether one page is built only from the design system, set by the step that checks the page."
+unit-000478,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when the `design-register` on the main branch holds every `design-value` in its form and meets rules `meet-contrast-minimum`, `smallest-text-size` and `least-finger-height`; the `page-folder` holds what its record states, with the design stylesheet and each `typeface-file` exactly as built; and the step finds no page or file of code in it that breaks one of those rules, `build-page-from-system` or `ask-in-three-panes`. It is FIXED where the step wrote a file. It MUST be WAITING where the repository host did not answer, and otherwise ACTION, naming each fault found."
+unit-000478,governed-by,unit-000001
+unit-000478,permission,unit-000049
+unit-000478,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000478,dependency,unit-000190
+unit-000478,dependency,unit-000466
+unit-000478,dependency,unit-000462
+unit-000478,dependency,unit-000477
+unit-000478,dependency,unit-000463
+unit-000478,dependency,unit-000148
+unit-000478,value-type,text
+unit-000478,cardinality,exactly-one
