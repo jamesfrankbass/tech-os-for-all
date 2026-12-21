@@ -8362,3 +8362,12 @@ unit-000497,dependency,unit-000493
 unit-000497,member-of,unit-000108
 unit-000497,value-type,text
 unit-000497,cardinality,at-most-one
+unit-000498,unit-of-governance-type,definition
+unit-000498,value,The attribute on a service call's record naming one value the call needs before it can be made.
+unit-000498,technical-statement,"Key `call-input`. Value: a name, a colon, a space and what the value holds, such as limit: the most items in one reply. One row for each value."
+unit-000498,governed-by,unit-000001
+unit-000498,permission,unit-000049
+unit-000498,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000498,member-of,unit-000108
+unit-000498,value-type,text
+unit-000498,cardinality,any
