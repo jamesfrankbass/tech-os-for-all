@@ -9043,3 +9043,21 @@ unit-000537,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000537,runs,unit-000521
 unit-000537,part-of,unit-000524
 unit-000537,predecessor,unit-000536
+unit-000546,unit-of-governance-type,rule
+unit-000546,value,Each use of a service call must be written to the call log by its caller.
+unit-000546,technical-statement,"After each use of a `service-call`, its caller MUST write `use-time`, `use-caller`, `use-result` and each `seen-field` to the call's `record` in the `call-log`, in place of what that record held. It MUST write no value from a reply and no secret. The rule binds a caller once a `record` of the `tool-register` names it in `permitted-caller`."
+unit-000546,governed-by,unit-000001
+unit-000546,permission,unit-000049
+unit-000546,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000546,rationale,"A call no one recorded cannot be shown to work, or to have been made by a caller its owner permitted, and a field a source adds goes unseen. A reply copied into a log would spread data about people (leak, loss)."
+unit-000546,rule-execution,unit-000386
+unit-000546,dependency,unit-000493
+unit-000546,dependency,unit-000541
+unit-000546,dependency,unit-000542
+unit-000546,dependency,unit-000543
+unit-000546,dependency,unit-000544
+unit-000546,dependency,unit-000002
+unit-000546,dependency,unit-000545
+unit-000546,dependency,unit-000503
+unit-000546,dependency,unit-000501
+unit-000546,scope,wherever-adopted
