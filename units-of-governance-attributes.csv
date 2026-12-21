@@ -8563,3 +8563,20 @@ unit-000516,needs,unit-000147
 unit-000516,produces,unit-000512
 unit-000516,status,active
 unit-000516,performer,agent
+unit-000517,unit-of-governance-type,process-step
+unit-000517,value,"Say who may make each new call, and whether you approve each use. Confirm the rest with one word in one reply, or name each detail you want changed. Note that your reply approves trying each call until it works; a scheduled task's first run may change real data."
+unit-000517,technical-statement,"The agent MUST show `call-checklist`, and MUST say what the reply approves: writing each call to the `tool-register`, as rule `register-checks` requires; each change to a task's files that the checklist names; and the uses of each call up to the first that passes, by whichever caller it names. The owner's reply sets one `register-entry` for each `service-call` it confirms or changes. `permitted-caller`, `use-approval` and `proof-item` MUST hold only what the reply gives or confirms. The agent MUST NOT set an entry for a call the reply does not cover, or that names an item not declared."
+unit-000517,governed-by,unit-000001
+unit-000517,permission,unit-000049
+unit-000517,name-evidence,unit-000072: An imperative verb names the action.
+unit-000517,dependency,unit-000503
+unit-000517,dependency,unit-000423
+unit-000517,dependency,unit-000493
+unit-000517,dependency,unit-000501
+unit-000517,dependency,unit-000502
+unit-000517,dependency,unit-000540
+unit-000517,needs,unit-000512
+unit-000517,produces,unit-000420
+unit-000517,status,active
+unit-000517,performer,person
+unit-000517,manual-reason,Only the owner can say which calls an agent may make with their accounts. This safeguard stops an agent granting itself access to a service.
