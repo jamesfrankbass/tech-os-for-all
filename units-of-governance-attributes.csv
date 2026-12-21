@@ -5802,14 +5802,19 @@ unit-000385,dependency,unit-000369
 unit-000385,output,unit-000450
 unit-000385,status,active
 unit-000386,unit-of-governance-type,governance-process
-unit-000386,value,Confirm each call an AI agent makes to another service is declared.
-unit-000386,technical-statement,Placeholder. A tool register is the `dataset` that declares each call an `ai-agent` may make to a service. Its output and steps are added in a later review round.
+unit-000386,value,Confirm each call to an outside service is declared and works.
+unit-000386,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `tool-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. Adding, changing or retiring a call is a further run."
 unit-000386,governed-by,unit-000001
 unit-000386,permission,unit-000049
 unit-000386,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000386,dependency,unit-000503
 unit-000386,dependency,unit-000315
-unit-000386,dependency,unit-000050
-unit-000386,dependency,unit-000005
+unit-000386,dependency,unit-000369
+unit-000386,dependency,unit-000029
+unit-000386,dependency,unit-000423
+unit-000386,dependency,unit-000375
+unit-000386,dependency,unit-000376
+unit-000386,output,unit-000522
 unit-000386,status,placeholder
 unit-000387,unit-of-governance-type,governance-process
 unit-000387,value,Confirm each dataset is kept in a declared store its owner controls.
@@ -5822,13 +5827,14 @@ unit-000387,dependency,unit-000005
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset declares its source, its mirror and its read dataset."
-unit-000388,technical-statement,Placeholder. A source is where a `dataset` is first made. A mirror is the full copy of a source that its owner keeps. Its output and steps are added in a later review round.
+unit-000388,technical-statement,"Placeholder. A source is where a `dataset` is first made. A mirror is the copy of a source that its owner keeps: every item of the source and every value of each item, but for each `reply-field` the owner chose not to keep. Its output and steps are added in a later review round."
 unit-000388,governed-by,unit-000001
 unit-000388,permission,unit-000049
 unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000388,dependency,unit-000315
 unit-000388,dependency,unit-000005
 unit-000388,dependency,unit-000006
+unit-000388,dependency,unit-000504
 unit-000388,status,placeholder
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
@@ -5952,6 +5958,7 @@ unit-000402,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000402,runs,unit-000386
 unit-000402,part-of,unit-000318
 unit-000402,predecessor,unit-000401
+unit-000402,wait-reason,"unit-000401: A call names its callers among the tasks the server step declares. Asked first, the owner would confirm calls for tasks not yet declared."
 unit-000403,unit-of-governance-type,call-activity
 unit-000403,value,Run `confirm-dataset-store`.
 unit-000403,technical-statement,Call activity in `confirm-tech-estate`.
@@ -5960,7 +5967,7 @@ unit-000403,permission,unit-000049
 unit-000403,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000403,runs,unit-000387
 unit-000403,part-of,unit-000318
-unit-000403,predecessor,unit-000402
+unit-000403,predecessor,unit-000538
 unit-000404,unit-of-governance-type,call-activity
 unit-000404,value,Run `confirm-dataset`.
 unit-000404,technical-statement,Call activity in `confirm-tech-estate`.
@@ -6218,8 +6225,9 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount"")}
-CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""]}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!"")}
+CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""], ""call-kind"": [""read"", ""write"", ""delete""], ""use-approval"": [""each-use"", ""standing""], ""field-type"": [""text"", ""number"", ""yes-no"", ""time"", ""list"", ""object""], ""personal-data"": [""yes"", ""no""], ""documented"": [""yes"", ""no""], ""mirrored"": [""yes"", ""no""]}
+REFS = {""call-asset"": [""estate-register""], ""permitted-caller"": [""task-register"", ""estate-register""], ""field-call"": [""tool-register""]}
 def bad(text):
     print(text); sys.exit(1)
 def plain(register): return register.replace(""-"", "" "")
@@ -6246,6 +6254,7 @@ def entries():
             if text.lower() == ""none"" and key not in keys_of(register, ""?""): bad(""leave out the %s of %s while it is not known; none is not a value for that key."" % (key, item))
             if key not in keys_of(register, ""*"") and key in given: bad(""give the %s of %s once."" % (key, item))
             if key in CHOICES and text not in CHOICES[key]: bad(""give the %s of %s as %s."" % (key, item, "" or "".join(CHOICES[key])))
+            if key in REFS and not re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give the %s of %s as the name of an item: one to four lower-case words joined by hyphens."" % (key, item))
             if text not in given.setdefault(key, []): given[key].append(text)
         if not given: bad(""give at least one detail of %s; no value may hold a comma."" % item)
         for text in given.get(""monthly-fee"", []):
@@ -6256,6 +6265,17 @@ def entries():
             try: dated = text in (""monthly"", ""none"") or bool(re.fullmatch(""[0-9]{4}-[0-9]{2}-[0-9]{2}"", text) and datetime.date(int(text[0:4]), int(text[5:7]), int(text[8:10])))
             except ValueError: dated = False
             if not dated: bad(""give the renewal-date of %s as year, month and day joined by hyphens, or as monthly or none."" % item)
+        for text in given.get(""call-address"", []):
+            if not re.fullmatch(""[A-Z]+ [^ ]+"", text) or ""://"" in text or ""?"" in text: bad(""give the call-address of %s as the method or operation word in capitals, one space, then the host and the path or the name of the operation, with no scheme and no query."" % item)
+        for text in given.get(""call-input"", []):
+            if not re.fullmatch(""[^ :]+: [^ ].*"", text): bad(""give each call-input of %s as a name, a colon, a space and what the value holds."" % item)
+        for text in given.get(""call-limit"", []):
+            if len([part for part in text.split("";"") if part.strip()]) != 4 or text.count("";"") != 3: bad(""give the call-limit of %s as four parts joined by semicolons, with the word unknown for a part not stated."" % item)
+        for text in given.get(""field-path"", []):
+            if not re.fullmatch(""((\\[\\])+|[^][.]+(\\[\\])*)([.][^][.]+(\\[\\])*)*"", text): bad(""give the field-path of %s as each name from the top of the reply down to the field, joined by full stops, with [] after a name for each level of list it holds."" % item)
+        for text in given.get(""proof-item"", []):
+            if text.lower() != ""none"" and (text.count("";"") != 2 or len([part for part in text.split("";"") if part.strip()]) != 3): bad(""give the proof-item of %s as three parts joined by semicolons: the item, how it comes to exist and what becomes of it; or as none for a read call."" % item)
+        if ""call-kind"" in given and ""proof-item"" in given and (given[""call-kind""] == [""read""]) != (given[""proof-item""][0].lower() == ""none""): bad(""give the proof-item of %s as none for a read call, and as the item its first use changes for a write or delete call."" % item)
         found.append((register, name, given))
     return found
 def table(path):
@@ -6263,10 +6283,46 @@ def table(path):
 def save(path, rows):
     with io.open(path, ""w"", encoding=""utf-8"", newline="""") as target: csv.writer(target, lineterminator=""\r\n"").writerows(rows)
 given = entries()
+if sys.argv[1] == ""refs"":
+    print("" "".join(sorted({register for where, name, values in given for key in (values or {}) for register in REFS.get(key, [])} | {register for where, name, values in given if where == ""tool-register"" and values for register in (""task-register"", ""estate-register"")} | {""tool-register"" for where, name, values in given if where == ""field-register"" and values} | {register for where, name, values in given if where in (""estate-register"", ""task-register"") for register in (""tool-register"", ""task-register"", ""estate-register"")} | {""field-register"" for where, name, values in given if where == ""tool-register"" and values is None}))); sys.exit(0)
 if sys.argv[1] == ""check"":
     print("" "".join(""%s:%s"" % (register, SHAPES[register][0]) for register in SHAPES if [1 for entry in given if entry[0] == register])); sys.exit(0)
 old, new = sys.argv[2], sys.argv[3]
 added, changed, retired, same, written, total = [], [], [], [], [], 0
+def live(register, kind=None):
+    names = set()
+    if os.path.exists(""%s/%s.csv"" % (old, register)):
+        rows = table(""%s/%s-attributes.csv"" % (old, register))[1:]
+        gone = {row[0] for row in rows if row[1:] == [""status"", ""retired""]}
+        kinds = {row[0]: row[2] for row in rows if row[1] == ""asset-kind""}
+        names = {name for number, name in table(""%s/%s.csv"" % (old, register))[1:] if number not in gone and (kind is None or kinds.get(number) == kind)}
+    for where, name, values in given:
+        if where != register: continue
+        if values is not None and (kind is None or (values.get(""asset-kind"") or [kind if name in names else """"])[0] == kind): names.add(name)
+        else: names.discard(name)
+    return names
+tasks = live(""task-register"")
+known = {""call-asset"": (live(""estate-register""), ""an asset the estate register holds""), ""permitted-caller"": (tasks | live(""estate-register"", ""ai-agent""), ""a task the task register holds or an AI agent the estate register holds""), ""field-call"": (live(""tool-register""), ""a call the tool register holds"")}
+for where, name, values in given:
+    for key in known:
+        for text in (values or {}).get(key, []):
+            if text not in known[key][0]: bad(""give the %s of the item %s of the %s as the name of %s and has not retired; %s is not one."" % (key, name, plain(where), known[key][1], text))
+def faults(name, now):
+    mine = [text for text in now.get(""permitted-caller"", []) if text in tasks]
+    if mine and now.get(""call-kind"") == [""delete""]: bad(""take the scheduled task %s out of the permitted-caller of the item %s of the tool register; only an AI agent may make a call that deletes."" % (mine[0], name))
+    if mine and now.get(""use-approval"") == [""each-use""]: bad(""give the use-approval of the item %s of the tool register as standing, or take the scheduled task %s out of its permitted-caller; a task has no person to ask at each use."" % (name, mine[0]))
+named_now = {(where, name) for where, name, values in given}
+for holder in (""tool-register"", ""field-register""):
+    if not os.path.exists(""%s/%s.csv"" % (old, holder)): continue
+    kept = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (old, holder))[1:]: kept.setdefault(number, {}).setdefault(key, []).append(text)
+    for number, name in table(""%s/%s.csv"" % (old, holder))[1:]:
+        now = kept.get(number, {})
+        if (holder, name) in named_now or now.get(""status"") == [""retired""]: continue
+        for key in known:
+            for text in now.get(key, []):
+                if text not in known[key][0] and [1 for register in REFS[key] if (register, text) in named_now]: bad(""change or retire the item %s of the %s in the same reply; its %s names %s, which these entries take away."" % (name, plain(holder), key, text))
+        if [1 for text in now.get(""permitted-caller"", []) if (""task-register"", text) in named_now]: faults(name, now)
 mark = hashlib.sha256()
 for register in SHAPES:
     mine = [(name, values) for where, name, values in given if where == register]
@@ -6295,6 +6351,13 @@ for register in SHAPES:
             records.append([number, name]); added.append(label)
         before = held.get(number, [])
         after = [(key, text) for key in keys for text in (values.get(key) or [t for k, t in before if k == key])] + [(k, t) for k, t in before if k not in keys]
+        now = {}
+        for key, text in after: now.setdefault(key, []).append(text)
+        for key in known:
+            for text in now.get(key, []):
+                if text not in known[key][0]: bad(""give the %s of the item %s of the %s as the name of %s and has not retired; %s is not one."" % (key, name, plain(register), known[key][1], text))
+        faults(name, now)
+        if now.get(""call-kind"") and now.get(""proof-item"") and (now[""call-kind""] == [""read""]) != (now[""proof-item""][0].lower() == ""none""): bad(""give the proof-item of the item %s of the tool register as none for a read call, and as the item its first use changes for a write or delete call."" % name)
         if label not in added and sorted(after) == sorted(before): same.append(label); after = before
         elif label not in added: changed.append(label)
         held[number] = after
@@ -6362,6 +6425,13 @@ for pair in $named; do
   elif [ -n ""$first$second"" ]; then
     stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
   fi
+done
+for reg in $(python3 -I -c ""$program"" refs 2>/dev/null); do
+  [ -f ""$work/old/$reg.csv"" ] && continue
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first"" ] && [ -n ""$second"" ] || continue
+  pull ""$reg.csv"" ""$first"" ""old/$reg.csv""
+  pull ""$reg-attributes.csv"" ""$second"" ""old/$reg-attributes.csv""
 done
 held=${passed#; }
 built=$(python3 -I -c ""$program"" build ""$work/old"" ""$work/new"" 2>&1) || stop ""$(printf '%s\n' ""$built"" | tail -n 1)""
@@ -8309,3 +8379,777 @@ unit-000492,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000492,runs,unit-000484
 unit-000492,part-of,unit-000383
 unit-000492,predecessor,unit-000491
+unit-000493,unit-of-governance-type,definition
+unit-000493,value,"One kind of request an AI agent or scheduled task makes to a service other than its repository host, unless it reads what is public."
+unit-000493,technical-statement,"One method at one address of one service other than the `repository-host`, with each input that fixes whether it reads, writes or deletes. Requests that differ in any of these are different service calls. No request to the `repository-host` is a service call: the `agent-connection` or the server's own key limits each one. Nor is a request that reads what a service publishes to everyone, where it holds no secret and none of the owner's data."
+unit-000493,governed-by,unit-000001
+unit-000493,permission,unit-000049
+unit-000493,name-evidence,unit-000069: Appropriateness: call is the established computing term for a request made to a service.
+unit-000493,dependency,unit-000144
+unit-000493,dependency,unit-000147
+unit-000494,unit-of-governance-type,definition
+unit-000494,value,The attribute on a service call's record naming the estate asset the call is made to.
+unit-000494,technical-statement,Key `call-asset`. Value: the `variable` of one `record` of the `estate-register` that is not `retired`.
+unit-000494,governed-by,unit-000001
+unit-000494,permission,unit-000049
+unit-000494,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000494,dependency,unit-000017
+unit-000494,dependency,unit-000002
+unit-000494,dependency,unit-000359
+unit-000494,dependency,unit-000045
+unit-000494,member-of,unit-000108
+unit-000494,value-type,text
+unit-000494,cardinality,at-most-one
+unit-000495,unit-of-governance-type,definition
+unit-000495,value,The attribute on a service call's record naming the one thing the call does.
+unit-000495,technical-statement,"Key `call-kind`. Value: read: the call changes nothing at the service. write: it adds or changes something there. delete: it removes something there. A call that does more than one in a single request holds the last it does, in the order read, write, delete."
+unit-000495,governed-by,unit-000001
+unit-000495,permission,unit-000049
+unit-000495,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000495,member-of,unit-000108
+unit-000495,value-type,enum
+unit-000495,cardinality,at-most-one
+unit-000495,allowed-value,read
+unit-000495,allowed-value,write
+unit-000495,allowed-value,delete
+unit-000496,unit-of-governance-type,definition
+unit-000496,value,The attribute on a service call's record stating the method and the address the call uses.
+unit-000496,technical-statement,"Key `call-address`. Value: the method, or the word that names another kind of operation, in capitals; a space; then the host, any port and the path, with each part of the path that varies in braces, such as /v1/items/{id}. A call that has no such address holds, after the space, the name the service gives the operation alone. It MUST hold no second space, no scheme, no query and no secret (rule `no-secret-in-register`)."
+unit-000496,governed-by,unit-000001
+unit-000496,permission,unit-000049
+unit-000496,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000496,dependency,unit-000376
+unit-000496,member-of,unit-000108
+unit-000496,value-type,text
+unit-000496,cardinality,at-most-one
+unit-000497,unit-of-governance-type,definition
+unit-000497,value,The attribute on a service call's record stating what the call reads or changes.
+unit-000497,technical-statement,"Key `call-purpose`. Value: one sentence naming what the `service-call` reads, writes or deletes, and for which work."
+unit-000497,governed-by,unit-000001
+unit-000497,permission,unit-000049
+unit-000497,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000497,dependency,unit-000493
+unit-000497,member-of,unit-000108
+unit-000497,value-type,text
+unit-000497,cardinality,at-most-one
+unit-000498,unit-of-governance-type,definition
+unit-000498,value,The attribute on a service call's record naming one value the call needs before it can be made.
+unit-000498,technical-statement,"Key `call-input`. Value: a name, a colon, a space and what the value holds, such as limit: the most items in one reply. One row for each value."
+unit-000498,governed-by,unit-000001
+unit-000498,permission,unit-000049
+unit-000498,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000498,member-of,unit-000108
+unit-000498,value-type,text
+unit-000498,cardinality,any
+unit-000499,unit-of-governance-type,definition
+unit-000499,value,The attribute on a service call's record stating the limits the service sets on the call.
+unit-000499,technical-statement,"Key `call-limit`. Value: four parts joined by semicolons, in this order: the most items in one reply; how further replies are fetched; the most calls in a stated time; the date of the oldest item reached. Each is as the documentation states it until a real call shows otherwise; the word unknown stands for a part not stated."
+unit-000499,governed-by,unit-000001
+unit-000499,permission,unit-000049
+unit-000499,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000499,member-of,unit-000108
+unit-000499,value-type,text
+unit-000499,cardinality,at-most-one
+unit-000500,unit-of-governance-type,definition
+unit-000500,value,The attribute on a service call's record naming the secret the call is made with.
+unit-000500,technical-statement,Key `call-secret`. Value: the name under which the owner's secret store holds the secret; none where the `service-call` needs no secret. It MUST NOT hold the secret itself (rule `no-secret-in-register`).
+unit-000500,governed-by,unit-000001
+unit-000500,permission,unit-000049
+unit-000500,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000500,dependency,unit-000493
+unit-000500,dependency,unit-000376
+unit-000500,member-of,unit-000108
+unit-000500,value-type,text
+unit-000500,cardinality,at-most-one
+unit-000501,unit-of-governance-type,definition
+unit-000501,value,The attribute on a service call's record naming one AI agent or scheduled task that may make the call.
+unit-000501,technical-statement,"Key `permitted-caller`. Value: the `variable` of one `record` that is not `retired`: one of the `task-register` or, where none there holds the name, one of the `estate-register` whose `asset-kind` is ai-agent."
+unit-000501,governed-by,unit-000001
+unit-000501,permission,unit-000049
+unit-000501,name-evidence,unit-000069: Appropriateness: caller is the established computing term for whatever makes a call.
+unit-000501,dependency,unit-000017
+unit-000501,dependency,unit-000002
+unit-000501,dependency,unit-000045
+unit-000501,dependency,unit-000442
+unit-000501,dependency,unit-000359
+unit-000501,dependency,unit-000349
+unit-000501,member-of,unit-000108
+unit-000501,value-type,text
+unit-000501,cardinality,any
+unit-000502,unit-of-governance-type,definition
+unit-000502,value,The attribute on a service call's record stating whether its owner approves each use of the call.
+unit-000502,technical-statement,"Key `use-approval`. Value: each-use: the caller asks the `owner` before every use. standing: the owner approved the `service-call` once, when it was declared."
+unit-000502,governed-by,unit-000001
+unit-000502,permission,unit-000049
+unit-000502,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000502,dependency,unit-000047
+unit-000502,dependency,unit-000493
+unit-000502,member-of,unit-000108
+unit-000502,value-type,enum
+unit-000502,cardinality,at-most-one
+unit-000502,allowed-value,each-use
+unit-000502,allowed-value,standing
+unit-000504,unit-of-governance-type,definition
+unit-000504,value,One named value in the reply that a service call returns.
+unit-000504,technical-statement,"One place in the reply of one `service-call`. Two places that hold different things are two reply fields, even under one name."
+unit-000504,governed-by,unit-000001
+unit-000504,permission,unit-000049
+unit-000504,name-evidence,unit-000069: Appropriateness: field is the established computing term for one named value in a record.
+unit-000504,dependency,unit-000493
+unit-000506,unit-of-governance-type,definition
+unit-000506,value,The attribute on a reply field's record stating where in the reply the field sits.
+unit-000506,technical-statement,"Key `field-path`. Value: each name from the top of the reply down to the `reply-field`, joined by full stops, with [] after a name for each level of list it holds, such as items[].owner.email. A reply that is itself a list starts with []. A full stop or a square bracket within a name is written as a per cent sign and its two-digit code, such as %2E. A name that is itself data, such as a person's name, is written {key}."
+unit-000506,governed-by,unit-000001
+unit-000506,permission,unit-000049
+unit-000506,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000506,dependency,unit-000504
+unit-000506,member-of,unit-000108
+unit-000506,value-type,text
+unit-000506,cardinality,at-most-one
+unit-000507,unit-of-governance-type,definition
+unit-000507,value,The attribute on a reply field's record naming the kind of value the field holds.
+unit-000507,technical-statement,"Key `field-type`. Value: the kind seen in real replies. time: a date or a moment. list: several values. object: a group of named values, each of which MUST be declared as its own `reply-field`."
+unit-000507,governed-by,unit-000001
+unit-000507,permission,unit-000049
+unit-000507,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000507,dependency,unit-000504
+unit-000507,member-of,unit-000108
+unit-000507,value-type,enum
+unit-000507,cardinality,at-most-one
+unit-000507,allowed-value,text
+unit-000507,allowed-value,number
+unit-000507,allowed-value,yes-no
+unit-000507,allowed-value,time
+unit-000507,allowed-value,list
+unit-000507,allowed-value,object
+unit-000508,unit-of-governance-type,definition
+unit-000508,value,The attribute on a reply field's record stating whether the field can hold data about a person who can be identified.
+unit-000508,technical-statement,"Key `personal-data`. Value: yes where any real reply could hold a name, an address, a voice, words a person said, or anything else that tells who a person is. Where in doubt, yes."
+unit-000508,governed-by,unit-000001
+unit-000508,permission,unit-000049
+unit-000508,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000508,member-of,unit-000108
+unit-000508,value-type,yes-no
+unit-000508,cardinality,at-most-one
+unit-000509,unit-of-governance-type,definition
+unit-000509,value,The attribute on a reply field's record stating whether the service's published documentation lists the field.
+unit-000509,technical-statement,Key `documented`. Value: yes where the documentation of the `service-call` names the `reply-field` at its `field-path`; no where only a real reply showed it.
+unit-000509,governed-by,unit-000001
+unit-000509,permission,unit-000049
+unit-000509,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000509,dependency,unit-000493
+unit-000509,dependency,unit-000504
+unit-000509,dependency,unit-000506
+unit-000509,member-of,unit-000108
+unit-000509,value-type,yes-no
+unit-000509,cardinality,at-most-one
+unit-000510,unit-of-governance-type,definition
+unit-000510,value,The attribute on a reply field's record stating whether its owner chose to keep the field in the mirror.
+unit-000510,technical-statement,"Key `mirrored`. Value: yes: the owner's mirror, as `confirm-dataset` defines it, holds the `reply-field`. no: the owner keeps no copy of it. The value MUST be given by the `owner` alone; a field with no value is not yet decided."
+unit-000510,governed-by,unit-000001
+unit-000510,permission,unit-000049
+unit-000510,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000510,dependency,unit-000388
+unit-000510,dependency,unit-000504
+unit-000510,dependency,unit-000047
+unit-000510,member-of,unit-000108
+unit-000510,value-type,yes-no
+unit-000510,cardinality,at-most-one
+unit-000540,unit-of-governance-type,definition
+unit-000540,value,The attribute on a service call's record naming what its uses may change until one has passed.
+unit-000540,technical-statement,"Key `proof-item`. Value: for a `service-call` whose `call-kind` is write or delete, three parts joined by semicolons: what its uses change, up to the first that passes; how that comes to exist; and what becomes of it afterwards. The word none stands for all three where, and only where, the `call-kind` is read."
+unit-000540,governed-by,unit-000001
+unit-000540,permission,unit-000049
+unit-000540,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000540,dependency,unit-000493
+unit-000540,dependency,unit-000495
+unit-000540,member-of,unit-000108
+unit-000540,value-type,text
+unit-000540,cardinality,at-most-one
+unit-000503,unit-of-governance-type,definition
+unit-000503,value,The dataset in which an owner declares every service call of one tech estate.
+unit-000503,technical-statement,"The `register` with the prefix call. Each `record` describes one `service-call`, which its `variable` names. A record declares its call only when it holds `call-asset`, `call-kind`, `call-address` and `call-purpose`. It is complete when it also holds `call-limit`, `call-secret`, `permitted-caller`, `use-approval` and `proof-item`, and `call-input` for each value the call needs."
+unit-000503,governed-by,unit-000001
+unit-000503,permission,unit-000049
+unit-000503,name-evidence,unit-000069: Appropriateness: register is the everyday word for an official list. Consistency: the process that confirms this register already names it the tool register.
+unit-000503,dependency,unit-000411
+unit-000503,dependency,unit-000002
+unit-000503,dependency,unit-000493
+unit-000503,dependency,unit-000017
+unit-000503,dependency,unit-000494
+unit-000503,dependency,unit-000495
+unit-000503,dependency,unit-000496
+unit-000503,dependency,unit-000497
+unit-000503,dependency,unit-000499
+unit-000503,dependency,unit-000500
+unit-000503,dependency,unit-000501
+unit-000503,dependency,unit-000502
+unit-000503,dependency,unit-000540
+unit-000503,dependency,unit-000498
+unit-000505,unit-of-governance-type,definition
+unit-000505,value,The attribute on a reply field's record naming the service call that returns the field.
+unit-000505,technical-statement,Key `field-call`. Value: the `variable` of one `record` of the `tool-register` that is not `retired`.
+unit-000505,governed-by,unit-000001
+unit-000505,permission,unit-000049
+unit-000505,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000505,dependency,unit-000017
+unit-000505,dependency,unit-000002
+unit-000505,dependency,unit-000503
+unit-000505,dependency,unit-000045
+unit-000505,member-of,unit-000108
+unit-000505,value-type,text
+unit-000505,cardinality,at-most-one
+unit-000512,unit-of-governance-type,parameter
+unit-000512,value,"A text naming each service call found, with the details known of it, set by the step that drafts it."
+unit-000512,technical-statement,"One numbered line for each `record` the `tool-register` holds that is not `retired`, and one for each other `service-call` found, marked new. A line holds the call's `variable` and each key the `tool-register` names, with the value held or suggested, and says which item it names is not declared and which process declares it. For a new delete call it MUST suggest an `ai-agent` alone as `permitted-caller`, and each-use as `use-approval`. The text MUST name each `scheduled-task` whose files make a call it may not make or do not log each use, and the change that corrects them."
+unit-000512,governed-by,unit-000001
+unit-000512,permission,unit-000049
+unit-000512,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000512,dependency,unit-000002
+unit-000512,dependency,unit-000503
+unit-000512,dependency,unit-000045
+unit-000512,dependency,unit-000493
+unit-000512,dependency,unit-000017
+unit-000512,dependency,unit-000050
+unit-000512,dependency,unit-000501
+unit-000512,dependency,unit-000502
+unit-000512,dependency,unit-000437
+unit-000512,value-type,text
+unit-000512,cardinality,exactly-one
+unit-000516,unit-of-governance-type,process-step
+unit-000516,value,"List each service call the tool register holds, and each call you or a scheduled task makes or needs. Fill in every detail the documentation gives."
+unit-000516,technical-statement,"The agent MUST read the `tool-register` and the `task-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other `service-call` in its own connections and tools, in each `task-command` and each file it runs, and in what the owner said. It MUST read the published documentation of each service found, MUST name each new call by what it does, and MUST suggest each value it can work out, in the form `register-entry` allows. It MUST NOT write a secret, as rule `no-secret-in-register` requires. `call-checklist` holds what its record states."
+unit-000516,governed-by,unit-000001
+unit-000516,permission,unit-000049
+unit-000516,name-evidence,unit-000072: An imperative verb names the action.
+unit-000516,dependency,unit-000503
+unit-000516,dependency,unit-000442
+unit-000516,dependency,unit-000493
+unit-000516,dependency,unit-000441
+unit-000516,dependency,unit-000420
+unit-000516,dependency,unit-000376
+unit-000516,needs,unit-000147
+unit-000516,produces,unit-000512
+unit-000516,status,active
+unit-000516,performer,agent
+unit-000517,unit-of-governance-type,process-step
+unit-000517,value,"Say who may make each new call, and whether you approve each use. Confirm the rest with one word in one reply, or name each detail you want changed. Note that your reply approves trying each call until it works; a scheduled task's first run may change real data."
+unit-000517,technical-statement,"The agent MUST show `call-checklist`, and MUST say what the reply approves: writing each call to the `tool-register`, as rule `register-checks` requires; each change to a task's files that the checklist names; and the uses of each call up to the first that passes, by whichever caller it names. The owner's reply sets one `register-entry` for each `service-call` it confirms or changes. `permitted-caller`, `use-approval` and `proof-item` MUST hold only what the reply gives or confirms. The agent MUST NOT set an entry for a call the reply does not cover, or that names an item not declared."
+unit-000517,governed-by,unit-000001
+unit-000517,permission,unit-000049
+unit-000517,name-evidence,unit-000072: An imperative verb names the action.
+unit-000517,dependency,unit-000503
+unit-000517,dependency,unit-000423
+unit-000517,dependency,unit-000493
+unit-000517,dependency,unit-000501
+unit-000517,dependency,unit-000502
+unit-000517,dependency,unit-000540
+unit-000517,needs,unit-000512
+unit-000517,produces,unit-000420
+unit-000517,status,active
+unit-000517,performer,person
+unit-000517,manual-reason,Only the owner can say which calls an agent may make with their accounts. This safeguard stops an agent granting itself access to a service.
+unit-000511,unit-of-governance-type,definition
+unit-000511,value,The dataset in which an owner declares every reply field of one tech estate.
+unit-000511,technical-statement,"The `register` with the prefix field. Each `record` describes one `reply-field`, which its `variable` names. A record declares its field only when it holds `field-call`, `field-path`, `field-type`, `personal-data`, `documented` and `mirrored`, and is then complete."
+unit-000511,governed-by,unit-000001
+unit-000511,permission,unit-000049
+unit-000511,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and field states what it lists."
+unit-000511,dependency,unit-000411
+unit-000511,dependency,unit-000002
+unit-000511,dependency,unit-000504
+unit-000511,dependency,unit-000017
+unit-000511,dependency,unit-000505
+unit-000511,dependency,unit-000506
+unit-000511,dependency,unit-000507
+unit-000511,dependency,unit-000508
+unit-000511,dependency,unit-000509
+unit-000511,dependency,unit-000510
+unit-000541,unit-of-governance-type,definition
+unit-000541,value,The attribute on a service call's record in the call log stating when the call was last made.
+unit-000541,technical-statement,"Key `use-time`. Value: the time at which the latest use of the `service-call` ended, in Coordinated Universal Time, written as 2026-01-31T02:30:00Z. A use is current where this time is later than the latest merge into the `main-branch` that changed the call's `record` in the `tool-register`."
+unit-000541,governed-by,unit-000001
+unit-000541,permission,unit-000049
+unit-000541,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000541,dependency,unit-000493
+unit-000541,dependency,unit-000148
+unit-000541,dependency,unit-000002
+unit-000541,dependency,unit-000503
+unit-000541,member-of,unit-000108
+unit-000541,value-type,text
+unit-000541,cardinality,at-most-one
+unit-000542,unit-of-governance-type,definition
+unit-000542,value,The attribute on a service call's record in the call log naming who last made the call.
+unit-000542,technical-statement,"Key `use-caller`. Value: the caller that made the latest use of the `service-call`, written as `permitted-caller` is."
+unit-000542,governed-by,unit-000001
+unit-000542,permission,unit-000049
+unit-000542,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000542,dependency,unit-000493
+unit-000542,dependency,unit-000501
+unit-000542,member-of,unit-000108
+unit-000542,value-type,text
+unit-000542,cardinality,at-most-one
+unit-000543,unit-of-governance-type,definition
+unit-000543,value,The attribute on a service call's record in the call log stating how the latest use of the call ended.
+unit-000543,technical-statement,Key `use-result`. Value: passed where the service answered the latest use of the `service-call` without an error; failed otherwise.
+unit-000543,governed-by,unit-000001
+unit-000543,permission,unit-000049
+unit-000543,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000543,dependency,unit-000493
+unit-000543,member-of,unit-000108
+unit-000543,value-type,enum
+unit-000543,cardinality,at-most-one
+unit-000543,allowed-value,passed
+unit-000543,allowed-value,failed
+unit-000544,unit-of-governance-type,definition
+unit-000544,value,The attribute on a service call's record in the call log naming one field the latest reply held.
+unit-000544,technical-statement,"Key `seen-field`. Value: the `field-path` of one field of the reply to the latest use of the `service-call`, then a space and its `field-type`. One row for each field, taken from at least ten items of each list the reply held, or every item where there were fewer. It MUST hold no value from a reply."
+unit-000544,governed-by,unit-000001
+unit-000544,permission,unit-000049
+unit-000544,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000544,dependency,unit-000506
+unit-000544,dependency,unit-000493
+unit-000544,dependency,unit-000507
+unit-000544,member-of,unit-000108
+unit-000544,value-type,text
+unit-000544,cardinality,any
+unit-000545,unit-of-governance-type,definition
+unit-000545,value,The dataset in which each caller states when it last made each service call and how the call ended.
+unit-000545,technical-statement,"The `read-dataset` of two tables, call-log.csv and call-log-attributes.csv, on the branch named call-log of the `repository` that holds the `tool-register`, with the prefix use. The caller writes it after each use; no person does. It holds one `record` for each `service-call` that has been made, whose `variable` is the call's. A record holds `use-time`, `use-caller` and `use-result`, and one `seen-field` for each field of the reply. It is not a `register`, and holds no value from a reply."
+unit-000545,governed-by,unit-000001
+unit-000545,permission,unit-000049
+unit-000545,name-evidence,"unit-000069: Appropriateness: log is the established computing term for a record of what was done, as in the task log."
+unit-000545,dependency,unit-000006
+unit-000545,dependency,unit-000145
+unit-000545,dependency,unit-000503
+unit-000545,dependency,unit-000002
+unit-000545,dependency,unit-000493
+unit-000545,dependency,unit-000017
+unit-000545,dependency,unit-000541
+unit-000545,dependency,unit-000542
+unit-000545,dependency,unit-000543
+unit-000545,dependency,unit-000544
+unit-000545,dependency,unit-000411
+unit-000513,unit-of-governance-type,parameter
+unit-000513,value,"A text naming whether each declared service call was made for real and passed, set by the step that proves them."
+unit-000513,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when every `record` of the `tool-register` not `retired` is complete and has in the `call-log` a current passed use, by `use-time` and `use-result`, whose `use-caller` its `permitted-caller` names. It MUST be WAITING where no other point stands and a service did not answer or refused for its limit, or only a `scheduled-task` may make a call and none has ended a run, by the `task-log`, since the call's record or that task's files changed. Otherwise it MUST be ACTION, naming each fault and what the owner does."
+unit-000513,governed-by,unit-000001
+unit-000513,permission,unit-000049
+unit-000513,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000513,dependency,unit-000190
+unit-000513,dependency,unit-000002
+unit-000513,dependency,unit-000503
+unit-000513,dependency,unit-000045
+unit-000513,dependency,unit-000545
+unit-000513,dependency,unit-000541
+unit-000513,dependency,unit-000543
+unit-000513,dependency,unit-000542
+unit-000513,dependency,unit-000501
+unit-000513,dependency,unit-000437
+unit-000513,dependency,unit-000443
+unit-000513,value-type,text
+unit-000513,cardinality,exactly-one
+unit-000518,unit-of-governance-type,process-step
+unit-000518,value,"Confirm each declared service call works. Make once each call your agent may make, and read the call log for the rest."
+unit-000518,technical-statement,"Reads the `tool-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the main branch. The step MUST make, with the secret `call-secret` names, each `service-call` that names in `permitted-caller` the agent running it and has no current passed use, and MUST write that use to the `call-log`. A call whose `call-kind` is write or delete MUST change only what its `proof-item` states. It MUST make no other call but one declared for that agent that makes or removes what a `proof-item` names. Its result MUST be as `call-proof-state` states."
+unit-000518,governed-by,unit-000001
+unit-000518,permission,unit-000049
+unit-000518,name-evidence,unit-000072: An imperative verb names the action.
+unit-000518,dependency,unit-000503
+unit-000518,dependency,unit-000545
+unit-000518,dependency,unit-000500
+unit-000518,dependency,unit-000493
+unit-000518,dependency,unit-000501
+unit-000518,dependency,unit-000495
+unit-000518,dependency,unit-000540
+unit-000518,needs,unit-000147
+unit-000518,produces,unit-000513
+unit-000518,prerequisite,unit-000170
+unit-000518,prerequisite,unit-000422
+unit-000518,status,placeholder
+unit-000514,unit-of-governance-type,parameter
+unit-000514,value,"A text naming each reply field a real reply showed, with the details found of it, set by the step that lists them."
+unit-000514,technical-statement,"One numbered line for each `record` the `field-register` holds that is not `retired`, and one for each other `reply-field` the `call-log` holds as a `seen-field` of a `service-call` whose `call-kind` is read, marked new. A line holds the field's `variable`, its `field-call`, `field-path`, `field-type` and `documented` as found, and `personal-data` as suggested. `mirrored` MUST be left without a value for a new field. A field the register holds that no `seen-field` names MUST be marked unseen, or gone where the documentation does not name it either."
+unit-000514,governed-by,unit-000001
+unit-000514,permission,unit-000049
+unit-000514,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000514,dependency,unit-000002
+unit-000514,dependency,unit-000511
+unit-000514,dependency,unit-000045
+unit-000514,dependency,unit-000504
+unit-000514,dependency,unit-000545
+unit-000514,dependency,unit-000544
+unit-000514,dependency,unit-000493
+unit-000514,dependency,unit-000495
+unit-000514,dependency,unit-000017
+unit-000514,dependency,unit-000505
+unit-000514,dependency,unit-000506
+unit-000514,dependency,unit-000507
+unit-000514,dependency,unit-000509
+unit-000514,dependency,unit-000508
+unit-000514,dependency,unit-000510
+unit-000514,value-type,text
+unit-000514,cardinality,exactly-one
+unit-000515,unit-of-governance-type,parameter
+unit-000515,value,"A text naming whether the field register holds and decides every field the declared read calls return, set by the step that compares them."
+unit-000515,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when each read `service-call` has in the `call-log` a current passed use; each `seen-field` of those uses has a complete `record` in the `field-register` with the same `field-type`; and the documentation names every other record there that is not `retired`. It MUST be WAITING where no other point stands and only a `scheduled-task` may make such a call and none has ended a run since the call's record or that task's files changed. Otherwise it MUST be ACTION, naming each fault and what the owner does."
+unit-000515,governed-by,unit-000001
+unit-000515,permission,unit-000049
+unit-000515,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000515,dependency,unit-000190
+unit-000515,dependency,unit-000493
+unit-000515,dependency,unit-000545
+unit-000515,dependency,unit-000544
+unit-000515,dependency,unit-000002
+unit-000515,dependency,unit-000511
+unit-000515,dependency,unit-000507
+unit-000515,dependency,unit-000045
+unit-000515,dependency,unit-000437
+unit-000515,value-type,text
+unit-000515,cardinality,exactly-one
+unit-000519,unit-of-governance-type,process-step
+unit-000519,value,List every field that each declared read call really returns. Mark each one the field register lacks as new.
+unit-000519,technical-statement,"Reads the `tool-register` and the `field-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the repository. It MUST make no call. It MUST take each `reply-field` from each `seen-field` that the `call-log` holds for a `service-call` whose `call-kind` is read, and MUST compare it with the documentation. `field-checklist` holds what its record states."
+unit-000519,governed-by,unit-000001
+unit-000519,permission,unit-000049
+unit-000519,name-evidence,unit-000072: An imperative verb names the action.
+unit-000519,dependency,unit-000503
+unit-000519,dependency,unit-000511
+unit-000519,dependency,unit-000545
+unit-000519,dependency,unit-000504
+unit-000519,dependency,unit-000544
+unit-000519,dependency,unit-000493
+unit-000519,dependency,unit-000495
+unit-000519,needs,unit-000147
+unit-000519,produces,unit-000514
+unit-000519,prerequisite,unit-000170
+unit-000519,status,placeholder
+unit-000520,unit-of-governance-type,process-step
+unit-000520,value,"Say for each field listed whether you keep a copy of it. Confirm the rest with one word, or name each detail you want changed. Answer in one reply."
+unit-000520,technical-statement,"The agent MUST show `field-checklist` whole, and MUST say that the reply is the one approval rule `register-checks` requires for writing each field to the `field-register`. The owner's reply sets one `register-entry` for each `reply-field`. The agent MUST NOT take silence on a field as a yes or a no for `mirrored`."
+unit-000520,governed-by,unit-000001
+unit-000520,permission,unit-000049
+unit-000520,name-evidence,unit-000072: An imperative verb names the action.
+unit-000520,dependency,unit-000423
+unit-000520,dependency,unit-000511
+unit-000520,dependency,unit-000504
+unit-000520,dependency,unit-000510
+unit-000520,needs,unit-000514
+unit-000520,produces,unit-000420
+unit-000520,status,active
+unit-000520,performer,person
+unit-000520,manual-reason,Only the owner can say which data about people they will hold. This safeguard stops an agent deciding what an owner keeps.
+unit-000521,unit-of-governance-type,process-step
+unit-000521,value,"Confirm the field register holds every field the declared read calls return. Name each field that is new, gone or undecided."
+unit-000521,technical-statement,"Reads the `field-register` and the `tool-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the repository. It MUST make no call. Its result MUST be as `field-state` states."
+unit-000521,governed-by,unit-000001
+unit-000521,permission,unit-000049
+unit-000521,name-evidence,unit-000072: An imperative verb names the action.
+unit-000521,dependency,unit-000511
+unit-000521,dependency,unit-000503
+unit-000521,dependency,unit-000545
+unit-000521,needs,unit-000147
+unit-000521,produces,unit-000515
+unit-000521,prerequisite,unit-000170
+unit-000521,prerequisite,unit-000422
+unit-000521,status,placeholder
+unit-000523,unit-of-governance-type,definition
+unit-000523,value,A statement of whether the field register holds each reply field found and its owner decided each one.
+unit-000523,technical-statement,"The output of `confirm-field-register`. The field register is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run; and `field-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000523,governed-by,unit-000001
+unit-000523,permission,unit-000049
+unit-000523,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000523,contains,unit-000421
+unit-000523,contains,unit-000515
+unit-000550,unit-of-governance-type,parameter
+unit-000550,value,"A text naming whether each scheduled task makes only calls declared for it and logs each use, set by the step that corrects them."
+unit-000550,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED when each file a `scheduled-task` runs makes only a `service-call` whose `record` in the `tool-register` names that task in `permitted-caller`, and writes each use to the `call-log`; FIXED when this run made that so. It MUST be WAITING while a check runs on the change. Otherwise it MUST be ACTION, naming each task at fault and what the owner does."
+unit-000550,governed-by,unit-000001
+unit-000550,permission,unit-000049
+unit-000550,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000550,dependency,unit-000190
+unit-000550,dependency,unit-000437
+unit-000550,dependency,unit-000493
+unit-000550,dependency,unit-000002
+unit-000550,dependency,unit-000503
+unit-000550,dependency,unit-000501
+unit-000550,dependency,unit-000545
+unit-000550,value-type,text
+unit-000550,cardinality,exactly-one
+unit-000522,unit-of-governance-type,definition
+unit-000522,value,A statement of whether the tool register holds each service call its owner gave and each call works.
+unit-000522,technical-statement,"The output of `confirm-tool-register`. The tool register is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run; `task-file-state` is CONFIRMED or FIXED; and `call-proof-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000522,governed-by,unit-000001
+unit-000522,permission,unit-000049
+unit-000522,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000522,contains,unit-000421
+unit-000522,contains,unit-000550
+unit-000522,contains,unit-000513
+unit-000525,unit-of-governance-type,rule
+unit-000525,value,Each call that an AI agent or a scheduled task makes to an outside service must be declared in the tool register.
+unit-000525,technical-statement,"An `ai-agent` or a `scheduled-task` MUST make a `service-call` only where a `record` of the `tool-register` on the `main-branch` declares it, is not `retired`, and names that caller in `permitted-caller`. Where its `use-approval` is each-use, the caller MUST have the yes of the `owner` for that use. The rule binds an `owner` once their `tool-register` holds a `record`."
+unit-000525,governed-by,unit-000001
+unit-000525,permission,unit-000049
+unit-000525,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000525,rationale,"A call that no one listed can read, change or delete its owner's data unseen, or run up a fee. An agent holding a broad secret can do more than it was meant to (leak, loss, cost)."
+unit-000525,rule-execution,unit-000386
+unit-000525,dependency,unit-000050
+unit-000525,dependency,unit-000437
+unit-000525,dependency,unit-000493
+unit-000525,dependency,unit-000002
+unit-000525,dependency,unit-000503
+unit-000525,dependency,unit-000148
+unit-000525,dependency,unit-000045
+unit-000525,dependency,unit-000501
+unit-000525,dependency,unit-000502
+unit-000525,dependency,unit-000047
+unit-000525,scope,wherever-adopted
+unit-000526,unit-of-governance-type,rule
+unit-000526,value,"Each service call must be declared as one kind only: read, write or delete."
+unit-000526,technical-statement,"A `record` of the `tool-register` MUST hold the one `call-kind` that key's definition gives its call. Where one method at one address can do two kinds by a difference of input, each MUST be declared as its own record, whose `call-input` names the input that fixes its kind."
+unit-000526,governed-by,unit-000001
+unit-000526,permission,unit-000049
+unit-000526,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000526,rationale,"A caller that may change or delete can destroy what it was only meant to read. Calls kept apart let an owner grant reading without writing (loss, leak)."
+unit-000526,rule-execution,unit-000386
+unit-000526,dependency,unit-000002
+unit-000526,dependency,unit-000503
+unit-000526,dependency,unit-000495
+unit-000526,dependency,unit-000498
+unit-000526,scope,wherever-adopted
+unit-000528,unit-of-governance-type,call-activity
+unit-000528,value,Run `connect-agent-account`.
+unit-000528,technical-statement,Call activity in `confirm-tool-register`.
+unit-000528,governed-by,unit-000001
+unit-000528,permission,unit-000049
+unit-000528,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000528,runs,unit-000170
+unit-000528,part-of,unit-000386
+unit-000529,unit-of-governance-type,call-activity
+unit-000529,value,Run `draft-call-checklist`.
+unit-000529,technical-statement,Call activity in `confirm-tool-register`.
+unit-000529,governed-by,unit-000001
+unit-000529,permission,unit-000049
+unit-000529,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000529,runs,unit-000516
+unit-000529,part-of,unit-000386
+unit-000529,predecessor,unit-000528
+unit-000530,unit-of-governance-type,call-activity
+unit-000530,value,Run `give-call-details`.
+unit-000530,technical-statement,Call activity in `confirm-tool-register`.
+unit-000530,governed-by,unit-000001
+unit-000530,permission,unit-000049
+unit-000530,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000530,runs,unit-000517
+unit-000530,part-of,unit-000386
+unit-000530,predecessor,unit-000529
+unit-000531,unit-of-governance-type,call-activity
+unit-000531,value,Run `record-register-entry`.
+unit-000531,technical-statement,Call activity in `confirm-tool-register`.
+unit-000531,governed-by,unit-000001
+unit-000531,permission,unit-000049
+unit-000531,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000531,runs,unit-000422
+unit-000531,part-of,unit-000386
+unit-000531,predecessor,unit-000530
+unit-000539,unit-of-governance-type,rule
+unit-000539,value,Each service call must use the secret that allows the least the call needs.
+unit-000539,technical-statement,"Where a service offers a secret that allows less than another, the `call-secret` of a `service-call` MUST name the one that allows the least the call needs. A call whose `call-kind` is read MUST name a secret that allows reading only, where the service offers one. The agent MUST suggest that secret in `call-checklist`."
+unit-000539,governed-by,unit-000001
+unit-000539,permission,unit-000049
+unit-000539,name-evidence,unit-000071: Names the rule by the constraint it states. Appropriateness: least privilege is the established security term for allowing no more than a task needs.
+unit-000539,rationale,"A secret that allows more than a call needs lets a fault, or an agent that was misled, change or delete what it was only meant to read (loss, leak)."
+unit-000539,rule-execution,unit-000386
+unit-000539,dependency,unit-000500
+unit-000539,dependency,unit-000493
+unit-000539,dependency,unit-000495
+unit-000539,dependency,unit-000512
+unit-000539,scope,wherever-adopted
+unit-000524,unit-of-governance-type,governance-process
+unit-000524,value,Confirm each field a read call returns is declared and decided.
+unit-000524,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `field-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. It SHOULD run only after `confirm-tool-register` has confirmed each call. A field newly found at a source is a further run."
+unit-000524,governed-by,unit-000001
+unit-000524,permission,unit-000049
+unit-000524,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000524,dependency,unit-000511
+unit-000524,dependency,unit-000315
+unit-000524,dependency,unit-000369
+unit-000524,dependency,unit-000029
+unit-000524,dependency,unit-000423
+unit-000524,dependency,unit-000375
+unit-000524,dependency,unit-000376
+unit-000524,dependency,unit-000386
+unit-000524,output,unit-000523
+unit-000524,status,placeholder
+unit-000527,unit-of-governance-type,rule
+unit-000527,value,"Each field a read call returns must be declared from a real reply, not from documentation alone."
+unit-000527,technical-statement,"Each `reply-field` that the `call-log` holds as a `seen-field` of a `service-call` whose `call-kind` is read MUST have a `record` in the `field-register`, holding `mirrored` as the `owner` gave it. A record MUST NOT be written for a field that only the documentation names. `field-state` states whether this holds. The rule binds an `owner` once their `field-register` holds a `record`."
+unit-000527,governed-by,unit-000001
+unit-000527,permission,unit-000049
+unit-000527,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000527,rationale,"Documentation leaves fields out and lists fields that never arrive. A field no one listed is kept or dropped without its owner deciding, and may hold data about people (leak, loss)."
+unit-000527,rule-execution,unit-000524
+unit-000527,dependency,unit-000504
+unit-000527,dependency,unit-000545
+unit-000527,dependency,unit-000544
+unit-000527,dependency,unit-000493
+unit-000527,dependency,unit-000495
+unit-000527,dependency,unit-000002
+unit-000527,dependency,unit-000511
+unit-000527,dependency,unit-000510
+unit-000527,dependency,unit-000047
+unit-000527,dependency,unit-000515
+unit-000527,scope,wherever-adopted
+unit-000533,unit-of-governance-type,call-activity
+unit-000533,value,Run `connect-agent-account`.
+unit-000533,technical-statement,Call activity in `confirm-field-register`.
+unit-000533,governed-by,unit-000001
+unit-000533,permission,unit-000049
+unit-000533,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000533,runs,unit-000170
+unit-000533,part-of,unit-000524
+unit-000534,unit-of-governance-type,call-activity
+unit-000534,value,Run `list-reply-fields`.
+unit-000534,technical-statement,Call activity in `confirm-field-register`.
+unit-000534,governed-by,unit-000001
+unit-000534,permission,unit-000049
+unit-000534,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000534,runs,unit-000519
+unit-000534,part-of,unit-000524
+unit-000534,predecessor,unit-000533
+unit-000535,unit-of-governance-type,call-activity
+unit-000535,value,Run `give-field-details`.
+unit-000535,technical-statement,Call activity in `confirm-field-register`.
+unit-000535,governed-by,unit-000001
+unit-000535,permission,unit-000049
+unit-000535,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000535,runs,unit-000520
+unit-000535,part-of,unit-000524
+unit-000535,predecessor,unit-000534
+unit-000536,unit-of-governance-type,call-activity
+unit-000536,value,Run `record-register-entry`.
+unit-000536,technical-statement,Call activity in `confirm-field-register`.
+unit-000536,governed-by,unit-000001
+unit-000536,permission,unit-000049
+unit-000536,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000536,runs,unit-000422
+unit-000536,part-of,unit-000524
+unit-000536,predecessor,unit-000535
+unit-000537,unit-of-governance-type,call-activity
+unit-000537,value,Run `compare-reply-fields`.
+unit-000537,technical-statement,Call activity in `confirm-field-register`.
+unit-000537,governed-by,unit-000001
+unit-000537,permission,unit-000049
+unit-000537,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000537,runs,unit-000521
+unit-000537,part-of,unit-000524
+unit-000537,predecessor,unit-000536
+unit-000546,unit-of-governance-type,rule
+unit-000546,value,Each use of a service call must be written to the call log by its caller.
+unit-000546,technical-statement,"After each use of a `service-call`, its caller MUST write `use-time`, `use-caller`, `use-result` and each `seen-field` to the call's `record` in the `call-log`, in place of what that record held. It MUST write no value from a reply and no secret. The rule binds a caller once a `record` of the `tool-register` names it in `permitted-caller`."
+unit-000546,governed-by,unit-000001
+unit-000546,permission,unit-000049
+unit-000546,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000546,rationale,"A call no one recorded cannot be shown to work, or to have been made by a caller its owner permitted, and a field a source adds goes unseen. A reply copied into a log would spread data about people (leak, loss)."
+unit-000546,rule-execution,unit-000386
+unit-000546,dependency,unit-000493
+unit-000546,dependency,unit-000541
+unit-000546,dependency,unit-000542
+unit-000546,dependency,unit-000543
+unit-000546,dependency,unit-000544
+unit-000546,dependency,unit-000002
+unit-000546,dependency,unit-000545
+unit-000546,dependency,unit-000503
+unit-000546,dependency,unit-000501
+unit-000546,scope,wherever-adopted
+unit-000538,unit-of-governance-type,call-activity
+unit-000538,value,Run `confirm-field-register`.
+unit-000538,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000538,governed-by,unit-000001
+unit-000538,permission,unit-000049
+unit-000538,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000538,runs,unit-000524
+unit-000538,part-of,unit-000318
+unit-000538,predecessor,unit-000402
+unit-000538,wait-reason,unit-000402: Fields listed before the calls are declared and proved come from calls the owner has not approved. The owner would then decide on fields from the wrong calls.
+unit-000547,unit-of-governance-type,rule
+unit-000547,value,Each service call that a scheduled task may make must hold standing approval.
+unit-000547,technical-statement,A `record` of the `tool-register` that names a `scheduled-task` in `permitted-caller` MUST NOT hold each-use in `use-approval`.
+unit-000547,governed-by,unit-000001
+unit-000547,permission,unit-000049
+unit-000547,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000547,rationale,"A scheduled task runs with no person present, so its owner can never give a yes for one use. A call left waiting for that yes never runs, and the work that needs it stops unseen (outage)."
+unit-000547,rule-execution,unit-000386
+unit-000547,dependency,unit-000002
+unit-000547,dependency,unit-000503
+unit-000547,dependency,unit-000437
+unit-000547,dependency,unit-000501
+unit-000547,dependency,unit-000502
+unit-000547,scope,wherever-adopted
+unit-000548,unit-of-governance-type,rule
+unit-000548,value,Each service call that deletes must be one that no scheduled task may make.
+unit-000548,technical-statement,A `record` of the `tool-register` whose `call-kind` is delete MUST NOT name a `scheduled-task` in `permitted-caller`.
+unit-000548,governed-by,unit-000001
+unit-000548,permission,unit-000049
+unit-000548,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000548,rationale,A scheduled task runs with no person present. A fault in one that deletes removes its owner's data at every run before anyone sees it (loss).
+unit-000548,rule-execution,unit-000386
+unit-000548,dependency,unit-000002
+unit-000548,dependency,unit-000503
+unit-000548,dependency,unit-000495
+unit-000548,dependency,unit-000437
+unit-000548,dependency,unit-000501
+unit-000548,scope,wherever-adopted
+unit-000549,unit-of-governance-type,rule
+unit-000549,value,Each first use of a call that writes or deletes must change only what its owner approved for it.
+unit-000549,technical-statement,"The uses of a `service-call` whose `call-kind` is write or delete, up to the first that passes, MUST change only what its `proof-item` states. Where an `ai-agent` makes them, that MUST be an item made for the proof or, for a write call that can change nothing else, the call's own subject. Where only a `scheduled-task` may make them, it MAY be real data."
+unit-000549,governed-by,unit-000001
+unit-000549,permission,unit-000049
+unit-000549,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000549,rationale,"Until a call has worked once, no one knows that it does what its record says. A fault in it can change or remove data its owner did not mean to risk (loss)."
+unit-000549,rule-execution,unit-000386
+unit-000549,dependency,unit-000493
+unit-000549,dependency,unit-000495
+unit-000549,dependency,unit-000540
+unit-000549,dependency,unit-000050
+unit-000549,dependency,unit-000437
+unit-000549,scope,wherever-adopted
+unit-000551,unit-of-governance-type,process-step
+unit-000551,value,Confirm each scheduled task makes only the calls declared for it and logs each use. Change the files of each that does not.
+unit-000551,technical-statement,"Covers each file run by a `task-command` of the `task-register` on the main branch of the repository whose working copy the agent runs in. For each `service-call` such a file makes, the `tool-register` MUST name its `scheduled-task` in `permitted-caller`, and the file MUST write each use to the `call-log`. The agent MUST change only what this needs and the owner's reply to `call-checklist` confirmed, by a pull request to that repository that changes no `register`. It MUST name to the owner each file at fault that is kept elsewhere. Its result MUST be as `task-file-state` states."
+unit-000551,governed-by,unit-000001
+unit-000551,permission,unit-000049
+unit-000551,name-evidence,unit-000072: An imperative verb names the action.
+unit-000551,dependency,unit-000441
+unit-000551,dependency,unit-000442
+unit-000551,dependency,unit-000493
+unit-000551,dependency,unit-000503
+unit-000551,dependency,unit-000437
+unit-000551,dependency,unit-000501
+unit-000551,dependency,unit-000545
+unit-000551,dependency,unit-000411
+unit-000551,needs,unit-000147
+unit-000551,needs,unit-000512
+unit-000551,produces,unit-000550
+unit-000551,prerequisite,unit-000170
+unit-000551,prerequisite,unit-000422
+unit-000551,status,active
+unit-000551,performer,agent
+unit-000552,unit-of-governance-type,call-activity
+unit-000552,value,Run `correct-task-file`.
+unit-000552,technical-statement,Call activity in `confirm-tool-register`.
+unit-000552,governed-by,unit-000001
+unit-000552,permission,unit-000049
+unit-000552,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000552,runs,unit-000551
+unit-000552,part-of,unit-000386
+unit-000552,predecessor,unit-000531
+unit-000532,unit-of-governance-type,call-activity
+unit-000532,value,Run `prove-service-call`.
+unit-000532,technical-statement,Call activity in `confirm-tool-register`.
+unit-000532,governed-by,unit-000001
+unit-000532,permission,unit-000049
+unit-000532,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000532,runs,unit-000518
+unit-000532,part-of,unit-000386
+unit-000532,predecessor,unit-000552
