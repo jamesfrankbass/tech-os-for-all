@@ -8380,3 +8380,14 @@ unit-000499,name-evidence,unit-000069: Transparency: names the attribute by what
 unit-000499,member-of,unit-000108
 unit-000499,value-type,text
 unit-000499,cardinality,at-most-one
+unit-000500,unit-of-governance-type,definition
+unit-000500,value,The attribute on a service call's record naming the secret the call is made with.
+unit-000500,technical-statement,Key `call-secret`. Value: the name under which the owner's secret store holds the secret; none where the `service-call` needs no secret. It MUST NOT hold the secret itself (rule `no-secret-in-register`).
+unit-000500,governed-by,unit-000001
+unit-000500,permission,unit-000049
+unit-000500,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000500,dependency,unit-000493
+unit-000500,dependency,unit-000376
+unit-000500,member-of,unit-000108
+unit-000500,value-type,text
+unit-000500,cardinality,at-most-one
