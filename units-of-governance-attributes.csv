@@ -8317,3 +8317,16 @@ unit-000493,permission,unit-000049
 unit-000493,name-evidence,unit-000069: Appropriateness: call is the established computing term for a request made to a service.
 unit-000493,dependency,unit-000144
 unit-000493,dependency,unit-000147
+unit-000494,unit-of-governance-type,definition
+unit-000494,value,The attribute on a service call's record naming the estate asset the call is made to.
+unit-000494,technical-statement,Key `call-asset`. Value: the `variable` of one `record` of the `estate-register` that is not `retired`.
+unit-000494,governed-by,unit-000001
+unit-000494,permission,unit-000049
+unit-000494,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000494,dependency,unit-000017
+unit-000494,dependency,unit-000002
+unit-000494,dependency,unit-000359
+unit-000494,dependency,unit-000045
+unit-000494,member-of,unit-000108
+unit-000494,value-type,text
+unit-000494,cardinality,at-most-one
