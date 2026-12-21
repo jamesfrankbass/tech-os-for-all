@@ -8964,3 +8964,19 @@ unit-000539,dependency,unit-000493
 unit-000539,dependency,unit-000495
 unit-000539,dependency,unit-000512
 unit-000539,scope,wherever-adopted
+unit-000524,unit-of-governance-type,governance-process
+unit-000524,value,Confirm each field a read call returns is declared and decided.
+unit-000524,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `field-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. It SHOULD run only after `confirm-tool-register` has confirmed each call. A field newly found at a source is a further run."
+unit-000524,governed-by,unit-000001
+unit-000524,permission,unit-000049
+unit-000524,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000524,dependency,unit-000511
+unit-000524,dependency,unit-000315
+unit-000524,dependency,unit-000369
+unit-000524,dependency,unit-000029
+unit-000524,dependency,unit-000423
+unit-000524,dependency,unit-000375
+unit-000524,dependency,unit-000376
+unit-000524,dependency,unit-000386
+unit-000524,output,unit-000523
+unit-000524,status,placeholder
