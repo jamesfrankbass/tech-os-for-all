@@ -8951,3 +8951,16 @@ unit-000531,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000531,runs,unit-000422
 unit-000531,part-of,unit-000386
 unit-000531,predecessor,unit-000530
+unit-000539,unit-of-governance-type,rule
+unit-000539,value,Each service call must use the secret that allows the least the call needs.
+unit-000539,technical-statement,"Where a service offers a secret that allows less than another, the `call-secret` of a `service-call` MUST name the one that allows the least the call needs. A call whose `call-kind` is read MUST name a secret that allows reading only, where the service offers one. The agent MUST suggest that secret in `call-checklist`."
+unit-000539,governed-by,unit-000001
+unit-000539,permission,unit-000049
+unit-000539,name-evidence,unit-000071: Names the rule by the constraint it states. Appropriateness: least privilege is the established security term for allowing no more than a task needs.
+unit-000539,rationale,"A secret that allows more than a call needs lets a fault, or an agent that was misled, change or delete what it was only meant to read (loss, leak)."
+unit-000539,rule-execution,unit-000386
+unit-000539,dependency,unit-000500
+unit-000539,dependency,unit-000493
+unit-000539,dependency,unit-000495
+unit-000539,dependency,unit-000512
+unit-000539,scope,wherever-adopted
