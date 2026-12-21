@@ -8683,3 +8683,15 @@ unit-000542,dependency,unit-000501
 unit-000542,member-of,unit-000108
 unit-000542,value-type,text
 unit-000542,cardinality,at-most-one
+unit-000543,unit-of-governance-type,definition
+unit-000543,value,The attribute on a service call's record in the call log stating how the latest use of the call ended.
+unit-000543,technical-statement,Key `use-result`. Value: passed where the service answered the latest use of the `service-call` without an error; failed otherwise.
+unit-000543,governed-by,unit-000001
+unit-000543,permission,unit-000049
+unit-000543,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000543,dependency,unit-000493
+unit-000543,member-of,unit-000108
+unit-000543,value-type,enum
+unit-000543,cardinality,at-most-one
+unit-000543,allowed-value,passed
+unit-000543,allowed-value,failed
