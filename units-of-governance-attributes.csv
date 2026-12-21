@@ -8743,3 +8743,21 @@ unit-000513,dependency,unit-000437
 unit-000513,dependency,unit-000443
 unit-000513,value-type,text
 unit-000513,cardinality,exactly-one
+unit-000518,unit-of-governance-type,process-step
+unit-000518,value,"Confirm each declared service call works. Make once each call your agent may make, and read the call log for the rest."
+unit-000518,technical-statement,"Reads the `tool-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the main branch. The step MUST make, with the secret `call-secret` names, each `service-call` that names in `permitted-caller` the agent running it and has no current passed use, and MUST write that use to the `call-log`. A call whose `call-kind` is write or delete MUST change only what its `proof-item` states. It MUST make no other call but one declared for that agent that makes or removes what a `proof-item` names. Its result MUST be as `call-proof-state` states."
+unit-000518,governed-by,unit-000001
+unit-000518,permission,unit-000049
+unit-000518,name-evidence,unit-000072: An imperative verb names the action.
+unit-000518,dependency,unit-000503
+unit-000518,dependency,unit-000545
+unit-000518,dependency,unit-000500
+unit-000518,dependency,unit-000493
+unit-000518,dependency,unit-000501
+unit-000518,dependency,unit-000495
+unit-000518,dependency,unit-000540
+unit-000518,needs,unit-000147
+unit-000518,produces,unit-000513
+unit-000518,prerequisite,unit-000170
+unit-000518,prerequisite,unit-000422
+unit-000518,status,placeholder
