@@ -9072,3 +9072,17 @@ unit-000538,runs,unit-000524
 unit-000538,part-of,unit-000318
 unit-000538,predecessor,unit-000402
 unit-000538,wait-reason,unit-000402: Fields listed before the calls are declared and proved come from calls the owner has not approved. The owner would then decide on fields from the wrong calls.
+unit-000547,unit-of-governance-type,rule
+unit-000547,value,Each service call that a scheduled task may make must hold standing approval.
+unit-000547,technical-statement,A `record` of the `tool-register` that names a `scheduled-task` in `permitted-caller` MUST NOT hold each-use in `use-approval`.
+unit-000547,governed-by,unit-000001
+unit-000547,permission,unit-000049
+unit-000547,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000547,rationale,"A scheduled task runs with no person present, so its owner can never give a yes for one use. A call left waiting for that yes never runs, and the work that needs it stops unseen (outage)."
+unit-000547,rule-execution,unit-000386
+unit-000547,dependency,unit-000002
+unit-000547,dependency,unit-000503
+unit-000547,dependency,unit-000437
+unit-000547,dependency,unit-000501
+unit-000547,dependency,unit-000502
+unit-000547,scope,wherever-adopted
