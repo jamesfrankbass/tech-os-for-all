@@ -9086,3 +9086,17 @@ unit-000547,dependency,unit-000437
 unit-000547,dependency,unit-000501
 unit-000547,dependency,unit-000502
 unit-000547,scope,wherever-adopted
+unit-000548,unit-of-governance-type,rule
+unit-000548,value,Each service call that deletes must be one that no scheduled task may make.
+unit-000548,technical-statement,A `record` of the `tool-register` whose `call-kind` is delete MUST NOT name a `scheduled-task` in `permitted-caller`.
+unit-000548,governed-by,unit-000001
+unit-000548,permission,unit-000049
+unit-000548,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000548,rationale,A scheduled task runs with no person present. A fault in one that deletes removes its owner's data at every run before anyone sees it (loss).
+unit-000548,rule-execution,unit-000386
+unit-000548,dependency,unit-000002
+unit-000548,dependency,unit-000503
+unit-000548,dependency,unit-000495
+unit-000548,dependency,unit-000437
+unit-000548,dependency,unit-000501
+unit-000548,scope,wherever-adopted
