@@ -8903,3 +8903,16 @@ unit-000525,dependency,unit-000501
 unit-000525,dependency,unit-000502
 unit-000525,dependency,unit-000047
 unit-000525,scope,wherever-adopted
+unit-000526,unit-of-governance-type,rule
+unit-000526,value,"Each service call must be declared as one kind only: read, write or delete."
+unit-000526,technical-statement,"A `record` of the `tool-register` MUST hold the one `call-kind` that key's definition gives its call. Where one method at one address can do two kinds by a difference of input, each MUST be declared as its own record, whose `call-input` names the input that fixes its kind."
+unit-000526,governed-by,unit-000001
+unit-000526,permission,unit-000049
+unit-000526,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000526,rationale,"A caller that may change or delete can destroy what it was only meant to read. Calls kept apart let an owner grant reading without writing (loss, leak)."
+unit-000526,rule-execution,unit-000386
+unit-000526,dependency,unit-000002
+unit-000526,dependency,unit-000503
+unit-000526,dependency,unit-000495
+unit-000526,dependency,unit-000498
+unit-000526,scope,wherever-adopted
