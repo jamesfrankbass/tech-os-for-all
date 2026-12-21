@@ -5958,6 +5958,7 @@ unit-000402,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000402,runs,unit-000386
 unit-000402,part-of,unit-000318
 unit-000402,predecessor,unit-000401
+unit-000402,wait-reason,"unit-000401: A call names its callers among the tasks the server step declares. Asked first, the owner would confirm calls for tasks not yet declared."
 unit-000403,unit-of-governance-type,call-activity
 unit-000403,value,Run `confirm-dataset-store`.
 unit-000403,technical-statement,Call activity in `confirm-tech-estate`.
