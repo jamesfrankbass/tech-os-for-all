@@ -9100,3 +9100,17 @@ unit-000548,dependency,unit-000495
 unit-000548,dependency,unit-000437
 unit-000548,dependency,unit-000501
 unit-000548,scope,wherever-adopted
+unit-000549,unit-of-governance-type,rule
+unit-000549,value,Each first use of a call that writes or deletes must change only what its owner approved for it.
+unit-000549,technical-statement,"The uses of a `service-call` whose `call-kind` is write or delete, up to the first that passes, MUST change only what its `proof-item` states. Where an `ai-agent` makes them, that MUST be an item made for the proof or, for a write call that can change nothing else, the call's own subject. Where only a `scheduled-task` may make them, it MAY be real data."
+unit-000549,governed-by,unit-000001
+unit-000549,permission,unit-000049
+unit-000549,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000549,rationale,"Until a call has worked once, no one knows that it does what its record says. A fault in it can change or remove data its owner did not mean to risk (loss)."
+unit-000549,rule-execution,unit-000386
+unit-000549,dependency,unit-000493
+unit-000549,dependency,unit-000495
+unit-000549,dependency,unit-000540
+unit-000549,dependency,unit-000050
+unit-000549,dependency,unit-000437
+unit-000549,scope,wherever-adopted
