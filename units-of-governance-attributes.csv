@@ -8870,3 +8870,12 @@ unit-000550,dependency,unit-000501
 unit-000550,dependency,unit-000545
 unit-000550,value-type,text
 unit-000550,cardinality,exactly-one
+unit-000522,unit-of-governance-type,definition
+unit-000522,value,A statement of whether the tool register holds each service call its owner gave and each call works.
+unit-000522,technical-statement,"The output of `confirm-tool-register`. The tool register is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run; `task-file-state` is CONFIRMED or FIXED; and `call-proof-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000522,governed-by,unit-000001
+unit-000522,permission,unit-000049
+unit-000522,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000522,contains,unit-000421
+unit-000522,contains,unit-000550
+unit-000522,contains,unit-000513
