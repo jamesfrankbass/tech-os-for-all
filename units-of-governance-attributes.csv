@@ -8833,3 +8833,17 @@ unit-000520,produces,unit-000420
 unit-000520,status,active
 unit-000520,performer,person
 unit-000520,manual-reason,Only the owner can say which data about people they will hold. This safeguard stops an agent deciding what an owner keeps.
+unit-000521,unit-of-governance-type,process-step
+unit-000521,value,"Confirm the field register holds every field the declared read calls return. Name each field that is new, gone or undecided."
+unit-000521,technical-statement,"Reads the `field-register` and the `tool-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the repository. It MUST make no call. Its result MUST be as `field-state` states."
+unit-000521,governed-by,unit-000001
+unit-000521,permission,unit-000049
+unit-000521,name-evidence,unit-000072: An imperative verb names the action.
+unit-000521,dependency,unit-000511
+unit-000521,dependency,unit-000503
+unit-000521,dependency,unit-000545
+unit-000521,needs,unit-000147
+unit-000521,produces,unit-000515
+unit-000521,prerequisite,unit-000170
+unit-000521,prerequisite,unit-000422
+unit-000521,status,placeholder
