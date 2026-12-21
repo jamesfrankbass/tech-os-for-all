@@ -8724,3 +8724,22 @@ unit-000545,dependency,unit-000542
 unit-000545,dependency,unit-000543
 unit-000545,dependency,unit-000544
 unit-000545,dependency,unit-000411
+unit-000513,unit-of-governance-type,parameter
+unit-000513,value,"A text naming whether each declared service call was made for real and passed, set by the step that proves them."
+unit-000513,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when every `record` of the `tool-register` not `retired` is complete and has in the `call-log` a current passed use, by `use-time` and `use-result`, whose `use-caller` its `permitted-caller` names. It MUST be WAITING where no other point stands and a service did not answer or refused for its limit, or only a `scheduled-task` may make a call and none has ended a run, by the `task-log`, since the call's record or that task's files changed. Otherwise it MUST be ACTION, naming each fault and what the owner does."
+unit-000513,governed-by,unit-000001
+unit-000513,permission,unit-000049
+unit-000513,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000513,dependency,unit-000190
+unit-000513,dependency,unit-000002
+unit-000513,dependency,unit-000503
+unit-000513,dependency,unit-000045
+unit-000513,dependency,unit-000545
+unit-000513,dependency,unit-000541
+unit-000513,dependency,unit-000543
+unit-000513,dependency,unit-000542
+unit-000513,dependency,unit-000501
+unit-000513,dependency,unit-000437
+unit-000513,dependency,unit-000443
+unit-000513,value-type,text
+unit-000513,cardinality,exactly-one
