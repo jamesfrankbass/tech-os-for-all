@@ -8784,3 +8784,20 @@ unit-000514,dependency,unit-000508
 unit-000514,dependency,unit-000510
 unit-000514,value-type,text
 unit-000514,cardinality,exactly-one
+unit-000515,unit-of-governance-type,parameter
+unit-000515,value,"A text naming whether the field register holds and decides every field the declared read calls return, set by the step that compares them."
+unit-000515,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when each read `service-call` has in the `call-log` a current passed use; each `seen-field` of those uses has a complete `record` in the `field-register` with the same `field-type`; and the documentation names every other record there that is not `retired`. It MUST be WAITING where no other point stands and only a `scheduled-task` may make such a call and none has ended a run since the call's record or that task's files changed. Otherwise it MUST be ACTION, naming each fault and what the owner does."
+unit-000515,governed-by,unit-000001
+unit-000515,permission,unit-000049
+unit-000515,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000515,dependency,unit-000190
+unit-000515,dependency,unit-000493
+unit-000515,dependency,unit-000545
+unit-000515,dependency,unit-000544
+unit-000515,dependency,unit-000002
+unit-000515,dependency,unit-000511
+unit-000515,dependency,unit-000507
+unit-000515,dependency,unit-000045
+unit-000515,dependency,unit-000437
+unit-000515,value-type,text
+unit-000515,cardinality,exactly-one
