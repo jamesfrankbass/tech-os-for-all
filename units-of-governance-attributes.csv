@@ -8330,3 +8330,15 @@ unit-000494,dependency,unit-000045
 unit-000494,member-of,unit-000108
 unit-000494,value-type,text
 unit-000494,cardinality,at-most-one
+unit-000495,unit-of-governance-type,definition
+unit-000495,value,The attribute on a service call's record naming the one thing the call does.
+unit-000495,technical-statement,"Key `call-kind`. Value: read: the call changes nothing at the service. write: it adds or changes something there. delete: it removes something there. A call that does more than one in a single request holds the last it does, in the order read, write, delete."
+unit-000495,governed-by,unit-000001
+unit-000495,permission,unit-000049
+unit-000495,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000495,member-of,unit-000108
+unit-000495,value-type,enum
+unit-000495,cardinality,at-most-one
+unit-000495,allowed-value,read
+unit-000495,allowed-value,write
+unit-000495,allowed-value,delete
