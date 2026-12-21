@@ -9034,3 +9034,12 @@ unit-000536,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000536,runs,unit-000422
 unit-000536,part-of,unit-000524
 unit-000536,predecessor,unit-000535
+unit-000537,unit-of-governance-type,call-activity
+unit-000537,value,Run `compare-reply-fields`.
+unit-000537,technical-statement,Call activity in `confirm-field-register`.
+unit-000537,governed-by,unit-000001
+unit-000537,permission,unit-000049
+unit-000537,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000537,runs,unit-000521
+unit-000537,part-of,unit-000524
+unit-000537,predecessor,unit-000536
