@@ -9062,3 +9062,13 @@ unit-000546,dependency,unit-000545
 unit-000546,dependency,unit-000503
 unit-000546,dependency,unit-000501
 unit-000546,scope,wherever-adopted
+unit-000538,unit-of-governance-type,call-activity
+unit-000538,value,Run `confirm-field-register`.
+unit-000538,technical-statement,Call activity in `confirm-tech-estate`.
+unit-000538,governed-by,unit-000001
+unit-000538,permission,unit-000049
+unit-000538,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000538,runs,unit-000524
+unit-000538,part-of,unit-000318
+unit-000538,predecessor,unit-000402
+unit-000538,wait-reason,unit-000402: Fields listed before the calls are declared and proved come from calls the owner has not approved. The owner would then decide on fields from the wrong calls.
