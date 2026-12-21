@@ -5967,7 +5967,7 @@ unit-000403,permission,unit-000049
 unit-000403,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000403,runs,unit-000387
 unit-000403,part-of,unit-000318
-unit-000403,predecessor,unit-000402
+unit-000403,predecessor,unit-000538
 unit-000404,unit-of-governance-type,call-activity
 unit-000404,value,Run `confirm-dataset`.
 unit-000404,technical-statement,Call activity in `confirm-tech-estate`.
