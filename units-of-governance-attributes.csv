@@ -8761,3 +8761,26 @@ unit-000518,produces,unit-000513
 unit-000518,prerequisite,unit-000170
 unit-000518,prerequisite,unit-000422
 unit-000518,status,placeholder
+unit-000514,unit-of-governance-type,parameter
+unit-000514,value,"A text naming each reply field a real reply showed, with the details found of it, set by the step that lists them."
+unit-000514,technical-statement,"One numbered line for each `record` the `field-register` holds that is not `retired`, and one for each other `reply-field` the `call-log` holds as a `seen-field` of a `service-call` whose `call-kind` is read, marked new. A line holds the field's `variable`, its `field-call`, `field-path`, `field-type` and `documented` as found, and `personal-data` as suggested. `mirrored` MUST be left without a value for a new field. A field the register holds that no `seen-field` names MUST be marked unseen, or gone where the documentation does not name it either."
+unit-000514,governed-by,unit-000001
+unit-000514,permission,unit-000049
+unit-000514,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000514,dependency,unit-000002
+unit-000514,dependency,unit-000511
+unit-000514,dependency,unit-000045
+unit-000514,dependency,unit-000504
+unit-000514,dependency,unit-000545
+unit-000514,dependency,unit-000544
+unit-000514,dependency,unit-000493
+unit-000514,dependency,unit-000495
+unit-000514,dependency,unit-000017
+unit-000514,dependency,unit-000505
+unit-000514,dependency,unit-000506
+unit-000514,dependency,unit-000507
+unit-000514,dependency,unit-000509
+unit-000514,dependency,unit-000508
+unit-000514,dependency,unit-000510
+unit-000514,value-type,text
+unit-000514,cardinality,exactly-one
