@@ -9144,3 +9144,12 @@ unit-000552,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000552,runs,unit-000551
 unit-000552,part-of,unit-000386
 unit-000552,predecessor,unit-000531
+unit-000532,unit-of-governance-type,call-activity
+unit-000532,value,Run `prove-service-call`.
+unit-000532,technical-statement,Call activity in `confirm-tool-register`.
+unit-000532,governed-by,unit-000001
+unit-000532,permission,unit-000049
+unit-000532,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000532,runs,unit-000518
+unit-000532,part-of,unit-000386
+unit-000532,predecessor,unit-000552
