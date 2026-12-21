@@ -8980,3 +8980,22 @@ unit-000524,dependency,unit-000376
 unit-000524,dependency,unit-000386
 unit-000524,output,unit-000523
 unit-000524,status,placeholder
+unit-000527,unit-of-governance-type,rule
+unit-000527,value,"Each field a read call returns must be declared from a real reply, not from documentation alone."
+unit-000527,technical-statement,"Each `reply-field` that the `call-log` holds as a `seen-field` of a `service-call` whose `call-kind` is read MUST have a `record` in the `field-register`, holding `mirrored` as the `owner` gave it. A record MUST NOT be written for a field that only the documentation names. `field-state` states whether this holds. The rule binds an `owner` once their `field-register` holds a `record`."
+unit-000527,governed-by,unit-000001
+unit-000527,permission,unit-000049
+unit-000527,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000527,rationale,"Documentation leaves fields out and lists fields that never arrive. A field no one listed is kept or dropped without its owner deciding, and may hold data about people (leak, loss)."
+unit-000527,rule-execution,unit-000524
+unit-000527,dependency,unit-000504
+unit-000527,dependency,unit-000545
+unit-000527,dependency,unit-000544
+unit-000527,dependency,unit-000493
+unit-000527,dependency,unit-000495
+unit-000527,dependency,unit-000002
+unit-000527,dependency,unit-000511
+unit-000527,dependency,unit-000510
+unit-000527,dependency,unit-000047
+unit-000527,dependency,unit-000515
+unit-000527,scope,wherever-adopted
