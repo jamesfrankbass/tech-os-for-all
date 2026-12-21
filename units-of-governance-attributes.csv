@@ -5822,13 +5822,14 @@ unit-000387,dependency,unit-000005
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset declares its source, its mirror and its read dataset."
-unit-000388,technical-statement,Placeholder. A source is where a `dataset` is first made. A mirror is the full copy of a source that its owner keeps. Its output and steps are added in a later review round.
+unit-000388,technical-statement,"Placeholder. A source is where a `dataset` is first made. A mirror is the copy of a source that its owner keeps: every item of the source and every value of each item, but for each `reply-field` the owner chose not to keep. Its output and steps are added in a later review round."
 unit-000388,governed-by,unit-000001
 unit-000388,permission,unit-000049
 unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000388,dependency,unit-000315
 unit-000388,dependency,unit-000005
 unit-000388,dependency,unit-000006
+unit-000388,dependency,unit-000504
 unit-000388,status,placeholder
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
