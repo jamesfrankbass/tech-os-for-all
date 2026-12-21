@@ -8884,3 +8884,22 @@ unit-000522,name-evidence,unit-000069: Transparency: names the output by what it
 unit-000522,contains,unit-000421
 unit-000522,contains,unit-000550
 unit-000522,contains,unit-000513
+unit-000525,unit-of-governance-type,rule
+unit-000525,value,Each call that an AI agent or a scheduled task makes to an outside service must be declared in the tool register.
+unit-000525,technical-statement,"An `ai-agent` or a `scheduled-task` MUST make a `service-call` only where a `record` of the `tool-register` on the `main-branch` declares it, is not `retired`, and names that caller in `permitted-caller`. Where its `use-approval` is each-use, the caller MUST have the yes of the `owner` for that use. The rule binds an `owner` once their `tool-register` holds a `record`."
+unit-000525,governed-by,unit-000001
+unit-000525,permission,unit-000049
+unit-000525,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000525,rationale,"A call that no one listed can read, change or delete its owner's data unseen, or run up a fee. An agent holding a broad secret can do more than it was meant to (leak, loss, cost)."
+unit-000525,rule-execution,unit-000386
+unit-000525,dependency,unit-000050
+unit-000525,dependency,unit-000437
+unit-000525,dependency,unit-000493
+unit-000525,dependency,unit-000002
+unit-000525,dependency,unit-000503
+unit-000525,dependency,unit-000148
+unit-000525,dependency,unit-000045
+unit-000525,dependency,unit-000501
+unit-000525,dependency,unit-000502
+unit-000525,dependency,unit-000047
+unit-000525,scope,wherever-adopted

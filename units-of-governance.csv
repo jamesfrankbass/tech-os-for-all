@@ -512,3 +512,4 @@ unit-000521,compare-reply-fields
 unit-000523,field-register-report
 unit-000550,task-file-state
 unit-000522,tool-register-report
+unit-000525,declare-every-call
