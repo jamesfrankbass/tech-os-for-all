@@ -8309,3 +8309,11 @@ unit-000492,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000492,runs,unit-000484
 unit-000492,part-of,unit-000383
 unit-000492,predecessor,unit-000491
+unit-000493,unit-of-governance-type,definition
+unit-000493,value,"One kind of request an AI agent or scheduled task makes to a service other than its repository host, unless it reads what is public."
+unit-000493,technical-statement,"One method at one address of one service other than the `repository-host`, with each input that fixes whether it reads, writes or deletes. Requests that differ in any of these are different service calls. No request to the `repository-host` is a service call: the `agent-connection` or the server's own key limits each one. Nor is a request that reads what a service publishes to everyone, where it holds no secret and none of the owner's data."
+unit-000493,governed-by,unit-000001
+unit-000493,permission,unit-000049
+unit-000493,name-evidence,unit-000069: Appropriateness: call is the established computing term for a request made to a service.
+unit-000493,dependency,unit-000144
+unit-000493,dependency,unit-000147
