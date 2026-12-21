@@ -8818,3 +8818,18 @@ unit-000519,needs,unit-000147
 unit-000519,produces,unit-000514
 unit-000519,prerequisite,unit-000170
 unit-000519,status,placeholder
+unit-000520,unit-of-governance-type,process-step
+unit-000520,value,"Say for each field listed whether you keep a copy of it. Confirm the rest with one word, or name each detail you want changed. Answer in one reply."
+unit-000520,technical-statement,"The agent MUST show `field-checklist` whole, and MUST say that the reply is the one approval rule `register-checks` requires for writing each field to the `field-register`. The owner's reply sets one `register-entry` for each `reply-field`. The agent MUST NOT take silence on a field as a yes or a no for `mirrored`."
+unit-000520,governed-by,unit-000001
+unit-000520,permission,unit-000049
+unit-000520,name-evidence,unit-000072: An imperative verb names the action.
+unit-000520,dependency,unit-000423
+unit-000520,dependency,unit-000511
+unit-000520,dependency,unit-000504
+unit-000520,dependency,unit-000510
+unit-000520,needs,unit-000514
+unit-000520,produces,unit-000420
+unit-000520,status,active
+unit-000520,performer,person
+unit-000520,manual-reason,Only the owner can say which data about people they will hold. This safeguard stops an agent deciding what an owner keeps.
