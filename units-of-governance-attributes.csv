@@ -8452,3 +8452,12 @@ unit-000507,allowed-value,yes-no
 unit-000507,allowed-value,time
 unit-000507,allowed-value,list
 unit-000507,allowed-value,object
+unit-000508,unit-of-governance-type,definition
+unit-000508,value,The attribute on a reply field's record stating whether the field can hold data about a person who can be identified.
+unit-000508,technical-statement,"Key `personal-data`. Value: yes where any real reply could hold a name, an address, a voice, words a person said, or anything else that tells who a person is. Where in doubt, yes."
+unit-000508,governed-by,unit-000001
+unit-000508,permission,unit-000049
+unit-000508,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000508,member-of,unit-000108
+unit-000508,value-type,yes-no
+unit-000508,cardinality,at-most-one
