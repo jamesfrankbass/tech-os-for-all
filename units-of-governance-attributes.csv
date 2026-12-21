@@ -8371,3 +8371,12 @@ unit-000498,name-evidence,unit-000069: Transparency: names the attribute by what
 unit-000498,member-of,unit-000108
 unit-000498,value-type,text
 unit-000498,cardinality,any
+unit-000499,unit-of-governance-type,definition
+unit-000499,value,The attribute on a service call's record stating the limits the service sets on the call.
+unit-000499,technical-statement,"Key `call-limit`. Value: four parts joined by semicolons, in this order: the most items in one reply; how further replies are fetched; the most calls in a stated time; the date of the oldest item reached. Each is as the documentation states it until a real call shows otherwise; the word unknown stands for a part not stated."
+unit-000499,governed-by,unit-000001
+unit-000499,permission,unit-000049
+unit-000499,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000499,member-of,unit-000108
+unit-000499,value-type,text
+unit-000499,cardinality,at-most-one
