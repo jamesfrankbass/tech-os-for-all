@@ -5802,14 +5802,19 @@ unit-000385,dependency,unit-000369
 unit-000385,output,unit-000450
 unit-000385,status,active
 unit-000386,unit-of-governance-type,governance-process
-unit-000386,value,Confirm each call an AI agent makes to another service is declared.
-unit-000386,technical-statement,Placeholder. A tool register is the `dataset` that declares each call an `ai-agent` may make to a service. Its output and steps are added in a later review round.
+unit-000386,value,Confirm each call to an outside service is declared and works.
+unit-000386,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `tool-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. Adding, changing or retiring a call is a further run."
 unit-000386,governed-by,unit-000001
 unit-000386,permission,unit-000049
 unit-000386,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000386,dependency,unit-000503
 unit-000386,dependency,unit-000315
-unit-000386,dependency,unit-000050
-unit-000386,dependency,unit-000005
+unit-000386,dependency,unit-000369
+unit-000386,dependency,unit-000029
+unit-000386,dependency,unit-000423
+unit-000386,dependency,unit-000375
+unit-000386,dependency,unit-000376
+unit-000386,output,unit-000522
 unit-000386,status,placeholder
 unit-000387,unit-of-governance-type,governance-process
 unit-000387,value,Confirm each dataset is kept in a declared store its owner controls.
