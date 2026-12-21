@@ -8426,3 +8426,13 @@ unit-000504,governed-by,unit-000001
 unit-000504,permission,unit-000049
 unit-000504,name-evidence,unit-000069: Appropriateness: field is the established computing term for one named value in a record.
 unit-000504,dependency,unit-000493
+unit-000506,unit-of-governance-type,definition
+unit-000506,value,The attribute on a reply field's record stating where in the reply the field sits.
+unit-000506,technical-statement,"Key `field-path`. Value: each name from the top of the reply down to the `reply-field`, joined by full stops, with [] after a name for each level of list it holds, such as items[].owner.email. A reply that is itself a list starts with []. A full stop or a square bracket within a name is written as a per cent sign and its two-digit code, such as %2E. A name that is itself data, such as a person's name, is written {key}."
+unit-000506,governed-by,unit-000001
+unit-000506,permission,unit-000049
+unit-000506,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000506,dependency,unit-000504
+unit-000506,member-of,unit-000108
+unit-000506,value-type,text
+unit-000506,cardinality,at-most-one
