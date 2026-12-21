@@ -8801,3 +8801,20 @@ unit-000515,dependency,unit-000045
 unit-000515,dependency,unit-000437
 unit-000515,value-type,text
 unit-000515,cardinality,exactly-one
+unit-000519,unit-of-governance-type,process-step
+unit-000519,value,List every field that each declared read call really returns. Mark each one the field register lacks as new.
+unit-000519,technical-statement,"Reads the `tool-register` and the `field-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the repository. It MUST make no call. It MUST take each `reply-field` from each `seen-field` that the `call-log` holds for a `service-call` whose `call-kind` is read, and MUST compare it with the documentation. `field-checklist` holds what its record states."
+unit-000519,governed-by,unit-000001
+unit-000519,permission,unit-000049
+unit-000519,name-evidence,unit-000072: An imperative verb names the action.
+unit-000519,dependency,unit-000503
+unit-000519,dependency,unit-000511
+unit-000519,dependency,unit-000545
+unit-000519,dependency,unit-000504
+unit-000519,dependency,unit-000544
+unit-000519,dependency,unit-000493
+unit-000519,dependency,unit-000495
+unit-000519,needs,unit-000147
+unit-000519,produces,unit-000514
+unit-000519,prerequisite,unit-000170
+unit-000519,status,placeholder
