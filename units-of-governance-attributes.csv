@@ -8352,3 +8352,13 @@ unit-000496,dependency,unit-000376
 unit-000496,member-of,unit-000108
 unit-000496,value-type,text
 unit-000496,cardinality,at-most-one
+unit-000497,unit-of-governance-type,definition
+unit-000497,value,The attribute on a service call's record stating what the call reads or changes.
+unit-000497,technical-statement,"Key `call-purpose`. Value: one sentence naming what the `service-call` reads, writes or deletes, and for which work."
+unit-000497,governed-by,unit-000001
+unit-000497,permission,unit-000049
+unit-000497,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000497,dependency,unit-000493
+unit-000497,member-of,unit-000108
+unit-000497,value-type,text
+unit-000497,cardinality,at-most-one
