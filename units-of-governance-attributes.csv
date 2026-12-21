@@ -8942,3 +8942,12 @@ unit-000530,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000530,runs,unit-000517
 unit-000530,part-of,unit-000386
 unit-000530,predecessor,unit-000529
+unit-000531,unit-of-governance-type,call-activity
+unit-000531,value,Run `record-register-entry`.
+unit-000531,technical-statement,Call activity in `confirm-tool-register`.
+unit-000531,governed-by,unit-000001
+unit-000531,permission,unit-000049
+unit-000531,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000531,runs,unit-000422
+unit-000531,part-of,unit-000386
+unit-000531,predecessor,unit-000530
