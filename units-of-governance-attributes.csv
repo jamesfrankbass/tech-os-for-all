@@ -8436,3 +8436,19 @@ unit-000506,dependency,unit-000504
 unit-000506,member-of,unit-000108
 unit-000506,value-type,text
 unit-000506,cardinality,at-most-one
+unit-000507,unit-of-governance-type,definition
+unit-000507,value,The attribute on a reply field's record naming the kind of value the field holds.
+unit-000507,technical-statement,"Key `field-type`. Value: the kind seen in real replies. time: a date or a moment. list: several values. object: a group of named values, each of which MUST be declared as its own `reply-field`."
+unit-000507,governed-by,unit-000001
+unit-000507,permission,unit-000049
+unit-000507,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000507,dependency,unit-000504
+unit-000507,member-of,unit-000108
+unit-000507,value-type,enum
+unit-000507,cardinality,at-most-one
+unit-000507,allowed-value,text
+unit-000507,allowed-value,number
+unit-000507,allowed-value,yes-no
+unit-000507,allowed-value,time
+unit-000507,allowed-value,list
+unit-000507,allowed-value,object
