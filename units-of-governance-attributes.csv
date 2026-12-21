@@ -8580,3 +8580,19 @@ unit-000517,produces,unit-000420
 unit-000517,status,active
 unit-000517,performer,person
 unit-000517,manual-reason,Only the owner can say which calls an agent may make with their accounts. This safeguard stops an agent granting itself access to a service.
+unit-000511,unit-of-governance-type,definition
+unit-000511,value,The dataset in which an owner declares every reply field of one tech estate.
+unit-000511,technical-statement,"The `register` with the prefix field. Each `record` describes one `reply-field`, which its `variable` names. A record declares its field only when it holds `field-call`, `field-path`, `field-type`, `personal-data`, `documented` and `mirrored`, and is then complete."
+unit-000511,governed-by,unit-000001
+unit-000511,permission,unit-000049
+unit-000511,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and field states what it lists."
+unit-000511,dependency,unit-000411
+unit-000511,dependency,unit-000002
+unit-000511,dependency,unit-000504
+unit-000511,dependency,unit-000017
+unit-000511,dependency,unit-000505
+unit-000511,dependency,unit-000506
+unit-000511,dependency,unit-000507
+unit-000511,dependency,unit-000508
+unit-000511,dependency,unit-000509
+unit-000511,dependency,unit-000510
