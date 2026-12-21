@@ -8547,3 +8547,19 @@ unit-000512,dependency,unit-000502
 unit-000512,dependency,unit-000437
 unit-000512,value-type,text
 unit-000512,cardinality,exactly-one
+unit-000516,unit-of-governance-type,process-step
+unit-000516,value,"List each service call the tool register holds, and each call you or a scheduled task makes or needs. Fill in every detail the documentation gives."
+unit-000516,technical-statement,"The agent MUST read the `tool-register` and the `task-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other `service-call` in its own connections and tools, in each `task-command` and each file it runs, and in what the owner said. It MUST read the published documentation of each service found, MUST name each new call by what it does, and MUST suggest each value it can work out, in the form `register-entry` allows. It MUST NOT write a secret, as rule `no-secret-in-register` requires. `call-checklist` holds what its record states."
+unit-000516,governed-by,unit-000001
+unit-000516,permission,unit-000049
+unit-000516,name-evidence,unit-000072: An imperative verb names the action.
+unit-000516,dependency,unit-000503
+unit-000516,dependency,unit-000442
+unit-000516,dependency,unit-000493
+unit-000516,dependency,unit-000441
+unit-000516,dependency,unit-000420
+unit-000516,dependency,unit-000376
+unit-000516,needs,unit-000147
+unit-000516,produces,unit-000512
+unit-000516,status,active
+unit-000516,performer,agent
