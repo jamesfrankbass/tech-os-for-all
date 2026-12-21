@@ -8916,3 +8916,11 @@ unit-000526,dependency,unit-000503
 unit-000526,dependency,unit-000495
 unit-000526,dependency,unit-000498
 unit-000526,scope,wherever-adopted
+unit-000528,unit-of-governance-type,call-activity
+unit-000528,value,Run `connect-agent-account`.
+unit-000528,technical-statement,Call activity in `confirm-tool-register`.
+unit-000528,governed-by,unit-000001
+unit-000528,permission,unit-000049
+unit-000528,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000528,runs,unit-000170
+unit-000528,part-of,unit-000386
