@@ -8695,3 +8695,15 @@ unit-000543,value-type,enum
 unit-000543,cardinality,at-most-one
 unit-000543,allowed-value,passed
 unit-000543,allowed-value,failed
+unit-000544,unit-of-governance-type,definition
+unit-000544,value,The attribute on a service call's record in the call log naming one field the latest reply held.
+unit-000544,technical-statement,"Key `seen-field`. Value: the `field-path` of one field of the reply to the latest use of the `service-call`, then a space and its `field-type`. One row for each field, taken from at least ten items of each list the reply held, or every item where there were fewer. It MUST hold no value from a reply."
+unit-000544,governed-by,unit-000001
+unit-000544,permission,unit-000049
+unit-000544,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000544,dependency,unit-000506
+unit-000544,dependency,unit-000493
+unit-000544,dependency,unit-000507
+unit-000544,member-of,unit-000108
+unit-000544,value-type,text
+unit-000544,cardinality,any
