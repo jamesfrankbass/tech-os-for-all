@@ -9016,3 +9016,12 @@ unit-000534,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000534,runs,unit-000519
 unit-000534,part-of,unit-000524
 unit-000534,predecessor,unit-000533
+unit-000535,unit-of-governance-type,call-activity
+unit-000535,value,Run `give-field-details`.
+unit-000535,technical-statement,Call activity in `confirm-field-register`.
+unit-000535,governed-by,unit-000001
+unit-000535,permission,unit-000049
+unit-000535,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000535,runs,unit-000520
+unit-000535,part-of,unit-000524
+unit-000535,predecessor,unit-000534
