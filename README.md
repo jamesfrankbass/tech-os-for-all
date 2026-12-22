@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register` and `confirm-server` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server` and `confirm-tool-register` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -50,6 +50,10 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 ## Run work on a server you control
 
 In a private repository that adopted this catalogue, ask your agent to "run `confirm-server`". Your agent gives you a text that builds a server, and guides you through your provider's screens. You create the machine, add the key it shows to your repository, and reply when both are done. The server then runs the scheduled tasks in your task register with nobody present and reports each result, which your agent checks.
+
+## Declare each call your work makes
+
+In a private repository that adopted this catalogue, ask your agent to "run `confirm-tool-register`". Your agent shows one checklist of each call your work makes to an outside service: who may make it, and whether each use needs your yes. You confirm it with one word, or name each detail to change, in one reply. Your reply also approves any change it shows to your scheduled tasks, and trying each call until it works, which may change real data. Your agent writes the register, makes each call it may make once to show it works, and reads the call log for the rest. A call that deletes always needs your yes for each use.
 
 ## Set up everything you rely on
 
