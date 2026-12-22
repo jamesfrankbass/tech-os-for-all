@@ -9191,3 +9191,19 @@ unit-000554,dependency,unit-000503
 unit-000554,dependency,unit-000495
 unit-000554,dependency,unit-000502
 unit-000554,scope,wherever-adopted
+unit-000555,unit-of-governance-type,rule
+unit-000555,value,"Each service call that writes or deletes must name scheduled tasks or AI agents as its callers, not both."
+unit-000555,technical-statement,A `record` of the `tool-register` whose `call-kind` is write or delete MUST NOT name both an `ai-agent` and a `scheduled-task` in `permitted-caller`.
+unit-000555,governed-by,unit-000001
+unit-000555,permission,unit-000049
+unit-000555,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000555,rationale,"Rule `limit-first-use` lets a scheduled task's first uses change real data, and an AI agent's only what is made for the proof. A call both may make could change real data before the agent's proof (loss)."
+unit-000555,rule-execution,unit-000386
+unit-000555,dependency,unit-000002
+unit-000555,dependency,unit-000503
+unit-000555,dependency,unit-000495
+unit-000555,dependency,unit-000050
+unit-000555,dependency,unit-000437
+unit-000555,dependency,unit-000501
+unit-000555,dependency,unit-000549
+unit-000555,scope,wherever-adopted
