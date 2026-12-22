@@ -8603,7 +8603,7 @@ unit-000505,value-type,text
 unit-000505,cardinality,at-most-one
 unit-000512,unit-of-governance-type,parameter
 unit-000512,value,"A text naming each service call found, with the details known of it, set by the step that drafts it."
-unit-000512,technical-statement,"One numbered line for each `record` the `tool-register` holds that is not `retired`, and one for each other `service-call` found, marked new. A line holds the call's `variable` and each key the `tool-register` names, with the value held or suggested, and says which item it names is not declared and which process declares it. For a new delete call it MUST suggest an `ai-agent` alone as `permitted-caller`, and each-use as `use-approval`. The text MUST name each `scheduled-task` whose files make a call it may not make or do not log each use, and the change that corrects them."
+unit-000512,technical-statement,"One numbered line for each `record` of the `tool-register` not `retired`, and one for each other `service-call` found, marked new. A line holds the call's `variable` and each key the `tool-register` names, with the value held or suggested, and each item not declared, with the process declaring it. For a delete call it MUST suggest only an `ai-agent` as `permitted-caller` and each-use as `use-approval`; for a write call, callers of one kind. It MUST name each `scheduled-task` whose `task-command` or files make a call it may not make or do not log each use, showing whole the change correcting them."
 unit-000512,governed-by,unit-000001
 unit-000512,permission,unit-000049
 unit-000512,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -8616,6 +8616,7 @@ unit-000512,dependency,unit-000050
 unit-000512,dependency,unit-000501
 unit-000512,dependency,unit-000502
 unit-000512,dependency,unit-000437
+unit-000512,dependency,unit-000441
 unit-000512,value-type,text
 unit-000512,cardinality,exactly-one
 unit-000516,unit-of-governance-type,process-step
