@@ -8463,7 +8463,7 @@ unit-000500,value-type,text
 unit-000500,cardinality,at-most-one
 unit-000501,unit-of-governance-type,definition
 unit-000501,value,The attribute on a service call's record naming one AI agent or scheduled task that may make the call.
-unit-000501,technical-statement,"Key `permitted-caller`. Value: the `variable` of one `record` that is not `retired`: one of the `task-register` or, where none there holds the name, one of the `estate-register` whose `asset-kind` is ai-agent."
+unit-000501,technical-statement,"Key `permitted-caller`. Value: the `variable` of one `record` that is not `retired`: one of the `task-register` or, where none there holds the name, one of the `estate-register` whose `asset-kind` is ai-agent. A call that a run of a `scheduled-task` makes, or that a program or `ai-agent` that run starts makes, is made by that task."
 unit-000501,governed-by,unit-000001
 unit-000501,permission,unit-000049
 unit-000501,name-evidence,unit-000069: Appropriateness: caller is the established computing term for whatever makes a call.
@@ -8473,6 +8473,8 @@ unit-000501,dependency,unit-000045
 unit-000501,dependency,unit-000442
 unit-000501,dependency,unit-000359
 unit-000501,dependency,unit-000349
+unit-000501,dependency,unit-000437
+unit-000501,dependency,unit-000050
 unit-000501,member-of,unit-000108
 unit-000501,value-type,text
 unit-000501,cardinality,any
