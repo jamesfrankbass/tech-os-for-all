@@ -8835,7 +8835,8 @@ unit-000519,dependency,unit-000495
 unit-000519,needs,unit-000147
 unit-000519,produces,unit-000514
 unit-000519,prerequisite,unit-000170
-unit-000519,status,placeholder
+unit-000519,status,active
+unit-000519,performer,agent
 unit-000520,unit-of-governance-type,process-step
 unit-000520,value,"Say for each field listed whether you keep a copy of it. Confirm the rest with one word, or name each detail you want changed. Answer in one reply."
 unit-000520,technical-statement,"The agent MUST show `field-checklist` whole, and MUST say that the reply is the one approval rule `register-checks` requires for writing each field to the `field-register`. The owner's reply sets one `register-entry` for each `reply-field`. The agent MUST NOT take silence on a field as a yes or a no for `mirrored`."
