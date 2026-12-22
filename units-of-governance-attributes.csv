@@ -9161,3 +9161,20 @@ unit-000532,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000532,runs,unit-000518
 unit-000532,part-of,unit-000386
 unit-000532,predecessor,unit-000552
+unit-000553,unit-of-governance-type,rule
+unit-000553,value,"Each change to what a scheduled task runs must have its owner's approval of that change, seen whole."
+unit-000553,technical-statement,"A change to a `task-command`, or to a file a `scheduled-task` runs, MUST have the `owner`'s approve decision on the whole change before it is merged or put in place; one merged into a repository MUST pass each `required-check`. Where step `correct-task-file` makes it, that decision is the owner's reply to `call-checklist`, whose text MUST show the change whole; the change MUST equal it, and each task it changes MUST then meet what `task-file-state` requires for CONFIRMED. Such a change then needs no review by an assessing agent, and the rules that rule `founding-merge-exemptions` names MUST NOT apply to it."
+unit-000553,governed-by,unit-000001
+unit-000553,permission,unit-000049
+unit-000553,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000553,rationale,"A scheduled task runs with no person present. A change to what it runs changes what happens to its owner's data at every run, before anyone sees it (loss, leak)."
+unit-000553,rule-execution,unit-000386
+unit-000553,dependency,unit-000441
+unit-000553,dependency,unit-000437
+unit-000553,dependency,unit-000047
+unit-000553,dependency,unit-000150
+unit-000553,dependency,unit-000551
+unit-000553,dependency,unit-000512
+unit-000553,dependency,unit-000550
+unit-000553,dependency,unit-000091
+unit-000553,scope,wherever-adopted
