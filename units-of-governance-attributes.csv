@@ -8558,8 +8558,8 @@ unit-000510,member-of,unit-000108
 unit-000510,value-type,yes-no
 unit-000510,cardinality,at-most-one
 unit-000540,unit-of-governance-type,definition
-unit-000540,value,The attribute on a service call's record naming what its uses may change until one has passed.
-unit-000540,technical-statement,"Key `proof-item`. Value: for a `service-call` whose `call-kind` is write or delete, three parts joined by semicolons: what its uses change, up to the first that passes; how that comes to exist; and what becomes of it afterwards. The word none stands for all three where, and only where, the `call-kind` is read."
+unit-000540,value,The attribute on a service call's record naming what its uses may change until one has passed since its record last changed.
+unit-000540,technical-statement,"Key `proof-item`. Value: for a `service-call` whose `call-kind` is write or delete, three parts joined by semicolons: what its uses change, up to the first that passes since the latest merge that changed its record; how that comes to exist; and what becomes of it afterwards. The word none stands for all three where, and only where, the `call-kind` is read."
 unit-000540,governed-by,unit-000001
 unit-000540,permission,unit-000049
 unit-000540,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
