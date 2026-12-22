@@ -6195,7 +6195,7 @@ unit-000420,value-type,text
 unit-000420,cardinality,any
 unit-000421,unit-of-governance-type,parameter
 unit-000421,value,"A text naming whether each register holds each item as its owner gave it, set by the step that records them."
-unit-000421,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when, for every `register-entry`, the `register` it names holds on the main branch one `record` with each value the entry gives, or a `retired` record where the entry retires it; each register named still holds every other record, and every value of each key an entry does not give for its record; and each passes the check rule `register-checks` names."
+unit-000421,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when, for every `register-entry`, the `register` it names holds on the main branch one `record` with each value the entry gives, or a `retired` record where the entry retires it; each register named still holds every other record, and every value of each key an entry does not give for its record; and each passes the check rule `register-checks` names. Where checks cannot be read, a `pull-request` the `repository-host` will not merge 30 minutes after it opened and its latest commit was made MUST be ACTION."
 unit-000421,governed-by,unit-000001
 unit-000421,permission,unit-000049
 unit-000421,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -6205,6 +6205,8 @@ unit-000421,dependency,unit-000420
 unit-000421,dependency,unit-000148
 unit-000421,dependency,unit-000002
 unit-000421,dependency,unit-000045
+unit-000421,dependency,unit-000056
+unit-000421,dependency,unit-000144
 unit-000421,value-type,text
 unit-000421,cardinality,at-most-one
 unit-000422,unit-of-governance-type,process-step
