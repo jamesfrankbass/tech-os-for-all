@@ -8865,7 +8865,8 @@ unit-000521,needs,unit-000147
 unit-000521,produces,unit-000515
 unit-000521,prerequisite,unit-000170
 unit-000521,prerequisite,unit-000422
-unit-000521,status,placeholder
+unit-000521,status,active
+unit-000521,performer,agent
 unit-000523,unit-of-governance-type,definition
 unit-000523,value,A statement of whether the field register holds each reply field found and its owner decided each one.
 unit-000523,technical-statement,"The output of `confirm-field-register`. The field register is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run; and `field-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
