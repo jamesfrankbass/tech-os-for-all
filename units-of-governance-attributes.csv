@@ -9119,8 +9119,8 @@ unit-000549,dependency,unit-000050
 unit-000549,dependency,unit-000437
 unit-000549,scope,wherever-adopted
 unit-000551,unit-of-governance-type,process-step
-unit-000551,value,Confirm each scheduled task makes only the calls declared for it and logs each use. Change the files of each that does not.
-unit-000551,technical-statement,"Covers each file run by a `task-command` of the `task-register` on the main branch of the repository whose working copy the agent runs in. For each `service-call` such a file makes, the `tool-register` MUST name its `scheduled-task` in `permitted-caller`, and the file MUST write each use to the `call-log`. The agent MUST change only what this needs and the owner's reply to `call-checklist` confirmed, by a pull request to that repository that changes no `register`. It MUST name to the owner each file at fault that is kept elsewhere. Its result MUST be as `task-file-state` states."
+unit-000551,value,Confirm each scheduled task makes only the calls declared for it and logs each use. Change the command or files of each that does not.
+unit-000551,technical-statement,"Covers each `task-command` of the `task-register` on the main branch of the repository whose working copy the agent runs in, and each file it runs. For each `service-call` such a command or file makes, the `tool-register` MUST name its `scheduled-task` in `permitted-caller`, and each use MUST be written to the `call-log`. The agent MUST change only what the owner's reply approved, as `call-checklist` shows it: a file by a pull request that changes no `register`, a `task-command` by that reply's `register-entry`. It MUST name to the owner each file at fault kept elsewhere. Its result MUST be as `task-file-state` states."
 unit-000551,governed-by,unit-000001
 unit-000551,permission,unit-000049
 unit-000551,name-evidence,unit-000072: An imperative verb names the action.
@@ -9132,6 +9132,7 @@ unit-000551,dependency,unit-000437
 unit-000551,dependency,unit-000501
 unit-000551,dependency,unit-000545
 unit-000551,dependency,unit-000411
+unit-000551,dependency,unit-000420
 unit-000551,needs,unit-000147
 unit-000551,needs,unit-000512
 unit-000551,produces,unit-000550
