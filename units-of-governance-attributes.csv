@@ -9178,3 +9178,16 @@ unit-000553,dependency,unit-000512
 unit-000553,dependency,unit-000550
 unit-000553,dependency,unit-000091
 unit-000553,scope,wherever-adopted
+unit-000554,unit-of-governance-type,rule
+unit-000554,value,Each use of a service call that deletes must have its owner's yes.
+unit-000554,technical-statement,A `record` of the `tool-register` whose `call-kind` is delete MUST hold each-use in `use-approval`.
+unit-000554,governed-by,unit-000001
+unit-000554,permission,unit-000049
+unit-000554,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000554,rationale,"An AI agent can run with no person present even outside a scheduled task. A call that deletes, made unseen, can remove its owner's data for good (loss)."
+unit-000554,rule-execution,unit-000386
+unit-000554,dependency,unit-000002
+unit-000554,dependency,unit-000503
+unit-000554,dependency,unit-000495
+unit-000554,dependency,unit-000502
+unit-000554,scope,wherever-adopted
