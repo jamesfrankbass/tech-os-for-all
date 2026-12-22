@@ -4418,7 +4418,38 @@ tidy() {
 }
 gone() { [ $removed = yes ] && echo "" The branch the update used is removed.""; }
 command -v git >/dev/null 2>&1 || stop ""install the version-control tool on the machine your agent runs on; it is needed to check the copied files.""
-passed() { ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
+locked() {
+  ask ""$repo/rules/branches/main"" --jq '[.[] | select(.type == ""required_status_checks"")] | ([.[].ruleset_id | tostring] | unique | join("" "")) + ""\n"" + ([.[].parameters.required_status_checks[] | select(.integration_id != null) | .context] | unique | join(""|""))' || return $?
+  nl='
+'
+  case ""$out"" in *""$nl""?*) ;; *) out=""""; return 0;; esac
+  ids=${out%%""$nl""*}; needed=${out#*""$nl""}
+  for id in $ids; do
+    ask ""$repo/rulesets/$id"" --jq 'if .enforcement == ""active"" and .current_user_can_bypass == ""never"" and (.bypass_actors | type) == ""array"" and (.bypass_actors | length) == 0 then ""never"" else ""bypass"" end' || return $?
+    [ ""$out"" = never ] || { out=bypass; return 0; }
+  done
+  out=$needed
+}
+settled() {
+  ask ""$repo/pulls/$request"" --jq '""\(.state) \(.head.sha) \(.mergeable_state) \(.created_at)""' || return $?
+  set -- $out ""$1""
+  [ ""$1"" = open ] || { out=closed; return 0; }
+  [ ""$2"" = ""$5"" ] || { out=running; return 0; }
+  case ""$3"" in clean|unstable|has_hooks) out=success; return 0;; dirty) out=conflict; return 0;; esac
+  state=$3; opened=$4; made=$4
+  ask ""$repo/commits/$5"" --jq .commit.committer.date && made=$out
+  age=$(python3 -I -c 'import datetime as d, sys; t = max(d.datetime.fromisoformat(x.replace(""Z"", ""+00:00"")) for x in sys.argv[1:]); print(int((d.datetime.now(d.timezone.utc) - t).total_seconds()))' ""$opened"" ""$made"" 2>/dev/null) || age=1801
+  if [ ""$age"" -gt 1800 ]; then out=""stuck $state""; else out=running; fi
+}
+passed() {
+  ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end' && return 0
+  rc=$?; [ $rc -eq 3 ] || return $rc
+  locked || return $?
+  case ""$out"" in bypass) return 0;; """") out=unread; return 0;; esac
+  case ""|$out|"" in *""|$INPUT_REQUIRED_CHECK_NAME|""*) ;; *) out=unread; return 0;; esac
+  [ ""$1"" = ""$parent"" ] && { out=success; return 0; }
+  settled ""$1""
+}
 sides=old; request=none
 if [ ""$held"" != ""$INPUT_CATALOGUE_COMMIT"" ]; then
   sides=""old new""
@@ -4431,6 +4462,8 @@ if [ ""$held"" != ""$INPUT_CATALOGUE_COMMIT"" ]; then
   passed ""$parent""
   need $? ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME""
   [ ""$out"" != ""none"" ] || stop ""give the exact name of the check; none named $INPUT_REQUIRED_CHECK_NAME ran on the main branch's latest commit.""
+  [ ""$out"" != ""bypass"" ] || stop ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME, or let no one bypass the rule of its main branch that requires checks; your agent cannot otherwise see that they pass.""
+  [ ""$out"" != ""unread"" ] || stop ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME, or have the rules of its main branch require check $INPUT_REQUIRED_CHECK_NAME; your agent can see neither.""
   ask -X GET ""$repo/pulls"" -f state=open -f head=""${INPUT_REPOSITORY_NAME%%/*}:catalogue-update"" --jq '.[0] | if . == null then ""none"" else ""\(.number) \(.title)"" end'
   need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
   request=${out%% *}
@@ -4566,7 +4599,11 @@ result=$(cd ""$work/git"" && env -i PATH=""$PATH"" python3 -I validate.py --base
 result=$(printf '%s\n' ""$result"" | tail -n 1)
 { [ $ok -eq 0 ] && case ""$result"" in PASSED*) true;; *) false;; esac; } || stop ""ask your agent to explain the validator's result, and the catalogue's owner to correct it if the fault is the catalogue's; with commit $INPUT_CATALOGUE_COMMIT taken, $INPUT_REPOSITORY_NAME does not pass ($result).""
 send() {
-  out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
+  for try in 1 2 3; do
+    out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
+    case ""$out"" in *""does not exist""*) [ $try -lt 3 ] && sleep 3 && continue;; esac
+    break
+  done
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
 entries=""""; via=interface
@@ -4648,7 +4685,12 @@ passed ""$head""
 need $? ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME""
 case ""$out"" in
   success) ;;
-  none|running) echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is running on pull request #$request of $INPUT_REPOSITORY_NAME, which holds the update. Your agent runs this step again when it ends.""; exit 3;;
+  none|running) echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is running on pull request #$request of $INPUT_REPOSITORY_NAME, which holds the update. Your agent runs this step again in a few minutes.""; exit 3;;
+  bypass) stop ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME, or let no one bypass the rule of its main branch that requires checks; your agent cannot otherwise see that they pass."";;
+  unread) stop ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME, or have the rules of its main branch require check $INPUT_REQUIRED_CHECK_NAME; your agent can see neither."";;
+  closed) stop ""reopen pull request #$request of $INPUT_REPOSITORY_NAME, or ask your agent to run this step again; it was closed before it merged."";;
+  conflict) stop ""ask your agent to run this step again; pull request #$request of $INPUT_REPOSITORY_NAME has a conflict with the main branch, and a new run rebuilds it on the latest commit there."";;
+  stuck*) stop ""ask your agent to read pull request #$request of $INPUT_REPOSITORY_NAME and explain what keeps it from merging; the repository host still will not merge it half an hour after it was opened (${out#stuck })."" ;;
   *) stop ""ask your agent to read the log of check $INPUT_REQUIRED_CHECK_NAME on pull request #$request and explain it; the check did not pass (result: $out)."";;
 esac
 ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
