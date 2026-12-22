@@ -8866,7 +8866,7 @@ unit-000523,contains,unit-000421
 unit-000523,contains,unit-000515
 unit-000550,unit-of-governance-type,parameter
 unit-000550,value,"A text naming whether each scheduled task makes only calls declared for it and logs each use, set by the step that corrects them."
-unit-000550,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED when each file a `scheduled-task` runs makes only a `service-call` whose `record` in the `tool-register` names that task in `permitted-caller`, and writes each use to the `call-log`; FIXED when this run made that so. It MUST be WAITING while a check runs on the change. Otherwise it MUST be ACTION, naming each task at fault and what the owner does."
+unit-000550,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED when each `task-command` of a `scheduled-task`, and each file it runs, makes only a `service-call` whose `record` in the `tool-register` names that task in `permitted-caller`, and writes each use to the `call-log`; FIXED when this run made that so. It MUST be WAITING while a check runs on the change. Otherwise it MUST be ACTION, naming each task at fault and what the owner does."
 unit-000550,governed-by,unit-000001
 unit-000550,permission,unit-000049
 unit-000550,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -8877,6 +8877,7 @@ unit-000550,dependency,unit-000002
 unit-000550,dependency,unit-000503
 unit-000550,dependency,unit-000501
 unit-000550,dependency,unit-000545
+unit-000550,dependency,unit-000441
 unit-000550,value-type,text
 unit-000550,cardinality,exactly-one
 unit-000522,unit-of-governance-type,definition
