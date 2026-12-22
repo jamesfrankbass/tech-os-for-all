@@ -6213,7 +6213,7 @@ unit-000421,value-type,text
 unit-000421,cardinality,at-most-one
 unit-000422,unit-of-governance-type,process-step
 unit-000422,value,Confirm each register holds each item as its owner gave it. Write each item that differs.
-unit-000422,technical-statement,"Covers the repository whose working copy it runs in. Before writing, it MUST show that rule `keep-register-private` allows that repository; that each `register-entry` is in its form and holds no likely secret under rule `no-secret-in-register`; and that the new tables pass the check rule `register-checks` names. The merge MUST change only the tables of each `register` an entry names, by a pull request closing an issue that records each `register-entry`, after each check that passed on the main branch's latest commit passes on it. Its result MUST be as `register-state` states. It has no cause to run without a `register-entry`."
+unit-000422,technical-statement,"Before writing, it MUST show: rule `keep-register-private` allows the repository whose working copy it runs in; each `register-entry` is in its form, with no likely secret (`no-secret-in-register`); and the new tables pass the check rule `register-checks` names. The merge MUST change only the tables of each `register` an entry names, by a pull request closing an issue recording each entry, after each check that passed on the main branch's latest commit, or each `required-check` where results cannot be read, passes on it. Its result MUST be as `register-state` states. It has no cause to run without a `register-entry`."
 unit-000422,governed-by,unit-000001
 unit-000422,permission,unit-000049
 unit-000422,name-evidence,unit-000072: An imperative verb names the action.
@@ -6221,6 +6221,7 @@ unit-000422,dependency,unit-000411
 unit-000422,dependency,unit-000148
 unit-000422,dependency,unit-000056
 unit-000422,dependency,unit-000054
+unit-000422,dependency,unit-000150
 unit-000422,needs,unit-000147
 unit-000422,needs,unit-000420
 unit-000422,produces,unit-000421
@@ -6314,6 +6315,8 @@ for where, name, values in given:
 def faults(name, now):
     mine = [text for text in now.get(""permitted-caller"", []) if text in tasks]
     if mine and now.get(""call-kind"") == [""delete""]: bad(""take the scheduled task %s out of the permitted-caller of the item %s of the tool register; only an AI agent may make a call that deletes."" % (mine[0], name))
+    if now.get(""call-kind"") == [""delete""] and now.get(""use-approval"") != [""each-use""]: bad(""give the use-approval of the item %s of the tool register as each-use; each use of a call that deletes needs the yes of its owner."" % name)
+    if mine and now.get(""call-kind"", [""""])[0] in (""write"", ""delete"") and [text for text in now.get(""permitted-caller"", []) if text not in tasks]: bad(""name either scheduled tasks or AI agents in the permitted-caller of the item %s of the tool register, not both; a call that writes or deletes has one kind of caller."" % name)
     if mine and now.get(""use-approval"") == [""each-use""]: bad(""give the use-approval of the item %s of the tool register as standing, or take the scheduled task %s out of its permitted-caller; a task has no person to ask at each use."" % (name, mine[0]))
 named_now = {(where, name) for where, name, values in given}
 for holder in (""tool-register"", ""field-register""):
@@ -6412,6 +6415,29 @@ pull() {
 sha=$(sha_of validate.py)
 [ -n ""$sha"" ] || stop ""run adopt-catalogue first; the main branch of $name holds no validator.""
 pull validate.py ""$sha"" validate.py
+locked() {
+  ask ""$repo/rules/branches/main"" --jq '[.[] | select(.type == ""required_status_checks"")] | ([.[].ruleset_id | tostring] | unique | join("" "")) + ""\n"" + ([.[].parameters.required_status_checks[] | select(.integration_id != null) | .context] | unique | join(""|""))' || return $?
+  nl='
+'
+  case ""$out"" in *""$nl""?*) ;; *) out=""""; return 0;; esac
+  ids=${out%%""$nl""*}; needed=${out#*""$nl""}
+  for id in $ids; do
+    ask ""$repo/rulesets/$id"" --jq 'if .enforcement == ""active"" and .current_user_can_bypass == ""never"" and (.bypass_actors | type) == ""array"" and (.bypass_actors | length) == 0 then ""never"" else ""bypass"" end' || return $?
+    [ ""$out"" = never ] || { out=bypass; return 0; }
+  done
+  out=$needed
+}
+settled() {
+  ask ""$repo/pulls/$request"" --jq '""\(.state) \(.head.sha) \(.mergeable_state) \(.created_at)""' || return $?
+  set -- $out ""$1""
+  [ ""$1"" = open ] || { out=closed; return 0; }
+  [ ""$2"" = ""$5"" ] || { out=running; return 0; }
+  case ""$3"" in clean|unstable|has_hooks) out=success; return 0;; dirty) out=conflict; return 0;; esac
+  state=$3; opened=$4; made=$4
+  ask ""$repo/commits/$5"" --jq .commit.committer.date && made=$out
+  age=$(python3 -I -c 'import datetime as d, sys; t = max(d.datetime.fromisoformat(x.replace(""Z"", ""+00:00"")) for x in sys.argv[1:]); print(int((d.datetime.now(d.timezone.utc) - t).total_seconds()))' ""$opened"" ""$made"" 2>/dev/null) || age=1801
+  if [ ""$age"" -gt 1800 ]; then out=""stuck $state""; else out=running; fi
+}
 passed=""""
 check() {
   result=$(cd ""$work/$1"" && env -i PATH=""$PATH"" python3 -I ../validate.py --dataset ""$3"" ""$2.csv"" ""$2-attributes.csv"" 2>&1); ok=$?
@@ -6467,8 +6493,15 @@ ask -X GET ""$repo/pulls"" -f state=open -f head=""${name%%/*}:register-entry"" 
 need $? ""allow your agent to read the pull requests of $name""
 request=${out%% *}
 [ ""$out"" = ""none"" ] || [ ""${out#* }"" = ""$title"" ] || stop ""close pull request #$request and its issue in $name, then tell your agent; they record a different change to the registers.""
-ask -X GET ""$repo/commits/$parent/check-runs"" -f per_page=100 --jq 'if ([.check_runs[] | select(.status != ""completed"")] | length) > 0 then ""running"" else ([.check_runs[] | select(.conclusion == ""success"") | .name] | unique | join(""|"")) end'
-need $? ""allow your agent to read the check results of $name""
+ask -X GET ""$repo/commits/$parent/check-runs"" -f per_page=100 --jq 'if ([.check_runs[] | select(.status != ""completed"")] | length) > 0 then ""running"" else ([.check_runs[] | select(.conclusion == ""success"") | .name] | unique | join(""|"")) end'; rc=$?
+reads=yes
+if [ $rc -eq 3 ]; then
+  reads=no
+  locked; rc=$?
+fi
+need $rc ""allow your agent to read the check results of $name, or the rules of its main branch""
+[ $reads = yes ] || [ ""$out"" != bypass ] || stop ""allow your agent to read the check results of $name, or let no one bypass the rule of its main branch that requires checks; your agent cannot otherwise see that they pass.""
+[ $reads = yes ] || [ -n ""$out"" ] || stop ""allow your agent to read the check results of $name, or have the rules of its main branch require its checks; your agent can see neither.""
 wanted=$out
 [ ""$wanted"" != ""running"" ] || { echo ""WAITING: a check is still running on the latest commit of the main branch of $name. Your agent runs this step again when it ends.""; exit 3; }
 [ -n ""$wanted"" ] || stop ""run confirm-repository-setup, then tell your agent; no check has passed on the latest commit of the main branch of $name.""
@@ -6476,7 +6509,11 @@ case ""$wanted"" in *[!A-Za-z0-9\ ._/\|-]*) stop ""ask your agent to explain the
 me=${name%%/*}
 g() { GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' GIT_AUTHOR_NAME=$me GIT_AUTHOR_EMAIL= GIT_COMMITTER_NAME=$me GIT_COMMITTER_EMAIL= git -C ""$work/git"" -c core.autocrlf=false -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' ""$@""; }
 send() {
-  out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
+  for try in 1 2 3; do
+    out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
+    case ""$out"" in *""does not exist""*) [ $try -lt 3 ] && sleep 3 && continue;; esac
+    break
+  done
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
 }
 entries=""""; via=interface
@@ -6550,11 +6587,18 @@ if [ ""$request"" = ""none"" ]; then
   need $? ""allow your agent to open pull requests in $name""
   request=$out
 fi
-ask -X GET ""$repo/commits/$head/check-runs"" -f per_page=100 --jq ""(\""$wanted\"" | split(\""|\"")) as \$w | [.check_runs[] | select(.name as \$n | \$w | index(\$n))] as \$r | if ([\$w[] | select(. as \$n | [\$r[].name] | index(\$n) | not)] | length) > 0 or ([\$r[] | select(.status != \""completed\"")] | length) > 0 then \""running\"" else ([\$r[] | select(.conclusion != \""success\"") | \""\(.name) \(.conclusion)\""][0] // \""success\"") end""
+if [ $reads = yes ]; then
+  ask -X GET ""$repo/commits/$head/check-runs"" -f per_page=100 --jq ""(\""$wanted\"" | split(\""|\"")) as \$w | [.check_runs[] | select(.name as \$n | \$w | index(\$n))] as \$r | if ([\$w[] | select(. as \$n | [\$r[].name] | index(\$n) | not)] | length) > 0 or ([\$r[] | select(.status != \""completed\"")] | length) > 0 then \""running\"" else ([\$r[] | select(.conclusion != \""success\"") | \""\(.name) \(.conclusion)\""][0] // \""success\"") end""
+else
+  settled ""$head""
+fi
 need $? ""allow your agent to read the check results of $name""
 case ""$out"" in
   success) ;;
-  running) echo ""WAITING: the checks are running on pull request #$request of $name, which holds the change to its registers. Your agent runs this step again when they end.""; exit 3;;
+  running) echo ""WAITING: the checks are running on pull request #$request of $name, which holds the change to its registers. Your agent runs this step again in a few minutes.""; exit 3;;
+  closed) stop ""reopen pull request #$request of $name, or ask your agent to run this step again; it was closed before it merged."";;
+  conflict) stop ""ask your agent to run this step again; pull request #$request of $name has a conflict with the main branch, and a new run rebuilds it on the latest commit there."";;
+  stuck*) stop ""ask your agent to read pull request #$request of $name and explain what keeps it from merging; the repository host still will not merge it half an hour after it was opened (${out#stuck })."" ;;
   *) stop ""ask your agent to read the log of the check on pull request #$request and explain it; it did not pass (result: $out)."";;
 esac
 ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
