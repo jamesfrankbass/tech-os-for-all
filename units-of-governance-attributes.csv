@@ -4067,6 +4067,7 @@ unit-000305,dependency,unit-000026
 unit-000305,dependency,unit-000019
 unit-000305,value-type,reference
 unit-000305,cardinality,exactly-one
+unit-000305,member-of,unit-000572
 unit-000310,unit-of-governance-type,definition
 unit-000310,value,A session in which the agent works until an outcome the person stated is reached.
 unit-000310,technical-statement,"Until the person has stated the outcome, the only work in the `session` is asking for it."
