@@ -10058,3 +10058,17 @@ unit-000633,produces,unit-000624
 unit-000633,member-of,unit-000620
 unit-000633,status,active
 unit-000633,performer,agent
+unit-000634,unit-of-governance-type,process-step
+unit-000634,value,"Have a fresh agent run every proof now, where one can be started. Have another review a large build."
+unit-000634,technical-statement,"An `ai-agent` that starts with a fresh context and did not make the build MUST run each proof in `build-specification`, and MUST read `build-change` for tests removed or skipped, limits loosened and errors hidden. For a large build a second such agent MUST review the change against the specification and for exposed secrets. Where the agent cannot start another, it MUST run the proofs itself. `build-verification` holds what its record states. Every important finding MUST be fixed, or answered with the reason it stands."
+unit-000634,governed-by,unit-000001
+unit-000634,permission,unit-000049
+unit-000634,name-evidence,unit-000072: An imperative verb names the action.
+unit-000634,dependency,unit-000050
+unit-000634,needs,unit-000622
+unit-000634,needs,unit-000624
+unit-000634,needs,unit-000621
+unit-000634,produces,unit-000625
+unit-000634,member-of,unit-000620
+unit-000634,status,active
+unit-000634,performer,agent
