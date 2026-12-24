@@ -9968,3 +9968,15 @@ unit-000605,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000605,member-of,unit-000604
 unit-000605,value-type,text
 unit-000605,cardinality,exactly-one
+unit-000611,unit-of-governance-type,process-step
+unit-000611,value,Find what already exists on the subject. Plan the branches of questions.
+unit-000611,technical-statement,"The agent MUST read the records of the `repository` it works in for what is already decided, built or promised on the subject, and state for each whether the result would overlap, replace, extend or leave it. `grill-plan` holds the problem as what is seen and its cause, marked as the agent's reading until agreed; those findings; and each branch with its count of questions. Where a record already does the job, the agent MUST say so and propose stopping."
+unit-000611,governed-by,unit-000001
+unit-000611,permission,unit-000049
+unit-000611,name-evidence,unit-000072: An imperative verb names the action.
+unit-000611,dependency,unit-000145
+unit-000611,needs,unit-000575
+unit-000611,produces,unit-000605
+unit-000611,member-of,unit-000604
+unit-000611,status,active
+unit-000611,performer,agent
