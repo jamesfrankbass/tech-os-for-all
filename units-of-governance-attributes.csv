@@ -9576,3 +9576,20 @@ unit-000584,dependency,unit-000205
 unit-000584,member-of,unit-000572
 unit-000584,scope,wherever-adopted
 unit-000584,session-hook,opening
+unit-000589,unit-of-governance-type,rule
+unit-000589,value,"Each response in a goal session or grill session must begin with one line naming the goal, the step reached and what it waits for."
+unit-000589,technical-statement,"Each `response` in a `goal-session` or `grill-session` MUST open with: the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process that carries out the work, each as its number among the call activities with cause to run in this run, in `predecessor` order, the count of those, and what the step does in plain words; then working, waiting on you with what for, or done. The line MAY wrap."
+unit-000589,governed-by,unit-000001
+unit-000589,permission,unit-000049
+unit-000589,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000589,rationale,"A person who cannot see where the work stands, or that it waits on them, either interrupts it or leaves it waiting unseen."
+unit-000589,rule-execution,unit-000313
+unit-000589,dependency,unit-000303
+unit-000589,dependency,unit-000310
+unit-000589,dependency,unit-000311
+unit-000589,dependency,unit-000576
+unit-000589,dependency,unit-000313
+unit-000589,dependency,unit-000040
+unit-000589,member-of,unit-000572
+unit-000589,scope,wherever-adopted
+unit-000589,session-hook,pre-response
