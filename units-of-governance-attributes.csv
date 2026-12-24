@@ -9527,3 +9527,16 @@ unit-000580,dependency,unit-000574
 unit-000580,member-of,unit-000572
 unit-000580,value-type,text
 unit-000580,cardinality,exactly-one
+unit-000581,unit-of-governance-type,definition
+unit-000581,value,A line of text that a person pastes into a new session so that it continues an earlier session's work.
+unit-000581,technical-statement,"The words 'Continue session:', then where `session-state` is kept, then the next action in one sentence; where there is no file, the state itself follows. A `session` opened by it is the same run: its `opening-message`, `session-type` and `session-goal` are those that `session-state` holds. Its first `response` MUST give the goal and next action it read."
+unit-000581,governed-by,unit-000001
+unit-000581,permission,unit-000049
+unit-000581,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000581,dependency,unit-000578
+unit-000581,dependency,unit-000302
+unit-000581,dependency,unit-000575
+unit-000581,dependency,unit-000305
+unit-000581,dependency,unit-000576
+unit-000581,dependency,unit-000303
+unit-000581,member-of,unit-000572
