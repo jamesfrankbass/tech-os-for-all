@@ -9312,3 +9312,19 @@ unit-000569,dependency,unit-000145
 unit-000569,member-of,unit-000108
 unit-000569,value-type,text
 unit-000569,cardinality,at-most-one
+unit-000570,unit-of-governance-type,definition
+unit-000570,value,The attribute on a dataset's register record naming one scheduled task that refreshes the dataset.
+unit-000570,technical-statement,"Key `refresh-task`. Value: the `variable` of one `record` of the `task-register`, not `retired`, for a `scheduled-task` that adds or updates records of the `read-dataset`. One row for each such task; none where the dataset has no such task."
+unit-000570,governed-by,unit-000001
+unit-000570,permission,unit-000049
+unit-000570,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, a task that refreshes."
+unit-000570,dependency,unit-000004
+unit-000570,dependency,unit-000006
+unit-000570,dependency,unit-000017
+unit-000570,dependency,unit-000002
+unit-000570,dependency,unit-000442
+unit-000570,dependency,unit-000045
+unit-000570,dependency,unit-000437
+unit-000570,member-of,unit-000108
+unit-000570,value-type,text
+unit-000570,cardinality,any
