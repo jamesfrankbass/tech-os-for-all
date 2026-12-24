@@ -9763,3 +9763,15 @@ unit-000604,governed-by,unit-000001
 unit-000604,permission,unit-000049
 unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000604,dependency,unit-000032
+unit-000608,unit-of-governance-type,parameter
+unit-000608,value,"A choice naming what the person decides on a grill draft, set by the person."
+unit-000608,technical-statement,"authorise: the result stands as written. change: the reply says what to change. Within the step that asks, the agent MUST correct the draft and ask again, until the answer is authorise or stop. stop: the grill ends and nothing is authorised."
+unit-000608,governed-by,unit-000001
+unit-000608,permission,unit-000049
+unit-000608,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000608,member-of,unit-000604
+unit-000608,value-type,enum
+unit-000608,cardinality,exactly-one
+unit-000608,allowed-value,authorise
+unit-000608,allowed-value,change
+unit-000608,allowed-value,stop
