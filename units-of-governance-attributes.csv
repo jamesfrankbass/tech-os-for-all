@@ -9441,3 +9441,13 @@ unit-000572,governed-by,unit-000001
 unit-000572,permission,unit-000049
 unit-000572,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000572,dependency,unit-000032
+unit-000574,unit-of-governance-type,definition
+unit-000574,value,The text an AI agent holds in a session and reads before it writes each response.
+unit-000574,technical-statement,Its context size is its length in tokens. A token here is the unit in which the model that the `ai-agent` runs on counts text. An agent that cannot read that size MUST treat it as unknown.
+unit-000574,governed-by,unit-000001
+unit-000574,permission,unit-000049
+unit-000574,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000574,dependency,unit-000302
+unit-000574,dependency,unit-000303
+unit-000574,dependency,unit-000050
+unit-000574,member-of,unit-000572
