@@ -9190,3 +9190,21 @@ unit-000558,dependency,unit-000420
 unit-000558,member-of,unit-000108
 unit-000558,value-type,text
 unit-000558,cardinality,at-most-one
+unit-000559,unit-of-governance-type,definition
+unit-000559,value,"The attribute on a dataset's register record naming where the dataset's data is first made: an estate asset, another dataset or the owner's own hand."
+unit-000559,technical-statement,"Key `dataset-source`. Value: the `variable` of the `record` of the `estate-register`, not `retired`, for the `estate-asset` that is the source of the `read-dataset`, as `confirm-dataset` defines a source; where no such record holds the name, the `variable` of another `record`, not `retired`, of the register that holds this key, where the dataset is made from that record's dataset; own where the `owner` enters the data."
+unit-000559,governed-by,unit-000001
+unit-000559,permission,unit-000049
+unit-000559,name-evidence,unit-000069: Appropriateness: source is the everyday word for where a thing first comes from.
+unit-000559,dependency,unit-000004
+unit-000559,dependency,unit-000006
+unit-000559,dependency,unit-000047
+unit-000559,dependency,unit-000388
+unit-000559,dependency,unit-000017
+unit-000559,dependency,unit-000002
+unit-000559,dependency,unit-000359
+unit-000559,dependency,unit-000045
+unit-000559,dependency,unit-000316
+unit-000559,member-of,unit-000108
+unit-000559,value-type,text
+unit-000559,cardinality,at-most-one
