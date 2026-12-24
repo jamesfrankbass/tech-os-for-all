@@ -10408,3 +10408,12 @@ unit-000652,dependency,unit-000561
 unit-000652,dependency,unit-000668
 unit-000652,value-type,text
 unit-000652,cardinality,exactly-one
+unit-000653,unit-of-governance-type,definition
+unit-000653,value,"A statement of whether a dataset is declared, built as its owner approved, and refreshes and shows with no person acting."
+unit-000653,technical-statement,"The output of `confirm-dataset`. The dataset is confirmed when `register-state` is CONFIRMED or FIXED, `dataset-build-state` is CONFIRMED or FIXED, and `dataset-proof-state` is CONFIRMED or FIXED. It does not cover the key definitions FOUNDATION.md section 6 requires for the keys of the `read-dataset`. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000653,governed-by,unit-000001
+unit-000653,permission,unit-000049
+unit-000653,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000653,contains,unit-000421
+unit-000653,contains,unit-000651
+unit-000653,contains,unit-000652
