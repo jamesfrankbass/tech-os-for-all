@@ -9451,3 +9451,12 @@ unit-000574,dependency,unit-000302
 unit-000574,dependency,unit-000303
 unit-000574,dependency,unit-000050
 unit-000574,member-of,unit-000572
+unit-000575,unit-of-governance-type,parameter
+unit-000575,value,"A text naming what the person asks for in the message that opens a run, set by the person."
+unit-000575,technical-statement,"The person's own words, kept exactly."
+unit-000575,governed-by,unit-000001
+unit-000575,permission,unit-000049
+unit-000575,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000575,member-of,unit-000572
+unit-000575,value-type,text
+unit-000575,cardinality,exactly-one
