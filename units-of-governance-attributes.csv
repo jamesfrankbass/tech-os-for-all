@@ -9593,3 +9593,19 @@ unit-000589,dependency,unit-000040
 unit-000589,member-of,unit-000572
 unit-000589,scope,wherever-adopted
 unit-000589,session-hook,pre-response
+unit-000585,unit-of-governance-type,rule
+unit-000585,value,Each goal session must state its goal before its first change and start work without waiting for a reply.
+unit-000585,technical-statement,"In a `goal-session` the agent MUST give the person `session-goal` before its first action that changes anything, and MUST go on working without waiting for a reply. Where the agent's program shows the person nothing until the work ends, the first `response` MUST state `session-goal` in full, directly after the line rule `show-session-position` requires. The person MAY correct the goal at any time; the work then follows the corrected goal."
+unit-000585,governed-by,unit-000001
+unit-000585,permission,unit-000049
+unit-000585,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000585,rationale,A person who has said what they want believes the work is under way. An agent that waits for a yes leaves them to find that nothing has started; one that shows no goal leaves them unable to correct it.
+unit-000585,rule-execution,unit-000313
+unit-000585,dependency,unit-000310
+unit-000585,dependency,unit-000576
+unit-000585,dependency,unit-000303
+unit-000585,dependency,unit-000589
+unit-000585,member-of,unit-000572
+unit-000585,scope,wherever-adopted
+unit-000585,session-hook,pre-action
+unit-000585,session-hook,pre-response
