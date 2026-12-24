@@ -10591,3 +10591,12 @@ unit-000663,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000663,runs,unit-000422
 unit-000663,part-of,unit-000388
 unit-000663,predecessor,unit-000662
+unit-000664,unit-of-governance-type,call-activity
+unit-000664,value,Run `build-dataset`.
+unit-000664,technical-statement,Call activity in `confirm-dataset`.
+unit-000664,governed-by,unit-000001
+unit-000664,permission,unit-000049
+unit-000664,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000664,runs,unit-000657
+unit-000664,part-of,unit-000388
+unit-000664,predecessor,unit-000663
