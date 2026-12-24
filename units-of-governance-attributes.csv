@@ -9917,3 +9917,18 @@ unit-000627,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000627,member-of,unit-000620
 unit-000627,value-type,text
 unit-000627,cardinality,exactly-one
+unit-000628,unit-of-governance-type,definition
+unit-000628,value,"A statement of what was built, how it was shown to work and what is left."
+unit-000628,technical-statement,"The output of `conduct-build-session`. The agent MUST give it in plain words: what the person can do now, how it works, what it does not do and how to check it. Rule `deliver-output-every-run` says how it is given when a value is missing."
+unit-000628,governed-by,unit-000001
+unit-000628,permission,unit-000049
+unit-000628,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000628,dependency,unit-000273
+unit-000628,contains,unit-000621
+unit-000628,contains,unit-000622
+unit-000628,contains,unit-000623
+unit-000628,contains,unit-000624
+unit-000628,contains,unit-000625
+unit-000628,contains,unit-000626
+unit-000628,contains,unit-000627
+unit-000628,member-of,unit-000620
