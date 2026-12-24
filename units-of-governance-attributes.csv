@@ -10173,3 +10173,12 @@ unit-000603,member-of,unit-000572
 unit-000603,runs,unit-000598
 unit-000603,part-of,unit-000313
 unit-000603,predecessor,unit-000602
+unit-000615,unit-of-governance-type,call-activity
+unit-000615,value,Run `send-opening-message`.
+unit-000615,technical-statement,Call activity in `conduct-grill-session`.
+unit-000615,governed-by,unit-000001
+unit-000615,permission,unit-000049
+unit-000615,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000615,member-of,unit-000604
+unit-000615,runs,unit-000594
+unit-000615,part-of,unit-000610
