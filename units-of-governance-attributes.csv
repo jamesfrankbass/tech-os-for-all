@@ -9484,3 +9484,15 @@ unit-000578,dependency,unit-000576
 unit-000578,member-of,unit-000572
 unit-000578,value-type,text
 unit-000578,cardinality,exactly-one
+unit-000573,unit-of-governance-type,definition
+unit-000573,value,A file that an AI agent's program loads at the start of every session.
+unit-000573,technical-statement,"It holds where the `catalogue` is read; that the agent carries out `conduct-session` and obeys each rule at the moment its `session-hook` names; each parameter value the owner set; and where the records of the `repository` the agent works in, and its `session-state`, are kept. An agent's program is the software that starts the agent and shows its responses."
+unit-000573,governed-by,unit-000001
+unit-000573,permission,unit-000049
+unit-000573,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000573,dependency,unit-000205
+unit-000573,dependency,unit-000313
+unit-000573,dependency,unit-000304
+unit-000573,dependency,unit-000145
+unit-000573,dependency,unit-000578
+unit-000573,member-of,unit-000572
