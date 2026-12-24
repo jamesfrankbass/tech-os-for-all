@@ -9418,3 +9418,19 @@ unit-000564,dependency,unit-000437
 unit-000564,dependency,unit-000387
 unit-000564,dependency,unit-000384
 unit-000564,scope,wherever-adopted
+unit-000565,unit-of-governance-type,rule
+unit-000565,value,"Each dataset's owner must state what one record of it describes, unprompted or when asked with the choices named, before the dataset is declared."
+unit-000565,technical-statement,"Before a `record` of the `dataset-register` first holds `dataset-unit`, or holds a changed one, the `ai-agent` MUST ask the `owner` what one record of the `read-dataset` describes, unless the owner has already stated that dataset unit for that dataset in any `session`. The question MUST name at least two dataset units the data allows, or say why only one is possible, and MAY share a message with others. The record MUST hold the dataset unit the owner stated. The agent MUST NOT take the dataset unit from how the dataset's source arranges its data."
+unit-000565,governed-by,unit-000001
+unit-000565,permission,unit-000049
+unit-000565,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000565,rationale,"A source often keeps one row for each detail where its owner thinks in whole things, such as a person. A dataset built on the source's rows has to be rebuilt, and what was gathered meanwhile is hard to carry over (loss, cost)."
+unit-000565,rule-execution,unit-000388
+unit-000565,dependency,unit-000002
+unit-000565,dependency,unit-000563
+unit-000565,dependency,unit-000557
+unit-000565,dependency,unit-000050
+unit-000565,dependency,unit-000047
+unit-000565,dependency,unit-000006
+unit-000565,dependency,unit-000302
+unit-000565,scope,wherever-adopted
