@@ -9165,3 +9165,15 @@ unit-000556,dependency,unit-000047
 unit-000556,member-of,unit-000108
 unit-000556,value-type,text
 unit-000556,cardinality,at-most-one
+unit-000557,unit-of-governance-type,definition
+unit-000557,value,The attribute on a dataset's register record stating what one record of the dataset describes.
+unit-000557,technical-statement,"Key `dataset-unit`. Value: a singular noun phrase naming the one thing that each `record` of the `read-dataset` describes, such as person or meeting; that thing is the dataset unit. Everything else the dataset holds is an `attribute` of it."
+unit-000557,governed-by,unit-000001
+unit-000557,permission,unit-000049
+unit-000557,name-evidence,unit-000069: Appropriateness: unit is the established statistical term for the one thing each record of a dataset observes.
+unit-000557,dependency,unit-000004
+unit-000557,dependency,unit-000006
+unit-000557,dependency,unit-000002
+unit-000557,member-of,unit-000108
+unit-000557,value-type,text
+unit-000557,cardinality,at-most-one
