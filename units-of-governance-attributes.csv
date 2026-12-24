@@ -10086,3 +10086,14 @@ unit-000635,produces,unit-000626
 unit-000635,member-of,unit-000620
 unit-000635,status,active
 unit-000635,performer,agent
+unit-000636,unit-of-governance-type,process-step
+unit-000636,value,Remove what the build left behind. Add a check for each fault a check could have caught.
+unit-000636,technical-statement,"It has cause to run whether or not the build landed. The agent MUST remove its own working copies and the files made only for the build, and correct each record the build made wrong. `build-leftover` holds what its record states. Each fault that a check could have caught MUST become a check, not a note."
+unit-000636,governed-by,unit-000001
+unit-000636,permission,unit-000049
+unit-000636,name-evidence,unit-000072: An imperative verb names the action.
+unit-000636,needs,unit-000625
+unit-000636,produces,unit-000627
+unit-000636,member-of,unit-000620
+unit-000636,status,active
+unit-000636,performer,agent
