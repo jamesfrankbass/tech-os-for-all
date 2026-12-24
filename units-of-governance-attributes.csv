@@ -10046,3 +10046,15 @@ unit-000631,produces,unit-000622
 unit-000631,member-of,unit-000620
 unit-000631,status,active
 unit-000631,performer,agent
+unit-000633,unit-of-governance-type,process-step
+unit-000633,value,"Build the thinnest working version first, then widen it. Write each test before the part it tests."
+unit-000633,technical-statement,"`build-change` holds what its record states. The agent MUST work apart from the copy that other work shares, build the thinnest working version first, write each test before its part, change only what `build-specification` needs, and let an error show. A test that would pass with its part broken MUST be rewritten. `specification-approval`, where its step had cause to run, MUST be yes."
+unit-000633,governed-by,unit-000001
+unit-000633,permission,unit-000049
+unit-000633,name-evidence,unit-000072: An imperative verb names the action.
+unit-000633,needs,unit-000622
+unit-000633,needs,unit-000623
+unit-000633,produces,unit-000624
+unit-000633,member-of,unit-000620
+unit-000633,status,active
+unit-000633,performer,agent
