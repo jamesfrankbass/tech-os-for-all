@@ -10417,3 +10417,14 @@ unit-000653,name-evidence,unit-000069: Transparency: names the output by what it
 unit-000653,contains,unit-000421
 unit-000653,contains,unit-000651
 unit-000653,contains,unit-000652
+unit-000654,unit-of-governance-type,process-step
+unit-000654,value,"Say what the dataset is and where its data is today. Say what you want from it, in your own words. Leave out anything you want your agent to suggest."
+unit-000654,technical-statement,"The agent MUST ask once, in one message, for `dataset-description`, naming each point that record lists, and MUST accept a reply that leaves points out. The owner's reply sets `dataset-description`. The agent MUST NOT ask for a point again; what the reply leaves out it suggests."
+unit-000654,governed-by,unit-000001
+unit-000654,permission,unit-000049
+unit-000654,name-evidence,unit-000072: An imperative verb names the action.
+unit-000654,dependency,unit-000047
+unit-000654,produces,unit-000649
+unit-000654,status,active
+unit-000654,performer,person
+unit-000654,manual-reason,Only the owner knows what the dataset is for and what it means to them.
