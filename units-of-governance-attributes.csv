@@ -9460,3 +9460,13 @@ unit-000575,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000575,member-of,unit-000572
 unit-000575,value-type,text
 unit-000575,cardinality,exactly-one
+unit-000576,unit-of-governance-type,parameter
+unit-000576,value,"A text naming the outcome a session works to and the checks that show it is reached, set by the step that states it."
+unit-000576,technical-statement,"One sentence restating the outcome the person stated, as the finished state, not the work: what exists, what it changes and how the person receives it. Then numbered checks, each one that a person who did not do the work could carry out. It MUST rest on `opening-message`, or on the later message in which the person changed it, and add no aim of the agent's own."
+unit-000576,governed-by,unit-000001
+unit-000576,permission,unit-000049
+unit-000576,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000576,dependency,unit-000575
+unit-000576,member-of,unit-000572
+unit-000576,value-type,text
+unit-000576,cardinality,exactly-one
