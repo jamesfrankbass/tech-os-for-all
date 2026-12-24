@@ -9300,3 +9300,15 @@ unit-000568,dependency,unit-000045
 unit-000568,member-of,unit-000108
 unit-000568,value-type,text
 unit-000568,cardinality,at-most-one
+unit-000569,unit-of-governance-type,definition
+unit-000569,value,The attribute on a dataset's register record stating where the program that writes the dataset is kept.
+unit-000569,technical-statement,"Key `program-path`. Value: the path, from the root of the `repository` that holds the register, of the one program that writes records to the `read-dataset`; none where no program in that repository writes it."
+unit-000569,governed-by,unit-000001
+unit-000569,permission,unit-000049
+unit-000569,name-evidence,"unit-000069: Appropriateness: path is the established computing term for where a file is found, and program the plain word for code that runs."
+unit-000569,dependency,unit-000004
+unit-000569,dependency,unit-000006
+unit-000569,dependency,unit-000145
+unit-000569,member-of,unit-000108
+unit-000569,value-type,text
+unit-000569,cardinality,at-most-one
