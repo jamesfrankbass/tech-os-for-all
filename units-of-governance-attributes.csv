@@ -10483,3 +10483,27 @@ unit-000657,prerequisite,unit-000170
 unit-000657,prerequisite,unit-000422
 unit-000657,status,active
 unit-000657,performer,agent
+unit-000658,unit-of-governance-type,process-step
+unit-000658,value,Count the dataset against its source. Confirm it refreshes with no person acting. Confirm each view answers and shows the active records.
+unit-000658,technical-statement,"Reads the dataset's `record` in the `dataset-register` on the main branch, its `source`, its `mirror`, the `read-dataset`, the `task-log` and each `view-address`. It MUST change nothing but a fault in what `build-dataset` made, and only to what `dataset-approval` states. The agent MUST count the items of the `source` against the `mirror`, where there is one, and the dataset units selected against the records, and MUST give the owner each figure and each `view-address`. Its result MUST be as `dataset-proof-state` states."
+unit-000658,governed-by,unit-000001
+unit-000658,permission,unit-000049
+unit-000658,name-evidence,unit-000072: An imperative verb names the action.
+unit-000658,dependency,unit-000002
+unit-000658,dependency,unit-000563
+unit-000658,dependency,unit-000148
+unit-000658,dependency,unit-000647
+unit-000658,dependency,unit-000648
+unit-000658,dependency,unit-000006
+unit-000658,dependency,unit-000443
+unit-000658,dependency,unit-000562
+unit-000658,dependency,unit-000657
+unit-000658,needs,unit-000147
+unit-000658,needs,unit-000668
+unit-000658,needs,unit-000651
+unit-000658,produces,unit-000652
+unit-000658,prerequisite,unit-000170
+unit-000658,prerequisite,unit-000422
+unit-000658,prerequisite,unit-000657
+unit-000658,status,active
+unit-000658,performer,agent
