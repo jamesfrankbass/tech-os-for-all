@@ -9829,3 +9829,12 @@ unit-000606,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000606,member-of,unit-000604
 unit-000606,value-type,text
 unit-000606,cardinality,exactly-one
+unit-000607,unit-of-governance-type,parameter
+unit-000607,value,"A text naming the wording drafted from a grill's decisions and each finding on it, set by the step that drafts it."
+unit-000607,technical-statement,"The findings MUST follow the wording, each marked fixed or open."
+unit-000607,governed-by,unit-000001
+unit-000607,permission,unit-000049
+unit-000607,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000607,member-of,unit-000604
+unit-000607,value-type,text
+unit-000607,cardinality,exactly-one
