@@ -10321,3 +10321,13 @@ unit-000647,dependency,unit-000006
 unit-000647,dependency,unit-000316
 unit-000647,dependency,unit-000493
 unit-000647,dependency,unit-000047
+unit-000648,unit-of-governance-type,definition
+unit-000648,value,The copy of a dataset's source that its owner keeps in a store they control.
+unit-000648,technical-statement,"A mirror holds every item its `source` gives for the period its owner chose to keep, and every value of each item, but for each `reply-field`, or other field, that the `owner` chose not to keep. It is kept apart from the tables of the `read-dataset` made from it. A dataset MAY have no mirror: its `read-dataset` is then made from its `source` directly."
+unit-000648,governed-by,unit-000001
+unit-000648,permission,unit-000049
+unit-000648,name-evidence,unit-000069: Appropriateness: mirror is the established computing term for a copy kept in step with its original.
+unit-000648,dependency,unit-000647
+unit-000648,dependency,unit-000504
+unit-000648,dependency,unit-000047
+unit-000648,dependency,unit-000006
