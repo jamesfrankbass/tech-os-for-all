@@ -9959,3 +9959,12 @@ unit-000629,dependency,unit-000625
 unit-000629,output,unit-000628
 unit-000629,member-of,unit-000620
 unit-000629,status,placeholder
+unit-000605,unit-of-governance-type,parameter
+unit-000605,value,"A text naming what already exists on the subject of a grill and its branches of questions, set by the step that prepares the grill."
+unit-000605,technical-statement,It MUST be shown to the person before the first question.
+unit-000605,governed-by,unit-000001
+unit-000605,permission,unit-000049
+unit-000605,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000605,member-of,unit-000604
+unit-000605,value-type,text
+unit-000605,cardinality,exactly-one
