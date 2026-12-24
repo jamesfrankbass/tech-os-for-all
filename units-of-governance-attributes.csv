@@ -9980,3 +9980,16 @@ unit-000611,produces,unit-000605
 unit-000611,member-of,unit-000604
 unit-000611,status,active
 unit-000611,performer,agent
+unit-000612,unit-of-governance-type,process-step
+unit-000612,value,Answer the questions put to you. Say enough when you want to stop.
+unit-000612,technical-statement,"Each `response` MUST ask together every question of `grill-plan` whose answer rests on no answer still open, and MUST hold back only those that do. Each has four parts: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before it asks again, and MUST change an earlier decision only by putting it back for agreement. On enough, drafting follows from the decisions agreed so far."
+unit-000612,governed-by,unit-000001
+unit-000612,permission,unit-000049
+unit-000612,name-evidence,unit-000072: An imperative verb names the action.
+unit-000612,dependency,unit-000303
+unit-000612,needs,unit-000605
+unit-000612,produces,unit-000606
+unit-000612,member-of,unit-000604
+unit-000612,status,active
+unit-000612,performer,person
+unit-000612,manual-reason,Only the person can agree the wording that will bind them. This safeguard stops a result holding text that nobody approved.
