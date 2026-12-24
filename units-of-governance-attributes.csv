@@ -9993,3 +9993,16 @@ unit-000612,member-of,unit-000604
 unit-000612,status,active
 unit-000612,performer,person
 unit-000612,manual-reason,Only the person can agree the wording that will bind them. This safeguard stops a result holding text that nobody approved.
+unit-000613,unit-of-governance-type,process-step
+unit-000613,value,"Write the result from the agreed wording only. Have two fresh agents read it, where they can be started."
+unit-000613,technical-statement,"`grill-draft` holds what its record states. One `ai-agent` that starts with a fresh context MUST look for contradictions inside the wording; another MUST compare it with `opening-message` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. It MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
+unit-000613,governed-by,unit-000001
+unit-000613,permission,unit-000049
+unit-000613,name-evidence,unit-000072: An imperative verb names the action.
+unit-000613,dependency,unit-000050
+unit-000613,needs,unit-000575
+unit-000613,needs,unit-000606
+unit-000613,produces,unit-000607
+unit-000613,member-of,unit-000604
+unit-000613,status,active
+unit-000613,performer,agent
