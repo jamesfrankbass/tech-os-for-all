@@ -9698,3 +9698,21 @@ unit-000592,dependency,unit-000574
 unit-000592,member-of,unit-000572
 unit-000592,scope,wherever-adopted
 unit-000592,session-hook,pre-response
+unit-000593,unit-of-governance-type,rule
+unit-000593,value,"Each offer to continue in a new session must come only above the context limit, after the context was shortened, or when the person asks."
+unit-000593,technical-statement,"The agent MUST NOT ask the person to clear the `session-context` or open a new `session` unless the context size is above `context-limit`, the agent's program reports that it shortened the context, or the person asks; and never between stating `session-goal` and working on it. It MUST first bring `session-state` up to date, then give the `continuation-line` apart from other text, directly before the line rule `report-context-size` requires. The person clears; the agent MUST NOT."
+unit-000593,governed-by,unit-000001
+unit-000593,permission,unit-000049
+unit-000593,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000593,rationale,"Clearing a session part-way makes the person stop, copy and paste for no gain, and the new session must read again what the old one knew."
+unit-000593,rule-execution,unit-000313
+unit-000593,dependency,unit-000574
+unit-000593,dependency,unit-000302
+unit-000593,dependency,unit-000580
+unit-000593,dependency,unit-000576
+unit-000593,dependency,unit-000578
+unit-000593,dependency,unit-000581
+unit-000593,dependency,unit-000592
+unit-000593,member-of,unit-000572
+unit-000593,scope,wherever-adopted
+unit-000593,session-hook,pre-response

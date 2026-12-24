@@ -571,3 +571,4 @@ unit-000588,ask-before-irreversible-action
 unit-000590,hold-session-goal
 unit-000591,keep-session-state
 unit-000592,report-context-size
+unit-000593,offer-continuation-at-limit
