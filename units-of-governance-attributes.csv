@@ -9550,3 +9550,16 @@ unit-000582,dependency,unit-000310
 unit-000582,dependency,unit-000305
 unit-000582,dependency,unit-000302
 unit-000582,member-of,unit-000572
+unit-000583,unit-of-governance-type,definition
+unit-000583,value,"A statement of what a session's work was for, what it reached and whether the person confirmed it."
+unit-000583,technical-statement,The output of `conduct-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000583,governed-by,unit-000001
+unit-000583,permission,unit-000049
+unit-000583,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000583,dependency,unit-000273
+unit-000583,contains,unit-000305
+unit-000583,contains,unit-000576
+unit-000583,contains,unit-000577
+unit-000583,contains,unit-000578
+unit-000583,contains,unit-000579
+unit-000583,member-of,unit-000572
