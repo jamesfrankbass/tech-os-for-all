@@ -9637,3 +9637,16 @@ unit-000587,dependency,unit-000578
 unit-000587,member-of,unit-000572
 unit-000587,scope,wherever-adopted
 unit-000587,session-hook,person-message
+unit-000588,unit-of-governance-type,rule
+unit-000588,value,"Each action that cannot be undone, spends money or reaches another person must have the person's yes before the agent takes it."
+unit-000588,technical-statement,"An action is irreversible here where it cannot be undone, spends money beyond the agent's own running cost, or is sent or shown to another person. In a `session` it MUST NOT be taken until the person has seen exactly what will be done and said yes. Asking for the outcome in `opening-message` is not that yes. A yes given beforehand to that kind of action stands in for it; the agent MUST then say what it did. The agent MUST prepare each such action and ask for all the yeses together. On a no it MUST NOT be taken."
+unit-000588,governed-by,unit-000001
+unit-000588,permission,unit-000049
+unit-000588,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000588,rationale,"An agent told to work without stopping would otherwise send, pay, publish or delete before the person could object, and that cannot be taken back."
+unit-000588,rule-execution,unit-000313
+unit-000588,dependency,unit-000302
+unit-000588,dependency,unit-000575
+unit-000588,member-of,unit-000572
+unit-000588,scope,wherever-adopted
+unit-000588,session-hook,pre-action
