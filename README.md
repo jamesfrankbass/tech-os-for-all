@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register` and `confirm-server` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session` and `conduct-session` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -54,6 +54,23 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 ## Set up everything you rely on
 
 In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent runs each step that is built, in order, and does not ask again for an answer you gave. Whenever it stops for you, and when it finishes, it shows every step of setting up what you rely on as one numbered list, each marked confirmed, waiting on you, waiting, not run or not built. The process is a placeholder until every step is built; the list shows how far it has come.
+
+## Run a session with your agent
+
+Give your agent one short instruction file that points here and restates none of these records. It holds where this catalogue is read, that the agent follows `conduct-session` and its rules, the values you set, and where your records and the session's written state are kept. The agent reads how to act from the records, so no rule in the file goes out of date.
+
+Process `conduct-session` then runs each piece of work you ask for in these steps. A question gets an answer and nothing more; it is not a run.
+
+1. You say what you want.
+2. Your agent settles what kind of session it is: a goal, a grill or a build.
+3. It states the goal in one sentence, with the checks that will show it is reached.
+4. Where the session is a grill or a build, that process runs here as a step of its own.
+5. It does everything else it can without you, and stops only for what you alone can give.
+6. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
+
+For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with one line: the kind of session, the goal, the step reached, and whether it waits on you. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It keeps a written state, tells you how full the session is, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
+
+Say "grill me" to have a plan or record tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`.
 
 ## Changing this repository
 

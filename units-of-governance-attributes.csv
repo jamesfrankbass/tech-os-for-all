@@ -4025,6 +4025,7 @@ unit-000302,governed-by,unit-000001
 unit-000302,permission,unit-000049
 unit-000302,name-evidence,unit-000069: Appropriateness: session is the everyday term for one sitting of work with an agent.
 unit-000302,dependency,unit-000050
+unit-000302,member-of,unit-000572
 unit-000303,unit-of-governance-type,definition
 unit-000303,value,A message an AI agent writes to a person.
 unit-000303,technical-statement,"Includes one sent outside a `session`, such as a comment on an `issue`."
@@ -4066,6 +4067,7 @@ unit-000305,dependency,unit-000026
 unit-000305,dependency,unit-000019
 unit-000305,value-type,reference
 unit-000305,cardinality,exactly-one
+unit-000305,member-of,unit-000572
 unit-000310,unit-of-governance-type,definition
 unit-000310,value,A session in which the agent works until an outcome the person stated is reached.
 unit-000310,technical-statement,"Until the person has stated the outcome, the only work in the `session` is asking for it."
@@ -4074,6 +4076,7 @@ unit-000310,permission,unit-000049
 unit-000310,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000310,dependency,unit-000302
 unit-000310,dependency,unit-000305
+unit-000310,member-of,unit-000572
 unit-000311,unit-of-governance-type,definition
 unit-000311,value,A session in which the agent questions the person to test a plan or record before it is decided.
 unit-000311,technical-statement,The plan or record is the one the person named.
@@ -4082,6 +4085,7 @@ unit-000311,permission,unit-000049
 unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000311,dependency,unit-000302
 unit-000311,dependency,unit-000305
+unit-000311,member-of,unit-000572
 unit-000312,unit-of-governance-type,definition
 unit-000312,value,"A session in which the agent answers the person's message, then stops until the person writes again."
 unit-000312,technical-statement,The `session` stays open between messages.
@@ -4090,18 +4094,25 @@ unit-000312,permission,unit-000049
 unit-000312,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000312,dependency,unit-000302
 unit-000312,dependency,unit-000305
+unit-000312,member-of,unit-000572
 unit-000313,unit-of-governance-type,governance-process
-unit-000313,value,Conduct each session.
-unit-000313,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
+unit-000313,value,"Conduct the work a person asks an AI agent for, across sessions."
+unit-000313,technical-statement,"A run goes from the message that opens it to the person's confirmation or their ending the work, across each `session` that a `continuation-line` joins. A `single-response-session` is no run: the rules apply in every session, and only the steps wait for a run. The run runs the grill or build process where `session-type` names it. Where no run is open, a message that asks for work, or names another type, opens a run as its `opening-message`. Applies each rule that names this record in `rule-execution`."
 unit-000313,governed-by,unit-000001
 unit-000313,permission,unit-000049
 unit-000313,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
 unit-000313,dependency,unit-000302
 unit-000313,member-of,unit-000115
-unit-000313,status,placeholder
+unit-000313,status,active
+unit-000313,dependency,unit-000581
+unit-000313,dependency,unit-000312
+unit-000313,dependency,unit-000305
+unit-000313,dependency,unit-000575
+unit-000313,output,unit-000583
+unit-000313,member-of,unit-000572
 unit-000306,unit-of-governance-type,rule
 unit-000306,value,"Each session must run as the session type the person named, or the agent proposed and the person did not reject."
-unit-000306,technical-statement,"Each `session` MUST run as the `session-type` last named by the person or proposed by the `ai-agent`, a proposal the person rejected not counting. Where there is none, the agent MUST propose one."
+unit-000306,technical-statement,"Each `session` MUST run as the `session-type` last named by the person or proposed by the `ai-agent`, a proposal the person rejected not counting. Where there is none, the agent MUST propose one; answering as a `single-response-session` without naming it counts as proposing it."
 unit-000306,governed-by,unit-000001
 unit-000306,permission,unit-000049
 unit-000306,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -4111,6 +4122,10 @@ unit-000306,dependency,unit-000050
 unit-000306,dependency,unit-000302
 unit-000306,dependency,unit-000305
 unit-000306,scope,wherever-adopted
+unit-000306,member-of,unit-000572
+unit-000306,session-hook,opening
+unit-000306,session-hook,person-message
+unit-000306,dependency,unit-000312
 unit-000307,unit-of-governance-type,rule
 unit-000307,value,Each term with a special meaning that a change adds must be defined by a record or the foundation and used only in that meaning.
 unit-000307,technical-statement,"A word or phrase that a change adds to a record, other than in its `script`, in a sense narrower than or different from its everyday one, MUST be the `variable` or a `preferred-term` of a record that is not `retired`, an `allowed-value` whose key definition or `parameter` states its meaning, or a term that FOUNDATION.md or such a record's `technical-statement` defines, and MUST carry that meaning. Plurals, and spaces for hyphens, still match."
@@ -9434,3 +9449,864 @@ unit-000565,dependency,unit-000047
 unit-000565,dependency,unit-000006
 unit-000565,dependency,unit-000302
 unit-000565,scope,wherever-adopted
+unit-000572,unit-of-governance-type,collection
+unit-000572,value,A collection of the records about a session between a person and an AI agent.
+unit-000572,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000572,governed-by,unit-000001
+unit-000572,permission,unit-000049
+unit-000572,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000572,dependency,unit-000032
+unit-000574,unit-of-governance-type,definition
+unit-000574,value,The text an AI agent holds in a session and reads before it writes each response.
+unit-000574,technical-statement,Its context size is its length in tokens. A token here is the unit in which the model that the `ai-agent` runs on counts text. An agent that cannot read that size MUST treat it as unknown.
+unit-000574,governed-by,unit-000001
+unit-000574,permission,unit-000049
+unit-000574,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000574,dependency,unit-000302
+unit-000574,dependency,unit-000303
+unit-000574,dependency,unit-000050
+unit-000574,member-of,unit-000572
+unit-000575,unit-of-governance-type,parameter
+unit-000575,value,"A text naming what the person asks for in the message that opens a run, set by the person."
+unit-000575,technical-statement,"The person's own words, kept exactly."
+unit-000575,governed-by,unit-000001
+unit-000575,permission,unit-000049
+unit-000575,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000575,member-of,unit-000572
+unit-000575,value-type,text
+unit-000575,cardinality,exactly-one
+unit-000576,unit-of-governance-type,parameter
+unit-000576,value,"A text naming the outcome a session works to and the checks that show it is reached, set by the step that states it."
+unit-000576,technical-statement,"One sentence restating the outcome the person stated, as the finished state, not the work: what exists, what it changes and how the person receives it. Then numbered checks, each one that a person who did not do the work could carry out. It MUST rest on `opening-message`, or on the later message in which the person changed it, and add no aim of the agent's own."
+unit-000576,governed-by,unit-000001
+unit-000576,permission,unit-000049
+unit-000576,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000576,dependency,unit-000575
+unit-000576,member-of,unit-000572
+unit-000576,value-type,text
+unit-000576,cardinality,exactly-one
+unit-000578,unit-of-governance-type,parameter
+unit-000578,value,"A text naming a session's goal, what is done, what is open and the next action, set by the step that pursues the goal."
+unit-000578,technical-statement,"Where the agent can write a file, it MUST be kept in one, outside the `session-context` and not in a public place; where it cannot, it MUST be given in full in the `response` that offers to continue. The step that produces it leaves it up to date. It holds `opening-message`, `session-type`, `session-goal`, each correction and decision the person made with its date, what is done, what waits and on whom, each approach rejected with its reason, each idea set aside, and one next action."
+unit-000578,governed-by,unit-000001
+unit-000578,permission,unit-000049
+unit-000578,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000578,dependency,unit-000574
+unit-000578,dependency,unit-000303
+unit-000578,dependency,unit-000575
+unit-000578,dependency,unit-000305
+unit-000578,dependency,unit-000576
+unit-000578,member-of,unit-000572
+unit-000578,value-type,text
+unit-000578,cardinality,exactly-one
+unit-000573,unit-of-governance-type,definition
+unit-000573,value,A file that an AI agent's program loads at the start of every session.
+unit-000573,technical-statement,"It holds where the `catalogue` is read; that the agent carries out `conduct-session` and obeys each rule at the moment its `session-hook` names; each parameter value the owner set; and where the records of the `repository` the agent works in, and its `session-state`, are kept. An agent's program is the software that starts the agent and shows its responses."
+unit-000573,governed-by,unit-000001
+unit-000573,permission,unit-000049
+unit-000573,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000573,dependency,unit-000205
+unit-000573,dependency,unit-000313
+unit-000573,dependency,unit-000304
+unit-000573,dependency,unit-000145
+unit-000573,dependency,unit-000578
+unit-000573,member-of,unit-000572
+unit-000577,unit-of-governance-type,parameter
+unit-000577,value,"A text naming what was done for each check of a session goal and what shows it is met, set by the step that pursues the goal."
+unit-000577,technical-statement,"One line for each check in `session-goal`: met, not met or not checked, then what the agent ran or read and what it showed. A check that was not run in this run, a continued `session` counting as the same run, MUST NOT be given as met."
+unit-000577,governed-by,unit-000001
+unit-000577,permission,unit-000049
+unit-000577,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000577,dependency,unit-000576
+unit-000577,dependency,unit-000302
+unit-000577,member-of,unit-000572
+unit-000577,value-type,text
+unit-000577,cardinality,exactly-one
+unit-000579,unit-of-governance-type,parameter
+unit-000579,value,"A yes or no naming whether the person finds the session goal reached, set by the person."
+unit-000579,technical-statement,"yes: the run closes. no: the reply says what is missing and `session-goal` stands. Within the step that asks, the agent MUST correct what is missing and ask again, until the answer is yes or the person ends the work. Where the person ends it, the value stays unset, the agent MUST NOT continue the work, and the run closes as not confirmed."
+unit-000579,governed-by,unit-000001
+unit-000579,permission,unit-000049
+unit-000579,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000579,dependency,unit-000576
+unit-000579,member-of,unit-000572
+unit-000579,value-type,yes-no
+unit-000579,cardinality,exactly-one
+unit-000580,unit-of-governance-type,parameter
+unit-000580,value,"A text naming the context size above which an agent may offer to continue in a new session, set by the owner."
+unit-000580,technical-statement,"A count of tokens, as `session-context` defines them, written in digits. Suggested value, which holds where none was set: 200000, or two thirds of the largest context the agent's model accepts where that is less."
+unit-000580,governed-by,unit-000001
+unit-000580,permission,unit-000049
+unit-000580,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000580,dependency,unit-000574
+unit-000580,member-of,unit-000572
+unit-000580,value-type,text
+unit-000580,cardinality,exactly-one
+unit-000581,unit-of-governance-type,definition
+unit-000581,value,A line of text that a person pastes into a new session so that it continues an earlier session's work.
+unit-000581,technical-statement,"The words 'Continue session:', then where `session-state` is kept, then the next action in one sentence; where there is no file, the state itself follows. A `session` opened by it is the same run: its `opening-message`, `session-type` and `session-goal` are those that `session-state` holds. Its first `response` MUST give the goal and next action it read."
+unit-000581,governed-by,unit-000001
+unit-000581,permission,unit-000049
+unit-000581,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000581,dependency,unit-000578
+unit-000581,dependency,unit-000302
+unit-000581,dependency,unit-000575
+unit-000581,dependency,unit-000305
+unit-000581,dependency,unit-000576
+unit-000581,dependency,unit-000303
+unit-000581,member-of,unit-000572
+unit-000582,unit-of-governance-type,definition
+unit-000582,value,A goal session whose outcome is something that keeps working after the session closes.
+unit-000582,technical-statement,"The thing is code, a script, a page or an automation, or a fix to one that already exists. A document or a list made once is not. Each rule that names `goal-session` MUST be read as naming `build-session` too."
+unit-000582,governed-by,unit-000001
+unit-000582,permission,unit-000049
+unit-000582,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000582,dependency,unit-000310
+unit-000582,dependency,unit-000305
+unit-000582,dependency,unit-000302
+unit-000582,member-of,unit-000572
+unit-000583,unit-of-governance-type,definition
+unit-000583,value,"A statement of what a session's work was for, what it reached and whether the person confirmed it."
+unit-000583,technical-statement,The output of `conduct-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000583,governed-by,unit-000001
+unit-000583,permission,unit-000049
+unit-000583,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000583,dependency,unit-000273
+unit-000583,contains,unit-000305
+unit-000583,contains,unit-000576
+unit-000583,contains,unit-000577
+unit-000583,contains,unit-000578
+unit-000583,contains,unit-000579
+unit-000583,member-of,unit-000572
+unit-000584,unit-of-governance-type,rule
+unit-000584,value,Each agent instruction file must point to the catalogue its repository adopted and restate none of its records.
+unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the `catalogue` is read. A rule, step or definition that a record of the `catalogue` states MUST NOT be written in it; the file MUST name where the record is read."
+unit-000584,governed-by,unit-000001
+unit-000584,permission,unit-000049
+unit-000584,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000584,rationale,"Instructions copied into a file drift from the records they came from, and a long file is read in full at every session whether it is needed or not."
+unit-000584,rule-execution,unit-000313
+unit-000584,dependency,unit-000573
+unit-000584,dependency,unit-000205
+unit-000584,member-of,unit-000572
+unit-000584,scope,wherever-adopted
+unit-000584,session-hook,opening
+unit-000589,unit-of-governance-type,rule
+unit-000589,value,"Each response in a goal session or grill session must begin with one line naming the goal, the step reached and what it waits for."
+unit-000589,technical-statement,"Each `response` in a `goal-session` or `grill-session` MUST open with: the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process that carries out the work, each as its number among the call activities with cause to run in this run, in `predecessor` order, the count of those, and what the step does in plain words; then working, waiting on you with what for, or done. The line MAY wrap."
+unit-000589,governed-by,unit-000001
+unit-000589,permission,unit-000049
+unit-000589,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000589,rationale,"A person who cannot see where the work stands, or that it waits on them, either interrupts it or leaves it waiting unseen."
+unit-000589,rule-execution,unit-000313
+unit-000589,dependency,unit-000303
+unit-000589,dependency,unit-000310
+unit-000589,dependency,unit-000311
+unit-000589,dependency,unit-000576
+unit-000589,dependency,unit-000313
+unit-000589,dependency,unit-000040
+unit-000589,member-of,unit-000572
+unit-000589,scope,wherever-adopted
+unit-000589,session-hook,pre-response
+unit-000585,unit-of-governance-type,rule
+unit-000585,value,Each goal session must state its goal before its first change and start work without waiting for a reply.
+unit-000585,technical-statement,"In a `goal-session` the agent MUST give the person `session-goal` before its first action that changes anything, and MUST go on working without waiting for a reply. Where the agent's program shows the person nothing until the work ends, the first `response` MUST state `session-goal` in full, directly after the line rule `show-session-position` requires. The person MAY correct the goal at any time; the work then follows the corrected goal."
+unit-000585,governed-by,unit-000001
+unit-000585,permission,unit-000049
+unit-000585,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000585,rationale,A person who has said what they want believes the work is under way. An agent that waits for a yes leaves them to find that nothing has started; one that shows no goal leaves them unable to correct it.
+unit-000585,rule-execution,unit-000313
+unit-000585,dependency,unit-000310
+unit-000585,dependency,unit-000576
+unit-000585,dependency,unit-000303
+unit-000585,dependency,unit-000589
+unit-000585,member-of,unit-000572
+unit-000585,scope,wherever-adopted
+unit-000585,session-hook,pre-action
+unit-000585,session-hook,pre-response
+unit-000586,unit-of-governance-type,rule
+unit-000586,value,Each stop for the person in a goal session must come only after the agent has done every action it can without them.
+unit-000586,technical-statement,"Before each `response` in a `goal-session` that asks the person for anything or gives the work as done, the agent MUST have done every action toward `session-goal` that needs no answer, approval or act from the person. What needs the person MUST be set aside while the rest goes on. Rule `ask-input-earliest` says what each stop asks for; a stop MUST NOT ask whether to continue."
+unit-000586,governed-by,unit-000001
+unit-000586,permission,unit-000049
+unit-000586,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000586,rationale,"Each stop that the agent could have worked past costs the person a wait and a reply, and turns one sitting into many."
+unit-000586,rule-execution,unit-000313
+unit-000586,dependency,unit-000303
+unit-000586,dependency,unit-000310
+unit-000586,dependency,unit-000576
+unit-000586,dependency,unit-000276
+unit-000586,member-of,unit-000572
+unit-000586,scope,wherever-adopted
+unit-000586,session-hook,pre-response
+unit-000587,unit-of-governance-type,rule
+unit-000587,value,Each message from the person saying stop or wait must be obeyed before any further action.
+unit-000587,technical-statement,"In any `session`, on a message from the person saying stop or wait, the agent MUST take no further action except writing `session-state`, MUST say what is done and what is not, and MUST go on only when the person says so. The run is paused, not closed."
+unit-000587,governed-by,unit-000001
+unit-000587,permission,unit-000049
+unit-000587,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000587,rationale,An agent told to work without stopping that does not stop when told carries on with work the person has just seen to be wrong.
+unit-000587,rule-execution,unit-000313
+unit-000587,dependency,unit-000302
+unit-000587,dependency,unit-000578
+unit-000587,member-of,unit-000572
+unit-000587,scope,wherever-adopted
+unit-000587,session-hook,person-message
+unit-000588,unit-of-governance-type,rule
+unit-000588,value,"Each action that cannot be undone, spends money or reaches another person must have the person's yes before the agent takes it."
+unit-000588,technical-statement,"An action is irreversible here where it cannot be undone, spends money beyond the agent's own running cost, or is sent or shown to another person. In a `session` it MUST NOT be taken until the person has seen exactly what will be done and said yes. Asking for the outcome in `opening-message` is not that yes. A yes given beforehand to that kind of action stands in for it; the agent MUST then say what it did. The agent MUST prepare each such action and ask for all the yeses together. On a no it MUST NOT be taken."
+unit-000588,governed-by,unit-000001
+unit-000588,permission,unit-000049
+unit-000588,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000588,rationale,"An agent told to work without stopping would otherwise send, pay, publish or delete before the person could object, and that cannot be taken back."
+unit-000588,rule-execution,unit-000313
+unit-000588,dependency,unit-000302
+unit-000588,dependency,unit-000575
+unit-000588,member-of,unit-000572
+unit-000588,scope,wherever-adopted
+unit-000588,session-hook,pre-action
+unit-000590,unit-of-governance-type,rule
+unit-000590,value,Each session goal must stay as stated until the person changes it or accepts a change the agent proposed.
+unit-000590,technical-statement,"`session-goal` MUST change only where the person changes it or accepts a change the agent proposed. Every action in a `goal-session` or `grill-session` MUST serve it or be one that another rule requires. Any other idea, fault or task MUST be written in `session-state` as set aside and named once to the person. Where a message from the person states a different outcome, that is the new `session-goal`, restated with its checks, and the agent MUST say so in one line. The agent MAY ask which holds only where it cannot tell."
+unit-000590,governed-by,unit-000001
+unit-000590,permission,unit-000049
+unit-000590,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000590,rationale,"Work that follows each new idea finishes many things, and not the one the person asked for."
+unit-000590,rule-execution,unit-000313
+unit-000590,dependency,unit-000576
+unit-000590,dependency,unit-000310
+unit-000590,dependency,unit-000311
+unit-000590,dependency,unit-000578
+unit-000590,member-of,unit-000572
+unit-000590,scope,wherever-adopted
+unit-000590,session-hook,person-message
+unit-000590,session-hook,pre-action
+unit-000591,unit-of-governance-type,rule
+unit-000591,value,Each goal session or grill session must keep a written state from which a new session could continue its work alone.
+unit-000591,technical-statement,"In a `goal-session` or `grill-session`, `session-state` MUST be written when work on `session-goal` starts, and brought up to date whenever a step ends, the person decides something, an approach is rejected or the next action changes. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000591,governed-by,unit-000001
+unit-000591,permission,unit-000049
+unit-000591,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000591,rationale,"What a session knows is lost when it ends or its context is cleared. Work that lives only there is done again, or done differently."
+unit-000591,rule-execution,unit-000313
+unit-000591,dependency,unit-000310
+unit-000591,dependency,unit-000311
+unit-000591,dependency,unit-000578
+unit-000591,dependency,unit-000576
+unit-000591,dependency,unit-000376
+unit-000591,member-of,unit-000572
+unit-000591,scope,wherever-adopted
+unit-000591,session-hook,pre-action
+unit-000591,session-hook,pre-response
+unit-000592,unit-of-governance-type,rule
+unit-000592,value,"Each response in a goal session or grill session must end with the context size, where the agent can read it."
+unit-000592,technical-statement,"The last line of each `response` in a `goal-session` or `grill-session` MUST give the context size that `session-context` defines, in thousands of tokens, unless it is unknown."
+unit-000592,governed-by,unit-000001
+unit-000592,permission,unit-000049
+unit-000592,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000592,rationale,"A person who cannot see how full a session is learns it only when the agent starts to forget, or the session stops."
+unit-000592,rule-execution,unit-000313
+unit-000592,dependency,unit-000303
+unit-000592,dependency,unit-000310
+unit-000592,dependency,unit-000311
+unit-000592,dependency,unit-000574
+unit-000592,member-of,unit-000572
+unit-000592,scope,wherever-adopted
+unit-000592,session-hook,pre-response
+unit-000593,unit-of-governance-type,rule
+unit-000593,value,"Each offer to continue in a new session must come only above the context limit, after the context was shortened, or when the person asks."
+unit-000593,technical-statement,"The agent MUST NOT ask the person to clear the `session-context` or open a new `session` unless the context size is above `context-limit`, the agent's program reports that it shortened the context, or the person asks; and never between stating `session-goal` and working on it. It MUST first bring `session-state` up to date, then give the `continuation-line` apart from other text, directly before the line rule `report-context-size` requires. The person clears; the agent MUST NOT."
+unit-000593,governed-by,unit-000001
+unit-000593,permission,unit-000049
+unit-000593,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000593,rationale,"Clearing a session part-way makes the person stop, copy and paste for no gain, and the new session must read again what the old one knew."
+unit-000593,rule-execution,unit-000313
+unit-000593,dependency,unit-000574
+unit-000593,dependency,unit-000302
+unit-000593,dependency,unit-000580
+unit-000593,dependency,unit-000576
+unit-000593,dependency,unit-000578
+unit-000593,dependency,unit-000581
+unit-000593,dependency,unit-000592
+unit-000593,member-of,unit-000572
+unit-000593,scope,wherever-adopted
+unit-000593,session-hook,pre-response
+unit-000594,unit-of-governance-type,process-step
+unit-000594,value,Say what you want done.
+unit-000594,technical-statement,"The message that opens the run is the answer, and the agent MUST NOT ask for it again."
+unit-000594,governed-by,unit-000001
+unit-000594,permission,unit-000049
+unit-000594,name-evidence,unit-000072: An imperative verb names the action.
+unit-000594,produces,unit-000575
+unit-000594,member-of,unit-000572
+unit-000594,status,active
+unit-000594,performer,person
+unit-000594,manual-reason,Only the person knows what they want from the session.
+unit-000595,unit-of-governance-type,process-step
+unit-000595,value,Settle what kind of session the opening message asks for.
+unit-000595,technical-statement,"`session-type` holds the type the person named or, where none, the one whose `value` fits `opening-message`: `goal-session`, `build-session`, `grill-session` or a later such record. Where two fit, the narrower holds. Where the message states no outcome, or two readings of it lead to different work, and nothing the agent can read settles which, the agent MUST ask one question with a suggested answer, and say first that it waits. Otherwise it MUST NOT wait for a yes."
+unit-000595,governed-by,unit-000001
+unit-000595,permission,unit-000049
+unit-000595,name-evidence,unit-000072: An imperative verb names the action.
+unit-000595,dependency,unit-000019
+unit-000595,dependency,unit-000310
+unit-000595,dependency,unit-000582
+unit-000595,dependency,unit-000311
+unit-000595,needs,unit-000575
+unit-000595,produces,unit-000305
+unit-000595,member-of,unit-000572
+unit-000595,status,active
+unit-000595,performer,agent
+unit-000596,unit-of-governance-type,process-step
+unit-000596,value,State the goal in one sentence. Add the checks that will show it is reached.
+unit-000596,technical-statement,Produces `session-goal` as its record states. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject.
+unit-000596,governed-by,unit-000001
+unit-000596,permission,unit-000049
+unit-000596,name-evidence,unit-000072: An imperative verb names the action.
+unit-000596,dependency,unit-000145
+unit-000596,dependency,unit-000578
+unit-000596,needs,unit-000575
+unit-000596,needs,unit-000305
+unit-000596,produces,unit-000576
+unit-000596,member-of,unit-000572
+unit-000596,status,active
+unit-000596,performer,agent
+unit-000604,unit-of-governance-type,collection
+unit-000604,value,A collection of the records about testing a plan or record by question.
+unit-000604,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000604,governed-by,unit-000001
+unit-000604,permission,unit-000049
+unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000604,dependency,unit-000032
+unit-000608,unit-of-governance-type,parameter
+unit-000608,value,"A choice naming what the person decides on a grill draft, set by the person."
+unit-000608,technical-statement,"authorise: the result stands as written. change: the reply says what to change. Within the step that asks, the agent MUST correct the draft and ask again, until the answer is authorise or stop. stop: the grill ends and nothing is authorised."
+unit-000608,governed-by,unit-000001
+unit-000608,permission,unit-000049
+unit-000608,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000608,member-of,unit-000604
+unit-000608,value-type,enum
+unit-000608,cardinality,exactly-one
+unit-000608,allowed-value,authorise
+unit-000608,allowed-value,change
+unit-000608,allowed-value,stop
+unit-000620,unit-of-governance-type,collection
+unit-000620,value,A collection of the records about building something that keeps working.
+unit-000620,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000620,governed-by,unit-000001
+unit-000620,permission,unit-000049
+unit-000620,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000620,dependency,unit-000032
+unit-000625,unit-of-governance-type,parameter
+unit-000625,value,"A text naming the result of each proof of a build and each finding on it, set by the step that verifies it."
+unit-000625,technical-statement,"One line for each proof: met or not met, then measured (run now and seen), inferred (follows from something run now, which is named) or unverified (not shown, and never met). Each finding MUST be marked important or minor, and fixed or open. A result that no fresh agent gave MUST be marked not independent."
+unit-000625,governed-by,unit-000001
+unit-000625,permission,unit-000049
+unit-000625,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000625,member-of,unit-000620
+unit-000625,value-type,text
+unit-000625,cardinality,exactly-one
+unit-000597,unit-of-governance-type,process-step
+unit-000597,value,Do everything you can toward the goal. Stop only for what the person alone can give.
+unit-000597,technical-statement,"Where `session-type` is `grill-session` or `build-session`, the process that the run ran for that type did the work: `goal-evidence` holds, for each check in `session-goal`, what that process's output shows, and the agent MUST do what is still due. Otherwise the agent MUST do the work itself and `goal-evidence` holds what its record states. `session-state` holds what its record states."
+unit-000597,governed-by,unit-000001
+unit-000597,permission,unit-000049
+unit-000597,name-evidence,unit-000072: An imperative verb names the action.
+unit-000597,dependency,unit-000311
+unit-000597,dependency,unit-000582
+unit-000597,needs,unit-000576
+unit-000597,needs,unit-000305
+unit-000597,needs,unit-000608
+unit-000597,needs,unit-000625
+unit-000597,produces,unit-000577
+unit-000597,produces,unit-000578
+unit-000597,member-of,unit-000572
+unit-000597,status,active
+unit-000597,performer,agent
+unit-000598,unit-of-governance-type,process-step
+unit-000598,value,Say whether the goal is reached. Say what is missing where it is not.
+unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check is met. Where a process that did the work ended with the person's approval of its output, nothing was done after it and that output meets every check, that approval is this answer; the agent MUST NOT ask. It MUST NOT ask where `goal-confirmation` stays unset as its record states. A check that waits on someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
+unit-000598,governed-by,unit-000001
+unit-000598,permission,unit-000049
+unit-000598,name-evidence,unit-000072: An imperative verb names the action.
+unit-000598,needs,unit-000577
+unit-000598,produces,unit-000579
+unit-000598,member-of,unit-000572
+unit-000598,status,active
+unit-000598,performer,person
+unit-000598,manual-reason,Only the person can say that what they wanted now exists. This safeguard stops an agent closing work that it alone judged finished.
+unit-000606,unit-of-governance-type,parameter
+unit-000606,value,"A text naming each decision of a grill in the words the person agreed, set by the person."
+unit-000606,technical-statement,"Numbered, in the order agreed. Words the agent added that the person has not agreed MUST be marked as proposed."
+unit-000606,governed-by,unit-000001
+unit-000606,permission,unit-000049
+unit-000606,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000606,member-of,unit-000604
+unit-000606,value-type,text
+unit-000606,cardinality,exactly-one
+unit-000607,unit-of-governance-type,parameter
+unit-000607,value,"A text naming the wording drafted from a grill's decisions and each finding on it, set by the step that drafts it."
+unit-000607,technical-statement,"The findings MUST follow the wording, each marked fixed or open."
+unit-000607,governed-by,unit-000001
+unit-000607,permission,unit-000049
+unit-000607,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000607,member-of,unit-000604
+unit-000607,value-type,text
+unit-000607,cardinality,exactly-one
+unit-000609,unit-of-governance-type,definition
+unit-000609,value,"A plan or record as agreed in a grill, with the decisions behind it and the person's authorisation."
+unit-000609,technical-statement,The output of `conduct-grill-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-000609,governed-by,unit-000001
+unit-000609,permission,unit-000049
+unit-000609,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000609,dependency,unit-000273
+unit-000609,contains,unit-000606
+unit-000609,contains,unit-000607
+unit-000609,contains,unit-000608
+unit-000609,member-of,unit-000604
+unit-000610,unit-of-governance-type,governance-process
+unit-000610,value,Question the person until the plan or record is agreed in writing.
+unit-000610,technical-statement,A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or record the person named; its result is that plan or record as agreed. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over is not a grill.
+unit-000610,governed-by,unit-000001
+unit-000610,permission,unit-000049
+unit-000610,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
+unit-000610,dependency,unit-000305
+unit-000610,dependency,unit-000311
+unit-000610,output,unit-000609
+unit-000610,member-of,unit-000604
+unit-000610,status,active
+unit-000621,unit-of-governance-type,parameter
+unit-000621,value,"A choice naming how large a build is, set by the step that classifies it."
+unit-000621,technical-statement,"large: touches other people's work, holds an action that cannot be undone, or needs more than one sitting or place. small: any other build. Where the person states a size, `build-size` MUST hold it."
+unit-000621,governed-by,unit-000001
+unit-000621,permission,unit-000049
+unit-000621,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000621,member-of,unit-000620
+unit-000621,value-type,enum
+unit-000621,cardinality,exactly-one
+unit-000621,allowed-value,small
+unit-000621,allowed-value,large
+unit-000622,unit-of-governance-type,parameter
+unit-000622,value,"A text naming what a build will make and the proof of each check, set by the step that specifies it."
+unit-000622,technical-statement,"It MUST be written before anything is built. It holds each check the build must meet, taken from `opening-message` and each later message in which the person changed the outcome, each with a proof that anyone could run, and adds no check of its own."
+unit-000622,governed-by,unit-000001
+unit-000622,permission,unit-000049
+unit-000622,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000622,dependency,unit-000575
+unit-000622,member-of,unit-000620
+unit-000622,value-type,text
+unit-000622,cardinality,exactly-one
+unit-000623,unit-of-governance-type,parameter
+unit-000623,value,"A yes or no naming whether the person approves a build specification, set by the person."
+unit-000623,technical-statement,"yes: the build starts, and the actions the specification names that need the person's yes, and only those, have it. no: the reply says what to change. Within the step that asks, the agent MUST correct the specification and ask again, until the answer is yes or the person ends the build."
+unit-000623,governed-by,unit-000001
+unit-000623,permission,unit-000049
+unit-000623,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000623,member-of,unit-000620
+unit-000623,value-type,yes-no
+unit-000623,cardinality,exactly-one
+unit-000624,unit-of-governance-type,parameter
+unit-000624,value,"A text naming every file, record and setting a build made or changed, set by the step that makes it."
+unit-000624,technical-statement,"One line each, with where it is kept."
+unit-000624,governed-by,unit-000001
+unit-000624,permission,unit-000049
+unit-000624,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000624,member-of,unit-000620
+unit-000624,value-type,text
+unit-000624,cardinality,exactly-one
+unit-000626,unit-of-governance-type,parameter
+unit-000626,value,"A text naming where a build now runs and what shows that it does, set by the step that lands it."
+unit-000626,technical-statement,"It MUST hold what the agent read after landing, not what a tool reported."
+unit-000626,governed-by,unit-000001
+unit-000626,permission,unit-000049
+unit-000626,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000626,member-of,unit-000620
+unit-000626,value-type,text
+unit-000626,cardinality,exactly-one
+unit-000627,unit-of-governance-type,parameter
+unit-000627,value,"A text naming what a build left undone and each check it added, set by the step that tidies it."
+unit-000627,technical-statement,Each thing left undone is one task in plain words.
+unit-000627,governed-by,unit-000001
+unit-000627,permission,unit-000049
+unit-000627,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000627,member-of,unit-000620
+unit-000627,value-type,text
+unit-000627,cardinality,exactly-one
+unit-000628,unit-of-governance-type,definition
+unit-000628,value,"A statement of what was built, how it was shown to work and what is left."
+unit-000628,technical-statement,"The output of `conduct-build-session`. The agent MUST give it in plain words: what the person can do now, how it works, what it does not do and how to check it. Rule `deliver-output-every-run` says how it is given when a value is missing."
+unit-000628,governed-by,unit-000001
+unit-000628,permission,unit-000049
+unit-000628,name-evidence,unit-000069: Transparency: names the concept by what it is.
+unit-000628,dependency,unit-000273
+unit-000628,contains,unit-000621
+unit-000628,contains,unit-000622
+unit-000628,contains,unit-000623
+unit-000628,contains,unit-000624
+unit-000628,contains,unit-000625
+unit-000628,contains,unit-000626
+unit-000628,contains,unit-000627
+unit-000628,member-of,unit-000620
+unit-000632,unit-of-governance-type,process-step
+unit-000632,value,"Approve the specification, or say what to change."
+unit-000632,technical-statement,"The agent MUST ask once each time it shows the specification, with yes as the suggested answer. It has cause to run where `build-size` is large, or where the specification names an action that needs the person's yes before it is taken. Otherwise the build MUST start when the specification is written."
+unit-000632,governed-by,unit-000001
+unit-000632,permission,unit-000049
+unit-000632,name-evidence,unit-000072: An imperative verb names the action.
+unit-000632,needs,unit-000622
+unit-000632,needs,unit-000621
+unit-000632,produces,unit-000623
+unit-000632,member-of,unit-000620
+unit-000632,status,active
+unit-000632,performer,person
+unit-000632,manual-reason,"Only the person can accept what a large build will change and cost. This safeguard stops an agent building at length, or beyond undoing, what was not wanted."
+unit-000629,unit-of-governance-type,governance-process
+unit-000629,value,"Build something that keeps working, through fixed steps."
+unit-000629,technical-statement,A build is one run of this process; what it makes is the thing `build-session` names. It has cause to run only where `session-type` is `build-session`. Every run passes every step an agent performs that has cause to run; `build-size` changes how deep each goes and whether `approve-build-specification` runs. A build MUST NOT be given as finished on the agent's own word; `build-verification` decides.
+unit-000629,governed-by,unit-000001
+unit-000629,permission,unit-000049
+unit-000629,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying a piece of work through.
+unit-000629,dependency,unit-000582
+unit-000629,dependency,unit-000305
+unit-000629,dependency,unit-000621
+unit-000629,dependency,unit-000632
+unit-000629,dependency,unit-000625
+unit-000629,output,unit-000628
+unit-000629,member-of,unit-000620
+unit-000629,status,active
+unit-000605,unit-of-governance-type,parameter
+unit-000605,value,"A text naming what already exists on the subject of a grill and its branches of questions, set by the step that prepares the grill."
+unit-000605,technical-statement,It MUST be shown to the person before the first question.
+unit-000605,governed-by,unit-000001
+unit-000605,permission,unit-000049
+unit-000605,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000605,member-of,unit-000604
+unit-000605,value-type,text
+unit-000605,cardinality,exactly-one
+unit-000611,unit-of-governance-type,process-step
+unit-000611,value,Find what already exists on the subject. Plan the branches of questions.
+unit-000611,technical-statement,"The agent MUST read the records of the `repository` it works in for what is already decided, built or promised on the subject, and state for each whether the result would overlap, replace, extend or leave it. `grill-plan` holds the problem as what is seen and its cause, marked as the agent's reading until agreed; those findings; and each branch with its count of questions. Where a record already does the job, the agent MUST say so and propose stopping."
+unit-000611,governed-by,unit-000001
+unit-000611,permission,unit-000049
+unit-000611,name-evidence,unit-000072: An imperative verb names the action.
+unit-000611,dependency,unit-000145
+unit-000611,needs,unit-000575
+unit-000611,produces,unit-000605
+unit-000611,member-of,unit-000604
+unit-000611,status,active
+unit-000611,performer,agent
+unit-000612,unit-of-governance-type,process-step
+unit-000612,value,Answer the questions put to you. Say enough when you want to stop.
+unit-000612,technical-statement,"Each `response` MUST ask together every question of `grill-plan` whose answer rests on no answer still open, and MUST hold back only those that do. Each has four parts: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before it asks again, and MUST change an earlier decision only by putting it back for agreement. On enough, drafting follows from the decisions agreed so far."
+unit-000612,governed-by,unit-000001
+unit-000612,permission,unit-000049
+unit-000612,name-evidence,unit-000072: An imperative verb names the action.
+unit-000612,dependency,unit-000303
+unit-000612,needs,unit-000605
+unit-000612,produces,unit-000606
+unit-000612,member-of,unit-000604
+unit-000612,status,active
+unit-000612,performer,person
+unit-000612,manual-reason,Only the person can agree the wording that will bind them. This safeguard stops a result holding text that nobody approved.
+unit-000613,unit-of-governance-type,process-step
+unit-000613,value,"Write the result from the agreed wording only. Have two fresh agents read it, where they can be started."
+unit-000613,technical-statement,"`grill-draft` holds what its record states. One `ai-agent` that starts with a fresh context MUST look for contradictions inside the wording; another MUST compare it with `opening-message` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. It MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
+unit-000613,governed-by,unit-000001
+unit-000613,permission,unit-000049
+unit-000613,name-evidence,unit-000072: An imperative verb names the action.
+unit-000613,dependency,unit-000050
+unit-000613,needs,unit-000575
+unit-000613,needs,unit-000606
+unit-000613,produces,unit-000607
+unit-000613,member-of,unit-000604
+unit-000613,status,active
+unit-000613,performer,agent
+unit-000614,unit-of-governance-type,process-step
+unit-000614,value,"Authorise the result, ask for changes, or stop."
+unit-000614,technical-statement,"The agent MUST show what the result decides, what it changes, each open finding and what was set aside, with authorise as the suggested answer only where no finding is open. On authorise the result MUST be recorded by the repository's own route for a record of its kind; where it changes a record of the `catalogue`, that is a `request`."
+unit-000614,governed-by,unit-000001
+unit-000614,permission,unit-000049
+unit-000614,name-evidence,unit-000072: An imperative verb names the action.
+unit-000614,dependency,unit-000205
+unit-000614,dependency,unit-000210
+unit-000614,needs,unit-000607
+unit-000614,needs,unit-000606
+unit-000614,produces,unit-000608
+unit-000614,member-of,unit-000604
+unit-000614,status,active
+unit-000614,performer,person
+unit-000614,manual-reason,Only the person can make the result binding. This safeguard stops an agent publishing a decision in the person's name.
+unit-000630,unit-of-governance-type,process-step
+unit-000630,value,Size the build. Search for what already does the job.
+unit-000630,technical-statement,"`build-size` holds the size as its record states, and the agent MUST say the size and why in its next `response`. It MUST search the records of the `repository` it works in before it sizes, and MUST prefer using what exists, then extending it, then building new. It MUST name where each fact the build uses is kept, so that the build gives none a second home."
+unit-000630,governed-by,unit-000001
+unit-000630,permission,unit-000049
+unit-000630,name-evidence,unit-000072: An imperative verb names the action.
+unit-000630,dependency,unit-000303
+unit-000630,dependency,unit-000145
+unit-000630,needs,unit-000575
+unit-000630,produces,unit-000621
+unit-000630,member-of,unit-000620
+unit-000630,status,active
+unit-000630,performer,agent
+unit-000631,unit-of-governance-type,process-step
+unit-000631,value,Write what will be built. Write the proof of each check.
+unit-000631,technical-statement,"`build-specification` holds what its record states. For a large build it also holds what is out of scope; each part marked reused, new or changed; three to five cases at the edges, taken from the records; the thinnest version that works end to end; and the options rejected, with reasons. Where one unknown could sink the build, the agent MUST first test it at the smallest scale and record what that showed."
+unit-000631,governed-by,unit-000001
+unit-000631,permission,unit-000049
+unit-000631,name-evidence,unit-000072: An imperative verb names the action.
+unit-000631,needs,unit-000575
+unit-000631,needs,unit-000621
+unit-000631,produces,unit-000622
+unit-000631,member-of,unit-000620
+unit-000631,status,active
+unit-000631,performer,agent
+unit-000633,unit-of-governance-type,process-step
+unit-000633,value,"Build the thinnest working version first, then widen it. Write each test before the part it tests."
+unit-000633,technical-statement,"`build-change` holds what its record states. The agent MUST work apart from the copy that other work shares, build the thinnest working version first, write each test before its part, change only what `build-specification` needs, and let an error show. A test that would pass with its part broken MUST be rewritten. `specification-approval`, where its step had cause to run, MUST be yes."
+unit-000633,governed-by,unit-000001
+unit-000633,permission,unit-000049
+unit-000633,name-evidence,unit-000072: An imperative verb names the action.
+unit-000633,needs,unit-000622
+unit-000633,needs,unit-000623
+unit-000633,produces,unit-000624
+unit-000633,member-of,unit-000620
+unit-000633,status,active
+unit-000633,performer,agent
+unit-000634,unit-of-governance-type,process-step
+unit-000634,value,"Have a fresh agent run every proof now, where one can be started. Have another review a large build."
+unit-000634,technical-statement,"An `ai-agent` that starts with a fresh context and did not make the build MUST run each proof in `build-specification`, and MUST read `build-change` for tests removed or skipped, limits loosened and errors hidden. For a large build a second such agent MUST review the change against the specification and for exposed secrets. Where the agent cannot start another, it MUST run the proofs itself. `build-verification` holds what its record states. Every important finding MUST be fixed, or answered with the reason it stands."
+unit-000634,governed-by,unit-000001
+unit-000634,permission,unit-000049
+unit-000634,name-evidence,unit-000072: An imperative verb names the action.
+unit-000634,dependency,unit-000050
+unit-000634,needs,unit-000622
+unit-000634,needs,unit-000624
+unit-000634,needs,unit-000621
+unit-000634,produces,unit-000625
+unit-000634,member-of,unit-000620
+unit-000634,status,active
+unit-000634,performer,agent
+unit-000635,unit-of-governance-type,process-step
+unit-000635,value,"Put the build where it runs, by the repository's own route. Confirm the running copy changed."
+unit-000635,technical-statement,Landing a build is putting it where it runs. This step has cause to run only where `build-verification` shows as met every check that can be measured before landing. The agent MUST land it by the route the `repository` requires for a change of its kind. `landing-proof` holds what its record states.
+unit-000635,governed-by,unit-000001
+unit-000635,permission,unit-000049
+unit-000635,name-evidence,unit-000072: An imperative verb names the action.
+unit-000635,dependency,unit-000145
+unit-000635,needs,unit-000625
+unit-000635,needs,unit-000624
+unit-000635,needs,unit-000623
+unit-000635,produces,unit-000626
+unit-000635,member-of,unit-000620
+unit-000635,status,active
+unit-000635,performer,agent
+unit-000636,unit-of-governance-type,process-step
+unit-000636,value,Remove what the build left behind. Add a check for each fault a check could have caught.
+unit-000636,technical-statement,"It has cause to run whether or not the build landed. The agent MUST remove its own working copies and the files made only for the build, and correct each record the build made wrong. `build-leftover` holds what its record states. Each fault that a check could have caught MUST become a check, not a note."
+unit-000636,governed-by,unit-000001
+unit-000636,permission,unit-000049
+unit-000636,name-evidence,unit-000072: An imperative verb names the action.
+unit-000636,needs,unit-000625
+unit-000636,produces,unit-000627
+unit-000636,member-of,unit-000620
+unit-000636,status,active
+unit-000636,performer,agent
+unit-000599,unit-of-governance-type,call-activity
+unit-000599,value,Run `send-opening-message`.
+unit-000599,technical-statement,Call activity in `conduct-session`.
+unit-000599,governed-by,unit-000001
+unit-000599,permission,unit-000049
+unit-000599,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000599,member-of,unit-000572
+unit-000599,runs,unit-000594
+unit-000599,part-of,unit-000313
+unit-000600,unit-of-governance-type,call-activity
+unit-000600,value,Run `settle-session-type`.
+unit-000600,technical-statement,Call activity in `conduct-session`.
+unit-000600,governed-by,unit-000001
+unit-000600,permission,unit-000049
+unit-000600,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000600,member-of,unit-000572
+unit-000600,runs,unit-000595
+unit-000600,part-of,unit-000313
+unit-000600,predecessor,unit-000599
+unit-000601,unit-of-governance-type,call-activity
+unit-000601,value,Run `state-session-goal`.
+unit-000601,technical-statement,Call activity in `conduct-session`.
+unit-000601,governed-by,unit-000001
+unit-000601,permission,unit-000049
+unit-000601,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000601,member-of,unit-000572
+unit-000601,runs,unit-000596
+unit-000601,part-of,unit-000313
+unit-000601,predecessor,unit-000600
+unit-000645,unit-of-governance-type,call-activity
+unit-000645,value,Run `conduct-grill-session`.
+unit-000645,technical-statement,Call activity in `conduct-session`.
+unit-000645,governed-by,unit-000001
+unit-000645,permission,unit-000049
+unit-000645,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000645,member-of,unit-000572
+unit-000645,runs,unit-000610
+unit-000645,part-of,unit-000313
+unit-000645,predecessor,unit-000601
+unit-000646,unit-of-governance-type,call-activity
+unit-000646,value,Run `conduct-build-session`.
+unit-000646,technical-statement,Call activity in `conduct-session`.
+unit-000646,governed-by,unit-000001
+unit-000646,permission,unit-000049
+unit-000646,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000646,member-of,unit-000572
+unit-000646,runs,unit-000629
+unit-000646,part-of,unit-000313
+unit-000646,predecessor,unit-000601
+unit-000602,unit-of-governance-type,call-activity
+unit-000602,value,Run `pursue-session-goal`.
+unit-000602,technical-statement,Call activity in `conduct-session`.
+unit-000602,governed-by,unit-000001
+unit-000602,permission,unit-000049
+unit-000602,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000602,member-of,unit-000572
+unit-000602,runs,unit-000597
+unit-000602,part-of,unit-000313
+unit-000602,predecessor,unit-000645
+unit-000602,predecessor,unit-000646
+unit-000603,unit-of-governance-type,call-activity
+unit-000603,value,Run `confirm-session-goal`.
+unit-000603,technical-statement,Call activity in `conduct-session`.
+unit-000603,governed-by,unit-000001
+unit-000603,permission,unit-000049
+unit-000603,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000603,member-of,unit-000572
+unit-000603,runs,unit-000598
+unit-000603,part-of,unit-000313
+unit-000603,predecessor,unit-000602
+unit-000615,unit-of-governance-type,call-activity
+unit-000615,value,Run `send-opening-message`.
+unit-000615,technical-statement,Call activity in `conduct-grill-session`.
+unit-000615,governed-by,unit-000001
+unit-000615,permission,unit-000049
+unit-000615,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000615,member-of,unit-000604
+unit-000615,runs,unit-000594
+unit-000615,part-of,unit-000610
+unit-000616,unit-of-governance-type,call-activity
+unit-000616,value,Run `prepare-grill`.
+unit-000616,technical-statement,Call activity in `conduct-grill-session`.
+unit-000616,governed-by,unit-000001
+unit-000616,permission,unit-000049
+unit-000616,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000616,member-of,unit-000604
+unit-000616,runs,unit-000611
+unit-000616,part-of,unit-000610
+unit-000616,predecessor,unit-000615
+unit-000617,unit-of-governance-type,call-activity
+unit-000617,value,Run `answer-grill-question`.
+unit-000617,technical-statement,Call activity in `conduct-grill-session`.
+unit-000617,governed-by,unit-000001
+unit-000617,permission,unit-000049
+unit-000617,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000617,member-of,unit-000604
+unit-000617,runs,unit-000612
+unit-000617,part-of,unit-000610
+unit-000617,predecessor,unit-000616
+unit-000618,unit-of-governance-type,call-activity
+unit-000618,value,Run `draft-grill-result`.
+unit-000618,technical-statement,Call activity in `conduct-grill-session`.
+unit-000618,governed-by,unit-000001
+unit-000618,permission,unit-000049
+unit-000618,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000618,member-of,unit-000604
+unit-000618,runs,unit-000613
+unit-000618,part-of,unit-000610
+unit-000618,predecessor,unit-000617
+unit-000619,unit-of-governance-type,call-activity
+unit-000619,value,Run `authorise-grill-result`.
+unit-000619,technical-statement,Call activity in `conduct-grill-session`.
+unit-000619,governed-by,unit-000001
+unit-000619,permission,unit-000049
+unit-000619,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000619,member-of,unit-000604
+unit-000619,runs,unit-000614
+unit-000619,part-of,unit-000610
+unit-000619,predecessor,unit-000618
+unit-000637,unit-of-governance-type,call-activity
+unit-000637,value,Run `send-opening-message`.
+unit-000637,technical-statement,Call activity in `conduct-build-session`.
+unit-000637,governed-by,unit-000001
+unit-000637,permission,unit-000049
+unit-000637,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000637,member-of,unit-000620
+unit-000637,runs,unit-000594
+unit-000637,part-of,unit-000629
+unit-000638,unit-of-governance-type,call-activity
+unit-000638,value,Run `classify-build`.
+unit-000638,technical-statement,Call activity in `conduct-build-session`.
+unit-000638,governed-by,unit-000001
+unit-000638,permission,unit-000049
+unit-000638,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000638,member-of,unit-000620
+unit-000638,runs,unit-000630
+unit-000638,part-of,unit-000629
+unit-000638,predecessor,unit-000637
+unit-000639,unit-of-governance-type,call-activity
+unit-000639,value,Run `specify-build`.
+unit-000639,technical-statement,Call activity in `conduct-build-session`.
+unit-000639,governed-by,unit-000001
+unit-000639,permission,unit-000049
+unit-000639,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000639,member-of,unit-000620
+unit-000639,runs,unit-000631
+unit-000639,part-of,unit-000629
+unit-000639,predecessor,unit-000638
+unit-000640,unit-of-governance-type,call-activity
+unit-000640,value,Run `approve-build-specification`.
+unit-000640,technical-statement,Call activity in `conduct-build-session`.
+unit-000640,governed-by,unit-000001
+unit-000640,permission,unit-000049
+unit-000640,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000640,member-of,unit-000620
+unit-000640,runs,unit-000632
+unit-000640,part-of,unit-000629
+unit-000640,predecessor,unit-000639
+unit-000641,unit-of-governance-type,call-activity
+unit-000641,value,Run `make-build`.
+unit-000641,technical-statement,Call activity in `conduct-build-session`.
+unit-000641,governed-by,unit-000001
+unit-000641,permission,unit-000049
+unit-000641,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000641,member-of,unit-000620
+unit-000641,runs,unit-000633
+unit-000641,part-of,unit-000629
+unit-000641,predecessor,unit-000640
+unit-000642,unit-of-governance-type,call-activity
+unit-000642,value,Run `verify-build`.
+unit-000642,technical-statement,Call activity in `conduct-build-session`.
+unit-000642,governed-by,unit-000001
+unit-000642,permission,unit-000049
+unit-000642,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000642,member-of,unit-000620
+unit-000642,runs,unit-000634
+unit-000642,part-of,unit-000629
+unit-000642,predecessor,unit-000641
+unit-000643,unit-of-governance-type,call-activity
+unit-000643,value,Run `land-build`.
+unit-000643,technical-statement,Call activity in `conduct-build-session`.
+unit-000643,governed-by,unit-000001
+unit-000643,permission,unit-000049
+unit-000643,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000643,member-of,unit-000620
+unit-000643,runs,unit-000635
+unit-000643,part-of,unit-000629
+unit-000643,predecessor,unit-000642
+unit-000644,unit-of-governance-type,call-activity
+unit-000644,value,Run `tidy-build`.
+unit-000644,technical-statement,Call activity in `conduct-build-session`.
+unit-000644,governed-by,unit-000001
+unit-000644,permission,unit-000049
+unit-000644,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000644,member-of,unit-000620
+unit-000644,runs,unit-000636
+unit-000644,part-of,unit-000629
+unit-000644,predecessor,unit-000643
