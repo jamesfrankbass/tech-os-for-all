@@ -9342,3 +9342,29 @@ unit-000571,dependency,unit-000388
 unit-000571,member-of,unit-000108
 unit-000571,value-type,text
 unit-000571,cardinality,at-most-one
+unit-000563,unit-of-governance-type,definition
+unit-000563,value,"The dataset in which an owner declares each read dataset of one tech estate, apart from those the adopted catalogue defines."
+unit-000563,technical-statement,"The `register` with the prefix dataset. It covers every `read-dataset` of the `tech-estate`, built or planned, except a governance dataset, a `register`, and one that a definition of the adopted `catalogue` names a `read-dataset`, such as `task-log`. Each `record` describes one read dataset it covers, which its `variable` names. A record declares its dataset only when it holds `dataset-purpose`, `dataset-unit`, `dataset-unit-date` and `dataset-source`. It is complete when it also holds `store-asset`, `mirror-path`, `program-path`, `retention-period`, `active-test`, and `source-call`, `refresh-task`, `view-address` and `dataset-classifier`, each for every one the dataset has or as none."
+unit-000563,governed-by,unit-000001
+unit-000563,permission,unit-000049
+unit-000563,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and dataset states what it lists."
+unit-000563,dependency,unit-000411
+unit-000563,dependency,unit-000002
+unit-000563,dependency,unit-000006
+unit-000563,dependency,unit-000315
+unit-000563,dependency,unit-000017
+unit-000563,dependency,unit-000205
+unit-000563,dependency,unit-000443
+unit-000563,dependency,unit-000556
+unit-000563,dependency,unit-000557
+unit-000563,dependency,unit-000558
+unit-000563,dependency,unit-000559
+unit-000563,dependency,unit-000560
+unit-000563,dependency,unit-000561
+unit-000563,dependency,unit-000562
+unit-000563,dependency,unit-000566
+unit-000563,dependency,unit-000567
+unit-000563,dependency,unit-000568
+unit-000563,dependency,unit-000569
+unit-000563,dependency,unit-000570
+unit-000563,dependency,unit-000571
