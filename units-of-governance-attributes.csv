@@ -9932,3 +9932,16 @@ unit-000628,contains,unit-000625
 unit-000628,contains,unit-000626
 unit-000628,contains,unit-000627
 unit-000628,member-of,unit-000620
+unit-000632,unit-of-governance-type,process-step
+unit-000632,value,"Approve the specification, or say what to change."
+unit-000632,technical-statement,"The agent MUST ask once each time it shows the specification, with yes as the suggested answer. It has cause to run where `build-size` is large, or where the specification names an action that needs the person's yes before it is taken. Otherwise the build MUST start when the specification is written."
+unit-000632,governed-by,unit-000001
+unit-000632,permission,unit-000049
+unit-000632,name-evidence,unit-000072: An imperative verb names the action.
+unit-000632,needs,unit-000622
+unit-000632,needs,unit-000621
+unit-000632,produces,unit-000623
+unit-000632,member-of,unit-000620
+unit-000632,status,active
+unit-000632,performer,person
+unit-000632,manual-reason,"Only the person can accept what a large build will change and cost. This safeguard stops an agent building at length, or beyond undoing, what was not wanted."
