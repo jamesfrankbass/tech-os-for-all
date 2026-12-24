@@ -9871,3 +9871,13 @@ unit-000621,value-type,enum
 unit-000621,cardinality,exactly-one
 unit-000621,allowed-value,small
 unit-000621,allowed-value,large
+unit-000622,unit-of-governance-type,parameter
+unit-000622,value,"A text naming what a build will make and the proof of each check, set by the step that specifies it."
+unit-000622,technical-statement,"It MUST be written before anything is built. It holds each check the build must meet, taken from `opening-message` and each later message in which the person changed the outcome, each with a proof that anyone could run, and adds no check of its own."
+unit-000622,governed-by,unit-000001
+unit-000622,permission,unit-000049
+unit-000622,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000622,dependency,unit-000575
+unit-000622,member-of,unit-000620
+unit-000622,value-type,text
+unit-000622,cardinality,exactly-one
