@@ -9899,3 +9899,12 @@ unit-000624,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000624,member-of,unit-000620
 unit-000624,value-type,text
 unit-000624,cardinality,exactly-one
+unit-000626,unit-of-governance-type,parameter
+unit-000626,value,"A text naming where a build now runs and what shows that it does, set by the step that lands it."
+unit-000626,technical-statement,"It MUST hold what the agent read after landing, not what a tool reported."
+unit-000626,governed-by,unit-000001
+unit-000626,permission,unit-000049
+unit-000626,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000626,member-of,unit-000620
+unit-000626,value-type,text
+unit-000626,cardinality,exactly-one
