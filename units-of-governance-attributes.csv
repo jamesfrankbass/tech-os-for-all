@@ -4025,6 +4025,7 @@ unit-000302,governed-by,unit-000001
 unit-000302,permission,unit-000049
 unit-000302,name-evidence,unit-000069: Appropriateness: session is the everyday term for one sitting of work with an agent.
 unit-000302,dependency,unit-000050
+unit-000302,member-of,unit-000572
 unit-000303,unit-of-governance-type,definition
 unit-000303,value,A message an AI agent writes to a person.
 unit-000303,technical-statement,"Includes one sent outside a `session`, such as a comment on an `issue`."
