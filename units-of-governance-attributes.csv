@@ -10555,3 +10555,11 @@ unit-000659,permission,unit-000049
 unit-000659,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000659,runs,unit-000170
 unit-000659,part-of,unit-000388
+unit-000660,unit-of-governance-type,call-activity
+unit-000660,value,Run `describe-dataset`.
+unit-000660,technical-statement,Call activity in `confirm-dataset`.
+unit-000660,governed-by,unit-000001
+unit-000660,permission,unit-000049
+unit-000660,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000660,runs,unit-000654
+unit-000660,part-of,unit-000388
