@@ -10163,3 +10163,13 @@ unit-000602,runs,unit-000597
 unit-000602,part-of,unit-000313
 unit-000602,predecessor,unit-000645
 unit-000602,predecessor,unit-000646
+unit-000603,unit-of-governance-type,call-activity
+unit-000603,value,Run `confirm-session-goal`.
+unit-000603,technical-statement,Call activity in `conduct-session`.
+unit-000603,governed-by,unit-000001
+unit-000603,permission,unit-000049
+unit-000603,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000603,member-of,unit-000572
+unit-000603,runs,unit-000598
+unit-000603,part-of,unit-000313
+unit-000603,predecessor,unit-000602
