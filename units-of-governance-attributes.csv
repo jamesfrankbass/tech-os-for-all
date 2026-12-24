@@ -10507,3 +10507,19 @@ unit-000658,prerequisite,unit-000422
 unit-000658,prerequisite,unit-000657
 unit-000658,status,active
 unit-000658,performer,agent
+unit-000666,unit-of-governance-type,rule
+unit-000666,value,Each thing built for a dataset must be as its owner approved it before it was made.
+unit-000666,technical-statement,"An `ai-agent` MUST NOT make or alter a table, `mirror` or program for a `read-dataset` the `dataset-register` covers, or what a `view-address` serves, or choose a name, field or key for that dataset, unless the `owner` approved it in their reply to the `dataset-proposal` of a run of `confirm-dataset`. Adding or refreshing its records does not count, nor does a change another active step makes on the owner's reply in its own run. A thing that must differ from what was approved MUST be put to the owner in a further run, and approved, before it is made."
+unit-000666,governed-by,unit-000001
+unit-000666,permission,unit-000049
+unit-000666,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000666,rationale,"A dataset built from values its agent chose holds names and records its owner does not recognise, and has to be rebuilt (loss, cost)."
+unit-000666,rule-execution,unit-000388
+unit-000666,dependency,unit-000050
+unit-000666,dependency,unit-000648
+unit-000666,dependency,unit-000006
+unit-000666,dependency,unit-000563
+unit-000666,dependency,unit-000562
+unit-000666,dependency,unit-000047
+unit-000666,dependency,unit-000650
+unit-000666,scope,wherever-adopted
