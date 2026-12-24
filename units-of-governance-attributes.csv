@@ -10006,3 +10006,18 @@ unit-000613,produces,unit-000607
 unit-000613,member-of,unit-000604
 unit-000613,status,active
 unit-000613,performer,agent
+unit-000614,unit-of-governance-type,process-step
+unit-000614,value,"Authorise the result, ask for changes, or stop."
+unit-000614,technical-statement,"The agent MUST show what the result decides, what it changes, each open finding and what was set aside, with authorise as the suggested answer only where no finding is open. On authorise the result MUST be recorded by the repository's own route for a record of its kind; where it changes a record of the `catalogue`, that is a `request`."
+unit-000614,governed-by,unit-000001
+unit-000614,permission,unit-000049
+unit-000614,name-evidence,unit-000072: An imperative verb names the action.
+unit-000614,dependency,unit-000205
+unit-000614,dependency,unit-000210
+unit-000614,needs,unit-000607
+unit-000614,needs,unit-000606
+unit-000614,produces,unit-000608
+unit-000614,member-of,unit-000604
+unit-000614,status,active
+unit-000614,performer,person
+unit-000614,manual-reason,Only the person can make the result binding. This safeguard stops an agent publishing a decision in the person's name.
