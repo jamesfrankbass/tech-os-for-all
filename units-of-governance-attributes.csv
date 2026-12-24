@@ -9334,13 +9334,13 @@ unit-000567,value-type,text
 unit-000567,cardinality,at-most-one
 unit-000568,unit-of-governance-type,definition
 unit-000568,value,The attribute on a dataset's register record stating where the owner's copy of its source is kept.
-unit-000568,technical-statement,"Key `mirror-path`. Value: the path or name of the mirror of the dataset's source, as `confirm-dataset` defines a mirror, within the asset that `store-asset` names; where it is kept in another asset, that asset's `variable` in the `estate-register`, not `retired`, a colon, a space and the path; none where the `owner` keeps no mirror. A path holds no colon followed by a space."
+unit-000568,technical-statement,"Key `mirror-path`. Value: the path or name of the dataset's `mirror` within the asset that `store-asset` names; where it is kept in another asset, that asset's `variable` in the `estate-register`, not `retired`, a colon, a space and the path; none where the `owner` keeps no mirror. A path holds no colon followed by a space."
 unit-000568,governed-by,unit-000001
 unit-000568,permission,unit-000049
 unit-000568,name-evidence,unit-000069: Appropriateness: path is the established computing term for where a stored thing is found.
 unit-000568,dependency,unit-000004
 unit-000568,dependency,unit-000567
-unit-000568,dependency,unit-000388
+unit-000568,dependency,unit-000648
 unit-000568,dependency,unit-000047
 unit-000568,dependency,unit-000017
 unit-000568,dependency,unit-000359
