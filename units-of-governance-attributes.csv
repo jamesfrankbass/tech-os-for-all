@@ -5841,15 +5841,24 @@ unit-000387,dependency,unit-000315
 unit-000387,dependency,unit-000005
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
-unit-000388,value,"Confirm a dataset declares its source, its mirror and its read dataset."
-unit-000388,technical-statement,"Placeholder. A source is where a `dataset` is first made. A mirror is the copy of a source that its owner keeps: every item of the source and every value of each item, but for each `reply-field` the owner chose not to keep. Its output and steps are added in a later review round."
+unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
+unit-000388,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `read-dataset` of the `dataset-register` in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `declare-every-call`. Its steps hold two stops for the owner; a run again after WAITING asks nothing. Each `reply-field` is declared by a further run of `confirm-field-register`. Changing a declared dataset, or dropping a field from its `mirror`, is another run."
 unit-000388,governed-by,unit-000001
 unit-000388,permission,unit-000049
 unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
-unit-000388,dependency,unit-000315
-unit-000388,dependency,unit-000005
 unit-000388,dependency,unit-000006
+unit-000388,dependency,unit-000563
 unit-000388,dependency,unit-000504
+unit-000388,dependency,unit-000648
+unit-000388,dependency,unit-000524
+unit-000388,dependency,unit-000369
+unit-000388,dependency,unit-000029
+unit-000388,dependency,unit-000423
+unit-000388,dependency,unit-000375
+unit-000388,dependency,unit-000376
+unit-000388,dependency,unit-000460
+unit-000388,dependency,unit-000525
+unit-000388,output,unit-000653
 unit-000388,status,placeholder
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
@@ -8593,11 +8602,11 @@ unit-000509,value-type,yes-no
 unit-000509,cardinality,at-most-one
 unit-000510,unit-of-governance-type,definition
 unit-000510,value,The attribute on a reply field's record stating whether its owner chose to keep the field in the mirror.
-unit-000510,technical-statement,"Key `mirrored`. Value: yes: the owner's mirror, as `confirm-dataset` defines it, holds the `reply-field`. no: the owner keeps no copy of it. The value MUST be given by the `owner` alone; a field with no value is not yet decided."
+unit-000510,technical-statement,Key `mirrored`. Value: yes: the owner's `mirror` holds the `reply-field`. no: the owner keeps no copy of it. The value MUST be given by the `owner` alone; a field with no value is not yet decided.
 unit-000510,governed-by,unit-000001
 unit-000510,permission,unit-000049
 unit-000510,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
-unit-000510,dependency,unit-000388
+unit-000510,dependency,unit-000648
 unit-000510,dependency,unit-000504
 unit-000510,dependency,unit-000047
 unit-000510,member-of,unit-000108
@@ -9240,14 +9249,14 @@ unit-000558,value-type,text
 unit-000558,cardinality,at-most-one
 unit-000559,unit-of-governance-type,definition
 unit-000559,value,"The attribute on a dataset's register record naming where the dataset's data is first made: an estate asset, another dataset or the owner's own hand."
-unit-000559,technical-statement,"Key `dataset-source`. Value: the `variable` of the `record` of the `estate-register`, not `retired`, for the `estate-asset` that is the source of the `read-dataset`, as `confirm-dataset` defines a source; where no such record holds the name, the `variable` of another `record`, not `retired`, of the register that holds this key, where the dataset is made from that record's dataset; own where the `owner` enters the data."
+unit-000559,technical-statement,"Key `dataset-source`. Value: the `variable` of the `record` of the `estate-register`, not `retired`, for the `estate-asset` that is the `source` of the `read-dataset`; where no such record holds the name, the `variable` of another `record`, not `retired`, of the register that holds this key, where the dataset is made from that record's dataset; own where the `owner` enters the data."
 unit-000559,governed-by,unit-000001
 unit-000559,permission,unit-000049
 unit-000559,name-evidence,unit-000069: Appropriateness: source is the everyday word for where a thing first comes from.
 unit-000559,dependency,unit-000004
 unit-000559,dependency,unit-000006
 unit-000559,dependency,unit-000047
-unit-000559,dependency,unit-000388
+unit-000559,dependency,unit-000647
 unit-000559,dependency,unit-000017
 unit-000559,dependency,unit-000002
 unit-000559,dependency,unit-000359
@@ -9334,13 +9343,13 @@ unit-000567,value-type,text
 unit-000567,cardinality,at-most-one
 unit-000568,unit-of-governance-type,definition
 unit-000568,value,The attribute on a dataset's register record stating where the owner's copy of its source is kept.
-unit-000568,technical-statement,"Key `mirror-path`. Value: the path or name of the mirror of the dataset's source, as `confirm-dataset` defines a mirror, within the asset that `store-asset` names; where it is kept in another asset, that asset's `variable` in the `estate-register`, not `retired`, a colon, a space and the path; none where the `owner` keeps no mirror. A path holds no colon followed by a space."
+unit-000568,technical-statement,"Key `mirror-path`. Value: the path or name of the dataset's `mirror` within the asset that `store-asset` names; where it is kept in another asset, that asset's `variable` in the `estate-register`, not `retired`, a colon, a space and the path; none where the `owner` keeps no mirror. A path holds no colon followed by a space."
 unit-000568,governed-by,unit-000001
 unit-000568,permission,unit-000049
 unit-000568,name-evidence,unit-000069: Appropriateness: path is the established computing term for where a stored thing is found.
 unit-000568,dependency,unit-000004
 unit-000568,dependency,unit-000567
-unit-000568,dependency,unit-000388
+unit-000568,dependency,unit-000648
 unit-000568,dependency,unit-000047
 unit-000568,dependency,unit-000017
 unit-000568,dependency,unit-000359
@@ -9378,7 +9387,7 @@ unit-000570,value-type,text
 unit-000570,cardinality,any
 unit-000571,unit-of-governance-type,definition
 unit-000571,value,The attribute on a dataset's register record stating how long the dataset's records stay in it and their data stays in its mirror.
-unit-000571,technical-statement,"Key `retention-period`. Value: one phrase stating how long a `record` stays selected for the `read-dataset`, and how long its data stays in the mirror, as `confirm-dataset` defines a mirror, as the `owner` gave it; always where both stay without end."
+unit-000571,technical-statement,"Key `retention-period`. Value: one phrase stating how long a `record` stays selected for the `read-dataset`, and how long its data stays in the `mirror`, as the `owner` gave it; always where both stay without end."
 unit-000571,governed-by,unit-000001
 unit-000571,permission,unit-000049
 unit-000571,name-evidence,unit-000069: Appropriateness: retention period is the established records term for how long a record is kept.
@@ -9386,7 +9395,7 @@ unit-000571,dependency,unit-000004
 unit-000571,dependency,unit-000006
 unit-000571,dependency,unit-000002
 unit-000571,dependency,unit-000047
-unit-000571,dependency,unit-000388
+unit-000571,dependency,unit-000648
 unit-000571,member-of,unit-000108
 unit-000571,value-type,text
 unit-000571,cardinality,at-most-one
@@ -10310,3 +10319,293 @@ unit-000644,member-of,unit-000620
 unit-000644,runs,unit-000636
 unit-000644,part-of,unit-000629
 unit-000644,predecessor,unit-000643
+unit-000647,unit-of-governance-type,definition
+unit-000647,value,"The place where a dataset's data is first made: an asset, its owner's own entries or another dataset."
+unit-000647,technical-statement,"The source of a `dataset` is where its data is first made: an `estate-asset`, whether or not a `service-call` reads it, its `owner`'s own entries, or another dataset its records are made from. A copy of that data, such as a file the owner exports, is not its source. A `read-dataset` MUST have exactly one source."
+unit-000647,governed-by,unit-000001
+unit-000647,permission,unit-000049
+unit-000647,name-evidence,unit-000069: Appropriateness: source is the everyday word for where a thing first comes from.
+unit-000647,dependency,unit-000005
+unit-000647,dependency,unit-000006
+unit-000647,dependency,unit-000316
+unit-000647,dependency,unit-000493
+unit-000647,dependency,unit-000047
+unit-000648,unit-of-governance-type,definition
+unit-000648,value,The copy of a dataset's source that its owner keeps in a store they control.
+unit-000648,technical-statement,"A mirror holds every item its `source` gives for the period its owner chose to keep, and every value of each item, but for each `reply-field`, or other field, that the `owner` chose not to keep. It is kept apart from the tables of the `read-dataset` made from it. A dataset MAY have no mirror: its `read-dataset` is then made from its `source` directly."
+unit-000648,governed-by,unit-000001
+unit-000648,permission,unit-000049
+unit-000648,name-evidence,unit-000069: Appropriateness: mirror is the established computing term for a copy kept in step with its original.
+unit-000648,dependency,unit-000647
+unit-000648,dependency,unit-000504
+unit-000648,dependency,unit-000047
+unit-000648,dependency,unit-000006
+unit-000649,unit-of-governance-type,parameter
+unit-000649,value,"A text naming what a dataset is, where its data is today and what its owner wants from it, set by the owner."
+unit-000649,technical-statement,"The owner's own words, in one message. It MAY leave out any point but the first. Its points: what the dataset is and where its data is today; its name; what the owner wants to ask of it; what must not be kept or shown; the first date kept; how fresh it must be; which records count as active; the groups its records are sorted by; who may read it; how long it is kept; what kind of sign-in its `source` uses, never a secret."
+unit-000649,governed-by,unit-000001
+unit-000649,permission,unit-000049
+unit-000649,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000649,dependency,unit-000047
+unit-000649,dependency,unit-000005
+unit-000649,dependency,unit-000647
+unit-000649,value-type,text
+unit-000649,cardinality,exactly-one
+unit-000650,unit-of-governance-type,parameter
+unit-000650,value,"A text naming every value proposed for a dataset and each thing to be built for it, set by the step that drafts it."
+unit-000650,technical-statement,"One item for the dataset's name and each key the `dataset-register` names, with the value suggested and why. For `dataset-unit` it holds the question rule `owner-confirms-dataset-unit` requires. It also holds: each `register-entry` the run would record; each field of the `source` suggested to keep, personal data marked; which records the `read-dataset` selects, and each key with its meaning; each table and program to build; each way of keeping it fresh; what each `view-address` shows and who may read it; how the owner learns of a failed refresh; what only the owner can do; each known weakness."
+unit-000650,governed-by,unit-000001
+unit-000650,permission,unit-000049
+unit-000650,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000650,dependency,unit-000563
+unit-000650,dependency,unit-000047
+unit-000650,dependency,unit-000557
+unit-000650,dependency,unit-000420
+unit-000650,dependency,unit-000647
+unit-000650,dependency,unit-000006
+unit-000650,dependency,unit-000562
+unit-000650,value-type,text
+unit-000650,cardinality,exactly-one
+unit-000668,unit-of-governance-type,parameter
+unit-000668,value,"A text naming a dataset's proposal as its owner approved it, set by the owner."
+unit-000668,technical-statement,"The `dataset-proposal` as the owner's last reply in the stop of `approve-dataset-proposal` left it: each value, and each thing to be built, that the owner approved or changed. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is built, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for the dataset. It MUST hold no secret, as rule `no-secret-in-register` defines one. Its list of fields kept stands for a field only until that field's `record` in the `field-register` holds `mirrored`, which then governs."
+unit-000668,governed-by,unit-000001
+unit-000668,permission,unit-000049
+unit-000668,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000668,dependency,unit-000650
+unit-000668,dependency,unit-000047
+unit-000668,dependency,unit-000054
+unit-000668,dependency,unit-000375
+unit-000668,dependency,unit-000376
+unit-000668,dependency,unit-000002
+unit-000668,dependency,unit-000511
+unit-000668,dependency,unit-000510
+unit-000668,value-type,text
+unit-000668,cardinality,exactly-one
+unit-000651,unit-of-governance-type,parameter
+unit-000651,value,"A text naming whether everything approved for a dataset was built as approved, set by the step that builds it."
+unit-000651,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when each thing `dataset-approval` names to be built exists as both `dataset-approval` and the dataset's `record` in the `dataset-register` on the main branch state it, the `read-dataset` holds the records `dataset-approval` selects from what its `source` has given, and nothing else was made for the dataset. It MUST be WAITING where only a service's answer is awaited. Otherwise it MUST be ACTION, naming each thing that differs or is missing and what the owner does."
+unit-000651,governed-by,unit-000001
+unit-000651,permission,unit-000049
+unit-000651,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000651,dependency,unit-000190
+unit-000651,dependency,unit-000668
+unit-000651,dependency,unit-000002
+unit-000651,dependency,unit-000563
+unit-000651,dependency,unit-000148
+unit-000651,dependency,unit-000006
+unit-000651,dependency,unit-000647
+unit-000651,value-type,text
+unit-000651,cardinality,exactly-one
+unit-000652,unit-of-governance-type,parameter
+unit-000652,value,"A text naming whether a dataset matches its source, refreshes with no person acting and answers each reader, set by the step that proves it."
+unit-000652,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when the dataset's `record` in the `dataset-register` is complete and: the `mirror`, where there is one, holds each item its `source` gives for the period kept; the `read-dataset` holds one `record` for each dataset unit `dataset-approval` selects from what the `source` gives; each `refresh-task` has passed a run since `build-dataset` last gave FIXED, by the `task-log`; each `view-address` answers its reader as `active-test` states and refuses a reader `dataset-approval` does not allow. It MUST be WAITING where only such a run is awaited, otherwise ACTION."
+unit-000652,governed-by,unit-000001
+unit-000652,permission,unit-000049
+unit-000652,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000652,dependency,unit-000190
+unit-000652,dependency,unit-000002
+unit-000652,dependency,unit-000563
+unit-000652,dependency,unit-000648
+unit-000652,dependency,unit-000647
+unit-000652,dependency,unit-000006
+unit-000652,dependency,unit-000557
+unit-000652,dependency,unit-000570
+unit-000652,dependency,unit-000443
+unit-000652,dependency,unit-000562
+unit-000652,dependency,unit-000561
+unit-000652,dependency,unit-000668
+unit-000652,value-type,text
+unit-000652,cardinality,exactly-one
+unit-000653,unit-of-governance-type,definition
+unit-000653,value,"A statement of whether a dataset is declared, built as its owner approved, and refreshes and shows with no person acting."
+unit-000653,technical-statement,"The output of `confirm-dataset`. The dataset is confirmed when `register-state` is CONFIRMED or FIXED, `dataset-build-state` is CONFIRMED or FIXED, and `dataset-proof-state` is CONFIRMED or FIXED. It does not cover the key definitions FOUNDATION.md section 6 requires for the keys of the `read-dataset`. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000653,governed-by,unit-000001
+unit-000653,permission,unit-000049
+unit-000653,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000653,contains,unit-000421
+unit-000653,contains,unit-000651
+unit-000653,contains,unit-000652
+unit-000654,unit-of-governance-type,process-step
+unit-000654,value,"Say what the dataset is and where its data is today. Say what you want from it, in your own words. Leave out anything you want your agent to suggest."
+unit-000654,technical-statement,"The agent MUST ask once, in one message, for `dataset-description`, naming each point that record lists, and MUST accept a reply that leaves points out. The owner's reply sets `dataset-description`. The agent MUST NOT ask for a point again; what the reply leaves out it suggests."
+unit-000654,governed-by,unit-000001
+unit-000654,permission,unit-000049
+unit-000654,name-evidence,unit-000072: An imperative verb names the action.
+unit-000654,dependency,unit-000047
+unit-000654,produces,unit-000649
+unit-000654,status,active
+unit-000654,performer,person
+unit-000654,manual-reason,Only the owner knows what the dataset is for and what it means to them.
+unit-000655,unit-of-governance-type,process-step
+unit-000655,value,"Read the owner's description, the registers and the published documentation of the source. Propose every value of the dataset and everything to be built. Make nothing."
+unit-000655,technical-statement,"The agent MUST read `dataset-description`, each `register` on the main branch of the repository whose working copy it runs in, and the published documentation of the `source` or a sample the owner gave. It MUST suggest each value it can work out, and each way the `source` allows of keeping the dataset fresh, best first. It MUST NOT make or install anything, MUST make a `service-call` only as rule `declare-every-call` allows, and MUST NOT ask the owner anything. `dataset-proposal` holds what its record states."
+unit-000655,governed-by,unit-000001
+unit-000655,permission,unit-000049
+unit-000655,name-evidence,unit-000072: An imperative verb names the action.
+unit-000655,dependency,unit-000411
+unit-000655,dependency,unit-000148
+unit-000655,dependency,unit-000647
+unit-000655,dependency,unit-000493
+unit-000655,dependency,unit-000525
+unit-000655,needs,unit-000147
+unit-000655,needs,unit-000649
+unit-000655,produces,unit-000650
+unit-000655,status,active
+unit-000655,performer,agent
+unit-000656,unit-of-governance-type,process-step
+unit-000656,value,"Approve the proposal in one reply, or name each value you want changed. State what one record describes. Do each action it lists, as your agent guides you."
+unit-000656,technical-statement,"The agent MUST show `dataset-proposal` whole, in one message, and say what the reply approves: writing each `register-entry` it names, as rule `register-checks` requires, and building each thing it names. Where a reply changes a value, the agent MUST show, in that stop, each thing the change alters. The owner's last reply in that stop is the approval: it sets `dataset-approval` and each `register-entry`, which MUST hold only what the owner gave or confirmed. The agent MUST guide each action the proposal lists for the owner within that stop, as rule `guide-each-screen` requires."
+unit-000656,governed-by,unit-000001
+unit-000656,permission,unit-000049
+unit-000656,name-evidence,unit-000072: An imperative verb names the action.
+unit-000656,dependency,unit-000423
+unit-000656,dependency,unit-000460
+unit-000656,dependency,unit-000047
+unit-000656,needs,unit-000650
+unit-000656,produces,unit-000420
+unit-000656,produces,unit-000668
+unit-000656,status,active
+unit-000656,performer,person
+unit-000656,manual-reason,"Only the owner can say what their dataset holds, what one record of it describes and who may read it. This safeguard stops an agent setting a dataset's values itself."
+unit-000657,unit-of-governance-type,process-step
+unit-000657,value,"Build each thing the owner approved, exactly as approved. Fill the dataset from its source. Stop and say so where a thing cannot be built as approved."
+unit-000657,technical-statement,"Covers the dataset a `register-entry` of the run names; it has no cause to run without one. The agent MUST make each table and program `dataset-approval` names, the `mirror` where it names one, and what each `view-address` serves, each as its `record` in the `dataset-register` states, and, unless the `source` is the owner's own entries, MUST fill the `mirror` and the `read-dataset` from it. It MUST make a `service-call` only as rule `declare-every-call` allows. It MUST make nothing else, as rule `build-dataset-as-approved` requires, and MUST change the main branch only by a `pull-request`. Its result MUST be as `dataset-build-state` states."
+unit-000657,governed-by,unit-000001
+unit-000657,permission,unit-000049
+unit-000657,name-evidence,unit-000072: An imperative verb names the action.
+unit-000657,dependency,unit-000420
+unit-000657,dependency,unit-000002
+unit-000657,dependency,unit-000563
+unit-000657,dependency,unit-000648
+unit-000657,dependency,unit-000562
+unit-000657,dependency,unit-000006
+unit-000657,dependency,unit-000647
+unit-000657,dependency,unit-000493
+unit-000657,dependency,unit-000525
+unit-000657,dependency,unit-000056
+unit-000657,needs,unit-000147
+unit-000657,needs,unit-000420
+unit-000657,needs,unit-000668
+unit-000657,produces,unit-000651
+unit-000657,prerequisite,unit-000170
+unit-000657,prerequisite,unit-000422
+unit-000657,status,active
+unit-000657,performer,agent
+unit-000658,unit-of-governance-type,process-step
+unit-000658,value,Count the dataset against its source. Confirm it refreshes with no person acting. Confirm each view answers and shows the active records.
+unit-000658,technical-statement,"Reads the dataset's `record` in the `dataset-register` on the main branch, its `source`, its `mirror`, the `read-dataset`, the `task-log` and each `view-address`. It MUST change nothing but a fault in what `build-dataset` made, and only to what `dataset-approval` states. The agent MUST count the items of the `source` against the `mirror`, where there is one, and the dataset units selected against the records, and MUST give the owner each figure and each `view-address`. Its result MUST be as `dataset-proof-state` states."
+unit-000658,governed-by,unit-000001
+unit-000658,permission,unit-000049
+unit-000658,name-evidence,unit-000072: An imperative verb names the action.
+unit-000658,dependency,unit-000002
+unit-000658,dependency,unit-000563
+unit-000658,dependency,unit-000148
+unit-000658,dependency,unit-000647
+unit-000658,dependency,unit-000648
+unit-000658,dependency,unit-000006
+unit-000658,dependency,unit-000443
+unit-000658,dependency,unit-000562
+unit-000658,dependency,unit-000657
+unit-000658,needs,unit-000147
+unit-000658,needs,unit-000668
+unit-000658,needs,unit-000651
+unit-000658,produces,unit-000652
+unit-000658,prerequisite,unit-000170
+unit-000658,prerequisite,unit-000422
+unit-000658,prerequisite,unit-000657
+unit-000658,status,active
+unit-000658,performer,agent
+unit-000666,unit-of-governance-type,rule
+unit-000666,value,Each thing built for a dataset must be as its owner approved it before it was made.
+unit-000666,technical-statement,"An `ai-agent` MUST NOT make or alter a table, `mirror` or program for a `read-dataset` the `dataset-register` covers, or what a `view-address` serves, or choose a name, field or key for that dataset, unless the `owner` approved it in their reply to the `dataset-proposal` of a run of `confirm-dataset`. Adding or refreshing its records does not count, nor does a change another active step makes on the owner's reply in its own run. A thing that must differ from what was approved MUST be put to the owner in a further run, and approved, before it is made."
+unit-000666,governed-by,unit-000001
+unit-000666,permission,unit-000049
+unit-000666,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000666,rationale,"A dataset built from values its agent chose holds names and records its owner does not recognise, and has to be rebuilt (loss, cost)."
+unit-000666,rule-execution,unit-000388
+unit-000666,dependency,unit-000050
+unit-000666,dependency,unit-000648
+unit-000666,dependency,unit-000006
+unit-000666,dependency,unit-000563
+unit-000666,dependency,unit-000562
+unit-000666,dependency,unit-000047
+unit-000666,dependency,unit-000650
+unit-000666,scope,wherever-adopted
+unit-000667,unit-of-governance-type,rule
+unit-000667,value,"Each dataset's name must say exactly what the dataset holds, in words its owner gave or approved."
+unit-000667,technical-statement,"The `variable` of each `record` of the `dataset-register` MUST name what its `read-dataset` holds and nothing wider. The `owner` MUST have given the name, or approved it before the record was written. A name that would also fit another dataset the `tech-estate` holds or its owner plans MUST NOT be used. The rule binds a record first written after its repository held it."
+unit-000667,governed-by,unit-000001
+unit-000667,permission,unit-000049
+unit-000667,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000667,rationale,"A name that could mean many things is built into tables and addresses before its owner sees that it does not say what they meant, and renaming means rebuilding (cost, loss)."
+unit-000667,rule-execution,unit-000388
+unit-000667,dependency,unit-000017
+unit-000667,dependency,unit-000002
+unit-000667,dependency,unit-000563
+unit-000667,dependency,unit-000006
+unit-000667,dependency,unit-000047
+unit-000667,dependency,unit-000315
+unit-000667,scope,wherever-adopted
+unit-000659,unit-of-governance-type,call-activity
+unit-000659,value,Run `connect-agent-account`.
+unit-000659,technical-statement,Call activity in `confirm-dataset`.
+unit-000659,governed-by,unit-000001
+unit-000659,permission,unit-000049
+unit-000659,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000659,runs,unit-000170
+unit-000659,part-of,unit-000388
+unit-000660,unit-of-governance-type,call-activity
+unit-000660,value,Run `describe-dataset`.
+unit-000660,technical-statement,Call activity in `confirm-dataset`.
+unit-000660,governed-by,unit-000001
+unit-000660,permission,unit-000049
+unit-000660,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000660,runs,unit-000654
+unit-000660,part-of,unit-000388
+unit-000661,unit-of-governance-type,call-activity
+unit-000661,value,Run `draft-dataset-proposal`.
+unit-000661,technical-statement,Call activity in `confirm-dataset`.
+unit-000661,governed-by,unit-000001
+unit-000661,permission,unit-000049
+unit-000661,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000661,runs,unit-000655
+unit-000661,part-of,unit-000388
+unit-000661,predecessor,unit-000659
+unit-000661,predecessor,unit-000660
+unit-000662,unit-of-governance-type,call-activity
+unit-000662,value,Run `approve-dataset-proposal`.
+unit-000662,technical-statement,Call activity in `confirm-dataset`.
+unit-000662,governed-by,unit-000001
+unit-000662,permission,unit-000049
+unit-000662,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000662,runs,unit-000656
+unit-000662,part-of,unit-000388
+unit-000662,predecessor,unit-000661
+unit-000663,unit-of-governance-type,call-activity
+unit-000663,value,Run `record-register-entry`.
+unit-000663,technical-statement,Call activity in `confirm-dataset`.
+unit-000663,governed-by,unit-000001
+unit-000663,permission,unit-000049
+unit-000663,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000663,runs,unit-000422
+unit-000663,part-of,unit-000388
+unit-000663,predecessor,unit-000662
+unit-000664,unit-of-governance-type,call-activity
+unit-000664,value,Run `build-dataset`.
+unit-000664,technical-statement,Call activity in `confirm-dataset`.
+unit-000664,governed-by,unit-000001
+unit-000664,permission,unit-000049
+unit-000664,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000664,runs,unit-000657
+unit-000664,part-of,unit-000388
+unit-000664,predecessor,unit-000663
+unit-000665,unit-of-governance-type,call-activity
+unit-000665,value,Run `prove-dataset`.
+unit-000665,technical-statement,Call activity in `confirm-dataset`.
+unit-000665,governed-by,unit-000001
+unit-000665,permission,unit-000049
+unit-000665,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000665,runs,unit-000658
+unit-000665,part-of,unit-000388
+unit-000665,predecessor,unit-000664
