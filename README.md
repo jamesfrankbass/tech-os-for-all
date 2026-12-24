@@ -70,7 +70,7 @@ Process `conduct-session` then runs each piece of work you ask for in these step
 
 For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with one line: the kind of session, the goal, the step reached, and whether it waits on you. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It keeps a written state, tells you how full the session is, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
 
-Say "grill me" to have a plan or record tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`.
+Say "grill me" to have a plan or idea tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`.
 
 ## Changing this repository
 

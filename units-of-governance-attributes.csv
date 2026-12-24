@@ -4078,13 +4078,14 @@ unit-000310,dependency,unit-000302
 unit-000310,dependency,unit-000305
 unit-000310,member-of,unit-000572
 unit-000311,unit-of-governance-type,definition
-unit-000311,value,A session in which the agent questions the person to test a plan or record before it is decided.
-unit-000311,technical-statement,The plan or record is the one the person named.
+unit-000311,value,"A session in which the agent interviews the person relentlessly on a plan or idea, down every decision tree, until both agree the outcome."
+unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree is left unanswered, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise."
 unit-000311,governed-by,unit-000001
 unit-000311,permission,unit-000049
 unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000311,dependency,unit-000302
 unit-000311,dependency,unit-000305
+unit-000311,dependency,unit-000608
 unit-000311,member-of,unit-000572
 unit-000312,unit-of-governance-type,definition
 unit-000312,value,"A session in which the agent answers the person's message, then stops until the person writes again."
@@ -9874,8 +9875,8 @@ unit-000609,contains,unit-000607
 unit-000609,contains,unit-000608
 unit-000609,member-of,unit-000604
 unit-000610,unit-of-governance-type,governance-process
-unit-000610,value,Question the person until the plan or record is agreed in writing.
-unit-000610,technical-statement,A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or record the person named; its result is that plan or record as agreed. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over is not a grill.
+unit-000610,value,Question the person until the plan or idea is agreed in writing.
+unit-000610,technical-statement,"A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or idea the person presented, as `grill-session` states; its result is that subject as agreed. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over with no outcome to agree is not a grill."
 unit-000610,governed-by,unit-000001
 unit-000610,permission,unit-000049
 unit-000610,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
@@ -10006,7 +10007,7 @@ unit-000611,status,active
 unit-000611,performer,agent
 unit-000612,unit-of-governance-type,process-step
 unit-000612,value,Answer the questions put to you. Say enough when you want to stop.
-unit-000612,technical-statement,"Each `response` MUST ask together every question of `grill-plan` whose answer rests on no answer still open, and MUST hold back only those that do. Each has four parts: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before it asks again, and MUST change an earlier decision only by putting it back for agreement. On enough, drafting follows from the decisions agreed so far."
+unit-000612,technical-statement,"Each `response` MUST ask together every question whose answer rests on no open answer: those of `grill-plan` and each further one an answer opens. Each has: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before asking again, and MUST change an earlier decision only by putting it back for agreement. Drafting follows when no question is open or, on enough, from the decisions so far."
 unit-000612,governed-by,unit-000001
 unit-000612,permission,unit-000049
 unit-000612,name-evidence,unit-000072: An imperative verb names the action.
