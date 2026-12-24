@@ -10291,3 +10291,13 @@ unit-000643,member-of,unit-000620
 unit-000643,runs,unit-000635
 unit-000643,part-of,unit-000629
 unit-000643,predecessor,unit-000642
+unit-000644,unit-of-governance-type,call-activity
+unit-000644,value,Run `tidy-build`.
+unit-000644,technical-statement,Call activity in `conduct-build-session`.
+unit-000644,governed-by,unit-000001
+unit-000644,permission,unit-000049
+unit-000644,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000644,member-of,unit-000620
+unit-000644,runs,unit-000636
+unit-000644,part-of,unit-000629
+unit-000644,predecessor,unit-000643
