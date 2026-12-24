@@ -9908,3 +9908,12 @@ unit-000626,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000626,member-of,unit-000620
 unit-000626,value-type,text
 unit-000626,cardinality,exactly-one
+unit-000627,unit-of-governance-type,parameter
+unit-000627,value,"A text naming what a build left undone and each check it added, set by the step that tidies it."
+unit-000627,technical-statement,Each thing left undone is one task in plain words.
+unit-000627,governed-by,unit-000001
+unit-000627,permission,unit-000049
+unit-000627,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000627,member-of,unit-000620
+unit-000627,value-type,text
+unit-000627,cardinality,exactly-one
