@@ -9153,3 +9153,15 @@ unit-000532,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000532,runs,unit-000518
 unit-000532,part-of,unit-000386
 unit-000532,predecessor,unit-000552
+unit-000556,unit-of-governance-type,definition
+unit-000556,value,The attribute on a dataset's register record stating what its owner keeps the dataset for.
+unit-000556,technical-statement,"Key `dataset-purpose`. Value: one sentence naming what the `owner` uses the `read-dataset` for, exact enough to tell whether another serves the same use."
+unit-000556,governed-by,unit-000001
+unit-000556,permission,unit-000049
+unit-000556,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the purpose of a dataset."
+unit-000556,dependency,unit-000004
+unit-000556,dependency,unit-000006
+unit-000556,dependency,unit-000047
+unit-000556,member-of,unit-000108
+unit-000556,value-type,text
+unit-000556,cardinality,at-most-one
