@@ -9756,3 +9756,10 @@ unit-000596,produces,unit-000576
 unit-000596,member-of,unit-000572
 unit-000596,status,active
 unit-000596,performer,agent
+unit-000604,unit-of-governance-type,collection
+unit-000604,value,A collection of the records about testing a plan or record by question.
+unit-000604,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-000604,governed-by,unit-000001
+unit-000604,permission,unit-000049
+unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-000604,dependency,unit-000032
