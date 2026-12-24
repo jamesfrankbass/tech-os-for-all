@@ -9267,3 +9267,20 @@ unit-000566,dependency,unit-000500
 unit-000566,member-of,unit-000108
 unit-000566,value-type,text
 unit-000566,cardinality,any
+unit-000567,unit-of-governance-type,definition
+unit-000567,value,The attribute on a dataset's register record naming the estate asset that holds the dataset.
+unit-000567,technical-statement,"Key `store-asset`. Value: the `variable` of the `record` of the `estate-register`, not `retired`, for the `estate-asset` in which the `read-dataset` is kept: its dataset store, as `confirm-dataset-store` defines one."
+unit-000567,governed-by,unit-000001
+unit-000567,permission,unit-000049
+unit-000567,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the asset that is the store."
+unit-000567,dependency,unit-000004
+unit-000567,dependency,unit-000006
+unit-000567,dependency,unit-000017
+unit-000567,dependency,unit-000002
+unit-000567,dependency,unit-000359
+unit-000567,dependency,unit-000045
+unit-000567,dependency,unit-000316
+unit-000567,dependency,unit-000387
+unit-000567,member-of,unit-000108
+unit-000567,value-type,text
+unit-000567,cardinality,at-most-one
