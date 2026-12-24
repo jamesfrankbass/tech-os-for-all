@@ -9401,3 +9401,20 @@ unit-000563,dependency,unit-000568
 unit-000563,dependency,unit-000569
 unit-000563,dependency,unit-000570
 unit-000563,dependency,unit-000571
+unit-000564,unit-of-governance-type,rule
+unit-000564,value,"Each read dataset the dataset register covers must be declared in it before a table, task, store, view, mirror or program is built for it."
+unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror or program is made for it, or a dataset store or dataset view, as `confirm-dataset-store` and `confirm-dataset-view` define them. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
+unit-000564,governed-by,unit-000001
+unit-000564,permission,unit-000049
+unit-000564,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000564,rationale,"A dataset that no register names is not refreshed or checked, and is built before its owner has said what it is for (loss, cost)."
+unit-000564,rule-execution,unit-000388
+unit-000564,dependency,unit-000006
+unit-000564,dependency,unit-000002
+unit-000564,dependency,unit-000563
+unit-000564,dependency,unit-000148
+unit-000564,dependency,unit-000045
+unit-000564,dependency,unit-000437
+unit-000564,dependency,unit-000387
+unit-000564,dependency,unit-000384
+unit-000564,scope,wherever-adopted
