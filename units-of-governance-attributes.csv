@@ -10331,3 +10331,14 @@ unit-000648,dependency,unit-000647
 unit-000648,dependency,unit-000504
 unit-000648,dependency,unit-000047
 unit-000648,dependency,unit-000006
+unit-000649,unit-of-governance-type,parameter
+unit-000649,value,"A text naming what a dataset is, where its data is today and what its owner wants from it, set by the owner."
+unit-000649,technical-statement,"The owner's own words, in one message. It MAY leave out any point but the first. Its points: what the dataset is and where its data is today; its name; what the owner wants to ask of it; what must not be kept or shown; the first date kept; how fresh it must be; which records count as active; the groups its records are sorted by; who may read it; how long it is kept; what kind of sign-in its `source` uses, never a secret."
+unit-000649,governed-by,unit-000001
+unit-000649,permission,unit-000049
+unit-000649,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000649,dependency,unit-000047
+unit-000649,dependency,unit-000005
+unit-000649,dependency,unit-000647
+unit-000649,value-type,text
+unit-000649,cardinality,exactly-one
