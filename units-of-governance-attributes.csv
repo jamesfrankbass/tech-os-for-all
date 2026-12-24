@@ -9791,3 +9791,20 @@ unit-000625,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000625,member-of,unit-000620
 unit-000625,value-type,text
 unit-000625,cardinality,exactly-one
+unit-000597,unit-of-governance-type,process-step
+unit-000597,value,Do everything you can toward the goal. Stop only for what the person alone can give.
+unit-000597,technical-statement,"Where `session-type` is `grill-session` or `build-session`, the process that the run ran for that type did the work: `goal-evidence` holds, for each check in `session-goal`, what that process's output shows, and the agent MUST do what is still due. Otherwise the agent MUST do the work itself and `goal-evidence` holds what its record states. `session-state` holds what its record states."
+unit-000597,governed-by,unit-000001
+unit-000597,permission,unit-000049
+unit-000597,name-evidence,unit-000072: An imperative verb names the action.
+unit-000597,dependency,unit-000311
+unit-000597,dependency,unit-000582
+unit-000597,needs,unit-000576
+unit-000597,needs,unit-000305
+unit-000597,needs,unit-000608
+unit-000597,needs,unit-000625
+unit-000597,produces,unit-000577
+unit-000597,produces,unit-000578
+unit-000597,member-of,unit-000572
+unit-000597,status,active
+unit-000597,performer,agent
