@@ -9221,3 +9221,18 @@ unit-000560,dependency,unit-000037
 unit-000560,member-of,unit-000108
 unit-000560,value-type,text
 unit-000560,cardinality,any
+unit-000561,unit-of-governance-type,definition
+unit-000561,value,The attribute on a dataset's register record stating which of the dataset's records count as active.
+unit-000561,technical-statement,"Key `active-test`. Value: one sentence stating the test a `record` of the `read-dataset` passes to be active, as the `owner` gave it; all where every record is active. A dataset view, as `confirm-dataset-view` defines one, shows the active records where its reader has chosen no filter. One test serves every dataset view of the dataset. Active here is not the `status` value active."
+unit-000561,governed-by,unit-000001
+unit-000561,permission,unit-000049
+unit-000561,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the test for an active record."
+unit-000561,dependency,unit-000004
+unit-000561,dependency,unit-000006
+unit-000561,dependency,unit-000002
+unit-000561,dependency,unit-000047
+unit-000561,dependency,unit-000384
+unit-000561,dependency,unit-000030
+unit-000561,member-of,unit-000108
+unit-000561,value-type,text
+unit-000561,cardinality,at-most-one
