@@ -9378,7 +9378,7 @@ unit-000570,value-type,text
 unit-000570,cardinality,any
 unit-000571,unit-of-governance-type,definition
 unit-000571,value,The attribute on a dataset's register record stating how long the dataset's records stay in it and their data stays in its mirror.
-unit-000571,technical-statement,"Key `retention-period`. Value: one phrase stating how long a `record` stays selected for the `read-dataset`, and how long its data stays in the mirror, as `confirm-dataset` defines a mirror, as the `owner` gave it; always where both stay without end."
+unit-000571,technical-statement,"Key `retention-period`. Value: one phrase stating how long a `record` stays selected for the `read-dataset`, and how long its data stays in the `mirror`, as the `owner` gave it; always where both stay without end."
 unit-000571,governed-by,unit-000001
 unit-000571,permission,unit-000049
 unit-000571,name-evidence,unit-000069: Appropriateness: retention period is the established records term for how long a record is kept.
@@ -9386,7 +9386,7 @@ unit-000571,dependency,unit-000004
 unit-000571,dependency,unit-000006
 unit-000571,dependency,unit-000002
 unit-000571,dependency,unit-000047
-unit-000571,dependency,unit-000388
+unit-000571,dependency,unit-000648
 unit-000571,member-of,unit-000108
 unit-000571,value-type,text
 unit-000571,cardinality,at-most-one
