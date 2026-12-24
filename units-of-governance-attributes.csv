@@ -9727,3 +9727,18 @@ unit-000594,member-of,unit-000572
 unit-000594,status,active
 unit-000594,performer,person
 unit-000594,manual-reason,Only the person knows what they want from the session.
+unit-000595,unit-of-governance-type,process-step
+unit-000595,value,Settle what kind of session the opening message asks for.
+unit-000595,technical-statement,"`session-type` holds the type the person named or, where none, the one whose `value` fits `opening-message`: `goal-session`, `build-session`, `grill-session` or a later such record. Where two fit, the narrower holds. Where the message states no outcome, or two readings of it lead to different work, and nothing the agent can read settles which, the agent MUST ask one question with a suggested answer, and say first that it waits. Otherwise it MUST NOT wait for a yes."
+unit-000595,governed-by,unit-000001
+unit-000595,permission,unit-000049
+unit-000595,name-evidence,unit-000072: An imperative verb names the action.
+unit-000595,dependency,unit-000019
+unit-000595,dependency,unit-000310
+unit-000595,dependency,unit-000582
+unit-000595,dependency,unit-000311
+unit-000595,needs,unit-000575
+unit-000595,produces,unit-000305
+unit-000595,member-of,unit-000572
+unit-000595,status,active
+unit-000595,performer,agent
