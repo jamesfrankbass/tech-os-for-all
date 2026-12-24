@@ -10112,3 +10112,13 @@ unit-000599,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000599,member-of,unit-000572
 unit-000599,runs,unit-000594
 unit-000599,part-of,unit-000313
+unit-000600,unit-of-governance-type,call-activity
+unit-000600,value,Run `settle-session-type`.
+unit-000600,technical-statement,Call activity in `conduct-session`.
+unit-000600,governed-by,unit-000001
+unit-000600,permission,unit-000049
+unit-000600,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000600,member-of,unit-000572
+unit-000600,runs,unit-000595
+unit-000600,part-of,unit-000313
+unit-000600,predecessor,unit-000599
