@@ -4085,6 +4085,7 @@ unit-000311,permission,unit-000049
 unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000311,dependency,unit-000302
 unit-000311,dependency,unit-000305
+unit-000311,member-of,unit-000572
 unit-000312,unit-of-governance-type,definition
 unit-000312,value,"A session in which the agent answers the person's message, then stops until the person writes again."
 unit-000312,technical-statement,The `session` stays open between messages.
