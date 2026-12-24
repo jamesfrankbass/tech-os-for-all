@@ -9782,3 +9782,12 @@ unit-000620,governed-by,unit-000001
 unit-000620,permission,unit-000049
 unit-000620,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000620,dependency,unit-000032
+unit-000625,unit-of-governance-type,parameter
+unit-000625,value,"A text naming the result of each proof of a build and each finding on it, set by the step that verifies it."
+unit-000625,technical-statement,"One line for each proof: met or not met, then measured (run now and seen), inferred (follows from something run now, which is named) or unverified (not shown, and never met). Each finding MUST be marked important or minor, and fixed or open. A result that no fresh agent gave MUST be marked not independent."
+unit-000625,governed-by,unit-000001
+unit-000625,permission,unit-000049
+unit-000625,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000625,member-of,unit-000620
+unit-000625,value-type,text
+unit-000625,cardinality,exactly-one
