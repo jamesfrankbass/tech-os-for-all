@@ -9624,3 +9624,16 @@ unit-000586,dependency,unit-000276
 unit-000586,member-of,unit-000572
 unit-000586,scope,wherever-adopted
 unit-000586,session-hook,pre-response
+unit-000587,unit-of-governance-type,rule
+unit-000587,value,Each message from the person saying stop or wait must be obeyed before any further action.
+unit-000587,technical-statement,"In any `session`, on a message from the person saying stop or wait, the agent MUST take no further action except writing `session-state`, MUST say what is done and what is not, and MUST go on only when the person says so. The run is paused, not closed."
+unit-000587,governed-by,unit-000001
+unit-000587,permission,unit-000049
+unit-000587,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000587,rationale,An agent told to work without stopping that does not stop when told carries on with work the person has just seen to be wrong.
+unit-000587,rule-execution,unit-000313
+unit-000587,dependency,unit-000302
+unit-000587,dependency,unit-000578
+unit-000587,member-of,unit-000572
+unit-000587,scope,wherever-adopted
+unit-000587,session-hook,person-message
