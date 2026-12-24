@@ -10021,3 +10021,16 @@ unit-000614,member-of,unit-000604
 unit-000614,status,active
 unit-000614,performer,person
 unit-000614,manual-reason,Only the person can make the result binding. This safeguard stops an agent publishing a decision in the person's name.
+unit-000630,unit-of-governance-type,process-step
+unit-000630,value,Size the build. Search for what already does the job.
+unit-000630,technical-statement,"`build-size` holds the size as its record states, and the agent MUST say the size and why in its next `response`. It MUST search the records of the `repository` it works in before it sizes, and MUST prefer using what exists, then extending it, then building new. It MUST name where each fact the build uses is kept, so that the build gives none a second home."
+unit-000630,governed-by,unit-000001
+unit-000630,permission,unit-000049
+unit-000630,name-evidence,unit-000072: An imperative verb names the action.
+unit-000630,dependency,unit-000303
+unit-000630,dependency,unit-000145
+unit-000630,needs,unit-000575
+unit-000630,produces,unit-000621
+unit-000630,member-of,unit-000620
+unit-000630,status,active
+unit-000630,performer,agent
