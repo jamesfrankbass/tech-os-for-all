@@ -9716,3 +9716,14 @@ unit-000593,dependency,unit-000592
 unit-000593,member-of,unit-000572
 unit-000593,scope,wherever-adopted
 unit-000593,session-hook,pre-response
+unit-000594,unit-of-governance-type,process-step
+unit-000594,value,Say what you want done.
+unit-000594,technical-statement,"The message that opens the run is the answer, and the agent MUST NOT ask for it again."
+unit-000594,governed-by,unit-000001
+unit-000594,permission,unit-000049
+unit-000594,name-evidence,unit-000072: An imperative verb names the action.
+unit-000594,produces,unit-000575
+unit-000594,member-of,unit-000572
+unit-000594,status,active
+unit-000594,performer,person
+unit-000594,manual-reason,Only the person knows what they want from the session.
