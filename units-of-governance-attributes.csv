@@ -10523,3 +10523,18 @@ unit-000666,dependency,unit-000562
 unit-000666,dependency,unit-000047
 unit-000666,dependency,unit-000650
 unit-000666,scope,wherever-adopted
+unit-000667,unit-of-governance-type,rule
+unit-000667,value,"Each dataset's name must say exactly what the dataset holds, in words its owner gave or approved."
+unit-000667,technical-statement,"The `variable` of each `record` of the `dataset-register` MUST name what its `read-dataset` holds and nothing wider. The `owner` MUST have given the name, or approved it before the record was written. A name that would also fit another dataset the `tech-estate` holds or its owner plans MUST NOT be used. The rule binds a record first written after its repository held it."
+unit-000667,governed-by,unit-000001
+unit-000667,permission,unit-000049
+unit-000667,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000667,rationale,"A name that could mean many things is built into tables and addresses before its owner sees that it does not say what they meant, and renaming means rebuilding (cost, loss)."
+unit-000667,rule-execution,unit-000388
+unit-000667,dependency,unit-000017
+unit-000667,dependency,unit-000002
+unit-000667,dependency,unit-000563
+unit-000667,dependency,unit-000006
+unit-000667,dependency,unit-000047
+unit-000667,dependency,unit-000315
+unit-000667,scope,wherever-adopted
