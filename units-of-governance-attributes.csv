@@ -4112,7 +4112,7 @@ unit-000313,output,unit-000583
 unit-000313,member-of,unit-000572
 unit-000306,unit-of-governance-type,rule
 unit-000306,value,"Each session must run as the session type the person named, or the agent proposed and the person did not reject."
-unit-000306,technical-statement,"Each `session` MUST run as the `session-type` last named by the person or proposed by the `ai-agent`, a proposal the person rejected not counting. Where there is none, the agent MUST propose one."
+unit-000306,technical-statement,"Each `session` MUST run as the `session-type` last named by the person or proposed by the `ai-agent`, a proposal the person rejected not counting. Where there is none, the agent MUST propose one; answering as a `single-response-session` without naming it counts as proposing it."
 unit-000306,governed-by,unit-000001
 unit-000306,permission,unit-000049
 unit-000306,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -4122,6 +4122,10 @@ unit-000306,dependency,unit-000050
 unit-000306,dependency,unit-000302
 unit-000306,dependency,unit-000305
 unit-000306,scope,wherever-adopted
+unit-000306,member-of,unit-000572
+unit-000306,session-hook,opening
+unit-000306,session-hook,person-message
+unit-000306,dependency,unit-000312
 unit-000307,unit-of-governance-type,rule
 unit-000307,value,Each term with a special meaning that a change adds must be defined by a record or the foundation and used only in that meaning.
 unit-000307,technical-statement,"A word or phrase that a change adds to a record, other than in its `script`, in a sense narrower than or different from its everyday one, MUST be the `variable` or a `preferred-term` of a record that is not `retired`, an `allowed-value` whose key definition or `parameter` states its meaning, or a term that FOUNDATION.md or such a record's `technical-statement` defines, and MUST carry that meaning. Plurals, and spaces for hyphens, still match."
