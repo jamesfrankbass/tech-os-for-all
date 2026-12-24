@@ -5841,15 +5841,24 @@ unit-000387,dependency,unit-000315
 unit-000387,dependency,unit-000005
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
-unit-000388,value,"Confirm a dataset declares its source, its mirror and its read dataset."
-unit-000388,technical-statement,"Placeholder. A source is where a `dataset` is first made. A mirror is the copy of a source that its owner keeps: every item of the source and every value of each item, but for each `reply-field` the owner chose not to keep. Its output and steps are added in a later review round."
+unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
+unit-000388,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `read-dataset` of the `dataset-register` in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `declare-every-call`. Its steps hold two stops for the owner; a run again after WAITING asks nothing. Each `reply-field` is declared by a further run of `confirm-field-register`. Changing a declared dataset, or dropping a field from its `mirror`, is another run."
 unit-000388,governed-by,unit-000001
 unit-000388,permission,unit-000049
 unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
-unit-000388,dependency,unit-000315
-unit-000388,dependency,unit-000005
 unit-000388,dependency,unit-000006
+unit-000388,dependency,unit-000563
 unit-000388,dependency,unit-000504
+unit-000388,dependency,unit-000648
+unit-000388,dependency,unit-000524
+unit-000388,dependency,unit-000369
+unit-000388,dependency,unit-000029
+unit-000388,dependency,unit-000423
+unit-000388,dependency,unit-000375
+unit-000388,dependency,unit-000376
+unit-000388,dependency,unit-000460
+unit-000388,dependency,unit-000525
+unit-000388,output,unit-000653
 unit-000388,status,placeholder
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
