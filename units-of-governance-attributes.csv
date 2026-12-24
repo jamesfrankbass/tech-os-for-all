@@ -9563,3 +9563,16 @@ unit-000583,contains,unit-000577
 unit-000583,contains,unit-000578
 unit-000583,contains,unit-000579
 unit-000583,member-of,unit-000572
+unit-000584,unit-of-governance-type,rule
+unit-000584,value,Each agent instruction file must point to the catalogue its repository adopted and restate none of its records.
+unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the `catalogue` is read. A rule, step or definition that a record of the `catalogue` states MUST NOT be written in it; the file MUST name where the record is read."
+unit-000584,governed-by,unit-000001
+unit-000584,permission,unit-000049
+unit-000584,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000584,rationale,"Instructions copied into a file drift from the records they came from, and a long file is read in full at every session whether it is needed or not."
+unit-000584,rule-execution,unit-000313
+unit-000584,dependency,unit-000573
+unit-000584,dependency,unit-000205
+unit-000584,member-of,unit-000572
+unit-000584,scope,wherever-adopted
+unit-000584,session-hook,opening
