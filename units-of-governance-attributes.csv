@@ -9470,3 +9470,17 @@ unit-000576,dependency,unit-000575
 unit-000576,member-of,unit-000572
 unit-000576,value-type,text
 unit-000576,cardinality,exactly-one
+unit-000578,unit-of-governance-type,parameter
+unit-000578,value,"A text naming a session's goal, what is done, what is open and the next action, set by the step that pursues the goal."
+unit-000578,technical-statement,"Where the agent can write a file, it MUST be kept in one, outside the `session-context` and not in a public place; where it cannot, it MUST be given in full in the `response` that offers to continue. The step that produces it leaves it up to date. It holds `opening-message`, `session-type`, `session-goal`, each correction and decision the person made with its date, what is done, what waits and on whom, each approach rejected with its reason, each idea set aside, and one next action."
+unit-000578,governed-by,unit-000001
+unit-000578,permission,unit-000049
+unit-000578,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000578,dependency,unit-000574
+unit-000578,dependency,unit-000303
+unit-000578,dependency,unit-000575
+unit-000578,dependency,unit-000305
+unit-000578,dependency,unit-000576
+unit-000578,member-of,unit-000572
+unit-000578,value-type,text
+unit-000578,cardinality,exactly-one
