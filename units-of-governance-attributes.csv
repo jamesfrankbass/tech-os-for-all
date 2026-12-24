@@ -9742,3 +9742,17 @@ unit-000595,produces,unit-000305
 unit-000595,member-of,unit-000572
 unit-000595,status,active
 unit-000595,performer,agent
+unit-000596,unit-of-governance-type,process-step
+unit-000596,value,State the goal in one sentence. Add the checks that will show it is reached.
+unit-000596,technical-statement,Produces `session-goal` as its record states. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject.
+unit-000596,governed-by,unit-000001
+unit-000596,permission,unit-000049
+unit-000596,name-evidence,unit-000072: An imperative verb names the action.
+unit-000596,dependency,unit-000145
+unit-000596,dependency,unit-000578
+unit-000596,needs,unit-000575
+unit-000596,needs,unit-000305
+unit-000596,produces,unit-000576
+unit-000596,member-of,unit-000572
+unit-000596,status,active
+unit-000596,performer,agent
