@@ -9945,3 +9945,17 @@ unit-000632,member-of,unit-000620
 unit-000632,status,active
 unit-000632,performer,person
 unit-000632,manual-reason,"Only the person can accept what a large build will change and cost. This safeguard stops an agent building at length, or beyond undoing, what was not wanted."
+unit-000629,unit-of-governance-type,governance-process
+unit-000629,value,"Build something that keeps working, through fixed steps."
+unit-000629,technical-statement,A build is one run of this process; what it makes is the thing `build-session` names. It has cause to run only where `session-type` is `build-session`. Every run passes every step an agent performs that has cause to run; `build-size` changes how deep each goes and whether `approve-build-specification` runs. A build MUST NOT be given as finished on the agent's own word; `build-verification` decides.
+unit-000629,governed-by,unit-000001
+unit-000629,permission,unit-000049
+unit-000629,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying a piece of work through.
+unit-000629,dependency,unit-000582
+unit-000629,dependency,unit-000305
+unit-000629,dependency,unit-000621
+unit-000629,dependency,unit-000632
+unit-000629,dependency,unit-000625
+unit-000629,output,unit-000628
+unit-000629,member-of,unit-000620
+unit-000629,status,placeholder
