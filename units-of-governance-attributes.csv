@@ -10202,3 +10202,13 @@ unit-000617,member-of,unit-000604
 unit-000617,runs,unit-000612
 unit-000617,part-of,unit-000610
 unit-000617,predecessor,unit-000616
+unit-000618,unit-of-governance-type,call-activity
+unit-000618,value,Run `draft-grill-result`.
+unit-000618,technical-statement,Call activity in `conduct-grill-session`.
+unit-000618,governed-by,unit-000001
+unit-000618,permission,unit-000049
+unit-000618,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000618,member-of,unit-000604
+unit-000618,runs,unit-000613
+unit-000618,part-of,unit-000610
+unit-000618,predecessor,unit-000617
