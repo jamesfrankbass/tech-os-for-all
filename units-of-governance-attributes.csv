@@ -9808,3 +9808,15 @@ unit-000597,produces,unit-000578
 unit-000597,member-of,unit-000572
 unit-000597,status,active
 unit-000597,performer,agent
+unit-000598,unit-of-governance-type,process-step
+unit-000598,value,Say whether the goal is reached. Say what is missing where it is not.
+unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check is met. Where a process that did the work ended with the person's approval of its output, nothing was done after it and that output meets every check, that approval is this answer; the agent MUST NOT ask. It MUST NOT ask where `goal-confirmation` stays unset as its record states. A check that waits on someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
+unit-000598,governed-by,unit-000001
+unit-000598,permission,unit-000049
+unit-000598,name-evidence,unit-000072: An imperative verb names the action.
+unit-000598,needs,unit-000577
+unit-000598,produces,unit-000579
+unit-000598,member-of,unit-000572
+unit-000598,status,active
+unit-000598,performer,person
+unit-000598,manual-reason,Only the person can say that what they wanted now exists. This safeguard stops an agent closing work that it alone judged finished.
