@@ -9666,3 +9666,20 @@ unit-000590,member-of,unit-000572
 unit-000590,scope,wherever-adopted
 unit-000590,session-hook,person-message
 unit-000590,session-hook,pre-action
+unit-000591,unit-of-governance-type,rule
+unit-000591,value,Each goal session or grill session must keep a written state from which a new session could continue its work alone.
+unit-000591,technical-statement,"In a `goal-session` or `grill-session`, `session-state` MUST be written when work on `session-goal` starts, and brought up to date whenever a step ends, the person decides something, an approach is rejected or the next action changes. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000591,governed-by,unit-000001
+unit-000591,permission,unit-000049
+unit-000591,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000591,rationale,"What a session knows is lost when it ends or its context is cleared. Work that lives only there is done again, or done differently."
+unit-000591,rule-execution,unit-000313
+unit-000591,dependency,unit-000310
+unit-000591,dependency,unit-000311
+unit-000591,dependency,unit-000578
+unit-000591,dependency,unit-000576
+unit-000591,dependency,unit-000376
+unit-000591,member-of,unit-000572
+unit-000591,scope,wherever-adopted
+unit-000591,session-hook,pre-action
+unit-000591,session-hook,pre-response

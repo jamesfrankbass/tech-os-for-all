@@ -569,3 +569,4 @@ unit-000586,work-until-blocked
 unit-000587,obey-stop-at-once
 unit-000588,ask-before-irreversible-action
 unit-000590,hold-session-goal
+unit-000591,keep-session-state
