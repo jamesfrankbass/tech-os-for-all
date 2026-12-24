@@ -9609,3 +9609,18 @@ unit-000585,member-of,unit-000572
 unit-000585,scope,wherever-adopted
 unit-000585,session-hook,pre-action
 unit-000585,session-hook,pre-response
+unit-000586,unit-of-governance-type,rule
+unit-000586,value,Each stop for the person in a goal session must come only after the agent has done every action it can without them.
+unit-000586,technical-statement,"Before each `response` in a `goal-session` that asks the person for anything or gives the work as done, the agent MUST have done every action toward `session-goal` that needs no answer, approval or act from the person. What needs the person MUST be set aside while the rest goes on. Rule `ask-input-earliest` says what each stop asks for; a stop MUST NOT ask whether to continue."
+unit-000586,governed-by,unit-000001
+unit-000586,permission,unit-000049
+unit-000586,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000586,rationale,"Each stop that the agent could have worked past costs the person a wait and a reply, and turns one sitting into many."
+unit-000586,rule-execution,unit-000313
+unit-000586,dependency,unit-000303
+unit-000586,dependency,unit-000310
+unit-000586,dependency,unit-000576
+unit-000586,dependency,unit-000276
+unit-000586,member-of,unit-000572
+unit-000586,scope,wherever-adopted
+unit-000586,session-hook,pre-response
