@@ -15,7 +15,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register` and `confirm-server` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server` and `conduct-grill-session` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
