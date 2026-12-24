@@ -10428,3 +10428,19 @@ unit-000654,produces,unit-000649
 unit-000654,status,active
 unit-000654,performer,person
 unit-000654,manual-reason,Only the owner knows what the dataset is for and what it means to them.
+unit-000655,unit-of-governance-type,process-step
+unit-000655,value,"Read the owner's description, the registers and the published documentation of the source. Propose every value of the dataset and everything to be built. Make nothing."
+unit-000655,technical-statement,"The agent MUST read `dataset-description`, each `register` on the main branch of the repository whose working copy it runs in, and the published documentation of the `source` or a sample the owner gave. It MUST suggest each value it can work out, and each way the `source` allows of keeping the dataset fresh, best first. It MUST NOT make or install anything, MUST make a `service-call` only as rule `declare-every-call` allows, and MUST NOT ask the owner anything. `dataset-proposal` holds what its record states."
+unit-000655,governed-by,unit-000001
+unit-000655,permission,unit-000049
+unit-000655,name-evidence,unit-000072: An imperative verb names the action.
+unit-000655,dependency,unit-000411
+unit-000655,dependency,unit-000148
+unit-000655,dependency,unit-000647
+unit-000655,dependency,unit-000493
+unit-000655,dependency,unit-000525
+unit-000655,needs,unit-000147
+unit-000655,needs,unit-000649
+unit-000655,produces,unit-000650
+unit-000655,status,active
+unit-000655,performer,agent
