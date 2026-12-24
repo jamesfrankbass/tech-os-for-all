@@ -9177,3 +9177,16 @@ unit-000557,dependency,unit-000002
 unit-000557,member-of,unit-000108
 unit-000557,value-type,text
 unit-000557,cardinality,at-most-one
+unit-000558,unit-of-governance-type,definition
+unit-000558,value,The attribute on a dataset's register record stating the day its owner confirmed what one record describes.
+unit-000558,technical-statement,"Key `dataset-unit-date`. Value: the day on which the `owner` confirmed the `dataset-unit` the record holds, as four-digit year, two-digit month and two-digit day joined by hyphens, no later than the day it is recorded. A `register-entry` that gives a new or changed `dataset-unit` MUST give this date, which MUST NOT then be earlier than the date held."
+unit-000558,governed-by,unit-000001
+unit-000558,permission,unit-000049
+unit-000558,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the date belonging to the dataset unit."
+unit-000558,dependency,unit-000004
+unit-000558,dependency,unit-000047
+unit-000558,dependency,unit-000557
+unit-000558,dependency,unit-000420
+unit-000558,member-of,unit-000108
+unit-000558,value-type,text
+unit-000558,cardinality,at-most-one
