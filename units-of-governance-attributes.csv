@@ -9881,3 +9881,12 @@ unit-000622,dependency,unit-000575
 unit-000622,member-of,unit-000620
 unit-000622,value-type,text
 unit-000622,cardinality,exactly-one
+unit-000623,unit-of-governance-type,parameter
+unit-000623,value,"A yes or no naming whether the person approves a build specification, set by the person."
+unit-000623,technical-statement,"yes: the build starts, and the actions the specification names that need the person's yes, and only those, have it. no: the reply says what to change. Within the step that asks, the agent MUST correct the specification and ask again, until the answer is yes or the person ends the build."
+unit-000623,governed-by,unit-000001
+unit-000623,permission,unit-000049
+unit-000623,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000623,member-of,unit-000620
+unit-000623,value-type,yes-no
+unit-000623,cardinality,exactly-one
