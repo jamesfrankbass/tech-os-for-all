@@ -10103,3 +10103,12 @@ unit-000636,produces,unit-000627
 unit-000636,member-of,unit-000620
 unit-000636,status,active
 unit-000636,performer,agent
+unit-000599,unit-of-governance-type,call-activity
+unit-000599,value,Run `send-opening-message`.
+unit-000599,technical-statement,Call activity in `conduct-session`.
+unit-000599,governed-by,unit-000001
+unit-000599,permission,unit-000049
+unit-000599,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000599,member-of,unit-000572
+unit-000599,runs,unit-000594
+unit-000599,part-of,unit-000313
