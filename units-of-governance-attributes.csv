@@ -9866,8 +9866,8 @@ unit-000609,contains,unit-000607
 unit-000609,contains,unit-000608
 unit-000609,member-of,unit-000604
 unit-000610,unit-of-governance-type,governance-process
-unit-000610,value,Question the person until the plan or record is agreed in writing.
-unit-000610,technical-statement,A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or record the person named; its result is that plan or record as agreed. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over is not a grill.
+unit-000610,value,Question the person until the plan or idea is agreed in writing.
+unit-000610,technical-statement,"A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or idea the person presented, as `grill-session` states; its result is that subject as agreed. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over with no outcome to agree is not a grill."
 unit-000610,governed-by,unit-000001
 unit-000610,permission,unit-000049
 unit-000610,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
