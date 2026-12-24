@@ -10373,3 +10373,18 @@ unit-000668,dependency,unit-000511
 unit-000668,dependency,unit-000510
 unit-000668,value-type,text
 unit-000668,cardinality,exactly-one
+unit-000651,unit-of-governance-type,parameter
+unit-000651,value,"A text naming whether everything approved for a dataset was built as approved, set by the step that builds it."
+unit-000651,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when each thing `dataset-approval` names to be built exists as both `dataset-approval` and the dataset's `record` in the `dataset-register` on the main branch state it, the `read-dataset` holds the records `dataset-approval` selects from what its `source` has given, and nothing else was made for the dataset. It MUST be WAITING where only a service's answer is awaited. Otherwise it MUST be ACTION, naming each thing that differs or is missing and what the owner does."
+unit-000651,governed-by,unit-000001
+unit-000651,permission,unit-000049
+unit-000651,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000651,dependency,unit-000190
+unit-000651,dependency,unit-000668
+unit-000651,dependency,unit-000002
+unit-000651,dependency,unit-000563
+unit-000651,dependency,unit-000148
+unit-000651,dependency,unit-000006
+unit-000651,dependency,unit-000647
+unit-000651,value-type,text
+unit-000651,cardinality,exactly-one
