@@ -9890,3 +9890,12 @@ unit-000623,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000623,member-of,unit-000620
 unit-000623,value-type,yes-no
 unit-000623,cardinality,exactly-one
+unit-000624,unit-of-governance-type,parameter
+unit-000624,value,"A text naming every file, record and setting a build made or changed, set by the step that makes it."
+unit-000624,technical-statement,"One line each, with where it is kept."
+unit-000624,governed-by,unit-000001
+unit-000624,permission,unit-000049
+unit-000624,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000624,member-of,unit-000620
+unit-000624,value-type,text
+unit-000624,cardinality,exactly-one
