@@ -10357,3 +10357,19 @@ unit-000650,dependency,unit-000006
 unit-000650,dependency,unit-000562
 unit-000650,value-type,text
 unit-000650,cardinality,exactly-one
+unit-000668,unit-of-governance-type,parameter
+unit-000668,value,"A text naming a dataset's proposal as its owner approved it, set by the owner."
+unit-000668,technical-statement,"The `dataset-proposal` as the owner's last reply in the stop of `approve-dataset-proposal` left it: each value, and each thing to be built, that the owner approved or changed. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is built, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for the dataset. It MUST hold no secret, as rule `no-secret-in-register` defines one. Its list of fields kept stands for a field only until that field's `record` in the `field-register` holds `mirrored`, which then governs."
+unit-000668,governed-by,unit-000001
+unit-000668,permission,unit-000049
+unit-000668,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000668,dependency,unit-000650
+unit-000668,dependency,unit-000047
+unit-000668,dependency,unit-000054
+unit-000668,dependency,unit-000375
+unit-000668,dependency,unit-000376
+unit-000668,dependency,unit-000002
+unit-000668,dependency,unit-000511
+unit-000668,dependency,unit-000510
+unit-000668,value-type,text
+unit-000668,cardinality,exactly-one
