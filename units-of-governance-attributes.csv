@@ -10072,3 +10072,17 @@ unit-000634,produces,unit-000625
 unit-000634,member-of,unit-000620
 unit-000634,status,active
 unit-000634,performer,agent
+unit-000635,unit-of-governance-type,process-step
+unit-000635,value,"Put the build where it runs, by the repository's own route. Confirm the running copy changed."
+unit-000635,technical-statement,Landing a build is putting it where it runs. This step has cause to run only where `build-verification` shows as met every check that can be measured before landing. The agent MUST land it by the route the `repository` requires for a change of its kind. `landing-proof` holds what its record states.
+unit-000635,governed-by,unit-000001
+unit-000635,permission,unit-000049
+unit-000635,name-evidence,unit-000072: An imperative verb names the action.
+unit-000635,dependency,unit-000145
+unit-000635,needs,unit-000625
+unit-000635,needs,unit-000624
+unit-000635,needs,unit-000623
+unit-000635,produces,unit-000626
+unit-000635,member-of,unit-000620
+unit-000635,status,active
+unit-000635,performer,agent
