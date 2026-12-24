@@ -4091,7 +4091,7 @@ unit-000312,name-evidence,unit-000069: Transparency: names the session by what i
 unit-000312,dependency,unit-000302
 unit-000312,dependency,unit-000305
 unit-000313,unit-of-governance-type,governance-process
-unit-000313,value,Conduct each session.
+unit-000313,value,"Conduct the work a person asks an AI agent for, across sessions."
 unit-000313,technical-statement,Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round.
 unit-000313,governed-by,unit-000001
 unit-000313,permission,unit-000049
@@ -4099,6 +4099,12 @@ unit-000313,name-evidence,unit-000069: Appropriateness: conduct is the everyday 
 unit-000313,dependency,unit-000302
 unit-000313,member-of,unit-000115
 unit-000313,status,placeholder
+unit-000313,dependency,unit-000581
+unit-000313,dependency,unit-000312
+unit-000313,dependency,unit-000305
+unit-000313,dependency,unit-000575
+unit-000313,output,unit-000583
+unit-000313,member-of,unit-000572
 unit-000306,unit-of-governance-type,rule
 unit-000306,value,"Each session must run as the session type the person named, or the agent proposed and the person did not reject."
 unit-000306,technical-statement,"Each `session` MUST run as the `session-type` last named by the person or proposed by the `ai-agent`, a proposal the person rejected not counting. Where there is none, the agent MUST propose one."
