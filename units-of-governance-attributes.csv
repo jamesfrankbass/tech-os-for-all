@@ -10142,3 +10142,13 @@ unit-000645,member-of,unit-000572
 unit-000645,runs,unit-000610
 unit-000645,part-of,unit-000313
 unit-000645,predecessor,unit-000601
+unit-000646,unit-of-governance-type,call-activity
+unit-000646,value,Run `conduct-build-session`.
+unit-000646,technical-statement,Call activity in `conduct-session`.
+unit-000646,governed-by,unit-000001
+unit-000646,permission,unit-000049
+unit-000646,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-000646,member-of,unit-000572
+unit-000646,runs,unit-000629
+unit-000646,part-of,unit-000313
+unit-000646,predecessor,unit-000601
