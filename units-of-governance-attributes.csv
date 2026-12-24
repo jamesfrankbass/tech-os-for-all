@@ -4076,6 +4076,7 @@ unit-000310,permission,unit-000049
 unit-000310,name-evidence,unit-000069: Transparency: names the session by what it is for.
 unit-000310,dependency,unit-000302
 unit-000310,dependency,unit-000305
+unit-000310,member-of,unit-000572
 unit-000311,unit-of-governance-type,definition
 unit-000311,value,A session in which the agent questions the person to test a plan or record before it is decided.
 unit-000311,technical-statement,The plan or record is the one the person named.
