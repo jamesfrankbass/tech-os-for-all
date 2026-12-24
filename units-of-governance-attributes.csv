@@ -10444,3 +10444,18 @@ unit-000655,needs,unit-000649
 unit-000655,produces,unit-000650
 unit-000655,status,active
 unit-000655,performer,agent
+unit-000656,unit-of-governance-type,process-step
+unit-000656,value,"Approve the proposal in one reply, or name each value you want changed. State what one record describes. Do each action it lists, as your agent guides you."
+unit-000656,technical-statement,"The agent MUST show `dataset-proposal` whole, in one message, and say what the reply approves: writing each `register-entry` it names, as rule `register-checks` requires, and building each thing it names. Where a reply changes a value, the agent MUST show, in that stop, each thing the change alters. The owner's last reply in that stop is the approval: it sets `dataset-approval` and each `register-entry`, which MUST hold only what the owner gave or confirmed. The agent MUST guide each action the proposal lists for the owner within that stop, as rule `guide-each-screen` requires."
+unit-000656,governed-by,unit-000001
+unit-000656,permission,unit-000049
+unit-000656,name-evidence,unit-000072: An imperative verb names the action.
+unit-000656,dependency,unit-000423
+unit-000656,dependency,unit-000460
+unit-000656,dependency,unit-000047
+unit-000656,needs,unit-000650
+unit-000656,produces,unit-000420
+unit-000656,produces,unit-000668
+unit-000656,status,active
+unit-000656,performer,person
+unit-000656,manual-reason,"Only the owner can say what their dataset holds, what one record of it describes and who may read it. This safeguard stops an agent setting a dataset's values itself."
