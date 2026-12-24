@@ -10459,3 +10459,27 @@ unit-000656,produces,unit-000668
 unit-000656,status,active
 unit-000656,performer,person
 unit-000656,manual-reason,"Only the owner can say what their dataset holds, what one record of it describes and who may read it. This safeguard stops an agent setting a dataset's values itself."
+unit-000657,unit-of-governance-type,process-step
+unit-000657,value,"Build each thing the owner approved, exactly as approved. Fill the dataset from its source. Stop and say so where a thing cannot be built as approved."
+unit-000657,technical-statement,"Covers the dataset a `register-entry` of the run names; it has no cause to run without one. The agent MUST make each table and program `dataset-approval` names, the `mirror` where it names one, and what each `view-address` serves, each as its `record` in the `dataset-register` states, and, unless the `source` is the owner's own entries, MUST fill the `mirror` and the `read-dataset` from it. It MUST make a `service-call` only as rule `declare-every-call` allows. It MUST make nothing else, as rule `build-dataset-as-approved` requires, and MUST change the main branch only by a `pull-request`. Its result MUST be as `dataset-build-state` states."
+unit-000657,governed-by,unit-000001
+unit-000657,permission,unit-000049
+unit-000657,name-evidence,unit-000072: An imperative verb names the action.
+unit-000657,dependency,unit-000420
+unit-000657,dependency,unit-000002
+unit-000657,dependency,unit-000563
+unit-000657,dependency,unit-000648
+unit-000657,dependency,unit-000562
+unit-000657,dependency,unit-000006
+unit-000657,dependency,unit-000647
+unit-000657,dependency,unit-000493
+unit-000657,dependency,unit-000525
+unit-000657,dependency,unit-000056
+unit-000657,needs,unit-000147
+unit-000657,needs,unit-000420
+unit-000657,needs,unit-000668
+unit-000657,produces,unit-000651
+unit-000657,prerequisite,unit-000170
+unit-000657,prerequisite,unit-000422
+unit-000657,status,active
+unit-000657,performer,agent
