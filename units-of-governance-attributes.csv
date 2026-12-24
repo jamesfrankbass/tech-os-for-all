@@ -10573,3 +10573,12 @@ unit-000661,runs,unit-000655
 unit-000661,part-of,unit-000388
 unit-000661,predecessor,unit-000659
 unit-000661,predecessor,unit-000660
+unit-000662,unit-of-governance-type,call-activity
+unit-000662,value,Run `approve-dataset-proposal`.
+unit-000662,technical-statement,Call activity in `confirm-dataset`.
+unit-000662,governed-by,unit-000001
+unit-000662,permission,unit-000049
+unit-000662,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000662,runs,unit-000656
+unit-000662,part-of,unit-000388
+unit-000662,predecessor,unit-000661
