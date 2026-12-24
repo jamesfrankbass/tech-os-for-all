@@ -10342,3 +10342,18 @@ unit-000649,dependency,unit-000005
 unit-000649,dependency,unit-000647
 unit-000649,value-type,text
 unit-000649,cardinality,exactly-one
+unit-000650,unit-of-governance-type,parameter
+unit-000650,value,"A text naming every value proposed for a dataset and each thing to be built for it, set by the step that drafts it."
+unit-000650,technical-statement,"One item for the dataset's name and each key the `dataset-register` names, with the value suggested and why. For `dataset-unit` it holds the question rule `owner-confirms-dataset-unit` requires. It also holds: each `register-entry` the run would record; each field of the `source` suggested to keep, personal data marked; which records the `read-dataset` selects, and each key with its meaning; each table and program to build; each way of keeping it fresh; what each `view-address` shows and who may read it; how the owner learns of a failed refresh; what only the owner can do; each known weakness."
+unit-000650,governed-by,unit-000001
+unit-000650,permission,unit-000049
+unit-000650,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000650,dependency,unit-000563
+unit-000650,dependency,unit-000047
+unit-000650,dependency,unit-000557
+unit-000650,dependency,unit-000420
+unit-000650,dependency,unit-000647
+unit-000650,dependency,unit-000006
+unit-000650,dependency,unit-000562
+unit-000650,value-type,text
+unit-000650,cardinality,exactly-one
