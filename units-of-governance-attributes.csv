@@ -9860,3 +9860,14 @@ unit-000610,dependency,unit-000311
 unit-000610,output,unit-000609
 unit-000610,member-of,unit-000604
 unit-000610,status,placeholder
+unit-000621,unit-of-governance-type,parameter
+unit-000621,value,"A choice naming how large a build is, set by the step that classifies it."
+unit-000621,technical-statement,"large: touches other people's work, holds an action that cannot be undone, or needs more than one sitting or place. small: any other build. Where the person states a size, `build-size` MUST hold it."
+unit-000621,governed-by,unit-000001
+unit-000621,permission,unit-000049
+unit-000621,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000621,member-of,unit-000620
+unit-000621,value-type,enum
+unit-000621,cardinality,exactly-one
+unit-000621,allowed-value,small
+unit-000621,allowed-value,large
