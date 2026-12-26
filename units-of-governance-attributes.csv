@@ -10612,3 +10612,21 @@ unit-000665,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000665,runs,unit-000658
 unit-000665,part-of,unit-000388
 unit-000665,predecessor,unit-000664
+unit-000669,unit-of-governance-type,rule
+unit-000669,value,"Each change the owner approved must be put into use without being approved again, unless its result would differ or another approval is still needed."
+unit-000669,technical-statement,"The `owner`'s instruction stating the exact change is an approval. One approval MAY cover any number of records, and covers each step until the change is in use, `pull-request` and merge included. The `ai-agent` MUST NOT ask again for what it covers, or ask the owner to open or merge a pull request. It MUST ask again where the result would differ from what was approved or a record, such as `ask-before-irreversible-action` or `decide-each-change`, needs an approval not yet given, and nowhere else."
+unit-000669,governed-by,unit-000001
+unit-000669,permission,unit-000049
+unit-000669,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000669,rationale,Asking again for an approved change wastes the owner's time and does not scale to many records.
+unit-000669,rule-execution,unit-000313
+unit-000669,dependency,unit-000047
+unit-000669,dependency,unit-000050
+unit-000669,dependency,unit-000056
+unit-000669,dependency,unit-000085
+unit-000669,dependency,unit-000588
+unit-000669,member-of,unit-000572
+unit-000669,member-of,unit-000111
+unit-000669,scope,wherever-adopted
+unit-000669,session-hook,pre-action
+unit-000669,session-hook,pre-response
