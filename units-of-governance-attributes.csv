@@ -795,7 +795,7 @@ unit-000084,member-of,unit-000109
 unit-000084,scope,wherever-adopted
 unit-000085,unit-of-governance-type,rule
 unit-000085,value,"Each change in a review round must receive the owner's decision, recorded against its patch identity, before the round merges."
-unit-000085,technical-statement,Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Reject and defer remove the commit before merge.
+unit-000085,technical-statement,"Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Where the `owner` approved everything a commit changes, files and removals included, exactly as it stands, before the commit was made, that approval, quoted on the pull request with the commit's patch identity, is its approve decision, unless an `assessor` marked a finding on it blocking. Reject and defer remove the commit before merge."
 unit-000085,governed-by,unit-000001
 unit-000085,permission,unit-000049
 unit-000085,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -805,6 +805,7 @@ unit-000085,dependency,unit-000052
 unit-000085,dependency,unit-000057
 unit-000085,dependency,unit-000047
 unit-000085,dependency,unit-000060
+unit-000085,dependency,unit-000292
 unit-000085,member-of,unit-000111
 unit-000085,scope,wherever-adopted
 unit-000086,unit-of-governance-type,rule
@@ -3500,14 +3501,15 @@ unit-000232,status,active
 unit-000232,prerequisite,unit-000231
 unit-000232,performer,agent
 unit-000234,unit-of-governance-type,process-step
-unit-000234,value,Decide every card of the batch in one reply.
-unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each request it set waiting with the reason. The owner's reply gives approve, reject or defer for each card. A reply approves only cards that message presented. The agent MUST quote that reply, with the `closing-batch-commit` and `closing-batch-decision` values, on the pull request before `merge-closing-batch` runs. It has no cause to run when no batch was drafted."
+unit-000234,value,"Decide, in one reply, every card of the batch you have not already approved."
+unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each request it set waiting with the reason. The owner's reply gives approve, reject or defer for each card, and approves only cards that message presented. A card approved earlier, as rule `decide-each-change` states, needs no reply; where all are, the agent MUST go on without one. The agent MUST quote that reply and each earlier approval, with the `closing-batch-commit` and `closing-batch-decision` values, on the pull request before `merge-closing-batch` runs. It has no cause to run when no batch was drafted."
 unit-000234,governed-by,unit-000001
 unit-000234,permission,unit-000049
 unit-000234,name-evidence,unit-000072: An imperative verb names the action.
 unit-000234,dependency,unit-000223
 unit-000234,dependency,unit-000060
 unit-000234,dependency,unit-000047
+unit-000234,dependency,unit-000085
 unit-000234,needs,unit-000243
 unit-000234,produces,unit-000245
 unit-000234,member-of,unit-000209
@@ -10610,3 +10612,21 @@ unit-000665,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000665,runs,unit-000658
 unit-000665,part-of,unit-000388
 unit-000665,predecessor,unit-000664
+unit-000669,unit-of-governance-type,rule
+unit-000669,value,"Each change the owner approved must be put into use without being approved again, unless its result would differ or another approval is still needed."
+unit-000669,technical-statement,"The `owner`'s instruction stating the exact change is an approval. One approval MAY cover any number of records, and covers each step until the change is in use, `pull-request` and merge included. The `ai-agent` MUST NOT ask again for what it covers, or ask the owner to open or merge a pull request. It MUST ask again where the result would differ from what was approved or a record, such as `ask-before-irreversible-action` or `decide-each-change`, needs an approval not yet given, and nowhere else."
+unit-000669,governed-by,unit-000001
+unit-000669,permission,unit-000049
+unit-000669,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000669,rationale,Asking again for an approved change wastes the owner's time and does not scale to many records.
+unit-000669,rule-execution,unit-000313
+unit-000669,dependency,unit-000047
+unit-000669,dependency,unit-000050
+unit-000669,dependency,unit-000056
+unit-000669,dependency,unit-000085
+unit-000669,dependency,unit-000588
+unit-000669,member-of,unit-000572
+unit-000669,member-of,unit-000111
+unit-000669,scope,wherever-adopted
+unit-000669,session-hook,pre-action
+unit-000669,session-hook,pre-response
