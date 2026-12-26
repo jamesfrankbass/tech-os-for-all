@@ -3501,14 +3501,15 @@ unit-000232,status,active
 unit-000232,prerequisite,unit-000231
 unit-000232,performer,agent
 unit-000234,unit-of-governance-type,process-step
-unit-000234,value,Decide every card of the batch in one reply.
-unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each request it set waiting with the reason. The owner's reply gives approve, reject or defer for each card. A reply approves only cards that message presented. The agent MUST quote that reply, with the `closing-batch-commit` and `closing-batch-decision` values, on the pull request before `merge-closing-batch` runs. It has no cause to run when no batch was drafted."
+unit-000234,value,"Decide, in one reply, every card of the batch you have not already approved."
+unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each request it set waiting with the reason. The owner's reply gives approve, reject or defer for each card, and approves only cards that message presented. A card approved earlier, as rule `decide-each-change` states, needs no reply; where all are, the agent MUST go on without one. The agent MUST quote that reply and each earlier approval, with the `closing-batch-commit` and `closing-batch-decision` values, on the pull request before `merge-closing-batch` runs. It has no cause to run when no batch was drafted."
 unit-000234,governed-by,unit-000001
 unit-000234,permission,unit-000049
 unit-000234,name-evidence,unit-000072: An imperative verb names the action.
 unit-000234,dependency,unit-000223
 unit-000234,dependency,unit-000060
 unit-000234,dependency,unit-000047
+unit-000234,dependency,unit-000085
 unit-000234,needs,unit-000243
 unit-000234,produces,unit-000245
 unit-000234,member-of,unit-000209
