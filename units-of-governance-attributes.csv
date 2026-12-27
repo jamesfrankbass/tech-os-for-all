@@ -10658,3 +10658,17 @@ unit-000671,dependency,unit-000420
 unit-000671,dependency,unit-000047
 unit-000671,value-type,text
 unit-000671,cardinality,exactly-one
+unit-000672,unit-of-governance-type,parameter
+unit-000672,value,"A text naming a dataset store's proposal as its owner approved it, set by the owner."
+unit-000672,technical-statement,"The `dataset-store-proposal` as the owner's last reply to it left it: the kind of `dataset-store`, its region, and each other value the owner approved or changed. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is opened, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that store. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000672,governed-by,unit-000001
+unit-000672,permission,unit-000049
+unit-000672,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000672,dependency,unit-000671
+unit-000672,dependency,unit-000047
+unit-000672,dependency,unit-000670
+unit-000672,dependency,unit-000054
+unit-000672,dependency,unit-000375
+unit-000672,dependency,unit-000376
+unit-000672,value-type,text
+unit-000672,cardinality,exactly-one
