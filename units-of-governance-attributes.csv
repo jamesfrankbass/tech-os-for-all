@@ -10830,3 +10830,12 @@ unit-000683,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000683,runs,unit-000676
 unit-000683,part-of,unit-000387
 unit-000683,predecessor,unit-000682
+unit-000684,unit-of-governance-type,call-activity
+unit-000684,value,Run `choose-dataset-store`.
+unit-000684,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000684,governed-by,unit-000001
+unit-000684,permission,unit-000049
+unit-000684,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000684,runs,unit-000677
+unit-000684,part-of,unit-000387
+unit-000684,predecessor,unit-000683
