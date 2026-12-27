@@ -10710,3 +10710,20 @@ unit-000675,contains,unit-000421
 unit-000675,contains,unit-000674
 unit-000675,dependency,unit-000190
 unit-000675,dependency,unit-000047
+unit-000676,unit-of-governance-type,process-step
+unit-000676,value,Read the registers and what each kind of store costs today. Propose one store and every value it needs. Make nothing.
+unit-000676,technical-statement,"The agent MUST read each `register` on the main branch of the repository whose working copy it runs in, and the published terms of each service it compares. Where the `estate-register` declares a `dataset-store`, it MUST propose keeping that one, or say why another is better. It MUST suggest each value it can work out. It MUST NOT open, change or buy anything, MUST make a `service-call` only as rule `declare-every-call` allows, and MUST NOT ask the owner anything. It MUST propose a `register-entry` for each `service-call` the proof needs that no register declares. `dataset-store-proposal` holds what its record states."
+unit-000676,governed-by,unit-000001
+unit-000676,permission,unit-000049
+unit-000676,name-evidence,unit-000072: An imperative verb names the action.
+unit-000676,dependency,unit-000411
+unit-000676,dependency,unit-000148
+unit-000676,dependency,unit-000359
+unit-000676,dependency,unit-000670
+unit-000676,dependency,unit-000493
+unit-000676,dependency,unit-000525
+unit-000676,dependency,unit-000420
+unit-000676,needs,unit-000147
+unit-000676,produces,unit-000671
+unit-000676,status,active
+unit-000676,performer,agent
