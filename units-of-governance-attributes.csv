@@ -10742,3 +10742,18 @@ unit-000677,produces,unit-000420
 unit-000677,status,active
 unit-000677,performer,person
 unit-000677,manual-reason,Only the owner can say where their data may be kept and what they will pay for it. This safeguard stops an agent choosing or buying a store by itself.
+unit-000678,unit-of-governance-type,process-step
+unit-000678,value,"Do each action on the one list your agent gives you, as it guides you. Put each secret in your secret store, never in the conversation."
+unit-000678,technical-statement,"The list MUST hold every action `dataset-store-approval` leaves to the `owner`, such as opening an account or making a secret, and each that gives the store its address. The agent MUST guide each as rule `guide-each-screen` requires. The step has no cause to run where there is none. Each secret MUST go straight into the secret store, as `confirm-secret-store` defines one. Where a value cannot be had as approved, the run ends there: the owner MUST close what they opened, the agent MUST NOT record any `register-entry`, and a further run proposes another store. The owner's reply sets `dataset-store-access`."
+unit-000678,governed-by,unit-000001
+unit-000678,permission,unit-000049
+unit-000678,name-evidence,unit-000072: An imperative verb names the action.
+unit-000678,dependency,unit-000047
+unit-000678,dependency,unit-000460
+unit-000678,dependency,unit-000382
+unit-000678,dependency,unit-000420
+unit-000678,needs,unit-000672
+unit-000678,produces,unit-000673
+unit-000678,status,active
+unit-000678,performer,person
+unit-000678,manual-reason,"Only the owner can open an account, pay for a plan or make a secret in their own name. This safeguard stops an agent giving itself access or calling a service no register declares yet."
