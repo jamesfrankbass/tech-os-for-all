@@ -10772,3 +10772,23 @@ unit-000679,prerequisite,unit-000170
 unit-000679,prerequisite,unit-000422
 unit-000679,status,active
 unit-000679,performer,agent
+unit-000680,unit-of-governance-type,rule
+unit-000680,value,Each dataset must be kept in a declared store its owner controls.
+unit-000680,technical-statement,"Each `record` of a `read-dataset` that the `dataset-register` covers MUST be kept in a `dataset-store`, held as rule `control-every-asset` requires, whose latest `dataset-store-proof-state` other than WAITING is CONFIRMED or FIXED, and the `store-asset` of the dataset's own `record` MUST name that store. Its `mirror` MAY be kept in another `estate-asset`, as `mirror-path` allows. A dataset kept elsewhere when its repository first held this rule MUST be moved by a run of `confirm-dataset`, or its place declared and proved as a `dataset-store`, before anything is next made or altered for it; adding or refreshing its records does not count."
+unit-000680,governed-by,unit-000001
+unit-000680,permission,unit-000049
+unit-000680,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000680,rationale,A dataset held only inside a platform is gone when that account is closed (loss) and cannot be taken elsewhere or combined with other data (lock-in).
+unit-000680,rule-execution,unit-000388
+unit-000680,dependency,unit-000002
+unit-000680,dependency,unit-000006
+unit-000680,dependency,unit-000563
+unit-000680,dependency,unit-000670
+unit-000680,dependency,unit-000319
+unit-000680,dependency,unit-000674
+unit-000680,dependency,unit-000567
+unit-000680,dependency,unit-000648
+unit-000680,dependency,unit-000316
+unit-000680,dependency,unit-000568
+unit-000680,dependency,unit-000388
+unit-000680,scope,wherever-adopted
