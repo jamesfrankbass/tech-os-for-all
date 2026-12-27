@@ -10727,3 +10727,18 @@ unit-000676,needs,unit-000147
 unit-000676,produces,unit-000671
 unit-000676,status,active
 unit-000676,performer,agent
+unit-000677,unit-of-governance-type,process-step
+unit-000677,value,"Choose the kind of store and the region that keeps your data. Approve the rest as suggested, or name each value you want changed."
+unit-000677,technical-statement,"The agent MUST show `dataset-store-proposal` whole, in one message, and say what the reply approves: the plan and its fee, writing each `register-entry`, as rule `register-checks` requires, what the agent sets up, and each test. Where a reply changes a value, the agent MUST show, in that stop, each value the change alters. The owner's last reply in that stop, given after seeing them, is the approval: it sets `dataset-store-approval` and each `register-entry`. A value known only once the store is open MUST be shown as awaited, and MUST be completed only from `dataset-store-access`; the approval covers that."
+unit-000677,governed-by,unit-000001
+unit-000677,permission,unit-000049
+unit-000677,name-evidence,unit-000072: An imperative verb names the action.
+unit-000677,dependency,unit-000423
+unit-000677,dependency,unit-000047
+unit-000677,dependency,unit-000673
+unit-000677,needs,unit-000671
+unit-000677,produces,unit-000672
+unit-000677,produces,unit-000420
+unit-000677,status,active
+unit-000677,performer,person
+unit-000677,manual-reason,Only the owner can say where their data may be kept and what they will pay for it. This safeguard stops an agent choosing or buying a store by itself.
