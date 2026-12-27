@@ -10700,3 +10700,13 @@ unit-000674,dependency,unit-000382
 unit-000674,dependency,unit-000047
 unit-000674,value-type,text
 unit-000674,cardinality,exactly-one
+unit-000675,unit-of-governance-type,definition
+unit-000675,value,"A statement of whether the dataset store is declared, works, is backed up and can be left without loss."
+unit-000675,technical-statement,"The output of `confirm-dataset-store`. The store is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `dataset-store-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000675,governed-by,unit-000001
+unit-000675,permission,unit-000049
+unit-000675,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000675,contains,unit-000421
+unit-000675,contains,unit-000674
+unit-000675,dependency,unit-000190
+unit-000675,dependency,unit-000047
