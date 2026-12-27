@@ -10792,3 +10792,16 @@ unit-000680,dependency,unit-000316
 unit-000680,dependency,unit-000568
 unit-000680,dependency,unit-000388
 unit-000680,scope,wherever-adopted
+unit-000681,unit-of-governance-type,rule
+unit-000681,value,"Each dataset store must be proved on test data that is then removed, with nothing made that belongs to a dataset."
+unit-000681,technical-statement,"Each `dataset-store` MUST be proved on test data that is then removed, as `dataset-store-proof-state` states. A run of `confirm-dataset-store` MUST NOT make a database, table or name for a dataset, or alter anything the `dataset-store` holds for one. Its test data MUST be made up for the test, hold nothing taken from a dataset or about a person, and be kept apart under a name that says it is a test; in a `repository`, on a branch that is then deleted. What a dataset needs in the store is made only as rule `build-dataset-as-approved` states."
+unit-000681,governed-by,unit-000001
+unit-000681,permission,unit-000049
+unit-000681,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000681,rationale,"A store whose backup or export was never tried can lose its data or hold it captive (loss, lock-in), a table or name made before its owner approved the dataset has to be rebuilt (cost), and a test on real records can destroy or show them (loss, leak)."
+unit-000681,rule-execution,unit-000387
+unit-000681,dependency,unit-000670
+unit-000681,dependency,unit-000674
+unit-000681,dependency,unit-000145
+unit-000681,dependency,unit-000666
+unit-000681,scope,wherever-adopted
