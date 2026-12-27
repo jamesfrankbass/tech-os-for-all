@@ -10643,3 +10643,18 @@ unit-000670,dependency,unit-000350
 unit-000670,dependency,unit-000047
 unit-000670,dependency,unit-000436
 unit-000670,dependency,unit-000145
+unit-000671,unit-of-governance-type,parameter
+unit-000671,value,"A text naming the dataset store proposed for a tech estate and every value it needs, set by the step that drafts it."
+unit-000671,technical-statement,"Opens with why a `dataset-store` is needed, naming each `record` of the `dataset-register` whose `store-asset` names no confirmed one. It compares each kind of store that `dataset-store` names, each with its cost and each kind of `tech-risk` it reduces and adds, and recommends one. For that one it states: region, the other regions offered, and whether it can change; plan and fee; each `register-entry`; address, where known; each secret's name; backup, restore and export; each test; what the agent sets up; what only the `owner` can do; each known weakness, one being a backup only in the store's own account."
+unit-000671,governed-by,unit-000001
+unit-000671,permission,unit-000049
+unit-000671,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000671,dependency,unit-000670
+unit-000671,dependency,unit-000002
+unit-000671,dependency,unit-000563
+unit-000671,dependency,unit-000567
+unit-000671,dependency,unit-000317
+unit-000671,dependency,unit-000420
+unit-000671,dependency,unit-000047
+unit-000671,value-type,text
+unit-000671,cardinality,exactly-one
