@@ -10630,3 +10630,17 @@ unit-000669,member-of,unit-000111
 unit-000669,scope,wherever-adopted
 unit-000669,session-hook,pre-action
 unit-000669,session-hook,pre-response
+unit-000670,unit-of-governance-type,definition
+unit-000670,value,"An estate asset that its owner declares, or is about to declare, for keeping their datasets."
+unit-000670,technical-statement,"An `estate-asset` whose `record` in the `estate-register`, not `retired`, states in its `purpose` that it keeps its `owner`'s datasets. It MAY be a database a provider runs, a database on a `server`, backed up outside it, or a private `repository`. One proposed or opened but not yet declared is called so too. One kept only to restore or stand in for another is not a dataset store."
+unit-000670,governed-by,unit-000001
+unit-000670,permission,unit-000049
+unit-000670,name-evidence,unit-000069: Appropriateness: store is the everyday word for a place where things are kept.
+unit-000670,dependency,unit-000316
+unit-000670,dependency,unit-000002
+unit-000670,dependency,unit-000359
+unit-000670,dependency,unit-000045
+unit-000670,dependency,unit-000350
+unit-000670,dependency,unit-000047
+unit-000670,dependency,unit-000436
+unit-000670,dependency,unit-000145
