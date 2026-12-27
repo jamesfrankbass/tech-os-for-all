@@ -10757,3 +10757,18 @@ unit-000678,produces,unit-000673
 unit-000678,status,active
 unit-000678,performer,person
 unit-000678,manual-reason,"Only the owner can open an account, pay for a plan or make a secret in their own name. This safeguard stops an agent giving itself access or calling a service no register declares yet."
+unit-000679,unit-of-governance-type,process-step
+unit-000679,value,"Set up what the approval leaves to your agent. Prove the store on test data, its backup and its export included. Remove the test data."
+unit-000679,technical-statement,"The agent MUST set up only what `dataset-store-approval` leaves to it. It MUST then show that access without a secret is refused, write test data, read it back, back it up, delete it, restore it without writing over anything else the `dataset-store` holds, and export it in the read format of FOUNDATION.md section 2. It MUST give the owner the count at each point. It MUST remove the test data, exported copy included, once no backup is awaited, and change nothing else. A run again after WAITING goes on from the awaited backup. Its result MUST be as `dataset-store-proof-state` states."
+unit-000679,governed-by,unit-000001
+unit-000679,permission,unit-000049
+unit-000679,name-evidence,unit-000072: An imperative verb names the action.
+unit-000679,dependency,unit-000670
+unit-000679,needs,unit-000147
+unit-000679,needs,unit-000672
+unit-000679,needs,unit-000673
+unit-000679,produces,unit-000674
+unit-000679,prerequisite,unit-000170
+unit-000679,prerequisite,unit-000422
+unit-000679,status,active
+unit-000679,performer,agent
