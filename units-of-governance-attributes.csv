@@ -5835,13 +5835,21 @@ unit-000386,dependency,unit-000376
 unit-000386,output,unit-000522
 unit-000386,status,placeholder
 unit-000387,unit-of-governance-type,governance-process
-unit-000387,value,Confirm each dataset is kept in a declared store its owner controls.
-unit-000387,technical-statement,Placeholder. A dataset store is a place an owner declares for keeping each `dataset`. Its output and steps are added in a later review round.
+unit-000387,value,"Confirm a dataset store is declared, works and can be left safely."
+unit-000387,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `dataset-store` of one `tech-estate`, in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `declare-every-call`. Its steps hold two stops for the owner, beside making the agent connection where none stands; a run again after WAITING asks nothing. Replacing a declared store is a further run."
 unit-000387,governed-by,unit-000001
 unit-000387,permission,unit-000049
 unit-000387,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000387,dependency,unit-000670
 unit-000387,dependency,unit-000315
-unit-000387,dependency,unit-000005
+unit-000387,dependency,unit-000369
+unit-000387,dependency,unit-000029
+unit-000387,dependency,unit-000423
+unit-000387,dependency,unit-000375
+unit-000387,dependency,unit-000376
+unit-000387,dependency,unit-000460
+unit-000387,dependency,unit-000525
+unit-000387,output,unit-000675
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
