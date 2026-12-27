@@ -10672,3 +10672,16 @@ unit-000672,dependency,unit-000375
 unit-000672,dependency,unit-000376
 unit-000672,value-type,text
 unit-000672,cardinality,exactly-one
+unit-000673,unit-of-governance-type,parameter
+unit-000673,value,"A text naming where an opened dataset store is reached and where its secret is kept, set by the owner."
+unit-000673,technical-statement,"The address of the `dataset-store`, and the name each secret has in the secret store, as `confirm-secret-store` defines one, or none where the `agent-connection` already reaches it; and each other value `dataset-store-approval` shows as awaited. It MUST NOT hold a secret itself. The agent MUST record it beside `dataset-store-approval`, and a later run MUST read there the latest for that store. Where `dataset-store-approval` leaves nothing that only the `owner` can do, it is what that approval already names."
+unit-000673,governed-by,unit-000001
+unit-000673,permission,unit-000049
+unit-000673,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000673,dependency,unit-000670
+unit-000673,dependency,unit-000382
+unit-000673,dependency,unit-000147
+unit-000673,dependency,unit-000672
+unit-000673,dependency,unit-000047
+unit-000673,value-type,text
+unit-000673,cardinality,exactly-one
