@@ -11779,3 +11779,20 @@ unit-000751,prerequisite,unit-000170
 unit-000751,prerequisite,unit-000422
 unit-000751,status,active
 unit-000751,performer,agent
+unit-000752,unit-of-governance-type,process-step
+unit-000752,value,"Copy each file the approval moves. Check that each copy is the same, or converted as approved. Leave or delete originals only as approved."
+unit-000752,technical-statement,"It has no cause to run where the approval moves nothing, or `file-move-state` is CONFIRMED or FIXED since; where WAITING, it continues. It MUST NOT begin until `file-store-proof-state` is CONFIRMED or FIXED. It MUST copy, compare and name each file, copy again one changed since, and overwrite nothing but its own unaltered copy. Originals MUST be deleted only where approved, an approved backup made since holds the copy, and a comparison just before finds no unapproved difference; one with an open `public-link` MUST be left. Only an approved `scheduled-task` that checks that state and deletes nothing MAY run it unattended."
+unit-000752,governed-by,unit-000001
+unit-000752,permission,unit-000049
+unit-000752,name-evidence,unit-000072: An imperative verb names the action.
+unit-000752,dependency,unit-000437
+unit-000752,dependency,unit-000739
+unit-000752,dependency,unit-000741
+unit-000752,needs,unit-000147
+unit-000752,needs,unit-000743
+unit-000752,needs,unit-000744
+unit-000752,needs,unit-000746
+unit-000752,produces,unit-000747
+unit-000752,prerequisite,unit-000751
+unit-000752,status,active
+unit-000752,performer,agent
