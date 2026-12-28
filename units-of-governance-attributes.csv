@@ -11727,3 +11727,20 @@ unit-000748,needs,unit-000147
 unit-000748,produces,unit-000742
 unit-000748,status,active
 unit-000748,performer,agent
+unit-000749,unit-of-governance-type,process-step
+unit-000749,value,"Say where your files are now, and whether to keep or move them. Name each public link shown that must stay open. Approve the rest, or name each change."
+unit-000749,technical-statement,"The agent MUST show `file-store-proposal` whole, in one message, and say what the reply approves: the fee, each `register-entry`, each program, who gets access, what moves, what is deleted, closing each `public-link` not left open by `public-link-choice`, and each test. Where a reply changes a value, the agent MUST show, in that stop, each value altered. The owner's last reply, given after seeing them, sets `file-store-approval` and each `register-entry`; the links it keeps open go into `public-link-choice`. A value known later MUST be shown as awaited, completed only from `file-store-access`."
+unit-000749,governed-by,unit-000001
+unit-000749,permission,unit-000049
+unit-000749,name-evidence,unit-000072: An imperative verb names the action.
+unit-000749,dependency,unit-000047
+unit-000749,dependency,unit-000744
+unit-000749,dependency,unit-000741
+unit-000749,dependency,unit-000745
+unit-000749,dependency,unit-000437
+unit-000749,needs,unit-000742
+unit-000749,produces,unit-000743
+unit-000749,produces,unit-000420
+unit-000749,status,active
+unit-000749,performer,person
+unit-000749,manual-reason,"Only the owner knows every place their files are, who still needs a link, and what they will pay. This safeguard stops an agent moving, deleting or closing anything by its own choice."
