@@ -11796,3 +11796,22 @@ unit-000752,produces,unit-000747
 unit-000752,prerequisite,unit-000751
 unit-000752,status,active
 unit-000752,performer,agent
+unit-000753,unit-of-governance-type,definition
+unit-000753,value,"A statement of whether the file store is declared, works, is shared only as approved, holds the files and has its index."
+unit-000753,technical-statement,"The store is confirmed when the latest `register-state`, `file-store-proof-state` and `file-move-state` for this approval are CONFIRMED or FIXED (the first and last only where there was cause), and the `dataset-register` declares its `file-index`. Where only that is missing, the agent MUST run `confirm-dataset`, then report again. Otherwise, after any awaited event, a further run starts at `propose-file-store` where the approval must change, `open-file-store` where the `owner` must act, asking only for that, or `record-register-entry`, asking nothing. It MUST name each unproved place with files, each access the `owner` is to withdraw, and each finished `scheduled-task` the next run retires."
+unit-000753,governed-by,unit-000001
+unit-000753,permission,unit-000049
+unit-000753,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000753,contains,unit-000421
+unit-000753,contains,unit-000746
+unit-000753,contains,unit-000747
+unit-000753,dependency,unit-000190
+unit-000753,dependency,unit-000739
+unit-000753,dependency,unit-000563
+unit-000753,dependency,unit-000740
+unit-000753,dependency,unit-000437
+unit-000753,dependency,unit-000388
+unit-000753,dependency,unit-000047
+unit-000753,dependency,unit-000748
+unit-000753,dependency,unit-000750
+unit-000753,dependency,unit-000422
