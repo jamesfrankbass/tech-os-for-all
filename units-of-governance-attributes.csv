@@ -1776,7 +1776,7 @@ echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
 unit-000175,unit-of-governance-type,process-step
 unit-000175,value,Confirm that only the accounts the owner named may amend the foundation file.
-unit-000175,technical-statement,"Required state: the repository variable AMENDMENT_AUTHORS MUST equal the `amendment-author` values joined by commas, with no spaces, the owning login spelt as the repository host spells it; or MAY be absent when the only value is the login that owns the repository, since the validation workflow then admits that login alone. The script creates or updates the variable when the state differs, and its result line states the list it replaced."
+unit-000175,technical-statement,"Required state: the repository variable AMENDMENT_AUTHORS MUST equal the `amendment-author` values joined by commas, with no spaces, each login spelt as the repository host spells it; or MAY be absent when the only value is the login that owns the repository, since the validation workflow then admits that login alone. The result MUST be ACTION when a value is not the login of an account a person signs in with. Where the state differs, the script MUST write it, and its result line MUST state the list it replaced."
 unit-000175,governed-by,unit-000001
 unit-000175,permission,unit-000049
 unit-000175,name-evidence,unit-000072: An imperative verb names the action.
@@ -1795,12 +1795,12 @@ for input in INPUT_REPOSITORY_NAME INPUT_AMENDMENT_AUTHOR; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_AMENDMENT_AUTHOR"" in
-  *[!A-Za-z0-9,-]*|,*|*,|*,,*) echo ""INVALID: give amendment authors as account names joined by commas, with no spaces.""; exit 2;;
+  *[!A-Za-z0-9,_-]*|,*|*,|*,,*) echo ""INVALID: give amendment authors as account names joined by commas, with no spaces.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -1815,10 +1815,14 @@ ask ""$repo"" --jq .owner.login; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
 owner=$out
-lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
 wanted=""""
 for one in $(printf '%s' ""$INPUT_AMENDMENT_AUTHOR"" | tr ',' ' '); do
-  [ ""$(lower ""$one"")"" = ""$(lower ""$owner"")"" ] && one=$owner
+  ask ""users/$one"" --jq '[.login, .type] | join("" "")'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 4 ] && { echo ""ACTION: correct the amendment authors; your agent finds no account named $one.""; exit 1; }
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to look up host account $one ($(said)).""; exit 1; }
+  [ ""${out#* }"" = ""User"" ] || { echo ""ACTION: correct the amendment authors; $one is not an account a person signs in with.""; exit 1; }
+  one=${out% *}
   wanted=""$wanted,$one""
 done
 INPUT_AMENDMENT_AUTHOR=${wanted#,}
