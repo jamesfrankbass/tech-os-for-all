@@ -11159,3 +11159,16 @@ unit-000707,dependency,unit-000376
 unit-000707,dependency,unit-000353
 unit-000707,value-type,text
 unit-000707,cardinality,exactly-one
+unit-000708,unit-of-governance-type,parameter
+unit-000708,value,"A text naming what the owner saw and set in each provider account, and where each secret is kept, set by the owner."
+unit-000708,technical-statement,"States, for each `domain-name` and `name-record-host`: its account; who else can use that; its second way in and second proof; whether automatic renewal and transfer lock are on, or not offered, and payment valid; each secret's name in the secret store (`confirm-secret-store`) and what it allows; whether the `owner` saw the test alert; each other value `domain-name-host-approval` awaits or has wrong; each action of a move left, with its earliest day; and each thing that could not be had. It MUST NOT hold a secret. The agent MUST record it beside that approval; a later run MUST read the latest."
+unit-000708,governed-by,unit-000001
+unit-000708,permission,unit-000049
+unit-000708,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000708,dependency,unit-000702
+unit-000708,dependency,unit-000705
+unit-000708,dependency,unit-000047
+unit-000708,dependency,unit-000707
+unit-000708,dependency,unit-000382
+unit-000708,value-type,text
+unit-000708,cardinality,exactly-one
