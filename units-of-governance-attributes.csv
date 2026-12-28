@@ -11639,3 +11639,16 @@ unit-000742,dependency,unit-000047
 unit-000742,dependency,unit-000741
 unit-000742,value-type,text
 unit-000742,cardinality,exactly-one
+unit-000743,unit-of-governance-type,parameter
+unit-000743,value,"A text naming a file store's proposal as its owner approved it, set by the owner."
+unit-000743,technical-statement,"The `file-store-proposal` as the owner's last reply to it left it: every place that holds files today; the choice to keep, bring together or start new; and each other value approved or changed. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is opened, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that store. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000743,governed-by,unit-000001
+unit-000743,permission,unit-000049
+unit-000743,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000743,dependency,unit-000742
+unit-000743,dependency,unit-000047
+unit-000743,dependency,unit-000054
+unit-000743,dependency,unit-000375
+unit-000743,dependency,unit-000376
+unit-000743,value-type,text
+unit-000743,cardinality,exactly-one
