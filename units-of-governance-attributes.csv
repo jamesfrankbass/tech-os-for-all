@@ -11334,3 +11334,12 @@ unit-000718,permission,unit-000049
 unit-000718,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000718,runs,unit-000170
 unit-000718,part-of,unit-000390
+unit-000719,unit-of-governance-type,call-activity
+unit-000719,value,Run `propose-domain-name-host`.
+unit-000719,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000719,governed-by,unit-000001
+unit-000719,permission,unit-000049
+unit-000719,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000719,runs,unit-000712
+unit-000719,part-of,unit-000390
+unit-000719,predecessor,unit-000718
