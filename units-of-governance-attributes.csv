@@ -4787,7 +4787,7 @@ unit-000340,dependency,unit-000089
 unit-000340,member-of,unit-000111
 unit-000340,scope,wherever-adopted
 unit-000341,unit-of-governance-type,definition
-unit-000341,value,The place in a repository that keeps each yes the owner gives on an action the agent cannot check.
+unit-000341,value,"A repository's issues, one for each administering account, that keep each yes the owner gives on an action the agent cannot check."
 unit-000341,technical-statement,"One issue for each account a run had as `administering-account`, opened by it, titled ""Owner's answers on actions the agent cannot check"", and kept closed so no step listing open issues reads it. Each entry is a comment by that account starting with the words ""Yes from the owner,"" and the date, then holds, each on its own line, the exact text of every `owner-action` the yes covers. An entry covers an `owner-action` of a later run only where both texts are equal, and only until its comment is removed. In a run, only entries by that run's `administering-account` count."
 unit-000341,governed-by,unit-000001
 unit-000341,permission,unit-000049
