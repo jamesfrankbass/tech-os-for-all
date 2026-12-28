@@ -11352,3 +11352,12 @@ unit-000720,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000720,runs,unit-000713
 unit-000720,part-of,unit-000390
 unit-000720,predecessor,unit-000719
+unit-000721,unit-of-governance-type,call-activity
+unit-000721,value,Run `secure-domain-name-host`.
+unit-000721,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000721,governed-by,unit-000001
+unit-000721,permission,unit-000049
+unit-000721,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000721,runs,unit-000714
+unit-000721,part-of,unit-000390
+unit-000721,predecessor,unit-000720
