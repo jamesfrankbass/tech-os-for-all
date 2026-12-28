@@ -11594,3 +11594,14 @@ unit-000738,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000738,runs,unit-000733
 unit-000738,part-of,unit-000391
 unit-000738,predecessor,unit-000737
+unit-000739,unit-of-governance-type,definition
+unit-000739,value,"A place that keeps an owner's files, reached through one account."
+unit-000739,technical-statement,"An `estate-asset` its `owner` uses, or is about to use, to keep their files: a storage service a provider runs, or a folder tree on a `server`, backed up outside it. Once it is declared, its `purpose` says so. Rule `keep-file-in-store` says when it is good enough. A place that only stands in for another, such as a backup, is not one, nor is a place that only holds the files of a dataset, a `repository` or a program."
+unit-000739,governed-by,unit-000001
+unit-000739,permission,unit-000049
+unit-000739,name-evidence,unit-000069: Appropriateness: store is the everyday word for a place where things are kept.
+unit-000739,dependency,unit-000316
+unit-000739,dependency,unit-000350
+unit-000739,dependency,unit-000047
+unit-000739,dependency,unit-000436
+unit-000739,dependency,unit-000145
