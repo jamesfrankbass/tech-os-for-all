@@ -6296,7 +6296,7 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!""), ""dataset-register"": (""dataset"", ""dataset-purpose! dataset-unit! dataset-unit-date! dataset-source! source-call*? store-asset mirror-path? program-path? refresh-task*? retention-period dataset-classifier*? active-test view-address*?"")}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor name-destination*?""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!""), ""dataset-register"": (""dataset"", ""dataset-purpose! dataset-unit! dataset-unit-date! dataset-source! source-call*? store-asset mirror-path? program-path? refresh-task*? retention-period dataset-classifier*? active-test view-address*?"")}
 CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""], ""call-kind"": [""read"", ""write"", ""delete""], ""use-approval"": [""each-use"", ""standing""], ""field-type"": [""text"", ""number"", ""yes-no"", ""time"", ""list"", ""object""], ""personal-data"": [""yes"", ""no""], ""documented"": [""yes"", ""no""], ""mirrored"": [""yes"", ""no""]}
 REFS = {""call-asset"": [""estate-register""], ""permitted-caller"": [""task-register"", ""estate-register""], ""field-call"": [""tool-register""], ""dataset-source"": [""estate-register"", ""dataset-register""], ""source-call"": [""tool-register""], ""store-asset"": [""estate-register""], ""refresh-task"": [""task-register""]}
 def bad(text):
@@ -6355,6 +6355,8 @@ def entries():
         if [key for key in given if len(given[key]) > 1 and [1 for text in given[key] if text.lower() == ""none""]]: bad(""give a key of %s as none alone, or as each one it has."" % item)
         for text in given.get(""view-address"", []):
             if text.lower() != ""none"" and not re.fullmatch(""(person|ai-agent): [^ ]+"", text): bad(""give each view-address of %s as person or ai-agent, a colon, a space and the address."" % item)
+        for text in given.get(""name-destination"", []):
+            if text.lower() != ""none"" and not re.fullmatch(""(website|email|other) ([*][.])?([a-z0-9_]([a-z0-9_-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?: [a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give each name-destination of %s as website, email or other, a space, the full name in lower case, a colon, a space and the name of the item it must reach; or as none alone."" % item)
         for text in given.get(""proof-item"", []):
             if text.lower() != ""none"" and (text.count("";"") != 2 or len([part for part in text.split("";"") if part.strip()]) != 3): bad(""give the proof-item of %s as three parts joined by semicolons: the item, how it comes to exist and what becomes of it; or as none for a read call."" % item)
         if ""call-kind"" in given and ""proof-item"" in given and (given[""call-kind""] == [""read""]) != (given[""proof-item""][0].lower() == ""none""): bad(""give the proof-item of %s as none for a read call, and as the item its first use changes for a write or delete call."" % item)
@@ -6403,7 +6405,7 @@ def faults(name, now):
     if mine and now.get(""call-kind"") == [""delete""]: bad(""take the scheduled task %s out of the permitted-caller of the item %s of the tool register; only an AI agent may make a call that deletes."" % (mine[0], name))
     if mine and now.get(""use-approval"") == [""each-use""]: bad(""give the use-approval of the item %s of the tool register as standing, or take the scheduled task %s out of its permitted-caller; a task has no person to ask at each use."" % (name, mine[0]))
 named_now = {(where, name) for where, name, values in given}
-for holder in (""tool-register"", ""field-register"", ""dataset-register""):
+for holder in (""tool-register"", ""field-register"", ""dataset-register"", ""estate-register""):
     if not os.path.exists(""%s/%s.csv"" % (old, holder)): continue
     kept = {}
     for number, key, text in table(""%s/%s-attributes.csv"" % (old, holder))[1:]: kept.setdefault(number, {}).setdefault(key, []).append(text)
@@ -6416,6 +6418,8 @@ for holder in (""tool-register"", ""field-register"", ""dataset-register""):
         if [1 for text in now.get(""permitted-caller"", []) if (""task-register"", text) in named_now]: faults(name, now)
         for text in now.get(""mirror-path"", []) if holder == ""dataset-register"" else []:
             if re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}: .+"", text) and text.split("":"")[0] not in known[""store-asset""][0] and (""estate-register"", text.split("":"")[0]) in named_now: bad(""change or retire the item %s of the dataset register in the same reply; its mirror-path names %s, which these entries take away."" % (name, text.split("":"")[0]))
+        for text in now.get(""name-destination"", []) if holder == ""estate-register"" else []:
+            if text.lower() != ""none"" and text.split("": "")[-1] not in known[""store-asset""][0] and (""estate-register"", text.split("": "")[-1]) in named_now: bad(""change or retire the item %s of the estate register in the same reply; its name-destination names %s, which these entries take away."" % (name, text.split("": "")[-1]))
         for text in now.get(""source-call"", []) if holder == ""dataset-register"" else []:
             if (""tool-register"", text) in named_now and text in known[""source-call""][0] and call_kinds().get(text) != ""read"": bad(""change the item %s of the dataset register in the same reply; its source-call names %s, which these entries make a call that does not read."" % (name, text))
 mark = hashlib.sha256()
@@ -6455,6 +6459,12 @@ for register in SHAPES:
         if now.get(""dataset-unit-date"") and not now.get(""dataset-unit""): bad(""give the dataset-unit of the item %s of the dataset register with its dataset-unit-date; a date with no unit confirms nothing."" % name)
         for text in now.get(""mirror-path"", []):
             if re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}: .+"", text) and text.split("":"")[0] not in known[""store-asset""][0]: bad(""give the mirror-path of the item %s of the dataset register with the name of an asset the estate register holds before the colon; %s is not one."" % (name, text.split("":"")[0]))
+        for text in now.get(""name-destination"", []):
+            if text.lower() == ""none"": continue
+            home = """".join(now.get(""location"", [])).lower()
+            if not home or not (""."" + text.split("": "")[0].split("" "")[-1]).endswith(""."" + home): bad(""give the name-destination of the item %s of the estate register for the name its location holds, or for a name below it; %s is neither."" % (name, text.split("": "")[0].split("" "")[-1]))
+            if text.split("": "")[-1] == name: bad(""give the name-destination of the item %s of the estate register as another item; a name does not point at itself."" % name)
+            if text.split("": "")[-1] not in known[""store-asset""][0]: bad(""give the name-destination of the item %s of the estate register with the name of an asset the estate register holds after the colon; %s is not one."" % (name, text.split("": "")[-1]))
         if register == ""dataset-register"" and now.get(""dataset-source"") == [name] and name not in known[""store-asset""][0]: bad(""give the dataset-source of the item %s of the dataset register as an asset, another dataset or own; a dataset is not its own source."" % name)
         for text in now.get(""source-call"", []):
             if text.lower() != ""none"" and call_kinds().get(text) != ""read"": bad(""give the source-call of the item %s of the dataset register as a call whose call-kind is read; %s is not one."" % (name, text))
