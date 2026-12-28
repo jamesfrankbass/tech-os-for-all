@@ -11953,3 +11953,14 @@ unit-000762,dependency,unit-000103
 unit-000762,member-of,unit-000572
 unit-000762,scope,wherever-adopted
 unit-000762,session-hook,pre-response
+unit-000763,unit-of-governance-type,definition
+unit-000763,value,The host account through which a repository's owner acts and speaks.
+unit-000763,technical-statement,"The host account the `agent-connection` acts as in a run. It MUST be allowed to administer the `repository` or, where that does not exist yet, to create it. The person whose account it is holds the role of `owner`, for their own repository and for that of a company or other group they act for alike. Where several people may administer one repository, each acts through their own."
+unit-000763,governed-by,unit-000001
+unit-000763,permission,unit-000049
+unit-000763,name-evidence,"unit-000069: Transparency: names the account by what sets it apart, that it may administer the repository."
+unit-000763,dependency,unit-000047
+unit-000763,dependency,unit-000146
+unit-000763,dependency,unit-000147
+unit-000763,dependency,unit-000145
+unit-000763,member-of,unit-000142
