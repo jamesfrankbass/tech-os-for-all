@@ -11615,3 +11615,10 @@ unit-000740,dependency,unit-000563
 unit-000740,dependency,unit-000739
 unit-000740,dependency,unit-000647
 unit-000740,dependency,unit-000388
+unit-000741,unit-of-governance-type,definition
+unit-000741,value,"A link that opens a file or folder to anyone who has it, without sign-in."
+unit-000741,technical-statement,"It is made by the service that holds the file, and works until it is closed or expires. A link that works only for a named person who signs in is not one, nor is the address of a published page or `repository`."
+unit-000741,governed-by,unit-000001
+unit-000741,permission,unit-000049
+unit-000741,name-evidence,unit-000069: Appropriateness: public link is the everyday name for such a link.
+unit-000741,dependency,unit-000145
