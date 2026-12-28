@@ -11860,3 +11860,12 @@ unit-000755,permission,unit-000049
 unit-000755,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000755,runs,unit-000170
 unit-000755,part-of,unit-000389
+unit-000756,unit-of-governance-type,call-activity
+unit-000756,value,Run `propose-file-store`.
+unit-000756,technical-statement,Call activity in `confirm-file-store`.
+unit-000756,governed-by,unit-000001
+unit-000756,permission,unit-000049
+unit-000756,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000756,runs,unit-000748
+unit-000756,part-of,unit-000389
+unit-000756,predecessor,unit-000755
