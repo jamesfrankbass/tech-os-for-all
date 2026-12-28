@@ -11021,3 +11021,11 @@ unit-000695,prerequisite,unit-000170
 unit-000695,prerequisite,unit-000422
 unit-000695,status,active
 unit-000695,performer,agent
+unit-000697,unit-of-governance-type,call-activity
+unit-000697,value,Run `connect-agent-account`.
+unit-000697,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000697,governed-by,unit-000001
+unit-000697,permission,unit-000049
+unit-000697,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000697,runs,unit-000170
+unit-000697,part-of,unit-000384
