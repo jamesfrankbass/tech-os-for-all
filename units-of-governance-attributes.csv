@@ -11550,3 +11550,11 @@ unit-000733,prerequisite,unit-000170
 unit-000733,prerequisite,unit-000422
 unit-000733,status,active
 unit-000733,performer,agent
+unit-000734,unit-of-governance-type,call-activity
+unit-000734,value,Run `connect-agent-account`.
+unit-000734,technical-statement,Call activity in `confirm-domain-name`.
+unit-000734,governed-by,unit-000001
+unit-000734,permission,unit-000049
+unit-000734,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000734,runs,unit-000170
+unit-000734,part-of,unit-000391
