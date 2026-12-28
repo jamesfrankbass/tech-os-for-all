@@ -11652,3 +11652,16 @@ unit-000743,dependency,unit-000375
 unit-000743,dependency,unit-000376
 unit-000743,value-type,text
 unit-000743,cardinality,exactly-one
+unit-000744,unit-of-governance-type,parameter
+unit-000744,value,"A text naming how the agent reaches a file store and each place that holds files today, set by the owner."
+unit-000744,technical-statement,"The address of the `file-store` and of each place `file-store-approval` names, the name each secret has in the secret store, as `confirm-secret-store` defines one, or none where the `agent-connection` already reaches it; and each other value the approval shows as awaited. A secret MUST allow only what `file-store-approval` has the agent do there. It MUST NOT hold a secret itself. The agent MUST record it beside `file-store-approval`, and a later run MUST read there the latest for that store. Where the approval leaves nothing that only the `owner` can do, it is what the approval already names."
+unit-000744,governed-by,unit-000001
+unit-000744,permission,unit-000049
+unit-000744,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000744,dependency,unit-000739
+unit-000744,dependency,unit-000743
+unit-000744,dependency,unit-000382
+unit-000744,dependency,unit-000147
+unit-000744,dependency,unit-000047
+unit-000744,value-type,text
+unit-000744,cardinality,exactly-one
