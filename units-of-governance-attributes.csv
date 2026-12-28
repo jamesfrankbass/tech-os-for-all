@@ -11219,3 +11219,23 @@ unit-000710,dependency,unit-000443
 unit-000710,dependency,unit-000724
 unit-000710,value-type,text
 unit-000710,cardinality,exactly-one
+unit-000712,unit-of-governance-type,process-step
+unit-000712,value,"Find each domain name registered for the owner, and in whose account. Propose where its name records are kept and what to change. Make nothing."
+unit-000712,technical-statement,"The agent MUST read what the `owner` has said, each `register` on the main branch of its working copy's repository, the public registration data and each `name-record` of each `domain-name` found, and the published terms of each provider it compares. It MUST NOT change, buy or ask anything, or make a `service-call` except as `declare-every-call` allows. It MUST propose keeping the present `name-record-host`, unless that is another's or ends with a move, or say why another is better. It MUST propose a `register-entry` for each undeclared or changed `domain-name`, `name-record-host`, person, `scheduled-task` and `service-call`. `domain-name-host-proposal` holds what its record states."
+unit-000712,governed-by,unit-000001
+unit-000712,permission,unit-000049
+unit-000712,name-evidence,unit-000072: An imperative verb names the action.
+unit-000712,dependency,unit-000411
+unit-000712,dependency,unit-000148
+unit-000712,dependency,unit-000702
+unit-000712,dependency,unit-000704
+unit-000712,dependency,unit-000493
+unit-000712,dependency,unit-000525
+unit-000712,dependency,unit-000705
+unit-000712,dependency,unit-000420
+unit-000712,dependency,unit-000437
+unit-000712,dependency,unit-000047
+unit-000712,needs,unit-000147
+unit-000712,produces,unit-000706
+unit-000712,status,active
+unit-000712,performer,agent
