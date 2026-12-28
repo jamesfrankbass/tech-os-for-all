@@ -11453,3 +11453,16 @@ unit-000728,dependency,unit-000376
 unit-000728,dependency,unit-000702
 unit-000728,value-type,text
 unit-000728,cardinality,exactly-one
+unit-000729,unit-of-governance-type,parameter
+unit-000729,value,"A text naming whether a domain name reaches its declared destination, securely and from outside, set by the step that proves it."
+unit-000729,technical-statement,"A `report-step-result` line, beside `domain-name-approval`: CONFIRMED or FIXED only when each name answers from its declared destination or, where that is none, sends nobody anywhere; each website opens from outside its network, with a secure connection valid for that name, renewed by itself; a test message reached each email destination, seen or confirmed by the `owner`; and each other `name-record` is as it was. It MUST be WAITING, within the approved time, where only old copies' expiry, a secure connection or message the agent reads is awaited; otherwise ACTION, naming each fault, thing put back and act of the `owner`."
+unit-000729,governed-by,unit-000001
+unit-000729,permission,unit-000049
+unit-000729,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000729,dependency,unit-000190
+unit-000729,dependency,unit-000728
+unit-000729,dependency,unit-000704
+unit-000729,dependency,unit-000725
+unit-000729,dependency,unit-000047
+unit-000729,value-type,text
+unit-000729,cardinality,exactly-one
