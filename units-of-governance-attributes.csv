@@ -5800,12 +5800,27 @@ unit-000383,output,unit-000485
 unit-000383,status,placeholder
 unit-000384,unit-of-governance-type,governance-process
 unit-000384,value,Confirm a dataset view shows one read dataset and holds no data.
-unit-000384,technical-statement,Placeholder. A dataset view is a display of records and keys chosen from one `read-dataset`. Its output and steps are added in a later review round.
+unit-000384,technical-statement,"Placeholder until it has run in an adopting repository. Covers adding or changing one `dataset-view` of one `read-dataset` the `dataset-register` covers; a new dataset's first views are made by `confirm-dataset`. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `keep-dataset-in-store`, `declare-every-dataset`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `build-dataset-as-approved` and `build-page-from-system`. Its steps hold one stop for the owner, beside making the agent connection; a run again after WAITING asks nothing."
 unit-000384,governed-by,unit-000001
 unit-000384,permission,unit-000049
 unit-000384,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
-unit-000384,dependency,unit-000315
+unit-000384,dependency,unit-000688
 unit-000384,dependency,unit-000006
+unit-000384,dependency,unit-000563
+unit-000384,dependency,unit-000388
+unit-000384,dependency,unit-000369
+unit-000384,dependency,unit-000029
+unit-000384,dependency,unit-000423
+unit-000384,dependency,unit-000375
+unit-000384,dependency,unit-000376
+unit-000384,dependency,unit-000460
+unit-000384,dependency,unit-000564
+unit-000384,dependency,unit-000417
+unit-000384,dependency,unit-000444
+unit-000384,dependency,unit-000525
+unit-000384,dependency,unit-000666
+unit-000384,dependency,unit-000471
+unit-000384,output,unit-000692
 unit-000384,status,placeholder
 unit-000385,unit-of-governance-type,governance-process
 unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
