@@ -11576,3 +11576,12 @@ unit-000736,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000736,runs,unit-000732
 unit-000736,part-of,unit-000391
 unit-000736,predecessor,unit-000735
+unit-000737,unit-of-governance-type,call-activity
+unit-000737,value,Run `record-register-entry`.
+unit-000737,technical-statement,Call activity in `confirm-domain-name`.
+unit-000737,governed-by,unit-000001
+unit-000737,permission,unit-000049
+unit-000737,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000737,runs,unit-000422
+unit-000737,part-of,unit-000391
+unit-000737,predecessor,unit-000736
