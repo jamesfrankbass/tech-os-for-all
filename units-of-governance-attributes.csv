@@ -5896,11 +5896,29 @@ unit-000389,dependency,unit-000315
 unit-000389,status,placeholder
 unit-000390,unit-of-governance-type,governance-process
 unit-000390,value,Confirm each domain name is registered in an account its owner controls.
-unit-000390,technical-statement,Placeholder. A domain name host is the provider account in which a domain name is registered. Its output and steps are added in a later review round.
+unit-000390,technical-statement,"Placeholder until it has run in an adopting repository. Covers where each `domain-name` of one `tech-estate` is registered and its `name-record` kept, not where it points, which `confirm-domain-name` covers. Where, when and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `control-every-asset`, `least-privilege-secret`, `log-every-call`, `limit-first-use` and `protect-every-sign-in`. A run MUST hold at most two stops for the owner, beside the agent connection. A further run, whatever its cause, leaves out each step, `connect-agent-account` apart, before the one `domain-name-host-report` names."
 unit-000390,governed-by,unit-000001
 unit-000390,permission,unit-000049
 unit-000390,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000390,dependency,unit-000702
 unit-000390,dependency,unit-000315
+unit-000390,dependency,unit-000704
+unit-000390,dependency,unit-000391
+unit-000390,dependency,unit-000369
+unit-000390,dependency,unit-000029
+unit-000390,dependency,unit-000423
+unit-000390,dependency,unit-000375
+unit-000390,dependency,unit-000376
+unit-000390,dependency,unit-000460
+unit-000390,dependency,unit-000417
+unit-000390,dependency,unit-000444
+unit-000390,dependency,unit-000525
+unit-000390,dependency,unit-000539
+unit-000390,dependency,unit-000546
+unit-000390,dependency,unit-000549
+unit-000390,dependency,unit-000418
+unit-000390,dependency,unit-000170
+unit-000390,output,unit-000711
 unit-000390,status,placeholder
 unit-000391,unit-of-governance-type,governance-process
 unit-000391,value,Confirm a domain name declares its purpose and where it points.
