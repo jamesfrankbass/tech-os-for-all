@@ -11029,3 +11029,12 @@ unit-000697,permission,unit-000049
 unit-000697,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000697,runs,unit-000170
 unit-000697,part-of,unit-000384
+unit-000698,unit-of-governance-type,call-activity
+unit-000698,value,Run `propose-dataset-view`.
+unit-000698,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000698,governed-by,unit-000001
+unit-000698,permission,unit-000049
+unit-000698,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000698,runs,unit-000693
+unit-000698,part-of,unit-000384
+unit-000698,predecessor,unit-000697
