@@ -7941,7 +7941,7 @@ space-between|length|||the space between items
 space-inside|length|||the space inside a card
 space-edge|length|||the space at the edge of the screen
 space-section|length|||the space between sections
-width-page|length|||the width of a page of one column on a desktop
+width-page|length|||the width of a page of one column on a desktop, and the greatest width of a pop-up window
 width-line|length|||the greatest length of a line of text
 width-card-least|length|||the least width of a card before cards stack
 width-list|length|||the width of the list pane on a desktop
@@ -7949,7 +7949,7 @@ width-response|length|||the width of the response pane on a desktop and a tablet
 width-context-least|length|||the least width of the context pane
 width-drawer|length|||the greatest width of the list when it slides in on a tablet
 height-finger|finger-height|||the least height of anything pressed with a finger
-height-tab|finger-height|||the height of the tabs on a phone
+height-tab|finger-height|||the height of the tabs, at the foot of a phone and at the top of a page
 breakpoint-phone|breakpoint|||the width below which a page uses the phone layout
 breakpoint-wide|breakpoint|||the width from which three panes sit side by side
 corner|length|||the roundness of a corner
@@ -7965,7 +7965,7 @@ weight-strong|number|||the weight of a button, a label and a field name
 weight-heading|number|||the weight of a heading
 leading-text|number|||the height of a line of text, as a multiple of its size
 leading-heading|number|||the height of a line of a heading, as a multiple of its size
-shade-scrim|number|||how dark the page behind the list is when the list slides in
+shade-scrim|number|||how dark the page is behind the list when it slides in and behind a pop-up window
 time-move|time|||how long the list takes to slide in
 face-text|typeface|system-ui, sans-serif||the typeface of all text
 face-record|typeface|ui-monospace, monospace||the typeface of a record number and a block to paste
@@ -7978,9 +7978,10 @@ form-notice|choice|tint/stripe||the form of a notice""""""
 SIZE = ""(0|[1-9][0-9]*)([.][0-9]+)?""
 FORMS = {""colour"": ""#[0-9a-f]{6}"", ""shade"": ""#[0-9a-f]{8}"", ""text-size"": SIZE + ""px"", ""finger-height"": SIZE + ""px"", ""breakpoint"": SIZE + ""px"", ""length"": SIZE + ""(px|ch|rem)"", ""number"": SIZE, ""time"": SIZE + ""s"", ""typeface"": ""[A-Za-z0-9]+( [A-Za-z0-9]+)*""}
 SAY = {""colour"": ""# and six digits or lower-case letters a to f"", ""shade"": ""# and eight digits or lower-case letters a to f"", ""text-size"": ""a number and px"", ""finger-height"": ""a number and px"", ""breakpoint"": ""a number and px"", ""length"": ""a number and px, ch or rem"", ""number"": ""a number"", ""time"": ""a number and s"", ""typeface"": ""the name of the typeface in letters, digits and single spaces""}
-SHAPES = {""tick"": ""polygon(8% 52%, 22% 38%, 40% 58%, 80% 16%, 94% 30%, 40% 86%)"", ""cross"": ""polygon(20% 8%, 50% 38%, 80% 8%, 92% 20%, 62% 50%, 92% 80%, 80% 92%, 50% 62%, 20% 92%, 8% 80%, 38% 50%, 8% 20%)"", ""mark"": ""polygon(40% 4%, 60% 4%, 60% 62%, 40% 62%, 40% 4%, 40% 76%, 60% 76%, 60% 96%, 40% 96%, 40% 76%)""}
+SHAPES = {""tick"": ""polygon(8% 52%, 22% 38%, 40% 58%, 80% 16%, 94% 30%, 40% 86%)"", ""cross"": ""polygon(20% 8%, 50% 38%, 80% 8%, 92% 20%, 62% 50%, 92% 80%, 80% 92%, 50% 62%, 20% 92%, 8% 80%, 38% 50%, 8% 20%)"", ""mark"": ""polygon(40% 4%, 60% 4%, 60% 62%, 40% 62%, 40% 4%, 40% 76%, 60% 76%, 60% 96%, 40% 96%, 40% 76%)"", ""dash"": ""polygon(8% 40%, 92% 40%, 92% 60%, 8% 60%)""}
 FILES = {""woff2"": ""woff2"", ""woff"": ""woff"", ""ttf"": ""truetype"", ""otf"": ""opentype""}
 # The design elements. A line that starts with a choice in square brackets is kept only where the design register holds that choice.
+# A mark of progress: done is completed (a tick), attention is unblocked (a dash), problem is blocked (a cross), idle is not started (a ring). Words beside the mark must say the same.
 ELEMENTS = r""""""* { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--colour-page); color: var(--colour-text); font-family: var(--face-text); font-size: var(--size-body); font-weight: var(--weight-text); line-height: var(--leading-text); display: flex; flex-direction: column; }
@@ -8099,6 +8100,26 @@ td { padding: var(--space-row) var(--space-inside); vertical-align: top; }
 .tab { font: inherit; font-size: var(--size-small); font-weight: var(--weight-strong); min-height: var(--height-tab); color: var(--colour-text-soft); background: var(--colour-surface); border: 0; border-top: var(--line-focus) solid transparent; cursor: pointer; }
 .tab[aria-current=""true""] { color: var(--colour-text); background: var(--colour-surface); border-top-color: var(--colour-action); font-weight: var(--weight-heading); }
 .scrim { display: none; min-height: var(--height-finger); cursor: pointer; }
+.views { flex: none; display: grid; grid-template-columns: repeat(2, 1fr); background: var(--colour-surface); color: var(--colour-text); border-bottom: var(--line-thin) solid var(--colour-line); }
+.view { font: inherit; font-weight: var(--weight-strong); min-height: var(--height-tab); padding: var(--space-row) var(--space-between); color: var(--colour-text-soft); background: var(--colour-surface); border: 0; border-bottom: var(--line-focus) solid transparent; cursor: pointer; }
+.view[aria-current=""true""] { color: var(--colour-text); background: var(--colour-surface); border-bottom-color: var(--colour-action); font-weight: var(--weight-heading); }
+.view:focus-visible { outline-offset: calc(var(--line-focus) * -1); }
+dialog { width: min(var(--width-page), 100%); max-width: 100%; height: 100%; max-height: 100%; margin: 0 0 0 auto; border: 0; padding: 0 var(--space-edge) var(--space-section); overflow-y: auto; overscroll-behavior: contain; background: var(--colour-page); color: var(--colour-text); }
+dialog:not([open]) { display: none; }
+dialog[open] { display: flex; flex-direction: column; gap: var(--space-inside); box-shadow: 0 var(--shadow-drop) var(--shadow-blur) var(--colour-shadow); }
+dialog > * { flex: none; }
+dialog::backdrop { background: var(--colour-line); color: var(--colour-text-soft); opacity: var(--shade-scrim); }
+.dialog-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: var(--space-between); padding: var(--space-inside) 0; background: var(--colour-page); color: var(--colour-text); border-bottom: var(--line-thin) solid var(--colour-line); }
+.progress { flex: none; display: inline-flex; align-items: center; }
+.progress::before { content: """"; flex: none; width: var(--size-symbol); height: var(--size-symbol); background: currentColor; }
+.progress.done { color: var(--colour-done); }
+.progress.done::before { clip-path: {tick}; }
+.progress.attention { color: var(--colour-attention); }
+.progress.attention::before { clip-path: {dash}; }
+.progress.problem { color: var(--colour-problem); }
+.progress.problem::before { clip-path: {cross}; }
+.progress.idle { color: var(--colour-idle); }
+.progress.idle::before { box-sizing: border-box; background: none; border: var(--line-strong) solid currentColor; border-radius: 50%; }
 .pills { display: flex; flex-wrap: wrap; gap: var(--space-between); }
 .pill { font: inherit; font-size: var(--size-small); font-weight: var(--weight-strong); min-height: var(--height-finger); padding: var(--space-row) var(--space-section); border-radius: var(--corner-label); border: var(--line-thin) solid var(--colour-text-soft); background: var(--colour-surface); color: var(--colour-text); cursor: pointer; text-align: left; }
 .pill[aria-pressed=""true""] { background: var(--colour-action); border-color: var(--colour-action); color: var(--colour-on-action); }
