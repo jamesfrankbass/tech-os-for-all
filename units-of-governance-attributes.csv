@@ -11047,3 +11047,12 @@ unit-000699,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000699,runs,unit-000694
 unit-000699,part-of,unit-000384
 unit-000699,predecessor,unit-000698
+unit-000700,unit-of-governance-type,call-activity
+unit-000700,value,Run `record-register-entry`.
+unit-000700,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000700,governed-by,unit-000001
+unit-000700,permission,unit-000049
+unit-000700,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000700,runs,unit-000422
+unit-000700,part-of,unit-000384
+unit-000700,predecessor,unit-000699
