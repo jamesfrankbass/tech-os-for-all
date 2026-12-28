@@ -11193,8 +11193,8 @@ unit-000708,dependency,unit-000382
 unit-000708,value-type,text
 unit-000708,cardinality,exactly-one
 unit-000709,unit-of-governance-type,parameter
-unit-000709,value,"A text naming each name record found for each domain name before anything changes, set by the owner."
-unit-000709,technical-statement,"Every `name-record` of each `domain-name`, mail records included, with its name, type, value and keeping time, as the list of its `name-record-host` shows them, and each public answer that differs, which governs. The agent MUST record it beside `domain-name-host-approval` before any setting of a `domain-name` changes; a later run MUST read there the latest. While a move is unfinished, a fresh reading MUST only add to it, or record a change the `owner` confirms. Where no list is given, it holds each `name-record` the agent finds in public and the `owner` confirms, and MUST keep saying others may be missing."
+unit-000709,value,"A text naming each name record of each domain name, as found and as changed since with approval, set by the owner."
+unit-000709,technical-statement,"Every `name-record` of each `domain-name`, mail records included, with its name, type, value and keeping time, as its `name-record-host` shows them, and each public answer that differs, which governs. The agent MUST record it beside `domain-name-host-approval` before any `domain-name` setting changes, and again after approved changes; a later run MUST read there the latest. While a move is unfinished, a fresh reading MUST only add to it, or record a change the `owner` confirms. Where no list is given, it holds each `name-record` the agent finds in public and the `owner` confirms, and MUST keep saying others may be missing."
 unit-000709,governed-by,unit-000001
 unit-000709,permission,unit-000049
 unit-000709,name-evidence,unit-000069: Transparency: names the value by what it holds.
