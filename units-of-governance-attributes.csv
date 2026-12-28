@@ -11665,3 +11665,17 @@ unit-000744,dependency,unit-000147
 unit-000744,dependency,unit-000047
 unit-000744,value-type,text
 unit-000744,cardinality,exactly-one
+unit-000745,unit-of-governance-type,parameter
+unit-000745,value,"A text naming each public link the agent showed the owner and those that stay open, set by the owner."
+unit-000745,technical-statement,"The agent MUST show each `public-link` that the `file-store`, or a place `file-store-approval` names, lists to the `owner` or shows a declared `service-call`, with the file it opens. It MUST say each one not kept will be closed, perhaps permanently, except to a file held for a dataset, a `repository` or a program, which stays open unless the owner closes it. It MUST hold both replies: the links the first stop keeps open, and those the second adds. It MUST be recorded beside `file-store-approval`, by file, never by address; a later run MUST read the latest."
+unit-000745,governed-by,unit-000001
+unit-000745,permission,unit-000049
+unit-000745,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000745,dependency,unit-000741
+unit-000745,dependency,unit-000739
+unit-000745,dependency,unit-000743
+unit-000745,dependency,unit-000047
+unit-000745,dependency,unit-000493
+unit-000745,dependency,unit-000145
+unit-000745,value-type,text
+unit-000745,cardinality,exactly-one
