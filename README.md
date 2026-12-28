@@ -23,7 +23,7 @@ A repository is the shared folder where your records live, with the full history
 
 Once a repository has had its founding merge, the process `confirm-repository-setup` checks three things, corrects what it can, and tells you exactly what is left:
 
-1. **Your agent can work.** It acts through your own account and can change the repository.
+1. **Your agent can work.** It acts through your own account, which may administer the repository, and can change it.
 2. **Every change is checked.** The validator has passed on the main branch and is allowed to run on each proposed change. Workflows can only read, and only the accounts you name may amend the foundation.
 3. **The main branch is protected.** It refuses deletion, rewritten history, and any change that has not passed the check in a pull request.
 
@@ -41,7 +41,7 @@ To bring a repository that adopted this catalogue up to date, ask your agent to 
 
 **One thing to know.** Your agent works through your account, so the repository host cannot tell the two of you apart. The protection guards against mistakes. What keeps decisions with you is that your agent follows these rules and leaves a record of every change.
 
-Each of these processes covers a repository owned by your own account, not one owned by an organisation. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
+Each of these processes works the same for a person and for a company: connect your agent to your own host account, which must be allowed to administer the repository, or to create it where it is new. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
 
 ## Keep a register of what you rely on
 

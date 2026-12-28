@@ -1459,12 +1459,13 @@ unit-000156,value-type,text
 unit-000156,cardinality,exactly-one
 unit-000158,unit-of-governance-type,parameter
 unit-000158,value,"A text naming one host account permitted to amend the foundation file, set by the owner."
-unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. FOUNDATION.md section 8 says who may amend while none is named. Suggested value: the list already set on the repository where the agent can read it; otherwise the login that owns the repository, alone."
+unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. FOUNDATION.md section 8 says who may amend while none is named. Suggested value: the list already set on the repository where the agent can read it; otherwise the login of the `administering-account`, alone."
 unit-000158,governed-by,unit-000001
 unit-000158,permission,unit-000049
 unit-000158,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000158,dependency,unit-000146
 unit-000158,dependency,unit-000156
+unit-000158,dependency,unit-000763
 unit-000158,member-of,unit-000142
 unit-000158,value-type,text
 unit-000158,cardinality,one-or-more
@@ -1501,12 +1502,13 @@ unit-000161,member-of,unit-000143
 unit-000161,status,placeholder
 unit-000162,unit-of-governance-type,governance-process
 unit-000162,value,Confirm a repository is correctly set up for its owner and agent.
-unit-000162,technical-statement,"Covers one repository that the owner's own host account owns, after its founding merge; not one an organisation owns. The agent MUST run each script in step order. The process MAY be run again at any time; a starting step is not repeated while its result stands. The agent acts through the owner's host account, so the repository host cannot tell the two apart: branch protection guards against mistakes, and the agent's adherence to the rules, not the repository host, keeps decisions with the owner."
+unit-000162,technical-statement,"Covers one repository after its founding merge. The agent MUST run each script in step order. The process MAY be run again at any time; a starting step is not repeated while its result stands. The agent acts through the `administering-account`, so the repository host cannot tell the two apart: branch protection guards against mistakes, and the agent's adherence to the rules, not the repository host, keeps decisions with the owner."
 unit-000162,governed-by,unit-000001
 unit-000162,permission,unit-000049
 unit-000162,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000162,dependency,unit-000160
 unit-000162,dependency,unit-000058
+unit-000162,dependency,unit-000763
 unit-000162,output,unit-000266
 unit-000162,member-of,unit-000142
 unit-000162,status,active
@@ -1606,13 +1608,14 @@ unit-000169,dependency,unit-000088
 unit-000169,member-of,unit-000142
 unit-000169,scope,wherever-adopted
 unit-000170,unit-of-governance-type,process-step
-unit-000170,value,"Connect your host account to your agent. Allow it to change this repository, and its settings too if you want less to do."
-unit-000170,technical-statement,"The owner creates the agent connection from the host account that owns the repository to be confirmed. The connection MUST allow writing to the repository. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
+unit-000170,value,"Connect your host account, one that may administer this repository, to your agent. Allow it to change the repository, and optionally its settings."
+unit-000170,technical-statement,"The owner creates the agent connection from their own host account, the `administering-account`. The connection MUST allow writing to the repository the process covers. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
 unit-000170,governed-by,unit-000001
 unit-000170,permission,unit-000049
 unit-000170,name-evidence,unit-000072: An imperative verb names the action.
 unit-000170,dependency,unit-000146
 unit-000170,dependency,unit-000160
+unit-000170,dependency,unit-000763
 unit-000170,produces,unit-000147
 unit-000170,member-of,unit-000142
 unit-000170,status,active
@@ -1632,11 +1635,12 @@ unit-000171,status,active
 unit-000171,performer,person
 unit-000171,manual-reason,"Only the owner can say that the suggested repository, accounts and check are the ones they intend. This safeguard stops an agent choosing its own target."
 unit-000172,unit-of-governance-type,process-step
-unit-000172,value,Confirm the agent acts as the account that owns the repository. Confirm that account may change the repository.
-unit-000172,technical-statement,"Reads the connected account and the repository; writes nothing. The result MUST be ACTION when no account is connected, when the repository belongs to an organisation, when the connected login differs from the owning login apart from letter case, or when that account may not write to the repository."
+unit-000172,value,Confirm the account the agent acts as may administer the repository.
+unit-000172,technical-statement,"Reads the connected account and the repository; writes nothing. The result MUST be ACTION when no account is connected, when the repository cannot be read, when it now belongs to another account than `repository-name` gives, or when the connected account may not administer it."
 unit-000172,governed-by,unit-000001
 unit-000172,permission,unit-000049
 unit-000172,name-evidence,unit-000072: An imperative verb names the action.
+unit-000172,dependency,unit-000763
 unit-000172,needs,unit-000147
 unit-000172,needs,unit-000156
 unit-000172,produces,unit-000258
@@ -1648,9 +1652,9 @@ for input in INPUT_REPOSITORY_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -1663,21 +1667,18 @@ ask user --jq .login; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
 login=$out
-ask ""$repo"" --jq '[.owner.login, .owner.type, (.permissions.push | tostring)] | join("" "")'; rc=$?
+ask ""$repo"" --jq '[.owner.login, (.permissions.admin | tostring)] | join("" "")'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: check the repository name and allow your agent to reach it; your agent cannot read $INPUT_REPOSITORY_NAME.""; exit 1; }
 set -- $out
-if [ ""$2"" != ""User"" ]; then
-  echo ""ACTION: use a repository that your own host account owns; $INPUT_REPOSITORY_NAME belongs to an organisation, which this process does not cover.""; exit 1
-fi
 lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
-if [ ""$(lower ""$login"")"" != ""$(lower ""$1"")"" ]; then
-  echo ""ACTION: connect host account $1 to your agent; it is connected as $login.""; exit 1
+if [ ""$(lower ""$1"")"" != ""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")"" ]; then
+  echo ""ACTION: correct the repository name; $INPUT_REPOSITORY_NAME now belongs to $1.""; exit 1
 fi
-if [ ""$3"" != ""true"" ]; then
-  echo ""ACTION: allow host account $1 to change repository $INPUT_REPOSITORY_NAME; it can only read it.""; exit 1
+if [ ""$2"" != ""true"" ]; then
+  echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $login, which may not.""; exit 1
 fi
-echo ""CONFIRMED: your agent acts as $1, the account that owns $INPUT_REPOSITORY_NAME and may change it.""
+echo ""CONFIRMED: your agent acts as $login, which may change and administer $INPUT_REPOSITORY_NAME.""
 "
 unit-000173,unit-of-governance-type,process-step
 unit-000173,value,Confirm main is the default branch. Confirm it holds the foundation file and the validator.
@@ -1699,9 +1700,9 @@ for input in INPUT_REPOSITORY_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -1749,9 +1750,9 @@ for input in INPUT_REPOSITORY_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -1775,7 +1776,7 @@ echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
 unit-000175,unit-of-governance-type,process-step
 unit-000175,value,Confirm that only the accounts the owner named may amend the foundation file.
-unit-000175,technical-statement,"Required state: the repository variable AMENDMENT_AUTHORS MUST equal the `amendment-author` values joined by commas, with no spaces, the owning login spelt as the repository host spells it; or MAY be absent when the only value is the login that owns the repository, since the validation workflow then admits that login alone. The script creates or updates the variable when the state differs, and its result line states the list it replaced."
+unit-000175,technical-statement,"Required state: the repository variable AMENDMENT_AUTHORS MUST equal the `amendment-author` values joined by commas, with no spaces, each login spelt as the repository host spells it; or MAY be absent when the only value is the login that owns the repository, since the validation workflow then admits that login alone. The result MUST be ACTION when a value is not the login of an account a person signs in with. Where the state differs, the script MUST write it, and its result line MUST state the list it replaced."
 unit-000175,governed-by,unit-000001
 unit-000175,permission,unit-000049
 unit-000175,name-evidence,unit-000072: An imperative verb names the action.
@@ -1794,12 +1795,12 @@ for input in INPUT_REPOSITORY_NAME INPUT_AMENDMENT_AUTHOR; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_AMENDMENT_AUTHOR"" in
-  *[!A-Za-z0-9,-]*|,*|*,|*,,*) echo ""INVALID: give amendment authors as account names joined by commas, with no spaces.""; exit 2;;
+  *[!A-Za-z0-9,_-]*|,*|*,|*,,*) echo ""INVALID: give amendment authors as account names joined by commas, with no spaces.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -1814,10 +1815,14 @@ ask ""$repo"" --jq .owner.login; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
 owner=$out
-lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
 wanted=""""
 for one in $(printf '%s' ""$INPUT_AMENDMENT_AUTHOR"" | tr ',' ' '); do
-  [ ""$(lower ""$one"")"" = ""$(lower ""$owner"")"" ] && one=$owner
+  ask ""users/$one"" --jq '[.login, .type] | join("" "")'; rc=$?
+  [ $rc -eq 5 ] && later
+  [ $rc -eq 4 ] && { echo ""ACTION: correct the amendment authors; your agent finds no account named $one.""; exit 1; }
+  [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to look up host account $one ($(said)).""; exit 1; }
+  [ ""${out#* }"" = ""User"" ] || { echo ""ACTION: correct the amendment authors; $one is not an account a person signs in with.""; exit 1; }
+  one=${out% *}
   wanted=""$wanted,$one""
 done
 INPUT_AMENDMENT_AUTHOR=${wanted#,}
@@ -1860,9 +1865,9 @@ for input in INPUT_REPOSITORY_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -1884,7 +1889,7 @@ esac
 "
 unit-000177,unit-of-governance-type,process-step
 unit-000177,value,Confirm the required check passed on the main branch's latest commit.
-unit-000177,technical-statement,"Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success. Where the repository host did not run the check because the host account is locked, the result MUST name the account's billing settings as the place to act."
+unit-000177,technical-statement,"Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success. Where the repository host did not run the check because the account that owns the repository is locked, the result MUST name that account's billing settings as the place to act."
 unit-000177,governed-by,unit-000001
 unit-000177,permission,unit-000049
 unit-000177,name-evidence,unit-000072: An imperative verb names the action.
@@ -1904,9 +1909,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_REQUIRED_CHECK_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_REQUIRED_CHECK_NAME"" in
   *[!A-Za-z0-9\ ._/-]*) echo ""INVALID: give the required check name using letters, digits, spaces, dots, slashes, hyphens and underscores only.""; exit 2;;
@@ -1930,7 +1935,7 @@ case ""$out"" in
   *)
     result=$out
     ask -X GET ""$repo/commits/main/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '.check_runs[0].id' && ask ""$repo/check-runs/$out/annotations"" --jq '[.[].message] | join("" "")' || out=""""
-    case ""$(printf '%s' ""$out"" | tr 'A-Z' 'a-z')"" in *billing*|*""account is locked""*|*""spending limit""*) echo ""ACTION: open your host account's billing settings and resolve the notice shown there, then tell your agent. The repository host did not run check $INPUT_REQUIRED_CHECK_NAME because the account is locked.""; exit 1;; esac
+    case ""$(printf '%s' ""$out"" | tr 'A-Z' 'a-z')"" in *billing*|*""account is locked""*|*""spending limit""*) echo ""ACTION: open the billing settings of the account that owns $INPUT_REPOSITORY_NAME and resolve the notice shown there, then tell your agent. The repository host did not run check $INPUT_REQUIRED_CHECK_NAME because that account is locked.""; exit 1;; esac
     out=$result
     echo ""ACTION: decide with your agent how to repair the main branch; check $INPUT_REQUIRED_CHECK_NAME did not pass on it (result: $out). Your agent reads the check's log and explains it first. A problem with the host account also causes this.""; exit 1;;
 esac
@@ -1958,9 +1963,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_REQUIRED_CHECK_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_REQUIRED_CHECK_NAME"" in
   *[!A-Za-z0-9\ ._/-]*) echo ""INVALID: give the required check name using letters, digits, spaces, dots, slashes, hyphens and underscores only.""; exit 2;;
@@ -2248,7 +2253,7 @@ unit-000206,value-type,yes-no
 unit-000206,cardinality,exactly-one
 unit-000197,unit-of-governance-type,governance-process
 unit-000197,value,Adopt a catalogue into a new repository.
-unit-000197,technical-statement,"Covers a new repository that the owner's own host account owns. For this process the agent connection MUST also allow creating a repository, writing workflow files, opening issues, opening and merging pull requests, and deleting a branch, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it. When `confirm-catalogue-adoption` gives ACTION and FOUNDATION.md is not on the main branch, the confirming steps after it report that the founding merge has not happened."
+unit-000197,technical-statement,"Covers a new repository. For this process the agent connection MUST also allow creating a repository, writing workflow files, opening issues, opening and merging pull requests, and deleting a branch, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it. When `confirm-catalogue-adoption` gives ACTION and FOUNDATION.md is not on the main branch, the confirming steps after it report that the founding merge has not happened."
 unit-000197,governed-by,unit-000001
 unit-000197,permission,unit-000049
 unit-000197,name-evidence,"unit-000069: Appropriateness: adopt is the foundation file's word, and the process is named for what it does."
@@ -2276,7 +2281,7 @@ unit-000198,performer,person
 unit-000198,manual-reason,"Only the owner can choose the repository's prefix and who may read it, and only the owner decides what it adopts. This safeguard stops an agent adopting a catalogue its owner has not approved."
 unit-000199,unit-of-governance-type,process-step
 unit-000199,value,Confirm the repository exists with the chosen visibility. Create it if it does not exist.
-unit-000199,technical-statement,"The result MUST be ACTION when the connected login is not the owning login in `repository-name`, when the repository belongs to an organisation, or when it exists with another visibility or with a default branch not named main. When the repository is not found or reading it is refused, the step MUST try to create it with one first file on a first branch named main. It MUST NOT change a repository that already exists."
+unit-000199,technical-statement,"The result MUST be ACTION when the repository can be neither read nor created, when it now belongs to another account than `repository-name` gives, when the connected account may not administer it, or when it exists with another visibility or with a default branch not named main. When the repository is not found or reading it is refused, the step MUST try to create it with one first file on a first branch named main. It MUST NOT change a repository that already exists."
 unit-000199,governed-by,unit-000001
 unit-000199,permission,unit-000049
 unit-000199,name-evidence,unit-000072: An imperative verb names the action.
@@ -2297,9 +2302,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_REPOSITORY_VISIBILITY; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_REPOSITORY_VISIBILITY"" in
   public|private) ;;
@@ -2317,17 +2322,16 @@ owner=${INPUT_REPOSITORY_NAME%%/*}
 ask user --jq .login; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
-if [ ""$(lower ""$out"")"" != ""$(lower ""$owner"")"" ]; then
-  echo ""ACTION: connect host account $owner to your agent, or correct the repository name; your agent is connected as $out.""; exit 1
-fi
-state() { ask ""$repo"" --jq '[.owner.type, .visibility, .default_branch] | join("" "")'; }
+login=$out; make=user/repos
+[ ""$(lower ""$login"")"" = ""$(lower ""$owner"")"" ] || make=""orgs/$owner/repos""
+state() { ask ""$repo"" --jq '[(.permissions.admin | tostring), .visibility, .default_branch, .owner.login] | join("" "")'; }
 state; rc=$?
 [ $rc -eq 5 ] && later
 created=no
 if [ $rc -eq 4 ] || [ $rc -eq 3 ]; then
   first=$rc; reach=$(said)
   private=true; [ ""$INPUT_REPOSITORY_VISIBILITY"" = ""public"" ] && private=false
-  ask -X POST user/repos -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true; rc=$?
+  ask -X POST ""$make"" -f name=""${INPUT_REPOSITORY_NAME#*/}"" -F private=$private -F auto_init=true; rc=$?
   [ $rc -eq 5 ] && later
   [ $rc -eq 0 ] && created=yes
   refusal=$(said); taken=no
@@ -2336,16 +2340,17 @@ if [ $rc -eq 4 ] || [ $rc -eq 3 ]; then
   [ $rc -eq 5 ] && later
   if [ $rc -ne 0 ]; then
     [ $created = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; your agent created it as $INPUT_REPOSITORY_VISIBILITY, but cannot read it yet ($(said)).""; exit 1; }
-    [ $taken = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; a repository of that name exists, and your agent could not read it ($reach) or create it ($refusal).""; exit 1; }
-    echo ""ACTION: create repository $INPUT_REPOSITORY_NAME as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main, or allow your agent to reach it; your agent could not read it ($reach) or create it ($refusal).""; exit 1
+    [ $taken = yes ] && { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME; it may exist already, and your agent could not read it ($reach) or create it ($refusal).""; exit 1; }
+    echo ""ACTION: create repository $INPUT_REPOSITORY_NAME as $INPUT_REPOSITORY_VISIBILITY, with a first file on a branch named main, allow your agent to reach it, or correct the repository name; your agent is connected as $login and could not read it ($reach) or create it ($refusal).""; exit 1
   fi
   [ $created = yes ] || [ $first -eq 3 ] || { echo ""ACTION: check the repository name; your agent could not create $INPUT_REPOSITORY_NAME ($refusal), yet a repository of that name answers.""; exit 1; }
 elif [ $rc -ne 0 ]; then
   echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1
 fi
 set -- $out
-[ $# -eq 3 ] || later
-if [ ""$1"" != ""User"" ]; then echo ""ACTION: use a repository that your own host account owns; $INPUT_REPOSITORY_NAME belongs to an organisation, which this process does not cover.""; exit 1; fi
+[ $# -eq 4 ] || later
+if [ ""$(lower ""$4"")"" != ""$(lower ""$owner"")"" ]; then echo ""ACTION: correct the repository name; $INPUT_REPOSITORY_NAME now belongs to $4.""; exit 1; fi
+if [ ""$1"" != ""true"" ]; then echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $login, which may not.""; exit 1; fi
 if [ ""$2"" != ""$INPUT_REPOSITORY_VISIBILITY"" ]; then echo ""ACTION: decide which is right; repository $INPUT_REPOSITORY_NAME exists and is $2, and you chose $INPUT_REPOSITORY_VISIBILITY. Change it in the repository's settings, or correct your answer.""; exit 1; fi
 if [ ""$3"" != ""main"" ]; then
   [ $created = yes ] && ask -X POST ""$repo/branches/$3/rename"" -f new_name=main
@@ -2357,7 +2362,7 @@ echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
 unit-000200,unit-of-governance-type,process-step
 unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
-unit-000200,technical-statement,"Before copying, it MUST show `adoption-approval` is yes, `catalogue-commit` is on `catalogue-repository`'s main branch, the new repository holds only its first file, the catalogue holds only files rule `file-allowlist` names, each copied file equals the catalogue's apart from prefix and workflow flags, and the copy passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly the foundation file, validator, tables, workflow and a README, onto the main branch's commit, by a pull request closing an issue recording the owner's decision. Its result MUST be as `catalogue-adoption-state` states."
+unit-000200,technical-statement,"It MUST show the connected account may administer the repository; before copying, that `adoption-approval` is yes, `catalogue-commit` is on `catalogue-repository`'s main branch, the repository holds only its first file, the catalogue holds only files `file-allowlist` names, each copied file equals the catalogue's except prefix and workflow flags, and the copy passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto the main branch's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
 unit-000200,governed-by,unit-000001
 unit-000200,permission,unit-000049
 unit-000200,name-evidence,unit-000072: An imperative verb names the action.
@@ -2382,17 +2387,17 @@ for input in INPUT_REPOSITORY_NAME INPUT_RECORD_PREFIX INPUT_CATALOGUE_REPOSITOR
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_RECORD_PREFIX"" in
   *[!a-z]*) echo ""INVALID: give the record prefix as lower-case letters only.""; exit 2;;
 esac
 case ""$INPUT_CATALOGUE_REPOSITORY"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the catalogue repository as its owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the catalogue repository as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the catalogue repository as its owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the catalogue repository as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_CATALOGUE_COMMIT"" in
   *[!0-9a-f]*) echo ""INVALID: give the catalogue commit as its full identifier.""; exit 2;;
@@ -2411,6 +2416,14 @@ said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 
 later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
 source=""repos/$INPUT_CATALOGUE_REPOSITORY""
 set -f
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+me=$out
+ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $me, which may not.""; exit 1; }
 note=""Adopt $INPUT_CATALOGUE_REPOSITORY at $INPUT_CATALOGUE_COMMIT under prefix $INPUT_RECORD_PREFIX""
 removed=no
 tidy() {
@@ -2477,7 +2490,7 @@ while read -r path mode kind sha; do
       flow=$path;;
     *) stop ""ask the catalogue's owner about its file $path; your agent copies only the foundation file, the validator, the two tables and the validation workflow."";;
   esac
-  ask -X GET ""$source/contents/$path"" -f ref=""$INPUT_CATALOGUE_COMMIT"" --jq .content
+  ask ""$source/git/blobs/$sha"" --jq .content
   need $? ""check the catalogue commit; your agent could not read its file $path""
   mkdir -p ""$work/old/.github/workflows"" ""$work/new/.github/workflows"" ""$work/back/.github/workflows""
   printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/old/$path"" 2>/dev/null
@@ -2522,7 +2535,7 @@ need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
 request=${out%% *}; found=${out#* }
 [ ""$out"" = ""none"" ] || [ ""${found#* }"" = ""$title"" ] || stop ""close the earlier founding pull request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; they record a different adoption.""
 if [ ""$out"" != ""none"" ]; then
-  ask ""$repo/issues/${found%% *}"" --jq ""if .pull_request == null and .state == \""open\"" and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")\"" then \""yes\"" else \""no\"" end""; rc=$?
+  ask ""$repo/issues/${found%% *}"" --jq ""if .pull_request == null and .state == \""open\"" and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""$me"")\"" then \""yes\"" else \""no\"" end""; rc=$?
   [ $rc -eq 5 ] && later
   [ $rc -eq 0 ] || [ $rc -eq 4 ] || stop ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME ($(said)).""
   [ ""$rc$out"" = ""0yes"" ] || stop ""close the earlier founding pull request in $INPUT_REPOSITORY_NAME, then tell your agent; it closes no open issue of yours that records this adoption.""
@@ -2559,7 +2572,6 @@ if [ $via = interface ]; then
   fi
   need $rc ""allow your agent to make a branch in $INPUT_REPOSITORY_NAME""
 else
-  me=${INPUT_REPOSITORY_NAME%%/*}
   g() { GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' GIT_AUTHOR_NAME=$me GIT_AUTHOR_EMAIL= GIT_COMMITTER_NAME=$me GIT_COMMITTER_EMAIL= git -C ""$work/git"" -c core.autocrlf=false -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' ""$@""; }
   told() { why=$(printf '%s\n' ""$1"" | grep -E '^(remote:| ! \[)' | head -n 1); [ -n ""$why"" ] || why=$(printf '%s\n' ""$1"" | grep . | tail -n 1); printf '%s' ""$why"" | cut -c 1-160; }
   ask ""$repo"" --jq .clone_url
@@ -2583,7 +2595,7 @@ need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
 head=${out%% *}
 [ ""${out#* }"" = ""$tree $parent $note"" ] || stop ""ask your agent to run this step again; the branch named founding does not hold exactly the verified copy.""
 if [ ""$request"" = ""none"" ]; then
-  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")\"")][0].number // \""none\""""
+  ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$(lower ""$me"")\"")][0].number // \""none\""""
   need $? ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME""
   if [ ""$out"" = ""none"" ]; then
     ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner approved adopting the catalogue unchanged, in one decision given in the reply that started this run. Catalogue: $INPUT_CATALOGUE_REPOSITORY at commit $INPUT_CATALOGUE_COMMIT, which the script showed to be on that catalogue's main branch. Record prefix: $INPUT_RECORD_PREFIX. Before writing, the script showed that each copied file matches the catalogue's record of it, that restoring the prefix and the workflow's flags gives back the catalogue's tables and workflow exactly, and that the copy passes its validator: $result The pull request that closes this issue holds the founding commit."" --jq .number
@@ -2849,12 +2861,13 @@ unit-000257,member-of,unit-000143
 unit-000257,value-type,reference
 unit-000257,cardinality,any
 unit-000258,unit-of-governance-type,parameter
-unit-000258,value,"A text naming whether the agent acts as the repository's owning account and may change the repository, set by the step that confirms it."
+unit-000258,value,"A text naming whether the account the agent acts as may administer the repository, set by the step that confirms it."
 unit-000258,technical-statement,Holds the result line rule `report-step-result` gives.
 unit-000258,governed-by,unit-000001
 unit-000258,permission,unit-000049
 unit-000258,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000258,dependency,unit-000190
+unit-000258,dependency,unit-000763
 unit-000258,member-of,unit-000142
 unit-000258,value-type,text
 unit-000258,cardinality,exactly-one
@@ -4356,7 +4369,7 @@ unit-000331,performer,person
 unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
 unit-000332,unit-of-governance-type,process-step
 unit-000332,value,"Confirm the main branch holds the catalogue at the chosen commit, exactly as given. Take that commit if it does not, keeping the repository's own records."
-unit-000332,technical-statement,"Before writing, it MUST show `catalogue-update-approval` is yes; `catalogue-commit` is on the adopted catalogue's main branch and is or follows the commit held; the repository meets rules `keep-adoption-exact` and `number-own-record-apart`; and the new copy passes its validator against the main branch, with the repository's own records kept, repointed from each retired record. The merge MUST change only the foundation file, validator, tables and workflow, by a pull request closing an issue recording the approval, after check `required-check-name` passes. It MUST NOT merge while its branch has an open pull request for another update. Its result MUST be as `catalogue-update-state` states."
+unit-000332,technical-statement,"It MUST show the connected account may administer the repository; before writing, that `catalogue-update-approval` is yes; `catalogue-commit` is on the adopted catalogue's main branch and is or follows the commit held; the repository meets `keep-adoption-exact` and `number-own-record-apart`; and the copy passes its validator against the main branch, with own records kept, repointed from retired records. The merge MUST change only the foundation file, validator, tables and workflow, by pull request, closing an issue recording the approval, after check `required-check-name` passes. It MUST NOT merge while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
 unit-000332,governed-by,unit-000001
 unit-000332,permission,unit-000049
 unit-000332,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4381,9 +4394,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_CATALOGUE_COMMIT INPUT_CATALOGUE_UPDATE
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_CATALOGUE_COMMIT"" in
   *[!0-9a-f]*) echo ""INVALID: give the catalogue commit as its full identifier.""; exit 2;;
@@ -4403,6 +4416,14 @@ later() { echo ""WAITING: the repository host did not answer ($(said)). Your age
 stop() { echo ""ACTION: $1 The main branch of $INPUT_REPOSITORY_NAME was not changed.""; exit 1; }
 need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
 set -f
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+me=$out
+ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
+[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $me, which may not.""; exit 1; }
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 4 ] && stop ""run adopt-catalogue first; repository $INPUT_REPOSITORY_NAME has had no founding merge.""
 need $rc ""allow your agent to read the files of repository $INPUT_REPOSITORY_NAME""
@@ -4570,7 +4591,6 @@ for path in FOUNDATION.md validate.py $tables ""$flow""; do
   cmp -s ""$work/mine/$path"" ""$work/next/$path"" || changed=""$changed $path""
 done
 [ -n ""$changed"" ] || { echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME already holds the same files as $catalogue has at commit $INPUT_CATALOGUE_COMMIT.""; exit 0; }
-me=${INPUT_REPOSITORY_NAME%%/*}
 g() { GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' GIT_AUTHOR_NAME=$me GIT_AUTHOR_EMAIL= GIT_COMMITTER_NAME=$me GIT_COMMITTER_EMAIL= git -C ""$work/git"" -c core.autocrlf=false -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' ""$@""; }
 git init -q ""$work/git"" 2>/dev/null || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
 for side in mine next; do
@@ -4649,7 +4669,7 @@ ask ""$repo/branches/catalogue-update"" --jq '""\(.commit.sha) \(.commit.commit.
 need $? ""allow your agent to read the branches of $INPUT_REPOSITORY_NAME""
 [ ""$out"" = ""$head $tree $parent $note"" ] || stop ""ask your agent to run this step again; the branch named catalogue-update does not hold exactly the verified copy.""
 if [ ""$request"" = ""none"" ]; then
-  me=$(printf '%s' ""${INPUT_REPOSITORY_NAME%%/*}"" | tr 'A-Z' 'a-z')
+  me=$(printf '%s' ""$me"" | tr 'A-Z' 'a-z')
   ask -X GET ""$repo/issues"" -f state=open -f per_page=100 --jq ""[.[] | select(.pull_request == null and .title == \""$title\"" and (.user.login | ascii_downcase) == \""$me\"")][0].number // \""none\""""
   need $? ""allow your agent to read the issues of $INPUT_REPOSITORY_NAME""
   if [ ""$out"" = ""none"" ]; then
@@ -4679,7 +4699,7 @@ echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $ca
 "
 unit-000333,unit-of-governance-type,governance-process
 unit-000333,value,Take a later commit of the catalogue a repository adopted.
-unit-000333,technical-statement,"Covers a repository that adopted a catalogue, that the owner's own host account owns, and whose own records are numbered as rule `number-own-record-apart` requires. The agent reads this process from the catalogue's main branch, since the repository's own copy may be older. For this process the agent connection MUST also allow writing workflow files, opening issues, and opening and merging pull requests, and the first message MUST say so; it MAY allow deleting a branch. A run that finds the update's check still running MUST end with a WAITING result."
+unit-000333,technical-statement,"Covers a repository that adopted a catalogue and whose own records are numbered as rule `number-own-record-apart` requires. The agent reads this process from the catalogue's main branch, since the repository's own copy may be older. For this process the agent connection MUST also allow writing workflow files, opening issues, and opening and merging pull requests, and the first message MUST say so; it MAY allow deleting a branch. A run that finds the update's check still running MUST end with a WAITING result."
 unit-000333,governed-by,unit-000001
 unit-000333,permission,unit-000049
 unit-000333,name-evidence,"unit-000069: Appropriateness: take is the everyday word for accepting what is offered, and the process is named for what it does."
@@ -4768,14 +4788,14 @@ unit-000340,member-of,unit-000111
 unit-000340,scope,wherever-adopted
 unit-000341,unit-of-governance-type,definition
 unit-000341,value,The place in a repository that keeps each yes the owner gives on an action the agent cannot check.
-unit-000341,technical-statement,"One issue in the repository, opened by the account that owns it, titled ""Owner's answers on actions the agent cannot check"", and kept closed so that no step that lists open issues reads it. Each entry is a comment by that account that starts with the words ""Yes from the owner,"" and the date, then holds, each on its own line, the exact text of every `owner-action` the yes covers. An entry covers an `owner-action` of a later run only where the two texts are equal, and only until its comment is removed. No other comment is an entry."
+unit-000341,technical-statement,"One issue for each account a run had as `administering-account`, opened by it, titled ""Owner's answers on actions the agent cannot check"", and kept closed so no step listing open issues reads it. Each entry is a comment by that account starting with the words ""Yes from the owner,"" and the date, then holds, each on its own line, the exact text of every `owner-action` the yes covers. An entry covers an `owner-action` of a later run only where both texts are equal, and only until its comment is removed. In a run, only entries by that run's `administering-account` count."
 unit-000341,governed-by,unit-000001
 unit-000341,permission,unit-000049
 unit-000341,name-evidence,unit-000069: Appropriateness: log is the everyday word for a dated list of entries.
 unit-000341,dependency,unit-000160
 unit-000341,dependency,unit-000145
-unit-000341,dependency,unit-000146
 unit-000341,dependency,unit-000054
+unit-000341,dependency,unit-000763
 unit-000341,member-of,unit-000142
 unit-000342,unit-of-governance-type,rule
 unit-000342,value,Each yes the owner gives on an action the agent cannot check must be entered in the owner answer log in the same run.
@@ -4802,11 +4822,13 @@ unit-000343,value-type,text
 unit-000343,cardinality,exactly-one
 unit-000344,unit-of-governance-type,process-step
 unit-000344,value,Confirm the owner answer log covers each listed action the agent cannot check.
-unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-state` states."
+unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Where the run listed an `owner-action` the agent cannot check and the connected account may not administer the repository, the result MUST be ACTION. Its result MUST be as `owner-answer-state` states."
 unit-000344,governed-by,unit-000001
 unit-000344,permission,unit-000049
 unit-000344,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000344,dependency,unit-000341
+unit-000344,dependency,unit-000763
+unit-000344,dependency,unit-000160
 unit-000344,needs,unit-000147
 unit-000344,needs,unit-000156
 unit-000344,needs,unit-000258
@@ -4830,9 +4852,9 @@ for input in INPUT_REPOSITORY_NAME $states; do
   case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
@@ -4850,10 +4872,14 @@ for input in $states; do
   case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
 done
 [ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check.""; exit 0; }
-ask ""$repo"" --jq .owner.login; rc=$?
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+owner=$out
+ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
-owner=$out
+[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $owner, which may not.""; exit 1; }
 unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
 log=""""; open=""""; page=1
 while [ -z ""$log"" ] && [ $page -le 50 ]; do
@@ -4917,11 +4943,12 @@ unit-000346,value-type,text
 unit-000346,cardinality,at-most-one
 unit-000347,unit-of-governance-type,process-step
 unit-000347,value,"Enter the owner's yes in the owner answer log, with each action it covers."
-unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the repository has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-entry-state` states."
+unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the `administering-account` has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. It MUST enter the yes only where the connected account may administer the repository. Its result MUST be as `owner-answer-entry-state` states."
 unit-000347,governed-by,unit-000001
 unit-000347,permission,unit-000049
 unit-000347,name-evidence,unit-000072: An imperative verb names the action.
 unit-000347,dependency,unit-000341
+unit-000347,dependency,unit-000763
 unit-000347,needs,unit-000147
 unit-000347,needs,unit-000156
 unit-000347,needs,unit-000265
@@ -4946,9 +4973,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_OWNER_ACTION_ANSWER $states; do
   case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_OWNER_ACTION_ANSWER"" in
   yes) ;;
@@ -4970,10 +4997,14 @@ for input in $states; do
   case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
 done
 [ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check, so there is nothing to enter.""; exit 0; }
-ask ""$repo"" --jq .owner.login; rc=$?
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+owner=$out
+ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
-owner=$out
+[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $owner, which may not.""; exit 1; }
 unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
 log=""""; open=""""; page=1
 while [ -z ""$log"" ] && [ $page -le 50 ]; do
@@ -5022,7 +5053,7 @@ if [ $missing -eq 0 ]; then
   echo ""FIXED: closed the owner answer log, issue #$log, which already holds your yes for each of the $count listed actions your agent cannot check.""; exit 0
 fi
 if [ -z ""$log"" ]; then
-  ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner answer log of this repository. Each comment by the account that owns the repository that starts \""$start\"" records a yes the owner gave on actions the agent cannot check. The issue is kept closed. Removing a comment withdraws that yes."" --jq .number; rc=$?
+  ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner answer log of $owner in this repository. Each comment by $owner that starts \""$start\"" records a yes the owner gave on actions the agent cannot check. The issue is kept closed. Removing a comment withdraws that yes."" --jq .number; rc=$?
   [ $rc -eq 5 ] && later
   [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to open issues in repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
   log=$out; open=open
@@ -11935,3 +11966,32 @@ unit-000761,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000761,runs,unit-000752
 unit-000761,part-of,unit-000389
 unit-000761,predecessor,unit-000760
+unit-000762,unit-of-governance-type,rule
+unit-000762,value,"Each new process that worked and that the owner wants in the catalogue must at once be written there whole, exactly as it was done."
+unit-000762,technical-statement,"Applies once a process the `catalogue` lacks has been built, a run has produced its agreed output, and the `owner` wants it there. The agent MUST at once write it there whole, as a `request` and, where it may write, the finished change: every agreed step in its order and every `parameter`, exactly as that run used them. It MUST carry the change on until the decision of that `catalogue`'s `owner` is carried out. A process that has not worked MUST NOT be written under this rule. Every other rule, such as `triage-before-work`, `decide-each-change` or `no-party-names`, MUST still be met."
+unit-000762,governed-by,unit-000001
+unit-000762,permission,unit-000049
+unit-000762,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000762,rationale,"Whoever has learnt how to do something shares how it was done, so that everyone who adopts the catalogue can do it too. A process that is only proposed helps nobody."
+unit-000762,rule-execution,unit-000313
+unit-000762,dependency,unit-000205
+unit-000762,dependency,unit-000047
+unit-000762,dependency,unit-000210
+unit-000762,dependency,unit-000014
+unit-000762,dependency,unit-000217
+unit-000762,dependency,unit-000085
+unit-000762,dependency,unit-000103
+unit-000762,member-of,unit-000572
+unit-000762,scope,wherever-adopted
+unit-000762,session-hook,pre-response
+unit-000763,unit-of-governance-type,definition
+unit-000763,value,The host account through which a repository's owner acts and speaks.
+unit-000763,technical-statement,"The host account the `agent-connection` acts as in a run. It MUST be allowed to administer the `repository` or, where that does not exist yet, to create it. The person whose account it is holds the role of `owner`, for their own repository and for that of a company or other group they act for alike. Where several people may administer one repository, each acts through their own."
+unit-000763,governed-by,unit-000001
+unit-000763,permission,unit-000049
+unit-000763,name-evidence,"unit-000069: Transparency: names the account by what sets it apart, that it may administer the repository."
+unit-000763,dependency,unit-000047
+unit-000763,dependency,unit-000146
+unit-000763,dependency,unit-000147
+unit-000763,dependency,unit-000145
+unit-000763,member-of,unit-000142
