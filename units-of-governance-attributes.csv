@@ -11084,3 +11084,10 @@ unit-000703,governed-by,unit-000001
 unit-000703,permission,unit-000049
 unit-000703,name-evidence,"unit-000069: Transparency: names the account by what it holds. The usual word, registrar, names the provider and not the owner's account with it."
 unit-000703,dependency,unit-000702
+unit-000704,unit-of-governance-type,definition
+unit-000704,value,"A published instruction stating where a domain name sends visitors or email, or proving something about it."
+unit-000704,technical-statement,"One entry of the public domain name system for a `domain-name` or a name below it: its name, its type, its value, and its keeping time, which is how long others may keep a copy. Mail records are those that say where email goes and which senders are genuine. Signing is the setting by which the host that answers for a name proves its answers genuine; its signing entry is what the registration holds so that others can check that proof."
+unit-000704,governed-by,unit-000001
+unit-000704,permission,unit-000049
+unit-000704,name-evidence,"unit-000069: Appropriateness: name is taken from domain name, and record is the established word for such an entry."
+unit-000704,dependency,unit-000702
