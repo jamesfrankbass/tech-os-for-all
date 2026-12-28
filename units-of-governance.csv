@@ -685,3 +685,4 @@ unit-000703,domain-name-host
 unit-000704,name-record
 unit-000705,name-record-host
 unit-000724,expiry-alert
+unit-000716,keep-every-domain-name
