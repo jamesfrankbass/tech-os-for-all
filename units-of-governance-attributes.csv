@@ -11065,3 +11065,15 @@ unit-000701,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000701,runs,unit-000695
 unit-000701,part-of,unit-000384
 unit-000701,predecessor,unit-000700
+unit-000702,unit-of-governance-type,definition
+unit-000702,value,"A name registered for a set time through a provider, by which people and programs may reach an owner's website or email."
+unit-000702,technical-statement,"A name in the public domain name system, such as example.org. A name below it, such as www.example.org, is part of it. Each one registered for its `owner`, in whoever's account, is an `estate-asset` of its own, its `asset-kind` service: `location` holds the name itself, `provider` and, once it is the owner's, `owning-account` state where it is registered."
+unit-000702,governed-by,unit-000001
+unit-000702,permission,unit-000049
+unit-000702,name-evidence,"unit-000069: Appropriateness: domain name is the established term, and the word name keeps it apart from a domain of the catalogue."
+unit-000702,dependency,unit-000047
+unit-000702,dependency,unit-000316
+unit-000702,dependency,unit-000352
+unit-000702,dependency,unit-000351
+unit-000702,dependency,unit-000353
+unit-000702,dependency,unit-000349
