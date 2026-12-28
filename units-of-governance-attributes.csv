@@ -11567,3 +11567,12 @@ unit-000735,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000735,runs,unit-000731
 unit-000735,part-of,unit-000391
 unit-000735,predecessor,unit-000734
+unit-000736,unit-of-governance-type,call-activity
+unit-000736,value,Run `approve-domain-name`.
+unit-000736,technical-statement,Call activity in `confirm-domain-name`.
+unit-000736,governed-by,unit-000001
+unit-000736,permission,unit-000049
+unit-000736,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000736,runs,unit-000732
+unit-000736,part-of,unit-000391
+unit-000736,predecessor,unit-000735
