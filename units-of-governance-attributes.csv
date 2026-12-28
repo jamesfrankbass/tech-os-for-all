@@ -11439,3 +11439,17 @@ unit-000727,dependency,unit-000317
 unit-000727,dependency,unit-000047
 unit-000727,value-type,text
 unit-000727,cardinality,exactly-one
+unit-000728,unit-of-governance-type,parameter
+unit-000728,value,"A text naming the domain name proposal as its owner approved it, set by the owner."
+unit-000728,technical-statement,"The `domain-name-proposal` as the owner's last reply in `approve-domain-name` left it. The agent MUST record it on an `issue` of its working copy's repository before anything changes, only where `keep-register-private` allows that. A later run MUST read there the latest covering the `domain-name`. It MUST hold no secret (`no-secret-in-register`)."
+unit-000728,governed-by,unit-000001
+unit-000728,permission,unit-000049
+unit-000728,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000728,dependency,unit-000727
+unit-000728,dependency,unit-000047
+unit-000728,dependency,unit-000054
+unit-000728,dependency,unit-000375
+unit-000728,dependency,unit-000376
+unit-000728,dependency,unit-000702
+unit-000728,value-type,text
+unit-000728,cardinality,exactly-one
