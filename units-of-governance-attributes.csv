@@ -1865,9 +1865,9 @@ for input in INPUT_REPOSITORY_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 repo=""repos/$INPUT_REPOSITORY_NAME""
 ask() {
