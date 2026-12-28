@@ -11370,3 +11370,12 @@ unit-000722,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000722,runs,unit-000422
 unit-000722,part-of,unit-000390
 unit-000722,predecessor,unit-000721
+unit-000723,unit-of-governance-type,call-activity
+unit-000723,value,Run `prove-domain-name-host`.
+unit-000723,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000723,governed-by,unit-000001
+unit-000723,permission,unit-000049
+unit-000723,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000723,runs,unit-000715
+unit-000723,part-of,unit-000390
+unit-000723,predecessor,unit-000722
