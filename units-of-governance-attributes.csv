@@ -4822,7 +4822,7 @@ unit-000343,value-type,text
 unit-000343,cardinality,exactly-one
 unit-000344,unit-of-governance-type,process-step
 unit-000344,value,Confirm the owner answer log covers each listed action the agent cannot check.
-unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Where the run listed an `owner-action` the agent cannot check and the connected account may not administer the repository, the result MUST be ACTION. Its result MUST be as `owner-answer-state` states."
+unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Where the run listed an `owner-action` the agent cannot check and the connected account may not administer the repository, the result MUST be ACTION and name each state that listed one. Its result MUST be as `owner-answer-state` states."
 unit-000344,governed-by,unit-000001
 unit-000344,permission,unit-000049
 unit-000344,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4866,10 +4866,11 @@ later() { echo ""WAITING: the repository host did not answer ($(said)). Your age
 title=""Owner's answers on actions the agent cannot check""
 mark=""so tell it when this is done.""
 start=""Yes from the owner, ""
-count=0
+count=0; listed=""""
+name_of() { printf '%s' ""${1#INPUT_}"" | tr 'A-Z_' 'a-z-'; }
 for input in $states; do
   eval ""line=\${$input}""
-  case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
+  case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1)); listed=""$listed, $(name_of ""$input"")"";; esac
 done
 [ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check.""; exit 0; }
 ask user --jq .login; rc=$?
@@ -4879,7 +4880,7 @@ owner=$out
 ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
-[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $owner, which may not.""; exit 1; }
+[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $owner, which may not. Listed actions your yes is still to be read for: $count, from ${listed#, }.""; exit 1; }
 unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
 log=""""; open=""""; page=1
 while [ -z ""$log"" ] && [ $page -le 50 ]; do
@@ -4910,7 +4911,7 @@ uncovered() {
     eval ""line=\${$input}""
     case ""$line"" in ""ACTION: ""*""$mark"") ;; *) continue;; esac
     printf '%s\n' ""$entries"" | grep -Fxq -- ""${line#ACTION: }"" && continue
-    missing=$((missing+1)); from=""$from, $(printf '%s' ""${input#INPUT_}"" | tr 'A-Z_' 'a-z-')""
+    missing=$((missing+1)); from=""$from, $(name_of ""$input"")""
   done
 }
 uncovered
