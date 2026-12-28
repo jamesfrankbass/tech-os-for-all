@@ -11486,3 +11486,18 @@ unit-000731,needs,unit-000147
 unit-000731,produces,unit-000727
 unit-000731,status,active
 unit-000731,performer,agent
+unit-000730,unit-of-governance-type,definition
+unit-000730,value,A statement of whether a domain name is declared with its purpose and reaches the destination declared for it.
+unit-000730,technical-statement,"The output of `confirm-domain-name`. The `domain-name` is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `domain-name-state` is CONFIRMED or FIXED; another then takes a whole run. Where `propose-domain-name` proposed nothing, it MUST say why, and no run follows until that changes. Otherwise it MUST say where the `register` states a destination not yet reached, and a run follows, after any awaited event or act of the `owner`. That run starts at `propose-domain-name` where no `domain-name-approval` covers the `domain-name` or it failed or must change; otherwise it asks nothing and starts at `record-register-entry`."
+unit-000730,governed-by,unit-000001
+unit-000730,permission,unit-000049
+unit-000730,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000730,contains,unit-000421
+unit-000730,contains,unit-000729
+unit-000730,dependency,unit-000190
+unit-000730,dependency,unit-000702
+unit-000730,dependency,unit-000422
+unit-000730,dependency,unit-000047
+unit-000730,dependency,unit-000731
+unit-000730,dependency,unit-000728
+unit-000730,dependency,unit-000411
