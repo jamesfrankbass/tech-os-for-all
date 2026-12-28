@@ -5835,13 +5835,21 @@ unit-000386,dependency,unit-000376
 unit-000386,output,unit-000522
 unit-000386,status,placeholder
 unit-000387,unit-of-governance-type,governance-process
-unit-000387,value,Confirm each dataset is kept in a declared store its owner controls.
-unit-000387,technical-statement,Placeholder. A dataset store is a place an owner declares for keeping each `dataset`. Its output and steps are added in a later review round.
+unit-000387,value,"Confirm a dataset store is declared, works and can be left safely."
+unit-000387,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `dataset-store` of one `tech-estate`, in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `declare-every-call`. Its steps hold two stops for the owner, beside making the agent connection where none stands; a run again after WAITING asks nothing. Replacing a declared store is a further run."
 unit-000387,governed-by,unit-000001
 unit-000387,permission,unit-000049
 unit-000387,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000387,dependency,unit-000670
 unit-000387,dependency,unit-000315
-unit-000387,dependency,unit-000005
+unit-000387,dependency,unit-000369
+unit-000387,dependency,unit-000029
+unit-000387,dependency,unit-000423
+unit-000387,dependency,unit-000375
+unit-000387,dependency,unit-000376
+unit-000387,dependency,unit-000460
+unit-000387,dependency,unit-000525
+unit-000387,output,unit-000675
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
@@ -9329,7 +9337,7 @@ unit-000566,value-type,text
 unit-000566,cardinality,any
 unit-000567,unit-of-governance-type,definition
 unit-000567,value,The attribute on a dataset's register record naming the estate asset that holds the dataset.
-unit-000567,technical-statement,"Key `store-asset`. Value: the `variable` of the `record` of the `estate-register`, not `retired`, for the `estate-asset` in which the `read-dataset` is kept: its dataset store, as `confirm-dataset-store` defines one."
+unit-000567,technical-statement,"Key `store-asset`. Value: the `variable` of the `record` of the `estate-register`, not `retired`, for the `dataset-store` in which the `read-dataset` is kept."
 unit-000567,governed-by,unit-000001
 unit-000567,permission,unit-000049
 unit-000567,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the asset that is the store."
@@ -9339,8 +9347,7 @@ unit-000567,dependency,unit-000017
 unit-000567,dependency,unit-000002
 unit-000567,dependency,unit-000359
 unit-000567,dependency,unit-000045
-unit-000567,dependency,unit-000316
-unit-000567,dependency,unit-000387
+unit-000567,dependency,unit-000670
 unit-000567,member-of,unit-000108
 unit-000567,value-type,text
 unit-000567,cardinality,at-most-one
@@ -9430,7 +9437,7 @@ unit-000563,dependency,unit-000570
 unit-000563,dependency,unit-000571
 unit-000564,unit-of-governance-type,rule
 unit-000564,value,"Each read dataset the dataset register covers must be declared in it before a table, task, store, view, mirror or program is built for it."
-unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror or program is made for it, or a dataset store or dataset view, as `confirm-dataset-store` and `confirm-dataset-view` define them. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
+unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror or program is made for it, or a `dataset-store`, or a dataset view as `confirm-dataset-view` defines one. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
 unit-000564,governed-by,unit-000001
 unit-000564,permission,unit-000049
 unit-000564,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -9442,8 +9449,8 @@ unit-000564,dependency,unit-000563
 unit-000564,dependency,unit-000148
 unit-000564,dependency,unit-000045
 unit-000564,dependency,unit-000437
-unit-000564,dependency,unit-000387
 unit-000564,dependency,unit-000384
+unit-000564,dependency,unit-000670
 unit-000564,scope,wherever-adopted
 unit-000565,unit-of-governance-type,rule
 unit-000565,value,"Each dataset's owner must state what one record of it describes, unprompted or when asked with the choices named, before the dataset is declared."
@@ -10630,3 +10637,232 @@ unit-000669,member-of,unit-000111
 unit-000669,scope,wherever-adopted
 unit-000669,session-hook,pre-action
 unit-000669,session-hook,pre-response
+unit-000670,unit-of-governance-type,definition
+unit-000670,value,"An estate asset that its owner declares, or is about to declare, for keeping their datasets."
+unit-000670,technical-statement,"An `estate-asset` whose `record` in the `estate-register`, not `retired`, states in its `purpose` that it keeps its `owner`'s datasets. It MAY be a database a provider runs, a database on a `server`, backed up outside it, or a private `repository`. One proposed or opened but not yet declared is called so too. One kept only to restore or stand in for another is not a dataset store."
+unit-000670,governed-by,unit-000001
+unit-000670,permission,unit-000049
+unit-000670,name-evidence,unit-000069: Appropriateness: store is the everyday word for a place where things are kept.
+unit-000670,dependency,unit-000316
+unit-000670,dependency,unit-000002
+unit-000670,dependency,unit-000359
+unit-000670,dependency,unit-000045
+unit-000670,dependency,unit-000350
+unit-000670,dependency,unit-000047
+unit-000670,dependency,unit-000436
+unit-000670,dependency,unit-000145
+unit-000671,unit-of-governance-type,parameter
+unit-000671,value,"A text naming the dataset store proposed for a tech estate and every value it needs, set by the step that drafts it."
+unit-000671,technical-statement,"Opens with why a `dataset-store` is needed, naming each `record` of the `dataset-register` whose `store-asset` names no confirmed one. It compares each kind of store that `dataset-store` names, each with its cost and each kind of `tech-risk` it reduces and adds, and recommends one. For that one it states: region, the other regions offered, and whether it can change; plan and fee; each `register-entry`; address, where known; each secret's name; backup, restore and export; each test; what the agent sets up; what only the `owner` can do; each known weakness, one being a backup only in the store's own account."
+unit-000671,governed-by,unit-000001
+unit-000671,permission,unit-000049
+unit-000671,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000671,dependency,unit-000670
+unit-000671,dependency,unit-000002
+unit-000671,dependency,unit-000563
+unit-000671,dependency,unit-000567
+unit-000671,dependency,unit-000317
+unit-000671,dependency,unit-000420
+unit-000671,dependency,unit-000047
+unit-000671,value-type,text
+unit-000671,cardinality,exactly-one
+unit-000672,unit-of-governance-type,parameter
+unit-000672,value,"A text naming a dataset store's proposal as its owner approved it, set by the owner."
+unit-000672,technical-statement,"The `dataset-store-proposal` as the owner's last reply to it left it: the kind of `dataset-store`, its region, and each other value the owner approved or changed. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is opened, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that store. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000672,governed-by,unit-000001
+unit-000672,permission,unit-000049
+unit-000672,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000672,dependency,unit-000671
+unit-000672,dependency,unit-000047
+unit-000672,dependency,unit-000670
+unit-000672,dependency,unit-000054
+unit-000672,dependency,unit-000375
+unit-000672,dependency,unit-000376
+unit-000672,value-type,text
+unit-000672,cardinality,exactly-one
+unit-000673,unit-of-governance-type,parameter
+unit-000673,value,"A text naming where an opened dataset store is reached and where its secret is kept, set by the owner."
+unit-000673,technical-statement,"The address of the `dataset-store`, and the name each secret has in the secret store, as `confirm-secret-store` defines one, or none where the `agent-connection` already reaches it; and each other value `dataset-store-approval` shows as awaited. It MUST NOT hold a secret itself. The agent MUST record it beside `dataset-store-approval`, and a later run MUST read there the latest for that store. Where `dataset-store-approval` leaves nothing that only the `owner` can do, it is what that approval already names."
+unit-000673,governed-by,unit-000001
+unit-000673,permission,unit-000049
+unit-000673,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000673,dependency,unit-000670
+unit-000673,dependency,unit-000382
+unit-000673,dependency,unit-000147
+unit-000673,dependency,unit-000672
+unit-000673,dependency,unit-000047
+unit-000673,value-type,text
+unit-000673,cardinality,exactly-one
+unit-000674,unit-of-governance-type,parameter
+unit-000674,value,"A text naming whether a dataset store works, is backed up and can be left, set by the step that proves it."
+unit-000674,technical-statement,"The result line rule `report-step-result` gives, recorded beside `dataset-store-approval`. It MUST be CONFIRMED or FIXED only when: the `dataset-store` is as `dataset-store-approval` states, its `record` in the `estate-register` is complete and shows the `owner` controls and can recover its account; access without a secret was refused; each secret used came only from the secret store; the test data was read back, restored from a backup after deletion, and exported, unchanged; and no test data is left but in a backup that expires by itself. It MUST be WAITING where only a backup is awaited, otherwise ACTION, naming each fault."
+unit-000674,governed-by,unit-000001
+unit-000674,permission,unit-000049
+unit-000674,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000674,dependency,unit-000190
+unit-000674,dependency,unit-000670
+unit-000674,dependency,unit-000672
+unit-000674,dependency,unit-000002
+unit-000674,dependency,unit-000359
+unit-000674,dependency,unit-000382
+unit-000674,dependency,unit-000047
+unit-000674,value-type,text
+unit-000674,cardinality,exactly-one
+unit-000675,unit-of-governance-type,definition
+unit-000675,value,"A statement of whether the dataset store is declared, works, is backed up and can be left without loss."
+unit-000675,technical-statement,"The output of `confirm-dataset-store`. The store is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `dataset-store-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000675,governed-by,unit-000001
+unit-000675,permission,unit-000049
+unit-000675,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000675,contains,unit-000421
+unit-000675,contains,unit-000674
+unit-000675,dependency,unit-000190
+unit-000675,dependency,unit-000047
+unit-000676,unit-of-governance-type,process-step
+unit-000676,value,Read the registers and what each kind of store costs today. Propose one store and every value it needs. Make nothing.
+unit-000676,technical-statement,"The agent MUST read each `register` on the main branch of the repository whose working copy it runs in, and the published terms of each service it compares. Where the `estate-register` declares a `dataset-store`, it MUST propose keeping that one, or say why another is better. It MUST suggest each value it can work out. It MUST NOT open, change or buy anything, MUST make a `service-call` only as rule `declare-every-call` allows, and MUST NOT ask the owner anything. It MUST propose a `register-entry` for each `service-call` the proof needs that no register declares. `dataset-store-proposal` holds what its record states."
+unit-000676,governed-by,unit-000001
+unit-000676,permission,unit-000049
+unit-000676,name-evidence,unit-000072: An imperative verb names the action.
+unit-000676,dependency,unit-000411
+unit-000676,dependency,unit-000148
+unit-000676,dependency,unit-000359
+unit-000676,dependency,unit-000670
+unit-000676,dependency,unit-000493
+unit-000676,dependency,unit-000525
+unit-000676,dependency,unit-000420
+unit-000676,needs,unit-000147
+unit-000676,produces,unit-000671
+unit-000676,status,active
+unit-000676,performer,agent
+unit-000677,unit-of-governance-type,process-step
+unit-000677,value,"Choose the kind of store and the region that keeps your data. Approve the rest as suggested, or name each value you want changed."
+unit-000677,technical-statement,"The agent MUST show `dataset-store-proposal` whole, in one message, and say what the reply approves: the plan and its fee, writing each `register-entry`, as rule `register-checks` requires, what the agent sets up, and each test. Where a reply changes a value, the agent MUST show, in that stop, each value the change alters. The owner's last reply in that stop, given after seeing them, is the approval: it sets `dataset-store-approval` and each `register-entry`. A value known only once the store is open MUST be shown as awaited, and MUST be completed only from `dataset-store-access`; the approval covers that."
+unit-000677,governed-by,unit-000001
+unit-000677,permission,unit-000049
+unit-000677,name-evidence,unit-000072: An imperative verb names the action.
+unit-000677,dependency,unit-000423
+unit-000677,dependency,unit-000047
+unit-000677,dependency,unit-000673
+unit-000677,needs,unit-000671
+unit-000677,produces,unit-000672
+unit-000677,produces,unit-000420
+unit-000677,status,active
+unit-000677,performer,person
+unit-000677,manual-reason,Only the owner can say where their data may be kept and what they will pay for it. This safeguard stops an agent choosing or buying a store by itself.
+unit-000678,unit-of-governance-type,process-step
+unit-000678,value,"Do each action on the one list your agent gives you, as it guides you. Put each secret in your secret store, never in the conversation."
+unit-000678,technical-statement,"The list MUST hold every action `dataset-store-approval` leaves to the `owner`, such as opening an account or making a secret, and each that gives the store its address. The agent MUST guide each as rule `guide-each-screen` requires. The step has no cause to run where there is none. Each secret MUST go straight into the secret store, as `confirm-secret-store` defines one. Where a value cannot be had as approved, the run ends there: the owner MUST close what they opened, the agent MUST NOT record any `register-entry`, and a further run proposes another store. The owner's reply sets `dataset-store-access`."
+unit-000678,governed-by,unit-000001
+unit-000678,permission,unit-000049
+unit-000678,name-evidence,unit-000072: An imperative verb names the action.
+unit-000678,dependency,unit-000047
+unit-000678,dependency,unit-000460
+unit-000678,dependency,unit-000382
+unit-000678,dependency,unit-000420
+unit-000678,needs,unit-000672
+unit-000678,produces,unit-000673
+unit-000678,status,active
+unit-000678,performer,person
+unit-000678,manual-reason,"Only the owner can open an account, pay for a plan or make a secret in their own name. This safeguard stops an agent giving itself access or calling a service no register declares yet."
+unit-000679,unit-of-governance-type,process-step
+unit-000679,value,"Set up what the approval leaves to your agent. Prove the store on test data, its backup and its export included. Remove the test data."
+unit-000679,technical-statement,"The agent MUST set up only what `dataset-store-approval` leaves to it. It MUST then show that access without a secret is refused, write test data, read it back, back it up, delete it, restore it without writing over anything else the `dataset-store` holds, and export it in the read format of FOUNDATION.md section 2. It MUST give the owner the count at each point. It MUST remove the test data, exported copy included, once no backup is awaited, and change nothing else. A run again after WAITING goes on from the awaited backup. Its result MUST be as `dataset-store-proof-state` states."
+unit-000679,governed-by,unit-000001
+unit-000679,permission,unit-000049
+unit-000679,name-evidence,unit-000072: An imperative verb names the action.
+unit-000679,dependency,unit-000670
+unit-000679,needs,unit-000147
+unit-000679,needs,unit-000672
+unit-000679,needs,unit-000673
+unit-000679,produces,unit-000674
+unit-000679,prerequisite,unit-000170
+unit-000679,prerequisite,unit-000422
+unit-000679,status,active
+unit-000679,performer,agent
+unit-000680,unit-of-governance-type,rule
+unit-000680,value,Each dataset must be kept in a declared store its owner controls.
+unit-000680,technical-statement,"Each `record` of a `read-dataset` that the `dataset-register` covers MUST be kept in a `dataset-store`, held as rule `control-every-asset` requires, whose latest `dataset-store-proof-state` other than WAITING is CONFIRMED or FIXED, and the `store-asset` of the dataset's own `record` MUST name that store. Its `mirror` MAY be kept in another `estate-asset`, as `mirror-path` allows. A dataset kept elsewhere when its repository first held this rule MUST be moved by a run of `confirm-dataset`, or its place declared and proved as a `dataset-store`, before anything is next made or altered for it; adding or refreshing its records does not count."
+unit-000680,governed-by,unit-000001
+unit-000680,permission,unit-000049
+unit-000680,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000680,rationale,A dataset held only inside a platform is gone when that account is closed (loss) and cannot be taken elsewhere or combined with other data (lock-in).
+unit-000680,rule-execution,unit-000388
+unit-000680,dependency,unit-000002
+unit-000680,dependency,unit-000006
+unit-000680,dependency,unit-000563
+unit-000680,dependency,unit-000670
+unit-000680,dependency,unit-000319
+unit-000680,dependency,unit-000674
+unit-000680,dependency,unit-000567
+unit-000680,dependency,unit-000648
+unit-000680,dependency,unit-000316
+unit-000680,dependency,unit-000568
+unit-000680,dependency,unit-000388
+unit-000680,scope,wherever-adopted
+unit-000681,unit-of-governance-type,rule
+unit-000681,value,"Each dataset store must be proved on test data that is then removed, with nothing made that belongs to a dataset."
+unit-000681,technical-statement,"Each `dataset-store` MUST be proved on test data that is then removed, as `dataset-store-proof-state` states. A run of `confirm-dataset-store` MUST NOT make a database, table or name for a dataset, or alter anything the `dataset-store` holds for one. Its test data MUST be made up for the test, hold nothing taken from a dataset or about a person, and be kept apart under a name that says it is a test; in a `repository`, on a branch that is then deleted. What a dataset needs in the store is made only as rule `build-dataset-as-approved` states."
+unit-000681,governed-by,unit-000001
+unit-000681,permission,unit-000049
+unit-000681,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000681,rationale,"A store whose backup or export was never tried can lose its data or hold it captive (loss, lock-in), a table or name made before its owner approved the dataset has to be rebuilt (cost), and a test on real records can destroy or show them (loss, leak)."
+unit-000681,rule-execution,unit-000387
+unit-000681,dependency,unit-000670
+unit-000681,dependency,unit-000674
+unit-000681,dependency,unit-000145
+unit-000681,dependency,unit-000666
+unit-000681,scope,wherever-adopted
+unit-000682,unit-of-governance-type,call-activity
+unit-000682,value,Run `connect-agent-account`.
+unit-000682,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000682,governed-by,unit-000001
+unit-000682,permission,unit-000049
+unit-000682,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000682,runs,unit-000170
+unit-000682,part-of,unit-000387
+unit-000683,unit-of-governance-type,call-activity
+unit-000683,value,Run `propose-dataset-store`.
+unit-000683,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000683,governed-by,unit-000001
+unit-000683,permission,unit-000049
+unit-000683,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000683,runs,unit-000676
+unit-000683,part-of,unit-000387
+unit-000683,predecessor,unit-000682
+unit-000684,unit-of-governance-type,call-activity
+unit-000684,value,Run `choose-dataset-store`.
+unit-000684,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000684,governed-by,unit-000001
+unit-000684,permission,unit-000049
+unit-000684,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000684,runs,unit-000677
+unit-000684,part-of,unit-000387
+unit-000684,predecessor,unit-000683
+unit-000685,unit-of-governance-type,call-activity
+unit-000685,value,Run `open-dataset-store`.
+unit-000685,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000685,governed-by,unit-000001
+unit-000685,permission,unit-000049
+unit-000685,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000685,runs,unit-000678
+unit-000685,part-of,unit-000387
+unit-000685,predecessor,unit-000684
+unit-000686,unit-of-governance-type,call-activity
+unit-000686,value,Run `record-register-entry`.
+unit-000686,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000686,governed-by,unit-000001
+unit-000686,permission,unit-000049
+unit-000686,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000686,runs,unit-000422
+unit-000686,part-of,unit-000387
+unit-000686,predecessor,unit-000685
+unit-000687,unit-of-governance-type,call-activity
+unit-000687,value,Run `prove-dataset-store`.
+unit-000687,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000687,governed-by,unit-000001
+unit-000687,permission,unit-000049
+unit-000687,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000687,runs,unit-000679
+unit-000687,part-of,unit-000387
+unit-000687,predecessor,unit-000686
