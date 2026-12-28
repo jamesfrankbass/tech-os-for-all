@@ -5800,12 +5800,27 @@ unit-000383,output,unit-000485
 unit-000383,status,placeholder
 unit-000384,unit-of-governance-type,governance-process
 unit-000384,value,Confirm a dataset view shows one read dataset and holds no data.
-unit-000384,technical-statement,Placeholder. A dataset view is a display of records and keys chosen from one `read-dataset`. Its output and steps are added in a later review round.
+unit-000384,technical-statement,"Placeholder until it has run in an adopting repository. Covers adding or changing one `dataset-view` of one `read-dataset` the `dataset-register` covers; a new dataset's first views are made by `confirm-dataset`. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `keep-dataset-in-store`, `declare-every-dataset`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `build-dataset-as-approved` and `build-page-from-system`. Its steps hold one stop for the owner, beside making the agent connection; a run again after WAITING asks nothing."
 unit-000384,governed-by,unit-000001
 unit-000384,permission,unit-000049
 unit-000384,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
-unit-000384,dependency,unit-000315
+unit-000384,dependency,unit-000688
 unit-000384,dependency,unit-000006
+unit-000384,dependency,unit-000563
+unit-000384,dependency,unit-000388
+unit-000384,dependency,unit-000369
+unit-000384,dependency,unit-000029
+unit-000384,dependency,unit-000423
+unit-000384,dependency,unit-000375
+unit-000384,dependency,unit-000376
+unit-000384,dependency,unit-000460
+unit-000384,dependency,unit-000564
+unit-000384,dependency,unit-000417
+unit-000384,dependency,unit-000444
+unit-000384,dependency,unit-000525
+unit-000384,dependency,unit-000666
+unit-000384,dependency,unit-000471
+unit-000384,output,unit-000692
 unit-000384,status,placeholder
 unit-000385,unit-of-governance-type,governance-process
 unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
@@ -9291,7 +9306,7 @@ unit-000560,value-type,text
 unit-000560,cardinality,any
 unit-000561,unit-of-governance-type,definition
 unit-000561,value,The attribute on a dataset's register record stating which of the dataset's records count as active.
-unit-000561,technical-statement,"Key `active-test`. Value: one sentence stating the test a `record` of the `read-dataset` passes to be active, as the `owner` gave it; all where every record is active. A dataset view, as `confirm-dataset-view` defines one, shows the active records where its reader has chosen no filter. One test serves every dataset view of the dataset. Active here is not the `status` value active."
+unit-000561,technical-statement,"Key `active-test`. Value: one sentence stating the test a `record` of the `read-dataset` passes to be active, as the `owner` gave it; all where every record is active. Where its reader has chosen no filter, a `dataset-view` shows, or draws its figures from, only active records. One test serves every dataset view of the dataset. Active here is not the `status` value active."
 unit-000561,governed-by,unit-000001
 unit-000561,permission,unit-000049
 unit-000561,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the test for an active record."
@@ -9299,21 +9314,21 @@ unit-000561,dependency,unit-000004
 unit-000561,dependency,unit-000006
 unit-000561,dependency,unit-000002
 unit-000561,dependency,unit-000047
-unit-000561,dependency,unit-000384
 unit-000561,dependency,unit-000030
+unit-000561,dependency,unit-000688
 unit-000561,member-of,unit-000108
 unit-000561,value-type,text
 unit-000561,cardinality,at-most-one
 unit-000562,unit-of-governance-type,definition
 unit-000562,value,The attribute on a dataset's register record stating where one kind of reader reads a dataset view of it.
-unit-000562,technical-statement,"Key `view-address`. Value: the reader, person or ai-agent, then a colon, a space and the address, holding no space, at which that reader reads a dataset view of the `read-dataset`, as `confirm-dataset-view` defines one. A person here is any human reader; ai-agent is any `ai-agent`. One row for each dataset view; none where the dataset has none."
+unit-000562,technical-statement,"Key `view-address`. Value: the reader, person or ai-agent, then a colon, a space and the address, holding no space, at which that reader reads a `dataset-view` of the `read-dataset`. A person here is any human reader; ai-agent is any `ai-agent`. One row for each reader and address, which MAY serve more than one dataset view; none where the dataset has no view."
 unit-000562,governed-by,unit-000001
 unit-000562,permission,unit-000049
 unit-000562,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the address of a dataset view."
 unit-000562,dependency,unit-000004
 unit-000562,dependency,unit-000006
 unit-000562,dependency,unit-000050
-unit-000562,dependency,unit-000384
+unit-000562,dependency,unit-000688
 unit-000562,member-of,unit-000108
 unit-000562,value-type,text
 unit-000562,cardinality,any
@@ -9437,7 +9452,7 @@ unit-000563,dependency,unit-000570
 unit-000563,dependency,unit-000571
 unit-000564,unit-of-governance-type,rule
 unit-000564,value,"Each read dataset the dataset register covers must be declared in it before a table, task, store, view, mirror or program is built for it."
-unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror or program is made for it, or a `dataset-store`, or a dataset view as `confirm-dataset-view` defines one. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
+unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror or program is made for it, or a `dataset-store` or `dataset-view`. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
 unit-000564,governed-by,unit-000001
 unit-000564,permission,unit-000049
 unit-000564,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -9449,8 +9464,8 @@ unit-000564,dependency,unit-000563
 unit-000564,dependency,unit-000148
 unit-000564,dependency,unit-000045
 unit-000564,dependency,unit-000437
-unit-000564,dependency,unit-000384
 unit-000564,dependency,unit-000670
+unit-000564,dependency,unit-000688
 unit-000564,scope,wherever-adopted
 unit-000565,unit-of-governance-type,rule
 unit-000565,value,"Each dataset's owner must state what one record of it describes, unprompted or when asked with the choices named, before the dataset is declared."
@@ -10866,3 +10881,187 @@ unit-000687,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000687,runs,unit-000679
 unit-000687,part-of,unit-000387
 unit-000687,predecessor,unit-000686
+unit-000688,unit-of-governance-type,definition
+unit-000688,value,"A display of what is chosen from one read dataset, or worked out from it, for one kind of reader."
+unit-000688,technical-statement,"A display, on a page or in a program's answer to an `ai-agent`, read at a lasting address, that shows each `record` its choice selects from one `read-dataset`, or values worked out from those records, with the keys, order and grouping chosen for one kind of reader. Where the `dataset-register` covers that dataset, a `view-address` states where. A reader's own choice of filter or order makes no new one. A page or answer MAY show several, of one dataset or more, each by itself. An agent's own query, or a text quoting the dataset at one moment, is not one."
+unit-000688,governed-by,unit-000001
+unit-000688,permission,unit-000049
+unit-000688,name-evidence,unit-000069: Appropriateness: view is the everyday word in data work for a chosen display of stored data.
+unit-000688,dependency,unit-000050
+unit-000688,dependency,unit-000002
+unit-000688,dependency,unit-000006
+unit-000696,unit-of-governance-type,rule
+unit-000696,value,Each dataset view must show one read dataset and hold no data of its own.
+unit-000696,technical-statement,"Each page or program's answer made for an `owner`, at a lasting address, showing records of a `read-dataset` the `dataset-register` covers, or values worked out from them, MUST show them as one `dataset-view` or several, naming each one's dataset, except what `dataset-view` excepts. Each value in a `dataset-view` MUST be held in its dataset or worked out from it. An entry or correction made there MUST be written to the `source` or dataset, where a refresh keeps it. A copy for speed MUST be remade from the dataset unattended. An older view MUST meet this when next changed."
+unit-000696,governed-by,unit-000001
+unit-000696,permission,unit-000049
+unit-000696,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000696,rationale,"A figure corrected in a view and not in its dataset creates a second truth, and the correction is gone when the view is next made (loss)."
+unit-000696,rule-execution,unit-000384
+unit-000696,dependency,unit-000688
+unit-000696,dependency,unit-000006
+unit-000696,dependency,unit-000563
+unit-000696,dependency,unit-000647
+unit-000696,dependency,unit-000047
+unit-000696,scope,wherever-adopted
+unit-000689,unit-of-governance-type,parameter
+unit-000689,value,"A text naming the dataset view proposed and every value it needs, set by the step that drafts it."
+unit-000689,technical-statement,"States, for one new or changed `dataset-view`: its `read-dataset`; its name, unique within that; which records it shows, opening on those `active-test` selects; each key shown, with its meaning; order and grouping; each value worked out; its kind of reader, each person or `ai-agent` allowed and how others are refused; its address, its page and each address it closes; a sample; each thing to build; each `register-entry` the run would record; which keys hold personal data; what only the `owner` can do first; each known weakness. Each value MUST carry why it is suggested, or that the `owner` gave it."
+unit-000689,governed-by,unit-000001
+unit-000689,permission,unit-000049
+unit-000689,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000689,dependency,unit-000688
+unit-000689,dependency,unit-000006
+unit-000689,dependency,unit-000561
+unit-000689,dependency,unit-000050
+unit-000689,dependency,unit-000420
+unit-000689,dependency,unit-000047
+unit-000689,value-type,text
+unit-000689,cardinality,exactly-one
+unit-000690,unit-of-governance-type,parameter
+unit-000690,value,"A text naming a dataset view's proposal as its owner approved it, set by the owner."
+unit-000690,technical-statement,"The `dataset-view-proposal`, without its sample, as the owner's last reply in the stop of `approve-dataset-view` left it. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is built, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that `dataset-view`, known by its dataset and name, or by its `view-address` and what it shows where it has no name. For that view, the later of it and a `dataset-approval` covering the view governs. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000690,governed-by,unit-000001
+unit-000690,permission,unit-000049
+unit-000690,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000690,dependency,unit-000689
+unit-000690,dependency,unit-000047
+unit-000690,dependency,unit-000054
+unit-000690,dependency,unit-000375
+unit-000690,dependency,unit-000688
+unit-000690,dependency,unit-000562
+unit-000690,dependency,unit-000668
+unit-000690,dependency,unit-000376
+unit-000690,value-type,text
+unit-000690,cardinality,exactly-one
+unit-000691,unit-of-governance-type,parameter
+unit-000691,value,"A text naming whether a dataset view is as approved, matches its dataset and holds no data, set by the step that builds it."
+unit-000691,technical-statement,"The result line rule `report-step-result` gives, recorded beside `dataset-view-approval`. It MUST be CONFIRMED or FIXED only when: the `dataset-view` is as approved, names its dataset and has a `view-address`; each replaced address no other view uses is closed; it opens on, or draws figures from, each `record` the approval and `active-test` select and no other; it meets rules `view-holds-no-data` and, for a page, `build-page-from-system`; any copy was remade once; it answers exactly the approved readers; each other view noted before still answers. It MUST be WAITING where only remaking is awaited, otherwise ACTION, naming each fault and `register-entry` to restore."
+unit-000691,governed-by,unit-000001
+unit-000691,permission,unit-000049
+unit-000691,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000691,dependency,unit-000190
+unit-000691,dependency,unit-000690
+unit-000691,dependency,unit-000688
+unit-000691,dependency,unit-000562
+unit-000691,dependency,unit-000561
+unit-000691,dependency,unit-000002
+unit-000691,dependency,unit-000420
+unit-000691,dependency,unit-000471
+unit-000691,value-type,text
+unit-000691,cardinality,exactly-one
+unit-000692,unit-of-governance-type,definition
+unit-000692,value,"A statement of whether a dataset view is declared, built as its owner approved, and matches its dataset."
+unit-000692,technical-statement,"The output of `confirm-dataset-view`. Declared means its `view-address` is in the `dataset-register` and its details are in `dataset-view-approval`. The view is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `dataset-view-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000692,governed-by,unit-000001
+unit-000692,permission,unit-000049
+unit-000692,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000692,contains,unit-000421
+unit-000692,contains,unit-000691
+unit-000692,dependency,unit-000190
+unit-000692,dependency,unit-000047
+unit-000692,dependency,unit-000562
+unit-000692,dependency,unit-000690
+unit-000692,dependency,unit-000563
+unit-000693,unit-of-governance-type,process-step
+unit-000693,value,"Read the registers, the dataset and what the owner has said they want to see. Propose one view and every value it needs. Make nothing."
+unit-000693,technical-statement,"The agent MUST read each `register` on the main branch of its working copy's repository, and the `read-dataset`. Where that dataset is not declared in the `dataset-register`, not built, or not kept as rule `keep-dataset-in-store` requires, the run ends and `confirm-dataset` or `confirm-dataset-store` runs first. It MUST use what the `owner` has said, suggest the rest, and prefer changing a `dataset-view` that nearly serves. It MUST propose each `register-entry` needed, with every value each key will hold: `view-address`, and each undeclared person, `estate-asset`, `access-holder`, `scheduled-task` and `service-call`. It MUST NOT make or ask anything. `dataset-view-proposal` holds what its record states."
+unit-000693,governed-by,unit-000001
+unit-000693,permission,unit-000049
+unit-000693,name-evidence,unit-000072: An imperative verb names the action.
+unit-000693,dependency,unit-000411
+unit-000693,dependency,unit-000148
+unit-000693,dependency,unit-000006
+unit-000693,dependency,unit-000563
+unit-000693,dependency,unit-000388
+unit-000693,dependency,unit-000387
+unit-000693,dependency,unit-000047
+unit-000693,dependency,unit-000688
+unit-000693,dependency,unit-000420
+unit-000693,dependency,unit-000562
+unit-000693,dependency,unit-000316
+unit-000693,dependency,unit-000354
+unit-000693,dependency,unit-000437
+unit-000693,dependency,unit-000493
+unit-000693,needs,unit-000147
+unit-000693,produces,unit-000689
+unit-000693,status,active
+unit-000693,performer,agent
+unit-000694,unit-of-governance-type,process-step
+unit-000694,value,"Say what you want to see and who else may see it. Approve the rest, or name each value you want changed. Do each action the proposal lists, as your agent guides you."
+unit-000694,technical-statement,"The agent MUST show `dataset-view-proposal` whole, in one message, with a sample of the view, and say what the reply approves: writing each `register-entry`, as rule `register-checks` requires, and building each thing named. Where a reply changes a value, the agent MUST show, in that stop, each thing the change alters; another dataset MUST pass the checks of `propose-dataset-view`. The owner's last reply in that stop, given after seeing them, is the approval: it sets `dataset-view-approval` and each `register-entry`. The agent MUST guide each action the proposal lists for the `owner` within that stop, as rule `guide-each-screen` requires."
+unit-000694,governed-by,unit-000001
+unit-000694,permission,unit-000049
+unit-000694,name-evidence,unit-000072: An imperative verb names the action.
+unit-000694,dependency,unit-000423
+unit-000694,dependency,unit-000047
+unit-000694,dependency,unit-000460
+unit-000694,dependency,unit-000693
+unit-000694,needs,unit-000689
+unit-000694,produces,unit-000690
+unit-000694,produces,unit-000420
+unit-000694,status,active
+unit-000694,performer,person
+unit-000694,manual-reason,Only the owner can say what they want to see and who else may see it. This safeguard stops an agent showing a dataset to anyone by itself.
+unit-000695,unit-of-governance-type,process-step
+unit-000695,value,"Build the view exactly as approved. Compare it with its dataset, and try it as a reader who is not allowed. Give the owner its address."
+unit-000695,technical-statement,"The agent MUST note which views answer, then make or change only what `dataset-view-approval` names, the main branch only by a `pull-request`, and MUST NOT alter the `read-dataset`. A page MUST meet rule `build-page-from-system`. The agent MUST count the records first shown against those the approval and `active-test` select, read at one moment, compare their values, try it as an unapproved reader where one exists, and give the owner each figure and address. It MUST NOT send these to another reader. Where it cannot build as approved, it MUST stop and say so. Its result MUST be as `dataset-view-proof-state` states."
+unit-000695,governed-by,unit-000001
+unit-000695,permission,unit-000049
+unit-000695,name-evidence,unit-000072: An imperative verb names the action.
+unit-000695,dependency,unit-000056
+unit-000695,dependency,unit-000006
+unit-000695,dependency,unit-000561
+unit-000695,dependency,unit-000471
+unit-000695,dependency,unit-000047
+unit-000695,needs,unit-000147
+unit-000695,needs,unit-000690
+unit-000695,produces,unit-000691
+unit-000695,prerequisite,unit-000170
+unit-000695,prerequisite,unit-000422
+unit-000695,status,active
+unit-000695,performer,agent
+unit-000697,unit-of-governance-type,call-activity
+unit-000697,value,Run `connect-agent-account`.
+unit-000697,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000697,governed-by,unit-000001
+unit-000697,permission,unit-000049
+unit-000697,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000697,runs,unit-000170
+unit-000697,part-of,unit-000384
+unit-000698,unit-of-governance-type,call-activity
+unit-000698,value,Run `propose-dataset-view`.
+unit-000698,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000698,governed-by,unit-000001
+unit-000698,permission,unit-000049
+unit-000698,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000698,runs,unit-000693
+unit-000698,part-of,unit-000384
+unit-000698,predecessor,unit-000697
+unit-000699,unit-of-governance-type,call-activity
+unit-000699,value,Run `approve-dataset-view`.
+unit-000699,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000699,governed-by,unit-000001
+unit-000699,permission,unit-000049
+unit-000699,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000699,runs,unit-000694
+unit-000699,part-of,unit-000384
+unit-000699,predecessor,unit-000698
+unit-000700,unit-of-governance-type,call-activity
+unit-000700,value,Run `record-register-entry`.
+unit-000700,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000700,governed-by,unit-000001
+unit-000700,permission,unit-000049
+unit-000700,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000700,runs,unit-000422
+unit-000700,part-of,unit-000384
+unit-000700,predecessor,unit-000699
+unit-000701,unit-of-governance-type,call-activity
+unit-000701,value,Run `build-dataset-view`.
+unit-000701,technical-statement,Call activity in `confirm-dataset-view`.
+unit-000701,governed-by,unit-000001
+unit-000701,permission,unit-000049
+unit-000701,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000701,runs,unit-000695
+unit-000701,part-of,unit-000384
+unit-000701,predecessor,unit-000700

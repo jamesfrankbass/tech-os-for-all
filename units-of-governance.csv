@@ -666,3 +666,17 @@ unit-000684,dataset-store-choice
 unit-000685,dataset-store-opening
 unit-000686,dataset-store-entry-recording
 unit-000687,dataset-store-proving
+unit-000688,dataset-view
+unit-000696,view-holds-no-data
+unit-000689,dataset-view-proposal
+unit-000690,dataset-view-approval
+unit-000691,dataset-view-proof-state
+unit-000692,dataset-view-report
+unit-000693,propose-dataset-view
+unit-000694,approve-dataset-view
+unit-000695,build-dataset-view
+unit-000697,dataset-view-account-connection
+unit-000698,dataset-view-proposal-drafting
+unit-000699,dataset-view-reply
+unit-000700,dataset-view-entry-recording
+unit-000701,dataset-view-building
