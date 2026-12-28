@@ -11878,3 +11878,12 @@ unit-000757,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000757,runs,unit-000749
 unit-000757,part-of,unit-000389
 unit-000757,predecessor,unit-000756
+unit-000758,unit-of-governance-type,call-activity
+unit-000758,value,Run `open-file-store`.
+unit-000758,technical-statement,Call activity in `confirm-file-store`.
+unit-000758,governed-by,unit-000001
+unit-000758,permission,unit-000049
+unit-000758,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000758,runs,unit-000750
+unit-000758,part-of,unit-000389
+unit-000758,predecessor,unit-000757
