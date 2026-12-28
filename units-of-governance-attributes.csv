@@ -10948,3 +10948,27 @@ unit-000692,dependency,unit-000047
 unit-000692,dependency,unit-000562
 unit-000692,dependency,unit-000690
 unit-000692,dependency,unit-000563
+unit-000693,unit-of-governance-type,process-step
+unit-000693,value,"Read the registers, the dataset and what the owner has said they want to see. Propose one view and every value it needs. Make nothing."
+unit-000693,technical-statement,"The agent MUST read each `register` on the main branch of its working copy's repository, and the `read-dataset`. Where that dataset is not declared in the `dataset-register`, not built, or not kept as rule `keep-dataset-in-store` requires, the run ends and `confirm-dataset` or `confirm-dataset-store` runs first. It MUST use what the `owner` has said, suggest the rest, and prefer changing a `dataset-view` that nearly serves. It MUST propose each `register-entry` needed, with every value each key will hold: `view-address`, and each undeclared person, `estate-asset`, `access-holder`, `scheduled-task` and `service-call`. It MUST NOT make or ask anything. `dataset-view-proposal` holds what its record states."
+unit-000693,governed-by,unit-000001
+unit-000693,permission,unit-000049
+unit-000693,name-evidence,unit-000072: An imperative verb names the action.
+unit-000693,dependency,unit-000411
+unit-000693,dependency,unit-000148
+unit-000693,dependency,unit-000006
+unit-000693,dependency,unit-000563
+unit-000693,dependency,unit-000388
+unit-000693,dependency,unit-000387
+unit-000693,dependency,unit-000047
+unit-000693,dependency,unit-000688
+unit-000693,dependency,unit-000420
+unit-000693,dependency,unit-000562
+unit-000693,dependency,unit-000316
+unit-000693,dependency,unit-000354
+unit-000693,dependency,unit-000437
+unit-000693,dependency,unit-000493
+unit-000693,needs,unit-000147
+unit-000693,produces,unit-000689
+unit-000693,status,active
+unit-000693,performer,agent
