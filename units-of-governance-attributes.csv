@@ -11201,3 +11201,21 @@ unit-000717,dependency,unit-000702
 unit-000717,dependency,unit-000703
 unit-000717,dependency,unit-000317
 unit-000717,scope,wherever-adopted
+unit-000710,unit-of-governance-type,parameter
+unit-000710,value,"A text naming whether each domain name is held, renewed, locked and answered as approved, set by the step that proves it."
+unit-000710,technical-statement,"The `report-step-result` line, beside `domain-name-host-approval`. It MUST be CONFIRMED or FIXED only when: each `domain-name` meets `keep-every-domain-name`, transfer-locked where offered; each account meets `control-every-asset`, with second proof; the approved `name-record-host` answers `name-record-list` except as `keep-names-answering` allows; each `name-record` secret only changes or reads it; the `expiry-alert` check covers each `domain-name` and its test run, by the route the `owner` saw, passed in `task-log`; `estate-register` holds each `domain-name` and `name-record-host`, complete and true. It MUST be WAITING where only an event is awaited, otherwise ACTION, naming each fault and move action's earliest day. It MUST say if `name-record-list` may be incomplete."
+unit-000710,governed-by,unit-000001
+unit-000710,permission,unit-000049
+unit-000710,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000710,dependency,unit-000190
+unit-000710,dependency,unit-000707
+unit-000710,dependency,unit-000702
+unit-000710,dependency,unit-000705
+unit-000710,dependency,unit-000704
+unit-000710,dependency,unit-000709
+unit-000710,dependency,unit-000047
+unit-000710,dependency,unit-000359
+unit-000710,dependency,unit-000443
+unit-000710,dependency,unit-000724
+unit-000710,value-type,text
+unit-000710,cardinality,exactly-one
