@@ -11343,3 +11343,12 @@ unit-000719,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000719,runs,unit-000712
 unit-000719,part-of,unit-000390
 unit-000719,predecessor,unit-000718
+unit-000720,unit-of-governance-type,call-activity
+unit-000720,value,Run `choose-domain-name-host`.
+unit-000720,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000720,governed-by,unit-000001
+unit-000720,permission,unit-000049
+unit-000720,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000720,runs,unit-000713
+unit-000720,part-of,unit-000390
+unit-000720,predecessor,unit-000719
