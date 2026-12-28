@@ -4371,7 +4371,7 @@ unit-000331,performer,person
 unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
 unit-000332,unit-of-governance-type,process-step
 unit-000332,value,"Confirm the main branch holds the catalogue at the chosen commit, exactly as given. Take that commit if it does not, keeping the repository's own records."
-unit-000332,technical-statement,"It MUST show the connected account may administer the repository; before writing, that `catalogue-update-approval` is yes; `catalogue-commit` is on the adopted catalogue's main branch and is or follows the commit held; the repository meets `keep-adoption-exact` and `number-own-record-apart`; and the copy passes its validator against the main branch, with own records kept, repointed from retired records. The merge MUST change only the foundation file, validator, tables and workflow, by pull request, closing an issue recording the approval, after check `required-check-name` passes. It MUST NOT merge while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
+unit-000332,technical-statement,"Before writing, it MUST show the connected account may administer the repository, not moved to another account; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the adopted catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept and repointed from retired records, passes its validator; and, where readable, FOUNDATION.md section 8 permits whoever opens the pull request. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request, closing an issue recording approval, after check `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
 unit-000332,governed-by,unit-000001
 unit-000332,permission,unit-000049
 unit-000332,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4422,10 +4422,14 @@ ask user --jq .login; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
 me=$out
-ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
+ask ""$repo"" --jq '[.owner.login, (.permissions.admin | tostring)] | join("" "")'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
-[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $me, which may not.""; exit 1; }
+lower() { printf '%s' ""$1"" | tr 'A-Z' 'a-z'; }
+owner=${out% *}
+set -- $out
+[ ""$(lower ""$1"")"" = ""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")"" ] || { echo ""ACTION: correct the repository name; $INPUT_REPOSITORY_NAME now belongs to $1.""; exit 1; }
+[ ""$2"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $me, which may not.""; exit 1; }
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 4 ] && stop ""run adopt-catalogue first; repository $INPUT_REPOSITORY_NAME has had no founding merge.""
 need $rc ""allow your agent to read the files of repository $INPUT_REPOSITORY_NAME""
@@ -4593,6 +4597,26 @@ for path in FOUNDATION.md validate.py $tables ""$flow""; do
   cmp -s ""$work/mine/$path"" ""$work/next/$path"" || changed=""$changed $path""
 done
 [ -n ""$changed"" ] || { echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME already holds the same files as $catalogue has at commit $INPUT_CATALOGUE_COMMIT.""; exit 0; }
+case ""$changed "" in *"" FOUNDATION.md ""*)
+  author=$me
+  if [ ""$request"" != ""none"" ]; then
+    ask ""$repo/pulls/$request"" --jq .user.login
+    need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+    author=$out
+  fi
+  ask ""$repo/actions/variables/AMENDMENT_AUTHORS"" --jq .value; rc=$?
+  [ $rc -ne 4 ] || { ask --paginate ""$repo/actions/organization-variables"" --jq '.variables[] | select(.name == ""AMENDMENT_AUTHORS"") | .value'; rc=$?; }
+  [ $rc -eq 5 ] && later
+  authors=""""; why=""its variable AMENDMENT_AUTHORS lists only""
+  if [ $rc -eq 0 ]; then authors=$out; fi
+  if [ $rc -eq 4 ] || { [ $rc -eq 0 ] && [ -z ""$authors"" ]; }; then authors=$owner; why=""it has no list of amendment authors, which leaves only the account that owns it,""; fi
+  case "",$authors,"" in
+    ,,|*"",$author,""*) ;;
+    *)
+      [ ""$request"" = ""none"" ] || stop ""close pull request #$request and its issue in $INPUT_REPOSITORY_NAME, then tell your agent; this update changes the foundation file, and $author, which opened it, may not amend that file: $why $authors.""
+      stop ""run confirm-repository-setup with $me among the amendment authors, or connect an account that is one; this update changes the foundation file, and in $INPUT_REPOSITORY_NAME $me may not amend it: $why $authors."";;
+  esac;;
+esac
 g() { GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' GIT_AUTHOR_NAME=$me GIT_AUTHOR_EMAIL= GIT_COMMITTER_NAME=$me GIT_COMMITTER_EMAIL= git -C ""$work/git"" -c core.autocrlf=false -c core.hooksPath=/dev/null -c credential.helper= -c 'credential.helper=!gh auth git-credential' ""$@""; }
 git init -q ""$work/git"" 2>/dev/null || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
 for side in mine next; do
