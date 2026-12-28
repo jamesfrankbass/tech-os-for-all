@@ -3769,9 +3769,14 @@ if [ ""$merged"" != true ]; then
     unknown) echo ""WAITING: the repository host is still working out whether pull request #$pull can merge. Your agent runs this step again later.""; exit 3;;
     blocked) if [ -z ""$checks"" ]; then
         pages ""$repo/issues/$pull/comments"" "".[] | select(.user.login == \""$me\"" and (.body | startswith(\""Owner approval record for pull request #$pull.\""))) | (now - (.created_at | fromdateiso8601) > 600 | tostring)""
-        case ""$all"" in *false*) ;; *true*) echo ""ACTION: find why pull request #$pull cannot merge, then tell your agent; the repository host blocks the merge, and no check has started in the 10 minutes after your approval was recorded, so nothing was merged.""; exit 1;; esac
+        case ""$all"" in *false*) ;; *true*) tell ""ACTION: find why pull request #$pull cannot merge, then tell your agent; the repository host blocks the merge, and no check has started in the 10 minutes after your approval was recorded, so nothing was merged.""; exit 1;; esac
         echo ""WAITING: the check on pull request #$pull has not started. Your agent runs this step again later.""; exit 3
       fi
+      out=$(gh pr view ""$pull"" --json reviewDecision --jq .reviewDecision 2>&1) || {
+        case ""$out"" in *""rate limit""*|*""HTTP 5""*|*""error connecting""*|*imeout*|*""timed out""*) later;; esac
+        tell ""ACTION: allow your agent to read whether pull request #$pull needs a review ($(said)), then tell your agent; the repository host blocks the merge, the pull request stays open and nothing was merged.""; exit 1
+      }
+      case ""$out"" in REVIEW_REQUIRED|CHANGES_REQUESTED) tell ""ACTION: ask a colleague who may review this repository to approve pull request #$pull on the repository host, then tell your agent; the settings of the repository require that review. The pull request stays open and nothing was merged.""; exit 1;; esac
       order=$kept; end_batch ""the repository host refused the merge (blocked)"";;
     *) refusal=$out; order=$kept; end_batch ""the repository host refused the merge ($refusal)"";;
   esac
