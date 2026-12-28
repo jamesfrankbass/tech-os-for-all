@@ -5188,7 +5188,7 @@ unit-000378,value-type,text
 unit-000378,cardinality,at-most-one
 unit-000359,unit-of-governance-type,definition
 unit-000359,value,The dataset in which an owner declares every estate asset of one tech estate.
-unit-000359,technical-statement,"The `register` that rule `declare-every-asset` requires, with the prefix asset. Each `record` describes one `estate-asset`, which its `variable` names. A record declares its asset only when it holds `asset-kind`, `purpose`, `location` and `owning-account`. It is complete when it also holds `provider`, `access-holder`, `plan`, `monthly-fee`, `renewal-date`, `recovery-route`, `exit-route`, `two-step-sign-in` and `successor`."
+unit-000359,technical-statement,"The `register` that rule `declare-every-asset` requires, with the prefix asset. Each `record` describes one `estate-asset`, which its `variable` names. A record declares its asset only when it holds `asset-kind`, `purpose`, `location` and `owning-account`. It is complete when it also holds `provider`, `access-holder`, `plan`, `monthly-fee`, `renewal-date`, `recovery-route`, `exit-route`, `two-step-sign-in` and `successor`. The `record` of a `domain-name` also holds `name-destination`, as rule `declare-name-destination` requires; being complete does not depend on it."
 unit-000359,governed-by,unit-000001
 unit-000359,permission,unit-000049
 unit-000359,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list of items, and estate states what it lists."
@@ -5210,15 +5210,18 @@ unit-000359,dependency,unit-000358
 unit-000359,dependency,unit-000378
 unit-000359,dependency,unit-000415
 unit-000359,dependency,unit-000416
+unit-000359,dependency,unit-000702
+unit-000359,dependency,unit-000725
 unit-000360,unit-of-governance-type,parameter
 unit-000360,value,"A text naming each estate asset found, with the details known of it, set by the step that drafts it."
-unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line holds the asset's `variable`, each key that `estate-register` names with the value held or suggested, and each of those keys still without a value. Lines come in two groups. First, each new asset for which the agent can give every value its record needs to declare it, as `estate-register` defines. Then every other line."
+unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line holds the asset's `variable`, each key that `estate-register` names, `name-destination` apart, with the value held or suggested, and each of those keys still without a value. Lines come in two groups. First, each new asset for which the agent can give every value its record needs to declare it, as `estate-register` defines. Then every other line."
 unit-000360,governed-by,unit-000001
 unit-000360,permission,unit-000049
 unit-000360,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000360,dependency,unit-000359
 unit-000360,dependency,unit-000316
 unit-000360,dependency,unit-000045
+unit-000360,dependency,unit-000725
 unit-000360,value-type,text
 unit-000360,cardinality,exactly-one
 unit-000361,unit-of-governance-type,parameter
@@ -5922,11 +5925,24 @@ unit-000390,output,unit-000711
 unit-000390,status,placeholder
 unit-000391,unit-of-governance-type,governance-process
 unit-000391,value,Confirm a domain name declares its purpose and where it points.
-unit-000391,technical-statement,Placeholder. Its output and steps are added in a later review round.
+unit-000391,technical-statement,"Placeholder until it has run in an adopting repository. Covers where one `domain-name` points, not where it is registered, which `confirm-domain-name-host` covers and MUST have confirmed first. Where, when and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. A run MUST hold at most one stop for the owner, beside the agent connection. A further run leaves out each step, `connect-agent-account` apart, before the one `domain-name-report` names."
 unit-000391,governed-by,unit-000001
 unit-000391,permission,unit-000049
 unit-000391,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000391,dependency,unit-000315
+unit-000391,dependency,unit-000702
+unit-000391,dependency,unit-000369
+unit-000391,dependency,unit-000029
+unit-000391,dependency,unit-000423
+unit-000391,dependency,unit-000375
+unit-000391,dependency,unit-000376
+unit-000391,dependency,unit-000460
+unit-000391,dependency,unit-000525
+unit-000391,dependency,unit-000549
+unit-000391,dependency,unit-000546
+unit-000391,dependency,unit-000539
+unit-000391,dependency,unit-000170
+unit-000391,output,unit-000730
 unit-000391,status,placeholder
 unit-000392,unit-of-governance-type,governance-process
 unit-000392,value,Confirm where pages are served from and who approves them.
@@ -6107,7 +6123,7 @@ unit-000410,scope,wherever-adopted
 unit-000410,session-hook,pre-response
 unit-000411,unit-of-governance-type,definition
 unit-000411,value,A dataset in which an owner declares every item of one kind for one tech estate.
-unit-000411,technical-statement,"A `read-dataset` that a definition names a register. Its two tables are named after that definition's `variable`, ending .csv and -attributes.csv, and kept at the root of one `repository`. The definition states the prefix of its record IDs, whose numbers rule `number-own-record-apart` requires; what each `record` describes; the keys a record must hold to declare its item; and the keys that make it complete. A record MUST NOT hold any other key, apart from `status` and `replaced-by` as FOUNDATION.md section 3 uses them. The word none is a value only where a key's definition names it."
+unit-000411,technical-statement,"A `read-dataset` that a definition names a register. Its two tables are named after that definition's `variable`, ending .csv and -attributes.csv, and kept at the root of one `repository`. The definition states the prefix of its record IDs, whose numbers rule `number-own-record-apart` requires; what each `record` describes; the keys a record must hold to declare its item; the keys that make it complete; and any others it may hold. A record MUST NOT hold another key, apart from `status` and `replaced-by` as FOUNDATION.md section 3 uses them. The word none is a value only where a key's definition names it."
 unit-000411,governed-by,unit-000001
 unit-000411,permission,unit-000049
 unit-000411,name-evidence,unit-000069: Appropriateness: register is the everyday word for an official list of items.
@@ -6293,7 +6309,7 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!""), ""dataset-register"": (""dataset"", ""dataset-purpose! dataset-unit! dataset-unit-date! dataset-source! source-call*? store-asset mirror-path? program-path? refresh-task*? retention-period dataset-classifier*? active-test view-address*?"")}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor name-destination*?""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!""), ""dataset-register"": (""dataset"", ""dataset-purpose! dataset-unit! dataset-unit-date! dataset-source! source-call*? store-asset mirror-path? program-path? refresh-task*? retention-period dataset-classifier*? active-test view-address*?"")}
 CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""], ""call-kind"": [""read"", ""write"", ""delete""], ""use-approval"": [""each-use"", ""standing""], ""field-type"": [""text"", ""number"", ""yes-no"", ""time"", ""list"", ""object""], ""personal-data"": [""yes"", ""no""], ""documented"": [""yes"", ""no""], ""mirrored"": [""yes"", ""no""]}
 REFS = {""call-asset"": [""estate-register""], ""permitted-caller"": [""task-register"", ""estate-register""], ""field-call"": [""tool-register""], ""dataset-source"": [""estate-register"", ""dataset-register""], ""source-call"": [""tool-register""], ""store-asset"": [""estate-register""], ""refresh-task"": [""task-register""]}
 def bad(text):
@@ -6352,6 +6368,8 @@ def entries():
         if [key for key in given if len(given[key]) > 1 and [1 for text in given[key] if text.lower() == ""none""]]: bad(""give a key of %s as none alone, or as each one it has."" % item)
         for text in given.get(""view-address"", []):
             if text.lower() != ""none"" and not re.fullmatch(""(person|ai-agent): [^ ]+"", text): bad(""give each view-address of %s as person or ai-agent, a colon, a space and the address."" % item)
+        for text in given.get(""name-destination"", []):
+            if text.lower() != ""none"" and not re.fullmatch(""(website|email|other) ([*][.])?([a-z0-9_]([a-z0-9_-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?: [a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give each name-destination of %s as website, email or other, a space, the full name in lower case, a colon, a space and the name of the item it must reach; or as none alone."" % item)
         for text in given.get(""proof-item"", []):
             if text.lower() != ""none"" and (text.count("";"") != 2 or len([part for part in text.split("";"") if part.strip()]) != 3): bad(""give the proof-item of %s as three parts joined by semicolons: the item, how it comes to exist and what becomes of it; or as none for a read call."" % item)
         if ""call-kind"" in given and ""proof-item"" in given and (given[""call-kind""] == [""read""]) != (given[""proof-item""][0].lower() == ""none""): bad(""give the proof-item of %s as none for a read call, and as the item its first use changes for a write or delete call."" % item)
@@ -6400,7 +6418,7 @@ def faults(name, now):
     if mine and now.get(""call-kind"") == [""delete""]: bad(""take the scheduled task %s out of the permitted-caller of the item %s of the tool register; only an AI agent may make a call that deletes."" % (mine[0], name))
     if mine and now.get(""use-approval"") == [""each-use""]: bad(""give the use-approval of the item %s of the tool register as standing, or take the scheduled task %s out of its permitted-caller; a task has no person to ask at each use."" % (name, mine[0]))
 named_now = {(where, name) for where, name, values in given}
-for holder in (""tool-register"", ""field-register"", ""dataset-register""):
+for holder in (""tool-register"", ""field-register"", ""dataset-register"", ""estate-register""):
     if not os.path.exists(""%s/%s.csv"" % (old, holder)): continue
     kept = {}
     for number, key, text in table(""%s/%s-attributes.csv"" % (old, holder))[1:]: kept.setdefault(number, {}).setdefault(key, []).append(text)
@@ -6413,6 +6431,8 @@ for holder in (""tool-register"", ""field-register"", ""dataset-register""):
         if [1 for text in now.get(""permitted-caller"", []) if (""task-register"", text) in named_now]: faults(name, now)
         for text in now.get(""mirror-path"", []) if holder == ""dataset-register"" else []:
             if re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}: .+"", text) and text.split("":"")[0] not in known[""store-asset""][0] and (""estate-register"", text.split("":"")[0]) in named_now: bad(""change or retire the item %s of the dataset register in the same reply; its mirror-path names %s, which these entries take away."" % (name, text.split("":"")[0]))
+        for text in now.get(""name-destination"", []) if holder == ""estate-register"" else []:
+            if text.lower() != ""none"" and text.split("": "")[-1] not in known[""store-asset""][0] and (""estate-register"", text.split("": "")[-1]) in named_now: bad(""change or retire the item %s of the estate register in the same reply; its name-destination names %s, which these entries take away."" % (name, text.split("": "")[-1]))
         for text in now.get(""source-call"", []) if holder == ""dataset-register"" else []:
             if (""tool-register"", text) in named_now and text in known[""source-call""][0] and call_kinds().get(text) != ""read"": bad(""change the item %s of the dataset register in the same reply; its source-call names %s, which these entries make a call that does not read."" % (name, text))
 mark = hashlib.sha256()
@@ -6452,6 +6472,12 @@ for register in SHAPES:
         if now.get(""dataset-unit-date"") and not now.get(""dataset-unit""): bad(""give the dataset-unit of the item %s of the dataset register with its dataset-unit-date; a date with no unit confirms nothing."" % name)
         for text in now.get(""mirror-path"", []):
             if re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}: .+"", text) and text.split("":"")[0] not in known[""store-asset""][0]: bad(""give the mirror-path of the item %s of the dataset register with the name of an asset the estate register holds before the colon; %s is not one."" % (name, text.split("":"")[0]))
+        for text in now.get(""name-destination"", []):
+            if text.lower() == ""none"": continue
+            home = """".join(now.get(""location"", [])).lower()
+            if not home or not (""."" + text.split("": "")[0].split("" "")[-1]).endswith(""."" + home): bad(""give the name-destination of the item %s of the estate register for the name its location holds, or for a name below it; %s is neither."" % (name, text.split("": "")[0].split("" "")[-1]))
+            if text.split("": "")[-1] == name: bad(""give the name-destination of the item %s of the estate register as another item; a name does not point at itself."" % name)
+            if text.split("": "")[-1] not in known[""store-asset""][0]: bad(""give the name-destination of the item %s of the estate register with the name of an asset the estate register holds after the colon; %s is not one."" % (name, text.split("": "")[-1]))
         if register == ""dataset-register"" and now.get(""dataset-source"") == [name] and name not in known[""store-asset""][0]: bad(""give the dataset-source of the item %s of the dataset register as an asset, another dataset or own; a dataset is not its own source."" % name)
         for text in now.get(""source-call"", []):
             if text.lower() != ""none"" and call_kinds().get(text) != ""read"": bad(""give the source-call of the item %s of the dataset register as a call whose call-kind is read; %s is not one."" % (name, text))
@@ -11191,8 +11217,8 @@ unit-000708,dependency,unit-000382
 unit-000708,value-type,text
 unit-000708,cardinality,exactly-one
 unit-000709,unit-of-governance-type,parameter
-unit-000709,value,"A text naming each name record found for each domain name before anything changes, set by the owner."
-unit-000709,technical-statement,"Every `name-record` of each `domain-name`, mail records included, with its name, type, value and keeping time, as the list of its `name-record-host` shows them, and each public answer that differs, which governs. The agent MUST record it beside `domain-name-host-approval` before any setting of a `domain-name` changes; a later run MUST read there the latest. While a move is unfinished, a fresh reading MUST only add to it, or record a change the `owner` confirms. Where no list is given, it holds each `name-record` the agent finds in public and the `owner` confirms, and MUST keep saying others may be missing."
+unit-000709,value,"A text naming each name record of each domain name, as found and as changed since with approval, set by the owner."
+unit-000709,technical-statement,"Every `name-record` of each `domain-name`, mail records included, with its name, type, value and keeping time, as its `name-record-host` shows them, and each public answer that differs, which governs. The agent MUST record it beside `domain-name-host-approval` before any `domain-name` setting changes, and again after approved changes; a later run MUST read there the latest. While a move is unfinished, a fresh reading MUST only add to it, or record a change the `owner` confirms. Where no list is given, it holds each `name-record` the agent finds in public and the `owner` confirms, and MUST keep saying others may be missing."
 unit-000709,governed-by,unit-000001
 unit-000709,permission,unit-000049
 unit-000709,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -11379,3 +11405,192 @@ unit-000723,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000723,runs,unit-000715
 unit-000723,part-of,unit-000390
 unit-000723,predecessor,unit-000722
+unit-000725,unit-of-governance-type,definition
+unit-000725,value,The attribute on a domain name's register record naming the declared asset that one use of the name is meant to reach.
+unit-000725,technical-statement,"Key `name-destination`. Value: the use, which is website, email, or other for any other program; a space; the `domain-name`, or a name below it, in full and in lower case, where `*.` before a name stands for every name below it; a colon; a space; then another `estate-asset`, which that use must reach, named by the `variable` of its `record`. One row for each use, name and asset; none where the name is held but not used. It states where the name must point, not where it was seen to point, so it is declared first."
+unit-000725,governed-by,unit-000001
+unit-000725,permission,unit-000049
+unit-000725,name-evidence,"unit-000069: Appropriateness: destination is the plain word for where something points, and name ties it to the domain name."
+unit-000725,dependency,unit-000004
+unit-000725,dependency,unit-000702
+unit-000725,dependency,unit-000316
+unit-000725,dependency,unit-000017
+unit-000725,dependency,unit-000002
+unit-000725,member-of,unit-000108
+unit-000725,value-type,text
+unit-000725,cardinality,any
+unit-000726,unit-of-governance-type,rule
+unit-000726,value,Each domain name must be declared with its purpose and where it points.
+unit-000726,technical-statement,"The `record` of each `domain-name` in `estate-register` MUST hold its `purpose` and each `name-destination`, or none as its `name-destination` where it is held but not used. Each `estate-asset` named there MUST be declared in the same register and not retired."
+unit-000726,governed-by,unit-000001
+unit-000726,permission,unit-000049
+unit-000726,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000726,rationale,A name pointing at something nobody recorded cannot be repaired when it breaks (outage).
+unit-000726,rule-execution,unit-000391
+unit-000726,dependency,unit-000002
+unit-000726,dependency,unit-000702
+unit-000726,dependency,unit-000359
+unit-000726,dependency,unit-000350
+unit-000726,dependency,unit-000725
+unit-000726,dependency,unit-000316
+unit-000726,dependency,unit-000317
+unit-000726,scope,wherever-adopted
+unit-000727,unit-of-governance-type,parameter
+unit-000727,value,"A text naming what one domain name is for, where it must point and each change that needs, set by the step that drafts it."
+unit-000727,technical-statement,"States, for one `domain-name`: its `purpose`; each `name-destination`, as it is and as proposed; each `name-record` to add, change or remove, with its old and new value; each setting, program or file to change, and where; each `register-entry`, those for an undeclared `estate-asset` or `service-call` included; each secret's name; each test, what it leaves, its removal and how long to wait for it; any fee; what may stop meanwhile; how each change is put back; the `tech-risk` kinds reduced and added; and what, if anything, only the `owner` can do."
+unit-000727,governed-by,unit-000001
+unit-000727,permission,unit-000049
+unit-000727,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000727,dependency,unit-000702
+unit-000727,dependency,unit-000350
+unit-000727,dependency,unit-000725
+unit-000727,dependency,unit-000704
+unit-000727,dependency,unit-000420
+unit-000727,dependency,unit-000316
+unit-000727,dependency,unit-000493
+unit-000727,dependency,unit-000317
+unit-000727,dependency,unit-000047
+unit-000727,value-type,text
+unit-000727,cardinality,exactly-one
+unit-000728,unit-of-governance-type,parameter
+unit-000728,value,"A text naming the domain name proposal as its owner approved it, set by the owner."
+unit-000728,technical-statement,"The `domain-name-proposal` as the owner's last reply in `approve-domain-name` left it. The agent MUST record it on an `issue` of its working copy's repository before anything changes, only where `keep-register-private` allows that. A later run MUST read there the latest covering the `domain-name`. It MUST hold no secret (`no-secret-in-register`)."
+unit-000728,governed-by,unit-000001
+unit-000728,permission,unit-000049
+unit-000728,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000728,dependency,unit-000727
+unit-000728,dependency,unit-000047
+unit-000728,dependency,unit-000054
+unit-000728,dependency,unit-000375
+unit-000728,dependency,unit-000376
+unit-000728,dependency,unit-000702
+unit-000728,value-type,text
+unit-000728,cardinality,exactly-one
+unit-000729,unit-of-governance-type,parameter
+unit-000729,value,"A text naming whether a domain name reaches its declared destination, securely and from outside, set by the step that proves it."
+unit-000729,technical-statement,"A `report-step-result` line, beside `domain-name-approval`: CONFIRMED or FIXED only when each name answers from its declared destination or, where that is none, sends nobody anywhere; each website opens from outside its network, with a secure connection valid for that name, renewed by itself; a test message reached each email destination, seen or confirmed by the `owner`; and each other `name-record` is as it was. It MUST be WAITING, within the approved time, where only old copies' expiry, a secure connection or message the agent reads is awaited; otherwise ACTION, naming each fault, thing put back and act of the `owner`."
+unit-000729,governed-by,unit-000001
+unit-000729,permission,unit-000049
+unit-000729,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000729,dependency,unit-000190
+unit-000729,dependency,unit-000728
+unit-000729,dependency,unit-000704
+unit-000729,dependency,unit-000725
+unit-000729,dependency,unit-000047
+unit-000729,value-type,text
+unit-000729,cardinality,exactly-one
+unit-000731,unit-of-governance-type,process-step
+unit-000731,value,Find what the domain name answers now. Propose where it must point and each change that needs. Make nothing.
+unit-000731,technical-statement,"The agent MUST read what the `owner` said, each `register` on its repository's `main-branch`, the latest `domain-name-state`, `domain-name-host-state`, `domain-name-host-access` and `name-record-list`, and each `name-record` answered publicly, mail included. It MUST take the `domain-name` the `owner` named or, of those whose host is confirmed, one whose state is not CONFIRMED or FIXED, else one with no `name-destination` or answering otherwise. Without one, or where its host is not confirmed, the run ends. It MUST NOT change or ask anything. `domain-name-proposal` holds what its record states: the fewest changes, none to mail records unless an email destination changes."
+unit-000731,governed-by,unit-000001
+unit-000731,permission,unit-000049
+unit-000731,name-evidence,unit-000072: An imperative verb names the action.
+unit-000731,dependency,unit-000047
+unit-000731,dependency,unit-000411
+unit-000731,dependency,unit-000148
+unit-000731,dependency,unit-000729
+unit-000731,dependency,unit-000710
+unit-000731,dependency,unit-000708
+unit-000731,dependency,unit-000709
+unit-000731,dependency,unit-000702
+unit-000731,dependency,unit-000704
+unit-000731,dependency,unit-000725
+unit-000731,needs,unit-000147
+unit-000731,produces,unit-000727
+unit-000731,status,active
+unit-000731,performer,agent
+unit-000730,unit-of-governance-type,definition
+unit-000730,value,A statement of whether a domain name is declared with its purpose and reaches the destination declared for it.
+unit-000730,technical-statement,"The output of `confirm-domain-name`. The `domain-name` is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `domain-name-state` is CONFIRMED or FIXED; another then takes a whole run. Where `propose-domain-name` proposed nothing, it MUST say why, and no run follows until that changes. Otherwise it MUST say where the `register` states a destination not yet reached, and a run follows, after any awaited event or act of the `owner`. That run starts at `propose-domain-name` where no `domain-name-approval` covers the `domain-name` or it failed or must change; otherwise it asks nothing and starts at `record-register-entry`."
+unit-000730,governed-by,unit-000001
+unit-000730,permission,unit-000049
+unit-000730,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000730,contains,unit-000421
+unit-000730,contains,unit-000729
+unit-000730,dependency,unit-000190
+unit-000730,dependency,unit-000702
+unit-000730,dependency,unit-000422
+unit-000730,dependency,unit-000047
+unit-000730,dependency,unit-000731
+unit-000730,dependency,unit-000728
+unit-000730,dependency,unit-000411
+unit-000732,unit-of-governance-type,process-step
+unit-000732,value,"Say which domain name it is and what it is for. Approve the rest, or name each value you want changed."
+unit-000732,technical-statement,"The agent MUST show `domain-name-proposal` whole, in one message, and say what a reply approves: each change it names, writing each `register-entry`, as `register-checks` requires, each `service-call`, each test and its removal, and putting back what fails. The reply confirms or corrects the `domain-name` and its `purpose`. Where it alters a value, the agent MUST show each changing with it. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-approval` and each `register-entry`. A `name-record` only the `owner` can change MUST be shown as asked for once its destination is ready, by `domain-name-state`, as `guide-each-screen` requires."
+unit-000732,governed-by,unit-000001
+unit-000732,permission,unit-000049
+unit-000732,name-evidence,unit-000072: An imperative verb names the action.
+unit-000732,dependency,unit-000423
+unit-000732,dependency,unit-000493
+unit-000732,dependency,unit-000047
+unit-000732,dependency,unit-000460
+unit-000732,dependency,unit-000704
+unit-000732,dependency,unit-000729
+unit-000732,dependency,unit-000702
+unit-000732,dependency,unit-000350
+unit-000732,needs,unit-000727
+unit-000732,produces,unit-000728
+unit-000732,produces,unit-000420
+unit-000732,status,active
+unit-000732,performer,person
+unit-000732,manual-reason,Only the owner knows what a name is for and can accept that its website or email may stop. This safeguard stops an agent repointing a name by itself.
+unit-000733,unit-of-governance-type,process-step
+unit-000733,value,Point the domain name as approved. Prove from outside that it opens securely and that mail still arrives. Put back what fails.
+unit-000733,technical-statement,"The agent MUST change only what `domain-name-approval` names, by only the secrets it names, and ask nothing. It MUST first read each `name-record`; where one is neither as found nor approved, it MUST change nothing. It MUST ready the destination before a `name-record`, where possible; one no secret can change, the `owner` changes or puts back, by ACTION. It MUST run each approved test not yet passed, removing what it leaves. Where one fails after its time, it MUST put back what this step changed. It MUST record each approved change in `name-record-list`. Its result MUST be as `domain-name-state` states."
+unit-000733,governed-by,unit-000001
+unit-000733,permission,unit-000049
+unit-000733,name-evidence,unit-000072: An imperative verb names the action.
+unit-000733,dependency,unit-000704
+unit-000733,dependency,unit-000709
+unit-000733,dependency,unit-000047
+unit-000733,needs,unit-000147
+unit-000733,needs,unit-000728
+unit-000733,produces,unit-000729
+unit-000733,prerequisite,unit-000170
+unit-000733,prerequisite,unit-000422
+unit-000733,status,active
+unit-000733,performer,agent
+unit-000734,unit-of-governance-type,call-activity
+unit-000734,value,Run `connect-agent-account`.
+unit-000734,technical-statement,Call activity in `confirm-domain-name`.
+unit-000734,governed-by,unit-000001
+unit-000734,permission,unit-000049
+unit-000734,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000734,runs,unit-000170
+unit-000734,part-of,unit-000391
+unit-000735,unit-of-governance-type,call-activity
+unit-000735,value,Run `propose-domain-name`.
+unit-000735,technical-statement,Call activity in `confirm-domain-name`.
+unit-000735,governed-by,unit-000001
+unit-000735,permission,unit-000049
+unit-000735,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000735,runs,unit-000731
+unit-000735,part-of,unit-000391
+unit-000735,predecessor,unit-000734
+unit-000736,unit-of-governance-type,call-activity
+unit-000736,value,Run `approve-domain-name`.
+unit-000736,technical-statement,Call activity in `confirm-domain-name`.
+unit-000736,governed-by,unit-000001
+unit-000736,permission,unit-000049
+unit-000736,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000736,runs,unit-000732
+unit-000736,part-of,unit-000391
+unit-000736,predecessor,unit-000735
+unit-000737,unit-of-governance-type,call-activity
+unit-000737,value,Run `record-register-entry`.
+unit-000737,technical-statement,Call activity in `confirm-domain-name`.
+unit-000737,governed-by,unit-000001
+unit-000737,permission,unit-000049
+unit-000737,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000737,runs,unit-000422
+unit-000737,part-of,unit-000391
+unit-000737,predecessor,unit-000736
+unit-000738,unit-of-governance-type,call-activity
+unit-000738,value,Run `point-domain-name`.
+unit-000738,technical-statement,Call activity in `confirm-domain-name`.
+unit-000738,governed-by,unit-000001
+unit-000738,permission,unit-000049
+unit-000738,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000738,runs,unit-000733
+unit-000738,part-of,unit-000391
+unit-000738,predecessor,unit-000737
