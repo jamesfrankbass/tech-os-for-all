@@ -1608,7 +1608,7 @@ unit-000169,dependency,unit-000088
 unit-000169,member-of,unit-000142
 unit-000169,scope,wherever-adopted
 unit-000170,unit-of-governance-type,process-step
-unit-000170,value,"Connect your host account, one that may administer this repository, to your agent. Allow it to change the repository, and optionally its settings."
+unit-000170,value,"Connect your host account, one that may administer or create this repository, to your agent. Allow it to change the repository, and optionally its settings."
 unit-000170,technical-statement,"The owner creates the agent connection from their own host account, the `administering-account`. The connection MUST allow writing to the repository the process covers. It MAY also allow administering it; where it does not, each setting the agent cannot change becomes an `owner-action`."
 unit-000170,governed-by,unit-000001
 unit-000170,permission,unit-000049
