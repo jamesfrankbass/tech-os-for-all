@@ -11091,3 +11091,14 @@ unit-000704,governed-by,unit-000001
 unit-000704,permission,unit-000049
 unit-000704,name-evidence,"unit-000069: Appropriateness: name is taken from domain name, and record is the established word for such an entry."
 unit-000704,dependency,unit-000702
+unit-000705,unit-of-governance-type,definition
+unit-000705,value,The provider account that keeps a domain name's name records and answers for them.
+unit-000705,technical-statement,"The account with the provider whose machines the registration of the `domain-name` names as those that answer for it. One account MAY serve several. The service it holds is an `estate-asset` of its own, whose `purpose` says that it keeps name records, also where the same account is the `domain-name-host`. A move changes which `name-record-host` or `domain-name-host` a `domain-name` has; a change of who holds the account is none."
+unit-000705,governed-by,unit-000001
+unit-000705,permission,unit-000049
+unit-000705,name-evidence,unit-000069: Transparency: names the account by what it holds.
+unit-000705,dependency,unit-000702
+unit-000705,dependency,unit-000704
+unit-000705,dependency,unit-000703
+unit-000705,dependency,unit-000316
+unit-000705,dependency,unit-000350
