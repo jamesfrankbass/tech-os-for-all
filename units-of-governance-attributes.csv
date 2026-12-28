@@ -11422,3 +11422,20 @@ unit-000726,dependency,unit-000725
 unit-000726,dependency,unit-000316
 unit-000726,dependency,unit-000317
 unit-000726,scope,wherever-adopted
+unit-000727,unit-of-governance-type,parameter
+unit-000727,value,"A text naming what one domain name is for, where it must point and each change that needs, set by the step that drafts it."
+unit-000727,technical-statement,"States, for one `domain-name`: its `purpose`; each `name-destination`, as it is and as proposed; each `name-record` to add, change or remove, with its old and new value; each setting, program or file to change, and where; each `register-entry`, those for an undeclared `estate-asset` or `service-call` included; each secret's name; each test, what it leaves, its removal and how long to wait for it; any fee; what may stop meanwhile; how each change is put back; the `tech-risk` kinds reduced and added; and what, if anything, only the `owner` can do."
+unit-000727,governed-by,unit-000001
+unit-000727,permission,unit-000049
+unit-000727,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000727,dependency,unit-000702
+unit-000727,dependency,unit-000350
+unit-000727,dependency,unit-000725
+unit-000727,dependency,unit-000704
+unit-000727,dependency,unit-000420
+unit-000727,dependency,unit-000316
+unit-000727,dependency,unit-000493
+unit-000727,dependency,unit-000317
+unit-000727,dependency,unit-000047
+unit-000727,value-type,text
+unit-000727,cardinality,exactly-one
