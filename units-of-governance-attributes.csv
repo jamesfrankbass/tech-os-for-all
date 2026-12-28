@@ -11185,3 +11185,19 @@ unit-000709,dependency,unit-000707
 unit-000709,dependency,unit-000047
 unit-000709,value-type,text
 unit-000709,cardinality,exactly-one
+unit-000717,unit-of-governance-type,rule
+unit-000717,value,"Each move of a domain name or its name records must leave its website and email working, unless its owner accepts a stated risk."
+unit-000717,technical-statement,"During a move, each `name-record` in `name-record-list`, recorded first, MUST be answered as that list states, except those naming its host or signing. A new `name-record-host` MUST come in order: the agent sees it answer each; the registration drops its signing entry; its copies expire; the registration names it; the old `name-record-host` answers until copies naming it expire; signing resumes where offered. A new `domain-name-host` that stops the old `name-record-host` MUST follow. Where impossible, a `name-record` may be missing, or the old `name-record-host` is not the owner's, the move MUST wait until the `owner`, told the risk, agrees."
+unit-000717,governed-by,unit-000001
+unit-000717,permission,unit-000049
+unit-000717,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000717,rationale,"A name record lost or changed during a move stops the owner's email or site, and nobody sees which one is missing (outage, loss)."
+unit-000717,rule-execution,unit-000390
+unit-000717,dependency,unit-000709
+unit-000717,dependency,unit-000047
+unit-000717,dependency,unit-000705
+unit-000717,dependency,unit-000704
+unit-000717,dependency,unit-000702
+unit-000717,dependency,unit-000703
+unit-000717,dependency,unit-000317
+unit-000717,scope,wherever-adopted
