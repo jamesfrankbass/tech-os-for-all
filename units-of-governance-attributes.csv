@@ -11605,3 +11605,13 @@ unit-000739,dependency,unit-000350
 unit-000739,dependency,unit-000047
 unit-000739,dependency,unit-000436
 unit-000739,dependency,unit-000145
+unit-000740,unit-of-governance-type,definition
+unit-000740,value,A list with one entry for each file a file store holds.
+unit-000740,technical-statement,"A dataset its owner sets up as any other: a run of `confirm-dataset` declares it in the `dataset-register`, with one `file-store` as its `source`, once that store is proved and its files are moved. An entry says where the file is, never what it contains."
+unit-000740,governed-by,unit-000001
+unit-000740,permission,unit-000049
+unit-000740,name-evidence,unit-000069: Appropriateness: index is the everyday word for a list that says where each thing is.
+unit-000740,dependency,unit-000563
+unit-000740,dependency,unit-000739
+unit-000740,dependency,unit-000647
+unit-000740,dependency,unit-000388
