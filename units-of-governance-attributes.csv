@@ -10875,3 +10875,17 @@ unit-000688,name-evidence,unit-000069: Appropriateness: view is the everyday wor
 unit-000688,dependency,unit-000050
 unit-000688,dependency,unit-000002
 unit-000688,dependency,unit-000006
+unit-000696,unit-of-governance-type,rule
+unit-000696,value,Each dataset view must show one read dataset and hold no data of its own.
+unit-000696,technical-statement,"Each page or program's answer made for an `owner`, at a lasting address, showing records of a `read-dataset` the `dataset-register` covers, or values worked out from them, MUST show them as one `dataset-view` or several, naming each one's dataset, except what `dataset-view` excepts. Each value in a `dataset-view` MUST be held in its dataset or worked out from it. An entry or correction made there MUST be written to the `source` or dataset, where a refresh keeps it. A copy for speed MUST be remade from the dataset unattended. An older view MUST meet this when next changed."
+unit-000696,governed-by,unit-000001
+unit-000696,permission,unit-000049
+unit-000696,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000696,rationale,"A figure corrected in a view and not in its dataset creates a second truth, and the correction is gone when the view is next made (loss)."
+unit-000696,rule-execution,unit-000384
+unit-000696,dependency,unit-000688
+unit-000696,dependency,unit-000006
+unit-000696,dependency,unit-000563
+unit-000696,dependency,unit-000647
+unit-000696,dependency,unit-000047
+unit-000696,scope,wherever-adopted
