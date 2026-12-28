@@ -2362,7 +2362,7 @@ echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
 unit-000200,unit-of-governance-type,process-step
 unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
-unit-000200,technical-statement,"It MUST show the connected account may administer the repository; before copying, that `adoption-approval` is yes, `catalogue-commit` is on `catalogue-repository`'s main branch, the repository holds only its first file, the catalogue holds only files `file-allowlist` names, each copied file equals the catalogue's except prefix and workflow flags, and the copy passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto the main branch's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
+unit-000200,technical-statement,"Before copying, it MUST show the connected account may administer the repository, not moved to another account; `adoption-approval` is yes; `catalogue-commit` is on `catalogue-repository`'s main; the repository holds only its first file; the catalogue holds only files `file-allowlist` names; and the copy equals the catalogue's files, except prefix and workflow flags, and passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto main's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
 unit-000200,governed-by,unit-000001
 unit-000200,permission,unit-000049
 unit-000200,name-evidence,unit-000072: An imperative verb names the action.
@@ -2420,10 +2420,12 @@ ask user --jq .login; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
 me=$out
-ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
+ask ""$repo"" --jq '[.owner.login, (.permissions.admin | tostring)] | join("" "")'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
-[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $me, which may not.""; exit 1; }
+set -- $out
+[ ""$(lower ""$1"")"" = ""$(lower ""${INPUT_REPOSITORY_NAME%%/*}"")"" ] || { echo ""ACTION: correct the repository name; $INPUT_REPOSITORY_NAME now belongs to $1.""; exit 1; }
+[ ""$2"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $me, which may not.""; exit 1; }
 note=""Adopt $INPUT_CATALOGUE_REPOSITORY at $INPUT_CATALOGUE_COMMIT under prefix $INPUT_RECORD_PREFIX""
 removed=no
 tidy() {
