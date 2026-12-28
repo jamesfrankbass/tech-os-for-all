@@ -11697,3 +11697,14 @@ unit-000746,dependency,unit-000741
 unit-000746,dependency,unit-000745
 unit-000746,value-type,text
 unit-000746,cardinality,exactly-one
+unit-000747,unit-of-governance-type,parameter
+unit-000747,value,"A text naming whether each file to be moved is in its file store, set by the step that moves it."
+unit-000747,technical-statement,"The `report-step-result` line, recorded beside `file-store-approval`; a later run MUST read the latest. It MUST be CONFIRMED or FIXED only when each file the approval moves is in the `file-store`, its content the same as the original's or converted as approved, named to the approved standard and held in a backup, and each original is as the approval says or named as left, with the reason. It MUST give the count of files found, moved and left, and MUST be WAITING while files are being moved or a backup is awaited, otherwise ACTION, naming each file not moved and why."
+unit-000747,governed-by,unit-000001
+unit-000747,permission,unit-000049
+unit-000747,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000747,dependency,unit-000190
+unit-000747,dependency,unit-000743
+unit-000747,dependency,unit-000739
+unit-000747,value-type,text
+unit-000747,cardinality,exactly-one
