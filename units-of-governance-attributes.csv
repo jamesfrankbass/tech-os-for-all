@@ -11077,3 +11077,10 @@ unit-000702,dependency,unit-000352
 unit-000702,dependency,unit-000351
 unit-000702,dependency,unit-000353
 unit-000702,dependency,unit-000349
+unit-000703,unit-of-governance-type,definition
+unit-000703,value,The provider account in which a domain name is registered.
+unit-000703,technical-statement,"The account, with a provider that offers registration, whose holder can renew, move or give up the `domain-name`. One account MAY hold several. Its transfer lock is the setting that refuses a move of the name to another provider until the holder turns it off."
+unit-000703,governed-by,unit-000001
+unit-000703,permission,unit-000049
+unit-000703,name-evidence,"unit-000069: Transparency: names the account by what it holds. The usual word, registrar, names the provider and not the owner's account with it."
+unit-000703,dependency,unit-000702
