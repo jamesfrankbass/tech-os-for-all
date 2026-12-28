@@ -11969,7 +11969,7 @@ unit-000761,part-of,unit-000389
 unit-000761,predecessor,unit-000760
 unit-000762,unit-of-governance-type,rule
 unit-000762,value,"Each new process that worked and that the owner wants in the catalogue must at once be written there whole, exactly as it was done."
-unit-000762,technical-statement,"Applies once a process the `catalogue` lacks has been built, a run has produced its agreed output, and the `owner` wants it there. The agent MUST at once write it there whole, as a `request` and, where it may write, the finished change: every agreed step in its order and every `parameter`, exactly as that run used them. It MUST carry the change on until the decision of that `catalogue`'s `owner` is carried out. A process that has not worked MUST NOT be written under this rule. Every other rule, such as `triage-before-work`, `decide-each-change` or `no-party-names`, MUST still be met."
+unit-000762,technical-statement,"Applies once a `governance-process` the `catalogue` lacks has been built, a run produced its agreed output, and the `owner` wants it there. The agent MUST at once write it there whole, as a `request` and, where it may write, the finished change: every agreed step in its order and every `parameter`, exactly as that run used them. It MUST carry the change on until the decision of that `catalogue`'s `owner` is carried out. A process that has not worked MUST NOT be written under this rule. Every other rule, such as `triage-before-work`, `decide-each-change`, `ask-before-irreversible-action` or `no-party-names`, MUST still be met."
 unit-000762,governed-by,unit-000001
 unit-000762,permission,unit-000049
 unit-000762,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -11982,6 +11982,8 @@ unit-000762,dependency,unit-000014
 unit-000762,dependency,unit-000217
 unit-000762,dependency,unit-000085
 unit-000762,dependency,unit-000103
+unit-000762,dependency,unit-000012
+unit-000762,dependency,unit-000588
 unit-000762,member-of,unit-000572
 unit-000762,scope,wherever-adopted
 unit-000762,session-hook,pre-response
