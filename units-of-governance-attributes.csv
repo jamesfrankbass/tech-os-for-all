@@ -10903,3 +10903,19 @@ unit-000689,dependency,unit-000420
 unit-000689,dependency,unit-000047
 unit-000689,value-type,text
 unit-000689,cardinality,exactly-one
+unit-000690,unit-of-governance-type,parameter
+unit-000690,value,"A text naming a dataset view's proposal as its owner approved it, set by the owner."
+unit-000690,technical-statement,"The `dataset-view-proposal`, without its sample, as the owner's last reply in the stop of `approve-dataset-view` left it. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is built, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that `dataset-view`, known by its dataset and name, or by its `view-address` and what it shows where it has no name. For that view, the later of it and a `dataset-approval` covering the view governs. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000690,governed-by,unit-000001
+unit-000690,permission,unit-000049
+unit-000690,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000690,dependency,unit-000689
+unit-000690,dependency,unit-000047
+unit-000690,dependency,unit-000054
+unit-000690,dependency,unit-000375
+unit-000690,dependency,unit-000688
+unit-000690,dependency,unit-000562
+unit-000690,dependency,unit-000668
+unit-000690,dependency,unit-000376
+unit-000690,value-type,text
+unit-000690,cardinality,exactly-one
