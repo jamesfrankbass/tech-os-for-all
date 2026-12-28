@@ -11466,3 +11466,23 @@ unit-000729,dependency,unit-000725
 unit-000729,dependency,unit-000047
 unit-000729,value-type,text
 unit-000729,cardinality,exactly-one
+unit-000731,unit-of-governance-type,process-step
+unit-000731,value,Find what the domain name answers now. Propose where it must point and each change that needs. Make nothing.
+unit-000731,technical-statement,"The agent MUST read what the `owner` said, each `register` on its repository's `main-branch`, the latest `domain-name-state`, `domain-name-host-state`, `domain-name-host-access` and `name-record-list`, and each `name-record` answered publicly, mail included. It MUST take the `domain-name` the `owner` named or, of those whose host is confirmed, one whose state is not CONFIRMED or FIXED, else one with no `name-destination` or answering otherwise. Without one, or where its host is not confirmed, the run ends. It MUST NOT change or ask anything. `domain-name-proposal` holds what its record states: the fewest changes, none to mail records unless an email destination changes."
+unit-000731,governed-by,unit-000001
+unit-000731,permission,unit-000049
+unit-000731,name-evidence,unit-000072: An imperative verb names the action.
+unit-000731,dependency,unit-000047
+unit-000731,dependency,unit-000411
+unit-000731,dependency,unit-000148
+unit-000731,dependency,unit-000729
+unit-000731,dependency,unit-000710
+unit-000731,dependency,unit-000708
+unit-000731,dependency,unit-000709
+unit-000731,dependency,unit-000702
+unit-000731,dependency,unit-000704
+unit-000731,dependency,unit-000725
+unit-000731,needs,unit-000147
+unit-000731,produces,unit-000727
+unit-000731,status,active
+unit-000731,performer,agent
