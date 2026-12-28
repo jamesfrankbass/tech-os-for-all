@@ -1889,7 +1889,7 @@ esac
 "
 unit-000177,unit-of-governance-type,process-step
 unit-000177,value,Confirm the required check passed on the main branch's latest commit.
-unit-000177,technical-statement,"Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success. Where the repository host did not run the check because the host account is locked, the result MUST name the account's billing settings as the place to act."
+unit-000177,technical-statement,"Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success. Where the repository host did not run the check because the account that owns the repository is locked, the result MUST name that account's billing settings as the place to act."
 unit-000177,governed-by,unit-000001
 unit-000177,permission,unit-000049
 unit-000177,name-evidence,unit-000072: An imperative verb names the action.
@@ -1909,9 +1909,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_REQUIRED_CHECK_NAME; do
   [ -n ""$given"" ] || { echo ""INVALID: ${input#INPUT_} is missing.""; exit 2; }
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_REQUIRED_CHECK_NAME"" in
   *[!A-Za-z0-9\ ._/-]*) echo ""INVALID: give the required check name using letters, digits, spaces, dots, slashes, hyphens and underscores only.""; exit 2;;
@@ -1935,7 +1935,7 @@ case ""$out"" in
   *)
     result=$out
     ask -X GET ""$repo/commits/main/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '.check_runs[0].id' && ask ""$repo/check-runs/$out/annotations"" --jq '[.[].message] | join("" "")' || out=""""
-    case ""$(printf '%s' ""$out"" | tr 'A-Z' 'a-z')"" in *billing*|*""account is locked""*|*""spending limit""*) echo ""ACTION: open your host account's billing settings and resolve the notice shown there, then tell your agent. The repository host did not run check $INPUT_REQUIRED_CHECK_NAME because the account is locked.""; exit 1;; esac
+    case ""$(printf '%s' ""$out"" | tr 'A-Z' 'a-z')"" in *billing*|*""account is locked""*|*""spending limit""*) echo ""ACTION: open the billing settings of the account that owns $INPUT_REPOSITORY_NAME and resolve the notice shown there, then tell your agent. The repository host did not run check $INPUT_REQUIRED_CHECK_NAME because that account is locked.""; exit 1;; esac
     out=$result
     echo ""ACTION: decide with your agent how to repair the main branch; check $INPUT_REQUIRED_CHECK_NAME did not pass on it (result: $out). Your agent reads the check's log and explains it first. A problem with the host account also causes this.""; exit 1;;
 esac
