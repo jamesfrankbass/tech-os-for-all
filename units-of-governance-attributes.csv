@@ -11379,3 +11379,17 @@ unit-000723,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000723,runs,unit-000715
 unit-000723,part-of,unit-000390
 unit-000723,predecessor,unit-000722
+unit-000725,unit-of-governance-type,definition
+unit-000725,value,The attribute on a domain name's register record naming the declared asset that one use of the name is meant to reach.
+unit-000725,technical-statement,"Key `name-destination`. Value: the use, which is website, email, or other for any other program; a space; the `domain-name`, or a name below it, in full and in lower case, where `*.` before a name stands for every name below it; a colon; a space; then another `estate-asset`, which that use must reach, named by the `variable` of its `record`. One row for each use, name and asset; none where the name is held but not used. It states where the name must point, not where it was seen to point, so it is declared first."
+unit-000725,governed-by,unit-000001
+unit-000725,permission,unit-000049
+unit-000725,name-evidence,"unit-000069: Appropriateness: destination is the plain word for where something points, and name ties it to the domain name."
+unit-000725,dependency,unit-000004
+unit-000725,dependency,unit-000702
+unit-000725,dependency,unit-000316
+unit-000725,dependency,unit-000017
+unit-000725,dependency,unit-000002
+unit-000725,member-of,unit-000108
+unit-000725,value-type,text
+unit-000725,cardinality,any
