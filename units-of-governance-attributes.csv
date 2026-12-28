@@ -5896,11 +5896,29 @@ unit-000389,dependency,unit-000315
 unit-000389,status,placeholder
 unit-000390,unit-of-governance-type,governance-process
 unit-000390,value,Confirm each domain name is registered in an account its owner controls.
-unit-000390,technical-statement,Placeholder. A domain name host is the provider account in which a domain name is registered. Its output and steps are added in a later review round.
+unit-000390,technical-statement,"Placeholder until it has run in an adopting repository. Covers where each `domain-name` of one `tech-estate` is registered and its `name-record` kept, not where it points, which `confirm-domain-name` covers. Where, when and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `control-every-asset`, `least-privilege-secret`, `log-every-call`, `limit-first-use` and `protect-every-sign-in`. A run MUST hold at most two stops for the owner, beside the agent connection. A further run, whatever its cause, leaves out each step, `connect-agent-account` apart, before the one `domain-name-host-report` names."
 unit-000390,governed-by,unit-000001
 unit-000390,permission,unit-000049
 unit-000390,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000390,dependency,unit-000702
 unit-000390,dependency,unit-000315
+unit-000390,dependency,unit-000704
+unit-000390,dependency,unit-000391
+unit-000390,dependency,unit-000369
+unit-000390,dependency,unit-000029
+unit-000390,dependency,unit-000423
+unit-000390,dependency,unit-000375
+unit-000390,dependency,unit-000376
+unit-000390,dependency,unit-000460
+unit-000390,dependency,unit-000417
+unit-000390,dependency,unit-000444
+unit-000390,dependency,unit-000525
+unit-000390,dependency,unit-000539
+unit-000390,dependency,unit-000546
+unit-000390,dependency,unit-000549
+unit-000390,dependency,unit-000418
+unit-000390,dependency,unit-000170
+unit-000390,output,unit-000711
 unit-000390,status,placeholder
 unit-000391,unit-of-governance-type,governance-process
 unit-000391,value,Confirm a domain name declares its purpose and where it points.
@@ -11065,3 +11083,299 @@ unit-000701,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000701,runs,unit-000695
 unit-000701,part-of,unit-000384
 unit-000701,predecessor,unit-000700
+unit-000702,unit-of-governance-type,definition
+unit-000702,value,"A name registered for a set time through a provider, by which people and programs may reach an owner's website or email."
+unit-000702,technical-statement,"A name in the public domain name system, such as example.org. A name below it, such as www.example.org, is part of it. Each one registered for its `owner`, in whoever's account, is an `estate-asset` of its own, its `asset-kind` service: `location` holds the name itself, `provider` and, once it is the owner's, `owning-account` state where it is registered."
+unit-000702,governed-by,unit-000001
+unit-000702,permission,unit-000049
+unit-000702,name-evidence,"unit-000069: Appropriateness: domain name is the established term, and the word name keeps it apart from a domain of the catalogue."
+unit-000702,dependency,unit-000047
+unit-000702,dependency,unit-000316
+unit-000702,dependency,unit-000352
+unit-000702,dependency,unit-000351
+unit-000702,dependency,unit-000353
+unit-000702,dependency,unit-000349
+unit-000703,unit-of-governance-type,definition
+unit-000703,value,The provider account in which a domain name is registered.
+unit-000703,technical-statement,"The account, with a provider that offers registration, whose holder can renew, move or give up the `domain-name`. One account MAY hold several. Its transfer lock is the setting that refuses a move of the name to another provider until the holder turns it off."
+unit-000703,governed-by,unit-000001
+unit-000703,permission,unit-000049
+unit-000703,name-evidence,"unit-000069: Transparency: names the account by what it holds. The usual word, registrar, names the provider and not the owner's account with it."
+unit-000703,dependency,unit-000702
+unit-000704,unit-of-governance-type,definition
+unit-000704,value,"A published instruction stating where a domain name sends visitors or email, or proving something about it."
+unit-000704,technical-statement,"One entry of the public domain name system for a `domain-name` or a name below it: its name, its type, its value, and its keeping time, which is how long others may keep a copy. Mail records are those that say where email goes and which senders are genuine. Signing is the setting by which the host that answers for a name proves its answers genuine; its signing entry is what the registration holds so that others can check that proof."
+unit-000704,governed-by,unit-000001
+unit-000704,permission,unit-000049
+unit-000704,name-evidence,"unit-000069: Appropriateness: name is taken from domain name, and record is the established word for such an entry."
+unit-000704,dependency,unit-000702
+unit-000705,unit-of-governance-type,definition
+unit-000705,value,The provider account that keeps a domain name's name records and answers for them.
+unit-000705,technical-statement,"The account with the provider whose machines the registration of the `domain-name` names as those that answer for it. One account MAY serve several. The service it holds is an `estate-asset` of its own, whose `purpose` says that it keeps name records, also where the same account is the `domain-name-host`. A move changes which `name-record-host` or `domain-name-host` a `domain-name` has; a change of who holds the account is none."
+unit-000705,governed-by,unit-000001
+unit-000705,permission,unit-000049
+unit-000705,name-evidence,unit-000069: Transparency: names the account by what it holds.
+unit-000705,dependency,unit-000702
+unit-000705,dependency,unit-000704
+unit-000705,dependency,unit-000703
+unit-000705,dependency,unit-000316
+unit-000705,dependency,unit-000350
+unit-000724,unit-of-governance-type,definition
+unit-000724,value,A message telling an owner that the registration of one of their domain names ends soon.
+unit-000724,technical-statement,"Sent by its check, a `scheduled-task` that reads the end date of the `domain-name` in the public registration, or `renewal-date` where that is not public, and fails where it cannot read that date for each name it covers, or cannot send. A test alert is one sent, whatever the end date, to show each end date read and that the message reaches the `owner`: first by the agent, and by the check once that is set up. The `owner` can say where one that `domain-name-host-report` names did not come."
+unit-000724,governed-by,unit-000001
+unit-000724,permission,unit-000049
+unit-000724,name-evidence,unit-000069: Transparency: names the message by what it warns of.
+unit-000724,dependency,unit-000047
+unit-000724,dependency,unit-000702
+unit-000724,dependency,unit-000437
+unit-000724,dependency,unit-000357
+unit-000716,unit-of-governance-type,rule
+unit-000716,value,"Each domain name must be registered in an account its owner controls, with renewal on."
+unit-000716,technical-statement,"The `domain-name-host` of each `domain-name` registered for an `owner`, in whoever's account, MUST be an account that meets rule `control-every-asset`. The setting by which its provider renews the registration before it ends MUST be on, and its means of payment valid. A `domain-name` in an account that is not the owner's, or with a provider that cannot renew by itself, MUST be moved, or its account made the owner's, by a run of `confirm-domain-name-host`."
+unit-000716,governed-by,unit-000001
+unit-000716,permission,unit-000049
+unit-000716,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000716,rationale,"A name registered by a past supplier, or left to lapse, takes the owner's site and email down the same day; whoever controls it can take the owner's email (outage, loss, leak)."
+unit-000716,rule-execution,unit-000390
+unit-000716,dependency,unit-000702
+unit-000716,dependency,unit-000703
+unit-000716,dependency,unit-000047
+unit-000716,dependency,unit-000319
+unit-000716,dependency,unit-000351
+unit-000716,dependency,unit-000317
+unit-000716,scope,wherever-adopted
+unit-000706,unit-of-governance-type,parameter
+unit-000706,value,"A text naming each domain name found, where it is registered and what is proposed for it, set by the step that drafts it."
+unit-000706,technical-statement,"States, for each `domain-name`, where known: its provider and account holder; its last day; whether it renews itself; its `name-record-host`; each setting to change. For each move: new provider, fee, duration and what else ends. It recommends a `name-record-host` for each, its cost, and what keeping the present one means. For each choice: `tech-risk` kinds reduced and added. It states when the `expiry-alert` reaches the `owner`, by a route needing neither the provider nor an undeclared `service-call`; each `register-entry`; each secret's name; each test; what the agent does; what only the `owner` can; each known weakness; the alert's `server`."
+unit-000706,governed-by,unit-000001
+unit-000706,permission,unit-000049
+unit-000706,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000706,dependency,unit-000702
+unit-000706,dependency,unit-000705
+unit-000706,dependency,unit-000317
+unit-000706,dependency,unit-000420
+unit-000706,dependency,unit-000047
+unit-000706,dependency,unit-000493
+unit-000706,dependency,unit-000436
+unit-000706,dependency,unit-000724
+unit-000706,value-type,text
+unit-000706,cardinality,exactly-one
+unit-000707,unit-of-governance-type,parameter
+unit-000707,value,"A text naming the domain name host proposal as its owner approved it, set by the owner."
+unit-000707,technical-statement,"The `domain-name-host-proposal` as the owner's last reply in `choose-domain-name-host` left it, each `domain-name` the owner added included. It gives each `register-entry` as true now, without `owning-account` where another holds the account. For each move or change of holder it states, as text, each detail that changes once it completes; those join a `register-entry` only in the run that finds it complete. The agent MUST record it on an `issue` of its working copy's repository before anything changes, only where `keep-register-private` allows that. A later run MUST read there the latest covering the `domain-name`. It MUST hold no secret (`no-secret-in-register`)."
+unit-000707,governed-by,unit-000001
+unit-000707,permission,unit-000049
+unit-000707,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000707,dependency,unit-000706
+unit-000707,dependency,unit-000047
+unit-000707,dependency,unit-000702
+unit-000707,dependency,unit-000420
+unit-000707,dependency,unit-000054
+unit-000707,dependency,unit-000375
+unit-000707,dependency,unit-000376
+unit-000707,dependency,unit-000353
+unit-000707,value-type,text
+unit-000707,cardinality,exactly-one
+unit-000708,unit-of-governance-type,parameter
+unit-000708,value,"A text naming what the owner saw and set in each provider account, and where each secret is kept, set by the owner."
+unit-000708,technical-statement,"States, for each `domain-name` and `name-record-host`: its account; who else can use that; its second way in and second proof; whether automatic renewal and transfer lock are on, or not offered, and payment valid; each secret's name in the secret store (`confirm-secret-store`) and what it allows; whether the `owner` saw the test alert; each other value `domain-name-host-approval` awaits or has wrong; each action of a move left, with its earliest day; and each thing that could not be had. It MUST NOT hold a secret. The agent MUST record it beside that approval; a later run MUST read the latest."
+unit-000708,governed-by,unit-000001
+unit-000708,permission,unit-000049
+unit-000708,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000708,dependency,unit-000702
+unit-000708,dependency,unit-000705
+unit-000708,dependency,unit-000047
+unit-000708,dependency,unit-000707
+unit-000708,dependency,unit-000382
+unit-000708,value-type,text
+unit-000708,cardinality,exactly-one
+unit-000709,unit-of-governance-type,parameter
+unit-000709,value,"A text naming each name record found for each domain name before anything changes, set by the owner."
+unit-000709,technical-statement,"Every `name-record` of each `domain-name`, mail records included, with its name, type, value and keeping time, as the list of its `name-record-host` shows them, and each public answer that differs, which governs. The agent MUST record it beside `domain-name-host-approval` before any setting of a `domain-name` changes; a later run MUST read there the latest. While a move is unfinished, a fresh reading MUST only add to it, or record a change the `owner` confirms. Where no list is given, it holds each `name-record` the agent finds in public and the `owner` confirms, and MUST keep saying others may be missing."
+unit-000709,governed-by,unit-000001
+unit-000709,permission,unit-000049
+unit-000709,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000709,dependency,unit-000704
+unit-000709,dependency,unit-000702
+unit-000709,dependency,unit-000705
+unit-000709,dependency,unit-000707
+unit-000709,dependency,unit-000047
+unit-000709,value-type,text
+unit-000709,cardinality,exactly-one
+unit-000717,unit-of-governance-type,rule
+unit-000717,value,"Each move of a domain name or its name records must leave its website and email working, unless its owner accepts a stated risk."
+unit-000717,technical-statement,"During a move, each `name-record` in `name-record-list`, recorded first, MUST be answered as that list states, except those naming its host or signing. A new `name-record-host` MUST come in order: the agent sees it answer each; the registration drops its signing entry; its copies expire; the registration names it; the old `name-record-host` answers until copies naming it expire; signing resumes where offered. A new `domain-name-host` that stops the old `name-record-host` MUST follow. Where impossible, a `name-record` may be missing, or the old `name-record-host` is not the owner's, the move MUST wait until the `owner`, told the risk, agrees."
+unit-000717,governed-by,unit-000001
+unit-000717,permission,unit-000049
+unit-000717,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000717,rationale,"A name record lost or changed during a move stops the owner's email or site, and nobody sees which one is missing (outage, loss)."
+unit-000717,rule-execution,unit-000390
+unit-000717,dependency,unit-000709
+unit-000717,dependency,unit-000047
+unit-000717,dependency,unit-000705
+unit-000717,dependency,unit-000704
+unit-000717,dependency,unit-000702
+unit-000717,dependency,unit-000703
+unit-000717,dependency,unit-000317
+unit-000717,scope,wherever-adopted
+unit-000710,unit-of-governance-type,parameter
+unit-000710,value,"A text naming whether each domain name is held, renewed, locked and answered as approved, set by the step that proves it."
+unit-000710,technical-statement,"The `report-step-result` line, beside `domain-name-host-approval`. It MUST be CONFIRMED or FIXED only when: each `domain-name` meets `keep-every-domain-name`, transfer-locked where offered; each account meets `control-every-asset`, with second proof; the approved `name-record-host` answers `name-record-list` except as `keep-names-answering` allows; each `name-record` secret only changes or reads it; the `expiry-alert` check covers each `domain-name` and its test run, by the route the `owner` saw, passed in `task-log`; `estate-register` holds each `domain-name` and `name-record-host`, complete and true. It MUST be WAITING where only an event is awaited, otherwise ACTION, naming each fault and move action's earliest day. It MUST say if `name-record-list` may be incomplete."
+unit-000710,governed-by,unit-000001
+unit-000710,permission,unit-000049
+unit-000710,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000710,dependency,unit-000190
+unit-000710,dependency,unit-000707
+unit-000710,dependency,unit-000702
+unit-000710,dependency,unit-000705
+unit-000710,dependency,unit-000704
+unit-000710,dependency,unit-000709
+unit-000710,dependency,unit-000047
+unit-000710,dependency,unit-000359
+unit-000710,dependency,unit-000443
+unit-000710,dependency,unit-000724
+unit-000710,value-type,text
+unit-000710,cardinality,exactly-one
+unit-000712,unit-of-governance-type,process-step
+unit-000712,value,"Find each domain name registered for the owner, and in whose account. Propose where its name records are kept and what to change. Make nothing."
+unit-000712,technical-statement,"The agent MUST read what the `owner` has said, each `register` on the main branch of its working copy's repository, the public registration data and each `name-record` of each `domain-name` found, and the published terms of each provider it compares. It MUST NOT change, buy or ask anything, or make a `service-call` except as `declare-every-call` allows. It MUST propose keeping the present `name-record-host`, unless that is another's or ends with a move, or say why another is better. It MUST propose a `register-entry` for each undeclared or changed `domain-name`, `name-record-host`, person, `scheduled-task` and `service-call`. `domain-name-host-proposal` holds what its record states."
+unit-000712,governed-by,unit-000001
+unit-000712,permission,unit-000049
+unit-000712,name-evidence,unit-000072: An imperative verb names the action.
+unit-000712,dependency,unit-000411
+unit-000712,dependency,unit-000148
+unit-000712,dependency,unit-000702
+unit-000712,dependency,unit-000704
+unit-000712,dependency,unit-000493
+unit-000712,dependency,unit-000525
+unit-000712,dependency,unit-000705
+unit-000712,dependency,unit-000420
+unit-000712,dependency,unit-000437
+unit-000712,dependency,unit-000047
+unit-000712,needs,unit-000147
+unit-000712,produces,unit-000706
+unit-000712,status,active
+unit-000712,performer,agent
+unit-000713,unit-of-governance-type,process-step
+unit-000713,value,"Say which domain names you hold and where. Choose where their name records are kept. Approve the rest, or name each value you want changed."
+unit-000713,technical-statement,"The agent MUST show `domain-name-host-proposal` whole, in one message, and say what a reply approves: each fee, move, writing each `register-entry`, as `register-checks` requires, what the agent sets up, and each test and its removal. Where the reply adds a `domain-name` or changes a value, the agent MUST show each value that alters. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-host-approval` and each `register-entry`. An unknown value MUST be shown as awaited; the approval covers setting it, before `record-register-entry`, as `domain-name-host-access` or public registration shows, and changing others as `domain-name-host-access` or this approval states."
+unit-000713,governed-by,unit-000001
+unit-000713,permission,unit-000049
+unit-000713,name-evidence,unit-000072: An imperative verb names the action.
+unit-000713,dependency,unit-000423
+unit-000713,dependency,unit-000422
+unit-000713,dependency,unit-000702
+unit-000713,dependency,unit-000047
+unit-000713,dependency,unit-000708
+unit-000713,needs,unit-000706
+unit-000713,produces,unit-000707
+unit-000713,produces,unit-000420
+unit-000713,status,active
+unit-000713,performer,person
+unit-000713,manual-reason,"Only the owner knows every domain name they hold, and can say who keeps its name records and what they will pay. This safeguard stops an agent moving a name by itself."
+unit-000715,unit-of-governance-type,process-step
+unit-000715,value,"Set up what the approval leaves to your agent. Prove each domain name is held, renewed and answered as approved. Remove any test name record."
+unit-000715,technical-statement,"The agent MUST set up only what `domain-name-host-approval` leaves to it, and have the declared `expiry-alert` check send a test alert. It MUST take from `domain-name-host-access` only what public registration does not state. It MUST compare each `name-record` answered with `name-record-list`. Where a secret changes a `name-record`, it MUST read what it allows, from its host or `domain-name-host-access`, add one test `name-record`, see it answered, remove it, and see each other unchanged; only then MUST it enter `name-record-list` at a new `name-record-host`. It MUST change no other setting and ask nothing. Its result MUST be as `domain-name-host-state` states."
+unit-000715,governed-by,unit-000001
+unit-000715,permission,unit-000049
+unit-000715,name-evidence,unit-000072: An imperative verb names the action.
+unit-000715,dependency,unit-000702
+unit-000715,dependency,unit-000704
+unit-000715,dependency,unit-000705
+unit-000715,dependency,unit-000724
+unit-000715,needs,unit-000147
+unit-000715,needs,unit-000707
+unit-000715,needs,unit-000708
+unit-000715,needs,unit-000709
+unit-000715,produces,unit-000710
+unit-000715,prerequisite,unit-000170
+unit-000715,prerequisite,unit-000422
+unit-000715,status,active
+unit-000715,performer,agent
+unit-000714,unit-of-governance-type,process-step
+unit-000714,value,"Show your agent each name record it cannot read itself. Do each action on your agent's list next, as it guides you. Put each secret in your secret store."
+unit-000714,technical-statement,"The list MUST open with `name-record-list`, read afresh, by the agent where a declared secret allows, and confirmed before anything changes. Then: a second proof and way in per account; automatic renewal, also after moves; each move, as `keep-names-answering` requires, the agent (only in `prove-domain-name-host`), or without a secret the `owner`, entering its list; transfer lock where offered. A secret for changing a `name-record` MUST allow only that and reading, one for reading only that; none where not offered. The agent MUST send a test alert by the approved route. It ends with each action then possible done or refused."
+unit-000714,governed-by,unit-000001
+unit-000714,permission,unit-000049
+unit-000714,name-evidence,unit-000072: An imperative verb names the action.
+unit-000714,dependency,unit-000047
+unit-000714,dependency,unit-000704
+unit-000714,dependency,unit-000715
+unit-000714,needs,unit-000707
+unit-000714,produces,unit-000708
+unit-000714,produces,unit-000709
+unit-000714,status,active
+unit-000714,performer,person
+unit-000714,manual-reason,"Only the owner can sign in to a provider account, move a name into it or make a secret there. This safeguard stops an agent holding a name or giving itself access."
+unit-000711,unit-of-governance-type,definition
+unit-000711,value,"A statement of whether each domain name is declared, in its owner's control, renewed by itself and answered as approved."
+unit-000711,technical-statement,"The output of `confirm-domain-name-host`. The domain names are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `domain-name-host-state` is CONFIRMED or FIXED. It MUST name each test alert the check sent. Otherwise a further run follows, after any awaited event. Its agent MUST set each changed `register-entry` only as `choose-domain-name-host` allows. Where nothing is needed of the `owner`, it starts at `record-register-entry`. Where the owner must act, it starts at `secure-domain-name-host`, for a move on the day named, and asks only for actions then due; where the approval must change, at `propose-domain-name-host`."
+unit-000711,governed-by,unit-000001
+unit-000711,permission,unit-000049
+unit-000711,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000711,contains,unit-000421
+unit-000711,contains,unit-000710
+unit-000711,dependency,unit-000190
+unit-000711,dependency,unit-000047
+unit-000711,dependency,unit-000702
+unit-000711,dependency,unit-000422
+unit-000711,dependency,unit-000714
+unit-000711,dependency,unit-000712
+unit-000711,dependency,unit-000713
+unit-000711,dependency,unit-000420
+unit-000711,dependency,unit-000707
+unit-000711,dependency,unit-000708
+unit-000718,unit-of-governance-type,call-activity
+unit-000718,value,Run `connect-agent-account`.
+unit-000718,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000718,governed-by,unit-000001
+unit-000718,permission,unit-000049
+unit-000718,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000718,runs,unit-000170
+unit-000718,part-of,unit-000390
+unit-000719,unit-of-governance-type,call-activity
+unit-000719,value,Run `propose-domain-name-host`.
+unit-000719,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000719,governed-by,unit-000001
+unit-000719,permission,unit-000049
+unit-000719,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000719,runs,unit-000712
+unit-000719,part-of,unit-000390
+unit-000719,predecessor,unit-000718
+unit-000720,unit-of-governance-type,call-activity
+unit-000720,value,Run `choose-domain-name-host`.
+unit-000720,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000720,governed-by,unit-000001
+unit-000720,permission,unit-000049
+unit-000720,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000720,runs,unit-000713
+unit-000720,part-of,unit-000390
+unit-000720,predecessor,unit-000719
+unit-000721,unit-of-governance-type,call-activity
+unit-000721,value,Run `secure-domain-name-host`.
+unit-000721,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000721,governed-by,unit-000001
+unit-000721,permission,unit-000049
+unit-000721,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000721,runs,unit-000714
+unit-000721,part-of,unit-000390
+unit-000721,predecessor,unit-000720
+unit-000722,unit-of-governance-type,call-activity
+unit-000722,value,Run `record-register-entry`.
+unit-000722,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000722,governed-by,unit-000001
+unit-000722,permission,unit-000049
+unit-000722,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000722,runs,unit-000422
+unit-000722,part-of,unit-000390
+unit-000722,predecessor,unit-000721
+unit-000723,unit-of-governance-type,call-activity
+unit-000723,value,Run `prove-domain-name-host`.
+unit-000723,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000723,governed-by,unit-000001
+unit-000723,permission,unit-000049
+unit-000723,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000723,runs,unit-000715
+unit-000723,part-of,unit-000390
+unit-000723,predecessor,unit-000722
