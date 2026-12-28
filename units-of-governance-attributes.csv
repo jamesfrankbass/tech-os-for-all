@@ -11887,3 +11887,12 @@ unit-000758,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000758,runs,unit-000750
 unit-000758,part-of,unit-000389
 unit-000758,predecessor,unit-000757
+unit-000759,unit-of-governance-type,call-activity
+unit-000759,value,Run `record-register-entry`.
+unit-000759,technical-statement,Call activity in `confirm-file-store`.
+unit-000759,governed-by,unit-000001
+unit-000759,permission,unit-000049
+unit-000759,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000759,runs,unit-000422
+unit-000759,part-of,unit-000389
+unit-000759,predecessor,unit-000758
