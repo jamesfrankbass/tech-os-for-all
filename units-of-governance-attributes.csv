@@ -4929,11 +4929,12 @@ unit-000346,value-type,text
 unit-000346,cardinality,at-most-one
 unit-000347,unit-of-governance-type,process-step
 unit-000347,value,"Enter the owner's yes in the owner answer log, with each action it covers."
-unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the repository has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Its result MUST be as `owner-answer-entry-state` states."
+unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the `administering-account` has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. It MUST enter the yes only where the connected account may administer the repository. Its result MUST be as `owner-answer-entry-state` states."
 unit-000347,governed-by,unit-000001
 unit-000347,permission,unit-000049
 unit-000347,name-evidence,unit-000072: An imperative verb names the action.
 unit-000347,dependency,unit-000341
+unit-000347,dependency,unit-000763
 unit-000347,needs,unit-000147
 unit-000347,needs,unit-000156
 unit-000347,needs,unit-000265
@@ -4958,9 +4959,9 @@ for input in INPUT_REPOSITORY_NAME INPUT_OWNER_ACTION_ANSWER $states; do
   case ""$given"" in *""$nl""*) echo ""INVALID: ${input#INPUT_} must be one line.""; exit 2;; esac
 done
 case ""$INPUT_REPOSITORY_NAME"" in
-  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  */*/*|*..*|./*|*/.|*[!A-Za-z0-9._/-]*|/*|*/) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
   */*) ;;
-  *) echo ""INVALID: give the repository name as the owner's account, a slash and the repository.""; exit 2;;
+  *) echo ""INVALID: give the repository name as the account that owns it, a slash and the repository.""; exit 2;;
 esac
 case ""$INPUT_OWNER_ACTION_ANSWER"" in
   yes) ;;
@@ -4982,10 +4983,14 @@ for input in $states; do
   case ""$line"" in ""ACTION: ""*""$mark"") count=$((count+1));; esac
 done
 [ $count -eq 0 ] && { echo ""CONFIRMED: the run listed no action your agent cannot check, so there is nothing to enter.""; exit 0; }
-ask ""$repo"" --jq .owner.login; rc=$?
+ask user --jq .login; rc=$?
+[ $rc -eq 5 ] && later
+[ $rc -eq 0 ] || { echo ""ACTION: connect your host account to your agent; no account is connected.""; exit 1; }
+owner=$out
+ask ""$repo"" --jq '.permissions.admin | tostring'; rc=$?
 [ $rc -eq 5 ] && later
 [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to reach repository $INPUT_REPOSITORY_NAME.""; exit 1; }
-owner=$out
+[ ""$out"" = ""true"" ] || { echo ""ACTION: connect a host account that may administer $INPUT_REPOSITORY_NAME to your agent; it is connected as $owner, which may not.""; exit 1; }
 unread() { echo ""ACTION: allow your agent to read the issues of repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
 log=""""; open=""""; page=1
 while [ -z ""$log"" ] && [ $page -le 50 ]; do
@@ -5034,7 +5039,7 @@ if [ $missing -eq 0 ]; then
   echo ""FIXED: closed the owner answer log, issue #$log, which already holds your yes for each of the $count listed actions your agent cannot check.""; exit 0
 fi
 if [ -z ""$log"" ]; then
-  ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner answer log of this repository. Each comment by the account that owns the repository that starts \""$start\"" records a yes the owner gave on actions the agent cannot check. The issue is kept closed. Removing a comment withdraws that yes."" --jq .number; rc=$?
+  ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner answer log of $owner in this repository. Each comment by $owner that starts \""$start\"" records a yes the owner gave on actions the agent cannot check. The issue is kept closed. Removing a comment withdraws that yes."" --jq .number; rc=$?
   [ $rc -eq 5 ] && later
   [ $rc -eq 0 ] || { echo ""ACTION: allow your agent to open issues in repository $INPUT_REPOSITORY_NAME ($(said)).""; exit 1; }
   log=$out; open=open
