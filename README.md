@@ -41,7 +41,7 @@ To bring a repository that adopted this catalogue up to date, ask your agent to 
 
 **One thing to know.** Your agent works through your account, so the repository host cannot tell the two of you apart. The protection guards against mistakes. What keeps decisions with you is that your agent follows these rules and leaves a record of every change.
 
-`confirm-repository-setup` covers every repository your account may administer. `adopt-catalogue` and `take-catalogue-update` cover a repository owned by your own account, not one owned by an organisation. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
+`confirm-repository-setup` and `adopt-catalogue` cover every repository your account may administer. `take-catalogue-update` covers a repository owned by your own account, not one owned by an organisation. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
 
 ## Keep a register of what you rely on
 
