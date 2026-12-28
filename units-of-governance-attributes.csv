@@ -5891,11 +5891,32 @@ unit-000388,output,unit-000653
 unit-000388,status,placeholder
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
-unit-000389,technical-statement,Placeholder. A file store is a place an owner declares for keeping files. Its output and steps are added in a later review round.
+unit-000389,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `file-store` of one `tech-estate`. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `control-every-asset`, `name-asset-successor`, `leave-without-loss`, `open-to-every-agent`, `least-privilege-secret`, `one-asset-per-purpose`, `no-delete-by-task`, `log-every-call`, `limit-first-use`, `unattended-work-on-server`, `standing-approval-for-task`, `ask-before-irreversible-action` and `protect-every-sign-in`. A run MUST hold at most two stops for the owner, beside the agent connection. A further run leaves out each step, `connect-agent-account` apart, before the one `file-store-report` names, and MUST NOT write back a register value changed since the approval."
 unit-000389,governed-by,unit-000001
 unit-000389,permission,unit-000049
 unit-000389,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000389,dependency,unit-000739
 unit-000389,dependency,unit-000315
+unit-000389,dependency,unit-000369
+unit-000389,dependency,unit-000029
+unit-000389,dependency,unit-000423
+unit-000389,dependency,unit-000375
+unit-000389,dependency,unit-000376
+unit-000389,dependency,unit-000460
+unit-000389,dependency,unit-000417
+unit-000389,dependency,unit-000444
+unit-000389,dependency,unit-000525
+unit-000389,dependency,unit-000419
+unit-000389,dependency,unit-000539
+unit-000389,dependency,unit-000548
+unit-000389,dependency,unit-000546
+unit-000389,dependency,unit-000549
+unit-000389,dependency,unit-000456
+unit-000389,dependency,unit-000547
+unit-000389,dependency,unit-000588
+unit-000389,dependency,unit-000418
+unit-000389,dependency,unit-000170
+unit-000389,output,unit-000753
 unit-000389,status,placeholder
 unit-000390,unit-of-governance-type,governance-process
 unit-000390,value,Confirm each domain name is registered in an account its owner controls.
@@ -11594,3 +11615,302 @@ unit-000738,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000738,runs,unit-000733
 unit-000738,part-of,unit-000391
 unit-000738,predecessor,unit-000737
+unit-000739,unit-of-governance-type,definition
+unit-000739,value,"A place that keeps an owner's files, reached through one account."
+unit-000739,technical-statement,"An `estate-asset` its `owner` uses, or is about to use, to keep their files: a storage service a provider runs, or a folder tree on a `server`, backed up outside it. Once it is declared, its `purpose` says so. Rule `keep-file-in-store` says when it is good enough. A place that only stands in for another, such as a backup, is not one, nor is a place that only holds the files of a dataset, a `repository` or a program."
+unit-000739,governed-by,unit-000001
+unit-000739,permission,unit-000049
+unit-000739,name-evidence,unit-000069: Appropriateness: store is the everyday word for a place where things are kept.
+unit-000739,dependency,unit-000316
+unit-000739,dependency,unit-000350
+unit-000739,dependency,unit-000047
+unit-000739,dependency,unit-000436
+unit-000739,dependency,unit-000145
+unit-000740,unit-of-governance-type,definition
+unit-000740,value,A list with one entry for each file a file store holds.
+unit-000740,technical-statement,"A dataset its owner sets up as any other: a run of `confirm-dataset` declares it in the `dataset-register`, with one `file-store` as its `source`, once that store is proved and its files are moved. An entry says where the file is, never what it contains."
+unit-000740,governed-by,unit-000001
+unit-000740,permission,unit-000049
+unit-000740,name-evidence,unit-000069: Appropriateness: index is the everyday word for a list that says where each thing is.
+unit-000740,dependency,unit-000563
+unit-000740,dependency,unit-000739
+unit-000740,dependency,unit-000647
+unit-000740,dependency,unit-000388
+unit-000741,unit-of-governance-type,definition
+unit-000741,value,"A link that opens a file or folder to anyone who has it, without sign-in."
+unit-000741,technical-statement,"It is made by the service that holds the file, and works until it is closed or expires. A link that works only for a named person who signs in is not one, nor is the address of a published page or `repository`."
+unit-000741,governed-by,unit-000001
+unit-000741,permission,unit-000049
+unit-000741,name-evidence,unit-000069: Appropriateness: public link is the everyday name for such a link.
+unit-000741,dependency,unit-000145
+unit-000742,unit-of-governance-type,parameter
+unit-000742,value,"A text naming the file store proposed for a tech estate and every value it needs, set by the step that drafts it."
+unit-000742,technical-statement,"Opens with why a `file-store` is needed and known places of files. Compares keep, bring together or new, each with its fee and each `tech-risk` reduced or added, and recommends one, stating its account and region; who reads, changes or shares, by `person-role`; one standard for folder and file names; a backup, and whether outside the store's account; each test; each program and `scheduled-task`, in full; what moves, how converted, what becomes of originals; each `register-entry`; each secret's name; points for the owner's `file-index` `dataset-description`; what only the `owner` can do; each `public-link` seen, by file alone; each known weakness."
+unit-000742,governed-by,unit-000001
+unit-000742,permission,unit-000049
+unit-000742,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000742,dependency,unit-000739
+unit-000742,dependency,unit-000317
+unit-000742,dependency,unit-000437
+unit-000742,dependency,unit-000412
+unit-000742,dependency,unit-000420
+unit-000742,dependency,unit-000649
+unit-000742,dependency,unit-000740
+unit-000742,dependency,unit-000047
+unit-000742,dependency,unit-000741
+unit-000742,value-type,text
+unit-000742,cardinality,exactly-one
+unit-000743,unit-of-governance-type,parameter
+unit-000743,value,"A text naming a file store's proposal as its owner approved it, set by the owner."
+unit-000743,technical-statement,"The `file-store-proposal` as the owner's last reply to it left it: every place that holds files today; the choice to keep, bring together or start new; and each other value approved or changed. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is opened, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that store. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000743,governed-by,unit-000001
+unit-000743,permission,unit-000049
+unit-000743,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000743,dependency,unit-000742
+unit-000743,dependency,unit-000047
+unit-000743,dependency,unit-000054
+unit-000743,dependency,unit-000375
+unit-000743,dependency,unit-000376
+unit-000743,value-type,text
+unit-000743,cardinality,exactly-one
+unit-000744,unit-of-governance-type,parameter
+unit-000744,value,"A text naming how the agent reaches a file store and each place that holds files today, set by the owner."
+unit-000744,technical-statement,"The address of the `file-store` and of each place `file-store-approval` names, the name each secret has in the secret store, as `confirm-secret-store` defines one, or none where the `agent-connection` already reaches it; and each other value the approval shows as awaited. A secret MUST allow only what `file-store-approval` has the agent do there. It MUST NOT hold a secret itself. The agent MUST record it beside `file-store-approval`, and a later run MUST read there the latest for that store. Where the approval leaves nothing that only the `owner` can do, it is what the approval already names."
+unit-000744,governed-by,unit-000001
+unit-000744,permission,unit-000049
+unit-000744,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000744,dependency,unit-000739
+unit-000744,dependency,unit-000743
+unit-000744,dependency,unit-000382
+unit-000744,dependency,unit-000147
+unit-000744,dependency,unit-000047
+unit-000744,value-type,text
+unit-000744,cardinality,exactly-one
+unit-000745,unit-of-governance-type,parameter
+unit-000745,value,"A text naming each public link the agent showed the owner and those that stay open, set by the owner."
+unit-000745,technical-statement,"The agent MUST show each `public-link` that the `file-store`, or a place `file-store-approval` names, lists to the `owner` or shows a declared `service-call`, with the file it opens. It MUST say each one not kept will be closed, perhaps permanently, except to a file held for a dataset, a `repository` or a program, which stays open unless the owner closes it. It MUST hold both replies: the links the first stop keeps open, and those the second adds. It MUST be recorded beside `file-store-approval`, by file, never by address; a later run MUST read the latest."
+unit-000745,governed-by,unit-000001
+unit-000745,permission,unit-000049
+unit-000745,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000745,dependency,unit-000741
+unit-000745,dependency,unit-000739
+unit-000745,dependency,unit-000743
+unit-000745,dependency,unit-000047
+unit-000745,dependency,unit-000493
+unit-000745,dependency,unit-000145
+unit-000745,value-type,text
+unit-000745,cardinality,exactly-one
+unit-000746,unit-of-governance-type,parameter
+unit-000746,value,"A text naming whether a file store works, is shared only as approved and can be restored, set by the step that proves it."
+unit-000746,technical-statement,"The `report-step-result` line, recorded beside `file-store-approval`; a later run MUST read the latest. It MUST be CONFIRMED or FIXED only when: the `file-store` and access are as approved, its account meets `control-every-asset` and `protect-every-sign-in`, and its `estate-register` `record` is complete and true; a test file was refused without sign-in, read back, restored from the backup after deletion and downloaded, unchanged; each approved backup `scheduled-task` passed in `task-log`; each `public-link` found is closed unless `public-link-choice` leaves it open; test files remain only in an expiring backup. It MUST be WAITING where only an event is awaited, otherwise ACTION, naming each fault."
+unit-000746,governed-by,unit-000001
+unit-000746,permission,unit-000049
+unit-000746,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000746,dependency,unit-000190
+unit-000746,dependency,unit-000743
+unit-000746,dependency,unit-000739
+unit-000746,dependency,unit-000002
+unit-000746,dependency,unit-000359
+unit-000746,dependency,unit-000418
+unit-000746,dependency,unit-000437
+unit-000746,dependency,unit-000443
+unit-000746,dependency,unit-000741
+unit-000746,dependency,unit-000745
+unit-000746,value-type,text
+unit-000746,cardinality,exactly-one
+unit-000747,unit-of-governance-type,parameter
+unit-000747,value,"A text naming whether each file to be moved is in its file store, set by the step that moves it."
+unit-000747,technical-statement,"The `report-step-result` line, recorded beside `file-store-approval`; a later run MUST read the latest. It MUST be CONFIRMED or FIXED only when each file the approval moves is in the `file-store`, its content the same as the original's or converted as approved, named to the approved standard and held in a backup, and each original is as the approval says or named as left, with the reason. It MUST give the count of files found, moved and left, and MUST be WAITING while files are being moved or a backup is awaited, otherwise ACTION, naming each file not moved and why."
+unit-000747,governed-by,unit-000001
+unit-000747,permission,unit-000049
+unit-000747,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000747,dependency,unit-000190
+unit-000747,dependency,unit-000743
+unit-000747,dependency,unit-000739
+unit-000747,value-type,text
+unit-000747,cardinality,exactly-one
+unit-000748,unit-of-governance-type,process-step
+unit-000748,value,"Read the registers for each place that holds files. Propose keeping it, bringing files together or a new store. Make nothing."
+unit-000748,technical-statement,"The agent MUST read what the `owner` has said, each `register` on the main branch of its working copy's repository, and the published terms of each service it compares. It MUST name each `estate-asset` that may hold files. Where a `file-store` is declared, it MUST propose keeping it, or say why another is better. It MUST NOT open, move, change or buy anything, or ask the owner anything, and MUST make a `service-call` only as `declare-every-call` allows. It MUST propose a `register-entry` for each undeclared or changed asset, person, `scheduled-task` and `service-call`. `file-store-proposal` holds what its record states."
+unit-000748,governed-by,unit-000001
+unit-000748,permission,unit-000049
+unit-000748,name-evidence,unit-000072: An imperative verb names the action.
+unit-000748,dependency,unit-000047
+unit-000748,dependency,unit-000411
+unit-000748,dependency,unit-000148
+unit-000748,dependency,unit-000316
+unit-000748,dependency,unit-000739
+unit-000748,dependency,unit-000437
+unit-000748,dependency,unit-000493
+unit-000748,dependency,unit-000525
+unit-000748,dependency,unit-000420
+unit-000748,needs,unit-000147
+unit-000748,produces,unit-000742
+unit-000748,status,active
+unit-000748,performer,agent
+unit-000749,unit-of-governance-type,process-step
+unit-000749,value,"Say where your files are now, and whether to keep or move them. Name each public link shown that must stay open. Approve the rest, or name each change."
+unit-000749,technical-statement,"The agent MUST show `file-store-proposal` whole, in one message, and say what the reply approves: the fee, each `register-entry`, each program, who gets access, what moves, what is deleted, closing each `public-link` not left open by `public-link-choice`, and each test. Where a reply changes a value, the agent MUST show, in that stop, each value altered. The owner's last reply, given after seeing them, sets `file-store-approval` and each `register-entry`; the links it keeps open go into `public-link-choice`. A value known later MUST be shown as awaited, completed only from `file-store-access`."
+unit-000749,governed-by,unit-000001
+unit-000749,permission,unit-000049
+unit-000749,name-evidence,unit-000072: An imperative verb names the action.
+unit-000749,dependency,unit-000047
+unit-000749,dependency,unit-000744
+unit-000749,dependency,unit-000741
+unit-000749,dependency,unit-000745
+unit-000749,dependency,unit-000437
+unit-000749,needs,unit-000742
+unit-000749,produces,unit-000743
+unit-000749,produces,unit-000420
+unit-000749,status,active
+unit-000749,performer,person
+unit-000749,manual-reason,"Only the owner knows every place their files are, who still needs a link, and what they will pay. This safeguard stops an agent moving, deleting or closing anything by its own choice."
+unit-000750,unit-of-governance-type,process-step
+unit-000750,value,Do each action on the one list your agent gives you. Put each secret in your secret store. Name each public link that must stay open.
+unit-000750,technical-statement,"The list MUST hold each action the approval leaves to the `owner`: giving the agent access to the `file-store` and each place that holds files today, with an end date where offered; second proof at sign-in; and opening what each place lists as a `public-link`, for `public-link-choice`. It MUST be guided as `guide-each-screen` requires, secrets put in the secret store (`confirm-secret-store`). Where nothing is left, the agent MUST only record the links the first reply kept as `public-link-choice`. Where an approved value cannot be had, the run MUST end, no register changed, and the owner MUST close what they opened."
+unit-000750,governed-by,unit-000001
+unit-000750,permission,unit-000049
+unit-000750,name-evidence,unit-000072: An imperative verb names the action.
+unit-000750,dependency,unit-000047
+unit-000750,dependency,unit-000739
+unit-000750,dependency,unit-000741
+unit-000750,dependency,unit-000460
+unit-000750,dependency,unit-000382
+unit-000750,needs,unit-000743
+unit-000750,produces,unit-000744
+unit-000750,produces,unit-000745
+unit-000750,status,active
+unit-000750,performer,person
+unit-000750,manual-reason,"Only the owner can open an account, pay for it, give access to a place that holds their files, or say who still needs a link. This safeguard stops an agent giving itself access or closing a link still needed."
+unit-000751,unit-of-governance-type,process-step
+unit-000751,value,"Set up folders, access and backup as approved. Prove the store on test files, then remove them. Close only each public link the owner's choice closes."
+unit-000751,technical-statement,"It has no cause to run where the state is CONFIRMED or FIXED since the latest approval and `public-link-choice`; where WAITING, it continues. It MUST set up only what is approved, each program by `pull-request`; show a test file is refused without sign-in; read, back up, delete, restore and download it, overwriting no other. It MUST first try closing a test `public-link`, and deleting a test file wherever originals will be. It MUST close only links `public-link-choice` shows and closes, tell the `owner` each, and leave test files only in an expiring backup. Its result MUST be as `file-store-proof-state` states."
+unit-000751,governed-by,unit-000001
+unit-000751,permission,unit-000049
+unit-000751,name-evidence,unit-000072: An imperative verb names the action.
+unit-000751,dependency,unit-000741
+unit-000751,dependency,unit-000047
+unit-000751,dependency,unit-000056
+unit-000751,needs,unit-000147
+unit-000751,needs,unit-000743
+unit-000751,needs,unit-000744
+unit-000751,needs,unit-000745
+unit-000751,produces,unit-000746
+unit-000751,prerequisite,unit-000170
+unit-000751,prerequisite,unit-000422
+unit-000751,status,active
+unit-000751,performer,agent
+unit-000752,unit-of-governance-type,process-step
+unit-000752,value,"Copy each file the approval moves. Check that each copy is the same, or converted as approved. Leave or delete originals only as approved."
+unit-000752,technical-statement,"It has no cause to run where the approval moves nothing, or `file-move-state` is CONFIRMED or FIXED since; where WAITING, it continues. It MUST NOT begin until `file-store-proof-state` is CONFIRMED or FIXED. It MUST copy, compare and name each file, copy again one changed since, and overwrite nothing but its own unaltered copy. Originals MUST be deleted only where approved, an approved backup made since holds the copy, and a comparison just before finds no unapproved difference; one with an open `public-link` MUST be left. Only an approved `scheduled-task` that checks that state and deletes nothing MAY run it unattended."
+unit-000752,governed-by,unit-000001
+unit-000752,permission,unit-000049
+unit-000752,name-evidence,unit-000072: An imperative verb names the action.
+unit-000752,dependency,unit-000437
+unit-000752,dependency,unit-000739
+unit-000752,dependency,unit-000741
+unit-000752,needs,unit-000147
+unit-000752,needs,unit-000743
+unit-000752,needs,unit-000744
+unit-000752,needs,unit-000746
+unit-000752,produces,unit-000747
+unit-000752,prerequisite,unit-000751
+unit-000752,status,active
+unit-000752,performer,agent
+unit-000753,unit-of-governance-type,definition
+unit-000753,value,"A statement of whether the file store is declared, works, is shared only as approved, holds the files and has its index."
+unit-000753,technical-statement,"The store is confirmed when the latest `register-state`, `file-store-proof-state` and `file-move-state` for this approval are CONFIRMED or FIXED (the first and last only where there was cause), and the `dataset-register` declares its `file-index`. Where only that is missing, the agent MUST run `confirm-dataset`, then report again. Otherwise, after any awaited event, a further run starts at `propose-file-store` where the approval must change, `open-file-store` where the `owner` must act, asking only for that, or `record-register-entry`, asking nothing. It MUST name each unproved place with files, each access the `owner` is to withdraw, and each finished `scheduled-task` the next run retires."
+unit-000753,governed-by,unit-000001
+unit-000753,permission,unit-000049
+unit-000753,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000753,contains,unit-000421
+unit-000753,contains,unit-000746
+unit-000753,contains,unit-000747
+unit-000753,dependency,unit-000190
+unit-000753,dependency,unit-000739
+unit-000753,dependency,unit-000563
+unit-000753,dependency,unit-000740
+unit-000753,dependency,unit-000437
+unit-000753,dependency,unit-000388
+unit-000753,dependency,unit-000047
+unit-000753,dependency,unit-000748
+unit-000753,dependency,unit-000750
+unit-000753,dependency,unit-000422
+unit-000754,unit-of-governance-type,rule
+unit-000754,value,Each file the owner keeps must be held in a declared file store.
+unit-000754,technical-statement,"Each file an `owner` keeps MUST be held in a `file-store`, held as rule `control-every-asset` requires, whose latest `file-store-proof-state` other than WAITING is CONFIRMED or FIXED. This does not cover a file held for a dataset, a `repository` or a program, an offline copy of a stored file, or an attachment left in its message. Once a store is proved, an `ai-agent` MUST put each file its owner will keep in the one whose purpose fits, named as `file-store-approval` states. Files elsewhere when the repository first held this rule MUST be moved, or their place declared and proved, by `confirm-file-store`."
+unit-000754,governed-by,unit-000001
+unit-000754,permission,unit-000049
+unit-000754,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000754,rationale,"Files spread over personal accounts and devices are lost with them (loss), or stay open through old sharing links (leak)."
+unit-000754,rule-execution,unit-000389
+unit-000754,dependency,unit-000047
+unit-000754,dependency,unit-000739
+unit-000754,dependency,unit-000319
+unit-000754,dependency,unit-000746
+unit-000754,dependency,unit-000743
+unit-000754,dependency,unit-000145
+unit-000754,dependency,unit-000050
+unit-000754,scope,wherever-adopted
+unit-000755,unit-of-governance-type,call-activity
+unit-000755,value,Run `connect-agent-account`.
+unit-000755,technical-statement,Call activity in `confirm-file-store`.
+unit-000755,governed-by,unit-000001
+unit-000755,permission,unit-000049
+unit-000755,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000755,runs,unit-000170
+unit-000755,part-of,unit-000389
+unit-000756,unit-of-governance-type,call-activity
+unit-000756,value,Run `propose-file-store`.
+unit-000756,technical-statement,Call activity in `confirm-file-store`.
+unit-000756,governed-by,unit-000001
+unit-000756,permission,unit-000049
+unit-000756,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000756,runs,unit-000748
+unit-000756,part-of,unit-000389
+unit-000756,predecessor,unit-000755
+unit-000757,unit-of-governance-type,call-activity
+unit-000757,value,Run `choose-file-store`.
+unit-000757,technical-statement,Call activity in `confirm-file-store`.
+unit-000757,governed-by,unit-000001
+unit-000757,permission,unit-000049
+unit-000757,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000757,runs,unit-000749
+unit-000757,part-of,unit-000389
+unit-000757,predecessor,unit-000756
+unit-000758,unit-of-governance-type,call-activity
+unit-000758,value,Run `open-file-store`.
+unit-000758,technical-statement,Call activity in `confirm-file-store`.
+unit-000758,governed-by,unit-000001
+unit-000758,permission,unit-000049
+unit-000758,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000758,runs,unit-000750
+unit-000758,part-of,unit-000389
+unit-000758,predecessor,unit-000757
+unit-000759,unit-of-governance-type,call-activity
+unit-000759,value,Run `record-register-entry`.
+unit-000759,technical-statement,Call activity in `confirm-file-store`.
+unit-000759,governed-by,unit-000001
+unit-000759,permission,unit-000049
+unit-000759,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000759,runs,unit-000422
+unit-000759,part-of,unit-000389
+unit-000759,predecessor,unit-000758
+unit-000760,unit-of-governance-type,call-activity
+unit-000760,value,Run `prove-file-store`.
+unit-000760,technical-statement,Call activity in `confirm-file-store`.
+unit-000760,governed-by,unit-000001
+unit-000760,permission,unit-000049
+unit-000760,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000760,runs,unit-000751
+unit-000760,part-of,unit-000389
+unit-000760,predecessor,unit-000759
+unit-000761,unit-of-governance-type,call-activity
+unit-000761,value,Run `move-file-to-store`.
+unit-000761,technical-statement,Call activity in `confirm-file-store`.
+unit-000761,governed-by,unit-000001
+unit-000761,permission,unit-000049
+unit-000761,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000761,runs,unit-000752
+unit-000761,part-of,unit-000389
+unit-000761,predecessor,unit-000760
