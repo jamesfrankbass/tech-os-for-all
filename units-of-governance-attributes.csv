@@ -11143,3 +11143,19 @@ unit-000706,dependency,unit-000436
 unit-000706,dependency,unit-000724
 unit-000706,value-type,text
 unit-000706,cardinality,exactly-one
+unit-000707,unit-of-governance-type,parameter
+unit-000707,value,"A text naming the domain name host proposal as its owner approved it, set by the owner."
+unit-000707,technical-statement,"The `domain-name-host-proposal` as the owner's last reply in `choose-domain-name-host` left it, each `domain-name` the owner added included. It gives each `register-entry` as true now, without `owning-account` where another holds the account. For each move or change of holder it states, as text, each detail that changes once it completes; those join a `register-entry` only in the run that finds it complete. The agent MUST record it on an `issue` of its working copy's repository before anything changes, only where `keep-register-private` allows that. A later run MUST read there the latest covering the `domain-name`. It MUST hold no secret (`no-secret-in-register`)."
+unit-000707,governed-by,unit-000001
+unit-000707,permission,unit-000049
+unit-000707,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000707,dependency,unit-000706
+unit-000707,dependency,unit-000047
+unit-000707,dependency,unit-000702
+unit-000707,dependency,unit-000420
+unit-000707,dependency,unit-000054
+unit-000707,dependency,unit-000375
+unit-000707,dependency,unit-000376
+unit-000707,dependency,unit-000353
+unit-000707,value-type,text
+unit-000707,cardinality,exactly-one
