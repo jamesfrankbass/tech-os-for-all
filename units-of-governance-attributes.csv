@@ -12796,18 +12796,17 @@ unit-000730,dependency,unit-000728
 unit-000730,dependency,unit-000411
 unit-000732,unit-of-governance-type,process-step
 unit-000732,value,"Say which domain name it is and what it is for. Approve the rest, or name each value you want changed."
-unit-000732,technical-statement,"The agent MUST show `domain-name-proposal` whole, in one message, and say what a reply approves: each change it names, writing each `register-entry`, as `register-checks` requires, each `service-call`, each test and its removal, and putting back what fails. The reply confirms or corrects the `domain-name` and its `purpose`. Where it alters a value, the agent MUST show each changing with it. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-approval` and each `register-entry`. A `name-record` only the `owner` can change MUST be shown as asked for once its destination is ready, by `domain-name-state`, as `guide-each-screen` requires."
+unit-000732,technical-statement,"The agent MUST show `domain-name-proposal` whole, in one message, and say what a reply approves: each change it names, writing each `register-entry`, as `register-checks` requires, each `service-call`, each test and its removal, and putting back what fails. The reply confirms or corrects the `domain-name` and its `purpose`. Where it alters a value, the agent MUST show each changing with it. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-approval` and each `register-entry`. Each `name-record` only the `owner` can change MUST be named as theirs; `point-domain-name` asks for it once its destination is ready."
 unit-000732,governed-by,unit-000001
 unit-000732,permission,unit-000049
 unit-000732,name-evidence,unit-000072: An imperative verb names the action.
 unit-000732,dependency,unit-000423
 unit-000732,dependency,unit-000493
 unit-000732,dependency,unit-000047
-unit-000732,dependency,unit-000460
 unit-000732,dependency,unit-000704
-unit-000732,dependency,unit-000729
 unit-000732,dependency,unit-000702
 unit-000732,dependency,unit-000350
+unit-000732,dependency,unit-000733
 unit-000732,needs,unit-000727
 unit-000732,produces,unit-000728
 unit-000732,produces,unit-000420
