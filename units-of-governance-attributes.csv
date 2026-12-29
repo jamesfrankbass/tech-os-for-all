@@ -18743,3 +18743,9 @@ unit-001148,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001148,runs,unit-001144
 unit-001148,part-of,unit-000318
 unit-001148,predecessor,unit-001147
+unit-001149,unit-of-governance-type,collection
+unit-001149,value,A collection of the records about setting up and keeping a tech estate.
+unit-001149,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-001149,governed-by,unit-000001
+unit-001149,permission,unit-000049
+unit-001149,name-evidence,unit-000075: Collections are labelled by their topic.
