@@ -13196,3 +13196,21 @@ unit-000829,dependency,unit-000837
 unit-000829,dependency,unit-000839
 unit-000829,dependency,unit-000840
 unit-000829,dependency,unit-000836
+unit-000841,unit-of-governance-type,parameter
+unit-000841,value,"A text naming each organisation not declared once and each provider with no declared record, set by the step that lists them."
+unit-000841,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `organisation-register`, the `estate-register` and the `person-register` were read whole from the `main-branch`, a register that branch lacks counting as empty, it MUST be ACTION when rule `declare-every-organisation` is broken or a `record` of the `organisation-register` not `retired` does not declare its organisation, naming each such `organisation` and each such `provider` value with its assets, and CONFIRMED otherwise. It MUST name each detail a complete record still lacks, how many assets name no provider, and which organisation the `tech-estate` belongs to. These three alone never make it ACTION."
+unit-000841,governed-by,unit-000001
+unit-000841,permission,unit-000049
+unit-000841,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000841,dependency,unit-000190
+unit-000841,dependency,unit-000829
+unit-000841,dependency,unit-000359
+unit-000841,dependency,unit-000414
+unit-000841,dependency,unit-000148
+unit-000841,dependency,unit-000832
+unit-000841,dependency,unit-000351
+unit-000841,dependency,unit-000315
+unit-000841,dependency,unit-000002
+unit-000841,dependency,unit-000045
+unit-000841,value-type,text
+unit-000841,cardinality,exactly-one
