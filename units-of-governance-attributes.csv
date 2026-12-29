@@ -15729,3 +15729,12 @@ unit-000916,dependency,unit-000047
 unit-000916,dependency,unit-000420
 unit-000916,dependency,unit-000017
 unit-000916,scope,wherever-adopted
+unit-000917,unit-of-governance-type,definition
+unit-000917,value,"A page placed where its readers open it, at an address that stays the same."
+unit-000917,technical-statement,"One page, as `design-system` uses that word, with every file it loads, that its `owner` or anyone else opens, public or after sign-in. A version of it is what its files hold at one moment; a change to any file makes another version. Its source is what a version is made from: its files, or the program that makes them. What the page reads from a dataset each time it is opened is not part of a version. A page shown only so that it can be judged is not one, nor is a file read inside a `repository`."
+unit-000917,governed-by,unit-000001
+unit-000917,permission,unit-000049
+unit-000917,name-evidence,unit-000069: Appropriateness: published is the everyday word for made available to readers.
+unit-000917,dependency,unit-000467
+unit-000917,dependency,unit-000047
+unit-000917,dependency,unit-000145
