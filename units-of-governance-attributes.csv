@@ -18369,3 +18369,13 @@ unit-001115,prerequisite,unit-000170
 unit-001115,prerequisite,unit-000422
 unit-001115,status,active
 unit-001115,performer,agent
+unit-001116,unit-of-governance-type,definition
+unit-001116,value,"A statement of whether the messages on a phone are copied, proved to open and kept up."
+unit-001116,technical-statement,"The output of `confirm-phone-copy`. The copy is kept up only when `phone-copy-state` and, where its step had cause to run, the latest `register-state` for this approval are CONFIRMED or FIXED. The agent MUST say so with the day and the counts, and otherwise what is missing and who is awaited. After a yes, a run again starts at `approve-phone-copy` where an act of the `owner` there is undone, asking only that, else at `record-register-entry` where that `register-state` is neither, else at `make-secret-page` where a secret is not held, else at `prove-phone-copy`, asking no new approval unless it must change."
+unit-001116,governed-by,unit-000001
+unit-001116,permission,unit-000049
+unit-001116,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001116,dependency,unit-001115
+unit-001116,contains,unit-001112
+unit-001116,contains,unit-000869
+unit-001116,contains,unit-000421
