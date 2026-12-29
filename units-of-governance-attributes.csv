@@ -3143,6 +3143,7 @@ unit-000276,technical-statement,"A stop is a point in a run where the agent asks
 unit-000276,governed-by,unit-000001
 unit-000276,permission,unit-000049
 unit-000276,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000276,replaced-by,unit-001162
 unit-000276,rationale,"Asking one question at a time, or asking late for what could be answered sooner, turns one sitting into many."
 unit-000276,rule-execution,unit-000792
 unit-000276,dependency,unit-000152
@@ -3157,6 +3158,7 @@ unit-000276,dependency,unit-000250
 unit-000276,dependency,unit-000275
 unit-000276,member-of,unit-000143
 unit-000276,scope,wherever-adopted
+unit-000276,status,retired
 unit-000223,unit-of-governance-type,definition
 unit-000223,value,"A review round that covers one or more requests in queue order, decided by the owner in one sitting."
 unit-000223,technical-statement,"One pull request from one branch, holding the final cards of each request in it, each request's commits together and in `request-queue` order. The branch's name MUST hold only letters, digits, dots, hyphens and slashes. It MUST hold at most 250 commits. Each commit message MUST hold exactly one line that reads ""Request #n."" or ""Sub-issue #m, request #n."", where n is the request's issue number and m the record's sub-issue number. The pull request MUST name each request by its number, without a closing keyword."
