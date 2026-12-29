@@ -18583,3 +18583,12 @@ unit-001135,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001135,runs,unit-001130
 unit-001135,part-of,unit-001133
 unit-001135,predecessor,unit-001134
+unit-001136,unit-of-governance-type,call-activity
+unit-001136,value,Run `save-contact-group`.
+unit-001136,technical-statement,Call activity in `describe-group-contacts`.
+unit-001136,governed-by,unit-000001
+unit-001136,permission,unit-000049
+unit-001136,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001136,runs,unit-001131
+unit-001136,part-of,unit-001133
+unit-001136,predecessor,unit-001135
