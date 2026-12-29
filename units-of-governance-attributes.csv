@@ -17555,8 +17555,8 @@ unit-001049,runs,unit-000422
 unit-001049,part-of,unit-001042
 unit-001049,predecessor,unit-001048
 unit-001050,unit-of-governance-type,definition
-unit-001050,value,"A lost account or a leaked secret of an estate asset, known or suspected."
-unit-001050,technical-statement,"An account is lost when the `owner` cannot get into the account that holds an `estate-asset`, or when someone the owner did not allow got in. A secret, as rule `no-secret-in-register` defines one, is leaked when it was, or may have been, where someone not allowed to hold it could read it, such as a message, a file, a repository's history, a log or a lost device. A suspicion counts until the `owner` says, not through an exposed account, that it was a false alarm. Deleting the text that showed a secret does not end the leak."
+unit-001050,value,"A lost account, a leaked secret or lost data of an estate asset, known or suspected."
+unit-001050,technical-statement,"An account that holds an `estate-asset` is lost when its `owner` cannot get in, or someone not allowed got in. A secret, as rule `no-secret-in-register` defines one, is leaked when it was, or may have been, where someone not allowed it could read it, such as a message, file, repository's history, log or lost device; deleting the text does not end the leak. Data is lost when an asset no longer holds it whole and its `owner` did not mean that. A suspicion counts until the `owner` says, not through an account so lost, that it was a false alarm."
 unit-001050,governed-by,unit-000001
 unit-001050,permission,unit-000049
 unit-001050,name-evidence,unit-000069: Transparency: names an event that harms an estate asset.
