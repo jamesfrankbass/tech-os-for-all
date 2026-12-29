@@ -15300,3 +15300,17 @@ unit-000911,dependency,unit-000512
 unit-000911,dependency,unit-000050
 unit-000911,value-type,text
 unit-000911,cardinality,exactly-one
+unit-000912,unit-of-governance-type,rule
+unit-000912,value,"Each service must be reached by its own published interface, unless a ready-made tool set would be the agent's only one and serves better."
+unit-000912,technical-statement,"An `ai-agent` or `scheduled-task` MUST make each `service-call` by the interface the service publishes for programs. A call MAY go through a tool set, a program joined to the agent that hands it ready-made operations of a service, only where it would be the only one the agent holds, and the agent shows the `owner` in `call-checklist` why it serves better."
+unit-000912,governed-by,unit-000001
+unit-000912,permission,unit-000049
+unit-000912,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000912,rationale,"A tool set often gives the agent more than the work needs, fills its working memory at every turn, and is one more program to trust (leak, cost)."
+unit-000912,rule-execution,unit-000386
+unit-000912,dependency,unit-000050
+unit-000912,dependency,unit-000437
+unit-000912,dependency,unit-000493
+unit-000912,dependency,unit-000047
+unit-000912,dependency,unit-000512
+unit-000912,scope,wherever-adopted
