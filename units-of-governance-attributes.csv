@@ -3778,7 +3778,7 @@ if [ ""$merged"" != true ]; then
         case ""$out"" in *""rate limit""*|*""HTTP 5""*|*""error connecting""*|*imeout*|*""timed out""*) later;; esac
         tell ""ACTION: allow your agent to read whether pull request #$pull needs a review ($(said)), then tell your agent; the repository host blocks the merge, the pull request stays open and nothing was merged.""; exit 1
       }
-      case ""$out"" in REVIEW_REQUIRED|CHANGES_REQUESTED) tell ""ACTION: ask a colleague who may review this repository to approve pull request #$pull on the repository host, then tell your agent; the settings of the repository require that review. The pull request stays open and nothing was merged.""; exit 1;; esac
+      case ""$out"" in REVIEW_REQUIRED|CHANGES_REQUESTED) tell ""ACTION: have someone with review rights on this repository approve pull request #$pull on the repository host, or, only where you set that review yourself, remove it from the settings of its main branch, then tell your agent. The pull request stays open and nothing was merged.""; exit 1;; esac
       order=$kept; end_batch ""the repository host refused the merge (blocked)"";;
     *) refusal=$out; order=$kept; end_batch ""the repository host refused the merge ($refusal)"";;
   esac
