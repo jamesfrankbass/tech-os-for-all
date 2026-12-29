@@ -17055,3 +17055,19 @@ unit-001017,dependency,unit-000357
 unit-001017,dependency,unit-000855
 unit-001017,value-type,text
 unit-001017,cardinality,exactly-one
+unit-001018,unit-of-governance-type,parameter
+unit-001018,value,"A text naming each estate asset as declared, different or not seen, set by the step that compares them."
+unit-001018,technical-statement,"A `report-step-result` line. For each unretired `estate-register` `record`: as declared; different, with key, value held and value seen; or not seen, and why. Then each `access-holder`, held or seen, that is no declared `ai-agent` or `person-register` person, or whose access does not fit their `person-role` and `duty`; each secret found ended, ending within 60 days or without visible end; and each provider still to answer. An empty `person-register` makes no access unfit. It MUST be ACTION for a difference, unfit access or ended secret; else WAITING where a provider must still answer; else CONFIRMED. It MUST NOT hold a secret."
+unit-001018,governed-by,unit-000001
+unit-001018,permission,unit-000049
+unit-001018,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001018,dependency,unit-000190
+unit-001018,dependency,unit-000002
+unit-001018,dependency,unit-000359
+unit-001018,dependency,unit-000354
+unit-001018,dependency,unit-000050
+unit-001018,dependency,unit-000414
+unit-001018,dependency,unit-000412
+unit-001018,dependency,unit-000413
+unit-001018,value-type,text
+unit-001018,cardinality,exactly-one
