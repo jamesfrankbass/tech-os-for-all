@@ -16738,3 +16738,12 @@ unit-000992,dependency,unit-000989
 unit-000992,dependency,unit-000991
 unit-000992,value-type,text
 unit-000992,cardinality,exactly-one
+unit-000993,unit-of-governance-type,parameter
+unit-000993,value,"A text naming each doubt, gap or hidden part met in reading a document, set by the step that copies its text."
+unit-000993,technical-statement,"One line for each place marked unclear or unreadable, saying where it is; one for each struck-out word copied, whether or not the text shows the line through it; one for each other thing the text cannot show; one for each thing the file holds but does not show, such as a hidden row; one where a page could not be read twice independently; and, where `reading-result` is not-read, the reason. With none of these it says so."
+unit-000993,governed-by,unit-000001
+unit-000993,permission,unit-000049
+unit-000993,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000993,dependency,unit-000991
+unit-000993,value-type,text
+unit-000993,cardinality,exactly-one
