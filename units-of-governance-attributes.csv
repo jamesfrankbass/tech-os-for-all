@@ -12628,3 +12628,15 @@ unit-000798,dependency,unit-000006
 unit-000798,member-of,unit-000111
 unit-000798,scope,wherever-adopted
 unit-000798,session-hook,pre-action
+unit-000799,unit-of-governance-type,definition
+unit-000799,value,"A page that shows one session's progress and decisions to its person, and takes that person's answers."
+unit-000799,technical-statement,"Made by a program from what the agent hands it. It shows `session-goal`; each task in `session-state`; each `record` the `session` applied, changed or left out, and how; and each decision put to the person: the question, its context, the agent's recommendation and the answer. An answer given on it counts as that person's own words only where they are signed in as themselves, and for that decision only. It MUST NOT be open to anyone but that person and those they name. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000799,governed-by,unit-000001
+unit-000799,permission,unit-000049
+unit-000799,name-evidence,unit-000069: Transparency: names the page by what it shows.
+unit-000799,member-of,unit-000572
+unit-000799,dependency,unit-000576
+unit-000799,dependency,unit-000578
+unit-000799,dependency,unit-000002
+unit-000799,dependency,unit-000302
+unit-000799,dependency,unit-000376
