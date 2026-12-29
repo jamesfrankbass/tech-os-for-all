@@ -5913,6 +5913,7 @@ unit-000380,technical-statement,"Placeholder until it has run in an adopting rep
 unit-000380,governed-by,unit-000001
 unit-000380,permission,unit-000049
 unit-000380,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000380,member-of,unit-001149
 unit-000380,dependency,unit-000315
 unit-000380,dependency,unit-000316
 unit-000380,dependency,unit-000414
