@@ -16560,3 +16560,16 @@ unit-000976,dependency,unit-000969
 unit-000976,dependency,unit-000967
 unit-000976,rule-execution,unit-000974
 unit-000976,scope,wherever-adopted
+unit-000977,unit-of-governance-type,rule
+unit-000977,value,Each value an entry corrects or hides must be kept.
+unit-000977,technical-statement,"A correction MUST keep the value it replaces and when it was replaced. Hiding a `record` MUST leave it whole, and the person MUST be able to bring it back. No `entry` erases anything for good: that is done outside it, only with the `owner`'s yes, asked as rule `ask-before-irreversible-action` requires."
+unit-000977,governed-by,unit-000001
+unit-000977,permission,unit-000049
+unit-000977,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000977,rationale,A mistaken correction or deletion that leaves no trace cannot be found or put right (loss).
+unit-000977,dependency,unit-000588
+unit-000977,dependency,unit-000969
+unit-000977,dependency,unit-000002
+unit-000977,dependency,unit-000047
+unit-000977,rule-execution,unit-000974
+unit-000977,scope,wherever-adopted
