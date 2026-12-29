@@ -6898,7 +6898,7 @@ unit-000425,value-type,text
 unit-000425,cardinality,exactly-one
 unit-000426,unit-of-governance-type,parameter
 unit-000426,value,"A text naming each person with access and who takes over each estate asset, set by the step that drafts it."
-unit-000426,technical-statement,"Written in everyday words, without record or key names. It opens with three questions the owner may answer freely, each with the agent's suggested answer: who has access, what each person does, and who takes over when an `owner` cannot act. Then, provider by provider, each `estate-asset` whose `record` breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks for a second proof, each as held, suggested or not known. It MUST mark each new person, and say where the agent could not read who has access."
+unit-000426,technical-statement,"In everyday words, without key names. It opens with three questions, each with a suggested answer: who has access, what each person does, and who takes over when an `owner` cannot act. Then, by provider, each `estate-asset` whose `record` breaks `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks second proof, as held, suggested or not known. It MUST end with each `owner-action` the last `access-change-state` named, and each access to give or withdraw: person, asset, level and where an invitation goes. A last list alone names records: each `variable` suggested, with its source."
 unit-000426,governed-by,unit-000001
 unit-000426,permission,unit-000049
 unit-000426,name-evidence,unit-000069: Transparency: names the value by what it holds.
