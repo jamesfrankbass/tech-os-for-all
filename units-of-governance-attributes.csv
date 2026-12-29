@@ -12848,3 +12848,28 @@ unit-000811,scope,wherever-adopted
 unit-000811,dependency,unit-000047
 unit-000811,dependency,unit-000056
 unit-000811,dependency,unit-000573
+unit-000812,unit-of-governance-type,rule
+unit-000812,value,"Each AI agent that works with no person present must obey every rule, except those its statement names, on a session and its responses."
+unit-000812,technical-statement,"Binds an `ai-agent` that a `scheduled-task` or another agent starts where no person is present. Not binding on it are the steps of `conduct-session` and rules `run-as-session-type`, `start-work-with-goal`, `hold-session-goal`, `keep-session-state`, `keep-session-folder`, `agree-session-title`, `order-response-parts`, `show-session-position` and `report-context-size`. An action that `ask-before-irreversible-action` covers MUST be left undone, and its result MUST name it with the yes it needs, unless the `owner` gave a yes to that kind of action beforehand, as that rule states."
+unit-000812,governed-by,unit-000001
+unit-000812,permission,unit-000049
+unit-000812,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000812,rule-execution,unit-000313
+unit-000812,rationale,"With nobody watching, an agent that thinks no rule binds it can do harm unseen (loss)."
+unit-000812,session-hook,opening
+unit-000812,session-hook,pre-action
+unit-000812,member-of,unit-000572
+unit-000812,scope,wherever-adopted
+unit-000812,dependency,unit-000050
+unit-000812,dependency,unit-000437
+unit-000812,dependency,unit-000306
+unit-000812,dependency,unit-000585
+unit-000812,dependency,unit-000590
+unit-000812,dependency,unit-000591
+unit-000812,dependency,unit-000804
+unit-000812,dependency,unit-000802
+unit-000812,dependency,unit-000800
+unit-000812,dependency,unit-000589
+unit-000812,dependency,unit-000592
+unit-000812,dependency,unit-000588
+unit-000812,dependency,unit-000047
