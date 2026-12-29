@@ -15821,3 +15821,18 @@ unit-000923,dependency,unit-000317
 unit-000923,dependency,unit-000922
 unit-000923,dependency,unit-000918
 unit-000923,scope,wherever-adopted
+unit-000924,unit-of-governance-type,rule
+unit-000924,value,Each published page must be restorable to its last published version.
+unit-000924,technical-statement,"It binds as `approve-page-first` does. The source of each published version of a `published-page` MUST be on the `main-branch` of a `repository` its `owner` controls before it is served, and nobody the page is closed to may read it there. From that alone, the last published version, and the one before it, MUST be able to be served again. Putting back a version once approved needs no new approval unless its approver withdrew it; the agent MUST tell the owner that it did so. Data read from a dataset is restored with that dataset."
+unit-000924,governed-by,unit-000001
+unit-000924,permission,unit-000049
+unit-000924,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000924,rationale,"A broken page with no way back stays in front of its readers, or stays closed, until someone makes it again (outage)."
+unit-000924,rule-execution,unit-000392
+unit-000924,dependency,unit-000917
+unit-000924,dependency,unit-000148
+unit-000924,dependency,unit-000145
+unit-000924,dependency,unit-000047
+unit-000924,dependency,unit-000317
+unit-000924,dependency,unit-000923
+unit-000924,scope,wherever-adopted
