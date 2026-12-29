@@ -15914,3 +15914,21 @@ unit-000929,produces,unit-000925
 unit-000929,status,active
 unit-000929,performer,person
 unit-000929,manual-reason,"Only the owner can open an account, pay for it or make a secret in their own name. This safeguard stops an agent giving itself access."
+unit-000930,unit-of-governance-type,process-step
+unit-000930,value,"Set up the page host as approved. Publish a test page, change it, put it back, then take it down."
+unit-000930,technical-statement,"It has no cause to run where `page-host-state` is CONFIRMED or FIXED since the latest approval; where WAITING, it continues. It MUST set up only what `page-host-approval` leaves to it. It MUST take the first version of the test page, then its second, through each `page-stage`, put the first back, then always take the page down. It MUST put the source of each `published-page` kept, free of any secret, on the `main-branch` by `pull-request`, take down each the approval rejects, first keeping a copy only the `owner` can read, and change no other. Its result MUST be as `page-host-state` states."
+unit-000930,governed-by,unit-000001
+unit-000930,permission,unit-000049
+unit-000930,name-evidence,unit-000072: An imperative verb names the action.
+unit-000930,dependency,unit-000919
+unit-000930,dependency,unit-000917
+unit-000930,dependency,unit-000148
+unit-000930,dependency,unit-000056
+unit-000930,needs,unit-000147
+unit-000930,needs,unit-000922
+unit-000930,needs,unit-000925
+unit-000930,produces,unit-000926
+unit-000930,prerequisite,unit-000170
+unit-000930,prerequisite,unit-000422
+unit-000930,status,active
+unit-000930,performer,agent
