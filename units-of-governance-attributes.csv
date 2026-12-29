@@ -12228,7 +12228,7 @@ unit-000696,dependency,unit-000965
 unit-000696,scope,wherever-adopted
 unit-000689,unit-of-governance-type,parameter
 unit-000689,value,"A text naming the dataset view proposed and every value it needs, set by the step that drafts it."
-unit-000689,technical-statement,"States, for one new or changed `dataset-view`: its `read-dataset`; its name, unique within that; which records it shows, opening on those `active-test` selects; each key shown, with its meaning; order and grouping; each value worked out; its kind of reader, each person or `ai-agent` allowed and how others are refused; its address, its page and each address it closes; a sample; each thing to build; each `register-entry` the run would record; which keys hold personal data; what only the `owner` can do first; each known weakness. Each value MUST carry why it is suggested, or that the `owner` gave it."
+unit-000689,technical-statement,"For one `dataset-view` or `combined-view` to add, change or close: each `read-dataset` it draws on; its name, unique among their views; which records it shows, opening on those `active-test` selects; each key shown, with its meaning, personal data marked; order and grouping; each value worked out; its kind of reader, each person or `ai-agent` allowed and how others are refused; its address, page and each address it closes; a sample; each thing to build; each `register-entry`; what only the `owner` can do first; each known weakness. Each value MUST carry why it is suggested, or that the `owner` gave it."
 unit-000689,governed-by,unit-000001
 unit-000689,permission,unit-000049
 unit-000689,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -12238,6 +12238,7 @@ unit-000689,dependency,unit-000561
 unit-000689,dependency,unit-000050
 unit-000689,dependency,unit-000420
 unit-000689,dependency,unit-000047
+unit-000689,dependency,unit-000965
 unit-000689,value-type,text
 unit-000689,cardinality,exactly-one
 unit-000690,unit-of-governance-type,parameter
