@@ -12433,8 +12433,8 @@ unit-000724,dependency,unit-000702
 unit-000724,dependency,unit-000437
 unit-000724,dependency,unit-000357
 unit-000716,unit-of-governance-type,rule
-unit-000716,value,"Each domain name must be registered in an account its owner controls, with renewal on."
-unit-000716,technical-statement,"The `domain-name-host` of each `domain-name` registered for an `owner`, in whoever's account, MUST be an account that meets rule `control-every-asset`. The setting by which its provider renews the registration before it ends MUST be on, and its means of payment valid. A `domain-name` in an account that is not the owner's, or with a provider that cannot renew by itself, MUST be moved, or its account made the owner's, by a run of `confirm-domain-name-host`."
+unit-000716,value,"Each domain name must be registered in an account its owner controls, and renewed before it ends."
+unit-000716,technical-statement,"The `domain-name-host` of each `domain-name` registered for an `owner`, in whoever's account, MUST be an account that meets rule `control-every-asset`. Where its provider renews names itself, that setting MUST be on and its means of payment valid. Where no provider renews that kind itself, the `expiry-alert` MUST stand in for that setting, and the `owner` MUST renew by hand. A `domain-name` in an account that is not the owner's, or with a provider that cannot renew it where another can, MUST be moved, or its account made the owner's, by a run of `confirm-domain-name-host`."
 unit-000716,governed-by,unit-000001
 unit-000716,permission,unit-000049
 unit-000716,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -12446,6 +12446,7 @@ unit-000716,dependency,unit-000047
 unit-000716,dependency,unit-000319
 unit-000716,dependency,unit-000351
 unit-000716,dependency,unit-000317
+unit-000716,dependency,unit-000724
 unit-000716,scope,wherever-adopted
 unit-000706,unit-of-governance-type,parameter
 unit-000706,value,"A text naming each domain name found, where it is registered and what is proposed for it, set by the step that drafts it."
