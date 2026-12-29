@@ -12988,7 +12988,7 @@ unit-000747,value-type,text
 unit-000747,cardinality,exactly-one
 unit-000748,unit-of-governance-type,process-step
 unit-000748,value,"Read the registers for each place that holds files. Propose keeping it, bringing files together or a new store. Make nothing."
-unit-000748,technical-statement,"The agent MUST read what the `owner` has said, each `register` on the main branch of its working copy's repository, and the published terms of each service it compares. It MUST name each `estate-asset` that may hold files. Where a `file-store` is declared, it MUST propose keeping it, or say why another is better. It MUST NOT open, move, change or buy anything, or ask the owner anything, and MUST make a `service-call` only as `declare-every-call` allows. It MUST propose a `register-entry` for each undeclared or changed asset, person, `scheduled-task` and `service-call`. `file-store-proposal` holds what its record states."
+unit-000748,technical-statement,"The agent MUST read what the `owner` has said, each `register` on the main branch of its working copy's repository, and the published terms of each service it compares. It MUST name each `estate-asset` that may hold files. Where a `file-store` is declared, it MUST propose keeping it, or say why another is better. It MUST NOT open, move, change or buy anything, or ask the owner anything, and MUST make a `service-call` only as `declare-every-call` allows. It MUST propose a `register-entry` for each undeclared or changed asset, person, secret, `scheduled-task` and `service-call`. `file-store-proposal` holds what its record states."
 unit-000748,governed-by,unit-000001
 unit-000748,permission,unit-000049
 unit-000748,name-evidence,unit-000072: An imperative verb names the action.
