@@ -14828,3 +14828,11 @@ unit-000900,contains,unit-000869
 unit-000900,contains,unit-000895
 unit-000900,contains,unit-000893
 unit-000900,contains,unit-000898
+unit-000901,unit-of-governance-type,call-activity
+unit-000901,value,Run `connect-agent-account`.
+unit-000901,technical-statement,Call activity in `confirm-ai-agent`.
+unit-000901,governed-by,unit-000001
+unit-000901,permission,unit-000049
+unit-000901,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000901,runs,unit-000170
+unit-000901,part-of,unit-000381
