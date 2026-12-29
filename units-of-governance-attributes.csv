@@ -740,7 +740,7 @@ unit-000080,governed-by,unit-000001
 unit-000080,permission,unit-000049
 unit-000080,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000080,rationale,Allocating IDs only at merge renumbers later drafts and invalidates their assessments and approvals.
-unit-000080,rule-execution,unit-000116
+unit-000080,rule-execution,unit-000792
 unit-000080,dependency,unit-000003
 unit-000080,dependency,unit-000055
 unit-000080,dependency,unit-000327
@@ -1130,8 +1130,9 @@ unit-000116,technical-statement,Placeholder. Applies rule `reserve-record-ids` w
 unit-000116,governed-by,unit-000001
 unit-000116,permission,unit-000049
 unit-000116,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000116,replaced-by,unit-000792
 unit-000116,member-of,unit-000115
-unit-000116,status,placeholder
+unit-000116,status,retired
 unit-000117,unit-of-governance-type,governance-process
 unit-000117,value,Apply the one change per commit rule within its scope.
 unit-000117,technical-statement,Placeholder. Applies rule `one-change-per-commit` within its scope; its steps are added in a later payload.
