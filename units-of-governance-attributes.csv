@@ -870,7 +870,7 @@ unit-000090,governed-by,unit-000001
 unit-000090,permission,unit-000049
 unit-000090,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000090,rationale,A first merge cannot follow review-round rules that do not yet exist in the repository. A verified adoption copies a catalogue whose every change was assessed before it merged.
-unit-000090,rule-execution,unit-000126
+unit-000090,rule-execution,unit-000197
 unit-000090,dependency,unit-000058
 unit-000090,dependency,unit-000060
 unit-000090,dependency,unit-000192
@@ -1220,8 +1220,9 @@ unit-000126,technical-statement,Placeholder. Applies rule `founding-merge-checks
 unit-000126,governed-by,unit-000001
 unit-000126,permission,unit-000049
 unit-000126,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000126,replaced-by,unit-000197
 unit-000126,member-of,unit-000115
-unit-000126,status,placeholder
+unit-000126,status,retired
 unit-000127,unit-of-governance-type,governance-process
 unit-000127,value,Apply the founding merge exemptions rule within its scope.
 unit-000127,technical-statement,Placeholder. Applies rule `founding-merge-exemptions` within its scope; its steps are added in a later payload.
