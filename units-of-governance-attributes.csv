@@ -12555,3 +12555,13 @@ unit-000795,dependency,unit-000041
 unit-000795,dependency,unit-000013
 unit-000795,dependency,unit-000275
 unit-000795,member-of,unit-000143
+unit-000796,unit-of-governance-type,definition
+unit-000796,value,A process step whose turn has come in a run.
+unit-000796,technical-statement,"A step that has cause to run, where each call activity before the one that runs it has run or been left unrun. A step has cause to run unless its `technical-statement`, or that of a process that runs it, says when it does not run."
+unit-000796,governed-by,unit-000001
+unit-000796,permission,unit-000049
+unit-000796,name-evidence,unit-000069: Appropriateness: due is the everyday word for what is to be done now.
+unit-000796,dependency,unit-000011
+unit-000796,dependency,unit-000013
+unit-000796,dependency,unit-000020
+unit-000796,member-of,unit-000143
