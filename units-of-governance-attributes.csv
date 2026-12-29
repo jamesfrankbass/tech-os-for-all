@@ -17764,9 +17764,9 @@ unit-001066,technical-statement,Call activity in `recover-estate-asset`.
 unit-001066,governed-by,unit-000001
 unit-001066,permission,unit-000049
 unit-001066,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001066,predecessor,unit-001090
 unit-001066,runs,unit-001058
 unit-001066,part-of,unit-001060
-unit-001066,predecessor,unit-001065
 unit-001067,unit-of-governance-type,call-activity
 unit-001067,value,Run `record-register-entry`.
 unit-001067,technical-statement,Call activity in `recover-estate-asset`.
