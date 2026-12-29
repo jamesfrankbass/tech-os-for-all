@@ -12742,3 +12742,13 @@ unit-000816,dependency,unit-000304
 unit-000816,dependency,unit-001163
 unit-000816,dependency,unit-000205
 unit-000816,dependency,unit-000045
+unit-000806,unit-of-governance-type,definition
+unit-000806,value,"A text an AI agent writes for itself, which its program gives it again in later sessions."
+unit-000806,technical-statement,"One text on one thing, kept by the program of the `ai-agent`. `session-state` is not one: it serves one run. The `agent-instruction-file` is not one either."
+unit-000806,governed-by,unit-000001
+unit-000806,permission,unit-000049
+unit-000806,name-evidence,unit-000069: Appropriateness: memory is the everyday word for what an agent keeps between sessions.
+unit-000806,member-of,unit-000572
+unit-000806,dependency,unit-000050
+unit-000806,dependency,unit-000578
+unit-000806,dependency,unit-000573
