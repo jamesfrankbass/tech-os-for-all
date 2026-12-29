@@ -18234,3 +18234,17 @@ unit-001106,dependency,unit-001105
 unit-001106,dependency,unit-000317
 unit-001106,scope,wherever-adopted
 unit-001106,session-hook,pre-action
+unit-001107,unit-of-governance-type,rule
+unit-001107,value,"Each agent at the site of a bank, tax office or government must only read and download."
+unit-001107,technical-statement,"On the site of a bank, tax office or government, at whatever level and by whatever browser, an `ai-agent` MUST press only what it recognises as opening, showing or downloading. What saves, files, sends, approves or pays, and whatever it does not recognise, MUST be left to the person, who does it themselves in a `screen-takeover` or on their own device. A yes given to the agent MUST NOT stand in for that."
+unit-001107,governed-by,unit-000001
+unit-001107,permission,unit-000049
+unit-001107,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001107,rationale,"A wrong payment or a filed return can seldom be taken back, and the person answers for it by law (loss). A page can hold text written to mislead an agent."
+unit-001107,rule-execution,unit-000313
+unit-001107,dependency,unit-001102
+unit-001107,dependency,unit-000050
+unit-001107,dependency,unit-001093
+unit-001107,dependency,unit-000317
+unit-001107,scope,wherever-adopted
+unit-001107,session-hook,pre-action
