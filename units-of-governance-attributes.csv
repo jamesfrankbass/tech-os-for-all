@@ -15787,3 +15787,18 @@ unit-000921,dependency,unit-000420
 unit-000921,dependency,unit-000047
 unit-000921,value-type,text
 unit-000921,cardinality,exactly-one
+unit-000922,unit-of-governance-type,parameter
+unit-000922,value,"A text naming a page host's proposal as its owner approved it, set by the owner."
+unit-000922,technical-statement,"The `page-host-proposal` as the owner's last reply to it left it. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is opened, only where rule `keep-register-private` allows that repository; elsewhere the step is ACTION, asking for a private one. A later run MUST read there the latest for that `page-host`. Who approves pages, the size limit and where each `page-stage` is seen stand until a later approval changes them. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000922,governed-by,unit-000001
+unit-000922,permission,unit-000049
+unit-000922,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000922,dependency,unit-000921
+unit-000922,dependency,unit-000047
+unit-000922,dependency,unit-000054
+unit-000922,dependency,unit-000375
+unit-000922,dependency,unit-000920
+unit-000922,dependency,unit-000919
+unit-000922,dependency,unit-000376
+unit-000922,value-type,text
+unit-000922,cardinality,exactly-one
