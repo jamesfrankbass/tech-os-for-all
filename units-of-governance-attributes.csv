@@ -17686,7 +17686,7 @@ unit-001059,dependency,unit-001057
 unit-001059,dependency,unit-001055
 unit-001059,dependency,unit-000170
 unit-001060,unit-of-governance-type,governance-process
-unit-001060,value,Recover from a lost account or a leaked secret.
+unit-001060,value,"Recover from a lost account, a leaked secret or lost data."
 unit-001060,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `asset-incident`, before the agent's other work. It runs where and with the agent connection `confirm-estate-register` states; a missing one MUST stop only `record-register-entry`. It applies each rule whose `rule-execution` names it; its steps meet `justify-by-tech-risk`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. `record-register-entry` MUST NOT run before `asset-recovery-state` is CONFIRMED or FIXED. The yes of `approve-asset-recovery` also agrees to its first run. It MUST ask nothing in advance, and hold at most two stops beside that connection: that approval, then one list of a person's acts."
 unit-001060,governed-by,unit-000001
 unit-001060,permission,unit-000049
