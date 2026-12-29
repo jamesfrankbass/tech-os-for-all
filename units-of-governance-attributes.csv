@@ -6390,7 +6390,7 @@ unit-000415,allowed-value,off
 unit-000415,allowed-value,none
 unit-000416,unit-of-governance-type,definition
 unit-000416,value,The attribute on an estate asset's record naming the person who takes over the asset when its owner cannot act.
-unit-000416,technical-statement,Key `successor`. Value: the `variable` of the one `record` in the `person-register` whose person takes over the `estate-asset` when its `owner` cannot act.
+unit-000416,technical-statement,"Key `successor`. Value: the `variable` of the one `record` in the `person-register` whose person takes over the `estate-asset` when its `owner` cannot act. An owner cannot act when, for three days, they have answered no message sent every way left to reach them; a reply through an account they no longer control does not count."
 unit-000416,governed-by,unit-000001
 unit-000416,permission,unit-000049
 unit-000416,name-evidence,unit-000069: Appropriateness: successor is the everyday word for the person who takes over from another.
