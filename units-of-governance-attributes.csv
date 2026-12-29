@@ -15836,3 +15836,16 @@ unit-000924,dependency,unit-000047
 unit-000924,dependency,unit-000317
 unit-000924,dependency,unit-000923
 unit-000924,scope,wherever-adopted
+unit-000925,unit-of-governance-type,parameter
+unit-000925,value,"A text naming where an opened page host is reached and where its secret is kept, set by the owner."
+unit-000925,technical-statement,"The address of the `page-host`, and the name each secret has in the secret store, as the `secret-register` declares one, or none where the `agent-connection` already reaches it; and each other value `page-host-approval` shows as awaited. It MUST NOT hold a secret itself. The agent MUST record it beside `page-host-approval`, and a later run MUST read there the latest for that host. Where `page-host-approval` leaves nothing that only the `owner` can do, it is what that approval already names."
+unit-000925,governed-by,unit-000001
+unit-000925,permission,unit-000049
+unit-000925,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000925,dependency,unit-000920
+unit-000925,dependency,unit-000382
+unit-000925,dependency,unit-000147
+unit-000925,dependency,unit-000922
+unit-000925,dependency,unit-000047
+unit-000925,value-type,text
+unit-000925,cardinality,exactly-one
