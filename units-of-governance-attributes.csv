@@ -2307,7 +2307,7 @@ unit-000197,member-of,unit-000142
 unit-000197,status,active
 unit-000198,unit-of-governance-type,process-step
 unit-000198,value,"Confirm or correct the suggested values for the new repository in one reply. Say in the same reply whether you approve adopting the catalogue unchanged, so that its rules bind your repository."
-unit-000198,technical-statement,"The agent MUST show its suggested value for `record-prefix`, `repository-visibility`, `catalogue-repository` and `catalogue-commit`. It MUST say how many rules the catalogue holds and that those whose scope is wherever-adopted will bind the repository. The owner's answer sets `adoption-approval`."
+unit-000198,technical-statement,"The agent MUST show its suggested value for `record-prefix`, `repository-visibility`, `catalogue-repository` and `catalogue-commit`. It MUST say how many rules the catalogue holds and that those whose scope is wherever-adopted will bind the repository. Where `repository-visibility` is private, it MUST say whether the host's plan for that account protects a private repository's main branch, and the price of a plan that does. The owner's answer sets `adoption-approval`."
 unit-000198,governed-by,unit-000001
 unit-000198,permission,unit-000049
 unit-000198,name-evidence,unit-000072: An imperative verb names the action.
