@@ -18076,3 +18076,22 @@ unit-001091,dependency,unit-000045
 unit-001091,dependency,unit-000350
 unit-001091,dependency,unit-000420
 unit-001091,dependency,unit-000145
+unit-001092,unit-of-governance-type,rule
+unit-001092,value,Each merged change that does harm must be undone by a new change that names each later change resting on it.
+unit-001092,technical-statement,"A merged change does harm when it breaks a `rule`, stops a process or `scheduled-task` that worked, or its `owner` says it was wrong. Whoever sees it MUST capture it as a `request`, and the agent MUST propose that it goes first. The `pull-request` that undoes it MUST put back or correct what it altered, name each later change resting on it, and say what shows the harm has ended. It MUST NOT rewrite the main branch's history. Each `record` it added MUST become `retired`, unless corrected there. A secret it showed is an `asset-incident`, which undoing does not end."
+unit-001092,governed-by,unit-000001
+unit-001092,permission,unit-000049
+unit-001092,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001092,rationale,"A bad change left in place keeps the work that depends on it broken (outage). Undone by rewriting history, it takes good changes with it, and nobody can see what happened (loss)."
+unit-001092,rule-execution,unit-000215
+unit-001092,dependency,unit-000010
+unit-001092,dependency,unit-000437
+unit-001092,dependency,unit-000047
+unit-001092,dependency,unit-000210
+unit-001092,dependency,unit-000056
+unit-001092,dependency,unit-000148
+unit-001092,dependency,unit-000002
+unit-001092,dependency,unit-000045
+unit-001092,dependency,unit-001050
+unit-001092,dependency,unit-000317
+unit-001092,scope,wherever-adopted
