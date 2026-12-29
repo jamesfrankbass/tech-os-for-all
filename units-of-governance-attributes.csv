@@ -14225,3 +14225,180 @@ unit-000871,produces,unit-000870
 unit-000871,status,active
 unit-000871,performer,person
 unit-000871,manual-reason,Only the owner can sign in where a secret is issued. This safeguard stops any agent from ever seeing one.
+unit-000872,unit-of-governance-type,process-step
+unit-000872,value,Send each sealed secret to its server and check that the server holds it.
+unit-000872,technical-statement,"Covers the repository whose working copy it runs in. It MUST refuse a `sealed-secret` that is not in its form, without repeating it, before any write. It MUST write each sealed text only to the branch secret-store, which never reaches the `main-branch`; a run that repeats one already sent MUST write nothing. It then reads each server's answers. Its result MUST be as `secret-store-state` states. Once a new secret is held, the agent MUST guide the owner in cancelling the one it replaces. It MUST also run where there is no `sealed-secret`."
+unit-000872,governed-by,unit-000001
+unit-000872,permission,unit-000049
+unit-000872,name-evidence,unit-000072: An imperative verb names the action.
+unit-000872,dependency,unit-000148
+unit-000872,needs,unit-000147
+unit-000872,needs,unit-000870
+unit-000872,produces,unit-000869
+unit-000872,status,active
+unit-000872,prerequisite,unit-000170
+unit-000872,script,"set -uf
+sealed=${INPUT_SEALED_SECRET:-}
+invalid() { echo ""INVALID: $1""; exit 2; }
+if [ -n ""$sealed"" ]; then
+  faulty=$(printf '%s' ""$sealed"" | tr -s ' \t\r\n' '\n' | grep -v '^$' | grep -Evc '^[a-z0-9]+(-[a-z0-9]+)*:[a-z0-9]+(-[a-z0-9]+)*:[A-Za-z0-9+/]{680,684}={0,2}(\.[A-Za-z0-9+/]{680,684}={0,2}){0,9}$')
+  [ ""$faulty"" = 0 ] || invalid ""sealed-secret is not the whole text the page gave. Copy it again with the page's copy button; paste nothing else, and never the secret itself.""
+fi
+program='import csv, io, os, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+import datetime
+secrets, tools = load(""secret-register""), load(""tool-register"")
+assets, tasks = dict(load(""estate-register"")), dict(load(""task-register""))
+live, faults, unheld, erasing, sealed = {}, [], [], [], []
+state, today = {}, datetime.date.today().isoformat()
+store = sys.argv[1] + ""/store""
+served = {name for name, mine in assets.items() if mine.get(""asset-kind"") == [""service""]}
+for server in sorted(os.listdir(store)):
+    path = ""%s/%s/received.txt"" % (store, server)
+    if os.path.exists(path):
+        for line in io.open(path, encoding=""utf-8""):
+            if len(line.split()) == 4: state[(server, line.split()[0])] = line.split()[1]
+    if os.path.isdir(""%s/%s/sealed"" % (store, server)):
+        for item in sorted(os.listdir(""%s/%s/sealed"" % (store, server))):
+            if not item.endswith("".txt""): continue
+            if server in served: sealed.append(item[:-4])
+            else: faults.append(""the file %s/sealed/%s on the branch secret-store waits for a server that is not declared in use; delete that file, and seal the secret again for a declared server"" % (server, item))
+for name, mine in secrets:
+    lacks = [key for key in (""secret-asset"", ""secret-holder"", ""cancel-route"") if len(mine.get(key, [])) != 1]
+    if lacks: faults.append(""%s lacks %s"" % (name, "", "".join(lacks))); continue
+    asset, server = mine[""secret-asset""][0], mine[""secret-holder""][0]
+    live[name] = server
+    if asset not in assets: faults.append(""%s opens %s, which the estate register does not hold"" % (name, asset))
+    if assets.get(server, {}).get(""asset-kind"") != [""service""]: faults.append(""%s is kept on %s, which is not a declared server"" % (name, server))
+    elif state.get((server, name)) != ""held"": unheld.append(name)
+    if mine.get(""renewal-date"", [""none""])[0] not in (""none"", """") and mine[""renewal-date""][0] < today: faults.append(""%s is past its renewal date: run confirm-secret-store, which replaces it under the same name and records its next renewal date"" % name)
+needed = {name for call, mine in tools for name in mine.get(""call-secret"", []) if [task for task in mine.get(""permitted-caller"", []) if task in tasks]}
+for name, mine in secrets:
+    asset = assets.get(mine.get(""secret-asset"", [""""])[0], {})
+    own = asset.get(""asset-kind"") == [""ai-agent""] and (asset.get(""location"", [""""])[0] + "" "").replace("":"", "" "").replace("","", "" "").replace(""/"", "" "").startswith(live.get(name, ""?"") + "" "")
+    if name in live and name not in needed and not own: faults.append(""nothing on %s may use %s: no call a scheduled task may make names it, and no agent there signs in with it; retire it, or declare its use"" % (live[name], name))
+for (server, name), what in sorted(state.items()):
+    if what == ""held"" and server in served and live.get(name) != server: erasing.append(""%s on %s"" % (name, server))
+for call, mine in tools:
+    for name in mine.get(""call-secret"", []):
+        if name == ""none"": continue
+        if name not in live: faults.append(""the call %s needs the secret %s, which is not declared"" % (call, name)); continue
+        callers = [task for task in mine.get(""permitted-caller"", []) if task in tasks]
+        away = [task for task in callers if tasks[task].get(""task-server"") != [live[name]]]
+        if not callers: faults.append(""the call %s needs a secret, and no scheduled task may make it; where it deletes, delete at the provider yourself and ask your agent to retire the call"" % call)
+        if away: faults.append(""the call %s is made by %s, not on the server that holds its secret"" % (call, "", "".join(away)))
+def say(items): return ""; "".join(items).replace(""|"", "" "") or ""none""
+print(""%d|%s|%s|%s|%s|%s"" % (len(live), say(faults), say(unheld), say(erasing), say(sealed), "", "".join(sorted(live))))'
+registers=""secret-register estate-register tool-register task-register""
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+plain() { printf '%s' ""$1"" | tr - ' '; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+held=""""
+for reg in $registers; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done
+  held=""$held $reg""
+done
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
+# The branch on which each server publishes its key and says what it holds. Before the first server writes it, it is absent.
+read_branch() {
+  rm -rf ""$work/store""; mkdir -p ""$work/store""; stored=""""
+  ask ""$repo/git/ref/heads/secret-store"" --jq .object.sha; code=$?
+  [ $code -eq 4 ] && return 0
+  need $code ""allow your agent to read the branches of $name""
+  ask ""$repo/git/trees/$out?recursive=1"" --jq '.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)""'
+  need $? ""allow your agent to read the files of $name""
+  stored=$out
+  printf '%s\n' ""$stored"" | grep -E '^[a-z0-9-]+/(public-key\.pem|received\.txt|sealed/[a-z0-9-]+\.txt) [0-9a-f]+$' > ""$work/list""
+  while read -r path sha; do
+    mkdir -p ""$work/store/${path%/*}""
+    ask ""$repo/git/blobs/$sha"" --jq .content < /dev/null
+    need $? ""allow your agent to read the files of $name""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/store/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done < ""$work/list""
+}
+read_branch
+declares='import csv, io, os, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+print(any(name == sys.argv[3] and mine.get(""secret-holder"") == [sys.argv[2]] for name, mine in load(""secret-register"")))'
+waiting=""""
+# First each sealed text is checked against the register; only then is any of them written.
+for turn in check write; do
+  for item in $sealed; do
+    server=${item%%:*}; rest=${item#*:}; secret=${rest%%:*}; body=${rest#*:}
+    mark=$(printf '%s' ""$body"" | python3 -I -c 'import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:12])')
+    [ -n ""$mark"" ] || stop ""install Python 3 on the machine your agent runs on; this step needs it.""
+    row=$(grep -s ""^$secret "" ""$work/store/$server/received.txt"")
+    if [ $turn = check ]; then
+      found=$(python3 -I -c ""$declares"" ""$work"" ""$server"" ""$secret"" 2>&1)
+      [ ""$found"" = True ] || stop ""leave this secret unsent: the secret register of $name does not declare $secret as kept on $server. Declare it first, then make the page again.""
+      [ -f ""$work/store/$server/public-key.pem"" ] || stop ""run confirm-server for $server; it has published no key.""
+      case ""$row"" in *"" not-opened ""*"" $mark"") stop ""make the page again and paste $secret once more; server $server could not open the sealed text, because its key has changed or the text was cut."";; esac
+      continue
+    fi
+    case ""$row"" in *"" $mark"") continue;; esac
+    path=""$server/sealed/$secret.txt""; waiting=""$waiting $secret""
+    [ ""$(cat ""$work/store/$path"" 2>/dev/null)"" = ""$body"" ] && continue
+    old=$(printf '%s\n' ""$stored"" | awk -v p=""$path"" '$1 == p { print $2 }')
+    printf '{""message"":""Sealed secret %s for %s"",""branch"":""secret-store"",""content"":""%s""%s}' ""$secret"" ""$server"" ""$(printf '%s\n' ""$body"" | base64 | tr -d '\n')"" ""${old:+,\""sha\"":\""$old\""}"" > ""$work/body.json""
+    ask -X PUT ""$repo/contents/$path"" --input ""$work/body.json"" --jq .content.sha
+    code=$?; [ $code -eq 6 ] && { echo ""WAITING: the branch secret-store of $name changed at the same moment. Your agent runs this step again.""; exit 3; }
+    need $code ""allow your agent to write to the branch secret-store of $name""
+    ask -X GET ""$repo/contents/$path"" -f ref=secret-store --jq .content; code=$?
+    # Absent already means that the server took it between the two calls.
+    [ $code -eq 4 ] || { need $code ""allow your agent to read the branch secret-store of $name""; [ ""$(printf '%s' ""$out"" | tr -d '\n' | base64 --decode 2>/dev/null)"" = ""$body"" ] || stop ""ask your agent to run this step again; the sealed text of $secret was not written whole.""; }
+  done
+done
+opening() { echo ""WAITING: the server has yet to open $1. It looks every minute; your agent runs this step again after two. Where it still waits after ten, your agent runs confirm-server.""; exit 3; }
+[ -z ""$waiting"" ] || opening ""${waiting# }""
+found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the registers of $name; their tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+old=$IFS; IFS='|'; set -- $found; IFS=$old
+count=$1; faults=$2; unheld=$3; erasing=$4
+[ ""$5"" = none ] || opening ""$5""
+if [ ""$faults"" != none ] || [ ""$unheld"" != none ]; then
+  text=""""
+  [ ""$unheld"" = none ] || text="" Paste on the page, which seals it: $unheld.""
+  [ ""$faults"" = none ] || text=""$text Settle with your agent: $faults.""
+  stop ""finish the secret store of $name.$text""
+fi
+[ ""$erasing"" = none ] || { echo ""WAITING: the server has yet to erase $erasing. It looks every minute; your agent runs this step again after two.""; exit 3; }
+[ ""$count"" != 0 ] || { echo ""CONFIRMED: $name declares no secret, and no call of its tool register needs one.""; exit 0; }
+echo ""CONFIRMED: each of the $count secrets $name declares ($6) is held by its server alone and is not past its renewal date; each call that needs one names a declared secret and a scheduled task on that server. No secret was read.""
+"
