@@ -806,3 +806,4 @@ unit-000815,check-build-goal
 unit-000817,response-check
 unit-000818,session-setup-proposal
 unit-000819,session-setup-approval
+unit-000820,session-setup-state

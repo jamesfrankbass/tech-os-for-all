@@ -12954,3 +12954,20 @@ unit-000819,member-of,unit-000572
 unit-000819,dependency,unit-000818
 unit-000819,dependency,unit-000578
 unit-000819,dependency,unit-000376
+unit-000820,unit-of-governance-type,parameter
+unit-000820,value,"A text naming whether each part of the session setup works, set by the step that sets it up."
+unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where, for each part approved, a new `session` showed that: the agent held `opening-text` before it acted, and after `session-context` was shortened; it got the last copy while the `catalogue` was out of reach; `response-check` sent back an incomplete `response` twice at most, then let one through, marked; an answer on `session-page` reached the agent, and a stranger could not open it; and a session opened although a part failed. Otherwise it MUST be ACTION, naming each fault and what the person must do."
+unit-000820,governed-by,unit-000001
+unit-000820,permission,unit-000049
+unit-000820,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000820,value-type,text
+unit-000820,cardinality,exactly-one
+unit-000820,member-of,unit-000572
+unit-000820,dependency,unit-000190
+unit-000820,dependency,unit-000302
+unit-000820,dependency,unit-000816
+unit-000820,dependency,unit-000574
+unit-000820,dependency,unit-000205
+unit-000820,dependency,unit-000817
+unit-000820,dependency,unit-000303
+unit-000820,dependency,unit-000799
