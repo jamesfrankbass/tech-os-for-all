@@ -16692,3 +16692,12 @@ unit-000987,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000987,runs,unit-000422
 unit-000987,part-of,unit-000974
 unit-000987,predecessor,unit-000986
+unit-000988,unit-of-governance-type,call-activity
+unit-000988,value,Run `build-entry-option`.
+unit-000988,technical-statement,Call activity in `confirm-entry-option`.
+unit-000988,governed-by,unit-000001
+unit-000988,permission,unit-000049
+unit-000988,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000988,runs,unit-000983
+unit-000988,part-of,unit-000974
+unit-000988,predecessor,unit-000987
