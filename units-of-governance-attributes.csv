@@ -16253,3 +16253,20 @@ unit-000953,produces,unit-000420
 unit-000953,status,active
 unit-000953,performer,person
 unit-000953,manual-reason,Only the approver rule `approve-page-first` names can accept what the page's readers will see. This safeguard stops an agent publishing by itself.
+unit-000954,unit-of-governance-type,process-step
+unit-000954,value,Publish the approved version. Open it as its readers do. Prove the last version can be put back.
+unit-000954,technical-statement,"The agent MUST ask nothing, and change only what `page-approval` names. It MUST show first that `page-folder`, remade from the approved commit if gone, gives the approved mark; otherwise it publishes nothing. Then it MUST put that source on the `main-branch` by `pull-request`, with the served version's if missing; serve the approved version at its `page-address`; close the preview and each old address; and make each test `page-serving-state` states. Where one fails, it MUST at once put back the version served before, or take it down if none, and close it to all where someone not allowed could open it."
+unit-000954,governed-by,unit-000001
+unit-000954,permission,unit-000049
+unit-000954,name-evidence,unit-000072: An imperative verb names the action.
+unit-000954,dependency,unit-000148
+unit-000954,dependency,unit-000056
+unit-000954,dependency,unit-000942
+unit-000954,needs,unit-000147
+unit-000954,needs,unit-000477
+unit-000954,needs,unit-000949
+unit-000954,produces,unit-000950
+unit-000954,prerequisite,unit-000170
+unit-000954,prerequisite,unit-000422
+unit-000954,status,active
+unit-000954,performer,agent
