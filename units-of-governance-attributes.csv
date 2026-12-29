@@ -4198,8 +4198,8 @@ unit-000307,technical-statement,"A word or phrase that a change adds to a record
 unit-000307,governed-by,unit-000001
 unit-000307,permission,unit-000049
 unit-000307,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000307,rule-execution,unit-000792
 unit-000307,rationale,"Terms used undefined, or in a sense other than the defined one, are read differently by people and agents."
-unit-000307,rule-execution,unit-000215
 unit-000307,dependency,unit-000042
 unit-000307,dependency,unit-000017
 unit-000307,dependency,unit-000033
