@@ -18649,3 +18649,17 @@ unit-001141,dependency,unit-000147
 unit-001141,produces,unit-001137
 unit-001141,status,active
 unit-001141,performer,agent
+unit-001142,unit-of-governance-type,process-step
+unit-001142,value,"Read the list. Say yes to all of it, or name each line you want otherwise."
+unit-001142,technical-statement,"The first of two stops, left out where the list holds nothing to answer. The agent MUST show `estate-choice-list` whole, in one message, below the latest `tech-estate-report` if any. One yes MUST be enough. Answering a question back is no new stop. Where a reply changes a line, the agent MUST show everything that alters, the price included; the last reply after that is the answer. The reply sets `estate-choice-reply`. It is the yes of `ask-before-irreversible-action` only where a line showed exactly what will be done, its price included. Without an answer, nothing that depends on it is done."
+unit-001142,governed-by,unit-000001
+unit-001142,permission,unit-000049
+unit-001142,name-evidence,unit-000072: An imperative verb names the action.
+unit-001142,dependency,unit-000379
+unit-001142,dependency,unit-000047
+unit-001142,dependency,unit-000588
+unit-001142,needs,unit-001137
+unit-001142,produces,unit-001138
+unit-001142,status,active
+unit-001142,performer,person
+unit-001142,manual-reason,"Only the owner can decide what they rely on, what it may cost and which risks they accept."
