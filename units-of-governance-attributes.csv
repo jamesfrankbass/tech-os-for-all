@@ -12186,3 +12186,16 @@ unit-000767,member-of,unit-000572
 unit-000767,runs,unit-000766
 unit-000767,part-of,unit-000313
 unit-000767,predecessor,unit-000599
+unit-000768,unit-of-governance-type,parameter
+unit-000768,value,"A text naming the issue that records what a person asked for, set by the step that captures the ask."
+unit-000768,technical-statement,"The number and link of the `issue` that records each `request` in the `opening-message`, whether this run opened it or found it, and its `request-status`. It MUST NOT hold a secret."
+unit-000768,governed-by,unit-000001
+unit-000768,permission,unit-000049
+unit-000768,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000768,dependency,unit-000054
+unit-000768,dependency,unit-000210
+unit-000768,dependency,unit-000575
+unit-000768,dependency,unit-000211
+unit-000768,member-of,unit-000209
+unit-000768,value-type,text
+unit-000768,cardinality,exactly-one
