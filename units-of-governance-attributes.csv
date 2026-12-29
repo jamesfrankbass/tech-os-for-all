@@ -15802,3 +15802,22 @@ unit-000922,dependency,unit-000919
 unit-000922,dependency,unit-000376
 unit-000922,value-type,text
 unit-000922,cardinality,exactly-one
+unit-000923,unit-of-governance-type,rule
+unit-000923,value,"Each page must be approved by its owner, or the one person the owner chose, before it is published."
+unit-000923,technical-statement,"It binds once `page-host-approval` is first recorded. From then a version MUST be served as a `published-page`, public or not, only once it is approved, as `page-stage` states. The approver is the `owner`, or one person the owner chose, whose `duty` in the `person-register` says so; never an `ai-agent`. An approval is the approver's reply after seeing the version, or their instruction stating the exact page or change, as `approve-once` allows. It covers that version alone. A page already served MUST be approved by the owner as it is, each failed `page-check` shown, or taken down."
+unit-000923,governed-by,unit-000001
+unit-000923,permission,unit-000049
+unit-000923,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000923,rationale,"A page published unapproved is a mistake that stays in front of its readers, or shows them what they were never meant to see (leak)."
+unit-000923,rule-execution,unit-000392
+unit-000923,dependency,unit-000917
+unit-000923,dependency,unit-000919
+unit-000923,dependency,unit-000047
+unit-000923,dependency,unit-000413
+unit-000923,dependency,unit-000414
+unit-000923,dependency,unit-000050
+unit-000923,dependency,unit-000669
+unit-000923,dependency,unit-000317
+unit-000923,dependency,unit-000922
+unit-000923,dependency,unit-000918
+unit-000923,scope,wherever-adopted
