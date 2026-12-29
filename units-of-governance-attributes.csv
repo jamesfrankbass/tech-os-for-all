@@ -13402,3 +13402,24 @@ unit-000831,dependency,unit-000832
 unit-000831,dependency,unit-000369
 unit-000831,output,unit-000846
 unit-000831,status,placeholder
+unit-000830,unit-of-governance-type,rule
+unit-000830,value,Each organisation that owns the tech estate or supplies an asset must be declared once.
+unit-000830,technical-statement,"Each `organisation` that owns the `tech-estate` or supplies an `estate-asset` MUST be declared, as `organisation-register` states, by exactly one `record` there that is not `retired`. Each `provider` value of a record in the `estate-register` that is not retired MUST be the `variable` of a declared organisation, or of a declared person in the `person-register`. Each `parent-organisation` value other than none MUST name a declared organisation."
+unit-000830,governed-by,unit-000001
+unit-000830,permission,unit-000049
+unit-000830,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000830,rationale,"One supplier written in three ways hides how much rests on it. When it raises its price, closes or is broken into, the owner cannot see every asset it touches (cost, outage, leak)."
+unit-000830,rule-execution,unit-000831
+unit-000830,dependency,unit-000832
+unit-000830,dependency,unit-000315
+unit-000830,dependency,unit-000316
+unit-000830,dependency,unit-000829
+unit-000830,dependency,unit-000002
+unit-000830,dependency,unit-000045
+unit-000830,dependency,unit-000351
+unit-000830,dependency,unit-000359
+unit-000830,dependency,unit-000017
+unit-000830,dependency,unit-000414
+unit-000830,dependency,unit-000837
+unit-000830,dependency,unit-000317
+unit-000830,scope,wherever-adopted
