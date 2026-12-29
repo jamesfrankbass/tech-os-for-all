@@ -13530,3 +13530,17 @@ unit-000859,dependency,unit-000045
 unit-000859,dependency,unit-000437
 unit-000859,dependency,unit-000047
 unit-000859,dependency,unit-000316
+unit-000860,unit-of-governance-type,definition
+unit-000860,value,The attribute on a secret's record naming the estate asset the secret opens.
+unit-000860,technical-statement,Key `secret-asset`. Value: the `variable` of the `record` in the `estate-register` that declares the `estate-asset` the secret opens.
+unit-000860,governed-by,unit-000001
+unit-000860,permission,unit-000049
+unit-000860,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the asset behind the secret."
+unit-000860,dependency,unit-000004
+unit-000860,dependency,unit-000017
+unit-000860,dependency,unit-000002
+unit-000860,dependency,unit-000359
+unit-000860,dependency,unit-000316
+unit-000860,member-of,unit-000108
+unit-000860,value-type,text
+unit-000860,cardinality,at-most-one
