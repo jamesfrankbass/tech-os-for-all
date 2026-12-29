@@ -13985,3 +13985,202 @@ unit-000867,dependency,unit-000375
 unit-000867,dependency,unit-000861
 unit-000867,value-type,text
 unit-000867,cardinality,exactly-one
+unit-000868,unit-of-governance-type,process-step
+unit-000868,value,Make the page on which the owner seals each secret for its server.
+unit-000868,technical-statement,"Reads the `secret-register` and each public key on the branch secret-store of the repository whose working copy it runs in; writes nothing there. The page MUST meet `build-page-from-system` and `ask-in-three-panes`, load nothing from outside its folder, and send nothing. For each secret it MUST show the name, what it opens, its server and a mark of that server's public key, and take the secret in a field. It MUST seal what is pasted with that key inside the owner's browser and give one text to copy, which only that server can open. Its result: `secret-page`."
+unit-000868,governed-by,unit-000001
+unit-000868,permission,unit-000049
+unit-000868,name-evidence,unit-000072: An imperative verb names the action.
+unit-000868,dependency,unit-000855
+unit-000868,dependency,unit-000436
+unit-000868,dependency,unit-000471
+unit-000868,dependency,unit-000475
+unit-000868,needs,unit-000147
+unit-000868,produces,unit-000867
+unit-000868,status,active
+unit-000868,prerequisite,unit-000170
+unit-000868,script,"set -uf
+program='import csv, io, os, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+import base64, hashlib, html, re
+secrets, keys, prints, lacking = load(""secret-register""), {}, [], set()
+rows = []
+for name, mine in secrets:
+    server = (mine.get(""secret-holder"") or [""""])[0]
+    if not re.fullmatch(""[a-z0-9]+(-[a-z0-9]+)*"", name): lacking.add(""a valid name for the secret %s"" % name[:60]); continue
+    if not re.fullmatch(""[a-z0-9]+(-[a-z0-9]+)*"", server): lacking.add(""the secret-holder of %s"" % name); continue
+    path = ""%s/store/%s/"" % (sys.argv[1], server)
+    if server not in keys:
+        try: raw = base64.b64decode("""".join(io.open(path + ""public-key.pem"").read().split(""-----"")[2].split()), validate=True)
+        except (OSError, IndexError, ValueError): raw = b""""
+        if not 500 < len(raw) < 700: lacking.add(""the public key of server %s"" % server); continue
+        keys[server] = base64.b64encode(raw).decode(); prints.append(""%s %s"" % (server, hashlib.sha256(raw).hexdigest()[:12]))
+    held = os.path.exists(path + ""received.txt"") and any(line.split()[:2] == [name, ""held""] for line in io.open(path + ""received.txt""))
+    rows.append({""name"": name, ""server"": server, ""opens"": (mine.get(""secret-asset"") or [""""])[0], ""held"": held})
+rows.sort(key=lambda row: (row[""held""], row[""name""]))
+if lacking: print(""lacking|"" + "", "".join(sorted(lacking)))
+elif not rows: print(""none|"")
+else:
+    page = io.open(sys.argv[2], encoding=""utf-8"").read()
+    items, abouts, fields = [], [], []
+    for row in rows:
+        first = row is rows[0]
+        say = {""name"": row[""name""], ""server"": row[""server""], ""opens"": html.escape(row[""opens""]), ""key"": keys[row[""server""]], ""now"": ""true"" if first else ""false"", ""away"": """" if first else "" hidden"",
+               ""held"": ""held"" if row[""held""] else ""not held yet"", ""does"": ""Your server holds it. Paste a new one only to replace it."" if row[""held""] else ""Your server does not hold it yet.""}
+        items.append(""""""<li><button type=""button"" class=""card item"" data-name=""%(name)s"" aria-current=""%(now)s""><span class=""item-title"">%(name)s</span><span class=""small"" data-state=""%(name)s"">%(held)s</span></button></li>"""""" % say)
+        abouts.append(""""""<section class=""stack"" data-about=""%(name)s""%(away)s><h2>%(name)s</h2><p>Opens %(opens)s. Kept on the server %(server)s.</p><p>%(does)s</p><p>Server key: %(server)s <span class=""record"" data-mark=""%(server)s""></span>. It must equal the one your server showed when it was made.</p></section>"""""" % say)
+        fields.append(""""""<div class=""field"" data-field=""%(name)s""%(away)s><label for=""secret-%(name)s"">Paste %(name)s</label><p class=""help"">Leave it empty where you have nothing to add.</p><textarea class=""input tall"" id=""secret-%(name)s"" data-name=""%(name)s"" data-server=""%(server)s"" data-key=""%(key)s"" autocomplete=""off"" autocapitalize=""off"" spellcheck=""false""></textarea></div>"""""" % say)
+    for mark, parts in ((""@ITEMS@"", items), (""@ABOUT@"", abouts), (""@FIELDS@"", fields)): page = page.replace(mark, ""\n"".join(parts))
+    with io.open(sys.argv[2], ""w"", encoding=""utf-8"") as target: target.write(page)
+    print(""page|%s|%s|%s"" % ("", "".join(row[""name""] for row in rows if not row[""held""]) or ""none"", "", "".join(row[""name""] for row in rows if row[""held""]) or ""none"", "", "".join(prints)))'
+registers=""secret-register""
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+plain() { printf '%s' ""$1"" | tr - ' '; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+held=""""
+for reg in $registers; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done
+  held=""$held $reg""
+done
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
+# The branch on which each server publishes its key and says what it holds. Before the first server writes it, it is absent.
+read_branch() {
+  rm -rf ""$work/store""; mkdir -p ""$work/store""; stored=""""
+  ask ""$repo/git/ref/heads/secret-store"" --jq .object.sha; code=$?
+  [ $code -eq 4 ] && return 0
+  need $code ""allow your agent to read the branches of $name""
+  ask ""$repo/git/trees/$out?recursive=1"" --jq '.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)""'
+  need $? ""allow your agent to read the files of $name""
+  stored=$out
+  printf '%s\n' ""$stored"" | grep -E '^[a-z0-9-]+/(public-key\.pem|received\.txt|sealed/[a-z0-9-]+\.txt) [0-9a-f]+$' > ""$work/list""
+  while read -r path sha; do
+    mkdir -p ""$work/store/${path%/*}""
+    ask ""$repo/git/blobs/$sha"" --jq .content < /dev/null
+    need $? ""allow your agent to read the files of $name""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/store/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done < ""$work/list""
+}
+read_branch
+folder=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+page=$folder/index.html
+cat > ""$page"" <<'PAGE'
+<!DOCTYPE html>
+<html lang=""en""><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1""><title>Add secrets</title>
+<link rel=""stylesheet"" href=""design-system.css""></head>
+<body><header class=""header""><div class=""header-text""><h1 class=""header-title"">Add secrets</h1><p class=""header-line"">Sealed here, on your device. Only your server can open them.</p></div><button type=""button"" class=""header-button"" id=""open-list"">All secrets</button></header>
+<main class=""panes"" id=""panes"">
+<section class=""pane list"" id=""pane-list"" aria-label=""The secrets""><ul class=""items stack"">
+@ITEMS@
+</ul></section>
+<section class=""pane context"" id=""pane-context"" aria-label=""About this secret"">
+@ABOUT@
+</section>
+<section class=""pane response"" id=""pane-response"" aria-label=""Your response""><div class=""form"">
+@FIELDS@
+</div>
+<section class=""copy-block"" id=""done"" hidden><div class=""copy-block-top""><span>Sealed text</span><button type=""button"" class=""button second"" id=""copy"">Copy</button></div><pre id=""sealed"" tabindex=""0""></pre></section>
+<div class=""save-bar""><p id=""note"" role=""status"">Paste each secret at its name in the list, then seal them all at once.</p><button type=""button"" class=""button"" id=""seal"">Seal the secrets</button></div></section>
+</main>
+<button type=""button"" class=""scrim"" id=""scrim"" aria-label=""Close the list""></button>
+<nav class=""tabs""><button type=""button"" class=""tab"" data-pane=""pane-list"" aria-current=""true"">Secrets</button><button type=""button"" class=""tab"" data-pane=""pane-context"" aria-current=""false"">About</button><button type=""button"" class=""tab"" data-pane=""pane-response"" aria-current=""false"">Paste</button></nav>
+<script>
+const PIECE = 400, MOST = 10;
+const $ = id => document.getElementById(id);
+const all = mark => Array.from(document.querySelectorAll(mark));
+const b64 = bytes => btoa(Array.from(new Uint8Array(bytes), b => String.fromCharCode(b)).join(""""));
+const unb64 = given => Uint8Array.from(atob(given), c => c.charCodeAt(0));
+const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, ""0"")).join("""");
+const say = words => { $(""note"").textContent = words; };
+const boxes = all(""textarea[data-key]"");
+async function seal(box) {
+  const key = await crypto.subtle.importKey(""spki"", unb64(box.dataset.key), { name: ""RSA-OAEP"", hash: ""SHA-256"" }, false, [""encrypt""]);
+  const bytes = new TextEncoder().encode(box.value.trim()), pieces = [];
+  if (bytes.length > PIECE * MOST) throw new Error(""too long"");
+  for (let i = 0; i < bytes.length; i += PIECE) pieces.push(b64(await crypto.subtle.encrypt({ name: ""RSA-OAEP"" }, key, bytes.subarray(i, i + PIECE))));
+  return box.dataset.server + "":"" + box.dataset.name + "":"" + pieces.join(""."");
+}
+const states = {};
+all(""[data-state]"").forEach(part => { states[part.dataset.state] = part.textContent; });
+const mark = () => all(""[data-state]"").forEach(part => { part.textContent = states[part.dataset.state] + ($(""secret-"" + part.dataset.state).value.trim() ? "", pasted, not sealed"" : """"); });
+const list = open => { if (open) document.documentElement.dataset.drawer = ""open""; else delete document.documentElement.dataset.drawer; };
+const show = id => $(id).scrollIntoView({ block: ""nearest"", inline: ""start"" });
+function pick(name) {
+  all("".item"").forEach(item => item.setAttribute(""aria-current"", String(item.dataset.name === name)));
+  all(""[data-about]"").forEach(part => { part.hidden = part.dataset.about !== name; });
+  all(""[data-field]"").forEach(part => { part.hidden = part.dataset.field !== name; });
+}
+all("".item"").forEach(item => { item.onclick = () => { pick(item.dataset.name); list(false); show(""pane-context""); }; });
+all("".tab"").forEach(tab => { tab.onclick = () => show(tab.dataset.pane); });
+$(""panes"").onscroll = () => {
+  const now = Math.round($(""panes"").scrollLeft / $(""panes"").clientWidth);
+  all("".tab"").forEach((tab, place) => tab.setAttribute(""aria-current"", String(place === now)));
+};
+$(""open-list"").onclick = () => list(true);
+$(""scrim"").onclick = () => list(false);
+boxes.forEach(box => { box.oninput = mark; });
+$(""seal"").onclick = async () => {
+  const lines = [], full = boxes.filter(box => box.value.trim());
+  if (!full.length) return say(""Paste at least one secret first."");
+  for (const box of full) {
+    try { lines.push(await seal(box)); }
+    catch (fault) { pick(box.dataset.name); return say(""The secret "" + box.dataset.name + "" could not be sealed"" + (fault.message === ""too long"" ? "": it is longer than 4000 bytes; letters outside plain English count as two to four."" : "". Nothing was sent."")); }
+  }
+  for (const box of full) box.value = """";
+  mark(); $(""sealed"").textContent = lines.join("" ""); $(""done"").hidden = false;
+  say(full.length + "" sealed; nothing is left to read here. Copy the whole sealed text into your reply to your agent. It is safe to send: it shows no secret.""); $(""copy"").focus();
+};
+$(""copy"").onclick = async () => {
+  try { await navigator.clipboard.writeText($(""sealed"").textContent); say(""Copied. Paste it into your reply to your agent.""); }
+  catch (fault) { getSelection().selectAllChildren($(""sealed"")); say(""Copy the marked text yourself.""); }
+};
+(async () => {
+  if (!window.crypto || !crypto.subtle) { $(""seal"").disabled = true; return say(""This browser cannot seal a secret here. Open the page as a file on a computer, or at an address that starts with https.""); }
+  for (const box of boxes) {
+    const print = hex(await crypto.subtle.digest(""SHA-256"", unb64(box.dataset.key))).slice(0, 12);
+    all(""[data-mark]"").filter(part => part.dataset.mark === box.dataset.server).forEach(part => { part.textContent = print; });
+  }
+})();
+</script></body></html>
+PAGE
+found=$(python3 -I -c ""$program"" ""$work"" ""$page"" 2>&1) || stop ""ask your agent to correct the secret register of $name; its tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+case ""$found"" in
+  ""none|"") rm -rf ""$folder""; echo ""CONFIRMED: the secret register of $name declares no secret in use, so there is no page to open.""; exit 0;;
+  ""lacking|""*) rm -rf ""$folder""; stop ""correct the secret register for each name or secret-holder named here, run confirm-server for each server named, then run this step again; the page cannot be made without ${found#*|}. A server built before this text knew the secret store is created again."";;
+  ""page|""*) ;;
+  *) stop ""ask your agent to run this step again; it could not write the page."";;
+esac
+found=${found#*|}; rest=${found#*|}
+echo ""CONFIRMED: the page that seals a secret for the servers of $name is in the file $page; it holds no secret and sends nothing. Its look comes from design-system.css, which the step confirm-page-design writes beside it once the design register is complete. Not yet held: ${found%%|*}. Held, pasted only to replace: ${rest%%|*}. Server key: ${rest#*|}.""
+"
