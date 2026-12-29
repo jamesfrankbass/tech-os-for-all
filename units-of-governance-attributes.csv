@@ -16891,3 +16891,24 @@ unit-001005,name-evidence,unit-000069: Transparency: names the output by what it
 unit-001005,dependency,unit-000422
 unit-001005,contains,unit-000421
 unit-001005,contains,unit-001004
+unit-001006,unit-of-governance-type,governance-process
+unit-001006,value,Confirm that a classifier sorts each new record as its owner approved.
+unit-001006,technical-statement,"Placeholder until it has run once in an adopting repository. Covers adding or changing one `dataset-classifier` that rule `classify-every-new-record` covers, for one built `read-dataset` the `dataset-register` covers; for a new dataset, it runs after `confirm-dataset` has built it. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-task`, `declare-every-call`, `write-through-dataset-program` and `build-dataset-as-approved`. Its steps hold one stop for the owner, beside making the agent connection; a run again after WAITING asks nothing."
+unit-001006,governed-by,unit-000001
+unit-001006,permission,unit-000049
+unit-001006,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-001006,dependency,unit-000560
+unit-001006,dependency,unit-000006
+unit-001006,dependency,unit-000563
+unit-001006,dependency,unit-000388
+unit-001006,dependency,unit-000369
+unit-001006,dependency,unit-000423
+unit-001006,dependency,unit-000375
+unit-001006,dependency,unit-000376
+unit-001006,dependency,unit-000460
+unit-001006,dependency,unit-000444
+unit-001006,dependency,unit-000525
+unit-001006,dependency,unit-000666
+unit-001006,dependency,unit-000963
+unit-001006,output,unit-001005
+unit-001006,status,placeholder
