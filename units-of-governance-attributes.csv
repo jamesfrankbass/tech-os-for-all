@@ -13972,3 +13972,16 @@ unit-000866,produces,unit-000420
 unit-000866,status,active
 unit-000866,performer,person
 unit-000866,manual-reason,Only the owner decides which account a machine may use. This safeguard stops an agent giving itself access.
+unit-000867,unit-of-governance-type,parameter
+unit-000867,value,"A text naming the file that holds the page that seals secrets, set by the step that makes it."
+unit-000867,technical-statement,"Holds the result line rule `report-step-result` gives. Where rule `keep-register-private` does not allow the repository, the `secret-register` cannot be read whole, a secret's name or `secret-holder` is not in its form, or a `server` it names has published no usable public key, it MUST be ACTION, naming each. Otherwise it MUST be CONFIRMED. Where no secret is declared, it names no page. Where one is, it MUST name the file that holds the page, each secret not yet held, each one held, and a short mark of each public key."
+unit-000867,governed-by,unit-000001
+unit-000867,permission,unit-000049
+unit-000867,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000867,dependency,unit-000190
+unit-000867,dependency,unit-000855
+unit-000867,dependency,unit-000436
+unit-000867,dependency,unit-000375
+unit-000867,dependency,unit-000861
+unit-000867,value-type,text
+unit-000867,cardinality,exactly-one
