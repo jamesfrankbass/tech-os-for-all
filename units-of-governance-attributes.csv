@@ -13080,3 +13080,18 @@ unit-000833,dependency,unit-000832
 unit-000833,member-of,unit-000108
 unit-000833,value-type,text
 unit-000833,cardinality,at-most-one
+unit-000834,unit-of-governance-type,definition
+unit-000834,value,The attribute on an organisation's record naming which of four kinds it is.
+unit-000834,technical-statement,Key `organisation-kind`. Value: the first of these that fits the `organisation`. public-body: a state owns or runs it. group: its members act through it under one name that no registration gave it. company: it trades for its owners' profit. non-profit: any other.
+unit-000834,governed-by,unit-000001
+unit-000834,permission,unit-000049
+unit-000834,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the kind of an organisation."
+unit-000834,dependency,unit-000004
+unit-000834,dependency,unit-000832
+unit-000834,member-of,unit-000108
+unit-000834,value-type,enum
+unit-000834,cardinality,at-most-one
+unit-000834,allowed-value,public-body
+unit-000834,allowed-value,group
+unit-000834,allowed-value,company
+unit-000834,allowed-value,non-profit
