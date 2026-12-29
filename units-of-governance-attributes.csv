@@ -18107,3 +18107,10 @@ unit-001094,technical-statement,"The lowest level. The agent fetches the page di
 unit-001094,governed-by,unit-000001
 unit-001094,permission,unit-000049
 unit-001094,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001095,unit-of-governance-type,definition
+unit-001095,value,"The level of browser access at which a page needs a real browser, or hides behind a notice about cookies."
+unit-001095,technical-statement,The level after `open-page`. The agent opens the page in its browser and refuses every cookie the site calls optional. The person does nothing.
+unit-001095,governed-by,unit-000001
+unit-001095,permission,unit-000049
+unit-001095,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001095,dependency,unit-001094
