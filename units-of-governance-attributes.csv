@@ -15883,3 +15883,19 @@ unit-000927,needs,unit-000147
 unit-000927,produces,unit-000921
 unit-000927,status,active
 unit-000927,performer,agent
+unit-000928,unit-of-governance-type,process-step
+unit-000928,value,"Choose where your pages are served from and who approves them. Name each published page missing from the list. Approve the rest, or name changes."
+unit-000928,technical-statement,"The agent MUST show `page-host-proposal` whole, in one message, and say what the reply approves: the fee, each `register-entry`, as `register-checks` requires, what the agent sets up, both test page versions, each test, and each `published-page` holding no secret to keep or take down. Whatever a reply adds or changes MUST be shown again in that stop. The owner's last reply, after seeing them, is the approval: it sets `page-host-approval` and each `register-entry`. The agent MUST at once take down each page it rejects, keeping a copy only the `owner` can read. A value awaited until opening comes from `page-host-access`."
+unit-000928,governed-by,unit-000001
+unit-000928,permission,unit-000049
+unit-000928,name-evidence,unit-000072: An imperative verb names the action.
+unit-000928,dependency,unit-000423
+unit-000928,dependency,unit-000917
+unit-000928,dependency,unit-000047
+unit-000928,dependency,unit-000925
+unit-000928,needs,unit-000921
+unit-000928,produces,unit-000922
+unit-000928,produces,unit-000420
+unit-000928,status,active
+unit-000928,performer,person
+unit-000928,manual-reason,"Only the owner can say who may approve a page, which pages stay open and what they will pay. This safeguard stops an agent choosing a host or publishing by itself."
