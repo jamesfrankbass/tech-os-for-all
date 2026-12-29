@@ -902,7 +902,7 @@ unit-000092,governed-by,unit-000001
 unit-000092,permission,unit-000049
 unit-000092,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000092,rationale,"Long values hide meaning, and vague values cannot be tested."
-unit-000092,rule-execution,unit-000128
+unit-000092,rule-execution,unit-000792
 unit-000092,dependency,unit-000061
 unit-000092,dependency,unit-000062
 unit-000092,dependency,unit-000063
@@ -1233,8 +1233,9 @@ unit-000128,technical-statement,Placeholder. Applies rule `follow-writing-templa
 unit-000128,governed-by,unit-000001
 unit-000128,permission,unit-000049
 unit-000128,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000128,replaced-by,unit-000792
 unit-000128,member-of,unit-000115
-unit-000128,status,placeholder
+unit-000128,status,retired
 unit-000129,unit-of-governance-type,governance-process
 unit-000129,value,Apply the follow naming conventions rule within its scope.
 unit-000129,technical-statement,Placeholder. Applies rule `follow-naming-conventions` within its scope; its steps are added in a later payload.
