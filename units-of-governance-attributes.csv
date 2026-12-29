@@ -1060,7 +1060,7 @@ unit-000105,governed-by,unit-000001
 unit-000105,permission,unit-000049
 unit-000105,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000105,rationale,Scattered rows hide a record's full declaration and fragment its history.
-unit-000105,rule-execution,unit-000141
+unit-000105,rule-execution,unit-000792
 unit-000105,dependency,unit-000004
 unit-000105,member-of,unit-000113
 unit-000105,scope,wherever-adopted
@@ -1350,8 +1350,9 @@ unit-000141,technical-statement,Placeholder. Applies rule `group-rows-by-record`
 unit-000141,governed-by,unit-000001
 unit-000141,permission,unit-000049
 unit-000141,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000141,replaced-by,unit-000792
 unit-000141,member-of,unit-000115
-unit-000141,status,placeholder
+unit-000141,status,retired
 unit-000142,unit-of-governance-type,collection
 unit-000142,value,A collection of the records about setting up a repository and confirming its setup.
 unit-000142,technical-statement,Collection. Members are the records whose `member-of` names this record.
