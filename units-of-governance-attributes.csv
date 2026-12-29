@@ -12925,3 +12925,20 @@ unit-000817,name-evidence,unit-000069: Transparency: names the program by what i
 unit-000817,member-of,unit-000572
 unit-000817,dependency,unit-000800
 unit-000817,dependency,unit-000303
+unit-000818,unit-of-governance-type,parameter
+unit-000818,value,"A text naming what setting up sessions would change in an agent's program, set by the step that drafts it."
+unit-000818,technical-statement,"States: which of `agent-instruction-file`, `opening-text`, `response-check` and `session-page` the program can hold, and which are there already; for each to add or change, every file and setting, what stands there now and what replaces it; where the `catalogue` is read and its last copy is kept; how each is proved; and how each is undone. A part the program cannot hold MUST be named as left out, with why. A session page not made yet is left out too, naming `confirm-dataset` and `publish-page` as what makes it. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000818,governed-by,unit-000001
+unit-000818,permission,unit-000049
+unit-000818,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000818,value-type,text
+unit-000818,cardinality,exactly-one
+unit-000818,member-of,unit-000572
+unit-000818,dependency,unit-000573
+unit-000818,dependency,unit-000816
+unit-000818,dependency,unit-000817
+unit-000818,dependency,unit-000799
+unit-000818,dependency,unit-000205
+unit-000818,dependency,unit-000388
+unit-000818,dependency,unit-000393
+unit-000818,dependency,unit-000376
