@@ -18032,3 +18032,12 @@ unit-001088,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001088,runs,unit-001076
 unit-001088,part-of,unit-001078
 unit-001088,predecessor,unit-001087
+unit-001089,unit-of-governance-type,call-activity
+unit-001089,value,Run `confirm-task-log`.
+unit-001089,technical-statement,Call activity in `review-tech-estate`.
+unit-001089,governed-by,unit-000001
+unit-001089,permission,unit-000049
+unit-001089,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001089,runs,unit-000449
+unit-001089,part-of,unit-001025
+unit-001089,predecessor,unit-001028
