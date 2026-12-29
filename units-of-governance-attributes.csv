@@ -17775,3 +17775,22 @@ unit-001068,permission,unit-000049
 unit-001068,name-evidence,unit-000069: Transparency: names the thing by what it is.
 unit-001068,dependency,unit-000316
 unit-001068,dependency,unit-000648
+unit-001069,unit-of-governance-type,parameter
+unit-001069,value,"A text naming how each asset of a tech estate is or would be backed up, set by the step that drafts it."
+unit-001069,technical-statement,"For each `estate-register` `record`: its `asset-backup`, or why none: all it holds can be made again, or its loss does no harm. Each `register` has one; a `secret-store` has none, as `hold-secret-once` states. For each backup: what it leaves out; where kept, by whose account; how often taken, how long kept, what ends old ones; how encrypted, who holds its key outside what it restores; size; fee; each `scheduled-task` and `service-call`; where it is test-restored. Then each `register-entry`, secrets' included; each kind of `tech-risk` reduced and each added; what only the `owner` can do. It MUST NOT hold a secret."
+unit-001069,governed-by,unit-000001
+unit-001069,permission,unit-000049
+unit-001069,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001069,dependency,unit-000359
+unit-001069,dependency,unit-000002
+unit-001069,dependency,unit-001068
+unit-001069,dependency,unit-000411
+unit-001069,dependency,unit-000437
+unit-001069,dependency,unit-000493
+unit-001069,dependency,unit-000420
+unit-001069,dependency,unit-000317
+unit-001069,dependency,unit-000047
+unit-001069,dependency,unit-000857
+unit-001069,dependency,unit-000859
+unit-001069,value-type,text
+unit-001069,cardinality,exactly-one
