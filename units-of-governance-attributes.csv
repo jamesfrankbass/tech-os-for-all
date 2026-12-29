@@ -16843,3 +16843,17 @@ unit-001001,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001001,runs,unit-000999
 unit-001001,part-of,unit-000995
 unit-001001,predecessor,unit-001000
+unit-001002,unit-of-governance-type,parameter
+unit-001002,value,"A text naming the classifier proposed for a dataset, everything it needs and a preview of its answers, set by the step that drafts it."
+unit-001002,technical-statement,"For one `dataset-classifier`: its `read-dataset` and which records it sorts; each value it gives, with its meaning, and which an undecided `record` gets; each field it reads, personal data marked, and any service receiving it; the exact rule, or question and context, applied, and by which program, service or `ai-agent`; whether records already there are sorted too, and changed ones again; how many, and the cost, once and monthly; when it runs and the longest wait; how faults are told; each thing built; each `register-entry`, repeating each value it keeps; each weakness; what only the `owner` can do; the preview."
+unit-001002,governed-by,unit-000001
+unit-001002,permission,unit-000049
+unit-001002,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001002,dependency,unit-000560
+unit-001002,dependency,unit-000006
+unit-001002,dependency,unit-000002
+unit-001002,dependency,unit-000050
+unit-001002,dependency,unit-000420
+unit-001002,dependency,unit-000047
+unit-001002,value-type,text
+unit-001002,cardinality,exactly-one
