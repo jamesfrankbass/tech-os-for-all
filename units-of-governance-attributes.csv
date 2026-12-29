@@ -17595,3 +17595,19 @@ unit-001055,dependency,unit-000411
 unit-001055,produces,unit-001051
 unit-001055,status,active
 unit-001055,performer,agent
+unit-001056,unit-of-governance-type,process-step
+unit-001056,value,"Approve the recovery, with everything that is cancelled and replaced. Name instead each value you want changed."
+unit-001056,technical-statement,"The agent MUST show `asset-recovery-plan` whole, and what yes approves: each secret cancelled and replaced, what stops meanwhile, ending every sign-in to a lost account, who keeps access, and each `register-entry`, as `register-checks` requires. The `owner` MAY start what only a person can do before replying. Where a reply alters a value, each changing with it MUST be shown. The last reply after that sets `asset-recovery-approval` and each `register-entry`. Where the owner cannot act, the `successor` MAY reply, but sets no `register-entry`. A reply through an account `asset-incident` calls lost MUST NOT count. Without a yes, the agent changes nothing."
+unit-001056,governed-by,unit-000001
+unit-001056,permission,unit-000049
+unit-001056,name-evidence,unit-000072: An imperative verb names the action.
+unit-001056,dependency,unit-000047
+unit-001056,dependency,unit-000423
+unit-001056,dependency,unit-000416
+unit-001056,dependency,unit-001050
+unit-001056,needs,unit-001051
+unit-001056,produces,unit-001052
+unit-001056,produces,unit-000420
+unit-001056,status,active
+unit-001056,performer,person
+unit-001056,manual-reason,Cancelling a secret can stop a live service and cannot be undone. This safeguard stops an agent doing that on a false alarm.
