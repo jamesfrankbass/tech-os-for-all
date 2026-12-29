@@ -12894,11 +12894,12 @@ unit-000740,dependency,unit-000647
 unit-000740,dependency,unit-000388
 unit-000741,unit-of-governance-type,definition
 unit-000741,value,"A link that opens a file or folder to anyone who has it, without sign-in."
-unit-000741,technical-statement,"It is made by the service that holds the file, and works until it is closed or expires. A link that works only for a named person who signs in is not one, nor is the address of a published page or `repository`."
+unit-000741,technical-statement,"It is made by the service that holds the file, and works until it is closed or expires. A link that works only for a named person who signs in is not one, nor is the address of a `published-page` or `repository`."
 unit-000741,governed-by,unit-000001
 unit-000741,permission,unit-000049
 unit-000741,name-evidence,unit-000069: Appropriateness: public link is the everyday name for such a link.
 unit-000741,dependency,unit-000145
+unit-000741,dependency,unit-000917
 unit-000742,unit-of-governance-type,parameter
 unit-000742,value,"A text naming the file store proposed for a tech estate and every value it needs, set by the step that drafts it."
 unit-000742,technical-statement,"Opens with why a `file-store` is needed and known places of files. Compares keep, bring together or new, each with its fee and each `tech-risk` reduced or added, and recommends one, stating its account and region; who reads, changes or shares, by `person-role`; one standard for folder and file names; a backup, and whether outside the store's account; each test; each program and `scheduled-task`, in full; what moves, how converted, what becomes of originals; each `register-entry`; each secret's name; points for the owner's `file-index` `dataset-description`; what only the `owner` can do; each `public-link` seen, by file alone; each known weakness."
