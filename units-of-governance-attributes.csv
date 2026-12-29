@@ -17397,7 +17397,7 @@ unit-001037,status,active
 unit-001037,performer,agent
 unit-001038,unit-of-governance-type,process-step
 unit-001038,value,"Approve closing the asset, with everything that is copied, cancelled and deleted. Or name each value you want changed."
-unit-001038,technical-statement,"The agent MUST show `asset-closure-proposal` whole, in one message, and say what a yes approves: the copy, each secret and `plan` cancelled, each thing stopped or deleted, and writing each `register-entry`, as `register-checks` requires. Data only the `owner` can take out MUST be asked for here, as `guide-each-screen` requires; what only the owner can cancel MUST be shown as asked for once the copy is checked. Where the reply alters a value, the agent MUST show each changing with it. The last reply, given after seeing them, sets `asset-closure-approval` and each `register-entry`. Without a yes, nothing changes."
+unit-001038,technical-statement,"The agent MUST show `asset-closure-proposal` whole, in one message, and say what a yes approves: the copy, each secret and `plan` cancelled, each thing stopped, deleted or archived, and writing each `register-entry`, as `register-checks` requires. Data only the `owner` can take out MUST be asked for here, as `guide-each-screen` requires; what only the owner can cancel MUST be shown as asked for once the copy is checked. Where the reply alters a value, the agent MUST show each changing with it. The last reply, given after seeing them, sets `asset-closure-approval` and each `register-entry`. Without a yes, nothing changes."
 unit-001038,governed-by,unit-000001
 unit-001038,permission,unit-000049
 unit-001038,name-evidence,unit-000072: An imperative verb names the action.
