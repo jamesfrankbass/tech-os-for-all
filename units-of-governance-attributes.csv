@@ -16234,3 +16234,22 @@ unit-000952,prerequisite,unit-000170
 unit-000952,prerequisite,unit-000483
 unit-000952,status,active
 unit-000952,performer,agent
+unit-000953,unit-of-governance-type,process-step
+unit-000953,value,"Look at the preview. Say whether the page is for what your agent wrote. Approve it, or name each change you want."
+unit-000953,technical-statement,"The agent MUST give the preview's address, `page-proposal` and each `page-check` result, and say what a yes approves: that version, its purpose, address, readers, each `register-entry`, its source on the `main-branch`, undoing what fails. The approver is whom `approve-page-first` names; each `register-entry` also needs the `owner`'s yes, in this stop. The last yes to that version is the approval; on a no, nothing is served. Asking for a change approves nothing unless it is stated exactly, as `approve-once` allows; the next run starts at `draft-page`. No cause where `page-preview` names no preview or `page-approval` covers that version and `page-proposal`."
+unit-000953,governed-by,unit-000001
+unit-000953,permission,unit-000049
+unit-000953,name-evidence,unit-000072: An imperative verb names the action.
+unit-000953,dependency,unit-000918
+unit-000953,dependency,unit-000148
+unit-000953,dependency,unit-000923
+unit-000953,dependency,unit-000047
+unit-000953,dependency,unit-000669
+unit-000953,dependency,unit-000951
+unit-000953,needs,unit-000947
+unit-000953,needs,unit-000948
+unit-000953,produces,unit-000949
+unit-000953,produces,unit-000420
+unit-000953,status,active
+unit-000953,performer,person
+unit-000953,manual-reason,Only the approver rule `approve-page-first` names can accept what the page's readers will see. This safeguard stops an agent publishing by itself.
