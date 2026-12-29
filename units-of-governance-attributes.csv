@@ -16482,3 +16482,16 @@ unit-000970,dependency,unit-000006
 unit-000970,dependency,unit-000420
 unit-000970,value-type,text
 unit-000970,cardinality,exactly-one
+unit-000971,unit-of-governance-type,parameter
+unit-000971,value,"A text naming an entry option's proposal as its owner approved it, set by the owner."
+unit-000971,technical-statement,"The `entry-option-proposal` as the owner's last reply in the stop of `approve-entry-option` left it. The agent MUST record it on an `issue` of its working copy's repository before anything is built, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that `entry-option`. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000971,governed-by,unit-000001
+unit-000971,permission,unit-000049
+unit-000971,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000971,dependency,unit-000967
+unit-000971,dependency,unit-000970
+unit-000971,dependency,unit-000054
+unit-000971,dependency,unit-000375
+unit-000971,dependency,unit-000376
+unit-000971,value-type,text
+unit-000971,cardinality,exactly-one
