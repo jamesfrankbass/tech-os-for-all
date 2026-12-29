@@ -4065,9 +4065,10 @@ unit-000300,technical-statement,Placeholder. Applies each rule that names this r
 unit-000300,governed-by,unit-000001
 unit-000300,permission,unit-000049
 unit-000300,name-evidence,unit-000069: Appropriateness: shape is the everyday term for giving something its form.
+unit-000300,replaced-by,unit-000313
 unit-000300,member-of,unit-000115
 unit-000300,member-of,unit-000295
-unit-000300,status,placeholder
+unit-000300,status,retired
 unit-000300,dependency,unit-000303
 unit-000301,unit-of-governance-type,rule
 unit-000301,value,"Each response must suit the tone, length, reading level and reading device the owner set."
