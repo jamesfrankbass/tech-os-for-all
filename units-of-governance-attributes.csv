@@ -16459,3 +16459,12 @@ unit-000968,dependency,unit-000967
 unit-000968,dependency,unit-000917
 unit-000968,dependency,unit-000302
 unit-000968,dependency,unit-000315
+unit-000969,unit-of-governance-type,definition
+unit-000969,value,"What one person sends in at one time, under one entry option."
+unit-000969,technical-statement,"Words, values or files that a person sends from an `entry-surface`, or by another way in, under one `entry-option`. The device or program that sends it gives it a number that no other entry has. It is on its way until the receiving program confirms it, then saved, or waiting for the person where only they can settle a doubt. It is not a `register-entry`."
+unit-000969,governed-by,unit-000001
+unit-000969,permission,unit-000049
+unit-000969,name-evidence,unit-000069: Appropriateness: entry is the everyday word for what is entered.
+unit-000969,dependency,unit-000967
+unit-000969,dependency,unit-000968
+unit-000969,dependency,unit-000420
