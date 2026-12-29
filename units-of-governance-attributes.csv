@@ -17692,3 +17692,11 @@ unit-001061,dependency,unit-000416
 unit-001061,dependency,unit-001059
 unit-001061,dependency,unit-000317
 unit-001061,scope,wherever-adopted
+unit-001062,unit-of-governance-type,call-activity
+unit-001062,value,Run `connect-agent-account`.
+unit-001062,technical-statement,Call activity in `recover-estate-asset`.
+unit-001062,governed-by,unit-000001
+unit-001062,permission,unit-000049
+unit-001062,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001062,runs,unit-000170
+unit-001062,part-of,unit-001060
