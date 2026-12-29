@@ -12247,3 +12247,14 @@ unit-000772,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000772,member-of,unit-000209
 unit-000772,runs,unit-000170
 unit-000772,part-of,unit-000215
+unit-000773,unit-of-governance-type,call-activity
+unit-000773,value,Run `capture-request`.
+unit-000773,technical-statement,Call activity in `handle-request`.
+unit-000773,governed-by,unit-000001
+unit-000773,permission,unit-000049
+unit-000773,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000773,member-of,unit-000209
+unit-000773,runs,unit-000769
+unit-000773,part-of,unit-000215
+unit-000773,predecessor,unit-000771
+unit-000773,predecessor,unit-000772
