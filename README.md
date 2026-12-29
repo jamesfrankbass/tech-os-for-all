@@ -5,6 +5,7 @@ A catalogue of proven ways to set up and run work with people and AI agents. Use
 ## How to use it
 
 - **Start with [FOUNDATION.md](FOUNDATION.md).** It sets the one format every read dataset follows, how records are identified, named and changed, and how the checks run.
+- **Starting with nothing?** You need two things first: your own account at a repository host, and an AI agent program that can reach it. Then ask your agent to read this page and run `adopt-catalogue`.
 - **Nothing here binds you until you adopt it.** [FOUNDATION.md section 1](FOUNDATION.md#1-what-binds-whom) explains who is bound by what.
 
 ## What's in it
@@ -41,7 +42,7 @@ To bring a repository that adopted this catalogue up to date, ask your agent to 
 
 **One thing to know.** Your agent works through your account, so the repository host cannot tell the two of you apart. The protection guards against mistakes. What keeps decisions with you is that your agent follows these rules and leaves a record of every change.
 
-Each of these processes works the same for a person and for a company: connect your agent to your own host account, which must be allowed to administer the repository, or to create it where it is new. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
+Each of these processes works the same whoever owns the records, one person or an organisation. Whoever holds the access the work needs acts as the owner: connect your agent to your own host account, which must be allowed to administer the repository, or to create it where it is new. Their records are in the collection `repository-setup`. The rules for keeping every process this short are in `process-design`.
 
 ## Keep a register of what you rely on
 
@@ -53,31 +54,42 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 
 ## Set up everything you rely on
 
-In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent runs each step that is built, in order, and does not ask again for an answer you gave. Whenever it stops for you, and when it finishes, it shows every step of setting up what you rely on as one numbered list, each marked confirmed, waiting on you, waiting, not run or not built. The process is a placeholder until every step is built; the list shows how far it has come.
+In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent stops for you at most twice. First it shows every open choice in one list, each with its reason and the answer it recommends; one yes accepts them all. Then it lists what only you can do, provider by provider, each with its link. After that it runs each step you want, in order, and does not ask again for an answer you gave. What must wait for something else is left for a further run. The steps cover your repository, its register, organisations, people, server, AI agents, keys, look and feel, tools, the fields their replies hold, data, views, classifiers, the phone copy, files, domain names, pages, entry options and back-ups, and end with a review of the whole. When it finishes, and at each stop after its first run, it shows every step as one numbered list, each marked confirmed, not needed, not built, waiting on you, waiting or not run. You say once which steps you do without. The process is a placeholder until every process it runs is active and it has run once in an adopting repository.
 
 ## Run a session with your agent
 
 Give your agent one short instruction file that points here and restates none of these records. It holds where this catalogue is read, that the agent follows `conduct-session` and its rules, the values you set, and where your records and the session's written state are kept. The agent reads how to act from the records, so no rule in the file goes out of date.
 
+Ask your agent to "run `confirm-session-setup`" to have its program hand it these records as each session opens, and check that each reply holds its parts. It shows you what it would add to its own program, waits for one yes, and proves it in a new session. Each person who works with an agent does this once for each program on each machine. The process is a placeholder until it has run once in an adopting repository.
+
 Process `conduct-session` then runs each piece of work you ask for in these steps. A question gets an answer and nothing more; it is not a run.
 
 1. You say what you want.
-2. Where you brief a process, your agent finds out whether it exists already. If you keep your own repository and may write to this catalogue, it asks whether a process the catalogue lacks is for it too.
-3. Your agent settles what kind of session it is: a goal, a grill or a build.
-4. It states the goal in one sentence, with the checks that will show it is reached.
-5. Where the session is a grill or a build, that process runs here as a step of its own.
-6. It does everything else it can without you, and stops only for what you alone can give.
-7. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
+2. Your agent finds the process that governs that work and names it, or says that there is none.
+3. Where you brief a process, your agent finds out whether it exists already. If you keep your own repository and may write to this catalogue, it asks whether a process the catalogue lacks is for it too.
+4. It settles what kind of session it is: a goal, a grill or a build.
+5. It states the goal in one sentence, with the checks that will show it is reached.
+6. Where the session is a grill or a build, that process runs here as a step of its own.
+7. It does everything else it can without you, and stops only for what you alone can give.
+8. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
 
-For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with one line: the kind of session, the goal, the step reached, and whether it waits on you. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It keeps a written state, tells you how full the session is, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
+For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with the same parts in the same order: the link to the page of the session, where there is one; the progress; how full the session is; what it needs from you; and what that decides. The details follow. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It asks you each question once, tells you only what is new since its last reply, and gathers the results of work in the background into one reply where they can wait. Where it asks you to approve several things, it puts them in named groups, each approved in one go, and leaves out of that yes whatever is doubtful, needs an answer or needs a yes of its own. It keeps a written state, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
 
 Say "grill me" to have a plan or idea tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`.
 
 ## Changing this repository
 
-Ask for something to be added, changed or retired by opening an issue, or by telling your agent, which opens it for you. The owner decides on each request: accepts it with a priority of now, next or later, or declines it. Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Their records are in the collection `request-handling`.
+Everything here changes by one route, for people and agents alike. An ask to propose or draft a record takes it too, however small.
+1. **Ask.** Open an issue that says what you want and why, or tell your agent. An agent opens the issue before it drafts or proposes anything. It holds no secrets or private details, and where others can read it, the agent shows you its text and asks first.
+2. **Triage.** The owner accepts the request with a priority of now, next or later, or declines it. Process `triage-request` does this.
+3. **Draft and review.** Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Each record drafted has its own sub-issue. Process `prepare-proposed-change`, in the collection `approval`, a placeholder until it has run once from start to end, drafts the change, then has two fresh agents check it against every rule and repairs what they find, until neither finds anything that must stop it.
+4. **Decide and merge.** Every change is a reviewed pull request, decided by the owner. Process `close-request` merges it and closes the request.
 
-Every change is a reviewed pull request, decided by the owner. [FOUNDATION.md section 8](FOUNDATION.md#8-changing-this-file) covers changes to the foundation itself.
+Process `handle-request` joins these steps. It is a placeholder until it has run once from start to end, but rule `one-issue-per-request` holds already. The records are in the collection `request-handling`.
+
+Before any other work that changes or proposes something, an agent names the process that governs it, or says that there is none: rule `follow-applicable-process`.
+
+[FOUNDATION.md section 8](FOUNDATION.md#8-changing-this-file) covers changes to the foundation itself.
 
 ## Licence
 
