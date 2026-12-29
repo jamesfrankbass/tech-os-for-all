@@ -18162,3 +18162,11 @@ unit-001101,permission,unit-000049
 unit-001101,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001101,dependency,unit-001100
 unit-001101,dependency,unit-001093
+unit-001102,unit-of-governance-type,definition
+unit-001102,value,"The level of browser access for the sites of banks, tax offices and government."
+unit-001102,technical-statement,"The level after `passkey-sign-in`, whatever the site asks for at its entrance. Such a site is signed in to only at this level; its pages open to anyone are read at `open-page` or `rendered-page`. The person signs in at each visit, in a `screen-takeover`, and approves whatever the site asks them to approve. The browser is signed out when the visit ends, and keeps no sign-in. Rule `only-read-at-bank` says what the agent may do there."
+unit-001102,governed-by,unit-000001
+unit-001102,permission,unit-000049
+unit-001102,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001102,dependency,unit-001101
+unit-001102,dependency,unit-001093
