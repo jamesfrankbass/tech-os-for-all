@@ -15973,3 +15973,12 @@ unit-000932,permission,unit-000049
 unit-000932,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000932,runs,unit-000170
 unit-000932,part-of,unit-000392
+unit-000933,unit-of-governance-type,call-activity
+unit-000933,value,Run `propose-page-host`.
+unit-000933,technical-statement,Call activity in `confirm-page-host`.
+unit-000933,governed-by,unit-000001
+unit-000933,permission,unit-000049
+unit-000933,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000933,runs,unit-000927
+unit-000933,part-of,unit-000392
+unit-000933,predecessor,unit-000932
