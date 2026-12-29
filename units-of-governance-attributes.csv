@@ -14669,3 +14669,23 @@ unit-000895,dependency,unit-000352
 unit-000895,dependency,unit-000436
 unit-000895,value-type,text
 unit-000895,cardinality,exactly-one
+unit-000896,unit-of-governance-type,process-step
+unit-000896,value,"Start each AI agent declared on a server, through a declared task."
+unit-000896,technical-statement,"Runs only where the `estate-register` declares an `ai-agent` on a `server`. The agent MUST put on the `main-branch`, by `pull-request`, the files `agent-checklist` showed and the owner confirmed. The `task-command` of the `scheduled-task` that runs them MUST be only start-agent and the path of such a file, which bears its agent's `variable`. That file MUST install the program from its maker's own published source, MUST run it with the sign-in the `secret-store` holds, and MUST NOT print that. The `server` MUST start it again whenever it ends, until that task or the agent is `retired`. Its result: `server-agent-state`."
+unit-000896,governed-by,unit-000001
+unit-000896,permission,unit-000049
+unit-000896,name-evidence,unit-000072: An imperative verb names the action.
+unit-000896,dependency,unit-000359
+unit-000896,dependency,unit-000050
+unit-000896,dependency,unit-000436
+unit-000896,dependency,unit-000148
+unit-000896,dependency,unit-000437
+unit-000896,dependency,unit-000859
+unit-000896,dependency,unit-000017
+unit-000896,dependency,unit-000045
+unit-000896,needs,unit-000147
+unit-000896,needs,unit-000891
+unit-000896,needs,unit-000869
+unit-000896,produces,unit-000895
+unit-000896,status,active
+unit-000896,performer,agent
