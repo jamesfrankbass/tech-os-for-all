@@ -18379,3 +18379,24 @@ unit-001116,dependency,unit-001115
 unit-001116,contains,unit-001112
 unit-001116,contains,unit-000869
 unit-001116,contains,unit-000421
+unit-001117,unit-of-governance-type,governance-process
+unit-001117,value,Confirm that a phone's messages reach a copy their owner can read.
+unit-001117,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one messaging app on one phone its `owner` holds. Where and with what agent connection it runs: as `confirm-estate-register` states. Its steps meet `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-task`, `hold-secret-once` and `read-own-secret`. A lost phone is an `asset-incident`; its key MUST be removed at once. The app itself stays the `source`; a `read-dataset` of the messages is made from the copy by a run of `confirm-dataset`. The owner is stopped once beside the agent connection and what `seal-secret` asks; a run again after WAITING asks only what `seal-secret` asks."
+unit-001117,governed-by,unit-000001
+unit-001117,permission,unit-000049
+unit-001117,name-evidence,unit-000070: Copy is the everyday word for a second set of the same messages.
+unit-001117,dependency,unit-000047
+unit-001117,dependency,unit-000369
+unit-001117,dependency,unit-000375
+unit-001117,dependency,unit-000376
+unit-001117,dependency,unit-000460
+unit-001117,dependency,unit-000444
+unit-001117,dependency,unit-000857
+unit-001117,dependency,unit-000858
+unit-001117,dependency,unit-000871
+unit-001117,dependency,unit-000647
+unit-001117,dependency,unit-000006
+unit-001117,dependency,unit-000388
+unit-001117,dependency,unit-001050
+unit-001117,output,unit-001116
+unit-001117,status,placeholder
