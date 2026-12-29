@@ -13943,3 +13943,20 @@ unit-000864,dependency,unit-000436
 unit-000864,dependency,unit-000017
 unit-000864,value-type,text
 unit-000864,cardinality,exactly-one
+unit-000865,unit-of-governance-type,process-step
+unit-000865,value,"List each secret the tech estate uses, what it opens and what must happen to it."
+unit-000865,technical-statement,"The agent MUST read the `secret-register`, the `tool-register` and the `estate-register` on the `main-branch` of the repository whose working copy it runs in, and MUST look for each secret a call, task or agent needs. It MUST search the files and history of each `repository` the agent connection reaches for a readable copy, by a search that prints only where one stands, never the text. It MUST name each new `record` under FOUNDATION.md section 4 rules 5, 6 and 8, and MUST suggest each value it can work out, in the form `register-entry` allows."
+unit-000865,governed-by,unit-000001
+unit-000865,permission,unit-000049
+unit-000865,name-evidence,unit-000072: An imperative verb names the action.
+unit-000865,dependency,unit-000855
+unit-000865,dependency,unit-000503
+unit-000865,dependency,unit-000359
+unit-000865,dependency,unit-000148
+unit-000865,dependency,unit-000145
+unit-000865,dependency,unit-000002
+unit-000865,dependency,unit-000420
+unit-000865,needs,unit-000147
+unit-000865,produces,unit-000864
+unit-000865,status,active
+unit-000865,performer,agent
