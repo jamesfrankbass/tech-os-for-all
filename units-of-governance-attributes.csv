@@ -16801,3 +16801,15 @@ unit-000997,dependency,unit-000969
 unit-000997,dependency,unit-000002
 unit-000997,dependency,unit-000967
 unit-000997,scope,wherever-adopted
+unit-000998,unit-of-governance-type,process-step
+unit-000998,value,Settle which file to read and where its text goes. Settle whether it may go to an outside service.
+unit-000998,technical-statement,"The agent MUST take each point from the message or process that started the run, and MUST NOT ask for one already given. Where the file or folder is missing, or the file needs a `service-call` not yet allowed, the step MUST end as ACTION, naming each missing question for the `owner` in one message; a run after the answer asks nothing. Only the `owner`'s own word, or `use-approval` standing for that `service-call`, allows an outside service; the need of the process that started the run does not."
+unit-000998,governed-by,unit-000001
+unit-000998,permission,unit-000049
+unit-000998,name-evidence,unit-000072: An imperative verb names the action.
+unit-000998,dependency,unit-000047
+unit-000998,dependency,unit-000493
+unit-000998,dependency,unit-000502
+unit-000998,produces,unit-000990
+unit-000998,status,active
+unit-000998,performer,agent
