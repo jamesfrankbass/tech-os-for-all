@@ -12442,3 +12442,13 @@ unit-000787,produces,unit-000785
 unit-000787,prerequisite,unit-000786
 unit-000787,status,active
 unit-000787,performer,agent
+unit-000788,unit-of-governance-type,definition
+unit-000788,value,"A statement of where a proposed change stands, how it was assessed, and what is left for the owner."
+unit-000788,technical-statement,"Rule `deliver-output-every-run` says how it is given when a value is missing. The report MUST call the change ready to merge only where the last two assessments, one from each stance, name the branch's latest commit, neither has a blocking finding and each says the validator passed; it MUST then ask for the owner's decision. Otherwise the report MUST give each choice, or reason, that an `assessment-entry` holds."
+unit-000788,governed-by,unit-000001
+unit-000788,permission,unit-000049
+unit-000788,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000788,dependency,unit-000292
+unit-000788,contains,unit-000784
+unit-000788,contains,unit-000785
+unit-000788,member-of,unit-000111
