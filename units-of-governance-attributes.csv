@@ -16348,3 +16348,12 @@ unit-000960,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000960,runs,unit-000953
 unit-000960,part-of,unit-000393
 unit-000960,predecessor,unit-000959
+unit-000961,unit-of-governance-type,call-activity
+unit-000961,value,Run `record-register-entry`.
+unit-000961,technical-statement,Call activity in `publish-page`.
+unit-000961,governed-by,unit-000001
+unit-000961,permission,unit-000049
+unit-000961,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000961,runs,unit-000422
+unit-000961,part-of,unit-000393
+unit-000961,predecessor,unit-000960
