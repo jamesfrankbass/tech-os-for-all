@@ -12562,12 +12562,11 @@ unit-000712,status,active
 unit-000712,performer,agent
 unit-000713,unit-of-governance-type,process-step
 unit-000713,value,"Say which domain names you hold and where. Choose where their name records are kept. Approve the rest, or name each value you want changed."
-unit-000713,technical-statement,"The agent MUST show `domain-name-host-proposal` whole, in one message, and say what a reply approves: each fee, move, writing each `register-entry`, as `register-checks` requires, what the agent sets up, and each test and its removal. Where the reply adds a `domain-name` or changes a value, the agent MUST show each value that alters. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-host-approval` and each `register-entry`. An unknown value MUST be shown as awaited; the approval covers setting it, before `record-register-entry`, as `domain-name-host-access` or public registration shows, and changing others as `domain-name-host-access` or this approval states."
+unit-000713,technical-statement,"The agent MUST show `domain-name-host-proposal` whole, in one message, and say what a reply approves: each fee, move, writing each `register-entry`, as `register-checks` requires, what the agent sets up, each program included, and each test. Where the reply adds a `domain-name` or changes a value, the agent MUST show each value that alters. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-host-approval` and each `register-entry`. An unknown value MUST be shown as awaited. The approval covers setting it, replacing a value `domain-name-host-access` or public registration shows wrong, and what it says a finished move changes."
 unit-000713,governed-by,unit-000001
 unit-000713,permission,unit-000049
 unit-000713,name-evidence,unit-000072: An imperative verb names the action.
 unit-000713,dependency,unit-000423
-unit-000713,dependency,unit-000422
 unit-000713,dependency,unit-000702
 unit-000713,dependency,unit-000047
 unit-000713,dependency,unit-000708
