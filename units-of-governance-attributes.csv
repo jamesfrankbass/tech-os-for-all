@@ -8663,8 +8663,11 @@ KINDS = {"""", ""text/javascript"", ""module"", ""application/json""}
 PLAIN = r""[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*""
 OLDS = ""bgcolor|color|face|background|border|cellpadding|cellspacing|align|valign|width|height|size|rows|cols|nowrap|vlink|alink""
 # What the check refuses in a page's code. It reads code as text: it refuses code that holds one of these words or patterns, and cannot see one that code forms while it runs.
-STYLES = re.compile(r""""""(?i)style|css|font|animat|keyframe|shadow|HTMLUnsafe|insertRule|deleteRule|replaceSync|setProperty|\.sheet\b|(?:fg|bg|link|vlink|alink)color|[""'`](?:%s)[""'`]|\s(?:%s)=(?!=)|\.(?:%s|text|link)\s*=(?!=)"""""" % (OLDS, OLDS, OLDS))
-LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\b|\bReflect\b|\.\s*constructor\b|[""'`]constructor[""'`]|(?<!location)\.href\s*=(?!=)|[""'`]href[""'`]|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|set(?:Timeout|Interval)\s*\(\s*(?!function\b|async\b|\(|[A-Za-z_$][\w$]*\s*=>)|(?i:javascript)\s*:|createContextualFragment|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
+STYLES = re.compile(r""""""(?i)style|css|font|animat|keyframe|shadow|HTMLUnsafe|insertRule|deleteRule|replaceSync|setProperty|\.sheet\b|(?:fg|bg|link|vlink|alink)color|[""'`](?:%s)[""'`]|(?<!\blet)(?<!\bvar)(?<!\bconst)(?<!,)\s(?:%s)=(?!=)|\.(?:%s|text|link)\s*=(?!=)"""""" % (OLDS, OLDS, OLDS))
+LOADS = re.compile(r""""""\bimport\s*(?:\(|[""'`{*]|[A-Za-z_$][\w$]*\s*(?:,|from\b))|importScripts|\beval\b|\bFunction\b|\bReflect\b|\.\s*constructor\b|[""'`]constructor[""'`]|(?<!location)\.href\s*=(?!=)|[""'`]href[""'`]|Worker|orklet|addModule|WebAssembly|document\s*\.\s*write|(?:setAttribute(?:NS)?|createAttribute(?:NS)?)\s*\([^)]*?[""'`]on|<[A-Za-z][^<>]*\son[a-z]+\s*=|(?i:javascript)\s*:|createContextualFragment|\.src(?:set|doc)?\s*=(?!=)|[""'`]src(?:set|doc)?[""'`]|\ssrc(?:set|doc)?="""""")
+TIMER = re.compile(r""(?<![\w$])set(?:Timeout|Interval)\b"")
+GIVEN = re.compile(r""\s*\(\s*(?:async\b\s*)?(?:function\b|[A-Za-z_$][\w$]*\s*=>|\([^()]*(?:\([^()]*\)[^()]*)*\)\s*=>|([A-Za-z_$][\w$]*)\s*[,)])"")
+MADE = r""\bfunction\s+%s\s*\(|\bconst\s+%s\s*=\s*(?:async\b\s*)?(?:function\b|\([^()]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)""
 WRITTEN = re.compile(r""""""(?:[""'`>}]|\\n)\s*<\s*([A-Za-z][A-Za-z0-9-]*)|createElement(?:NS)?\([^)]*?[""'`]([A-Za-z][A-Za-z0-9-]*)[""'`]\s*[,)]"""""")
 UNWRITTEN = {""script"", ""link"", ""meta"", ""html"", ""head"", ""body"", ""title""}
 ASKS = {""input"", ""select"", ""textarea""}
@@ -8679,6 +8682,10 @@ def code(text):
     if found: out.append(""code holds %s, which can write a style, a size or a typeface"" % found.group(0))
     found = LOADS.search(text)
     if found: out.append(""code holds %s, which can load a file or run text as code; only a script element with a plain address may load code"" % found.group(0))
+    for found in TIMER.finditer(text):
+        given = GIVEN.match(text, found.end())
+        name = re.escape(given.group(1) or """") if given else """"
+        if not given or name and not re.search(MADE % (name, name), text): out.append(""code uses %s without giving it a function, written in place or named in the same code"" % found.group(0)); break
     for found in WRITTEN.finditer(text):
         tag = (found.group(1) or found.group(2)).lower()
         if tag in ASKS: out.append(""code writes <%s>; a field is written in the page, inside its response pane, where a template may hold it"" % tag); break
@@ -8836,22 +8843,20 @@ def differing():
     return out
 linked = [path for path in [""typefaces""] + sorted(wanted) if os.path.islink(os.path.join(folder, path))]
 if linked: end(""ACTION"", ""ask your agent to replace each shortcut in the page folder with a real file or folder, or to remove it: %s. This step writes nothing through a shortcut."" % some(linked))
-wrote = differing()
-try:
-    for path in wrote:
-        # Each file is written beside its place and then moved into it, so nothing outside the folder is written through a file shared with it.
-        full = os.path.join(folder, path)
+wrote, blocked = differing(), []
+for path in wrote:
+    # Each file is written beside its place and then moved into it, so nothing outside the folder is written through a file shared with it.
+    full = os.path.join(folder, path)
+    try:
         os.makedirs(os.path.dirname(full), exist_ok=True)
         if os.path.lexists(full + "".part""): os.unlink(full + "".part"")
         with os.fdopen(os.open(full + "".part"", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644), ""wb"") as target: target.write(wanted[path])
         os.replace(full + "".part"", full)
-except OSError: pass
-for path in wrote:
-    part = os.path.join(folder, path) + "".part""
-    try:
-        if os.path.lexists(part): os.unlink(part)
     except OSError: pass
-if differing(): end(""ACTION"", ""ask your agent to make the page folder writable, and to remove anything in it that is not a file at these places: %s. This step could not write them beside the page."" % some(differing()))
+    try:
+        if os.path.lexists(full + "".part""): os.unlink(full + "".part"")
+    except OSError: blocked.append(path + "".part"")
+if differing(): end(""ACTION"", ""ask your agent to make the page folder writable, and to remove anything in it that is not a file at these places: %s. This step could not write them beside the page."" % some(blocked + differing()))
 # 5. Each page in the folder, and each file of code in it.
 def inside(path):
     full = os.path.realpath(os.path.join(folder, path))
@@ -8951,9 +8956,10 @@ for path in sorted(codes):
         with io.open(os.path.join(folder, path), encoding=""utf-8"") as source: lines = source.read()
     except (OSError, UnicodeError): faults.append(""%s cannot be read as text"" % path); continue
     faults += [""%s: %s"" % (path, text) for text in code(lines)]
+hint = "" A word in a comment or a text held in code counts too: write it another way, or put the text in the page."" if [1 for text in faults if ""code holds "" in text or ""code uses "" in text] else """"
 state = ""%d design values, lowest contrast of text %.1f, smallest text %d px, least finger height %d px"" % (len(kind), lowest, min(pixels(amount[name]) for name in kind if kind[name] == ""text-size""), min(pixels(amount[name]) for name in kind if kind[name] == ""finger-height""))
 checked = ""each of the %d pages and %d files of code in the folder"" % (len(pages), len(codes))
-if faults: end(""ACTION"", ""ask your agent to correct the page so that it is built only from the design system, then to run this step again: %s. The stylesheet and typeface files beside it are as built."" % some(faults))
+if faults: end(""ACTION"", ""ask your agent to correct the page so that it is built only from the design system, then to run this step again: %s. The stylesheet and typeface files beside it are as built."" % some(faults) + hint)
 if wrote: end(""FIXED"", ""wrote %d of the %d files of the design system beside the page; this step found %s built only from it (%s)."" % (len(wrote), len(wanted), checked, state))
 end(""CONFIRMED"", ""this step found %s built only from the design system, and its %d files beside the page were already as built (%s)."" % (checked, len(wanted), state))
 PROGRAM
