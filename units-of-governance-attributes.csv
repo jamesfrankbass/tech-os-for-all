@@ -13516,3 +13516,17 @@ unit-000854,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000854,runs,unit-000853
 unit-000854,part-of,unit-000380
 unit-000854,predecessor,unit-000434
+unit-000859,unit-of-governance-type,definition
+unit-000859,value,"The place on a server that holds each secret used there, by a task or by an agent as its sign-in."
+unit-000859,technical-statement,"Each `server` holds one, as `server-build-text` makes it, under an account of its own that no task and no `ai-agent` can use. It looks every minute for a secret sealed for it, opens and keeps it, and erases each one whose `record` is `retired` or does not name this server as its holder; this is part of the server and not a `scheduled-task`. It never shows a secret. The passwords an `owner` signs in with are not kept there."
+unit-000859,governed-by,unit-000001
+unit-000859,permission,unit-000049
+unit-000859,name-evidence,unit-000069: Appropriateness: secret store is the established term for the one place software secrets are kept.
+unit-000859,dependency,unit-000436
+unit-000859,dependency,unit-000445
+unit-000859,dependency,unit-000050
+unit-000859,dependency,unit-000002
+unit-000859,dependency,unit-000045
+unit-000859,dependency,unit-000437
+unit-000859,dependency,unit-000047
+unit-000859,dependency,unit-000316
