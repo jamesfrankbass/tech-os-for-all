@@ -12466,3 +12466,12 @@ unit-000792,output,unit-000788
 unit-000792,member-of,unit-000115
 unit-000792,member-of,unit-000111
 unit-000792,status,placeholder
+unit-000789,unit-of-governance-type,call-activity
+unit-000789,value,Run `connect-agent-account`.
+unit-000789,technical-statement,Call activity in `prepare-proposed-change`.
+unit-000789,governed-by,unit-000001
+unit-000789,permission,unit-000049
+unit-000789,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000789,member-of,unit-000111
+unit-000789,runs,unit-000170
+unit-000789,part-of,unit-000792
