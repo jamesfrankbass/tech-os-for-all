@@ -16270,3 +16270,19 @@ unit-000954,prerequisite,unit-000170
 unit-000954,prerequisite,unit-000422
 unit-000954,status,active
 unit-000954,performer,agent
+unit-000955,unit-of-governance-type,definition
+unit-000955,value,"A statement of whether a page is published as approved, opens for its readers and can be put back."
+unit-000955,technical-statement,"The output of `publish-page`. The page is published when `page-design-state`, kept for that version, and `page-serving-state` are CONFIRMED or FIXED, and `register-state` is too or its step had no cause to run. It MUST give the address, readers, approver and the version to put back. Otherwise it MUST say what readers see now, any difference from the register, and where a further run starts: at `record-register-entry`, asking nothing, where this version's approval can stay; else at `draft-page`. A page its `owner` gives up MUST be taken down and, once it no longer answers, its `page-register` record `retired` by a `register-entry`."
+unit-000955,governed-by,unit-000001
+unit-000955,permission,unit-000049
+unit-000955,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000955,contains,unit-000478
+unit-000955,contains,unit-000421
+unit-000955,contains,unit-000950
+unit-000955,dependency,unit-000190
+unit-000955,dependency,unit-000951
+unit-000955,dependency,unit-000422
+unit-000955,dependency,unit-000047
+unit-000955,dependency,unit-000946
+unit-000955,dependency,unit-000045
+unit-000955,dependency,unit-000420
