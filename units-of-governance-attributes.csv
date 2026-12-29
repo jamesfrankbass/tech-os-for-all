@@ -14429,3 +14429,12 @@ unit-000874,permission,unit-000049
 unit-000874,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000874,runs,unit-000170
 unit-000874,part-of,unit-000382
+unit-000875,unit-of-governance-type,call-activity
+unit-000875,value,Run `draft-secret-checklist`.
+unit-000875,technical-statement,Call activity in `confirm-secret-store`.
+unit-000875,governed-by,unit-000001
+unit-000875,permission,unit-000049
+unit-000875,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000875,runs,unit-000865
+unit-000875,part-of,unit-000382
+unit-000875,predecessor,unit-000874
