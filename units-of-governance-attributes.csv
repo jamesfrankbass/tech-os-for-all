@@ -17447,7 +17447,7 @@ unit-001040,status,active
 unit-001040,performer,agent
 unit-001041,unit-of-governance-type,definition
 unit-001041,value,"A statement of whether an estate asset is closed, on which day, and where the copy of its data is."
-unit-001041,technical-statement,"The output of `close-estate-asset`. The asset is closed, and MUST be declared so with the day, only when `data-export-state`, `asset-closure-state` and `register-state` are CONFIRMED or FIXED; the day is when its `record` became `retired`. The agent MUST record it on the `issue` holding `asset-closure-approval`, with where the copy is, each cancelled secret's name and the day the `plan` ended. Otherwise it MUST say why, who is awaited and until when. After a yes, the next run starts at `export-asset-data` and asks no new approval; but at `propose-asset-closure`, for this asset, where something new needs it or the approval must change."
+unit-001041,technical-statement,"The asset is closed only when `data-export-state`, `asset-closure-state` and `register-state` are CONFIRMED or FIXED, dated when its `record` became `retired` or its `purpose` named it an `archived-asset`. The agent MUST record it on the `issue` holding `asset-closure-approval`, with any copy's place, each cancelled secret's name and the `plan`'s end; else why, who is awaited and until when. While the asset's yes stands, a run starts, `connect-agent-account` apart, at `record-register-entry` once `asset-closure-state` is CONFIRMED or FIXED and no `register-entry` must change; else at `propose-asset-closure`, for it, where something new needs it or the approval must change; else at `export-asset-data`."
 unit-001041,governed-by,unit-000001
 unit-001041,permission,unit-000049
 unit-001041,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -17461,6 +17461,11 @@ unit-001041,dependency,unit-001034
 unit-001041,dependency,unit-000355
 unit-001041,dependency,unit-001039
 unit-001041,dependency,unit-001037
+unit-001041,dependency,unit-001091
+unit-001041,dependency,unit-000170
+unit-001041,dependency,unit-000350
+unit-001041,dependency,unit-000422
+unit-001041,dependency,unit-000420
 unit-001042,unit-of-governance-type,governance-process
 unit-001042,value,Close an estate asset that is no longer used.
 unit-001042,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `estate-asset` the `estate-register` holds, other than a `domain-name`, which `keep-every-domain-name` keeps. One not held is declared first, by `confirm-estate-register`. Where and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `justify-by-tech-risk`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. `record-register-entry` MUST NOT run before `asset-closure-state` is CONFIRMED or FIXED. A run MUST hold at most two stops for the owner, beside the agent connection: the approval, then one list of what only the owner can do."
