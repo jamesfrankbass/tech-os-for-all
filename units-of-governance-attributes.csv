@@ -12328,3 +12328,13 @@ unit-000779,permission,unit-000049
 unit-000779,name-evidence,unit-000069: Transparency: names the group by what is done with it.
 unit-000779,dependency,unit-000047
 unit-000779,member-of,unit-000111
+unit-000780,unit-of-governance-type,definition
+unit-000780,value,An item put up for approval that rests on something the agent cannot show to be true.
+unit-000780,technical-statement,"An item of an `approval-group` is doubtful where a source it rests on is missing, unclear or contradicted by another, where any fact in it is a guess, or where whatever prepared it marked it unsure. A recommendation is not doubtful merely because the `owner` may choose otherwise. Where the `ai-agent` cannot tell whether an item is doubtful, it is. It stops being doubtful only when a source or the `owner` settles the doubt, never because its group is approved."
+unit-000780,governed-by,unit-000001
+unit-000780,permission,unit-000049
+unit-000780,name-evidence,unit-000069: Transparency: names the item by the doubt about it.
+unit-000780,dependency,unit-000779
+unit-000780,dependency,unit-000050
+unit-000780,dependency,unit-000047
+unit-000780,member-of,unit-000111
