@@ -16539,3 +16539,13 @@ unit-000974,dependency,unit-000963
 unit-000974,dependency,unit-000969
 unit-000974,output,unit-000973
 unit-000974,status,placeholder
+unit-000975,unit-of-governance-type,rule
+unit-000975,value,Each entry must stay on the device that made it until the receiving program confirms it is saved.
+unit-000975,technical-statement,"An `entry` MUST stay on the device, with its files, until the receiving program confirms that it holds all of it. One that could not be sent MUST be sent again without the person acting. The device MUST show the person which entries are on their way, saved or waiting for them, and MUST NOT show one as saved before that confirmation."
+unit-000975,governed-by,unit-000001
+unit-000975,permission,unit-000049
+unit-000975,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000975,rationale,"An entry that leaves the device before it is held elsewhere is gone when the connection breaks, and the person believes it was saved (loss)."
+unit-000975,dependency,unit-000969
+unit-000975,rule-execution,unit-000974
+unit-000975,scope,wherever-adopted
