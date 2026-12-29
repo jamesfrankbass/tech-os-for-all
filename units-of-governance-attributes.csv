@@ -14806,3 +14806,17 @@ unit-000899,needs,unit-000147
 unit-000899,produces,unit-000898
 unit-000899,status,active
 unit-000899,performer,agent
+unit-000900,unit-of-governance-type,definition
+unit-000900,value,"A statement of whether each AI agent is declared, confined and proved to work."
+unit-000900,technical-statement,"The output of `confirm-ai-agent`. The agents are confirmed when `agent-gap-listing` and `agent-work-state` are CONFIRMED, and each of `register-state`, `secret-store-state` and `server-agent-state` is CONFIRMED or FIXED, or its step had no cause to run. A WAITING state, or ACTION only for a secret not held, means the report is unfinished; once any awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again, except for a secret `secret-store-state` does not yet show as held."
+unit-000900,governed-by,unit-000001
+unit-000900,permission,unit-000049
+unit-000900,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000900,dependency,unit-000190
+unit-000900,dependency,unit-000422
+unit-000900,dependency,unit-000050
+unit-000900,contains,unit-000421
+unit-000900,contains,unit-000869
+unit-000900,contains,unit-000895
+unit-000900,contains,unit-000893
+unit-000900,contains,unit-000898
