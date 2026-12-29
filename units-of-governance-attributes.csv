@@ -13011,3 +13011,11 @@ unit-000823,status,active
 unit-000823,performer,agent
 unit-000823,dependency,unit-000302
 unit-000823,dependency,unit-000303
+unit-000824,unit-of-governance-type,definition
+unit-000824,value,A statement of whether an agent's program opens and checks each session as the records say.
+unit-000824,technical-statement,"The output of `confirm-session-setup`. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
+unit-000824,governed-by,unit-000001
+unit-000824,permission,unit-000049
+unit-000824,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000824,contains,unit-000820
+unit-000824,member-of,unit-000572
