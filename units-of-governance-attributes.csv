@@ -18317,3 +18317,12 @@ unit-001111,dependency,unit-000054
 unit-001111,dependency,unit-000375
 unit-001111,value-type,text
 unit-001111,cardinality,exactly-one
+unit-001112,unit-of-governance-type,parameter
+unit-001112,value,"A text naming whether a phone's messages reach their owner's own copy and can be read there, set by the step that proves it."
+unit-001112,technical-statement,"A `report-step-result` line giving the day of the newest copy, how many messages it holds and the day of the last one. It MUST be CONFIRMED or FIXED only when that copy opened with the kept secret, each refusal `prove-phone-copy` tests was shown, a later copy arrived with no person acting, and a missing one was reported. While only the next copy is awaited it MUST be WAITING, saying until when. Otherwise it MUST be ACTION, naming each fault. It MUST NOT hold a message, a name or a secret."
+unit-001112,governed-by,unit-000001
+unit-001112,permission,unit-000049
+unit-001112,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001112,dependency,unit-000190
+unit-001112,value-type,text
+unit-001112,cardinality,exactly-one
