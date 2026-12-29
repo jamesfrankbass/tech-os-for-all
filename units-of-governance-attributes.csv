@@ -13472,3 +13472,19 @@ unit-000851,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000851,runs,unit-000845
 unit-000851,part-of,unit-000831
 unit-000851,predecessor,unit-000850
+unit-000852,unit-of-governance-type,parameter
+unit-000852,value,"A text naming whether each provider lets in exactly the people declared, set by the step that applies the owner's changes."
+unit-000852,technical-statement,"Holds the result line rule `report-step-result` gives, from what each provider showed after the changes. It MUST be CONFIRMED or FIXED only when, for each `estate-asset` people sign in to whose `record` is not `retired`, the people its provider lets in, as read there or as an entry of the `owner-answer-log` says, are the people its `access-holder` values name; WAITING while an invitation is unaccepted; and ACTION otherwise. ACTION names each act left to the `owner` as `owner-action` states: the asset, the person, whether to give or withdraw access and at which level, and the direct link."
+unit-000852,governed-by,unit-000001
+unit-000852,permission,unit-000049
+unit-000852,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000852,dependency,unit-000190
+unit-000852,dependency,unit-000316
+unit-000852,dependency,unit-000002
+unit-000852,dependency,unit-000045
+unit-000852,dependency,unit-000354
+unit-000852,dependency,unit-000047
+unit-000852,dependency,unit-000160
+unit-000852,dependency,unit-000341
+unit-000852,value-type,text
+unit-000852,cardinality,exactly-one
