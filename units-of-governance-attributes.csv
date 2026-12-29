@@ -17847,3 +17847,17 @@ unit-001073,dependency,unit-001068
 unit-001073,dependency,unit-000045
 unit-001073,status,active
 unit-001073,performer,agent
+unit-001074,unit-of-governance-type,process-step
+unit-001074,value,"Approve how each asset is backed up, and do what only you can. Or name each value you want changed."
+unit-001074,technical-statement,"It has cause to run only where `estate-backup-proposal` differs from the latest `estate-backup-approval` or, asking only that, an act below is undone. The agent MUST show it whole and what yes approves: each fee, place, task, test restore and removal of the test copy, asset left without one, and `register-entry`. Each value changing with an altered one MUST be shown. After the yes, in that stop, the `owner` opens each place, makes each key pair where they keep their secrets, copies its public half where the approval says and keeps the private half for `seal-secret`, guided as `guide-each-screen` requires."
+unit-001074,governed-by,unit-000001
+unit-001074,permission,unit-000049
+unit-001074,name-evidence,unit-000072: An imperative verb names the action.
+unit-001074,needs,unit-001069
+unit-001074,produces,unit-001070
+unit-001074,produces,unit-000420
+unit-001074,dependency,unit-000047
+unit-001074,dependency,unit-000460
+unit-001074,status,active
+unit-001074,performer,person
+unit-001074,manual-reason,"Only the owner can accept a fee, open an account and say which data they can do without. This safeguard keeps the key that opens every copy in a person's hands."
