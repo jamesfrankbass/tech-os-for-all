@@ -9941,7 +9941,7 @@ unit-000595,status,active
 unit-000595,performer,agent
 unit-000596,unit-of-governance-type,process-step
 unit-000596,value,State the goal in one sentence. Add the checks that will show it is reached.
-unit-000596,technical-statement,Produces `session-goal` as its record states. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject.
+unit-000596,technical-statement,"Produces `session-goal` as its record states. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject. For each process whose `process-destination` in `session-state` is both, the checks MUST include that it is authorised as that value states and that rule `cross-test-both-versions` is met."
 unit-000596,governed-by,unit-000001
 unit-000596,permission,unit-000049
 unit-000596,name-evidence,unit-000072: An imperative verb names the action.
@@ -9949,6 +9949,7 @@ unit-000596,dependency,unit-000145
 unit-000596,dependency,unit-000578
 unit-000596,needs,unit-000575
 unit-000596,needs,unit-000305
+unit-000596,needs,unit-001156
 unit-000596,produces,unit-000576
 unit-000596,member-of,unit-000572
 unit-000596,status,active
@@ -10312,7 +10313,7 @@ unit-000600,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000600,member-of,unit-000572
 unit-000600,runs,unit-000595
 unit-000600,part-of,unit-000313
-unit-000600,predecessor,unit-000599
+unit-000600,predecessor,unit-001158
 unit-000601,unit-of-governance-type,call-activity
 unit-000601,value,Run `state-session-goal`.
 unit-000601,technical-statement,Call activity in `conduct-session`.
@@ -12028,3 +12029,95 @@ unit-000763,dependency,unit-000146
 unit-000763,dependency,unit-000147
 unit-000763,dependency,unit-000145
 unit-000763,member-of,unit-000142
+unit-001161,unit-of-governance-type,definition
+unit-001161,value,An owner's statement that they want work to recur or be done the same way each time.
+unit-001161,technical-statement,"Any words count, also where they call it a script, a job or a schedule. It covers a `governance-process` the `owner` already has and wants in the `catalogue`. One message MAY hold several, one for each process. A process is briefed where the owner gives one for it."
+unit-001161,governed-by,unit-000001
+unit-001161,permission,unit-000049
+unit-001161,name-evidence,"unit-000069: Transparency: names the statement by what it holds, the briefing of a process."
+unit-001161,dependency,unit-000012
+unit-001161,dependency,unit-000047
+unit-001161,dependency,unit-000205
+unit-001161,member-of,unit-000572
+unit-001161,preferred-term,process brief
+unit-001156,unit-of-governance-type,parameter
+unit-001156,value,"A choice naming where a briefed process will be authorised, set by the step that settles it."
+unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process, new or found, is to be authorised in the `repository` and in the `catalogue`. The value MUST be both where the owner said so and may write to a `catalogue` other than the `repository`, and only there. existing: otherwise, where the owner confirmed a process found, which is used, or changed where it is authorised. repository: otherwise, a new one is built for the `repository` alone."
+unit-001156,governed-by,unit-000001
+unit-001156,permission,unit-000049
+unit-001156,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001156,dependency,unit-001161
+unit-001156,dependency,unit-000578
+unit-001156,dependency,unit-000148
+unit-001156,dependency,unit-000047
+unit-001156,dependency,unit-000145
+unit-001156,dependency,unit-000205
+unit-001156,member-of,unit-000572
+unit-001156,value-type,enum
+unit-001156,cardinality,any
+unit-001156,allowed-value,existing
+unit-001156,allowed-value,repository
+unit-001156,allowed-value,both
+unit-001157,unit-of-governance-type,process-step
+unit-001157,value,Find out whether a briefed process exists already. Ask an owner who may write to the catalogue whether one it lacks is for it too.
+unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes doing nearly that work. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, if unclear; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination` as that record states."
+unit-001157,governed-by,unit-000001
+unit-001157,permission,unit-000049
+unit-001157,name-evidence,unit-000072: An imperative verb names the action.
+unit-001157,dependency,unit-000047
+unit-001157,dependency,unit-001161
+unit-001157,dependency,unit-000205
+unit-001157,dependency,unit-000145
+unit-001157,member-of,unit-000572
+unit-001157,needs,unit-000575
+unit-001157,produces,unit-001156
+unit-001157,status,active
+unit-001157,performer,agent
+unit-001158,unit-of-governance-type,call-activity
+unit-001158,value,Run `settle-process-destination`.
+unit-001158,technical-statement,Call activity in `conduct-session`.
+unit-001158,governed-by,unit-000001
+unit-001158,permission,unit-000049
+unit-001158,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001158,member-of,unit-000572
+unit-001158,runs,unit-001157
+unit-001158,part-of,unit-000313
+unit-001158,predecessor,unit-000599
+unit-001159,unit-of-governance-type,rule
+unit-001159,value,Each process built for a repository and the catalogue must have each version tested on the other's cases.
+unit-001159,technical-statement,"Applies where `process-destination` is both. A case: inputs, required result. Each limit, and each detail about a person or that `no-party-names` bars, MUST be a `parameter` in both versions, a detail's value only in the `repository`. Before the catalogue's version is authorised, the agent MUST write cases for each: usual, at and past each limit, details made up. An `ai-agent` with fresh context MUST run copies of both on every case, values alike, changing nothing real. A version failing one MUST be repaired and pass all, the repository's also in a real run. The catalogue's `request` MUST hold each case."
+unit-001159,governed-by,unit-000001
+unit-001159,permission,unit-000049
+unit-001159,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001159,dependency,unit-001156
+unit-001159,dependency,unit-000103
+unit-001159,dependency,unit-000014
+unit-001159,dependency,unit-000145
+unit-001159,dependency,unit-000050
+unit-001159,dependency,unit-000210
+unit-001159,rationale,Two versions of one process that are tested apart drift apart: the owner relies on one while everyone else adopts a different one.
+unit-001159,rule-execution,unit-000313
+unit-001159,scope,wherever-adopted
+unit-001159,member-of,unit-000572
+unit-001160,unit-of-governance-type,rule
+unit-001160,value,Each process an owner briefs must first have it settled whether it exists and where it will be authorised.
+unit-001160,technical-statement,"Applies whenever the `owner` of a `repository` gives a `process-brief`, also partway through a `session`. Before stating or restating `session-goal` or drafting anything for that process, the agent MUST carry out `settle-process-destination`, or, where the run is past it, do what it states within the step running; a goal another rule requires sooner MUST name the destination as open. Other work MAY go on meanwhile. `session-state` MUST hold, for each, `process-destination`, how access was established, what was searched and found, and the owner's exact answer. That answer changes `session-goal`, which MUST be stated or restated with the checks `state-session-goal` requires."
+unit-001160,governed-by,unit-000001
+unit-001160,permission,unit-000049
+unit-001160,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001160,dependency,unit-000047
+unit-001160,dependency,unit-000145
+unit-001160,dependency,unit-001161
+unit-001160,dependency,unit-000302
+unit-001160,dependency,unit-000576
+unit-001160,dependency,unit-001157
+unit-001160,dependency,unit-000578
+unit-001160,dependency,unit-001156
+unit-001160,dependency,unit-000596
+unit-001160,rationale,"A process briefed without this is built twice, or built for one owner and never reaches the others who need it."
+unit-001160,rule-execution,unit-000313
+unit-001160,scope,wherever-adopted
+unit-001160,session-hook,opening
+unit-001160,session-hook,person-message
+unit-001160,session-hook,pre-action
+unit-001160,member-of,unit-000572

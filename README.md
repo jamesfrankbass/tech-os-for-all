@@ -62,11 +62,12 @@ Give your agent one short instruction file that points here and restates none of
 Process `conduct-session` then runs each piece of work you ask for in these steps. A question gets an answer and nothing more; it is not a run.
 
 1. You say what you want.
-2. Your agent settles what kind of session it is: a goal, a grill or a build.
-3. It states the goal in one sentence, with the checks that will show it is reached.
-4. Where the session is a grill or a build, that process runs here as a step of its own.
-5. It does everything else it can without you, and stops only for what you alone can give.
-6. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
+2. Where you brief a process, your agent finds out whether it exists already. If you keep your own repository and may write to this catalogue, it asks whether a process the catalogue lacks is for it too.
+3. Your agent settles what kind of session it is: a goal, a grill or a build.
+4. It states the goal in one sentence, with the checks that will show it is reached.
+5. Where the session is a grill or a build, that process runs here as a step of its own.
+6. It does everything else it can without you, and stops only for what you alone can give.
+7. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
 
 For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with one line: the kind of session, the goal, the step reached, and whether it waits on you. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It keeps a written state, tells you how full the session is, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
 
