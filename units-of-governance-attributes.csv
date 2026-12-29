@@ -13544,3 +13544,18 @@ unit-000860,dependency,unit-000316
 unit-000860,member-of,unit-000108
 unit-000860,value-type,text
 unit-000860,cardinality,at-most-one
+unit-000861,unit-of-governance-type,definition
+unit-000861,value,The attribute on a secret's record naming the server that keeps it.
+unit-000861,technical-statement,"Key `secret-holder`. Value: the `variable` of the `record` in the `estate-register` that declares the `server` whose `secret-store` keeps the secret. Where two servers need one kind of secret, each has a secret of its own."
+unit-000861,governed-by,unit-000001
+unit-000861,permission,unit-000049
+unit-000861,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the server holding the secret."
+unit-000861,dependency,unit-000004
+unit-000861,dependency,unit-000017
+unit-000861,dependency,unit-000002
+unit-000861,dependency,unit-000359
+unit-000861,dependency,unit-000436
+unit-000861,dependency,unit-000859
+unit-000861,member-of,unit-000108
+unit-000861,value-type,text
+unit-000861,cardinality,at-most-one
