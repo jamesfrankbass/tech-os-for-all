@@ -14202,3 +14202,13 @@ unit-000869,dependency,unit-000862
 unit-000869,dependency,unit-000050
 unit-000869,value-type,text
 unit-000869,cardinality,exactly-one
+unit-000870,unit-of-governance-type,parameter
+unit-000870,value,"A text naming each secret with its sealed form, set by the owner."
+unit-000870,technical-statement,"The text the page gives, copied whole: one or more items separated by spaces, each the name of the `server`, the name of the secret and its sealed pieces. Only that server can open it, so it is not a secret and MAY be sent in a `session`. The same name given again replaces the secret held."
+unit-000870,governed-by,unit-000001
+unit-000870,permission,unit-000049
+unit-000870,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000870,dependency,unit-000436
+unit-000870,dependency,unit-000302
+unit-000870,value-type,text
+unit-000870,cardinality,at-most-one
