@@ -12072,3 +12072,13 @@ unit-001157,needs,unit-000575
 unit-001157,produces,unit-001156
 unit-001157,status,active
 unit-001157,performer,agent
+unit-001158,unit-of-governance-type,call-activity
+unit-001158,value,Run `settle-process-destination`.
+unit-001158,technical-statement,Call activity in `conduct-session`.
+unit-001158,governed-by,unit-000001
+unit-001158,permission,unit-000049
+unit-001158,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001158,member-of,unit-000572
+unit-001158,runs,unit-001157
+unit-001158,part-of,unit-000313
+unit-001158,predecessor,unit-000599
