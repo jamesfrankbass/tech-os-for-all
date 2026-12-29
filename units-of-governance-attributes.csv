@@ -13458,3 +13458,12 @@ unit-000850,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000850,runs,unit-000422
 unit-000850,part-of,unit-000831
 unit-000850,predecessor,unit-000849
+unit-000851,unit-of-governance-type,call-activity
+unit-000851,value,Run `list-organisation-gap`.
+unit-000851,technical-statement,Call activity in `confirm-organisation-register`.
+unit-000851,governed-by,unit-000001
+unit-000851,permission,unit-000049
+unit-000851,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000851,runs,unit-000845
+unit-000851,part-of,unit-000831
+unit-000851,predecessor,unit-000850
