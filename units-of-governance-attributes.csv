@@ -18201,3 +18201,21 @@ unit-001104,allowed-value,linked-sign-in
 unit-001104,allowed-value,passkey-sign-in
 unit-001104,allowed-value,bank-sign-in
 unit-001104,allowed-value,own-computer
+unit-001105,unit-of-governance-type,rule
+unit-001105,value,"Each website an agent opens must be opened at the lowest level that works, never above the one its owner approved."
+unit-001105,technical-statement,"An `ai-agent` MUST start at the level that last worked for that site, else at `open-page`, and go up one level only when blocked. From `human-check` up, it MUST use a `service-call` the site offers, where one does the work, before a browser. It MUST NOT go above the site's `browser-access-level`; to go higher it MUST propose the new value to the `owner`, by `confirm-estate-register`, and go on with other work. A level works only when the task's result was seen at the site. A task MUST NOT be called impossible while a higher level is untried or unasked."
+unit-001105,governed-by,unit-000001
+unit-001105,permission,unit-000049
+unit-001105,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001105,rationale,"Without settled levels each site is argued afresh: one agent gives up, the next asks for a password. A browser that is signed in can read, send, buy and delete as its owner, so its reach is agreed beforehand (leak). Some sites accept a request and do nothing."
+unit-001105,rule-execution,unit-000313
+unit-001105,dependency,unit-000050
+unit-001105,dependency,unit-001094
+unit-001105,dependency,unit-001097
+unit-001105,dependency,unit-000493
+unit-001105,dependency,unit-001104
+unit-001105,dependency,unit-000047
+unit-001105,dependency,unit-000369
+unit-001105,dependency,unit-000317
+unit-001105,scope,wherever-adopted
+unit-001105,session-hook,pre-action
