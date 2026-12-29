@@ -753,7 +753,7 @@ unit-000081,governed-by,unit-000001
 unit-000081,permission,unit-000049
 unit-000081,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000081,rationale,"Bundled changes cannot be assessed, approved or rejected separately."
-unit-000081,rule-execution,unit-000117
+unit-000081,rule-execution,unit-000792
 unit-000081,dependency,unit-000051
 unit-000081,member-of,unit-000109
 unit-000081,scope,wherever-adopted
@@ -1139,8 +1139,9 @@ unit-000117,technical-statement,Placeholder. Applies rule `one-change-per-commit
 unit-000117,governed-by,unit-000001
 unit-000117,permission,unit-000049
 unit-000117,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000117,replaced-by,unit-000792
 unit-000117,member-of,unit-000115
-unit-000117,status,placeholder
+unit-000117,status,retired
 unit-000118,unit-of-governance-type,governance-process
 unit-000118,value,Apply the edit in place rule within its scope.
 unit-000118,technical-statement,Placeholder. Applies rule `edit-in-place` within its scope; its steps are added in a later payload.
