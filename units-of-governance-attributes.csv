@@ -17414,3 +17414,19 @@ unit-001040,prerequisite,unit-000170
 unit-001040,prerequisite,unit-001039
 unit-001040,status,active
 unit-001040,performer,agent
+unit-001041,unit-of-governance-type,definition
+unit-001041,value,"A statement of whether an estate asset is closed, on which day, and where the copy of its data is."
+unit-001041,technical-statement,"The output of `close-estate-asset`. The asset is closed, and MUST be declared so with the day, only when `data-export-state`, `asset-closure-state` and `register-state` are CONFIRMED or FIXED; the day is when its `record` became `retired`. The agent MUST record it on the `issue` holding `asset-closure-approval`, with where the copy is, each cancelled secret's name and the day the `plan` ended. Otherwise it MUST say why, who is awaited and until when. After a yes, the next run starts at `export-asset-data` and asks no new approval; but at `propose-asset-closure`, for this asset, where something new needs it or the approval must change."
+unit-001041,governed-by,unit-000001
+unit-001041,permission,unit-000049
+unit-001041,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001041,contains,unit-001035
+unit-001041,contains,unit-001036
+unit-001041,contains,unit-000421
+unit-001041,dependency,unit-000002
+unit-001041,dependency,unit-000045
+unit-001041,dependency,unit-000054
+unit-001041,dependency,unit-001034
+unit-001041,dependency,unit-000355
+unit-001041,dependency,unit-001039
+unit-001041,dependency,unit-001037
