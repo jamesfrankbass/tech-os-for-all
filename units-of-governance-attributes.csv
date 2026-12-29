@@ -15755,3 +15755,20 @@ unit-000919,permission,unit-000049
 unit-000919,name-evidence,unit-000069: Appropriateness: stage is the everyday word for a point in a fixed order.
 unit-000919,dependency,unit-000917
 unit-000919,dependency,unit-000918
+unit-000920,unit-of-governance-type,definition
+unit-000920,value,"An estate asset that its owner declares, or is about to declare, for serving their published pages."
+unit-000920,technical-statement,"An `estate-asset` whose `record` in the `estate-register`, not `retired`, states in its `purpose` that it serves its `owner`'s pages. It MAY be a service a provider runs, a program on a `server`, or what a `repository-host` offers for this. One proposed or opened but not yet declared is called so too. The `domain-name` that leads to a `published-page` is not one, nor is the `repository` that keeps its source."
+unit-000920,governed-by,unit-000001
+unit-000920,permission,unit-000049
+unit-000920,name-evidence,unit-000069: Appropriateness: host is the established term for what serves a page.
+unit-000920,dependency,unit-000316
+unit-000920,dependency,unit-000002
+unit-000920,dependency,unit-000359
+unit-000920,dependency,unit-000045
+unit-000920,dependency,unit-000350
+unit-000920,dependency,unit-000047
+unit-000920,dependency,unit-000436
+unit-000920,dependency,unit-000144
+unit-000920,dependency,unit-000702
+unit-000920,dependency,unit-000917
+unit-000920,dependency,unit-000145
