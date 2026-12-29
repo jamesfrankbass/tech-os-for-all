@@ -18444,3 +18444,12 @@ unit-001122,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001122,runs,unit-000868
 unit-001122,part-of,unit-001117
 unit-001122,predecessor,unit-001121
+unit-001123,unit-of-governance-type,call-activity
+unit-001123,value,Run `seal-secret`.
+unit-001123,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001123,governed-by,unit-000001
+unit-001123,permission,unit-000049
+unit-001123,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001123,runs,unit-000871
+unit-001123,part-of,unit-001117
+unit-001123,predecessor,unit-001122
