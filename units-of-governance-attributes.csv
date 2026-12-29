@@ -13036,3 +13036,11 @@ unit-000825,dependency,unit-000584
 unit-000825,dependency,unit-000814
 unit-000825,dependency,unit-000813
 unit-000825,dependency,unit-000525
+unit-000826,unit-of-governance-type,call-activity
+unit-000826,value,Run `propose-session-setup`.
+unit-000826,technical-statement,Call activity in `confirm-session-setup`.
+unit-000826,governed-by,unit-000001
+unit-000826,permission,unit-000049
+unit-000826,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000826,runs,unit-000821
+unit-000826,part-of,unit-000825
