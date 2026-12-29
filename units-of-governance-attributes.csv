@@ -16958,3 +16958,17 @@ unit-001009,needs,unit-000147
 unit-001009,produces,unit-001002
 unit-001009,status,active
 unit-001009,performer,agent
+unit-001010,unit-of-governance-type,process-step
+unit-001010,value,"Look at the preview. Approve the classifier in one reply, or name what you want changed."
+unit-001010,technical-statement,"The agent MUST show `dataset-classifier-proposal` whole, in one message, and say what the reply approves: writing each `register-entry`, as rule `register-checks` requires, building each thing named, and each cost, shown apart. Where a reply changes a value, or an answer, the agent MUST show, in that stop, a new preview of the same records and each thing altered. The owner's last reply in that stop, given after seeing them, is the approval: it sets `dataset-classifier-approval` and each `register-entry`. The agent MUST guide each action the proposal lists for the owner within that stop, as rule `guide-each-screen` requires."
+unit-001010,governed-by,unit-000001
+unit-001010,permission,unit-000049
+unit-001010,name-evidence,unit-000072: An imperative verb names the action.
+unit-001010,dependency,unit-000423
+unit-001010,dependency,unit-000460
+unit-001010,needs,unit-001002
+unit-001010,produces,unit-001003
+unit-001010,produces,unit-000420
+unit-001010,manual-reason,"Only the owner can say which groups they want and whether the answers are right. This safeguard stops an agent spending money, or sending the owner's data to a service, by itself."
+unit-001010,status,active
+unit-001010,performer,person
