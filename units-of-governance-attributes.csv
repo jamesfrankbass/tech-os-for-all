@@ -12199,3 +12199,21 @@ unit-000768,dependency,unit-000211
 unit-000768,member-of,unit-000209
 unit-000768,value-type,text
 unit-000768,cardinality,exactly-one
+unit-000769,unit-of-governance-type,process-step
+unit-000769,value,Open one issue that records the ask in the person's own words. Do it before anything is drafted.
+unit-000769,technical-statement,"Where an open `issue` already records the ask, the agent MUST take it and open none. Else it MUST open one, holding the person's exact words, why, and what shows the `request` is complete, and MUST leave out each secret and private detail. An ask for separate outcomes MUST become one `issue` for each. Where others can read the repository, rule `ask-before-irreversible-action` holds. Where the `owner`'s words tell the agent to go ahead, they are its `triage`, as rule `triage-before-work` states, and the agent MUST record it and quote them on the `issue`."
+unit-000769,governed-by,unit-000001
+unit-000769,permission,unit-000049
+unit-000769,name-evidence,unit-000072: An imperative verb names the action.
+unit-000769,dependency,unit-000054
+unit-000769,dependency,unit-000210
+unit-000769,dependency,unit-000588
+unit-000769,dependency,unit-000213
+unit-000769,dependency,unit-000047
+unit-000769,member-of,unit-000209
+unit-000769,needs,unit-000575
+unit-000769,needs,unit-000147
+unit-000769,produces,unit-000768
+unit-000769,prerequisite,unit-000170
+unit-000769,status,active
+unit-000769,performer,agent
