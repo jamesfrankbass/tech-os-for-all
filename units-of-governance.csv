@@ -902,3 +902,4 @@ unit-000912,call-service-directly
 unit-000913,declare-call-once
 unit-000914,keep-service-tool-apart
 unit-000915,use-given-name
+unit-000916,confirm-suggested-name

@@ -15717,3 +15717,15 @@ unit-000915,dependency,unit-000303
 unit-000915,dependency,unit-000351
 unit-000915,dependency,unit-000045
 unit-000915,scope,wherever-adopted
+unit-000916,unit-of-governance-type,rule
+unit-000916,value,Each name an agent suggests for an item must be shown to the owner as a name of its own.
+unit-000916,technical-statement,"A text that asks the `owner` to confirm a `register-entry` MUST list, apart from the other values, each new `variable` the agent made, marked as its suggestion, with what it is taken from. A reply that confirms the entries confirms a name only where that list was shown. A name the owner gave MUST NOT be asked again."
+unit-000916,governed-by,unit-000001
+unit-000916,permission,unit-000049
+unit-000916,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000916,rationale,"A name is never changed once written. Among many other values its owner does not see it, and putting it right means a new record and every mention corrected (cost)."
+unit-000916,rule-execution,unit-000369
+unit-000916,dependency,unit-000047
+unit-000916,dependency,unit-000420
+unit-000916,dependency,unit-000017
+unit-000916,scope,wherever-adopted
