@@ -18280,3 +18280,17 @@ unit-001164,dependency,unit-000997
 unit-001164,dependency,unit-000799
 unit-001164,scope,wherever-adopted
 unit-001164,session-hook,pre-action
+unit-001109,unit-of-governance-type,rule
+unit-001109,value,"Each further run of a governance process must go on from what its owner already approved, and ask only for what is new."
+unit-001109,technical-statement,"Where a `governance-process` runs again, each earlier reply, yes or no, MUST stand with each `register-entry` value it set, until whoever gave it, or the `owner`, replaces it, or what it covers differs. The run MUST start where the process's records say, else at its starting steps; steps left out keep their values. A person MUST be asked nothing a standing reply settles or the run does not need, but an unfinished act MAY be asked for again. The run MUST change only what is not as approved. Repeating an action `ask-before-irreversible-action` covers MUST have a yes covering that repeat."
+unit-001109,governed-by,unit-000001
+unit-001109,permission,unit-000049
+unit-001109,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001109,rationale,"A run that stopped half way asked its owner for the same approval again, or lost what was approved."
+unit-001109,rule-execution,unit-000313
+unit-001109,dependency,unit-000012
+unit-001109,dependency,unit-000047
+unit-001109,dependency,unit-000420
+unit-001109,dependency,unit-000588
+unit-001109,member-of,unit-000143
+unit-001109,scope,wherever-adopted
