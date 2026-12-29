@@ -13147,3 +13147,14 @@ unit-000838,dependency,unit-000832
 unit-000838,member-of,unit-000108
 unit-000838,value-type,text
 unit-000838,cardinality,at-most-one
+unit-000839,unit-of-governance-type,definition
+unit-000839,value,The attribute on an organisation's record holding its own main web address.
+unit-000839,technical-statement,"Key `web-address`. Value: the `organisation`'s own main web address, as https or http, its host in small letters and at most a path; or none where it has none. A page about it that another party keeps is not its own."
+unit-000839,governed-by,unit-000001
+unit-000839,permission,unit-000049
+unit-000839,name-evidence,unit-000069: Appropriateness: web address is the everyday term for where a site is found.
+unit-000839,dependency,unit-000004
+unit-000839,dependency,unit-000832
+unit-000839,member-of,unit-000108
+unit-000839,value-type,text
+unit-000839,cardinality,at-most-one
