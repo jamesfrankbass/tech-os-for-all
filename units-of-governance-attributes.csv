@@ -14447,3 +14447,12 @@ unit-000876,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000876,runs,unit-000866
 unit-000876,part-of,unit-000382
 unit-000876,predecessor,unit-000875
+unit-000877,unit-of-governance-type,call-activity
+unit-000877,value,Run `record-register-entry`.
+unit-000877,technical-statement,Call activity in `confirm-secret-store`.
+unit-000877,governed-by,unit-000001
+unit-000877,permission,unit-000049
+unit-000877,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000877,runs,unit-000422
+unit-000877,part-of,unit-000382
+unit-000877,predecessor,unit-000876
