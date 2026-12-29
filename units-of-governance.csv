@@ -857,3 +857,4 @@ unit-000867,secret-page
 unit-000868,make-secret-page
 unit-000869,secret-store-state
 unit-000870,sealed-secret
+unit-000871,seal-secret

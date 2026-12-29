@@ -14212,3 +14212,16 @@ unit-000870,dependency,unit-000436
 unit-000870,dependency,unit-000302
 unit-000870,value-type,text
 unit-000870,cardinality,at-most-one
+unit-000871,unit-of-governance-type,process-step
+unit-000871,value,"Make each secret where it is issued, paste it on the page, and send back the sealed text."
+unit-000871,technical-statement,"The agent MUST give the owner the page with its folder, to open on a computer, or on a phone at an https address only the owner can open, where an `estate-asset` offers one. It MUST guide each action as rule `guide-each-screen` requires: how to make each secret with the least access its use needs and the longest life the owner accepts, and to keep an old one until `confirm-held-secret` says to cancel it. No cause to run where each secret `secret-page` names as not held, or `secret-checklist` to replace, has a sealed text its server must still open."
+unit-000871,governed-by,unit-000001
+unit-000871,permission,unit-000049
+unit-000871,name-evidence,unit-000072: An imperative verb names the action.
+unit-000871,dependency,unit-000460
+unit-000871,dependency,unit-000869
+unit-000871,needs,unit-000867
+unit-000871,produces,unit-000870
+unit-000871,status,active
+unit-000871,performer,person
+unit-000871,manual-reason,Only the owner can sign in where a secret is issued. This safeguard stops any agent from ever seeing one.
