@@ -18697,3 +18697,12 @@ unit-001145,permission,unit-000049
 unit-001145,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001145,runs,unit-001141
 unit-001145,part-of,unit-000318
+unit-001146,unit-of-governance-type,call-activity
+unit-001146,value,Run `give-estate-choice`.
+unit-001146,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001146,governed-by,unit-000001
+unit-001146,permission,unit-000049
+unit-001146,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001146,runs,unit-001142
+unit-001146,part-of,unit-000318
+unit-001146,predecessor,unit-001145
