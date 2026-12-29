@@ -18054,3 +18054,16 @@ unit-001090,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001090,runs,unit-001076
 unit-001090,part-of,unit-001060
 unit-001090,predecessor,unit-001065
+unit-001091,unit-of-governance-type,definition
+unit-001091,value,An estate asset closed by making it read-only where it stands.
+unit-001091,technical-statement,"Its provider shows it read-only, refuses a harmless change tried by whoever archived it, and still opens it to its `owner`. Its data stays; nothing runs in it. The agent archives it by a declared `service-call`, else the `owner` does. Its `record` stays, not `retired`, and its `purpose` says it is archived, so reviews and backups still cover it. The owner, or an agent with the owner's yes, undoes it: makes it writable again, puts its `purpose` back by a `register-entry`, and makes anew each secret still needed. A `repository` whose history is worth keeping SHOULD be archived, not deleted."
+unit-001091,governed-by,unit-000001
+unit-001091,permission,unit-000049
+unit-001091,name-evidence,unit-000069: Transparency: names the thing by what was done to it.
+unit-001091,dependency,unit-000047
+unit-001091,dependency,unit-000493
+unit-001091,dependency,unit-000002
+unit-001091,dependency,unit-000045
+unit-001091,dependency,unit-000350
+unit-001091,dependency,unit-000420
+unit-001091,dependency,unit-000145
