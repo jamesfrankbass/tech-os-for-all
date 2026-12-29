@@ -18516,3 +18516,16 @@ unit-001129,dependency,unit-001164
 unit-001129,produces,unit-001126
 unit-001129,status,active
 unit-001129,performer,agent
+unit-001130,unit-of-governance-type,process-step
+unit-001130,value,"Say who each person is, by number, in your own words. Leave out anyone you like. Then approve what will be saved."
+unit-001130,technical-statement,"The agent MUST show the people of `contact-group-list` in one message, and accept a reply that is spoken, incomplete or out of order. In the same stop it MUST show each value it would save for each person, and what the reply left open; the owner's last reply, given after seeing them, sets `contact-approval`. A person left out MUST NOT be offered again unless the owner asks. Each value MUST fit a key the dataset already has; a new key is another run, of `confirm-dataset`."
+unit-001130,governed-by,unit-000001
+unit-001130,permission,unit-000049
+unit-001130,name-evidence,unit-000072: An imperative verb names the action.
+unit-001130,dependency,unit-000047
+unit-001130,dependency,unit-000388
+unit-001130,needs,unit-001126
+unit-001130,produces,unit-001127
+unit-001130,status,active
+unit-001130,performer,person
+unit-001130,manual-reason,Only the owner knows who each person is to them. This safeguard stops an agent storing a guess about someone.
