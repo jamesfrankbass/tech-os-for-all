@@ -18340,3 +18340,19 @@ unit-001113,produces,unit-001110
 unit-001113,prerequisite,unit-000170
 unit-001113,status,active
 unit-001113,performer,agent
+unit-001114,unit-of-governance-type,process-step
+unit-001114,value,"Approve the proposal in one reply, or name each value you want changed. Then do each action on your phone, as your agent guides you."
+unit-001114,technical-statement,"It has cause to run only where `phone-copy-proposal` names what the latest `phone-copy-approval` lacks or, asking only that, an act below is undone. The agent MUST show `phone-copy-proposal` whole; a yes approves it and each `register-entry`, as `register-checks` requires. After the yes, guided as `guide-each-screen` requires, the owner puts the sending program on the phone, which makes its own key, and gives the agent the public half; turns the app's encrypted copy on with a new secret, off first where on with its secret lost; keeps it only where approved, for `seal-secret`; then makes a new copy."
+unit-001114,governed-by,unit-000001
+unit-001114,permission,unit-000049
+unit-001114,name-evidence,unit-000072: An imperative verb names the action.
+unit-001114,dependency,unit-000047
+unit-001114,dependency,unit-000423
+unit-001114,dependency,unit-000460
+unit-001114,dependency,unit-000871
+unit-001114,needs,unit-001110
+unit-001114,produces,unit-001111
+unit-001114,produces,unit-000420
+unit-001114,status,active
+unit-001114,performer,person
+unit-001114,manual-reason,Only the owner can unlock the phone and act in its apps. This safeguard stops an agent copying private messages without a yes.
