@@ -12406,3 +12406,22 @@ unit-000785,dependency,unit-000051
 unit-000785,member-of,unit-000111
 unit-000785,value-type,text
 unit-000785,cardinality,any
+unit-000786,unit-of-governance-type,process-step
+unit-000786,value,"Draft the change on one branch, one commit for each record. Run the validator on every commit. Check the draft yourself, and repair it."
+unit-000786,technical-statement,"The branch starts at the main branch's latest commit and covers the requests of one review round. Commits enter the `closing-batch` only once their request is final, as that record states. For a drafted change, `change-branch` is its existing branch. It MUST reserve each new record's ID, check each commit as FOUNDATION.md section 9 states, and the draft as `check-own-draft` requires. Each `script` added or changed MUST be run with usable, wrong and repeated input. Each `governance-process` added or changed MUST be thought through as a new adopter, an `owner` alone, an `owner` with helpers, and one who has everything."
+unit-000786,governed-by,unit-000001
+unit-000786,permission,unit-000049
+unit-000786,name-evidence,unit-000072: An imperative verb names the action.
+unit-000786,dependency,unit-000051
+unit-000786,dependency,unit-000059
+unit-000786,dependency,unit-000214
+unit-000786,dependency,unit-000042
+unit-000786,dependency,unit-000012
+unit-000786,dependency,unit-000047
+unit-000786,dependency,unit-000784
+unit-000786,dependency,unit-000223
+unit-000786,member-of,unit-000111
+unit-000786,needs,unit-000147
+unit-000786,produces,unit-000784
+unit-000786,status,active
+unit-000786,performer,agent
