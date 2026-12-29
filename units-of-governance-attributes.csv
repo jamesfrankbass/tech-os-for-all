@@ -4241,7 +4241,7 @@ unit-000317,dependency,unit-000316
 unit-000317,dependency,unit-000047
 unit-000318,unit-of-governance-type,governance-process
 unit-000318,value,Confirm a tech estate is set up as its rules require.
-unit-000318,technical-statement,"Placeholder until every process it runs is active and its steps meet rule `order-questions-earliest`. Covers one `tech-estate`, whose `estate-register` is kept in the repository whose working copy the agent runs in; `adopt-catalogue` makes that repository for a new estate. The agent MUST run, in step order, each call activity whose `runs` target is active. It MUST show `tech-estate-report` each time it stops for the owner, as well as when rule `deliver-output-every-run` requires. It MUST NOT ask a question again while its answer stands. The process MAY be run at any time. It applies each rule that names it in `rule-execution`."
+unit-000318,technical-statement,"Placeholder until every process it runs is active and its steps meet `order-questions-earliest`. Covers the `tech-estate` whose `estate-register` is in the repository the agent works in; `adopt-catalogue` makes a new estate's repository, `confirm-estate-register` its register. Two stops at most: `give-estate-choice` and `complete-listed-action`. Then it MUST run, in step order, each active process. It MUST NOT ask a person's step inside one again: `estate-choice-reply` or `owner-action-reply` sets its value, or awaits another run. In a run, work done for either list MUST NOT be repeated. It applies each rule that names it in `rule-execution` and MAY run at any time."
 unit-000318,governed-by,unit-000001
 unit-000318,permission,unit-000049
 unit-000318,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4250,6 +4250,11 @@ unit-000318,dependency,unit-000197
 unit-000318,dependency,unit-000359
 unit-000318,dependency,unit-000273
 unit-000318,dependency,unit-001162
+unit-000318,dependency,unit-000029
+unit-000318,dependency,unit-001142
+unit-000318,dependency,unit-001144
+unit-000318,dependency,unit-001138
+unit-000318,dependency,unit-001140
 unit-000318,output,unit-000379
 unit-000318,member-of,unit-000115
 unit-000318,status,placeholder

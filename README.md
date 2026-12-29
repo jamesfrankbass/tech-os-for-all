@@ -53,7 +53,7 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 
 ## Set up everything you rely on
 
-In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent runs each step that is built, in order, and does not ask again for an answer you gave. Whenever it stops for you, and when it finishes, it shows every step of setting up what you rely on as one numbered list, each marked confirmed, waiting on you, waiting, not run or not built. The process is a placeholder until every step is built; the list shows how far it has come.
+In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent stops for you at most twice. First it shows every open choice in one list, each with its reason and the answer it recommends; one yes accepts them all. Then it lists what only you can do, provider by provider, each with its link. After that it runs each step that is built, in order, and does not ask again for an answer you gave. What must wait for something else is left for a further run. When it finishes, and at each stop after its first run, it shows every step of setting up what you rely on as one numbered list, each marked confirmed, waiting on you, waiting, not run or not built. The process is a placeholder until every step is built; the list shows how far it has come.
 
 ## Run a session with your agent
 
