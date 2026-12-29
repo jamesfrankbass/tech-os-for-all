@@ -6227,6 +6227,8 @@ unit-000396,technical-statement,Call activity in `confirm-tech-estate`.
 unit-000396,governed-by,unit-000001
 unit-000396,permission,unit-000049
 unit-000396,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000396,answered-by,unit-001146
+unit-000396,answered-by,unit-001148
 unit-000396,predecessor,unit-001150
 unit-000396,runs,unit-000380
 unit-000396,part-of,unit-000318
