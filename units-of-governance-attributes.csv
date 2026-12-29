@@ -13559,3 +13559,14 @@ unit-000861,dependency,unit-000859
 unit-000861,member-of,unit-000108
 unit-000861,value-type,text
 unit-000861,cardinality,at-most-one
+unit-000862,unit-of-governance-type,definition
+unit-000862,value,The attribute on a secret's record stating how its owner makes it stop working.
+unit-000862,technical-statement,"Key `cancel-route`. Value: where, at the party that issued the secret, its `owner` cancels it: the page or menu, in one line."
+unit-000862,governed-by,unit-000001
+unit-000862,permission,unit-000049
+unit-000862,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the way to cancel."
+unit-000862,dependency,unit-000004
+unit-000862,dependency,unit-000047
+unit-000862,member-of,unit-000108
+unit-000862,value-type,text
+unit-000862,cardinality,at-most-one
