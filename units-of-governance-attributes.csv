@@ -14689,3 +14689,90 @@ unit-000896,needs,unit-000869
 unit-000896,produces,unit-000895
 unit-000896,status,active
 unit-000896,performer,agent
+unit-000897,unit-of-governance-type,process-step
+unit-000897,value,List each AI agent whose details or reach are not declared whole.
+unit-000897,technical-statement,"Reads the `estate-register`, `secret-register`, `task-register` and `tool-register` on the `main-branch` of the repository whose working copy it runs in; writes nothing. Its result MUST be as `agent-gap-listing` states. It runs whether or not `record-register-entry` had cause to run."
+unit-000897,governed-by,unit-000001
+unit-000897,permission,unit-000049
+unit-000897,name-evidence,unit-000072: An imperative verb names the action.
+unit-000897,dependency,unit-000359
+unit-000897,dependency,unit-000442
+unit-000897,dependency,unit-000503
+unit-000897,dependency,unit-000148
+unit-000897,dependency,unit-000422
+unit-000897,dependency,unit-000855
+unit-000897,needs,unit-000147
+unit-000897,produces,unit-000893
+unit-000897,status,placeholder
+unit-000897,prerequisite,unit-000170
+unit-000897,script,"set -uf
+program='import csv, io, os, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+import re
+assets, secrets, tasks, tools = load(""estate-register""), load(""secret-register""), dict(load(""task-register"")), load(""tool-register"")
+agents = {name: mine for name, mine in assets if mine.get(""asset-kind"") == [""ai-agent""]}
+ended, kinds = set(), {}
+for number, key, text in table(sys.argv[1] + ""/estate-register-attributes.csv""):
+    if key == ""asset-kind"": kinds[number] = text
+    if (key, text) == (""status"", ""retired""): ended.add(number)
+gone = {name for number, name in table(sys.argv[1] + ""/estate-register.csv"") if number in ended and kinds.get(number) == ""ai-agent""} - {name for name, mine in assets}
+faults = []
+for name, mine in agents.items():
+    lacks = [key for key in (""purpose"", ""owning-account"", ""location"", ""plan"", ""monthly-fee"", ""exit-route"") if not mine.get(key)]
+    if lacks: faults.append(""%s lacks %s"" % (name, "", "".join(lacks)))
+    if not any(name in other.get(""access-holder"", []) for held, other in assets if held != name): faults.append(""no asset names %s among its access holders, so what it can reach is not declared"" % name)
+for kind, register, key in ((""asset"", assets, ""access-holder""), (""secret"", secrets, ""secret-asset"")):
+    for name, mine in register: faults += [""the %s of the %s %s still names %s, an AI agent no longer in use"" % (key, kind, name, old) for old in mine.get(key, []) if old in gone]
+for call, mine in tools:
+    for caller in mine.get(""permitted-caller"", []):
+        if caller not in tasks and caller not in agents: faults.append(""the call %s names %s as a permitted caller, which is neither a scheduled task nor an AI agent in use"" % (call, caller))
+print(""%d|%s"" % (len(agents), "". "".join(faults).replace(""|"", "" "") or ""none""))'
+registers=""estate-register secret-register task-register tool-register""
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+plain() { printf '%s' ""$1"" | tr - ' '; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+held=""""
+for reg in $registers; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done
+  held=""$held $reg""
+done
+case "" $held "" in *"" estate-register ""*) ;; *) stop ""run confirm-ai-agent from its checklist; the main branch of $name holds no estate register, so no AI agent is declared."";; esac
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
+found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the registers of $name; their tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+count=${found%%|*}; faults=${found#*|}
+[ ""$count"" != 0 ] || stop ""run confirm-ai-agent from its checklist; the estate register of $name declares no AI agent, though one runs this step.""
+[ ""$faults"" = none ] || stop ""give your agent what is missing: $faults.""
+echo ""CONFIRMED: each of the $count AI agents $name declares holds its account, place, plan, fee and exit route, and is named by each asset it can reach; each permitted caller of a service call is in use; no asset, secret or call names an agent no longer in use.""
+"
