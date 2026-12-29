@@ -5901,12 +5901,20 @@ unit-000381,dependency,unit-000050
 unit-000381,status,placeholder
 unit-000382,unit-of-governance-type,governance-process
 unit-000382,value,Confirm each secret is held only in the declared secret store.
-unit-000382,technical-statement,"Placeholder. A secret store is the one place an owner declares for holding each secret, as rule `no-secret-in-register` defines a secret. Its output and steps are added in a later review round."
+unit-000382,technical-statement,"Placeholder until it has run once in an adopting repository. Covers the `secret-register` and each `secret-store` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`. Replacing or cancelling a secret, and creating a `server` again, are each a further run; a server made again holds no secret until each is sealed for it anew."
 unit-000382,governed-by,unit-000001
 unit-000382,permission,unit-000049
 unit-000382,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000382,output,unit-000873
 unit-000382,dependency,unit-000315
 unit-000382,dependency,unit-000376
+unit-000382,dependency,unit-000855
+unit-000382,dependency,unit-000859
+unit-000382,dependency,unit-000436
+unit-000382,dependency,unit-000369
+unit-000382,dependency,unit-000423
+unit-000382,dependency,unit-000375
+unit-000382,dependency,unit-000460
 unit-000382,status,placeholder
 unit-000383,unit-of-governance-type,governance-process
 unit-000383,value,Confirm the owner chose a design system and approved its sample page.
