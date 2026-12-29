@@ -18676,3 +18676,16 @@ unit-001143,needs,unit-001138
 unit-001143,produces,unit-001139
 unit-001143,status,active
 unit-001143,performer,agent
+unit-001144,unit-of-governance-type,process-step
+unit-001144,value,"Do what the list names, one provider at a time. Send what each line asks for in one reply."
+unit-001144,technical-statement,"The second and last stop, left out where the list holds no act. The agent MUST show `owner-action-list` whole, below `tech-estate-report`, then guide each act as rule `guide-each-screen` requires. Where an act fails, it MUST say at once whether anything was made or charged. An act that cannot be finished MUST be set aside for a further run and MUST NOT hold up the others. A secret MUST go straight to the place its process names, never into a message. The reply sets `owner-action-reply`."
+unit-001144,governed-by,unit-000001
+unit-001144,permission,unit-000049
+unit-001144,name-evidence,unit-000072: An imperative verb names the action.
+unit-001144,dependency,unit-000379
+unit-001144,dependency,unit-000460
+unit-001144,needs,unit-001139
+unit-001144,produces,unit-001140
+unit-001144,status,active
+unit-001144,performer,person
+unit-001144,manual-reason,"Only the owner can sign in to their own accounts, accept a provider's terms and pay."
