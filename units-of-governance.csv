@@ -965,3 +965,4 @@ unit-000975,keep-entry-until-saved
 unit-000976,save-entry-once
 unit-000977,keep-replaced-value
 unit-000978,undo-whole-entry
+unit-000979,record-entry-origin

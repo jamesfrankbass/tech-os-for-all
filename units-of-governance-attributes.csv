@@ -16584,3 +16584,15 @@ unit-000978,dependency,unit-000969
 unit-000978,dependency,unit-000002
 unit-000978,rule-execution,unit-000974
 unit-000978,scope,wherever-adopted
+unit-000979,unit-of-governance-type,rule
+unit-000979,value,"Each change made by an entry must be traceable to who sent it, by which way in and when."
+unit-000979,technical-statement,"Each value or `record` that an `entry` adds, corrects or hides MUST lead back to that entry, by its number. The entry MUST hold the person who sent it, taken from their sign-in, never from what they typed, or, where the option lets in people without one, stated as unknown; the way in; the `entry-option`; and the time it was sent."
+unit-000979,governed-by,unit-000001
+unit-000979,permission,unit-000049
+unit-000979,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000979,rationale,"A record nobody can trace cannot be trusted, corrected with its sender or undone with the rest of its entry (loss)."
+unit-000979,dependency,unit-000969
+unit-000979,dependency,unit-000967
+unit-000979,dependency,unit-000002
+unit-000979,rule-execution,unit-000974
+unit-000979,scope,wherever-adopted
