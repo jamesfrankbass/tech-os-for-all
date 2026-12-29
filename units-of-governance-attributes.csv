@@ -16609,3 +16609,20 @@ unit-000980,dependency,unit-000967
 unit-000980,dependency,unit-000302
 unit-000980,rule-execution,unit-000974
 unit-000980,scope,wherever-adopted
+unit-000981,unit-of-governance-type,process-step
+unit-000981,value,"Read the owner's words, the registers and the options there are. Propose one entry option and everything it needs. Make nothing."
+unit-000981,technical-statement,"The agent MUST read what the `owner` has said, each `register` on the main branch of its working copy's repository, each `entry-option`, and each `read-dataset` concerned. Where no `entry-surface` stands, the run ends and `publish-page` runs first, the `entry-surface` counting as the page the `owner` names; where a dataset is not declared or built, or lacks a key or action the option needs, `confirm-dataset` does. It MUST prefer changing an option that nearly serves, and suggest every value the owner has not given. It MUST NOT make or ask anything. `entry-option-proposal` holds what its record states."
+unit-000981,governed-by,unit-000001
+unit-000981,permission,unit-000049
+unit-000981,name-evidence,unit-000072: An imperative verb names the action.
+unit-000981,dependency,unit-000388
+unit-000981,dependency,unit-000967
+unit-000981,dependency,unit-000968
+unit-000981,dependency,unit-000047
+unit-000981,dependency,unit-000393
+unit-000981,dependency,unit-000006
+unit-000981,dependency,unit-000411
+unit-000981,needs,unit-000147
+unit-000981,produces,unit-000970
+unit-000981,status,active
+unit-000981,performer,agent
