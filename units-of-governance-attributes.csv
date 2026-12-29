@@ -16683,3 +16683,12 @@ unit-000986,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000986,runs,unit-000982
 unit-000986,part-of,unit-000974
 unit-000986,predecessor,unit-000985
+unit-000987,unit-of-governance-type,call-activity
+unit-000987,value,Run `record-register-entry`.
+unit-000987,technical-statement,Call activity in `confirm-entry-option`.
+unit-000987,governed-by,unit-000001
+unit-000987,permission,unit-000049
+unit-000987,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000987,runs,unit-000422
+unit-000987,part-of,unit-000974
+unit-000987,predecessor,unit-000986
