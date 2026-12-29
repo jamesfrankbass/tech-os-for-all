@@ -17700,3 +17700,12 @@ unit-001062,permission,unit-000049
 unit-001062,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001062,runs,unit-000170
 unit-001062,part-of,unit-001060
+unit-001063,unit-of-governance-type,call-activity
+unit-001063,value,Run `draft-asset-recovery`.
+unit-001063,technical-statement,Call activity in `recover-estate-asset`.
+unit-001063,governed-by,unit-000001
+unit-001063,permission,unit-000049
+unit-001063,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001063,runs,unit-001055
+unit-001063,part-of,unit-001060
+unit-001063,predecessor,unit-001062
