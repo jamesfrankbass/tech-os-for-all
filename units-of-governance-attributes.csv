@@ -18493,3 +18493,13 @@ unit-001127,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001127,dependency,unit-000054
 unit-001127,value-type,text
 unit-001127,cardinality,exactly-one
+unit-001128,unit-of-governance-type,parameter
+unit-001128,value,"A text naming whether each approved value about a group of people is saved, set by the step that saves them."
+unit-001128,technical-statement,"A `report-step-result` line giving counts only: people described, left out and still to describe. It MUST be CONFIRMED or FIXED only when each value of `contact-approval`, and no other, was read back from the dataset, and each extract the drafting made is deleted. Otherwise it MUST be ACTION, naming what is missing by number. It MUST NOT hold a name or a detail of a person."
+unit-001128,governed-by,unit-000001
+unit-001128,permission,unit-000049
+unit-001128,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001128,dependency,unit-000190
+unit-001128,dependency,unit-001127
+unit-001128,value-type,text
+unit-001128,cardinality,exactly-one
