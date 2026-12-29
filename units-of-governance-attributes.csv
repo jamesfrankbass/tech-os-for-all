@@ -7143,7 +7143,7 @@ unit-000440,value-type,text
 unit-000440,cardinality,at-most-one
 unit-000441,unit-of-governance-type,definition
 unit-000441,value,The attribute on a scheduled task's record holding the command the server runs.
-unit-000441,technical-statement,"Key `task-command`. Value: one line that the `server` gives to the bash shell, under an account without administrator rights, in its copy of the `main-branch` of the `repository`. There TASK_NAME holds the task's `variable` and TASK_DATA names a folder for working files, which the task MUST be able to make again. Longer work, and any line that would hold a comma or a vertical bar, is a file in the repository that the line runs. The value MUST NOT hold a secret."
+unit-000441,technical-statement,"Key `task-command`. Value: one line the `server` gives the bash shell, under an account without administrator rights, in a copy of the `main-branch` made for that run, from which it cannot change the `repository`. There TASK_NAME holds the task's `variable`, TASK_DATA names a folder for files the task MUST be able to make again, and CALL_USES names the file where the task leaves each use as one line of call, key and value, as rule `log-every-call` requires. Longer work, or a line with a comma or vertical bar, is a file it runs. The value MUST NOT hold a secret."
 unit-000441,governed-by,unit-000001
 unit-000441,permission,unit-000049
 unit-000441,name-evidence,unit-000069: Appropriateness: command is the established computing term for an instruction given to a shell.
