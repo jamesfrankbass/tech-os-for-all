@@ -16058,3 +16058,16 @@ unit-000941,dependency,unit-000047
 unit-000941,member-of,unit-000108
 unit-000941,value-type,text
 unit-000941,cardinality,at-most-one
+unit-000942,unit-of-governance-type,definition
+unit-000942,value,The attribute on a page's register record stating the web address at which its readers open it.
+unit-000942,technical-statement,"Key `page-address`. Value: the whole web address of the `published-page`, on a secure connection, scheme included, holding no space, question mark, number sign or sign-in detail, its host in lower case and no port 443 written. No two records not `retired` hold the same one; two that differ only by a final slash are the same. Where another address also opens the page, it is the one its `owner` gives to readers."
+unit-000942,governed-by,unit-000001
+unit-000942,permission,unit-000049
+unit-000942,name-evidence,unit-000069: Appropriateness: address is the everyday word for where a page is opened.
+unit-000942,dependency,unit-000004
+unit-000942,dependency,unit-000917
+unit-000942,dependency,unit-000045
+unit-000942,dependency,unit-000047
+unit-000942,member-of,unit-000108
+unit-000942,value-type,text
+unit-000942,cardinality,at-most-one
