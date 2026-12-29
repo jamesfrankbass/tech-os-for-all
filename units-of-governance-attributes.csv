@@ -18130,3 +18130,11 @@ unit-001097,permission,unit-000049
 unit-001097,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001097,dependency,unit-001096
 unit-001097,dependency,unit-001093
+unit-001098,unit-of-governance-type,definition
+unit-001098,value,The level of browser access at which a site opens only to an account and its password.
+unit-001098,technical-statement,"The level after `human-check`. The person signs in, in a `screen-takeover`. Where rule `separate-agent-browser` allows, the browser stays signed in until the site ends that; otherwise the person signs in at each visit."
+unit-001098,governed-by,unit-000001
+unit-001098,permission,unit-000049
+unit-001098,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001098,dependency,unit-001097
+unit-001098,dependency,unit-001093
