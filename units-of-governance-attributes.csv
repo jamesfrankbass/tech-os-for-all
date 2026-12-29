@@ -6449,9 +6449,9 @@ unit-000422,prerequisite,unit-000170
 unit-000422,script,"set -u
 [ -n ""${INPUT_REGISTER_ENTRY:-}"" ] || { echo ""INVALID: REGISTER_ENTRY is missing.""; exit 2; }
 program='import csv, datetime, hashlib, io, os, re, sys
-SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor name-destination*?""), ""person-register"": (""person"", ""person-role! duty!""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!""), ""dataset-register"": (""dataset"", ""dataset-purpose! dataset-unit! dataset-unit-date! dataset-source! source-call*? store-asset mirror-path? program-path? refresh-task*? retention-period dataset-classifier*? active-test view-address*?"")}
-CHOICES = {""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""], ""call-kind"": [""read"", ""write"", ""delete""], ""use-approval"": [""each-use"", ""standing""], ""field-type"": [""text"", ""number"", ""yes-no"", ""time"", ""list"", ""object""], ""personal-data"": [""yes"", ""no""], ""documented"": [""yes"", ""no""], ""mirrored"": [""yes"", ""no""]}
-REFS = {""call-asset"": [""estate-register""], ""permitted-caller"": [""task-register"", ""estate-register""], ""field-call"": [""tool-register""], ""dataset-source"": [""estate-register"", ""dataset-register""], ""source-call"": [""tool-register""], ""store-asset"": [""estate-register""], ""refresh-task"": [""task-register""]}
+SHAPES = {""estate-register"": (""asset"", ""asset-kind! purpose! location! owning-account! provider access-holder* plan? monthly-fee renewal-date? recovery-route? exit-route two-step-sign-in? successor name-destination*?""), ""person-register"": (""person"", ""person-role! duty!""), ""organisation-register"": (""organisation"", ""organisation-name! organisation-kind! owns-estate! other-name* parent-organisation? home-country web-address? registration-number?""), ""task-register"": (""task"", ""task-purpose! schedule! task-server! task-command!""), ""design-register"": (""design"", ""amount! dark-amount""), ""tool-register"": (""call"", ""call-asset! call-kind! call-address! call-purpose! call-input* call-limit call-secret? permitted-caller* use-approval proof-item?""), ""field-register"": (""field"", ""field-call! field-path! field-type! personal-data! documented! mirrored!""), ""dataset-register"": (""dataset"", ""dataset-purpose! dataset-unit! dataset-unit-date! dataset-source! source-call*? store-asset mirror-path? program-path? refresh-task*? retention-period dataset-classifier*? active-test view-address*?"")}
+CHOICES = {""organisation-kind"": [""public-body"", ""group"", ""company"", ""non-profit""], ""owns-estate"": [""yes"", ""no""], ""asset-kind"": [""service"", ""data-store"", ""tool"", ""ai-agent""], ""person-role"": [""owner"", ""administrator"", ""member"", ""outside-helper""], ""two-step-sign-in"": [""on"", ""off"", ""none""], ""call-kind"": [""read"", ""write"", ""delete""], ""use-approval"": [""each-use"", ""standing""], ""field-type"": [""text"", ""number"", ""yes-no"", ""time"", ""list"", ""object""], ""personal-data"": [""yes"", ""no""], ""documented"": [""yes"", ""no""], ""mirrored"": [""yes"", ""no""]}
+REFS = {""parent-organisation"": [""organisation-register""], ""call-asset"": [""estate-register""], ""permitted-caller"": [""task-register"", ""estate-register""], ""field-call"": [""tool-register""], ""dataset-source"": [""estate-register"", ""dataset-register""], ""source-call"": [""tool-register""], ""store-asset"": [""estate-register""], ""refresh-task"": [""task-register""]}
 def bad(text):
     print(text); sys.exit(1)
 def plain(register): return register.replace(""-"", "" "")
@@ -6484,6 +6484,11 @@ def entries():
         if not given: bad(""give at least one detail of %s; no value may hold a comma."" % item)
         for text in given.get(""monthly-fee"", []):
             if not re.fullmatch(""(0|[1-9][0-9]*)([.][0-9]{1,2})? [A-Z]{3}"", text): bad(""give the monthly-fee of %s as a number, a space and a three-letter currency code."" % item)
+        for text in given.get(""home-country"", []):
+            if not re.fullmatch(""[A-Z]{2}"", text): bad(""give the home-country of %s as the two capital letters that stand for the country."" % item)
+        for text in given.get(""web-address"", []):
+            if text.lower() != ""none"" and not re.fullmatch(""https?:[/][/]([a-z0-9]([a-z0-9-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?(/[A-Za-z0-9._~%!$&()*+;=:/-]*)?"", text): bad(""give the web-address of %s as https or http, a colon, two slashes, the host in lower case and at most a path; or as none."" % item)
+        if name == ""none"" and register == ""organisation-register"": bad(""choose another name for %s; none stands for no item."" % item)
         for text in given.get(""schedule"", []):
             if not re.fullmatch(""hourly|daily at CLOCK|weekly on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) at CLOCK|monthly on day ([1-9]|1[0-9]|2[0-8]) at CLOCK"".replace(""CLOCK"", ""([01][0-9]|2[0-3]):[0-5][0-9]""), text): bad(""give the schedule of %s as hourly, daily at 02:30, weekly on monday at 02:30 or monthly on day 1 at 02:30, with the time in Coordinated Universal Time."" % item)
         for text in given.get(""renewal-date"", []):
@@ -6539,7 +6544,7 @@ def live(register, kind=None):
         else: names.discard(name)
     return names
 tasks = live(""task-register"")
-known = {""call-asset"": (live(""estate-register""), ""an asset the estate register holds""), ""permitted-caller"": (tasks | live(""estate-register"", ""ai-agent""), ""a task the task register holds or an AI agent the estate register holds""), ""field-call"": (live(""tool-register""), ""a call the tool register holds""), ""dataset-source"": (live(""estate-register"") | live(""dataset-register"") | {""own""}, ""an asset the estate register holds or a dataset the dataset register holds (or the word own)""), ""source-call"": (live(""tool-register"") | {""none""}, ""a call the tool register holds (or none)""), ""store-asset"": (live(""estate-register""), ""an asset the estate register holds""), ""refresh-task"": (tasks | {""none""}, ""a task the task register holds (or none)"")}
+known = {""parent-organisation"": (live(""organisation-register"") | {""none""}, ""an organisation the organisation register holds (or none)""), ""call-asset"": (live(""estate-register""), ""an asset the estate register holds""), ""permitted-caller"": (tasks | live(""estate-register"", ""ai-agent""), ""a task the task register holds or an AI agent the estate register holds""), ""field-call"": (live(""tool-register""), ""a call the tool register holds""), ""dataset-source"": (live(""estate-register"") | live(""dataset-register"") | {""own""}, ""an asset the estate register holds or a dataset the dataset register holds (or the word own)""), ""source-call"": (live(""tool-register"") | {""none""}, ""a call the tool register holds (or none)""), ""store-asset"": (live(""estate-register""), ""an asset the estate register holds""), ""refresh-task"": (tasks | {""none""}, ""a task the task register holds (or none)"")}
 for where, name, values in given:
     for key in known:
         for text in (values or {}).get(key, []):
@@ -6558,7 +6563,7 @@ def faults(name, now):
     if mine and now.get(""call-kind"") == [""delete""]: bad(""take the scheduled task %s out of the permitted-caller of the item %s of the tool register; only an AI agent may make a call that deletes."" % (mine[0], name))
     if mine and now.get(""use-approval"") == [""each-use""]: bad(""give the use-approval of the item %s of the tool register as standing, or take the scheduled task %s out of its permitted-caller; a task has no person to ask at each use."" % (name, mine[0]))
 named_now = {(where, name) for where, name, values in given}
-for holder in (""tool-register"", ""field-register"", ""dataset-register"", ""estate-register""):
+for holder in (""organisation-register"", ""tool-register"", ""field-register"", ""dataset-register"", ""estate-register""):
     if not os.path.exists(""%s/%s.csv"" % (old, holder)): continue
     kept = {}
     for number, key, text in table(""%s/%s-attributes.csv"" % (old, holder))[1:]: kept.setdefault(number, {}).setdefault(key, []).append(text)
@@ -6629,6 +6634,20 @@ for register in SHAPES:
         elif label not in added: changed.append(label)
         held[number] = after
     total += len(records)
+    if register == ""organisation-register"":
+        alive = {name: held.get(number, []) for number, name in records if (""status"", ""retired"") not in held.get(number, [])}
+        titles = {}
+        for name in alive:
+            for key, text in alive[name]:
+                if key in (""organisation-name"", ""other-name""): titles.setdefault(text.casefold(), set()).add((name, key))
+        for text in sorted(titles):
+            others = sorted(name for name, key in titles[text])
+            if len(set(others)) > 1 and ""other-name"" in {key for name, key in titles[text]}: bad(""give the name %s to one item of the organisation register only; %s hold it, one of them as its other-name."" % (text, "" and "".join(sorted(set(others)))))
+        above = {name: dict(alive[name]).get(""parent-organisation"", ""none"") for name in alive}
+        for name in above:
+            seen, larger = [name], above[name]
+            while larger in above and larger not in seen: seen.append(larger); larger = above[larger]
+            if larger in seen: bad(""correct the parent-organisation of the item %s of the organisation register; following it leads back to %s, and no organisation belongs to itself."" % (name, larger))
     if (records, held) == before_all: continue
     save(""%s/%s.csv"" % (new, register), [[""record_id"", ""variable""]] + records)
     save(""%s/%s-attributes.csv"" % (new, register), [[""record_id"", ""attribute"", ""value""]] + [[number, key, text] for number, name in records for key, text in held.get(number, [])])
