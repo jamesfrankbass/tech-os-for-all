@@ -13214,3 +13214,15 @@ unit-000841,dependency,unit-000002
 unit-000841,dependency,unit-000045
 unit-000841,value-type,text
 unit-000841,cardinality,exactly-one
+unit-000842,unit-of-governance-type,parameter
+unit-000842,value,"A text naming each organisation a tech estate belongs to or names, with its details, set by the step that drafts it."
+unit-000842,technical-statement,"In everyday words, without key names. It first names each `owner` of the `tech-estate`, and the `organisation` it belongs to, if any. Then one numbered line for each other party that supplies an `estate-asset`: its name, other names it is met under, whether it is an `organisation` and of which kind or a person, the larger one it belongs to, its country, web address and registration number, and the assets it supplies. Each line is marked held, changed or new; each detail found, suggested or not known. A last list alone names records: each `variable` suggested, with its source."
+unit-000842,governed-by,unit-000001
+unit-000842,permission,unit-000049
+unit-000842,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000842,dependency,unit-000315
+unit-000842,dependency,unit-000316
+unit-000842,dependency,unit-000832
+unit-000842,dependency,unit-000017
+unit-000842,value-type,text
+unit-000842,cardinality,exactly-one
