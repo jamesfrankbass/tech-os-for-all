@@ -17767,3 +17767,11 @@ unit-001067,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001067,runs,unit-000422
 unit-001067,part-of,unit-001060
 unit-001067,predecessor,unit-001066
+unit-001068,unit-of-governance-type,definition
+unit-001068,value,"A copy of an estate asset's data, kept only to bring that data back after a loss."
+unit-001068,technical-statement,"It holds, as they stood at one time, all data and settings of an `estate-asset` that cannot be made again without it. It is kept in another `estate-asset`, where access to the first asset, or to its account, gives no power to change or delete it, and which stays reachable when that account is lost. A copy its provider keeps in the same account is not one. A `mirror` or an export is one only where it meets all of this."
+unit-001068,governed-by,unit-000001
+unit-001068,permission,unit-000049
+unit-001068,name-evidence,unit-000069: Transparency: names the thing by what it is.
+unit-001068,dependency,unit-000316
+unit-001068,dependency,unit-000648
