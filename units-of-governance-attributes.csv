@@ -16190,3 +16190,28 @@ unit-000950,dependency,unit-000148
 unit-000950,dependency,unit-000944
 unit-000950,value-type,text
 unit-000950,cardinality,exactly-one
+unit-000951,unit-of-governance-type,process-step
+unit-000951,value,Find what the page is for and where its content comes from. Draft it from the design system. Publish nothing.
+unit-000951,technical-statement,"The agent MUST read what the `owner` said, each `register`, and the page's latest `page-approval` and `page-serving-state`. The run ends, naming what runs first, where the design register is incomplete (`confirm-design-system`); no `page-host-state` is CONFIRMED or FIXED (`confirm-page-host`); or it only shows a `dataset-view` (`confirm-dataset-view`). It MUST make `page-folder` as `build-page-from-system` requires, its source off the `main-branch`, committed only where none but `owner`, approver and agent can read it. Where its `domain-name` is not there yet, its first address is the `page-host`'s own; `confirm-domain-name` and a further run follow. It MUST suggest each value not given, and ask nothing."
+unit-000951,governed-by,unit-000001
+unit-000951,permission,unit-000049
+unit-000951,name-evidence,unit-000072: An imperative verb names the action.
+unit-000951,dependency,unit-000047
+unit-000951,dependency,unit-000411
+unit-000951,dependency,unit-000949
+unit-000951,dependency,unit-000950
+unit-000951,dependency,unit-000383
+unit-000951,dependency,unit-000926
+unit-000951,dependency,unit-000392
+unit-000951,dependency,unit-000702
+unit-000951,dependency,unit-000920
+unit-000951,dependency,unit-000391
+unit-000951,dependency,unit-000688
+unit-000951,dependency,unit-000384
+unit-000951,dependency,unit-000471
+unit-000951,dependency,unit-000148
+unit-000951,needs,unit-000147
+unit-000951,produces,unit-000477
+unit-000951,produces,unit-000947
+unit-000951,status,active
+unit-000951,performer,agent
