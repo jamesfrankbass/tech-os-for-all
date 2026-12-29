@@ -12873,3 +12873,17 @@ unit-000812,dependency,unit-000589
 unit-000812,dependency,unit-000592
 unit-000812,dependency,unit-000588
 unit-000812,dependency,unit-000047
+unit-000813,unit-of-governance-type,rule
+unit-000813,value,Each statement or action on a thing must rest on a look at it in the same session.
+unit-000813,technical-statement,"Before the agent says how a file, an account, a `record` or a program stands, or changes it, it MUST read it in this `session`. What an `agent-memory` or an earlier session says does not count. It MUST check which machine and folder it is in before it names them or acts there."
+unit-000813,governed-by,unit-000001
+unit-000813,permission,unit-000049
+unit-000813,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000813,rationale,An agent that acts on what it remembers changes the wrong thing (loss).
+unit-000813,rule-execution,unit-000313
+unit-000813,session-hook,pre-action
+unit-000813,member-of,unit-000572
+unit-000813,scope,wherever-adopted
+unit-000813,dependency,unit-000002
+unit-000813,dependency,unit-000302
+unit-000813,dependency,unit-000806
