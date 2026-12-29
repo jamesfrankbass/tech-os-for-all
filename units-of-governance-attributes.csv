@@ -8241,7 +8241,7 @@ unit-000475,dependency,unit-000047
 unit-000475,scope,wherever-adopted
 unit-000476,unit-of-governance-type,parameter
 unit-000476,value,"A text naming each design value to choose, with the amount held or recommended, set by the step that drafts it."
-unit-000476,technical-statement,"One line for each `design-value` that the `script` of step `confirm-page-design` names: its `variable`, what it is for, and the `amount` and `dark-amount` that the `design-register` holds or, where it holds none, that the agent recommends. Each group of recommended values has one reason. Each set of values offered MUST meet rules `meet-contrast-minimum`, `smallest-text-size` and `least-finger-height`. The agent MUST also show the choices rendered, on one page laid out as `three-pane-layout` states, with its recommendation already chosen."
+unit-000476,technical-statement,"One line for each `design-value` that the `script` of step `confirm-page-design` names: its `variable`, what it is for, and the `amount` and `dark-amount` that the `design-register` holds or, where it holds none, that the agent recommends. Each group of recommended values has one reason. Each set of values offered MUST meet rules `meet-contrast-minimum`, `smallest-text-size` and `least-finger-height`. The agent MUST also show the choices rendered, on one page laid out as `three-pane-layout` states, its recommendation already chosen. That page MUST ask one question for all the values, each group as context."
 unit-000476,governed-by,unit-000001
 unit-000476,permission,unit-000049
 unit-000476,name-evidence,unit-000069: Transparency: names the value by what it holds.
