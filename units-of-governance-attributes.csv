@@ -14597,3 +14597,13 @@ unit-000890,dependency,unit-000045
 unit-000890,dependency,unit-000501
 unit-000890,dependency,unit-000317
 unit-000890,scope,wherever-adopted
+unit-000891,unit-of-governance-type,parameter
+unit-000891,value,"A text naming each AI agent, what it can reach and what is to happen, set by the step that drafts it."
+unit-000891,technical-statement,"In everyday words, without key names. One numbered line for each `ai-agent`: what it is for; whose account it uses; where it runs; its plan and monthly fee; each asset it can reach; each call it may make; how it is stopped for good; and what happens now: nothing, add, change or remove. For an agent on a `server`, it also gives its sign-in name and shows whole the tasks and files that start and check it. Each detail is marked found, suggested or not known. A last list alone names records: each `variable` suggested, with its source."
+unit-000891,governed-by,unit-000001
+unit-000891,permission,unit-000049
+unit-000891,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000891,dependency,unit-000050
+unit-000891,dependency,unit-000436
+unit-000891,value-type,text
+unit-000891,cardinality,exactly-one
