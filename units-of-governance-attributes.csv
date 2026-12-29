@@ -993,7 +993,7 @@ unit-000099,governed-by,unit-000001
 unit-000099,permission,unit-000049
 unit-000099,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000099,rationale,Collections inside collections form a second hierarchy that competes with the domains.
-unit-000099,rule-execution,unit-000135
+unit-000099,rule-execution,unit-000792
 unit-000099,dependency,unit-000015
 unit-000099,dependency,unit-000032
 unit-000099,member-of,unit-000106
@@ -1296,8 +1296,9 @@ unit-000135,technical-statement,Placeholder. Applies rule `no-nested-collections
 unit-000135,governed-by,unit-000001
 unit-000135,permission,unit-000049
 unit-000135,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000135,replaced-by,unit-000792
 unit-000135,member-of,unit-000115
-unit-000135,status,placeholder
+unit-000135,status,retired
 unit-000136,unit-of-governance-type,governance-process
 unit-000136,value,Apply the acyclic dependencies rule within its scope.
 unit-000136,technical-statement,Placeholder. Applies rule `acyclic-dependencies` within its scope; its steps are added in a later payload.
