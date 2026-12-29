@@ -18785,3 +18785,12 @@ unit-001153,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001153,runs,unit-000974
 unit-001153,part-of,unit-000318
 unit-001153,predecessor,unit-000409
+unit-001154,unit-of-governance-type,call-activity
+unit-001154,value,Run `confirm-estate-backup`.
+unit-001154,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001154,governed-by,unit-000001
+unit-001154,permission,unit-000049
+unit-001154,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001154,runs,unit-001078
+unit-001154,part-of,unit-000318
+unit-001154,predecessor,unit-001153
