@@ -12338,3 +12338,18 @@ unit-000780,dependency,unit-000779
 unit-000780,dependency,unit-000050
 unit-000780,dependency,unit-000047
 unit-000780,member-of,unit-000111
+unit-000781,unit-of-governance-type,rule
+unit-000781,value,"Each yes to a group must leave open every item that is doubtful or needs an answer, and approve the rest."
+unit-000781,technical-statement,"A yes to an `approval-group` approves each item as the `owner` last saw or changed it, as if approved alone. It MUST NOT approve an item the owner left out, one that was a `doubtful-item` when the owner last saw it, even where a source has settled it since, one that needs an answer, or one added or altered since by anyone else. The rest MUST be approved at once. Each of these not left out MUST stay marked with its reason until the owner decides on it. The agent MUST then say how many were approved and which wait."
+unit-000781,governed-by,unit-000001
+unit-000781,permission,unit-000049
+unit-000781,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000781,rationale,"One yes to many items could otherwise approve a wrong or unanswered one unseen, or one open question could hold up all the others (loss, cost)."
+unit-000781,rule-execution,unit-000313
+unit-000781,dependency,unit-000779
+unit-000781,dependency,unit-000047
+unit-000781,dependency,unit-000780
+unit-000781,member-of,unit-000111
+unit-000781,scope,wherever-adopted
+unit-000781,session-hook,pre-action
+unit-000781,session-hook,pre-response
