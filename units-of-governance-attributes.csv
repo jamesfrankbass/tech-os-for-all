@@ -12308,3 +12308,15 @@ unit-000777,dependency,unit-000297
 unit-000777,member-of,unit-000295
 unit-000777,scope,wherever-adopted
 unit-000777,session-hook,pre-response
+unit-000778,unit-of-governance-type,rule
+unit-000778,value,Each result of work in the background must be given together with the others where it can wait.
+unit-000778,technical-statement,"Work is in the background where it goes on while the agent can write. The agent MUST hold each result until the last is in, the person writes, or the agent writes for another reason, then give all in one `response`. Results of endless work, such as a watch, are never held. A result MUST come sooner where the person asked, waiting would do harm, or only the person can unblock the rest. Where the agent's program makes it write while a result is held, the `response` MUST hold one line with the new fact and what another record requires."
+unit-000778,governed-by,unit-000001
+unit-000778,permission,unit-000049
+unit-000778,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000778,rationale,A full message for each result interrupts the person many times for what one message could say (cost).
+unit-000778,rule-execution,unit-000313
+unit-000778,dependency,unit-000303
+unit-000778,member-of,unit-000295
+unit-000778,scope,wherever-adopted
+unit-000778,session-hook,pre-response
