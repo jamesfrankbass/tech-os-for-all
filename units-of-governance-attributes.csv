@@ -16037,3 +16037,12 @@ unit-000939,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000939,runs,unit-000872
 unit-000939,part-of,unit-000392
 unit-000939,predecessor,unit-000938
+unit-000940,unit-of-governance-type,call-activity
+unit-000940,value,Run `prove-page-host`.
+unit-000940,technical-statement,Call activity in `confirm-page-host`.
+unit-000940,governed-by,unit-000001
+unit-000940,permission,unit-000049
+unit-000940,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000940,runs,unit-000930
+unit-000940,part-of,unit-000392
+unit-000940,predecessor,unit-000939
