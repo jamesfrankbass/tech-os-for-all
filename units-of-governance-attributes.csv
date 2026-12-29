@@ -14836,3 +14836,12 @@ unit-000901,permission,unit-000049
 unit-000901,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000901,runs,unit-000170
 unit-000901,part-of,unit-000381
+unit-000902,unit-of-governance-type,call-activity
+unit-000902,value,Run `draft-agent-checklist`.
+unit-000902,technical-statement,Call activity in `confirm-ai-agent`.
+unit-000902,governed-by,unit-000001
+unit-000902,permission,unit-000049
+unit-000902,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000902,runs,unit-000892
+unit-000902,part-of,unit-000381
+unit-000902,predecessor,unit-000901
