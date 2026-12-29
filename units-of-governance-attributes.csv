@@ -18827,6 +18827,8 @@ unit-001150,technical-statement,Call activity in `confirm-tech-estate`.
 unit-001150,governed-by,unit-000001
 unit-001150,permission,unit-000049
 unit-001150,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001150,answered-by,unit-001146
+unit-001150,answered-by,unit-001148
 unit-001150,runs,unit-000831
 unit-001150,part-of,unit-000318
 unit-001150,predecessor,unit-000395
