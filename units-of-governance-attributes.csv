@@ -14484,3 +14484,12 @@ unit-000880,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000880,runs,unit-000872
 unit-000880,part-of,unit-000382
 unit-000880,predecessor,unit-000879
+unit-000881,unit-of-governance-type,call-activity
+unit-000881,value,Run `make-secret-page`.
+unit-000881,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000881,governed-by,unit-000001
+unit-000881,permission,unit-000049
+unit-000881,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000881,runs,unit-000868
+unit-000881,part-of,unit-000387
+unit-000881,predecessor,unit-000686
