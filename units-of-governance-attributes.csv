@@ -15661,3 +15661,20 @@ unit-000912,dependency,unit-000493
 unit-000912,dependency,unit-000047
 unit-000912,dependency,unit-000512
 unit-000912,scope,wherever-adopted
+unit-000913,unit-of-governance-type,rule
+unit-000913,value,"Each service call must be declared once, whatever number of accounts, datasets and tasks use it."
+unit-000913,technical-statement,"The `tool-register` MUST hold one `record` for each `service-call`. A second for the same `call-address` MAY exist only where a `call-input` fixes a different `call-kind` or purpose, or where the two need secrets that allow different things. An account is a further `call-asset`; a dataset or item is a `call-input`. A new call MUST be proposed only where no declared one does the work, and the proposal MUST show which are declared. Calls declared more than once MUST be merged in one reply: one stays, the others are `retired`, and each program that logs an old name is corrected."
+unit-000913,governed-by,unit-000001
+unit-000913,permission,unit-000049
+unit-000913,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000913,rationale,"Calls declared again for each use are approved, proved and corrected several times over, and a limit or fault found in one stays unknown in the rest (cost, outage)."
+unit-000913,rule-execution,unit-000386
+unit-000913,dependency,unit-000503
+unit-000913,dependency,unit-000002
+unit-000913,dependency,unit-000493
+unit-000913,dependency,unit-000496
+unit-000913,dependency,unit-000498
+unit-000913,dependency,unit-000495
+unit-000913,dependency,unit-000494
+unit-000913,dependency,unit-000045
+unit-000913,scope,wherever-adopted
