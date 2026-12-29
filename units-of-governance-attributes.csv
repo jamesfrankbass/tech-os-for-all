@@ -13170,3 +13170,23 @@ unit-000840,dependency,unit-000838
 unit-000840,member-of,unit-000108
 unit-000840,value-type,text
 unit-000840,cardinality,at-most-one
+unit-000829,unit-of-governance-type,definition
+unit-000829,value,The dataset in which an owner declares every organisation their tech estate belongs to or names.
+unit-000829,technical-statement,"The `register` that rule `declare-every-organisation` requires, with the prefix organisation. Each `record` describes one `organisation`, which its `variable` names. A record declares its organisation only when it holds `organisation-name`, `organisation-kind` and `owns-estate`. It is complete when it also holds `home-country`, `parent-organisation`, `web-address` and `registration-number`. It may hold `other-name`."
+unit-000829,governed-by,unit-000001
+unit-000829,permission,unit-000049
+unit-000829,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and organisation states what it lists."
+unit-000829,dependency,unit-000411
+unit-000829,dependency,unit-000002
+unit-000829,dependency,unit-000832
+unit-000829,dependency,unit-000017
+unit-000829,dependency,unit-000315
+unit-000829,dependency,unit-000047
+unit-000829,dependency,unit-000833
+unit-000829,dependency,unit-000834
+unit-000829,dependency,unit-000835
+unit-000829,dependency,unit-000838
+unit-000829,dependency,unit-000837
+unit-000829,dependency,unit-000839
+unit-000829,dependency,unit-000840
+unit-000829,dependency,unit-000836
