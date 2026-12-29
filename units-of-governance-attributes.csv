@@ -2840,6 +2840,7 @@ unit-000221,technical-statement,"The agent MUST set `request-status` accepted wh
 unit-000221,governed-by,unit-000001
 unit-000221,permission,unit-000049
 unit-000221,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000221,scope,wherever-adopted
 unit-000221,rationale,A status nobody updates tells the owner something untrue about their queue.
 unit-000221,rule-execution,unit-000215
 unit-000221,dependency,unit-000210
@@ -2848,7 +2849,6 @@ unit-000221,dependency,unit-000212
 unit-000221,dependency,unit-000213
 unit-000221,dependency,unit-000056
 unit-000221,member-of,unit-000209
-unit-000221,scope,catalogue
 unit-000249,unit-of-governance-type,definition
 unit-000249,value,The attribute on a process step naming a record that defines something the step needs before it runs.
 unit-000249,technical-statement,"Key `needs`. Value: the record ID of a parameter, or of the definition of a thing that has to exist first. FOUNDATION.md section 5 says what it MUST NOT name. Allowed only on a process-step. Rule `supply-every-step-input` says where each comes from. Part of the graph that MUST stay acyclic."
