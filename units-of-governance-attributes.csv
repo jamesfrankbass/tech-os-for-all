@@ -13040,8 +13040,8 @@ unit-000750,status,active
 unit-000750,performer,person
 unit-000750,manual-reason,"Only the owner can open an account, pay for it, give access to a place that holds their files, or say who still needs a link. This safeguard stops an agent giving itself access or closing a link still needed."
 unit-000751,unit-of-governance-type,process-step
-unit-000751,value,"Set up folders, access and backup as approved. Prove the store on test files, then remove them. Close only each public link the owner's choice closes."
-unit-000751,technical-statement,"It has no cause to run where the state is CONFIRMED or FIXED since the latest approval and `public-link-choice`; where WAITING, it continues. It MUST set up only what is approved, each program by `pull-request`; show a test file is refused without sign-in; read, back up, delete, restore and download it, overwriting no other. It MUST first try closing a test `public-link`, and deleting a test file wherever originals will be. It MUST close only links `public-link-choice` shows and closes, tell the `owner` each, and leave test files only in an expiring backup. Its result MUST be as `file-store-proof-state` states."
+unit-000751,value,"Set up folders, access and backup as approved. Prove the store on test files, then remove them. Close only the public links the owner chose."
+unit-000751,technical-statement,"It has no cause to run where CONFIRMED or FIXED since the latest approval and `public-link-choice`; where WAITING, it goes on. It MUST set up only what is approved, programs by `pull-request`; show a test file refused without sign-in; read, back up, delete, restore and download it, overwriting no other file. It MUST first try, on test files, closing a `public-link`, and deletion wherever originals will be deleted. It MUST search each place for each `public-link`, close only those `public-link-choice` closes, telling the `owner`, and leave test files only in expiring backup. Its result MUST be as `file-store-proof-state` states."
 unit-000751,governed-by,unit-000001
 unit-000751,permission,unit-000049
 unit-000751,name-evidence,unit-000072: An imperative verb names the action.
