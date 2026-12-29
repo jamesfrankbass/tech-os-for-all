@@ -17080,3 +17080,18 @@ unit-001019,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001019,dependency,unit-001017
 unit-001019,value-type,text
 unit-001019,cardinality,exactly-one
+unit-001021,unit-of-governance-type,definition
+unit-001021,value,"A statement of whether each estate asset is still as declared, what the estate costs and what falls due soon."
+unit-001021,technical-statement,"It MUST open with how many assets are as declared, different and not seen, the total monthly fee, and what falls due within 60 days. It is finished when neither result is WAITING or names a provider still to answer, each ACTION point has an answer, and every approved entry is recorded. Until then the next run MUST start at the first step not CONFIRMED or FIXED. The agent MUST record it, only where `keep-register-private` allows, on an `issue` beside the `estate-register`, with its day, the next review's day, and each `owner` answer whose point is unchanged."
+unit-001021,governed-by,unit-000001
+unit-001021,permission,unit-000049
+unit-001021,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001021,contains,unit-001017
+unit-001021,contains,unit-001018
+unit-001021,contains,unit-000421
+unit-001021,dependency,unit-000047
+unit-001021,dependency,unit-001019
+unit-001021,dependency,unit-000054
+unit-001021,dependency,unit-000359
+unit-001021,dependency,unit-000375
+unit-001021,dependency,unit-000422
