@@ -13158,3 +13158,15 @@ unit-000839,dependency,unit-000832
 unit-000839,member-of,unit-000108
 unit-000839,value-type,text
 unit-000839,cardinality,at-most-one
+unit-000840,unit-of-governance-type,definition
+unit-000840,value,The attribute on an organisation's record holding the number its country registered it under.
+unit-000840,technical-statement,"Key `registration-number`. Value: the number under which its `home-country` registered the `organisation`, as that country's public list writes it, or none where it is not registered."
+unit-000840,governed-by,unit-000001
+unit-000840,permission,unit-000049
+unit-000840,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the number given at registration."
+unit-000840,dependency,unit-000004
+unit-000840,dependency,unit-000832
+unit-000840,dependency,unit-000838
+unit-000840,member-of,unit-000108
+unit-000840,value-type,text
+unit-000840,cardinality,at-most-one
