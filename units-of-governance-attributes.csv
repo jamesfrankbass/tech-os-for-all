@@ -14900,3 +14900,12 @@ unit-000908,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000908,runs,unit-000896
 unit-000908,part-of,unit-000381
 unit-000908,predecessor,unit-000907
+unit-000909,unit-of-governance-type,call-activity
+unit-000909,value,Run `list-agent-gap`.
+unit-000909,technical-statement,Call activity in `confirm-ai-agent`.
+unit-000909,governed-by,unit-000001
+unit-000909,permission,unit-000049
+unit-000909,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000909,runs,unit-000897
+unit-000909,part-of,unit-000381
+unit-000909,predecessor,unit-000908
