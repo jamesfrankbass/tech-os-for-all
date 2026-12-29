@@ -12542,3 +12542,16 @@ unit-000794,dependency,unit-000043
 unit-000794,dependency,unit-000249
 unit-000794,dependency,unit-000041
 unit-000794,member-of,unit-000143
+unit-000795,unit-of-governance-type,definition
+unit-000795,value,The relation of a process step to each earlier step whose result it relies on.
+unit-000795,technical-statement,"A step depends on each step that produces a record it names in `needs`; on each step it names in `prerequisite`; on each step that a call activity named by a `wait-reason` runs, directly or within the process it runs, where that `wait-reason` is on the call activity that runs the step or on one that runs a process holding it; and on each step those depend on."
+unit-000795,governed-by,unit-000001
+unit-000795,permission,unit-000049
+unit-000795,name-evidence,unit-000069: Transparency: names the relation by what it joins.
+unit-000795,dependency,unit-000011
+unit-000795,dependency,unit-000249
+unit-000795,dependency,unit-000250
+unit-000795,dependency,unit-000041
+unit-000795,dependency,unit-000013
+unit-000795,dependency,unit-000275
+unit-000795,member-of,unit-000143
