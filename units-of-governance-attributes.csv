@@ -13440,3 +13440,12 @@ unit-000848,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000848,runs,unit-000843
 unit-000848,part-of,unit-000831
 unit-000848,predecessor,unit-000847
+unit-000849,unit-of-governance-type,call-activity
+unit-000849,value,Run `give-organisation-input`.
+unit-000849,technical-statement,Call activity in `confirm-organisation-register`.
+unit-000849,governed-by,unit-000001
+unit-000849,permission,unit-000049
+unit-000849,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000849,runs,unit-000844
+unit-000849,part-of,unit-000831
+unit-000849,predecessor,unit-000848
