@@ -17565,7 +17565,7 @@ unit-001050,dependency,unit-000316
 unit-001050,dependency,unit-000376
 unit-001051,unit-of-governance-type,parameter
 unit-001051,value,"A text naming everything that recovering from one asset incident would cancel, regain, replace and change, set by the step that drafts it."
-unit-001051,technical-statement,"For one `asset-incident`: what was lost or leaked, and the earliest time; each `estate-asset`, account and secret it opens, directly or through another; for each secret, who cancels it, what stops meanwhile, where its replacement is kept, whether to cancel first, which MUST be recommended unless the outage does more harm; for each lost account, its `recovery-route`, `successor`, who keeps access and, once finally refused, the copy to rebuild from or giving it up; each `tech-risk` reduced and added; each `register-entry`, at least one for each asset; and what only a person can do. It MUST NOT hold a secret."
+unit-001051,technical-statement,"For one `asset-incident`: what was lost or leaked, since when; each `estate-asset`, account and secret it opens, even indirectly; for each secret, who cancels it, what stops meanwhile, where its replacement is kept, whether to cancel first, which MUST be recommended unless the outage does more harm; for each lost account, its `recovery-route`, `successor`, who keeps access and, if finally refused, rebuilding or giving it up; for lost data, the `asset-backup` and where to restore it; each kind of `tech-risk` reduced and each added; one or more `register-entry` per asset; each act of a person. It MUST hold no secret."
 unit-001051,governed-by,unit-000001
 unit-001051,permission,unit-000049
 unit-001051,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -17575,6 +17575,7 @@ unit-001051,dependency,unit-000378
 unit-001051,dependency,unit-000416
 unit-001051,dependency,unit-000317
 unit-001051,dependency,unit-000420
+unit-001051,dependency,unit-001068
 unit-001051,value-type,text
 unit-001051,cardinality,exactly-one
 unit-001052,unit-of-governance-type,parameter
