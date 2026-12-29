@@ -23,12 +23,12 @@ REQUIRED_ALL = ["variable", "unit-of-governance-type", "value", "technical-state
 REQUIRED_BY_TYPE = {"rule": ["rationale", "rule-execution", "scope"], "process-step": ["status"], "governance-process": ["status"],
                     "call-activity": ["runs", "part-of"], "parameter": ["value-type", "cardinality"]}
 REF_TARGET_TYPES = {"rule-execution": {"governance-process"}, "runs": {"process-step", "governance-process"}, "part-of": {"governance-process"},
-                    "predecessor": {"call-activity"}, "prerequisite": {"process-step"}, "member-of": {"collection"},
+                    "predecessor": {"call-activity"}, "answered-by": {"call-activity"}, "prerequisite": {"process-step"}, "member-of": {"collection"},
                     "permission": {"definition"}, "governed-by": {"domain"}, "output": {"definition"},
                     "contains": {"definition", "parameter"}, "needs": {"definition", "parameter"}, "produces": {"definition", "parameter"}}
 GRAPH_KEYS = {"dependency", "runs", "rule-execution", "predecessor", "prerequisite", "output", "contains", "needs", "produces"}
 HOLDER_TYPES = {"runs": {"call-activity"}, "part-of": {"call-activity"}, "predecessor": {"call-activity"}, "prerequisite": {"process-step"},
-                "needs": {"process-step"}, "produces": {"process-step"}, "wait-reason": {"call-activity"}, "output": {"governance-process"}, "contains": {"definition"}}
+                "needs": {"process-step"}, "produces": {"process-step"}, "wait-reason": {"call-activity"}, "answered-by": {"call-activity"}, "output": {"governance-process"}, "contains": {"definition"}}
 ALLOWED_FILES = {"README.md", "FOUNDATION.md", "LICENSE", "validate.py", RECORDS, ATTRS}
 WORKFLOW = re.compile(r"\.github/workflows/[A-Za-z0-9._-]+\.ya?ml", re.ASCII)
 LICENSE_SHA256 = "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
@@ -375,6 +375,18 @@ def reached(ca, seen):
     if t not in ids or t in seen: return []
     if typ[t] == "process-step": return [t]
     return [s for c in steps_of.get(t, []) for s in reached(c, seen | {t})]
+def in_run(ca, seen):
+    """As reached, without what a call activity with an answered-by runs: its questions are already answered, and a step may be reached again through it."""
+    t = one(ca, "runs")
+    if t not in ids or t in seen or A[ca]["answered-by"]: return []
+    if typ[t] == "process-step": return [t]
+    return [s for c in steps_of.get(t, []) for s in in_run(c, seen | {t})]
+def inside(ca, seen):
+    """For each call activity with an answered-by that ca is or leads to: the process steps it runs."""
+    t = one(ca, "runs")
+    if t not in ids or t in seen or typ[t] == "process-step": return []
+    if A[ca]["answered-by"]: return [set(reached(ca, seen))]
+    return [s for c in steps_of.get(t, []) for s in inside(c, seen | {t})]
 for proc in active:
     if typ[proc] != "governance-process": continue
     cas = steps_of.get(proc, [])
@@ -382,6 +394,10 @@ for proc in active:
         for w in A[c]["wait-reason"]:
             if ": " not in w or not w.split(": ", 1)[1].strip() or w.split(": ", 1)[0] not in earlier(c):
                 fail(f"{c} {var[c]}: a wait-reason starts with the record ID of a call activity among its predecessors followed back, then ': ' and a reason (FOUNDATION.md section 5)")
+        for w in A[c]["answered-by"]:
+            q = one(w, "runs") if w in earlier(c) else None
+            if one(c, "runs") not in ids or typ[one(c, "runs")] != "governance-process" or q not in ids or typ[q] != "process-step" or one(q, "performer") != "person":
+                fail(f"{c} {var[c]}: an answered-by stands on a call activity that runs a governance process, and names one among its predecessors followed back that runs a person's step (FOUNDATION.md section 5)")
     ran = collections.Counter(one(c, "runs") for c in cas)
     for t, n in ran.items():
         if n > 1 and t in ids: fail(f"{proc} {var[proc]}: {n} of its call activities run {var[t]}; a process runs a record at most once (FOUNDATION.md section 5)")
@@ -389,7 +405,7 @@ for proc in active:
     if status(proc) != "active" or out not in ids: continue
     for x in [out] + cas + [one(c, "runs") for c in cas]:
         if x in ids and status(x) == "placeholder": fail(f"{proc} {var[proc]}: is active but uses the placeholder {var[x]} (FOUNDATION.md section 5)")
-    times = collections.Counter(s for c in cas for s in reached(c, {proc}))
+    times = collections.Counter(s for c in cas for s in in_run(c, {proc}))
     starting = {one(c, "runs") for c in cas if not A[c]["predecessor"]}
     produced = {v for s in times for v in A[s]["produces"]}
     askers = {c for c in cas if one(c, "runs") in ids and asks(one(c, "runs"), produced)}
@@ -402,13 +418,13 @@ for proc in active:
     for s in times:
         for v in A[s]["produces"]: maker[v].add(s)
     def steps_run(c):
-        if c not in runs_steps: runs_steps[c] = set(reached(c, {proc}))
+        if c not in runs_steps: runs_steps[c] = set(in_run(c, {proc}))
         return runs_steps[c]
     def walk(p, came, waited, seen):
         """For each process step of process p, counting the processes it runs: the steps that come before it, and the steps a wait-reason says it waits for."""
         for c in steps_of.get(p, []):
             t = one(c, "runs")
-            if t not in ids or t in seen: continue
+            if t not in ids or t in seen or A[c]["answered-by"]: continue
             b, w = set(came), set(waited)
             for e in earlier(c): b |= steps_run(e)
             for e in [x.split(": ", 1)[0] for x in A[c]["wait-reason"]]:
@@ -433,11 +449,14 @@ for proc in active:
         makers = [c for c in cas if h in made(c)]
         if len(makers) != 1:
             fail(f"{proc} {var[proc]}: {var.get(h, h)}, which its output contains, is produced by {len(makers)} of its steps; exactly one is required (rule produce-every-output-value)")
-    producers = collections.defaultdict(set)
-    for s in times:
-        for v in A[s]["produces"]: producers[v].add(s)
-    for v, ss in sorted(producers.items()):
-        if len(ss) > 1: fail(f"{proc} {var[proc]}: {var.get(v, v)} is produced by {len(ss)} different steps ({', '.join(sorted(var[s] for s in ss))}); one value has one producing step (FOUNDATION.md section 5)")
+    clashes = set()
+    for part in [set()] + [s for c in cas for s in inside(c, {proc})]:
+        producers = collections.defaultdict(set)
+        for s in set(times) | part:
+            for v in A[s]["produces"]: producers[v].add(s)
+        clashes |= {(v, frozenset(ss)) for v, ss in producers.items() if len(ss) > 1}
+    for v, ss in sorted(clashes, key=lambda x: (x[0], sorted(x[1]))):
+        fail(f"{proc} {var[proc]}: {var.get(v, v)} is produced by {len(ss)} different steps ({', '.join(sorted(var[s] for s in ss))}); one value has one producing step (FOUNDATION.md section 5)")
     before = {c: earlier(c) for c in cas}
     for c in cas:
         used = set(held)

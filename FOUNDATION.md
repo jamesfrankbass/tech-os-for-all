@@ -88,9 +88,10 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - One record is the `output` of at most one governance process, and no process step `produces` or `needs` it.
 - No two call activities of one governance process run the same record.
 - An active governance process uses no placeholder: not its output, its call activities, or what they run.
-- In one run of an active governance process, counting the processes it runs, no two process steps produce the same record, and only a person's step that is a `starting-question` is reached more than once.
+- In one run of an active governance process, counting the processes it runs, no two process steps produce the same record, and only a person's step that is a `starting-question` is reached more than once, except as the line on `answered-by` below allows.
 - In one run of an active governance process, counting the processes it runs, a later question comes after another only where rule `order-questions-earliest` allows it.
 - A `wait-reason` starts with the record ID of a call activity among its holder's predecessors followed back, then `: ` and a reason.
+- An `answered-by` names a call activity among its holder's predecessors followed back that runs a person's step; its holder runs a governance process. The person's answers there serve as the replies to each person's step inside that process, which asks nothing itself, except for a yes that rule `ask-before-irreversible-action` requires. It writes only its own lines in a register: where a run breaks off, the lines already written stay, and a further run goes on as rule `resume-from-approval` states. In the rules on one run, above, its questions do not count, nor does a process step reached again through it. Two process steps produce the same record only where each is inside a different such process, and each then has its own value of it.
 - An active record does not become a placeholder.
 - The rules that compare a process's steps with each other and with its output (`produce-every-output-value`, `use-every-produced-value`, `order-questions-earliest` and `supply-every-step-input`) apply to active governance processes; a process stays a placeholder while it is built.
 
@@ -120,7 +121,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - Every attribute key used in a table must have an active key definition.
 - The keys required on every record are exactly those whose key definitions declare `required`.
 - Where a key's values are fixed, its key definition lists each `allowed-value`.
-- `runs`, `part-of` and `predecessor` are allowed only on call activities, `wait-reason` only on call activities, and `prerequisite` only on process steps. A process step whose `performer` is `person` or `agent` holds no `script`. `needs` and `produces` are allowed only on process steps, `output` only on governance processes, and `contains` only on definitions.
+- `runs`, `part-of` and `predecessor` are allowed only on call activities, `wait-reason` and `answered-by` only on call activities, and `prerequisite` only on process steps. A process step whose `performer` is `person` or `agent` holds no `script`. `needs` and `produces` are allowed only on process steps, `output` only on governance processes, and `contains` only on definitions.
 - The keys of another read dataset are declared by key definitions in its repository's governance dataset.
 
 ## 7. Domains

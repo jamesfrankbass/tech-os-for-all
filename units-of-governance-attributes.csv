@@ -18829,3 +18829,17 @@ unit-001154,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001154,runs,unit-001078
 unit-001154,part-of,unit-000318
 unit-001154,predecessor,unit-001153
+unit-001155,unit-of-governance-type,definition
+unit-001155,value,The attribute on a call activity naming an earlier one whose person's answers serve the process it runs.
+unit-001155,technical-statement,"Key `answered-by`. The value MUST be as FOUNDATION.md section 5 sets. Where the person's steps that the named call activities run hold no reply for a person's step of the process the holder runs, that step and what depends on it are left undone, and the output MUST name the question as unanswered. Allowed only on a call-activity."
+unit-001155,governed-by,unit-000001
+unit-001155,permission,unit-000049
+unit-001155,name-evidence,unit-000069: Appropriateness: answered by is the plain phrase for where the reply to a question comes from.
+unit-001155,dependency,unit-000004
+unit-001155,dependency,unit-000013
+unit-001155,dependency,unit-000152
+unit-001155,dependency,unit-000256
+unit-001155,member-of,unit-000108
+unit-001155,member-of,unit-000143
+unit-001155,value-type,reference
+unit-001155,cardinality,any
