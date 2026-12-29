@@ -17808,3 +17808,15 @@ unit-001070,dependency,unit-000359
 unit-001070,dependency,unit-000375
 unit-001070,value-type,text
 unit-001070,cardinality,exactly-one
+unit-001071,unit-of-governance-type,parameter
+unit-001071,value,"A text naming whether each approved backup is taken and kept as approved, set by the step that takes it."
+unit-001071,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when, for each `asset-backup` that `estate-backup-approval` names, the place that keeps it lists it, with every item sent; the latest is no older than approved; earlier ones still stand for the time approved; and what takes it is refused when it tries to change or delete one made for this check. It MUST be WAITING where only a provider or the first time due is awaited, else ACTION, naming each fault and `owner` act. It MUST NOT hold a secret."
+unit-001071,governed-by,unit-000001
+unit-001071,permission,unit-000049
+unit-001071,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001071,dependency,unit-000190
+unit-001071,dependency,unit-001068
+unit-001071,dependency,unit-001070
+unit-001071,dependency,unit-000047
+unit-001071,value-type,text
+unit-001071,cardinality,exactly-one
