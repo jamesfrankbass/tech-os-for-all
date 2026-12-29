@@ -12597,14 +12597,15 @@ unit-000715,prerequisite,unit-000422
 unit-000715,status,active
 unit-000715,performer,agent
 unit-000714,unit-of-governance-type,process-step
-unit-000714,value,"Show your agent each name record it cannot read itself. Do each action on your agent's list next, as it guides you. Put each secret in your secret store."
-unit-000714,technical-statement,"The list MUST open with `name-record-list`, read afresh, by the agent where a declared secret allows, and confirmed before anything changes. Then: a second proof and way in per account; automatic renewal, also after moves; each move, as `keep-names-answering` requires, the agent (only in `prove-domain-name-host`), or without a secret the `owner`, entering its list; transfer lock where offered. A secret for changing a `name-record` MUST allow only that and reading, one for reading only that; none where not offered. The agent MUST send a test alert by the approved route. It ends with each action then possible done or refused."
+unit-000714,value,Show your agent each name record it cannot read itself. Do each action on your agent's list. Make no secret yet: a later page asks.
+unit-000714,technical-statement,"The list MUST open with `name-record-list`, read afresh, by the agent where a declared secret allows, and confirmed before any change. Then: per account a second proof and way in; automatic renewal; each move, as `keep-names-answering` requires, the agent (only in `prove-domain-name-host`), or without a secret the `owner`, entering its list; transfer lock where offered. `seal-secret`, not this step, makes each secret: one to change a `name-record` MUST allow only that and reading; one to read, only reading, where offered. The agent MUST send a test alert by the approved route. It ends with each possible action done or refused."
 unit-000714,governed-by,unit-000001
 unit-000714,permission,unit-000049
 unit-000714,name-evidence,unit-000072: An imperative verb names the action.
 unit-000714,dependency,unit-000047
 unit-000714,dependency,unit-000704
 unit-000714,dependency,unit-000715
+unit-000714,dependency,unit-000871
 unit-000714,needs,unit-000707
 unit-000714,produces,unit-000708
 unit-000714,produces,unit-000709
