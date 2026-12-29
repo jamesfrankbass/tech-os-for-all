@@ -18306,3 +18306,14 @@ unit-001110,dependency,unit-000437
 unit-001110,dependency,unit-000047
 unit-001110,value-type,text
 unit-001110,cardinality,exactly-one
+unit-001111,unit-of-governance-type,parameter
+unit-001111,value,"A text naming the phone copy proposal as its owner approved it, set by the owner."
+unit-001111,technical-statement,"The `phone-copy-proposal` as the owner's last reply in `approve-phone-copy` left it, with the public half of the phone's key, which is no secret. The agent MUST record it on an `issue` before anything is built, only where `keep-register-private` allows that repository, else the run ends with ACTION; a later run MUST read there the latest for that phone. It MUST NOT hold a secret."
+unit-001111,governed-by,unit-000001
+unit-001111,permission,unit-000049
+unit-001111,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001111,dependency,unit-001110
+unit-001111,dependency,unit-000054
+unit-001111,dependency,unit-000375
+unit-001111,value-type,text
+unit-001111,cardinality,exactly-one
