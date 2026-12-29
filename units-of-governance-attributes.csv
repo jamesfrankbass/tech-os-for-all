@@ -6381,7 +6381,7 @@ unit-000421,value-type,text
 unit-000421,cardinality,at-most-one
 unit-000422,unit-of-governance-type,process-step
 unit-000422,value,Confirm each register holds each item as its owner gave it. Write each item that differs.
-unit-000422,technical-statement,"Covers the repository whose working copy it runs in. Before writing, it MUST show that rule `keep-register-private` allows that repository; each `register-entry` is in its form, without likely secret under rule `no-secret-in-register`; the new tables pass the check rule `register-checks` names; and check validate ran on main's latest commit. The merge MUST change only the tables of each `register` an entry names, by a pull request closing an issue recording each `register-entry`, after check validate passed on it and no other check failed. Its result MUST be as `register-state` states. It has no cause to run without a `register-entry`."
+unit-000422,technical-statement,"Covers the repository whose working copy it runs in. Before writing, it MUST show that rule `keep-register-private` allows that repository; each `register-entry` is in form, without likely secret under rule `no-secret-in-register`; the new tables pass the check rule `register-checks` names; and validate ran on main's latest commit. The merge MUST change only registers an entry names, by a pull request closing an issue recording each entry, after validate passed on it, no other check failed and any required review was given. Result: as `register-state` states. Without a `register-entry` it has no cause to run."
 unit-000422,governed-by,unit-000001
 unit-000422,permission,unit-000049
 unit-000422,name-evidence,unit-000072: An imperative verb names the action.
@@ -6771,7 +6771,9 @@ ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""
 ask ""$repo/compare/main...$head"" --jq '.ahead_by | tostring'; rc=$?
 [ $rc -eq 5 ] && later
 if [ $rc -ne 0 ] || [ ""$out"" != ""0"" ]; then
-  case ""$refusal"" in *""erge commits are not allowed""*) stop ""in the settings of repository $name, allow merge commits, then tell your agent; pull request #$request holds the change, and the repository host refuses merge commits."";; *[Rr]eview*) stop ""ask a colleague who may review repository $name to approve pull request #$request on the repository host, then tell your agent; the settings of the repository require that review."";; esac
+  out=$(gh pr view ""$request"" --repo ""$name"" --json reviewDecision --jq .reviewDecision 2>&1) || case ""$refusal"" in *""erge commits are""*) ;; *) case ""$out"" in *""rate limit""*|*""HTTP 5""*|*""error connecting""*|*imeout*|*""timed out""*) later;; esac; stop ""ask your agent to run this step again; pull request #$request is open but not merged ($refusal), and whether it needs a review could not be read ($(said))."";; esac; review=$out
+  case ""$refusal"" in *""erge commits are not allowed""*) stop ""in the settings of repository $name, allow merge commits, then tell your agent; pull request #$request holds the change, and the repository host refuses merge commits."";; esac
+  case ""$review $refusal"" in *REVIEW_REQUIRED*|*CHANGES_REQUESTED*|*""approving review""*) stop ""have someone with review rights on repository $name approve pull request #$request on the repository host, or, only where you set that review yourself, remove it from the settings of its main branch, then tell your agent."";; esac
   stop ""ask your agent to run this step again; pull request #$request holds the change and is open but not merged ($refusal).""
 fi
 for path in $tables; do
