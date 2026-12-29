@@ -18295,3 +18295,14 @@ unit-001109,dependency,unit-000420
 unit-001109,dependency,unit-000588
 unit-001109,member-of,unit-000143
 unit-001109,scope,wherever-adopted
+unit-001110,unit-of-governance-type,parameter
+unit-001110,value,"A text naming how the messages on a phone would be copied to a place their owner holds, set by the step that drafts it."
+unit-001110,technical-statement,"States: the phone and the messaging app; the encrypted copy that app makes by itself, and how often; the secret that opens it, by name, and where it is kept; the place that receives each copy, how many are kept and the space they need; the program that sends and the one that receives; what is sent on which network; each `register-entry`, among them the phone, that secret and the `scheduled-task` that reports a copy that did not arrive; and each action for the `owner`, in order. It MUST NOT hold a secret or a message."
+unit-001110,governed-by,unit-000001
+unit-001110,permission,unit-000049
+unit-001110,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001110,dependency,unit-000420
+unit-001110,dependency,unit-000437
+unit-001110,dependency,unit-000047
+unit-001110,value-type,text
+unit-001110,cardinality,exactly-one
