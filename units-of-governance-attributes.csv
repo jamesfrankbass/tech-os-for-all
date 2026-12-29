@@ -13377,3 +13377,14 @@ more="" Assets that name no provider yet: $silent.""; [ ""$silent"" = 0 ] || mor
 if [ ""$own"" = ""none"" ]; then own=""no organisation is declared as owner of the estate""; else own=""the estate belongs to $own""; fi
 [ ""$faults"" = ""none"" ] || stop ""give your agent the missing details of these organisations and providers: $faults.$more On its owner: $own.""
 echo ""CONFIRMED: each of the $parties organisations of $name is declared once, and each provider its $assets estate assets name is a declared organisation or person; $own.$more"""
+unit-000846,unit-of-governance-type,definition
+unit-000846,value,A statement of whether each organisation a tech estate belongs to or names is declared once.
+unit-000846,technical-statement,"The output of `confirm-organisation-register`. The organisations are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `organisation-gap-listing` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000846,governed-by,unit-000001
+unit-000846,permission,unit-000049
+unit-000846,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000846,dependency,unit-000829
+unit-000846,dependency,unit-000190
+unit-000846,dependency,unit-000422
+unit-000846,contains,unit-000421
+unit-000846,contains,unit-000841
