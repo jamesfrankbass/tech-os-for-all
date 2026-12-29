@@ -826,14 +826,17 @@ unit-000086,preferred-term,independent AI agent assessment
 unit-000086,scope,wherever-adopted
 unit-000087,unit-of-governance-type,rule
 unit-000087,value,"Each request must have one issue before work starts, and each record drafted for it must have its own sub-issue."
-unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. An agent told of a request in a session MUST open its issue in that session. Each drafted record MUST have one sub-issue, including rejected and deferred records."
+unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. An agent told of a request in a session MUST open its issue in that session, before it drafts or proposes anything for it. Where others can read that issue, rule `ask-before-irreversible-action` holds: the agent shows its text and asks first. Each drafted record MUST have one sub-issue, including rejected and deferred records."
 unit-000087,governed-by,unit-000001
 unit-000087,permission,unit-000049
 unit-000087,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000087,session-hook,person-message
+unit-000087,session-hook,pre-action
 unit-000087,rationale,"Requests tracked only in chat sessions get lost, repeated or misdated."
 unit-000087,rule-execution,unit-000123
 unit-000087,dependency,unit-000054
 unit-000087,dependency,unit-000055
+unit-000087,dependency,unit-000588
 unit-000087,member-of,unit-000111
 unit-000087,scope,wherever-adopted
 unit-000088,unit-of-governance-type,rule
