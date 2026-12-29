@@ -5,6 +5,7 @@ A catalogue of proven ways to set up and run work with people and AI agents. Use
 ## How to use it
 
 - **Start with [FOUNDATION.md](FOUNDATION.md).** It sets the one format every read dataset follows, how records are identified, named and changed, and how the checks run.
+- **Starting with nothing?** You need two things first: your own account at a repository host, and an AI agent program that can reach it. Then ask your agent to read this page and run `adopt-catalogue`.
 - **Nothing here binds you until you adopt it.** [FOUNDATION.md section 1](FOUNDATION.md#1-what-binds-whom) explains who is bound by what.
 
 ## What's in it
@@ -53,7 +54,7 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 
 ## Set up everything you rely on
 
-In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent stops for you at most twice. First it shows every open choice in one list, each with its reason and the answer it recommends; one yes accepts them all. Then it lists what only you can do, provider by provider, each with its link. After that it runs each step that is built, in order, and does not ask again for an answer you gave. What must wait for something else is left for a further run. When it finishes, and at each stop after its first run, it shows every step of setting up what you rely on as one numbered list, each marked confirmed, waiting on you, waiting, not run or not built. The process is a placeholder until every step is built; the list shows how far it has come.
+In a private repository that adopted this catalogue, ask your agent to "run `confirm-tech-estate`". Your agent stops for you at most twice. First it shows every open choice in one list, each with its reason and the answer it recommends; one yes accepts them all. Then it lists what only you can do, provider by provider, each with its link. After that it runs each step you want, in order, and does not ask again for an answer you gave. What must wait for something else is left for a further run. The steps cover your repository, its register, organisations, people, server, AI agents, keys, look and feel, tools, the fields their replies hold, data, views, classifiers, the phone copy, files, domain names, pages, entry options and back-ups, and end with a review of the whole. When it finishes, and at each stop after its first run, it shows every step as one numbered list, each marked confirmed, not needed, not built, waiting on you, waiting or not run. You say once which steps you do without. The process is a placeholder until every process it runs is active and it has run once in an adopting repository.
 
 ## Run a session with your agent
 
