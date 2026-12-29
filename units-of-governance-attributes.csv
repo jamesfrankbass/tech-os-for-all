@@ -787,7 +787,7 @@ unit-000084,governed-by,unit-000001
 unit-000084,permission,unit-000049
 unit-000084,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000084,rationale,An edit can silently change the meaning of records that rely on the old wording.
-unit-000084,rule-execution,unit-000120
+unit-000084,rule-execution,unit-000792
 unit-000084,dependency,unit-000082
 unit-000084,dependency,unit-000060
 unit-000084,member-of,unit-000109
@@ -1166,8 +1166,9 @@ unit-000120,technical-statement,Placeholder. Applies rule `assess-dependants-on-
 unit-000120,governed-by,unit-000001
 unit-000120,permission,unit-000049
 unit-000120,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000120,replaced-by,unit-000792
 unit-000120,member-of,unit-000115
-unit-000120,status,placeholder
+unit-000120,status,retired
 unit-000121,unit-of-governance-type,governance-process
 unit-000121,value,Apply the decide each change rule within its scope.
 unit-000121,technical-statement,Placeholder. Applies rule `decide-each-change` within its scope; its steps are added in a later payload.
