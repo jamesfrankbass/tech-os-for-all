@@ -14863,3 +14863,12 @@ unit-000904,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000904,runs,unit-000422
 unit-000904,part-of,unit-000381
 unit-000904,predecessor,unit-000903
+unit-000905,unit-of-governance-type,call-activity
+unit-000905,value,Run `make-secret-page`.
+unit-000905,technical-statement,Call activity in `confirm-ai-agent`.
+unit-000905,governed-by,unit-000001
+unit-000905,permission,unit-000049
+unit-000905,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000905,runs,unit-000868
+unit-000905,part-of,unit-000381
+unit-000905,predecessor,unit-000904
