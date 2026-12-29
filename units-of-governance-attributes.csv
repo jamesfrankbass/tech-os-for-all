@@ -16975,6 +16975,7 @@ unit-001006,technical-statement,"Placeholder until it has run once in an adoptin
 unit-001006,governed-by,unit-000001
 unit-001006,permission,unit-000049
 unit-001006,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-001006,member-of,unit-001149
 unit-001006,dependency,unit-000560
 unit-001006,dependency,unit-000006
 unit-001006,dependency,unit-000563
