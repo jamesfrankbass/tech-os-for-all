@@ -18566,3 +18566,11 @@ unit-001133,dependency,unit-000546
 unit-001133,dependency,unit-000376
 unit-001133,output,unit-001132
 unit-001133,status,placeholder
+unit-001134,unit-of-governance-type,call-activity
+unit-001134,value,Run `draft-contact-group`.
+unit-001134,technical-statement,Call activity in `describe-group-contacts`.
+unit-001134,governed-by,unit-000001
+unit-001134,permission,unit-000049
+unit-001134,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001134,runs,unit-001129
+unit-001134,part-of,unit-001133
