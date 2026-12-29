@@ -17474,3 +17474,11 @@ unit-001043,dependency,unit-000317
 unit-001043,dependency,unit-000702
 unit-001043,dependency,unit-000716
 unit-001043,scope,wherever-adopted
+unit-001044,unit-of-governance-type,call-activity
+unit-001044,value,Run `connect-agent-account`.
+unit-001044,technical-statement,Call activity in `close-estate-asset`.
+unit-001044,governed-by,unit-000001
+unit-001044,permission,unit-000049
+unit-001044,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001044,runs,unit-000170
+unit-001044,part-of,unit-001042
