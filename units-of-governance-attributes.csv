@@ -16176,3 +16176,17 @@ unit-000949,dependency,unit-000375
 unit-000949,dependency,unit-000376
 unit-000949,value-type,text
 unit-000949,cardinality,exactly-one
+unit-000950,unit-of-governance-type,parameter
+unit-000950,value,"A text naming whether a page is served as approved, to its readers alone, with a way back, set by the step that serves it."
+unit-000950,technical-statement,"The `report-step-result` line, beside `page-approval`. It is CONFIRMED or FIXED only when, seen from outside: the `page-address` answers with the approved version; a test reader, an account the agent made for the test and then closed, opened it as each kind of `page-reader` does, and whoever is not one was refused; no closed address answers; the approved source is on the `main-branch` at `page-source`; and that branch alone gave again this version and any published before it, by mark. It is WAITING where only an event is awaited, otherwise ACTION, naming each fault and what readers see now."
+unit-000950,governed-by,unit-000001
+unit-000950,permission,unit-000049
+unit-000950,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000950,dependency,unit-000190
+unit-000950,dependency,unit-000949
+unit-000950,dependency,unit-000942
+unit-000950,dependency,unit-000943
+unit-000950,dependency,unit-000148
+unit-000950,dependency,unit-000944
+unit-000950,value-type,text
+unit-000950,cardinality,exactly-one
