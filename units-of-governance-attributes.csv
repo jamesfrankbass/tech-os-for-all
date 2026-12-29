@@ -16508,3 +16508,12 @@ unit-000972,dependency,unit-000047
 unit-000972,dependency,unit-000190
 unit-000972,value-type,text
 unit-000972,cardinality,exactly-one
+unit-000973,unit-of-governance-type,definition
+unit-000973,value,A statement of whether an entry option is built as its owner approved and saves what is sent.
+unit-000973,technical-statement,"The output of `confirm-entry-option`. The option is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `entry-option-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`. Where only the `owner`'s first real `entry` is missing, it MUST do so once the `owner` says it was sent, asking nothing again."
+unit-000973,governed-by,unit-000001
+unit-000973,permission,unit-000049
+unit-000973,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000973,dependency,unit-000422
+unit-000973,contains,unit-000421
+unit-000973,contains,unit-000972
