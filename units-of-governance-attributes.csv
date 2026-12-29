@@ -7864,12 +7864,20 @@ def load(register):
     for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
     return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
 def read(text): return datetime.datetime.strptime(text, ""%Y-%m-%dT%H:%M:%SZ"")
+DAYS = ""monday tuesday wednesday thursday friday saturday sunday"".split()
 CLOCK = ""([01][0-9]|2[0-3]):[0-5][0-9]""
 FORM = ""hourly|daily at %s|weekly on (monday|tuesday|wednesday|thursday|friday|saturday|sunday) at %s|monthly on day ([1-9]|1[0-9]|2[0-8]) at %s"" % (CLOCK, CLOCK, CLOCK)
-now, changed = read(sys.argv[2]), sys.argv[3]
+now, changed, tasked = read(sys.argv[2]), sys.argv[3], sys.argv[4]
 assets, tasks = {name: mine for name, mine in load(""estate-register"")}, load(""task-register"")
 log = dict(load(""task-log""))
-faults, late, failed, passed, unrun, servers, proved = [], [], [], 0, 0, [], set()
+faults, late, failed, passed, unrun, servers, proved, ran, idle, stopped = [], [], [], 0, 0, [], set(), [], [], []
+def due(schedule, before):
+    words = schedule.split()
+    if words[0] == ""hourly"": return before.replace(minute=0, second=0)
+    hour, minute = words[-1].split("":"")
+    time = before.replace(hour=int(hour), minute=int(minute), second=0)
+    while time > before or (words[0] == ""weekly"" and DAYS[time.weekday()] != words[2]) or (words[0] == ""monthly"" and time.day != int(words[3])): time -= datetime.timedelta(days=1)
+    return time
 for name, mine in tasks:
     wrong = [""no %s"" % key for key in (""task-purpose"", ""schedule"", ""task-server"", ""task-command"") if not mine.get(key)]
     if mine.get(""schedule"") and not re.fullmatch(FORM, mine[""schedule""][0]): wrong.append(""schedule is not in its form"")
@@ -7879,18 +7887,30 @@ for name, mine in tasks:
     if wrong: faults.append(""%s (%s)"" % (name, ""; "".join(wrong))); continue
     if server not in servers: servers.append(server)
     result = (log.get(name, {}).get(""run-result"") or [""""])[0]
-    if result: proved.add(server)
+    if result: proved.add(server); ran.append((name, server, mine[""schedule""][0]))
+    else: idle.append((name, server, mine[""schedule""][0]))
     if not result: unrun += 1
     elif result == ""passed"": passed += 1
     else: failed.append(""%s (ended %s)"" % (name, (log[name].get(""end-time"") or [""at a time the log does not give""])[0]))
+working = set()
 for server in servers:
     looked = (log.get(server, {}).get(""look-time"") or [""""])[0]
     try: age = (now - read(looked)).total_seconds()
     except ValueError: age = None
     if age is None: late.append(""%s (has never written to the task log)"" % server)
     elif age > 3 * 3600: late.append(""%s (last worked at %s)"" % (server, looked))
+    else: working.add(server)
+# Twelve hours: a task may wait for others and may itself run for six. A server that does not work is reported once, not once for each task.
+for name, server, schedule in ran:
+    ended = (log[name].get(""end-time"") or [""""])[0]
+    try: missed = read(ended) < due(schedule, now - datetime.timedelta(hours=12))
+    except ValueError: missed, ended = True, ""at a time the log does not give""
+    if server in working and missed: stopped.append(""%s (%s, last ended %s)"" % (name, schedule, ended))
+# A task that never ran is stopped once its time has come since the task register last changed.
+for name, server, schedule in idle:
+    if server in working and tasked != ""none"" and due(schedule, now - datetime.timedelta(hours=12)) > read(tasked): stopped.append(""%s (%s, never ran)"" % (name, schedule))
 fresh = changed != ""none"" and (now - read(changed)).total_seconds() < 1800
-print(""%d|%d|%d|%d|%s|%s|%s|%s|%s"" % (len(tasks), len(servers), passed, unrun, "". "".join(faults) or ""none"", "". "".join(late) or ""none"", "". "".join(failed) or ""none"", ""fresh"" if fresh else ""settled"", "", "".join(server for server in servers if server not in proved) or ""none""))'
+print(""%d|%d|%d|%d|%s|%s|%s|%s|%s|%s"" % (len(tasks), len(servers), passed, unrun, "". "".join(faults) or ""none"", "". "".join(late) or ""none"", "". "".join(failed) or ""none"", ""fresh"" if fresh else ""settled"", "", "".join(server for server in servers if server not in proved) or ""none"", "". "".join(stopped) or ""none""))'
 repo='repos/{owner}/{repo}'
 ask() {
   out=$(gh api ""$@"" 2>&1) && return 0
@@ -7926,10 +7946,11 @@ for reg in estate-register task-register; do
 done
 [ -f ""$work/task-register.csv"" ] || { echo ""CONFIRMED: the main branch of $name holds no task register, so no server has work to confirm.""; exit 0; }
 # When either register last changed: a server needs a little time after that before it has written.
-changed=none
+changed=none; tasked=none
 for path in task-register-attributes.csv estate-register-attributes.csv; do
   ask -X GET ""$repo/commits"" -f sha=main -f path=$path -f per_page=1 --jq '.[0].commit.committer.date // ""none""'
   need $? ""allow your agent to read the history of $name""
+  [ ""$path"" != ""task-register-attributes.csv"" ] || tasked=$out
   if [ ""$out"" != ""none"" ] && { [ ""$changed"" = ""none"" ] || [ ""$(printf '%s\n%s\n' ""$out"" ""$changed"" | sort | tail -n 1)"" = ""$out"" ]; }; then changed=$out; fi
 done
 for path in task-log.csv task-log-attributes.csv; do
@@ -7938,12 +7959,13 @@ for path in task-log.csv task-log-attributes.csv; do
 done
 [ -f ""$work/task-log.csv"" ] && [ -f ""$work/task-log-attributes.csv"" ] || rm -f ""$work/task-log.csv"" ""$work/task-log-attributes.csv""
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-read_out=$(python3 -I -c ""$program"" ""$work"" ""$now"" ""$changed"" 2>&1) || stop ""ask your agent to correct the registers or the task log of $name; this step could not read them ($(printf '%s\n' ""$read_out"" | tail -n 1 | cut -c 1-160)).""
+read_out=$(python3 -I -c ""$program"" ""$work"" ""$now"" ""$changed"" ""$tasked"" 2>&1) || stop ""ask your agent to correct the registers or the task log of $name; this step could not read them ($(printf '%s\n' ""$read_out"" | tail -n 1 | cut -c 1-160)).""
 old=$IFS; IFS='|'; set -- $read_out; IFS=$old
-tasks=$1; servers=$2; passed=$3; unrun=$4; faults=$5; late=$6; failed=$7; age=$8; unproved=$9
+tasks=$1; servers=$2; passed=$3; unrun=$4; faults=$5; late=$6; failed=$7; age=$8; unproved=$9; stopped=${10}
 [ ""$tasks"" != ""0"" ] || { echo ""CONFIRMED: the task register of $name holds no scheduled task that is not retired, so no server has work to confirm.""; exit 0; }
 points=""""
 [ ""$faults"" = ""none"" ] || points=""$points Give your agent the correct details of these scheduled tasks: $faults.""
+[ ""$stopped"" = ""none"" ] || points=""$points Ask your agent to find why each of these scheduled tasks did not run when it was last due, unless its schedule has changed since: $stopped.""
 if [ ""$late"" != ""none"" ]; then
   if [ ""$age"" = ""fresh"" ] && [ -z ""$points"" ] && [ ""$failed"" = ""none"" ]; then echo ""WAITING: a register of $name changed less than thirty minutes ago, and these servers have not written to the task log within three hours: $late. Your agent runs this step again in ten minutes.""; exit 3; fi
   points=""$points Check at its provider that each of these servers is running, and that its key is among the deploy keys of $name with write access; where both hold, create the server again with the text step prepare-server-build gives, and remove the old machine's key from those deploy keys: $late.""
@@ -7951,7 +7973,7 @@ fi
 [ ""$failed"" = ""none"" ] || points=""$points Ask your agent to correct the command of each scheduled task that last failed, or to retire it: $failed.""
 [ -z ""$points"" ] || stop ""settle each point for the servers of $name.$points""
 [ ""$unproved"" = ""none"" ] || { echo ""WAITING: each server the task register of $name names wrote to the task log within three hours, but these have not yet run a scheduled task: $unproved. Your agent runs this step again after the next time one is due.""; exit 3; }
-echo ""CONFIRMED: each of the $servers servers the task register of $name names wrote to the task log within three hours, each has run a scheduled task, and none of its $tasks scheduled tasks last failed: $passed passed and $unrun not yet run."""
+echo ""CONFIRMED: each of the $servers servers the task register of $name names wrote to the task log within three hours, each has run a scheduled task, none of its $tasks scheduled tasks last failed, and none has stopped running: $passed passed and $unrun not yet run."""
 unit-000450,unit-of-governance-type,definition
 unit-000450,value,A statement of whether each server is declared and working and each scheduled task last passed.
 unit-000450,technical-statement,"The output of `confirm-server`. The servers are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `server-state` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
