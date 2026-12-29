@@ -16640,3 +16640,20 @@ unit-000982,produces,unit-000420
 unit-000982,manual-reason,Only the owner can say who may enter data and what an entry may change. This safeguard stops an agent opening a way into the datasets by itself.
 unit-000982,status,active
 unit-000982,performer,person
+unit-000983,unit-of-governance-type,process-step
+unit-000983,value,Build the option exactly as approved. Prove it on made-up test records. Tell the owner it is ready for their first entry.
+unit-000983,technical-statement,"The agent MUST make, change or close only what `entry-option-approval` names, the main branch only by a `pull-request`. It MUST prove the option on test data, each `record` made up to the key definitions of its `read-dataset`, never put in the dataset itself, kept apart as rule `test-store-without-datasets` keeps test data, and removed once proved. It MUST then tell the owner that the option is ready, where it is and what a first real `entry` looks like. Where it cannot build as approved, it MUST stop and say so. Its result MUST be as `entry-option-proof-state` states."
+unit-000983,governed-by,unit-000001
+unit-000983,permission,unit-000049
+unit-000983,name-evidence,unit-000072: An imperative verb names the action.
+unit-000983,dependency,unit-000969
+unit-000983,dependency,unit-000056
+unit-000983,dependency,unit-000006
+unit-000983,dependency,unit-000002
+unit-000983,needs,unit-000147
+unit-000983,needs,unit-000971
+unit-000983,produces,unit-000972
+unit-000983,prerequisite,unit-000170
+unit-000983,prerequisite,unit-000422
+unit-000983,status,active
+unit-000983,performer,agent
