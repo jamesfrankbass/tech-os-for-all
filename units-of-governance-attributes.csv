@@ -799,7 +799,7 @@ unit-000085,governed-by,unit-000001
 unit-000085,permission,unit-000049
 unit-000085,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000085,rationale,"A round could otherwise merge changes the owner never approved, or approved in another form."
-unit-000085,rule-execution,unit-000121
+unit-000085,rule-execution,unit-000226
 unit-000085,dependency,unit-000052
 unit-000085,dependency,unit-000057
 unit-000085,dependency,unit-000047
@@ -1175,8 +1175,9 @@ unit-000121,technical-statement,Placeholder. Applies rule `decide-each-change` w
 unit-000121,governed-by,unit-000001
 unit-000121,permission,unit-000049
 unit-000121,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000121,replaced-by,unit-000226
 unit-000121,member-of,unit-000115
-unit-000121,status,placeholder
+unit-000121,status,retired
 unit-000122,unit-of-governance-type,governance-process
 unit-000122,value,Apply the independent AI agent assessment rule within its scope.
 unit-000122,technical-statement,Placeholder. Applies rule `independent-ai-agent-assessment` within its scope; its steps are added in a later payload.
