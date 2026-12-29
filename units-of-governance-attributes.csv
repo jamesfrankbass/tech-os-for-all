@@ -16674,3 +16674,12 @@ unit-000985,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000985,runs,unit-000981
 unit-000985,part-of,unit-000974
 unit-000985,predecessor,unit-000984
+unit-000986,unit-of-governance-type,call-activity
+unit-000986,value,Run `approve-entry-option`.
+unit-000986,technical-statement,Call activity in `confirm-entry-option`.
+unit-000986,governed-by,unit-000001
+unit-000986,permission,unit-000049
+unit-000986,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000986,runs,unit-000982
+unit-000986,part-of,unit-000974
+unit-000986,predecessor,unit-000985
