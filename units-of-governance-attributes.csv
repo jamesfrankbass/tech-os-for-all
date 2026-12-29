@@ -17963,3 +17963,12 @@ unit-001081,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001081,runs,unit-001073
 unit-001081,part-of,unit-001078
 unit-001081,predecessor,unit-001080
+unit-001082,unit-of-governance-type,call-activity
+unit-001082,value,Run `approve-estate-backup`.
+unit-001082,technical-statement,Call activity in `confirm-estate-backup`.
+unit-001082,governed-by,unit-000001
+unit-001082,permission,unit-000049
+unit-001082,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001082,runs,unit-001074
+unit-001082,part-of,unit-001078
+unit-001082,predecessor,unit-001081
