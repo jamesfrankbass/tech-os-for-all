@@ -244,6 +244,8 @@ for k_ref, (ref,) in enumerate(args_after("--baseline", 1)):
     bact = {r for r in border if (B[r]["status"] or ["active"])[0] != "retired"}
     for c in column_keys(B, bvar, border, bact):
         if c not in COLUMNS: fail(f"column key '{c}' at {ref} is no longer a column key; a column key never stops being one")
+    for r in order:
+        if r not in border and var[r].startswith("apply-") and status(r) != "retired": fail(f"{r} {var[r]}: no new record takes a name that starts with 'apply-' (FOUNDATION.md section 4, rule 7)")
     imm = {var[d] for d in order if flag(d, "immutable")} | {bvar[d] for d in border if flag(d, "immutable", B)}
     if k_ref == 0:
         for r in order:
@@ -483,15 +485,12 @@ for rid in order:
         fail(f"{rid} {var[rid]}: name-evidence must start with a terminology source's record ID and ': '")
 
 # ---------------------------------------------------------------- section 4, rules 5 to 7: mechanical naming checks
-rule_vars = {var[r] for r in order if typ[r] == "rule"}
 names = set(by_var)
 for rid in order:
     v = var[rid]
     if not v: continue
     own = v
-    if v.startswith("apply-"):
-        own = v[len("apply-"):]
-        if typ[rid] != "governance-process" or own not in rule_vars: fail(f"{rid} {v}: 'apply-' names only the governance process of an existing rule")
+    if v.startswith("apply-") and typ[rid] == "governance-process": own = v[len("apply-"):]  # a name kept from before: rule 7
     elif v.endswith("-template"):
         own = v[:-len("-template")]
         if typ[rid] != "definition" or own not in TYPES: fail(f"{rid} {v}: '-template' names only a type's writing template")
