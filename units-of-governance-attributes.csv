@@ -17669,13 +17669,14 @@ unit-001058,status,active
 unit-001058,performer,agent
 unit-001059,unit-of-governance-type,definition
 unit-001059,value,"A statement of whether an estate asset is recovered from an incident, and what was reached meanwhile."
-unit-001059,technical-statement,"The output of `recover-estate-asset`. The asset is recovered only when `asset-recovery-state`, `incident-reach` and `register-state` are CONFIRMED or FIXED. The agent MUST record it on the `issue` holding `asset-recovery-approval`, with each cancelled secret's name, when access ended and what was reached. Otherwise it MUST say what is open, who is awaited and until when; where the `successor` approved, that each `register-entry` waits for the `owner`. After a yes, a run starts at `restore-asset-control` and asks no new approval; but at `draft-asset-recovery` where the approval must change, as when a provider finally refuses an account or the `owner` can act again."
+unit-001059,technical-statement,"The asset is recovered only when `incident-reach` is CONFIRMED and `asset-recovery-state`, `register-state` and, for lost data, `backup-restore-state` are CONFIRMED or FIXED. The agent MUST record it on the `issue` holding `asset-recovery-approval`, with each cancelled secret, when access ended and what was reached. Otherwise it MUST say what is open, who is awaited and until when; where the `successor` approved, that each `register-entry` waits for the `owner`. While the yes stands, a run asks no new approval and starts at `restore-asset-control`, `connect-agent-account` apart; at `draft-asset-recovery` where the approval must change, as when the `successor` approved and the `owner` can act again."
 unit-001059,governed-by,unit-000001
 unit-001059,permission,unit-000049
 unit-001059,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-001059,contains,unit-001053
 unit-001059,contains,unit-001054
 unit-001059,contains,unit-000421
+unit-001059,contains,unit-001072
 unit-001059,dependency,unit-000054
 unit-001059,dependency,unit-000416
 unit-001059,dependency,unit-000420
@@ -17683,6 +17684,7 @@ unit-001059,dependency,unit-000047
 unit-001059,dependency,unit-001052
 unit-001059,dependency,unit-001057
 unit-001059,dependency,unit-001055
+unit-001059,dependency,unit-000170
 unit-001060,unit-of-governance-type,governance-process
 unit-001060,value,Recover from a lost account or a leaked secret.
 unit-001060,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `asset-incident`, before the agent's other work. It runs where and with the agent connection `confirm-estate-register` states; a missing one MUST stop only `record-register-entry`. It applies each rule whose `rule-execution` names it; its steps meet `justify-by-tech-risk`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. `record-register-entry` MUST NOT run before `asset-recovery-state` is CONFIRMED or FIXED. The yes of `approve-asset-recovery` also agrees to its first run. It MUST ask nothing in advance, and hold at most two stops beside that connection: that approval, then one list of a person's acts."
