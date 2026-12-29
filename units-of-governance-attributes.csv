@@ -16086,3 +16086,16 @@ unit-000943,dependency,unit-000414
 unit-000943,member-of,unit-000108
 unit-000943,value-type,text
 unit-000943,cardinality,any
+unit-000944,unit-of-governance-type,definition
+unit-000944,value,The attribute on a page's register record stating where the source of the page is kept.
+unit-000944,technical-statement,"Key `page-source`. Value: the name of the `repository`, as its owner, a slash and its own name; a colon; a space; then the path, from its root, of the folder or program from which each version of the `published-page` is made. Rule `keep-page-restorable` states what that repository must be."
+unit-000944,governed-by,unit-000001
+unit-000944,permission,unit-000049
+unit-000944,name-evidence,unit-000069: Appropriateness: source is the word `published-page` uses for what a version is made from.
+unit-000944,dependency,unit-000004
+unit-000944,dependency,unit-000145
+unit-000944,dependency,unit-000917
+unit-000944,dependency,unit-000924
+unit-000944,member-of,unit-000108
+unit-000944,value-type,text
+unit-000944,cardinality,at-most-one
