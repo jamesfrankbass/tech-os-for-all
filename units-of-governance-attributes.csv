@@ -12781,7 +12781,7 @@ unit-000731,status,active
 unit-000731,performer,agent
 unit-000730,unit-of-governance-type,definition
 unit-000730,value,A statement of whether a domain name is declared with its purpose and reaches the destination declared for it.
-unit-000730,technical-statement,"The output of `confirm-domain-name`. The `domain-name` is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `domain-name-state` is CONFIRMED or FIXED; another then takes a whole run. Where `propose-domain-name` proposed nothing, it MUST say why, and no run follows until that changes. Otherwise it MUST say where the `register` states a destination not yet reached, and a run follows, after any awaited event or act of the `owner`. That run starts at `propose-domain-name` where no `domain-name-approval` covers the `domain-name` or it failed or must change; otherwise it asks nothing and starts at `record-register-entry`."
+unit-000730,technical-statement,"The output of `confirm-domain-name`. The `domain-name` is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `domain-name-state` is CONFIRMED or FIXED; another then takes a whole run. Where `propose-domain-name` proposed nothing, it MUST say why, and no run follows until that changes. Otherwise it MUST name each destination not reached; after any awaited event, a run follows. It starts at `propose-domain-name` where no `domain-name-approval` covers the `domain-name`, or it failed or must change; otherwise, asking no approval again, at `record-register-entry`."
 unit-000730,governed-by,unit-000001
 unit-000730,permission,unit-000049
 unit-000730,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -12793,7 +12793,6 @@ unit-000730,dependency,unit-000422
 unit-000730,dependency,unit-000047
 unit-000730,dependency,unit-000731
 unit-000730,dependency,unit-000728
-unit-000730,dependency,unit-000411
 unit-000732,unit-of-governance-type,process-step
 unit-000732,value,"Say which domain name it is and what it is for. Approve the rest, or name each value you want changed."
 unit-000732,technical-statement,"The agent MUST show `domain-name-proposal` whole, in one message, and say what a reply approves: each change it names, writing each `register-entry`, as `register-checks` requires, each `service-call`, each test and its removal, and putting back what fails. The reply confirms or corrects the `domain-name` and its `purpose`. Where it alters a value, the agent MUST show each changing with it. The owner's last reply, given after seeing them, is the approval: it sets `domain-name-approval` and each `register-entry`. Each `name-record` only the `owner` can change MUST be named as theirs; `point-domain-name` asks for it once its destination is ready."
