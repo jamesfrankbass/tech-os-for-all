@@ -16771,3 +16771,18 @@ unit-000995,dependency,unit-000525
 unit-000995,dependency,unit-000546
 unit-000995,output,unit-000994
 unit-000995,status,placeholder
+unit-000996,unit-of-governance-type,rule
+unit-000996,value,Each value taken from a document's text must stay in doubt where the text or its report says so.
+unit-000996,technical-statement,"The process or `ai-agent` that takes a value from a file `text-file-list` names, the one that started `read-document` included, MUST NOT treat it as known where the value holds a mark of `exact-text`, or lies where any line of `reading-doubt` places a doubt, and MUST NOT choose between the readings in a mark. A value the `owner` then gives replaces it."
+unit-000996,governed-by,unit-000001
+unit-000996,permission,unit-000049
+unit-000996,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000996,rule-execution,unit-000313
+unit-000996,rationale,A doubtful amount taken as certain puts a wrong value in the owner's records unseen (loss).
+unit-000996,dependency,unit-000992
+unit-000996,dependency,unit-000989
+unit-000996,dependency,unit-000993
+unit-000996,dependency,unit-000047
+unit-000996,dependency,unit-000050
+unit-000996,dependency,unit-000995
+unit-000996,scope,wherever-adopted
