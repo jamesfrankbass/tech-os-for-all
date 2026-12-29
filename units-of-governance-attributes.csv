@@ -6966,14 +6966,17 @@ def load(register):
 assets, people = load(""estate-register""), load(""person-register"")
 declared = {name: mine for name, mine in people if mine.get(""person-role"") and mine.get(""duty"")}
 agents = {name for name, mine in assets if mine.get(""asset-kind"") == [""ai-agent""]}
+owners = [name for name in declared if declared[name][""person-role""] == [""owner""]]
 faults = []
 for name, mine in assets:
     wrong = [""access-holder %s is not declared"" % holder for holder in mine.get(""access-holder"", []) if holder not in declared and holder not in agents]
+    if not mine.get(""access-holder""): wrong.append(""no access holder"")
     if mine.get(""two-step-sign-in"", [""""])[0] not in (""on"", ""none""): wrong.append(""two-step-sign-in is not on"")
     heir = mine.get(""successor"", [""""])[0]
     if not heir: wrong.append(""no successor"")
     elif heir not in declared: wrong.append(""successor %s is not declared"" % heir)
-    elif declared[heir][""person-role""] == [""owner""]: wrong.append(""successor %s is the owner"" % heir)
+    elif owners == [heir]: wrong.append(""successor %s is the only owner"" % heir)
+    elif [holder for holder in mine.get(""access-holder"", []) if holder in owners] == [heir]: wrong.append(""successor %s is the only owner who can use it now"" % heir)
     if wrong: faults.append(""%s (%s)"" % (name, ""; "".join(wrong)))
 partial = [""%s (%s)"" % (name, "", "".join(key for key in (""person-role"", ""duty"") if not mine.get(key))) for name, mine in people if name not in declared]
 print(""%d|%d|%s|%s"" % (len(assets), len(people), "". "".join(faults) or ""none"", ""; "".join(partial) or ""none""))'
@@ -7023,7 +7026,7 @@ if [ ""$faults"" != ""none"" ] || [ -n ""$partial"" ]; then
   [ ""$faults"" = ""none"" ] && stop ""give your agent the missing details of these people.$partial""
   stop ""settle each point for these estate assets, turning on two-step sign-in yourself where it is off, then give your agent the new details: $faults.$partial""
 fi
-echo ""CONFIRMED: each of the $assets estate assets of $name names only declared access holders, has two-step sign-in on or needs no sign-in, and names a successor; each of its $people people is declared."""
+echo ""CONFIRMED: each of the $assets estate assets of $name names at least one access holder, each declared, has two-step sign-in on or needs no sign-in, and names a successor; each of its $people people is declared."""
 unit-000430,unit-of-governance-type,definition
 unit-000430,value,A statement of whether each person's access is declared and each estate asset is protected and has a successor.
 unit-000430,technical-statement,"The output of `confirm-person-access`. Access is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `access-gap-listing` is CONFIRMED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
