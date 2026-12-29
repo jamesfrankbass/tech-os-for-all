@@ -18574,3 +18574,12 @@ unit-001134,permission,unit-000049
 unit-001134,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001134,runs,unit-001129
 unit-001134,part-of,unit-001133
+unit-001135,unit-of-governance-type,call-activity
+unit-001135,value,Run `name-group-members`.
+unit-001135,technical-statement,Call activity in `describe-group-contacts`.
+unit-001135,governed-by,unit-000001
+unit-001135,permission,unit-000049
+unit-001135,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001135,runs,unit-001130
+unit-001135,part-of,unit-001133
+unit-001135,predecessor,unit-001134
