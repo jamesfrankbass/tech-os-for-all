@@ -12916,3 +12916,12 @@ unit-000815,dependency,unit-000302
 unit-000815,dependency,unit-000582
 unit-000815,dependency,unit-000047
 unit-000815,dependency,unit-000622
+unit-000817,unit-of-governance-type,definition
+unit-000817,value,A program that checks that each response holds its required parts before the person relies on it.
+unit-000817,technical-statement,"It checks only that each part rule `order-response-parts` requires is there, in its order. It sends back a `response` that lacks one or holds them out of order, saying which, at most twice; then it lets the next through, marked incomplete. It cannot show that the agent obeyed a rule, and MUST NOT be named as proof of that. It leaves alone each response that rule does not bind."
+unit-000817,governed-by,unit-000001
+unit-000817,permission,unit-000049
+unit-000817,name-evidence,unit-000069: Transparency: names the program by what it checks.
+unit-000817,member-of,unit-000572
+unit-000817,dependency,unit-000800
+unit-000817,dependency,unit-000303
