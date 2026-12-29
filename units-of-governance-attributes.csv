@@ -3111,8 +3111,8 @@ unit-000273,technical-statement,"At the end of every run, finished or not, the a
 unit-000273,governed-by,unit-000001
 unit-000273,permission,unit-000049
 unit-000273,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000273,rule-execution,unit-000313
 unit-000273,rationale,A run that stops without saying what it reached leaves the owner to work out what is done and what is not.
-unit-000273,rule-execution,unit-000792
 unit-000273,dependency,unit-000012
 unit-000273,dependency,unit-000256
 unit-000273,dependency,unit-000257
