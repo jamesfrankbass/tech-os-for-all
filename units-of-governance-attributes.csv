@@ -3947,8 +3947,8 @@ unit-000289,technical-statement,"Before starting the assessments that rule `inde
 unit-000289,governed-by,unit-000001
 unit-000289,permission,unit-000049
 unit-000289,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000289,rule-execution,unit-000792
 unit-000289,rationale,"Changes reached the owner long and restating other records, so the owner had to ask for checks the rules already required."
-unit-000289,rule-execution,unit-000215
 unit-000289,dependency,unit-000086
 unit-000289,dependency,unit-000288
 unit-000289,dependency,unit-000292
