@@ -17415,6 +17415,8 @@ unit-001032,technical-statement,Call activity in `confirm-tech-estate`.
 unit-001032,governed-by,unit-000001
 unit-001032,permission,unit-000049
 unit-001032,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001032,answered-by,unit-001146
+unit-001032,answered-by,unit-001148
 unit-001032,predecessor,unit-001154
 unit-001032,runs,unit-001025
 unit-001032,part-of,unit-000318
