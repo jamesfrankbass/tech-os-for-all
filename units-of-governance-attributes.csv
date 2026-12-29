@@ -18626,3 +18626,13 @@ unit-001139,dependency,unit-001138
 unit-001139,dependency,unit-000047
 unit-001139,value-type,text
 unit-001139,cardinality,exactly-one
+unit-001140,unit-of-governance-type,parameter
+unit-001140,value,"A text naming what the owner did and saw for each line of an owner action list, set by the owner."
+unit-001140,technical-statement,"For each line of `owner-action-list`: done, with what it asked for, a picture of the screen being enough; or not done, with why, as is each line not named. For the step that asks for a line's act, this is the person's reply in that step; the agent MUST still check what it can. The agent MUST record it where it records `estate-choice-reply`, and MUST enter each `owner-action` done that it cannot check in the `owner-answer-log`. It MUST NOT hold a secret. It counts as `owner-action-answer` yes only when every line holding an act that `complete-owner-action` asks for is done."
+unit-001140,governed-by,unit-000001
+unit-001140,permission,unit-000049
+unit-001140,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001140,dependency,unit-001139
+unit-001140,dependency,unit-001138
+unit-001140,value-type,text
+unit-001140,cardinality,exactly-one
