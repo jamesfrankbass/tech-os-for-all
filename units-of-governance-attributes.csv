@@ -12268,3 +12268,14 @@ unit-000774,member-of,unit-000209
 unit-000774,runs,unit-000225
 unit-000774,part-of,unit-000215
 unit-000774,predecessor,unit-000773
+unit-000775,unit-of-governance-type,call-activity
+unit-000775,value,Run `close-request`.
+unit-000775,technical-statement,Call activity in `handle-request`.
+unit-000775,governed-by,unit-000001
+unit-000775,permission,unit-000049
+unit-000775,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000775,member-of,unit-000209
+unit-000775,runs,unit-000226
+unit-000775,part-of,unit-000215
+unit-000775,predecessor,unit-000774
+unit-000775,wait-reason,"unit-000774: Only a request the owner accepted is drafted. Asked together, the owner would decide on changes for requests not yet accepted."

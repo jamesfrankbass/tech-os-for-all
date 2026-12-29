@@ -62,12 +62,13 @@ Give your agent one short instruction file that points here and restates none of
 Process `conduct-session` then runs each piece of work you ask for in these steps. A question gets an answer and nothing more; it is not a run.
 
 1. You say what you want.
-2. Where you brief a process, your agent finds out whether it exists already. If you keep your own repository and may write to this catalogue, it asks whether a process the catalogue lacks is for it too.
-3. Your agent settles what kind of session it is: a goal, a grill or a build.
-4. It states the goal in one sentence, with the checks that will show it is reached.
-5. Where the session is a grill or a build, that process runs here as a step of its own.
-6. It does everything else it can without you, and stops only for what you alone can give.
-7. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
+2. Your agent finds the process that governs that work and names it, or says that there is none.
+3. Where you brief a process, your agent finds out whether it exists already. If you keep your own repository and may write to this catalogue, it asks whether a process the catalogue lacks is for it too.
+4. It settles what kind of session it is: a goal, a grill or a build.
+5. It states the goal in one sentence, with the checks that will show it is reached.
+6. Where the session is a grill or a build, that process runs here as a step of its own.
+7. It does everything else it can without you, and stops only for what you alone can give.
+8. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
 
 For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with one line: the kind of session, the goal, the step reached, and whether it waits on you. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It keeps a written state, tells you how full the session is, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
 
@@ -75,9 +76,17 @@ Say "grill me" to have a plan or idea tested by question until its wording is ag
 
 ## Changing this repository
 
-Ask for something to be added, changed or retired by opening an issue, or by telling your agent, which opens it for you. The owner decides on each request: accepts it with a priority of now, next or later, or declines it. Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Their records are in the collection `request-handling`.
+Everything here changes by one route, for people and agents alike. An ask to propose or draft a record takes it too, however small.
+1. **Ask.** Open an issue that says what you want and why, or tell your agent. An agent opens the issue before it drafts or proposes anything. It holds no secrets or private details, and where others can read it, the agent shows you its text and asks first.
+2. **Triage.** The owner accepts the request with a priority of now, next or later, or declines it. Process `triage-request` does this.
+3. **Draft and review.** Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Each record drafted has its own sub-issue.
+4. **Decide and merge.** Every change is a reviewed pull request, decided by the owner. Process `close-request` merges it and closes the request.
 
-Every change is a reviewed pull request, decided by the owner. [FOUNDATION.md section 8](FOUNDATION.md#8-changing-this-file) covers changes to the foundation itself.
+Process `handle-request` joins these steps. It is a placeholder until it has run once from start to end, but rule `one-issue-per-request` holds already. The records are in the collection `request-handling`.
+
+Before any other work that changes or proposes something, an agent names the process that governs it, or says that there is none: rule `follow-applicable-process`.
+
+[FOUNDATION.md section 8](FOUNDATION.md#8-changing-this-file) covers changes to the foundation itself.
 
 ## Licence
 
