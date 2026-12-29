@@ -17946,3 +17946,11 @@ unit-001079,dependency,unit-000047
 unit-001079,rationale,"A backup nobody has restored is a guess: a lost account, a fault or a deletion then ends the data for good (loss), keeps work stopped (outage) or ties the owner to a provider that will not let go (lock-in). A copy that is not encrypted is a second way to read it all (leak)."
 unit-001079,rule-execution,unit-001078
 unit-001079,scope,wherever-adopted
+unit-001080,unit-of-governance-type,call-activity
+unit-001080,value,Run `connect-agent-account`.
+unit-001080,technical-statement,Call activity in `confirm-estate-backup`.
+unit-001080,governed-by,unit-000001
+unit-001080,permission,unit-000049
+unit-001080,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001080,runs,unit-000170
+unit-001080,part-of,unit-001078
