@@ -17996,6 +17996,7 @@ unit-001085,technical-statement,Call activity in `confirm-estate-backup`.
 unit-001085,governed-by,unit-000001
 unit-001085,permission,unit-000049
 unit-001085,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001085,wait-reason,"unit-001083: The page names each secret from the register. Asked first, the owner would paste a secret under a name no server accepts."
 unit-001085,runs,unit-000871
 unit-001085,part-of,unit-001078
 unit-001085,predecessor,unit-001084
