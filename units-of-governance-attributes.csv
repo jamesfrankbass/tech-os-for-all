@@ -18219,3 +18219,18 @@ unit-001105,dependency,unit-000369
 unit-001105,dependency,unit-000317
 unit-001105,scope,wherever-adopted
 unit-001105,session-hook,pre-action
+unit-001106,unit-of-governance-type,rule
+unit-001106,value,"Each agent that enters a website must do so openly: never asking for a password, hiding what it is, or getting round a check."
+unit-001106,technical-statement,"At a website, an `ai-agent` MUST NOT ask for, receive, read or type a person's password, code or passkey; the person gives it to the site alone, in a `screen-takeover`. The agent MUST NOT hide that a program drives the browser, use a program or paid service to pass a check for humans, or work round a refusal. A refusal means the next level that rule `use-lowest-access-level` allows, or the person."
+unit-001106,governed-by,unit-000001
+unit-001106,permission,unit-000049
+unit-001106,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001106,rationale,"A password in a chat stays there for whoever reads it later (leak). A browser in disguise gets the account closed, and the owner loses it (loss). One minute of the person solves nearly every barrier honestly."
+unit-001106,rule-execution,unit-000313
+unit-001106,dependency,unit-000050
+unit-001106,dependency,unit-001093
+unit-001106,dependency,unit-001096
+unit-001106,dependency,unit-001105
+unit-001106,dependency,unit-000317
+unit-001106,scope,wherever-adopted
+unit-001106,session-hook,pre-action
