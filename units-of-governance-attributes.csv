@@ -18138,3 +18138,11 @@ unit-001098,permission,unit-000049
 unit-001098,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001098,dependency,unit-001097
 unit-001098,dependency,unit-001093
+unit-001099,unit-of-governance-type,definition
+unit-001099,value,The level of browser access at which a site asks for a code as well as the password.
+unit-001099,technical-statement,"The level after `password-sign-in`. The person types both in a `screen-takeover`, and lets the site remember the browser where it offers that and rule `separate-agent-browser` allows it. The agent MUST NOT read the code from a message or mail. Where the site asks each time, the work waits for the person."
+unit-001099,governed-by,unit-000001
+unit-001099,permission,unit-000049
+unit-001099,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001099,dependency,unit-001098
+unit-001099,dependency,unit-001093
