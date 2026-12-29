@@ -12752,3 +12752,23 @@ unit-000806,member-of,unit-000572
 unit-000806,dependency,unit-000050
 unit-000806,dependency,unit-000578
 unit-000806,dependency,unit-000573
+unit-000805,unit-of-governance-type,rule
+unit-000805,value,"Each working rule for an agent must be the owner's, with its exact wording agreed first."
+unit-000805,technical-statement,"Only the `owner` makes a `working-rule`. An agent's conclusion is a proposal until the owner agrees its wording. From then, until a `record` states it or the owner ends it, it binds each `ai-agent` that works for that owner. Until a `record` holds it, the agent MUST keep it, word for word and with its date, in the `owner`'s own `repository`, where the `opening-text` is made from, and MUST NOT keep it in an `agent-memory`. Where it changes what a record states, it MUST also be made a `request`, as `one-issue-per-request` states."
+unit-000805,governed-by,unit-000001
+unit-000805,permission,unit-000049
+unit-000805,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000805,rationale,An agent that turns its own conclusion into a rule binds later work to something nobody decided (error).
+unit-000805,rule-execution,unit-000313
+unit-000805,session-hook,pre-action
+unit-000805,member-of,unit-000572
+unit-000805,scope,wherever-adopted
+unit-000805,dependency,unit-000047
+unit-000805,dependency,unit-001163
+unit-000805,dependency,unit-000050
+unit-000805,dependency,unit-000002
+unit-000805,dependency,unit-000816
+unit-000805,dependency,unit-000806
+unit-000805,dependency,unit-000210
+unit-000805,dependency,unit-000087
+unit-000805,dependency,unit-000145
