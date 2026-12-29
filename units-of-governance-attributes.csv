@@ -12212,8 +12212,8 @@ unit-000688,dependency,unit-000050
 unit-000688,dependency,unit-000002
 unit-000688,dependency,unit-000006
 unit-000696,unit-of-governance-type,rule
-unit-000696,value,Each dataset view must show one read dataset and hold no data of its own.
-unit-000696,technical-statement,"Each page or program's answer made for an `owner`, at a lasting address, showing records of a `read-dataset` the `dataset-register` covers, or values worked out from them, MUST show them as one `dataset-view` or several, naming each one's dataset, except what `dataset-view` excepts. Each value in a `dataset-view` MUST be held in its dataset or worked out from it. An entry or correction made there MUST be written to the `source` or dataset, where a refresh keeps it. A copy for speed MUST be remade from the dataset unattended. An older view MUST meet this when next changed."
+unit-000696,value,"Each dataset view must show one read dataset, and each view, combined or not, must hold no data of its own."
+unit-000696,technical-statement,"Each page or program's answer made for an `owner`, at a lasting address, showing records of a `read-dataset` the `dataset-register` covers, or values worked out from them, MUST show them as one `dataset-view`, several or a `combined-view`, naming each dataset, except what `dataset-view` excepts. Each value MUST be held in its dataset or worked out from it. An entry or correction made there MUST be written to the `source` or dataset, where a refresh keeps it. A copy for speed MUST be remade from the dataset unattended. An older view MUST meet this when next changed."
 unit-000696,governed-by,unit-000001
 unit-000696,permission,unit-000049
 unit-000696,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -12224,6 +12224,7 @@ unit-000696,dependency,unit-000006
 unit-000696,dependency,unit-000563
 unit-000696,dependency,unit-000647
 unit-000696,dependency,unit-000047
+unit-000696,dependency,unit-000965
 unit-000696,scope,wherever-adopted
 unit-000689,unit-of-governance-type,parameter
 unit-000689,value,"A text naming the dataset view proposed and every value it needs, set by the step that drafts it."
