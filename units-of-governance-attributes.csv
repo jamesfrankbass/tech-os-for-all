@@ -17186,3 +17186,20 @@ found=$(python3 -I -c ""$program"" ""$work"" ""$(date -u +%Y-%m-%d)"" ""$name"" 
 printf '%s\n' ""$found""
 case ""$found"" in CONFIRMED:*) exit 0;; esac
 exit 1"
+unit-001023,unit-of-governance-type,process-step
+unit-001023,value,Look at each declared asset where it is held. Name what differs from the register. Change nothing.
+unit-001023,technical-statement,"The agent MUST look up every unretired asset of the `estate-register`, at its `location` and `owning-account`, and compare each detail shown, its users included. It MUST only read, and MUST NOT ask anything, make a call needing the `owner`'s yes, use a sign-in not given to it, or open a secret. An asset absent from a place it can read is different; one it cannot look up, or whose provider has not answered for two days, is not seen. It MUST read the last day of each unretired secret declared without `renewal-date`. Its result MUST be as `estate-difference` states."
+unit-001023,governed-by,unit-000001
+unit-001023,permission,unit-000049
+unit-001023,name-evidence,unit-000072: An imperative verb names the action.
+unit-001023,dependency,unit-000359
+unit-001023,dependency,unit-000352
+unit-001023,dependency,unit-000353
+unit-001023,dependency,unit-000047
+unit-001023,dependency,unit-000503
+unit-001023,dependency,unit-000357
+unit-001023,needs,unit-000147
+unit-001023,produces,unit-001018
+unit-001023,prerequisite,unit-000170
+unit-001023,status,active
+unit-001023,performer,agent
