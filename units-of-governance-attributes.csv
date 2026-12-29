@@ -13281,3 +13281,99 @@ unit-000844,produces,unit-000420
 unit-000844,status,active
 unit-000844,performer,person
 unit-000844,manual-reason,Only the owner knows whose the estate is and whom they deal with. This safeguard stops an agent declaring an organisation its owner does not know.
+unit-000845,unit-of-governance-type,process-step
+unit-000845,value,List each organisation that is not declared once and each provider with no declared record.
+unit-000845,technical-statement,"Reads the `organisation-register`, the `estate-register` and the `person-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `organisation-gap-listing` states. It runs whether or not `record-register-entry` had cause to run."
+unit-000845,governed-by,unit-000001
+unit-000845,permission,unit-000049
+unit-000845,name-evidence,unit-000072: An imperative verb names the action.
+unit-000845,dependency,unit-000829
+unit-000845,dependency,unit-000359
+unit-000845,dependency,unit-000414
+unit-000845,dependency,unit-000148
+unit-000845,dependency,unit-000422
+unit-000845,needs,unit-000147
+unit-000845,produces,unit-000841
+unit-000845,status,active
+unit-000845,prerequisite,unit-000170
+unit-000845,script,"set -uf
+program='import csv, io, os, sys
+def table(path):
+    if not os.path.exists(path): return []
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+def load(register):
+    held = {}
+    for number, key, text in table(""%s/%s-attributes.csv"" % (sys.argv[1], register)): held.setdefault(number, {}).setdefault(key, []).append(text)
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (sys.argv[1], register)) if held.get(number, {}).get(""status"") != [""retired""]]
+def first(mine, key): return mine.get(key, [""""])[0]
+def show(items): return "". "".join(items).replace(""|"", ""/"").replace(""\r"", "" "").replace(""\n"", "" "") or ""none""
+assets, people, parties = load(""estate-register""), load(""person-register""), load(""organisation-register"")
+must, more = (""organisation-name"", ""organisation-kind"", ""owns-estate""), (""home-country"", ""parent-organisation"", ""web-address"", ""registration-number"")
+declared = {name: mine for name, mine in parties if all(mine.get(key) for key in must)}
+persons = {name for name, mine in people if mine.get(""person-role"") and mine.get(""duty"")}
+faults, partial, named = [], [], {}
+for name, mine in parties:
+    wrong = []
+    if name not in declared: wrong.append(""no "" + "", "".join(key for key in must if not mine.get(key)))
+    larger = first(mine, ""parent-organisation"")
+    if larger not in ("""", ""none"") and larger not in declared: wrong.append(""parent-organisation %s is not declared"" % larger)
+    title = first(mine, ""organisation-name"").casefold()
+    for other in named.get(title, []) if title else []:
+        if not [1 for key in (""home-country"", ""registration-number"") if first(mine, key) != first(declared.get(other, {}), key) and not {"""", ""none""} & {first(mine, key), first(declared.get(other, {}), key)}]: wrong.append(""the same organisation-name as %s"" % other)
+    named.setdefault(title, []).append(name)
+    if wrong: faults.append(""%s (%s)"" % (name, ""; "".join(wrong)))
+    lacks = [key for key in more if not mine.get(key)]
+    if lacks: partial.append(""%s (%s)"" % (name, "", "".join(lacks)))
+strange = {}
+for name, mine in assets:
+    for text in mine.get(""provider"", []):
+        if text not in declared and text not in persons: strange.setdefault(text, []).append(name)
+faults += [""provider %s, of %s, is no declared organisation or person"" % (text, "", "".join(names)) for text, names in strange.items()]
+own = [name for name in declared if declared[name][""owns-estate""] == [""yes""]]
+silent = len([1 for name, mine in assets if not mine.get(""provider"")])
+print(""%d|%d|%d|%s|%s|%s"" % (len(assets), len(parties), silent, show(faults), show(partial), "", "".join(own).replace(""|"", "" "") or ""none""))'
+registers=""estate-register person-register organisation-register""
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+plain() { printf '%s' ""$1"" | tr - ' '; }
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+held=""""
+for reg in $registers; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done
+  held=""$held $reg""
+done
+[ -n ""$held"" ] || { echo ""CONFIRMED: the main branch of $name holds no register, so it names no organisation to check.""; exit 0; }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
+found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the registers of $name; their tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+old=$IFS; IFS='|'; set -- $found; IFS=$old
+assets=$1; parties=$2; silent=$3; faults=$4; partial=$5; own=$6
+more="" Assets that name no provider yet: $silent.""; [ ""$silent"" = 0 ] || more=""${more%.}; confirm-estate-register asks for it.""
+[ ""$partial"" = ""none"" ] || more=""$more Details not known yet: $partial.""
+if [ ""$own"" = ""none"" ]; then own=""no organisation is declared as owner of the estate""; else own=""the estate belongs to $own""; fi
+[ ""$faults"" = ""none"" ] || stop ""give your agent the missing details of these organisations and providers: $faults.$more On its owner: $own.""
+echo ""CONFIRMED: each of the $parties organisations of $name is declared once, and each provider its $assets estate assets name is a declared organisation or person; $own.$more"""
