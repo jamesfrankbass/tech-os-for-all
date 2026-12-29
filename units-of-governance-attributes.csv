@@ -13623,3 +13623,20 @@ unit-000856,dependency,unit-000047
 unit-000856,dependency,unit-000147
 unit-000856,dependency,unit-000317
 unit-000856,scope,wherever-adopted
+unit-000858,unit-of-governance-type,rule
+unit-000858,value,"Each task must be given only the secrets its declared calls name, and show none; an AI agent only its own sign-in."
+unit-000858,technical-statement,"A `server` MUST give a `scheduled-task` only each secret that a `call-secret` value names in a `service-call` whose `permitted-caller` names that task, and only while the task runs. A task MUST NOT print, store or send on a secret. An `ai-agent` MUST NOT be able to read a secret and MUST use one only through a declared task; the one exception is the secret that is its own sign-in, whose `secret-asset` is the agent itself. An `agent-connection` made in the agent's own program is not covered."
+unit-000858,governed-by,unit-000001
+unit-000858,permission,unit-000049
+unit-000858,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000858,rationale,"A fault in one task, or an agent that was misled by a text it read, then reaches one account and not all of them (leak, loss)."
+unit-000858,rule-execution,unit-000382
+unit-000858,dependency,unit-000436
+unit-000858,dependency,unit-000437
+unit-000858,dependency,unit-000500
+unit-000858,dependency,unit-000493
+unit-000858,dependency,unit-000501
+unit-000858,dependency,unit-000050
+unit-000858,dependency,unit-000860
+unit-000858,dependency,unit-000317
+unit-000858,scope,wherever-adopted

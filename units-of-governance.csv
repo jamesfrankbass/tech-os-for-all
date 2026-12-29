@@ -848,3 +848,4 @@ unit-000862,cancel-route
 unit-000855,secret-register
 unit-000857,hold-secret-once
 unit-000856,seal-each-secret
+unit-000858,read-own-secret
