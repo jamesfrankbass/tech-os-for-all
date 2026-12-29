@@ -845,7 +845,7 @@ unit-000088,governed-by,unit-000001
 unit-000088,permission,unit-000049
 unit-000088,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000088,rationale,Direct pushes and squashed merges detach changes from their request and lose their individual commits.
-unit-000088,rule-execution,unit-000124
+unit-000088,rule-execution,unit-000226
 unit-000088,dependency,unit-000053
 unit-000088,dependency,unit-000056
 unit-000088,dependency,unit-000054
@@ -1202,8 +1202,9 @@ unit-000124,technical-statement,Placeholder. Applies rule `merge-by-pull-request
 unit-000124,governed-by,unit-000001
 unit-000124,permission,unit-000049
 unit-000124,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000124,replaced-by,unit-000226
 unit-000124,member-of,unit-000115
-unit-000124,status,placeholder
+unit-000124,status,retired
 unit-000125,unit-of-governance-type,governance-process
 unit-000125,value,Apply the effective next round rule within its scope.
 unit-000125,technical-statement,Placeholder. Applies rule `effective-next-round` within its scope; its steps are added in a later payload.
