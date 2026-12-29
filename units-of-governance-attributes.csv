@@ -18616,3 +18616,13 @@ unit-001138,dependency,unit-000047
 unit-001138,dependency,unit-000341
 unit-001138,value-type,text
 unit-001138,cardinality,exactly-one
+unit-001139,unit-of-governance-type,parameter
+unit-001139,value,"A text naming everything only the owner can do to set up a tech estate, set by the step that drafts it."
+unit-001139,technical-statement,"One numbered line for each act left to the `owner`, grouped by provider, each provider once, in the order to do them. An act that makes a secret comes after the one that gives it its place. A line holds the direct link, what to do, each text to paste as one block, the exact product and price, how the right screen looks, what to send back, and what to do if it is refused. An act that must wait is named as left for a further run, with why. It MUST NOT hold a secret."
+unit-001139,governed-by,unit-000001
+unit-001139,permission,unit-000049
+unit-001139,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001139,dependency,unit-001138
+unit-001139,dependency,unit-000047
+unit-001139,value-type,text
+unit-001139,cardinality,exactly-one
