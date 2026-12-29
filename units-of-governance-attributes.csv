@@ -18890,3 +18890,19 @@ unit-001155,member-of,unit-000108
 unit-001155,member-of,unit-000143
 unit-001155,value-type,reference
 unit-001155,cardinality,any
+unit-001165,unit-of-governance-type,definition
+unit-001165,value,The attribute on a dataset's register record stating which one folder holds the dataset's original files.
+unit-001165,technical-statement,"Key `original-path`. Value: the path of the one folder, holding no other folder, of the files that records of the `read-dataset` are made from, kept as received, other than its `mirror`. The path is within the asset that `store-asset` names; where the folder is in another asset, that asset's `variable` in the `estate-register`, not `retired`, a colon, a space and the path; none where the dataset has no such file. A path holds no colon followed by a space."
+unit-001165,governed-by,unit-000001
+unit-001165,permission,unit-000049
+unit-001165,name-evidence,"unit-000069: Appropriateness: original is the everyday word for the first form of a thing, and path is the established computing term for where a stored thing is found."
+unit-001165,dependency,unit-000004
+unit-001165,dependency,unit-000006
+unit-001165,dependency,unit-000648
+unit-001165,dependency,unit-000567
+unit-001165,dependency,unit-000017
+unit-001165,dependency,unit-000359
+unit-001165,dependency,unit-000045
+unit-001165,member-of,unit-000108
+unit-001165,value-type,text
+unit-001165,cardinality,at-most-one
