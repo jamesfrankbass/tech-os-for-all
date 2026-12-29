@@ -17887,3 +17887,15 @@ unit-001076,dependency,unit-001068
 unit-001076,dependency,unit-001070
 unit-001076,status,active
 unit-001076,performer,agent
+unit-001077,unit-of-governance-type,definition
+unit-001077,value,"A statement of which estate assets have a backup that gives their data back, and which have none."
+unit-001077,technical-statement,"The estate is backed up only when the latest `register-state`, where its step had cause to run, `estate-backup-state` and `backup-restore-state` are CONFIRMED or FIXED. The agent MUST record it on the `issue` that holds `estate-backup-approval`, with its day, each asset covered or kept without backup, why, and restore counts. Otherwise it MUST say what is open and who is awaited; after a yes, the next run starts at `approve-estate-backup` where an `owner` act there is undone, else `record-register-entry` where `register-state` is neither, else `make-secret-page` where a secret is not held, else the first step not confirmed, asking nothing else approved."
+unit-001077,governed-by,unit-000001
+unit-001077,permission,unit-000049
+unit-001077,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001077,contains,unit-000421
+unit-001077,contains,unit-000869
+unit-001077,contains,unit-001071
+unit-001077,contains,unit-001072
+unit-001077,dependency,unit-000054
+unit-001077,dependency,unit-001070
