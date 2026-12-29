@@ -18715,3 +18715,12 @@ unit-001147,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001147,runs,unit-001143
 unit-001147,part-of,unit-000318
 unit-001147,predecessor,unit-001146
+unit-001148,unit-of-governance-type,call-activity
+unit-001148,value,Run `complete-listed-action`.
+unit-001148,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001148,governed-by,unit-000001
+unit-001148,permission,unit-000049
+unit-001148,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001148,runs,unit-001144
+unit-001148,part-of,unit-000318
+unit-001148,predecessor,unit-001147
