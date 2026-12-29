@@ -2362,7 +2362,7 @@ echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
 unit-000200,unit-of-governance-type,process-step
 unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
-unit-000200,technical-statement,"Before copying, it MUST show the connected account may administer the repository, not moved to another account; `adoption-approval` is yes; `catalogue-commit` is on `catalogue-repository`'s main; the repository holds only its first file; the catalogue holds only files `file-allowlist` names; and the copy equals the catalogue's files, except prefix and workflow flags, and passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto main's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
+unit-000200,technical-statement,"Before copying, it MUST show the connected account may administer the repository, which has not moved; `adoption-approval` is yes; `catalogue-commit` is on `catalogue-repository`'s main; the repository holds only its first file; the catalogue holds only files `file-allowlist` names; and the copy equals the catalogue's files, except prefix and workflow flags, and passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto main's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
 unit-000200,governed-by,unit-000001
 unit-000200,permission,unit-000049
 unit-000200,name-evidence,unit-000072: An imperative verb names the action.
@@ -2611,7 +2611,9 @@ ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""
 ask -X GET ""$repo/contents/FOUNDATION.md"" -f ref=main --jq .type; rc=$?
 [ $rc -eq 5 ] && later
 if [ $rc -ne 0 ] || [ ""$out"" != ""file"" ]; then
+  out=$(gh pr view ""$request"" --repo ""$INPUT_REPOSITORY_NAME"" --json reviewDecision --jq .reviewDecision 2>&1) || case ""$refusal"" in *""erge commits are""*) ;; *) case ""$out"" in *""rate limit""*|*""HTTP 5""*|*""error connecting""*|*imeout*|*""timed out""*) later;; esac; stop ""ask your agent to run this step again; pull request #$request is open but not merged ($refusal), and whether it needs a review could not be read ($(said))."";; esac; review=$out
   case ""$refusal"" in *""erge commits are not allowed""*) stop ""in the settings of repository $INPUT_REPOSITORY_NAME, allow merge commits, then tell your agent; the founding pull request is open, and the repository host refuses merge commits."";; esac
+  case ""$review $refusal"" in *REVIEW_REQUIRED*|*CHANGES_REQUESTED*|*""approving review""*) stop ""have someone with review rights on repository $INPUT_REPOSITORY_NAME approve the founding pull request on the repository host, or, only where you set that review yourself, remove it from the settings of its main branch, then tell your agent."";; esac
   stop ""ask your agent to run this step again; the founding pull request is open but not merged ($refusal).""
 fi
 tidy
