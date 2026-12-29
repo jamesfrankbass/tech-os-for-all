@@ -16871,3 +16871,14 @@ unit-001003,dependency,unit-000047
 unit-001003,dependency,unit-000376
 unit-001003,value-type,text
 unit-001003,cardinality,exactly-one
+unit-001004,unit-of-governance-type,parameter
+unit-001004,value,"A text naming whether a classifier is as approved, sorted what it should and sorts new records itself, set by the building step."
+unit-001004,technical-statement,"The result line rule `report-step-result` gives, recorded beside `dataset-classifier-approval`. It MUST be CONFIRMED or FIXED only when: each `register-entry` and each thing built are as approved; at most one previewed answer differed; no record is overdue; the classifier changed no other value; and, unless the `owner` said it is not automatic, a later record was sorted with no person acting, and the check of rule `find-unclassified-record` counts it and reported a made-up one in a copy. It MUST be WAITING where only an arrival or sorting not yet late is awaited, otherwise ACTION, naming each fault."
+unit-001004,governed-by,unit-000001
+unit-001004,permission,unit-000049
+unit-001004,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001004,dependency,unit-000190
+unit-001004,dependency,unit-001003
+unit-001004,dependency,unit-000047
+unit-001004,value-type,text
+unit-001004,cardinality,exactly-one
