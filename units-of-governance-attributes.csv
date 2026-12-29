@@ -12701,7 +12701,7 @@ unit-000725,value-type,text
 unit-000725,cardinality,any
 unit-000726,unit-of-governance-type,rule
 unit-000726,value,Each domain name must be declared with its purpose and where it points.
-unit-000726,technical-statement,"The `record` of each `domain-name` in `estate-register` MUST hold its `purpose` and each `name-destination`, or none as its `name-destination` where it is held but not used. Each `estate-asset` named there MUST be declared in the same register and not retired."
+unit-000726,technical-statement,"The `record` of each `domain-name` in `estate-register` MUST hold its `purpose` and each `name-destination`, as that key requires. Each `estate-asset` named there MUST be declared in the same register and not retired."
 unit-000726,governed-by,unit-000001
 unit-000726,permission,unit-000049
 unit-000726,name-evidence,unit-000071: Names the rule by the constraint it states.
