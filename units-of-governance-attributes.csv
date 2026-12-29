@@ -13640,3 +13640,19 @@ unit-000858,dependency,unit-000050
 unit-000858,dependency,unit-000860
 unit-000858,dependency,unit-000317
 unit-000858,scope,wherever-adopted
+unit-000863,unit-of-governance-type,rule
+unit-000863,value,Each AI agent on a server must work under an account of its own that cannot administer the server.
+unit-000863,technical-statement,"An `ai-agent` on a `server` MUST run under an account that no other agent, task or person uses. That account MUST NOT administer the server, change what the server runs, or read the server's keys or a secret that is not the agent's own sign-in. The server MUST accept no connection from outside for the agent; the agent's own program calls out to its provider, through which the `owner` directs it. Work with no person present MUST run as rule `unattended-work-on-server` states. Each change it makes reaches use only as rule `decide-each-change` allows, through the `authorised-writer`."
+unit-000863,governed-by,unit-000001
+unit-000863,permission,unit-000049
+unit-000863,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000863,rationale,"An agent reads text from strangers. If a text misleads it, an account without rights keeps the harm to its own folder and leaves the server and its secrets whole (leak, loss, outage)."
+unit-000863,rule-execution,unit-000381
+unit-000863,dependency,unit-000050
+unit-000863,dependency,unit-000436
+unit-000863,dependency,unit-000047
+unit-000863,dependency,unit-000437
+unit-000863,dependency,unit-000085
+unit-000863,dependency,unit-000048
+unit-000863,dependency,unit-000317
+unit-000863,scope,wherever-adopted
