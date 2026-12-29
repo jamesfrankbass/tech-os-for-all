@@ -16928,3 +16928,19 @@ unit-001007,dependency,unit-000006
 unit-001007,dependency,unit-001003
 unit-001007,rule-execution,unit-001006
 unit-001007,scope,wherever-adopted
+unit-001008,unit-of-governance-type,rule
+unit-001008,value,Each classifier must be watched by a check that tells its owner when a record waits too long to be sorted.
+unit-001008,technical-statement,"At least daily, and as often as the shortest approved wait, a `scheduled-task` other than the work that sorts MUST go through every `dataset-classifier` the `dataset-register` holds and count, from the `read-dataset` and never from what the classifier reports, the records to be sorted, those sorted and those waiting. It MUST tell the `owner` of each `record` waiting longer than rule `classify-every-new-record` allows and each classifier it cannot count. It leaves out only a classifier which that rule does not cover or which its owner said is not automatic, and MUST name each one left out, with the reason."
+unit-001008,governed-by,unit-000001
+unit-001008,permission,unit-000049
+unit-001008,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001008,rationale,"A classifier that nothing runs, or that stopped, gives no error. Its dataset looks right while more and more records stay unsorted (loss)."
+unit-001008,dependency,unit-000437
+unit-001008,dependency,unit-000560
+unit-001008,dependency,unit-000563
+unit-001008,dependency,unit-000006
+unit-001008,dependency,unit-000047
+unit-001008,dependency,unit-000002
+unit-001008,dependency,unit-001007
+unit-001008,rule-execution,unit-001006
+unit-001008,scope,wherever-adopted
