@@ -18426,3 +18426,12 @@ unit-001120,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001120,runs,unit-001114
 unit-001120,part-of,unit-001117
 unit-001120,predecessor,unit-001119
+unit-001121,unit-of-governance-type,call-activity
+unit-001121,value,Run `record-register-entry`.
+unit-001121,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001121,governed-by,unit-000001
+unit-001121,permission,unit-000049
+unit-001121,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001121,runs,unit-000422
+unit-001121,part-of,unit-001117
+unit-001121,predecessor,unit-001120
