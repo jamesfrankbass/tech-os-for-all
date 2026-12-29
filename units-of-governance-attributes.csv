@@ -14570,3 +14570,30 @@ unit-000889,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000889,runs,unit-000872
 unit-000889,part-of,unit-000390
 unit-000889,predecessor,unit-000888
+unit-000890,unit-of-governance-type,rule
+unit-000890,value,"Each AI agent that acts for the owner must be declared, with all it can reach."
+unit-000890,technical-statement,"Each `ai-agent` that acts for the `owner` or can reach an `estate-asset` MUST be declared by one `record` of the `estate-register` whose `asset-kind` is ai-agent, giving its `purpose`, `owning-account`, `location`, `plan`, `monthly-fee` and `exit-route`. For an agent on a `server`, `location` begins with the `variable` of that server. Each asset the agent can sign in to or act on MUST name it in `access-holder`. When an agent is `retired`, each connection it held and each secret of its sign-in MUST be withdrawn, and an `access-holder` or `permitted-caller` value MUST NOT still name it."
+unit-000890,governed-by,unit-000001
+unit-000890,permission,unit-000049
+unit-000890,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000890,rationale,"An agent nobody listed keeps its access and its fee after the owner stops using it. When it is misled or its account is taken, the owner cannot tell what it could reach (leak, loss, cost)."
+unit-000890,rule-execution,unit-000381
+unit-000890,dependency,unit-000050
+unit-000890,dependency,unit-000047
+unit-000890,dependency,unit-000316
+unit-000890,dependency,unit-000002
+unit-000890,dependency,unit-000359
+unit-000890,dependency,unit-000349
+unit-000890,dependency,unit-000350
+unit-000890,dependency,unit-000353
+unit-000890,dependency,unit-000352
+unit-000890,dependency,unit-000355
+unit-000890,dependency,unit-000356
+unit-000890,dependency,unit-000358
+unit-000890,dependency,unit-000436
+unit-000890,dependency,unit-000017
+unit-000890,dependency,unit-000354
+unit-000890,dependency,unit-000045
+unit-000890,dependency,unit-000501
+unit-000890,dependency,unit-000317
+unit-000890,scope,wherever-adopted
