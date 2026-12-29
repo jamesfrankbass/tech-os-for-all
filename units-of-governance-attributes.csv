@@ -1016,7 +1016,7 @@ unit-000101,governed-by,unit-000001
 unit-000101,permission,unit-000049
 unit-000101,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000101,rationale,Unlisted files become competing sources of governance.
-unit-000101,rule-execution,unit-000137
+unit-000101,rule-execution,unit-000792
 unit-000101,member-of,unit-000113
 unit-000101,scope,catalogue
 unit-000102,unit-of-governance-type,rule
@@ -1314,8 +1314,9 @@ unit-000137,technical-statement,Placeholder. Applies rule `file-allowlist` withi
 unit-000137,governed-by,unit-000001
 unit-000137,permission,unit-000049
 unit-000137,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000137,replaced-by,unit-000792
 unit-000137,member-of,unit-000115
-unit-000137,status,placeholder
+unit-000137,status,retired
 unit-000138,unit-of-governance-type,governance-process
 unit-000138,value,Apply the public domain dedication rule within its scope.
 unit-000138,technical-statement,Placeholder. Applies rule `public-domain-dedication` within its scope; its steps are added in a later payload.
