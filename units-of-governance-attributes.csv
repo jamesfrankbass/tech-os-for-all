@@ -16972,3 +16972,19 @@ unit-001010,produces,unit-000420
 unit-001010,manual-reason,"Only the owner can say which groups they want and whether the answers are right. This safeguard stops an agent spending money, or sending the owner's data to a service, by itself."
 unit-001010,status,active
 unit-001010,performer,person
+unit-001011,unit-of-governance-type,process-step
+unit-001011,value,"Build the classifier exactly as approved, and the check that watches it. Sort existing records where approved. Prove it on a new record."
+unit-001011,technical-statement,"The agent MUST change only what `dataset-classifier-approval` names, the main branch only by a `pull-request`, and in the `read-dataset` only the classifier's own values. Once per approval, it MUST first run what it built on the previewed records; where two answers or more differ from those approved, it MUST stop, and a new run previews what was built. It MUST sort existing records only where the approval says so and stop before an approved cost is passed. It MUST NOT make up a `record` except in a copy. Its result, as `dataset-classifier-proof-state` states, MUST name any differing answer."
+unit-001011,governed-by,unit-000001
+unit-001011,permission,unit-000049
+unit-001011,name-evidence,unit-000072: An imperative verb names the action.
+unit-001011,dependency,unit-000056
+unit-001011,dependency,unit-000006
+unit-001011,dependency,unit-000002
+unit-001011,needs,unit-000147
+unit-001011,needs,unit-001003
+unit-001011,produces,unit-001004
+unit-001011,prerequisite,unit-000170
+unit-001011,prerequisite,unit-000422
+unit-001011,status,active
+unit-001011,performer,agent
