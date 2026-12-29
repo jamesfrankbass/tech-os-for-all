@@ -13607,3 +13607,19 @@ unit-000857,dependency,unit-000859
 unit-000857,dependency,unit-000861
 unit-000857,dependency,unit-000317
 unit-000857,scope,wherever-adopted
+unit-000856,unit-of-governance-type,rule
+unit-000856,value,"Each secret must be sealed on its owner's own device, so that only its server can open it."
+unit-000856,technical-statement,"A secret, as `no-secret-in-register` defines it, MUST leave its owner's device only as text sealed with the public key of the `server` its `secret-holder` names, except to the party that issued it. It MUST NOT be given to an `ai-agent`, other than its own sign-in on a `server`, typed into a `session`, or sent in any form another party can read. An agent MUST NOT ask for it; where one reaches it, it MUST NOT repeat or use it, and MUST ask the `owner` to cancel and replace it. An `agent-connection` made in the agent's own program is not covered."
+unit-000856,governed-by,unit-000001
+unit-000856,permission,unit-000049
+unit-000856,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000856,rationale,Whatever is typed into a chat is stored where the owner cannot erase it. Anyone who later reads it can use the account as the owner (leak).
+unit-000856,rule-execution,unit-000382
+unit-000856,dependency,unit-000436
+unit-000856,dependency,unit-000861
+unit-000856,dependency,unit-000050
+unit-000856,dependency,unit-000302
+unit-000856,dependency,unit-000047
+unit-000856,dependency,unit-000147
+unit-000856,dependency,unit-000317
+unit-000856,scope,wherever-adopted
