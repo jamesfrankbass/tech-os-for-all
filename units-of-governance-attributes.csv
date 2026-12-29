@@ -17861,3 +17861,16 @@ unit-001074,dependency,unit-000460
 unit-001074,status,active
 unit-001074,performer,person
 unit-001074,manual-reason,"Only the owner can accept a fee, open an account and say which data they can do without. This safeguard keeps the key that opens every copy in a person's hands."
+unit-001075,unit-of-governance-type,process-step
+unit-001075,value,"Set up each approved backup. Take each one once, and show that its place holds it whole."
+unit-001075,technical-statement,"The agent MUST set up only what `estate-backup-approval` names, and leave what already stands as approved. A store that is open while it is copied MUST be copied by its own means, never as a file. What takes a backup MUST encrypt it first, compare the place's list afterwards, fail where anything is missing, unreadable or above the approved size, leave each earlier backup as it was, and print counts only. It runs even where `record-register-entry` did not. The agent MUST take each backup once, by its `scheduled-task` where it has one. Its result MUST be as `estate-backup-state` states."
+unit-001075,governed-by,unit-000001
+unit-001075,permission,unit-000049
+unit-001075,name-evidence,unit-000072: An imperative verb names the action.
+unit-001075,needs,unit-000147
+unit-001075,needs,unit-001070
+unit-001075,produces,unit-001071
+unit-001075,prerequisite,unit-000170
+unit-001075,dependency,unit-000437
+unit-001075,status,active
+unit-001075,performer,agent
