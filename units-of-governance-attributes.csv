@@ -12425,3 +12425,20 @@ unit-000786,needs,unit-000147
 unit-000786,produces,unit-000784
 unit-000786,status,active
 unit-000786,performer,agent
+unit-000787,unit-of-governance-type,process-step
+unit-000787,value,"Start two fresh assessors on the change. Repair each blocking finding, then start two new ones. Stop when neither finds one."
+unit-000787,technical-statement,"Each `assessor` MUST get `assessment-brief`, filled, and its own copy of the repository. A repair MUST be checked as `draft-proposed-change` requires. The branch MUST stay unchanged after the last two assessments. Each finding left unrepaired MUST be shown on its record's `decision-card` or become its own `request`. Where a repair needs the owner's choice, or no fresh `assessor` can be started, the step ends there: `change-check-report` puts that to the `owner`, and the change is not ready to merge."
+unit-000787,governed-by,unit-000001
+unit-000787,permission,unit-000049
+unit-000787,name-evidence,unit-000072: An imperative verb names the action.
+unit-000787,dependency,unit-000292
+unit-000787,dependency,unit-000288
+unit-000787,dependency,unit-000060
+unit-000787,dependency,unit-000210
+unit-000787,dependency,unit-000047
+unit-000787,member-of,unit-000111
+unit-000787,needs,unit-000784
+unit-000787,produces,unit-000785
+unit-000787,prerequisite,unit-000786
+unit-000787,status,active
+unit-000787,performer,agent
