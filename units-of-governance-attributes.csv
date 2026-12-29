@@ -14845,3 +14845,12 @@ unit-000902,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000902,runs,unit-000892
 unit-000902,part-of,unit-000381
 unit-000902,predecessor,unit-000901
+unit-000903,unit-of-governance-type,call-activity
+unit-000903,value,Run `give-agent-details`.
+unit-000903,technical-statement,Call activity in `confirm-ai-agent`.
+unit-000903,governed-by,unit-000001
+unit-000903,permission,unit-000049
+unit-000903,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000903,runs,unit-000894
+unit-000903,part-of,unit-000381
+unit-000903,predecessor,unit-000902
