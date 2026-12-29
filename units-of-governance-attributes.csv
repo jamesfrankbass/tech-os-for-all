@@ -16046,3 +16046,15 @@ unit-000940,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000940,runs,unit-000930
 unit-000940,part-of,unit-000392
 unit-000940,predecessor,unit-000939
+unit-000941,unit-of-governance-type,definition
+unit-000941,value,The attribute on a page's register record stating what its owner wants the page for.
+unit-000941,technical-statement,"Key `page-purpose`. Value: one sentence naming what a reader of the `published-page` can do or learn there, as its `owner` confirmed it, exact enough to tell whether another page serves the same use."
+unit-000941,governed-by,unit-000001
+unit-000941,permission,unit-000049
+unit-000941,name-evidence,"unit-000069: Appropriateness: purpose is the everyday word for what a thing is for, and page ties it to the page."
+unit-000941,dependency,unit-000004
+unit-000941,dependency,unit-000917
+unit-000941,dependency,unit-000047
+unit-000941,member-of,unit-000108
+unit-000941,value-type,text
+unit-000941,cardinality,at-most-one
