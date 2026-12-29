@@ -18177,3 +18177,26 @@ unit-001103,governed-by,unit-000001
 unit-001103,permission,unit-000049
 unit-001103,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001103,dependency,unit-001102
+unit-001104,unit-of-governance-type,definition
+unit-001104,value,The attribute on an estate asset's record naming the highest level at which an agent may open its website in a browser.
+unit-001104,technical-statement,"Key `browser-access-level`. Value: the name of one level, each defined by the record of that name, which says which level it follows; `open-page` is the lowest. A value allows each lower level too. Where no record of the site holds one, `human-check` is the highest allowed."
+unit-001104,governed-by,unit-000001
+unit-001104,permission,unit-000049
+unit-001104,name-evidence,"unit-000069: Appropriateness: level is the everyday word for a step on a scale, and browser access states what is graded."
+unit-001104,dependency,unit-000004
+unit-001104,dependency,unit-000316
+unit-001104,dependency,unit-001094
+unit-001104,dependency,unit-001097
+unit-001104,member-of,unit-000108
+unit-001104,value-type,enum
+unit-001104,cardinality,at-most-one
+unit-001104,allowed-value,open-page
+unit-001104,allowed-value,rendered-page
+unit-001104,allowed-value,secret-link
+unit-001104,allowed-value,human-check
+unit-001104,allowed-value,password-sign-in
+unit-001104,allowed-value,code-sign-in
+unit-001104,allowed-value,linked-sign-in
+unit-001104,allowed-value,passkey-sign-in
+unit-001104,allowed-value,bank-sign-in
+unit-001104,allowed-value,own-computer
