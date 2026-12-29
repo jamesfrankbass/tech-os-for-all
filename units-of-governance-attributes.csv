@@ -12362,9 +12362,9 @@ unit-000760,technical-statement,Call activity in `confirm-file-store`.
 unit-000760,governed-by,unit-000001
 unit-000760,permission,unit-000049
 unit-000760,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000760,predecessor,unit-000886
 unit-000760,runs,unit-000751
 unit-000760,part-of,unit-000389
-unit-000760,predecessor,unit-000759
 unit-000761,unit-of-governance-type,call-activity
 unit-000761,value,Run `move-file-to-store`.
 unit-000761,technical-statement,Call activity in `confirm-file-store`.
