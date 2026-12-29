@@ -17414,7 +17414,7 @@ unit-001038,performer,person
 unit-001038,manual-reason,Only the owner can say that an asset is no longer needed. This safeguard stops an agent deleting data or ending a service by itself.
 unit-001039,unit-of-governance-type,process-step
 unit-001039,value,Copy the asset's data to the place approved. Check the copy against the asset. Delete nothing.
-unit-001039,technical-statement,"The agent MUST first stop whatever `asset-closure-approval` names that adds data to the asset. It MUST then copy all data the asset holds, except each secret and what the approval leaves behind, to the place it names, in a format another provider's software reads, and write over nothing there. It MUST compare the copy with the asset, by the number of items and, where shown, the size or checksum of each, and open items of every kind from the copy. It MUST delete and cancel nothing. Its result MUST be as `data-export-state` states."
+unit-001039,technical-statement,"The agent MUST first stop whatever `asset-closure-approval` names that adds data to the asset. It MUST then copy to the place it names, writing over nothing, each item of the asset that is not there or does not open there, except each secret and what the approval leaves behind or archives, in a format another provider's software reads. It MUST compare the copy with the asset by item count and, where shown, each item's size or checksum, and open items of every kind there. It MUST delete and cancel nothing. Its result MUST be as `data-export-state` states."
 unit-001039,governed-by,unit-000001
 unit-001039,permission,unit-000049
 unit-001039,name-evidence,unit-000072: An imperative verb names the action.
