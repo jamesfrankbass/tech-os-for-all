@@ -16439,3 +16439,13 @@ unit-000966,dependency,unit-000965
 unit-000966,dependency,unit-000006
 unit-000966,rule-execution,unit-000384
 unit-000966,scope,wherever-adopted
+unit-000967,unit-of-governance-type,definition
+unit-000967,value,"One choice a person has when entering data, stating what they give and what may be done with it."
+unit-000967,technical-statement,"One choice, stated in a file on the `main-branch` of the `repository` that holds the source of the page showing it. That file states: the option's name; who may use it; what the person gives; how that is read; each `read-dataset` it reaches and which of add, correct, hide, bring back and undo it allows there, or the task it may start, with the instructions a `session` it starts follows; and what the person is asked before anything is saved. It never allows erasing."
+unit-000967,governed-by,unit-000001
+unit-000967,permission,unit-000049
+unit-000967,name-evidence,unit-000069: Appropriateness: option is the everyday word for one of several things a person may choose.
+unit-000967,dependency,unit-000148
+unit-000967,dependency,unit-000145
+unit-000967,dependency,unit-000006
+unit-000967,dependency,unit-000302
