@@ -15864,3 +15864,22 @@ unit-000926,dependency,unit-000148
 unit-000926,dependency,unit-000917
 unit-000926,value-type,text
 unit-000926,cardinality,exactly-one
+unit-000927,unit-of-governance-type,process-step
+unit-000927,value,Find each page already published and what serves it. Propose one page host and every value it needs. Make nothing.
+unit-000927,technical-statement,"The agent MUST read what the `owner` said, each `register` on the `main-branch` and the published terms of each service compared, and look for pages on each `estate-asset` that can serve them. It MUST propose a declared `page-host`, or declared asset that can serve pages, or say why another is better. It MUST NOT open, change, buy or ask anything, and MUST make a `service-call` only as `declare-every-call` allows; but MUST at once report a secret found in a `published-page` and propose its recovery. It MUST propose a `register-entry` for each undeclared asset, person, secret, `scheduled-task` and `service-call` needed."
+unit-000927,governed-by,unit-000001
+unit-000927,permission,unit-000049
+unit-000927,name-evidence,unit-000072: An imperative verb names the action.
+unit-000927,dependency,unit-000047
+unit-000927,dependency,unit-000411
+unit-000927,dependency,unit-000148
+unit-000927,dependency,unit-000920
+unit-000927,dependency,unit-000316
+unit-000927,dependency,unit-000493
+unit-000927,dependency,unit-000525
+unit-000927,dependency,unit-000420
+unit-000927,dependency,unit-000437
+unit-000927,needs,unit-000147
+unit-000927,produces,unit-000921
+unit-000927,status,active
+unit-000927,performer,agent
