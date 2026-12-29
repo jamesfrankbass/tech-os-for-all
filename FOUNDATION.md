@@ -88,11 +88,11 @@ A record's type may change. If its meaning changes too, it is retired and replac
 - One record is the `output` of at most one governance process, and no process step `produces` or `needs` it.
 - No two call activities of one governance process run the same record.
 - An active governance process uses no placeholder: not its output, its call activities, or what they run.
-- In one run of an active governance process, counting the processes it runs, no two process steps produce the same record, and only a person's step that rule `ask-input-earliest` makes a starting question is reached more than once.
-- In one run of an active governance process, counting the processes it runs, a later question comes after another only where rule `ask-input-earliest` allows it.
+- In one run of an active governance process, counting the processes it runs, no two process steps produce the same record, and only a person's step that is a `starting-question` is reached more than once.
+- In one run of an active governance process, counting the processes it runs, a later question comes after another only where rule `order-questions-earliest` allows it.
 - A `wait-reason` starts with the record ID of a call activity among its holder's predecessors followed back, then `: ` and a reason.
 - An active record does not become a placeholder.
-- The rules that compare a process's steps with each other and with its output (`produce-every-output-value`, `use-every-produced-value`, `ask-input-earliest` and `supply-every-step-input`) apply to active governance processes; a process stays a placeholder while it is built.
+- The rules that compare a process's steps with each other and with its output (`produce-every-output-value`, `use-every-produced-value`, `order-questions-earliest` and `supply-every-step-input`) apply to active governance processes; a process stays a placeholder while it is built.
 
 ## 6. Required attributes
 

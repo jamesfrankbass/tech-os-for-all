@@ -394,10 +394,10 @@ for proc in active:
     produced = {v for s in times for v in A[s]["produces"]}
     askers = {c for c in cas if one(c, "runs") in ids and asks(one(c, "runs"), produced)}
     for c in cas:
-        if c not in askers and not askers <= earlier(c): fail(f"{c} {var[c]}: in {var[proc]}, runs before every starting question to a person has been asked (rule ask-input-earliest)")
+        if c not in askers and not askers <= earlier(c): fail(f"{c} {var[c]}: in {var[proc]}, runs before every starting question to a person has been asked (rule order-questions-earliest)")
     for s, n in sorted(times.items()):
         if n > 1 and not asks(s, produced): fail(f"{proc} {var[proc]}: {var[s]} runs {n} times in one run; only a person's starting question may be reached more than once (FOUNDATION.md section 5)")
-        if asks(s, produced) and s not in starting: fail(f"{proc} {var[proc]}: {var[s]} asks a person for input but is not run by a starting call activity of this process (rule ask-input-earliest)")
+        if asks(s, produced) and s not in starting: fail(f"{proc} {var[proc]}: {var[s]} asks a person for input but is not run by a starting call activity of this process (rule order-questions-earliest)")
     runs_steps, ahead, waits, maker = {}, collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
     for s in times:
         for v in A[s]["produces"]: maker[v].add(s)
@@ -417,7 +417,7 @@ for proc in active:
             else: walk(t, b, w, seen | {t})
     walk(proc, set(), set(), {proc})
     def depends(s):
-        """Every process step that step s depends on, as rule ask-input-earliest uses the word."""
+        """Every process step that step s depends on, as definition step-dependence uses the word."""
         out, todo = set(), [s]
         while todo:
             m = todo.pop()
@@ -427,7 +427,7 @@ for proc in active:
     later = {s for s in times if one(s, "performer") == "person" and not asks(s, produced)}
     for s in sorted(later):
         for q in sorted((ahead[s] & later) - depends(s) - {s}):
-            fail(f"{proc} {var[proc]}: {var[s]} is asked after {var[q]} without depending on it; ask for both together, or state what it waits for in a wait-reason (rule ask-input-earliest)")
+            fail(f"{proc} {var[proc]}: {var[s]} is asked after {var[q]} without depending on it; ask for both together, or state what it waits for in a wait-reason (rule order-questions-earliest)")
     held = set(A[out]["contains"])
     for h in sorted(held):
         makers = [c for c in cas if h in made(c)]
