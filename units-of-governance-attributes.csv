@@ -12971,3 +12971,18 @@ unit-000820,dependency,unit-000205
 unit-000820,dependency,unit-000817
 unit-000820,dependency,unit-000303
 unit-000820,dependency,unit-000799
+unit-000821,unit-of-governance-type,process-step
+unit-000821,value,Find what the agent's program can do as a session opens and before a response is shown. Propose the setup. Change nothing.
+unit-000821,technical-statement,"The agent MUST read which settings its own program offers for the opening of a `session`, the shortening of `session-context` and the end of a `response`, and what is set there now. It MUST propose the fewest files and settings that give the `opening-text` and each rule at its `session-hook`, and keep each setting that serves something else. It MUST draft the whole text of `agent-instruction-file` and say where the program reads it. Where the latest `session-setup-approval` still fits and is all in place, the proposal MUST say that nothing changes. The agent MUST NOT change or ask anything."
+unit-000821,governed-by,unit-000001
+unit-000821,permission,unit-000049
+unit-000821,name-evidence,unit-000072: An imperative verb names the action.
+unit-000821,produces,unit-000818
+unit-000821,status,active
+unit-000821,performer,agent
+unit-000821,dependency,unit-000302
+unit-000821,dependency,unit-000574
+unit-000821,dependency,unit-000303
+unit-000821,dependency,unit-000819
+unit-000821,dependency,unit-000816
+unit-000821,dependency,unit-000304
