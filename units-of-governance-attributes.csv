@@ -14789,3 +14789,20 @@ unit-000898,dependency,unit-000573
 unit-000898,dependency,unit-000437
 unit-000898,value-type,text
 unit-000898,cardinality,exactly-one
+unit-000899,unit-of-governance-type,process-step
+unit-000899,value,Have each AI agent do one harmless piece of work and check the answer.
+unit-000899,technical-statement,"For each `ai-agent` that the `estate-register` declares and is not `retired`, the agent MUST have that agent open its `agent-instruction-file`, follow it to the rules it names, and give the latest commit of the `main-branch` and the text of one rule. The work MUST only read. An agent on a `server` MUST be asked only through a declared `scheduled-task` that needs no secret. The agent MUST compare each answer with the source itself and, where a provider logs an agent's calls, check that none went beyond its declared reach. The result MUST be as `agent-work-state` states."
+unit-000899,governed-by,unit-000001
+unit-000899,permission,unit-000049
+unit-000899,name-evidence,unit-000072: An imperative verb names the action.
+unit-000899,dependency,unit-000050
+unit-000899,dependency,unit-000359
+unit-000899,dependency,unit-000045
+unit-000899,dependency,unit-000573
+unit-000899,dependency,unit-000148
+unit-000899,dependency,unit-000436
+unit-000899,dependency,unit-000437
+unit-000899,needs,unit-000147
+unit-000899,produces,unit-000898
+unit-000899,status,active
+unit-000899,performer,agent
