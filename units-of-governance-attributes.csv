@@ -11402,9 +11402,9 @@ unit-000687,technical-statement,Call activity in `confirm-dataset-store`.
 unit-000687,governed-by,unit-000001
 unit-000687,permission,unit-000049
 unit-000687,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000687,predecessor,unit-000883
 unit-000687,runs,unit-000679
 unit-000687,part-of,unit-000387
-unit-000687,predecessor,unit-000686
 unit-000688,unit-of-governance-type,definition
 unit-000688,value,"A display of what is chosen from one read dataset, or worked out from it, for one kind of reader."
 unit-000688,technical-statement,"A display, on a page or in a program's answer to an `ai-agent`, read at a lasting address, that shows each `record` its choice selects from one `read-dataset`, or values worked out from those records, with the keys, order and grouping chosen for one kind of reader. Where the `dataset-register` covers that dataset, a `view-address` states where. A reader's own choice of filter or order makes no new one. A page or answer MAY show several, of one dataset or more, each by itself. An agent's own query, or a text quoting the dataset at one moment, is not one."
