@@ -18248,3 +18248,18 @@ unit-001107,dependency,unit-001093
 unit-001107,dependency,unit-000317
 unit-001107,scope,wherever-adopted
 unit-001107,session-hook,pre-action
+unit-001108,unit-of-governance-type,rule
+unit-001108,value,"Each browser kept for an agent must run apart from its owner's records, with its own protection on."
+unit-001108,technical-statement,"A browser that an `ai-agent` or a `scheduled-task` drives on a `server` MUST run on one that holds no `register`, no other data of the `owner`, and no secret but the sign-ins kept in that browser and each `secret-link` it opens. A browser elsewhere, other than at level `own-computer`, MUST keep no sign-in. The browser's own protection, which locks pages away from the machine, MUST stay on, except in a test that opens no site anyone signs in to. Each sign-in MUST have a browser profile of its own, and serve only the work its owner approved."
+unit-001108,governed-by,unit-000001
+unit-001108,permission,unit-000049
+unit-001108,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001108,rule-execution,unit-000381
+unit-001108,rationale,"A browser runs code that strangers wrote. If a harmful page breaks out beside the records, it reaches all of them; apart, it finds only a browser (leak). Heavy pages also use the memory that scheduled tasks need (outage). One shared profile opens every sign-in to every task (leak)."
+unit-001108,dependency,unit-000050
+unit-001108,dependency,unit-000436
+unit-001108,dependency,unit-001103
+unit-001108,dependency,unit-000411
+unit-001108,dependency,unit-000047
+unit-001108,dependency,unit-000317
+unit-001108,scope,wherever-adopted

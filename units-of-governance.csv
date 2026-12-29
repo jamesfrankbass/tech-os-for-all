@@ -1094,3 +1094,4 @@ unit-001104,browser-access-level
 unit-001105,use-lowest-access-level
 unit-001106,never-force-site-entry
 unit-001107,only-read-at-bank
+unit-001108,separate-agent-browser
