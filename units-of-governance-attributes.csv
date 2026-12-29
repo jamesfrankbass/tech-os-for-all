@@ -12170,3 +12170,13 @@ unit-000766,needs,unit-000575
 unit-000766,produces,unit-000764
 unit-000766,status,active
 unit-000766,performer,agent
+unit-000767,unit-of-governance-type,call-activity
+unit-000767,value,Run `name-applicable-process`.
+unit-000767,technical-statement,Call activity in `conduct-session`.
+unit-000767,governed-by,unit-000001
+unit-000767,permission,unit-000049
+unit-000767,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000767,member-of,unit-000572
+unit-000767,runs,unit-000766
+unit-000767,part-of,unit-000313
+unit-000767,predecessor,unit-000599
