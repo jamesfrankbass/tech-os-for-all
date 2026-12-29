@@ -17285,3 +17285,12 @@ unit-001030,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001030,runs,unit-001024
 unit-001030,part-of,unit-001025
 unit-001030,predecessor,unit-001029
+unit-001031,unit-of-governance-type,call-activity
+unit-001031,value,Run `record-register-entry`.
+unit-001031,technical-statement,Call activity in `review-tech-estate`.
+unit-001031,governed-by,unit-000001
+unit-001031,permission,unit-000049
+unit-001031,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001031,runs,unit-000422
+unit-001031,part-of,unit-001025
+unit-001031,predecessor,unit-001030
