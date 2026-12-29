@@ -17500,3 +17500,12 @@ unit-001046,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001046,runs,unit-001038
 unit-001046,part-of,unit-001042
 unit-001046,predecessor,unit-001045
+unit-001047,unit-of-governance-type,call-activity
+unit-001047,value,Run `export-asset-data`.
+unit-001047,technical-statement,Call activity in `close-estate-asset`.
+unit-001047,governed-by,unit-000001
+unit-001047,permission,unit-000049
+unit-001047,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001047,runs,unit-001039
+unit-001047,part-of,unit-001042
+unit-001047,predecessor,unit-001046
