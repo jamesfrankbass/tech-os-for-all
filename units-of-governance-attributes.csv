@@ -16834,3 +16834,12 @@ unit-001000,permission,unit-000049
 unit-001000,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001000,runs,unit-000998
 unit-001000,part-of,unit-000995
+unit-001001,unit-of-governance-type,call-activity
+unit-001001,value,Run `copy-document-text`.
+unit-001001,technical-statement,Call activity in `read-document`.
+unit-001001,governed-by,unit-000001
+unit-001001,permission,unit-000049
+unit-001001,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001001,runs,unit-000999
+unit-001001,part-of,unit-000995
+unit-001001,predecessor,unit-001000
