@@ -17303,3 +17303,17 @@ unit-001032,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001032,runs,unit-001025
 unit-001032,part-of,unit-000318
 unit-001032,predecessor,unit-000409
+unit-001033,unit-of-governance-type,parameter
+unit-001033,value,"A text naming everything that closing one estate asset would copy, cancel, stop and delete, set by the step that drafts it."
+unit-001033,technical-statement,"States, for one `estate-asset`: why it is no longer used; each `tech-risk` kind closing reduces and adds; its data, any added lately, how it is taken out, what is left behind, and the private, independent `estate-asset` for the copy; each secret that opens it or is held in it, by name, to cancel or, with why and where, to keep; its `plan`, its end and any fee due; each program and `service-call` to stop; each `register-entry`, its own status=retired included; what is deleted or cannot be undone; and what only the `owner` can do. It MUST NOT hold a secret."
+unit-001033,governed-by,unit-000001
+unit-001033,permission,unit-000049
+unit-001033,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001033,dependency,unit-000316
+unit-001033,dependency,unit-000317
+unit-001033,dependency,unit-000355
+unit-001033,dependency,unit-000493
+unit-001033,dependency,unit-000420
+unit-001033,dependency,unit-000047
+unit-001033,value-type,text
+unit-001033,cardinality,exactly-one
