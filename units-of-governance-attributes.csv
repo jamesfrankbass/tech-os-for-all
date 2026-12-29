@@ -17830,3 +17830,20 @@ unit-001072,dependency,unit-000190
 unit-001072,dependency,unit-001068
 unit-001072,value-type,text
 unit-001072,cardinality,at-most-one
+unit-001073,unit-of-governance-type,process-step
+unit-001073,value,Find what each estate asset holds that cannot be made again. Propose how each is backed up. Change nothing.
+unit-001073,technical-statement,"The agent MUST read each `register`, the latest `estate-backup-approval` and what each unretired asset holds. A value it cannot see is named as one for the `owner` to give. It MUST propose the fewest places, a place the owner already has first, and a provider's own means before a new `scheduled-task`, only where the copy is an `asset-backup`. Where the approval still fits every asset, `estate-backup-proposal` repeats it. Otherwise it opens with what changed, a `retired` asset's backup included. The agent MUST NOT change or ask anything, or open a secret."
+unit-001073,governed-by,unit-000001
+unit-001073,permission,unit-000049
+unit-001073,name-evidence,unit-000072: An imperative verb names the action.
+unit-001073,needs,unit-000147
+unit-001073,produces,unit-001069
+unit-001073,prerequisite,unit-000170
+unit-001073,dependency,unit-000411
+unit-001073,dependency,unit-001070
+unit-001073,dependency,unit-000047
+unit-001073,dependency,unit-000437
+unit-001073,dependency,unit-001068
+unit-001073,dependency,unit-000045
+unit-001073,status,active
+unit-001073,performer,agent
