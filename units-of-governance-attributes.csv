@@ -12385,3 +12385,13 @@ unit-000783,member-of,unit-000111
 unit-000783,scope,wherever-adopted
 unit-000783,session-hook,pre-action
 unit-000783,session-hook,pre-response
+unit-000784,unit-of-governance-type,parameter
+unit-000784,value,"A text naming the branch that holds a proposed change, set by the step that drafts it."
+unit-000784,technical-statement,Holds the branch's name alone. It stays the same while the change is repaired; an `assessment-entry` names the exact commit.
+unit-000784,governed-by,unit-000001
+unit-000784,permission,unit-000049
+unit-000784,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000784,dependency,unit-000051
+unit-000784,member-of,unit-000111
+unit-000784,value-type,text
+unit-000784,cardinality,exactly-one
