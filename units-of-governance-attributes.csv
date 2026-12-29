@@ -17456,3 +17456,21 @@ unit-001042,dependency,unit-001036
 unit-001042,output,unit-001041
 unit-001042,member-of,unit-000115
 unit-001042,status,placeholder
+unit-001043,unit-of-governance-type,rule
+unit-001043,value,Each estate asset that is no longer used must be closed and declared closed.
+unit-001043,technical-statement,"An `estate-asset`, other than a `domain-name`, which `keep-every-domain-name` keeps, is no longer used when its `owner` says so, or when no person, no other estate asset and no `record` that is not `retired` needs what it does or holds. One kept only to restore or stand in for another is used. Such an asset MUST be closed as `asset-closure-report` states, and its `record` in the `estate-register` MUST become `retired` then, and not before. A secret it holds that something else needs MUST be kept elsewhere, and shown by name to be there, before anything is deleted."
+unit-001043,governed-by,unit-000001
+unit-001043,permission,unit-000049
+unit-001043,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001043,rationale,"A service nobody uses is still billed (cost) and still holds a live key (leak). Closed without a checked copy, its data is gone (loss)."
+unit-001043,rule-execution,unit-001042
+unit-001043,dependency,unit-000316
+unit-001043,dependency,unit-000047
+unit-001043,dependency,unit-000002
+unit-001043,dependency,unit-000045
+unit-001043,dependency,unit-001041
+unit-001043,dependency,unit-000359
+unit-001043,dependency,unit-000317
+unit-001043,dependency,unit-000702
+unit-001043,dependency,unit-000716
+unit-001043,scope,wherever-adopted
