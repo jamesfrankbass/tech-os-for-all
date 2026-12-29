@@ -12475,3 +12475,13 @@ unit-000789,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000789,member-of,unit-000111
 unit-000789,runs,unit-000170
 unit-000789,part-of,unit-000792
+unit-000790,unit-of-governance-type,call-activity
+unit-000790,value,Run `draft-proposed-change`.
+unit-000790,technical-statement,Call activity in `prepare-proposed-change`.
+unit-000790,governed-by,unit-000001
+unit-000790,permission,unit-000049
+unit-000790,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000790,member-of,unit-000111
+unit-000790,runs,unit-000786
+unit-000790,part-of,unit-000792
+unit-000790,predecessor,unit-000789
