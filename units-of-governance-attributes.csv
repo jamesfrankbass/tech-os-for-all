@@ -17203,3 +17203,17 @@ unit-001023,produces,unit-001018
 unit-001023,prerequisite,unit-000170
 unit-001023,status,active
 unit-001023,performer,agent
+unit-001024,unit-of-governance-type,process-step
+unit-001024,value,Say for each difference or fault whether the register or the asset is right.
+unit-001024,technical-statement,"It has cause to run only where a result is ACTION and at least one of its points has no standing answer in the latest `estate-review-report`. The agent MUST show `estate-tally` and `estate-difference` in one message, with, for each difference, the `register-entry` it suggests, or what would be changed on the asset, by whom, and what that ends or costs. A yes approves writing those entries, and nothing else: an asset is changed by the process that confirms its kind, or by the `owner`."
+unit-001024,governed-by,unit-000001
+unit-001024,permission,unit-000049
+unit-001024,name-evidence,unit-000072: An imperative verb names the action.
+unit-001024,dependency,unit-000047
+unit-001024,dependency,unit-001021
+unit-001024,needs,unit-001017
+unit-001024,needs,unit-001018
+unit-001024,produces,unit-000420
+unit-001024,status,active
+unit-001024,performer,person
+unit-001024,manual-reason,Only the owner knows whether a change was meant. This safeguard stops an agent declaring a mistake or a break-in as correct.
