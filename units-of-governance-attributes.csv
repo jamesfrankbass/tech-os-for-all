@@ -17039,3 +17039,19 @@ unit-001016,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001016,runs,unit-001011
 unit-001016,part-of,unit-001006
 unit-001016,predecessor,unit-001015
+unit-001017,unit-of-governance-type,parameter
+unit-001017,value,"A text naming the total monthly fee of a tech estate and each renewal that is near, set by the step that adds them up."
+unit-001017,technical-statement,"A `report-step-result` line. Where the `estate-register` and any `secret-register` were read whole from the `main-branch` of a private repository, it MUST give, for each `record` not `retired`: the total of every `monthly-fee`, one for each currency, none converted; each whose `renewal-date` is today or in the next 60 days, dated; each asset charged monthly; and each without a renewal date or, for an asset, a fee. It MUST then be ACTION where a `renewal-date` has passed, or it or a `monthly-fee` is not in its form, naming each such `record`, and CONFIRMED otherwise, as where that branch holds neither register."
+unit-001017,governed-by,unit-000001
+unit-001017,permission,unit-000049
+unit-001017,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001017,dependency,unit-000190
+unit-001017,dependency,unit-000002
+unit-001017,dependency,unit-000359
+unit-001017,dependency,unit-000148
+unit-001017,dependency,unit-000045
+unit-001017,dependency,unit-000356
+unit-001017,dependency,unit-000357
+unit-001017,dependency,unit-000855
+unit-001017,value-type,text
+unit-001017,cardinality,exactly-one
