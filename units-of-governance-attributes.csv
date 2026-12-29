@@ -16071,3 +16071,18 @@ unit-000942,dependency,unit-000047
 unit-000942,member-of,unit-000108
 unit-000942,value-type,text
 unit-000942,cardinality,at-most-one
+unit-000943,unit-of-governance-type,definition
+unit-000943,value,The attribute on a page's register record stating who may open the page.
+unit-000943,technical-statement,"Key `page-reader`. Value: public, alone, where anyone may open the `published-page`; otherwise one kind of reader its `owner` lets in, in a few words such as the owner, or by the `variable` of a `record` of the `person-register`, never by any other name, mail address or telephone number. One row for each. Whoever no row covers MUST be refused."
+unit-000943,governed-by,unit-000001
+unit-000943,permission,unit-000049
+unit-000943,name-evidence,unit-000069: Appropriateness: reader is the everyday word for whoever opens a page.
+unit-000943,dependency,unit-000004
+unit-000943,dependency,unit-000917
+unit-000943,dependency,unit-000047
+unit-000943,dependency,unit-000017
+unit-000943,dependency,unit-000002
+unit-000943,dependency,unit-000414
+unit-000943,member-of,unit-000108
+unit-000943,value-type,text
+unit-000943,cardinality,any
