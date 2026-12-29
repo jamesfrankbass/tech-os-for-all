@@ -17317,3 +17317,15 @@ unit-001033,dependency,unit-000420
 unit-001033,dependency,unit-000047
 unit-001033,value-type,text
 unit-001033,cardinality,exactly-one
+unit-001034,unit-of-governance-type,parameter
+unit-001034,value,"A text naming the asset closure proposal as its owner approved it, set by the owner."
+unit-001034,technical-statement,"The `asset-closure-proposal` as the owner's last reply in `approve-asset-closure` left it, set only by a yes. The agent MUST record it on an `issue` beside the `estate-register` before anything changes, only where `keep-register-private` allows that, else the run ends with ACTION. It MUST record a no there too, as a refusal, not an approval. A later run MUST read there the latest covering the asset. It MUST NOT hold a secret."
+unit-001034,governed-by,unit-000001
+unit-001034,permission,unit-000049
+unit-001034,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001034,dependency,unit-001033
+unit-001034,dependency,unit-000054
+unit-001034,dependency,unit-000359
+unit-001034,dependency,unit-000375
+unit-001034,value-type,text
+unit-001034,cardinality,exactly-one
