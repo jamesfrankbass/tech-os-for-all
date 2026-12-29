@@ -12659,3 +12659,17 @@ unit-000800,dependency,unit-000799
 unit-000800,dependency,unit-000589
 unit-000800,dependency,unit-000592
 unit-000800,dependency,unit-000776
+unit-000801,unit-of-governance-type,rule
+unit-000801,value,Each decision put to the owner must first be understood by a fresh AI agent that sees only what the owner will see.
+unit-000801,technical-statement,"A fresh `ai-agent` is one started for this test, which has read nothing of the `session`. It MUST be given only the question, the context and the recommendation, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. One agent MAY test several decisions together."
+unit-000801,governed-by,unit-000001
+unit-000801,permission,unit-000049
+unit-000801,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000801,rationale,"A decision put without what it rests on costs the owner a search, or gets the wrong answer (rework)."
+unit-000801,rule-execution,unit-000313
+unit-000801,session-hook,pre-response
+unit-000801,member-of,unit-000111
+unit-000801,scope,wherever-adopted
+unit-000801,dependency,unit-000050
+unit-000801,dependency,unit-000047
+unit-000801,dependency,unit-000302
