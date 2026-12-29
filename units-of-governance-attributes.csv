@@ -15701,3 +15701,19 @@ unit-000914,rule-execution,unit-000386
 unit-000914,dependency,unit-000493
 unit-000914,dependency,unit-000437
 unit-000914,scope,wherever-adopted
+unit-000915,unit-of-governance-type,rule
+unit-000915,value,"Each item in a register must hold the name its owner gave it or, without one, its account's own name."
+unit-000915,technical-statement,"The `variable` of a `record` in a `register` MUST be the name the `owner` gave the item, in the form that key allows; the agent MUST use it in every `response` too. Without one, an account MUST be named after its own name at its `provider`, any other item after what it is or does. A name MUST NOT hold a role, relation or order, such as main or second. A wrong name MUST be put right in one reply: a new `record` takes every value, the old is `retired`, and each text naming it is corrected."
+unit-000915,governed-by,unit-000001
+unit-000915,permission,unit-000049
+unit-000915,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000915,rationale,"A name that states a role stops being true when a second item takes that role, and then points work at the wrong account (loss, leak)."
+unit-000915,rule-execution,unit-000369
+unit-000915,dependency,unit-000017
+unit-000915,dependency,unit-000002
+unit-000915,dependency,unit-000411
+unit-000915,dependency,unit-000047
+unit-000915,dependency,unit-000303
+unit-000915,dependency,unit-000351
+unit-000915,dependency,unit-000045
+unit-000915,scope,wherever-adopted
