@@ -13431,3 +13431,12 @@ unit-000847,permission,unit-000049
 unit-000847,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-000847,runs,unit-000170
 unit-000847,part-of,unit-000831
+unit-000848,unit-of-governance-type,call-activity
+unit-000848,value,Run `draft-organisation-checklist`.
+unit-000848,technical-statement,Call activity in `confirm-organisation-register`.
+unit-000848,governed-by,unit-000001
+unit-000848,permission,unit-000049
+unit-000848,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000848,runs,unit-000843
+unit-000848,part-of,unit-000831
+unit-000848,predecessor,unit-000847
