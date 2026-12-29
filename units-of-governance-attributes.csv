@@ -12788,3 +12788,17 @@ unit-000807,dependency,unit-000302
 unit-000807,dependency,unit-000805
 unit-000807,dependency,unit-001163
 unit-000807,dependency,unit-000376
+unit-000808,unit-of-governance-type,rule
+unit-000808,value,"Each memory an agent writes must be named in its next response, and deleted only with the owner's yes."
+unit-000808,technical-statement,The next `response` after the write MUST say in one line what each new or changed `agent-memory` holds. A deletion MUST wait for the `owner`'s yes to that memory by name.
+unit-000808,governed-by,unit-000001
+unit-000808,permission,unit-000049
+unit-000808,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000808,rationale,"Memories nobody sees pile up, go out of date and mislead later sessions (error)."
+unit-000808,rule-execution,unit-000313
+unit-000808,session-hook,pre-response
+unit-000808,member-of,unit-000572
+unit-000808,scope,wherever-adopted
+unit-000808,dependency,unit-000303
+unit-000808,dependency,unit-000806
+unit-000808,dependency,unit-000047
