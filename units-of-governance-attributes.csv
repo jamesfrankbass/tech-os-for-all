@@ -12531,3 +12531,14 @@ unit-000793,member-of,unit-000209
 unit-000793,runs,unit-000792
 unit-000793,part-of,unit-000215
 unit-000793,predecessor,unit-000774
+unit-000794,unit-of-governance-type,definition
+unit-000794,value,A process step for a person that can be asked before anything else in its process has run.
+unit-000794,technical-statement,"A `process-step` whose `performer` is person, that needs nothing produced in the same process and that names no `prerequisite`. Any other `process-step` whose `performer` is person is a later question."
+unit-000794,governed-by,unit-000001
+unit-000794,permission,unit-000049
+unit-000794,name-evidence,unit-000069: Transparency: names the question by when it can be asked.
+unit-000794,dependency,unit-000011
+unit-000794,dependency,unit-000043
+unit-000794,dependency,unit-000249
+unit-000794,dependency,unit-000041
+unit-000794,member-of,unit-000143
