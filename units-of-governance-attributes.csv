@@ -16009,3 +16009,12 @@ unit-000936,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000936,runs,unit-000422
 unit-000936,part-of,unit-000392
 unit-000936,predecessor,unit-000935
+unit-000937,unit-of-governance-type,call-activity
+unit-000937,value,Run `make-secret-page`.
+unit-000937,technical-statement,Call activity in `confirm-page-host`.
+unit-000937,governed-by,unit-000001
+unit-000937,permission,unit-000049
+unit-000937,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000937,runs,unit-000868
+unit-000937,part-of,unit-000392
+unit-000937,predecessor,unit-000936
