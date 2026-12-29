@@ -6007,14 +6007,13 @@ unit-000387,output,unit-000675
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
-unit-000388,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `read-dataset` of the `dataset-register` in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `declare-every-call`. Its steps hold two stops for the owner; a run again after WAITING asks nothing. Each `reply-field` is declared by a further run of `confirm-field-register`. Changing a declared dataset, or dropping a field from its `mirror`, is another run."
+unit-000388,technical-statement,"Placeholder until a run in an adopting repository takes at most two stops for the owner. Covers one `read-dataset` of the `dataset-register`; changing a declared one, or dropping a field from its `mirror`, is another run. Where no `dataset-store` meets rule `keep-dataset-in-store`, `confirm-dataset-store` runs first. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `view-holds-no-data`, `declare-every-asset`, `declare-every-person`, `declare-every-task` and `declare-every-call`. A run again after WAITING asks nothing. Afterwards `confirm-field-register` declares each `reply-field`."
 unit-000388,governed-by,unit-000001
 unit-000388,permission,unit-000049
 unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
 unit-000388,dependency,unit-000006
 unit-000388,dependency,unit-000563
 unit-000388,dependency,unit-000504
-unit-000388,dependency,unit-000648
 unit-000388,dependency,unit-000524
 unit-000388,dependency,unit-000369
 unit-000388,dependency,unit-000029
@@ -6023,6 +6022,10 @@ unit-000388,dependency,unit-000375
 unit-000388,dependency,unit-000376
 unit-000388,dependency,unit-000460
 unit-000388,dependency,unit-000525
+unit-000388,dependency,unit-000387
+unit-000388,dependency,unit-000670
+unit-000388,dependency,unit-000417
+unit-000388,dependency,unit-000444
 unit-000388,output,unit-000653
 unit-000388,status,placeholder
 unit-000389,unit-of-governance-type,governance-process
