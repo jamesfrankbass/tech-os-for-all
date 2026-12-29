@@ -16657,3 +16657,11 @@ unit-000983,prerequisite,unit-000170
 unit-000983,prerequisite,unit-000422
 unit-000983,status,active
 unit-000983,performer,agent
+unit-000984,unit-of-governance-type,call-activity
+unit-000984,value,Run `connect-agent-account`.
+unit-000984,technical-statement,Call activity in `confirm-entry-option`.
+unit-000984,governed-by,unit-000001
+unit-000984,permission,unit-000049
+unit-000984,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000984,runs,unit-000170
+unit-000984,part-of,unit-000974
