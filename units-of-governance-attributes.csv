@@ -13019,3 +13019,20 @@ unit-000824,permission,unit-000049
 unit-000824,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-000824,contains,unit-000820
 unit-000824,member-of,unit-000572
+unit-000825,unit-of-governance-type,governance-process
+unit-000825,value,Confirm that an agent's program opens and checks each session as recorded.
+unit-000825,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one program of one person's `ai-agent` on one machine; each further person or program has a run of its own. It has cause to run only where the person asks for it: `conduct-session` works without it, from the `agent-instruction-file` alone. Its steps meet `keep-instruction-file-minimal`, `run-own-commands`, `look-before-acting` and `declare-every-call`. A run MUST hold at most one stop for the person, apart from showing again what a reply altered; a test session only the person can open is asked for in that same stop and checked in the next run."
+unit-000825,governed-by,unit-000001
+unit-000825,permission,unit-000049
+unit-000825,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000825,output,unit-000824
+unit-000825,member-of,unit-000115
+unit-000825,member-of,unit-000572
+unit-000825,status,placeholder
+unit-000825,dependency,unit-000050
+unit-000825,dependency,unit-000313
+unit-000825,dependency,unit-000573
+unit-000825,dependency,unit-000584
+unit-000825,dependency,unit-000814
+unit-000825,dependency,unit-000813
+unit-000825,dependency,unit-000525

@@ -59,6 +59,8 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 
 Give your agent one short instruction file that points here and restates none of these records. It holds where this catalogue is read, that the agent follows `conduct-session` and its rules, the values you set, and where your records and the session's written state are kept. The agent reads how to act from the records, so no rule in the file goes out of date.
 
+Ask your agent to "run `confirm-session-setup`" to have its program hand it these records as each session opens, and check that each reply holds its parts. It shows you what it would add to its own program, waits for one yes, and proves it in a new session. Each person who works with an agent does this once for each program on each machine. The process is a placeholder until it has run once in an adopting repository.
+
 Process `conduct-session` then runs each piece of work you ask for in these steps. A question gets an answer and nothing more; it is not a run.
 
 1. You say what you want.
