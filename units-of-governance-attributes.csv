@@ -15991,3 +15991,12 @@ unit-000934,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000934,runs,unit-000928
 unit-000934,part-of,unit-000392
 unit-000934,predecessor,unit-000933
+unit-000935,unit-of-governance-type,call-activity
+unit-000935,value,Run `open-page-host`.
+unit-000935,technical-statement,Call activity in `confirm-page-host`.
+unit-000935,governed-by,unit-000001
+unit-000935,permission,unit-000049
+unit-000935,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000935,runs,unit-000929
+unit-000935,part-of,unit-000392
+unit-000935,predecessor,unit-000934
