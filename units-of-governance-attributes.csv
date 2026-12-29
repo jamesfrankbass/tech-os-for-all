@@ -12802,3 +12802,17 @@ unit-000808,scope,wherever-adopted
 unit-000808,dependency,unit-000303
 unit-000808,dependency,unit-000806
 unit-000808,dependency,unit-000047
+unit-000809,unit-of-governance-type,rule
+unit-000809,value,Each AI agent must keep at most 30 memories for one repository.
+unit-000809,technical-statement,"An agent MUST keep at most 30 `agent-memory` texts for one `repository`, counting each its program gives it. Where 30 or more are there, it MUST NOT write another until the `owner` has decided which to join or delete, and MUST propose which."
+unit-000809,governed-by,unit-000001
+unit-000809,permission,unit-000049
+unit-000809,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000809,rationale,"Too many memories fill the session before work starts, and hide the ones that matter (delay)."
+unit-000809,rule-execution,unit-000313
+unit-000809,session-hook,pre-action
+unit-000809,member-of,unit-000572
+unit-000809,scope,wherever-adopted
+unit-000809,dependency,unit-000806
+unit-000809,dependency,unit-000145
+unit-000809,dependency,unit-000047
