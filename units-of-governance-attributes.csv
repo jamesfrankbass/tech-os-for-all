@@ -12325,15 +12325,14 @@ unit-000694,status,active
 unit-000694,performer,person
 unit-000694,manual-reason,Only the owner can say what they want to see and who else may see it. This safeguard stops an agent showing a dataset to anyone by itself.
 unit-000695,unit-of-governance-type,process-step
-unit-000695,value,"Build the view exactly as approved. Compare it with its dataset, and try it as a reader who is not allowed. Give the owner its address."
-unit-000695,technical-statement,"The agent MUST note which views answer, then make or change only what `dataset-view-approval` names, the main branch only by a `pull-request`, and MUST NOT alter the `read-dataset`. A page MUST meet rule `build-page-from-system`. The agent MUST count the records first shown against those the approval and `active-test` select, read at one moment, compare their values, try it as an unapproved reader where one exists, and give the owner each figure and address. It MUST NOT send these to another reader. Where it cannot build as approved, it MUST stop and say so. Its result MUST be as `dataset-view-proof-state` states."
+unit-000695,value,"Build the view exactly as approved. Compare it with its dataset, and try it as a reader not allowed. Give its address."
+unit-000695,technical-statement,"The agent MUST note which views answer, then make, change or close only what `dataset-view-approval` names, the main branch only by a `pull-request`, and MUST NOT alter a `read-dataset`. It MUST count the records first shown, or behind each figure, against those the approval and `active-test` select, read at one moment, compare their values, and try the view as an unapproved reader where one exists. It MUST correct each fault in what it made, and stop where it cannot build as approved. It MUST give the owner alone each figure and address. Its result MUST be as `dataset-view-proof-state` states."
 unit-000695,governed-by,unit-000001
 unit-000695,permission,unit-000049
 unit-000695,name-evidence,unit-000072: An imperative verb names the action.
 unit-000695,dependency,unit-000056
 unit-000695,dependency,unit-000006
 unit-000695,dependency,unit-000561
-unit-000695,dependency,unit-000471
 unit-000695,dependency,unit-000047
 unit-000695,needs,unit-000147
 unit-000695,needs,unit-000690
