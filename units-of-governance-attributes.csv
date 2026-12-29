@@ -5869,13 +5869,12 @@ unit-000374,runs,unit-000368
 unit-000374,part-of,unit-000369
 unit-000374,predecessor,unit-000424
 unit-000379,unit-of-governance-type,definition
-unit-000379,value,"A statement of which steps of setting up a tech estate are confirmed, which wait and which are not built."
-unit-000379,technical-statement,"The output of `confirm-tech-estate`. One numbered line for each call activity of that process that runs a governance process, in step order: that process's `value`, then the first state that fits. Not built: the process is a `placeholder`. Confirmed: its `output` shows it confirmed. Waiting on the owner: that output holds an ACTION result or an unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: any other case. Its first line counts the confirmed lines out of all. The estate is confirmed when every line is. Each run's report MUST be recorded with `estate-choice-reply`."
+unit-000379,value,"A statement of which steps of setting up a tech estate are confirmed, waiting, not needed or not built."
+unit-000379,technical-statement,"The output of `confirm-tech-estate`. One numbered line for each `governance-process` it runs, in step order: that process's `value`, then the first state that fits. Not needed: the `owner` last said the estate does without it. Not built: the process is a `placeholder`. Confirmed: its `output` shows it. Waiting on the owner: that output holds an ACTION result or unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: otherwise. Line one counts each state. The estate is confirmed when every line is confirmed or not needed. It also holds `owner-action-reply` and MUST be recorded with `estate-choice-reply`."
 unit-000379,governed-by,unit-000001
 unit-000379,permission,unit-000049
 unit-000379,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-000379,dependency,unit-000315
-unit-000379,dependency,unit-000013
 unit-000379,dependency,unit-000012
 unit-000379,dependency,unit-000190
 unit-000379,dependency,unit-000044
