@@ -13960,3 +13960,15 @@ unit-000865,needs,unit-000147
 unit-000865,produces,unit-000864
 unit-000865,status,active
 unit-000865,performer,agent
+unit-000866,unit-of-governance-type,process-step
+unit-000866,value,"Confirm the list with one word, or correct any line in your own words in one reply."
+unit-000866,technical-statement,"The agent MUST show `secret-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires, and that no secret belongs in it. The reply sets one `register-entry` for each secret it confirms, corrects, adds or retires; the agent MUST write these entries itself, changing only what the form of `register-entry` forbids. A secret no longer used is retired in that reply, once the owner has cancelled it where it was issued; a replaced one keeps its `record`, and `confirm-held-secret` guides cancelling its old value. The step has no cause to run where nothing on the list changes."
+unit-000866,governed-by,unit-000001
+unit-000866,permission,unit-000049
+unit-000866,name-evidence,unit-000072: An imperative verb names the action.
+unit-000866,dependency,unit-000423
+unit-000866,needs,unit-000864
+unit-000866,produces,unit-000420
+unit-000866,status,active
+unit-000866,performer,person
+unit-000866,manual-reason,Only the owner decides which account a machine may use. This safeguard stops an agent giving itself access.
