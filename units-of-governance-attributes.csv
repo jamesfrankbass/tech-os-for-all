@@ -12372,3 +12372,17 @@ unit-000782,member-of,unit-000111
 unit-000782,scope,wherever-adopted
 unit-000782,session-hook,pre-action
 unit-000782,session-hook,pre-response
+unit-000783,unit-of-governance-type,rule
+unit-000783,value,"Each item that cannot be undone, spends money or reaches another person must have its own yes, never only its group's."
+unit-000783,technical-statement,"Where approving an item leads to an action that `ask-before-irreversible-action` covers, a yes to its `approval-group`, or to all groups, MUST NOT stand for the yes to that action. The action MUST be shown apart from the groups, with exactly what will be done, and take a yes that names it. One reply MAY give several such yeses. Where the item also holds a part that is no such action, that part MAY stay in a group and be approved with it. A yes given beforehand to that kind of action still stands, as that rule states."
+unit-000783,governed-by,unit-000001
+unit-000783,permission,unit-000049
+unit-000783,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000783,rationale,"A payment, a message or a deletion hidden among many harmless items would otherwise go out on one press, and cannot be taken back (loss, cost)."
+unit-000783,rule-execution,unit-000313
+unit-000783,dependency,unit-000588
+unit-000783,dependency,unit-000779
+unit-000783,member-of,unit-000111
+unit-000783,scope,wherever-adopted
+unit-000783,session-hook,pre-action
+unit-000783,session-hook,pre-response
