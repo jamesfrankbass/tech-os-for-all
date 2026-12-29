@@ -14641,3 +14641,18 @@ unit-000893,dependency,unit-000437
 unit-000893,dependency,unit-000045
 unit-000893,value-type,text
 unit-000893,cardinality,exactly-one
+unit-000894,unit-of-governance-type,process-step
+unit-000894,value,"Confirm the list with one word, or correct any line in your own words in one reply. Add each agent it misses."
+unit-000894,technical-statement,"The agent MUST show `agent-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires and also covers the files shown. The reply sets one `register-entry` for each agent, asset, task and sign-in it confirms, corrects, adds or retires. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids. For an agent to be removed, the owner withdraws its connections and cancels its sign-in and plan, guided as rule `guide-each-screen` requires, before its record is `retired`. The agent MUST NOT ask again for a detail the reply leaves out; `agent-gap-listing` names it."
+unit-000894,governed-by,unit-000001
+unit-000894,permission,unit-000049
+unit-000894,name-evidence,unit-000072: An imperative verb names the action.
+unit-000894,dependency,unit-000423
+unit-000894,dependency,unit-000460
+unit-000894,dependency,unit-000045
+unit-000894,dependency,unit-000893
+unit-000894,needs,unit-000891
+unit-000894,produces,unit-000420
+unit-000894,status,active
+unit-000894,performer,person
+unit-000894,manual-reason,Only the owner decides who acts for them and what it may reach. This safeguard stops an agent widening its own access.
