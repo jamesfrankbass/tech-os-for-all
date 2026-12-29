@@ -775,7 +775,7 @@ unit-000083,governed-by,unit-000001
 unit-000083,permission,unit-000049
 unit-000083,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000083,rationale,Reusing an ID for a different concept misleads every reference made under the old meaning.
-unit-000083,rule-execution,unit-000119
+unit-000083,rule-execution,unit-000792
 unit-000083,dependency,unit-000045
 unit-000083,dependency,unit-000031
 unit-000083,member-of,unit-000109
@@ -1157,8 +1157,9 @@ unit-000119,technical-statement,Placeholder. Applies rule `retire-on-meaning-cha
 unit-000119,governed-by,unit-000001
 unit-000119,permission,unit-000049
 unit-000119,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000119,replaced-by,unit-000792
 unit-000119,member-of,unit-000115
-unit-000119,status,placeholder
+unit-000119,status,retired
 unit-000120,unit-of-governance-type,governance-process
 unit-000120,value,Apply the assess dependants on edit rule within its scope.
 unit-000120,technical-statement,Placeholder. Applies rule `assess-dependants-on-edit` within its scope; its steps are added in a later payload.
