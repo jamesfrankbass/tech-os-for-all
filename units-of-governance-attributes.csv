@@ -18602,3 +18602,17 @@ unit-001137,dependency,unit-000047
 unit-001137,dependency,unit-000317
 unit-001137,value-type,text
 unit-001137,cardinality,exactly-one
+unit-001138,unit-of-governance-type,parameter
+unit-001138,value,"A text naming the owner's answer to each line of an estate choice list, set by the owner."
+unit-001138,technical-statement,"A yes to `estate-choice-list` accepts each recommended answer. A changed line takes the answer last shown. A line neither accepted nor answered stays open; what depends on it waits. Each answer counts as the person's reply in the step that asks its question. Before acting on it, the agent MUST record it, with each line as shown, on one closed `issue` titled estate-choice-reply in the `estate-register`'s repository, as `owner-answer-log` is; a later run MUST read there what its own `administering-account` gave, no other. Where `keep-register-private` forbids that, the agent MUST tell the `owner`. It MUST NOT hold a secret."
+unit-001138,governed-by,unit-000001
+unit-001138,permission,unit-000049
+unit-001138,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001138,dependency,unit-001137
+unit-001138,dependency,unit-000054
+unit-001138,dependency,unit-000359
+unit-001138,dependency,unit-000375
+unit-001138,dependency,unit-000047
+unit-001138,dependency,unit-000341
+unit-001138,value-type,text
+unit-001138,cardinality,exactly-one
