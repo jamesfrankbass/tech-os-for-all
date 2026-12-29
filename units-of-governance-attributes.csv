@@ -17908,3 +17908,27 @@ unit-001020,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001020,dependency,unit-000047
 unit-001020,value-type,text
 unit-001020,cardinality,exactly-one
+unit-001078,unit-of-governance-type,governance-process
+unit-001078,value,Confirm each estate asset has a backup that gives its data back.
+unit-001078,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `tech-estate`, its registers included. It has cause to run where no finished `estate-backup-report` is younger than `backup-interval` days, an asset or what it holds has changed, or the `owner` asks. Where and with what agent connection: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call`, `least-privilege-secret`, `declare-every-task` and `no-delete-by-task`. A run MUST hold at most one stop for the owner, beside the agent connection and what `seal-secret` asks, and none where nothing changed."
+unit-001078,governed-by,unit-000001
+unit-001078,permission,unit-000049
+unit-001078,name-evidence,unit-000070: Confirming that a requirement is met is the everyday sense of verification.
+unit-001078,output,unit-001077
+unit-001078,dependency,unit-000315
+unit-001078,dependency,unit-001020
+unit-001078,dependency,unit-000047
+unit-001078,dependency,unit-000369
+unit-001078,dependency,unit-000029
+unit-001078,dependency,unit-000423
+unit-001078,dependency,unit-000376
+unit-001078,dependency,unit-000460
+unit-001078,dependency,unit-000525
+unit-001078,dependency,unit-000549
+unit-001078,dependency,unit-000546
+unit-001078,dependency,unit-000539
+unit-001078,dependency,unit-000444
+unit-001078,dependency,unit-000548
+unit-001078,dependency,unit-000375
+unit-001078,member-of,unit-000115
+unit-001078,status,placeholder
