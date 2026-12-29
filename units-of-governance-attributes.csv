@@ -17491,3 +17491,12 @@ unit-001045,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001045,runs,unit-001037
 unit-001045,part-of,unit-001042
 unit-001045,predecessor,unit-001044
+unit-001046,unit-of-governance-type,call-activity
+unit-001046,value,Run `approve-asset-closure`.
+unit-001046,technical-statement,Call activity in `close-estate-asset`.
+unit-001046,governed-by,unit-000001
+unit-001046,permission,unit-000049
+unit-001046,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001046,runs,unit-001038
+unit-001046,part-of,unit-001042
+unit-001046,predecessor,unit-001045
