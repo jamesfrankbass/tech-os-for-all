@@ -12309,7 +12309,7 @@ unit-000693,produces,unit-000689
 unit-000693,status,active
 unit-000693,performer,agent
 unit-000694,unit-of-governance-type,process-step
-unit-000694,value,"Say what you want to see and who else may see it. Approve the rest, or name each value you want changed. Do each action the proposal lists, as your agent guides you."
+unit-000694,value,"Say what you want to see and who else may see it. Approve the rest, or name each change. Do each action listed."
 unit-000694,technical-statement,"The agent MUST show `dataset-view-proposal` whole, in one message, with a sample of the view, and say what the reply approves: writing each `register-entry`, as rule `register-checks` requires, and building each thing named. Where a reply changes a value, the agent MUST show, in that stop, each thing the change alters; another dataset MUST pass the checks of `propose-dataset-view`. The owner's last reply in that stop, given after seeing them, is the approval: it sets `dataset-view-approval` and each `register-entry`. The agent MUST guide each action the proposal lists for the `owner` within that stop, as rule `guide-each-screen` requires."
 unit-000694,governed-by,unit-000001
 unit-000694,permission,unit-000049
