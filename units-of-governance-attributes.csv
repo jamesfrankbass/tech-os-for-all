@@ -12942,3 +12942,15 @@ unit-000818,dependency,unit-000205
 unit-000818,dependency,unit-000388
 unit-000818,dependency,unit-000393
 unit-000818,dependency,unit-000376
+unit-000819,unit-of-governance-type,parameter
+unit-000819,value,"A text naming the session setup proposal as the person approved it, set by the person."
+unit-000819,technical-statement,"The `session-setup-proposal` as the person's last reply after seeing it whole left it, set only by a yes. The agent MUST keep it, with its date, in `session-state` and beside the settings it covers, where a later run MUST read the latest. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000819,governed-by,unit-000001
+unit-000819,permission,unit-000049
+unit-000819,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000819,value-type,text
+unit-000819,cardinality,exactly-one
+unit-000819,member-of,unit-000572
+unit-000819,dependency,unit-000818
+unit-000819,dependency,unit-000578
+unit-000819,dependency,unit-000376
