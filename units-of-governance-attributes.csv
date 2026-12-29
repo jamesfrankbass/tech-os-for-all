@@ -1876,7 +1876,7 @@ echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
 unit-000176,unit-of-governance-type,process-step
 unit-000176,value,Confirm the validation workflow is allowed to run on pull requests.
-unit-000176,technical-statement,"Reads the latest workflow run started by a pull request into the main branch; writes nothing. The result MUST be CONFIRMED when that run started running, ACTION when the repository host blocked it before it started or holds it for approval, and WAITING when there is no finished run to read."
+unit-000176,technical-statement,"Reads the latest run of `.github/workflows/validate.yml` started by a pull request; writes nothing. The result MUST be CONFIRMED when that run started running, ACTION when the repository host blocked or skipped it before it started or holds it for approval, and WAITING when none has started or the latest was cancelled."
 unit-000176,governed-by,unit-000001
 unit-000176,permission,unit-000049
 unit-000176,name-evidence,unit-000072: An imperative verb names the action.
@@ -1905,11 +1905,13 @@ ask() {
 }
 said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
 later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
-ask -X GET ""$repo/actions/runs"" -f event=pull_request_target -f per_page=1 --jq '.workflow_runs[0] | if . == null then ""none"" else (.conclusion // (if .status == ""in_progress"" then ""running"" else ""queued"" end)) end'; rc=$?
+ask -X GET ""$repo/actions/workflows/validate.yml/runs"" -f event=pull_request_target -f per_page=1 --jq '.workflow_runs[0] | if . == null then ""none"" else (.conclusion // (if .status == ""in_progress"" then ""running"" else ""queued"" end)) end'; rc=$?
 [ $rc -eq 5 ] && later
-[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository's workflow runs.""; exit 1; }
+[ $rc -eq 0 ] || { echo ""ACTION: allow your agent to read this repository's workflow runs. If it may already, the file .github/workflows/validate.yml is missing from the main branch: ask your agent to put it back.""; exit 1; }
 case ""$out"" in
   success|failure|running|neutral|timed_out) echo ""CONFIRMED: the check runs on pull requests."";;
+  cancelled) echo ""WAITING: the last pull request run was cancelled. The next pull request settles this; there is nothing for you to do.""; exit 3;;
+  skipped|stale) echo ""ACTION: the last pull request run of .github/workflows/validate.yml did not start (state: $out); ask your agent to find why.""; exit 1;;
   startup_failure) echo ""ACTION: open this repository's settings for workflows, then its policies; allow the event named pull_request_target for the validation workflow, and save. The repository host blocked the last pull request run before it started. If the event is already allowed, ask your agent to read the workflow file for an error.""; exit 1;;
   action_required) echo ""ACTION: in this repository's workflow runs, approve the pull request run that is waiting for approval.""; exit 1;;
   none) echo ""WAITING: no pull request has run the check yet. The first pull request settles this; there is nothing for you to do.""; exit 3;;
