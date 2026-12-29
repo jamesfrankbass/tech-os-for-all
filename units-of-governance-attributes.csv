@@ -17258,3 +17258,12 @@ unit-001027,permission,unit-000049
 unit-001027,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001027,runs,unit-000170
 unit-001027,part-of,unit-001025
+unit-001028,unit-of-governance-type,call-activity
+unit-001028,value,Run `tally-estate`.
+unit-001028,technical-statement,Call activity in `review-tech-estate`.
+unit-001028,governed-by,unit-000001
+unit-001028,permission,unit-000049
+unit-001028,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001028,runs,unit-001022
+unit-001028,part-of,unit-001025
+unit-001028,predecessor,unit-001027
