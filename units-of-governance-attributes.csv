@@ -17550,3 +17550,17 @@ unit-001051,dependency,unit-000317
 unit-001051,dependency,unit-000420
 unit-001051,value-type,text
 unit-001051,cardinality,exactly-one
+unit-001052,unit-of-governance-type,parameter
+unit-001052,value,"A text naming the asset recovery plan as it was approved, set by the owner or the successor."
+unit-001052,technical-statement,"The `asset-recovery-plan` as the last reply in `approve-asset-recovery` left it, set only by a yes. The agent MUST record it on an `issue` beside the `estate-register`, only where `keep-register-private` allows that, and not while someone who was not allowed in may read it there. Until then the agent MUST keep it in `session-state`; recording it MUST NOT delay the recovery. A no MUST be recorded there too, as a refusal, not an approval. A later run MUST read there the latest covering the incident. It MUST NOT hold a secret."
+unit-001052,governed-by,unit-000001
+unit-001052,permission,unit-000049
+unit-001052,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001052,dependency,unit-001051
+unit-001052,dependency,unit-000054
+unit-001052,dependency,unit-000359
+unit-001052,dependency,unit-000375
+unit-001052,dependency,unit-000578
+unit-001052,dependency,unit-000416
+unit-001052,value-type,text
+unit-001052,cardinality,exactly-one
