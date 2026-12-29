@@ -18450,6 +18450,7 @@ unit-001123,technical-statement,Call activity in `confirm-phone-copy`.
 unit-001123,governed-by,unit-000001
 unit-001123,permission,unit-000049
 unit-001123,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001123,wait-reason,"unit-001121: The page names each secret from the register. Asked first, the owner would paste a secret under a name no server accepts."
 unit-001123,runs,unit-000871
 unit-001123,part-of,unit-001117
 unit-001123,predecessor,unit-001122
