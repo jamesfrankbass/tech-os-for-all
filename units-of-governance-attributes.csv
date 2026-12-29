@@ -5892,12 +5892,20 @@ unit-000380,output,unit-000430
 unit-000380,status,placeholder
 unit-000381,unit-of-governance-type,governance-process
 unit-000381,value,Confirm each AI agent is declared with what it may reach.
-unit-000381,technical-statement,Placeholder. Its output and steps are added in a later review round.
+unit-000381,technical-statement,"Placeholder until it has run once in an adopting repository. Covers each `ai-agent` of one `tech-estate`, whichever `register` names it, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`. Removing an agent is a further run."
 unit-000381,governed-by,unit-000001
 unit-000381,permission,unit-000049
 unit-000381,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000381,output,unit-000900
 unit-000381,dependency,unit-000315
 unit-000381,dependency,unit-000050
+unit-000381,dependency,unit-000436
+unit-000381,dependency,unit-000411
+unit-000381,dependency,unit-000369
+unit-000381,dependency,unit-000423
+unit-000381,dependency,unit-000375
+unit-000381,dependency,unit-000376
+unit-000381,dependency,unit-000460
 unit-000381,status,placeholder
 unit-000382,unit-of-governance-type,governance-process
 unit-000382,value,Confirm each secret is held only in the declared secret store.
