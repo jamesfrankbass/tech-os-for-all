@@ -13588,3 +13588,22 @@ unit-000855,dependency,unit-000860
 unit-000855,dependency,unit-000861
 unit-000855,dependency,unit-000862
 unit-000855,dependency,unit-000357
+unit-000857,unit-of-governance-type,rule
+unit-000857,value,Each secret a tool or server uses must be declared once and kept only in the secret store of one server.
+unit-000857,technical-statement,"Each secret that a `service-call`, a `scheduled-task` or an `ai-agent` on a `server` uses MUST be declared by one `record` of the `secret-register` not `retired`, and kept only in the `secret-store` of the server its `secret-holder` names. Another copy MUST NOT remain in a repository or its history, a file, a message, a note or anywhere else, save a `server` agent's sign-in in its own account and a backup key a person holds as `keep-asset-restorable` requires. One found elsewhere MUST be cancelled where issued and replaced, not only removed. One no longer used MUST be cancelled, then its record retired."
+unit-000857,governed-by,unit-000001
+unit-000857,permission,unit-000049
+unit-000857,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000857,rationale,"A forgotten copy still opens the account after the owner thinks it is closed, and nobody can cancel a secret they cannot find (leak)."
+unit-000857,rule-execution,unit-000382
+unit-000857,dependency,unit-000493
+unit-000857,dependency,unit-000437
+unit-000857,dependency,unit-000050
+unit-000857,dependency,unit-000436
+unit-000857,dependency,unit-000002
+unit-000857,dependency,unit-000855
+unit-000857,dependency,unit-000045
+unit-000857,dependency,unit-000859
+unit-000857,dependency,unit-000861
+unit-000857,dependency,unit-000317
+unit-000857,scope,wherever-adopted
