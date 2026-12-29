@@ -18749,3 +18749,12 @@ unit-001149,technical-statement,Collection. Members are the records whose `membe
 unit-001149,governed-by,unit-000001
 unit-001149,permission,unit-000049
 unit-001149,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-001150,unit-of-governance-type,call-activity
+unit-001150,value,Run `confirm-organisation-register`.
+unit-001150,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001150,governed-by,unit-000001
+unit-001150,permission,unit-000049
+unit-001150,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001150,runs,unit-000831
+unit-001150,part-of,unit-000318
+unit-001150,predecessor,unit-000395
