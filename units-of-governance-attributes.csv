@@ -814,7 +814,7 @@ unit-000086,governed-by,unit-000001
 unit-000086,permission,unit-000049
 unit-000086,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000086,rationale,"An assessor that drafted a change, or read its drafting reasoning, tends to confirm it."
-unit-000086,rule-execution,unit-000122
+unit-000086,rule-execution,unit-000792
 unit-000086,dependency,unit-000057
 unit-000086,dependency,unit-000050
 unit-000086,dependency,unit-000059
@@ -1183,8 +1183,9 @@ unit-000122,technical-statement,Placeholder. Applies rule `independent-ai-agent-
 unit-000122,governed-by,unit-000001
 unit-000122,permission,unit-000049
 unit-000122,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000122,replaced-by,unit-000792
 unit-000122,member-of,unit-000115
-unit-000122,status,placeholder
+unit-000122,status,retired
 unit-000123,unit-of-governance-type,governance-process
 unit-000123,value,Apply the one issue per request rule within its scope.
 unit-000123,technical-statement,Placeholder. Applies rule `one-issue-per-request` within its scope; its steps are added in a later payload.
