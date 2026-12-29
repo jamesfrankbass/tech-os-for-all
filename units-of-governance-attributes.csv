@@ -17573,3 +17573,13 @@ unit-001053,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001053,dependency,unit-000190
 unit-001053,value-type,text
 unit-001053,cardinality,exactly-one
+unit-001054,unit-of-governance-type,parameter
+unit-001054,value,"A text naming what was, or may have been, reached during an asset incident, set by the step that lists it."
+unit-001054,technical-statement,"A `report-step-result` line, then one line for each asset, account, secret and kind of data that `asset-recovery-approval` names: read, changed, added, deleted, not reached or not known, and what shows it. Not reached MUST rest on a log covering the whole time from the earliest possible exposure until access ended; without one it is not known, and counts as reached. Data about other people MUST be marked. The result MUST be CONFIRMED only when each has its line, WAITING while a provider prepares a log, and otherwise ACTION. It MUST NOT hold a secret or the data."
+unit-001054,governed-by,unit-000001
+unit-001054,permission,unit-000049
+unit-001054,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001054,dependency,unit-000190
+unit-001054,dependency,unit-001052
+unit-001054,value-type,text
+unit-001054,cardinality,exactly-one
