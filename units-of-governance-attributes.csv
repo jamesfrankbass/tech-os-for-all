@@ -15849,3 +15849,18 @@ unit-000925,dependency,unit-000922
 unit-000925,dependency,unit-000047
 unit-000925,value-type,text
 unit-000925,cardinality,exactly-one
+unit-000926,unit-of-governance-type,parameter
+unit-000926,value,"A text naming whether a page host works, serves only what is approved and can restore a page, set by the step that proves it."
+unit-000926,technical-statement,"The `report-step-result` line, beside `page-host-approval`; a later run MUST read the latest. It is CONFIRMED or FIXED only when: the `page-host` is as approved, meets `control-every-asset` and has a complete `record` in the `estate-register`; each version of the test page was read by those allowed and refused to others, at preview and once published, the first again when put back from the `main-branch` alone; the test page no longer answers; and each `published-page` kept has its source as `keep-page-restorable` requires, and each other no longer answers. It is WAITING where only an event is awaited, otherwise ACTION, naming each fault."
+unit-000926,governed-by,unit-000001
+unit-000926,permission,unit-000049
+unit-000926,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000926,dependency,unit-000190
+unit-000926,dependency,unit-000922
+unit-000926,dependency,unit-000920
+unit-000926,dependency,unit-000002
+unit-000926,dependency,unit-000359
+unit-000926,dependency,unit-000148
+unit-000926,dependency,unit-000917
+unit-000926,value-type,text
+unit-000926,cardinality,exactly-one
