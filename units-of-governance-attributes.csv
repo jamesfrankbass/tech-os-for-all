@@ -14923,3 +14923,17 @@ unit-000910,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000910,runs,unit-000899
 unit-000910,part-of,unit-000381
 unit-000910,predecessor,unit-000909
+unit-000911,unit-of-governance-type,parameter
+unit-000911,value,"A text naming the AI agent that makes the service calls of a proof, set by the step that lists the calls."
+unit-000911,technical-statement,"The `variable` of the `record` of the `estate-register` whose `asset-kind` is ai-agent and that describes the agent running the step. The agent sets it. Where no such record exists, it is the word none, and the `call-checklist` MUST say so. Where the `estate-register` holds no `ai-agent` of that name, a call MUST NOT be made."
+unit-000911,governed-by,unit-000001
+unit-000911,permission,unit-000049
+unit-000911,name-evidence,unit-000069: Transparency: the agent that proves the calls.
+unit-000911,dependency,unit-000017
+unit-000911,dependency,unit-000002
+unit-000911,dependency,unit-000359
+unit-000911,dependency,unit-000349
+unit-000911,dependency,unit-000512
+unit-000911,dependency,unit-000050
+unit-000911,value-type,text
+unit-000911,cardinality,exactly-one
