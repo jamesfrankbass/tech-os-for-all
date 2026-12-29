@@ -16339,3 +16339,12 @@ unit-000959,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000959,runs,unit-000952
 unit-000959,part-of,unit-000393
 unit-000959,predecessor,unit-000958
+unit-000960,unit-of-governance-type,call-activity
+unit-000960,value,Run `approve-page`.
+unit-000960,technical-statement,Call activity in `publish-page`.
+unit-000960,governed-by,unit-000001
+unit-000960,permission,unit-000049
+unit-000960,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000960,runs,unit-000953
+unit-000960,part-of,unit-000393
+unit-000960,predecessor,unit-000959
