@@ -9219,7 +9219,7 @@ unit-000505,value-type,text
 unit-000505,cardinality,at-most-one
 unit-000512,unit-of-governance-type,parameter
 unit-000512,value,"A text naming each service call found, with the details known of it, set by the step that drafts it."
-unit-000512,technical-statement,"One numbered line for each `record` the `tool-register` holds that is not `retired`, and one for each other `service-call` found, marked new. A line holds the call's `variable` and each key the `tool-register` names, with the value held or suggested, and says which item it names is not declared and which process declares it. For a new delete call it MUST suggest an `ai-agent` alone as `permitted-caller`, and each-use as `use-approval`. The text MUST name each `scheduled-task` whose files make a call it may not make or do not log each use, and the change that corrects them."
+unit-000512,technical-statement,"One numbered line for each `tool-register` `record` not `retired`, and each new `service-call` found, so marked, its `variable` a suggestion with its source. It holds the `variable` and each key the `tool-register` names, held or suggested, each undeclared item with the process that declares it, why a tool of its own, and lines rule `declare-call-once` merges. For a new delete it MUST suggest an `ai-agent` alone as `permitted-caller` and each-use as `use-approval` or, if it needs a secret, that the `owner` deletes at the provider. It MUST name each `scheduled-task` making a call not allowed or unlogged, and the correction."
 unit-000512,governed-by,unit-000001
 unit-000512,permission,unit-000049
 unit-000512,name-evidence,unit-000069: Transparency: names the value by what it holds.
