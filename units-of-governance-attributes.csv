@@ -17023,3 +17023,12 @@ unit-001015,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001015,runs,unit-000422
 unit-001015,part-of,unit-001006
 unit-001015,predecessor,unit-001014
+unit-001016,unit-of-governance-type,call-activity
+unit-001016,value,Run `build-dataset-classifier`.
+unit-001016,technical-statement,Call activity in `confirm-dataset-classifier`.
+unit-001016,governed-by,unit-000001
+unit-001016,permission,unit-000049
+unit-001016,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001016,runs,unit-001011
+unit-001016,part-of,unit-001006
+unit-001016,predecessor,unit-001015
