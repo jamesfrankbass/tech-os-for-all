@@ -18408,3 +18408,12 @@ unit-001118,permission,unit-000049
 unit-001118,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001118,runs,unit-000170
 unit-001118,part-of,unit-001117
+unit-001119,unit-of-governance-type,call-activity
+unit-001119,value,Run `draft-phone-copy`.
+unit-001119,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001119,governed-by,unit-000001
+unit-001119,permission,unit-000049
+unit-001119,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001119,runs,unit-001113
+unit-001119,part-of,unit-001117
+unit-001119,predecessor,unit-001118
