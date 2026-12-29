@@ -17611,3 +17611,17 @@ unit-001056,produces,unit-000420
 unit-001056,status,active
 unit-001056,performer,person
 unit-001056,manual-reason,Cancelling a secret can stop a live service and cannot be undone. This safeguard stops an agent doing that on a false alarm.
+unit-001057,unit-of-governance-type,process-step
+unit-001057,value,"Cancel each exposed secret. Get each lost account back. Replace what was cancelled, and prove it."
+unit-001057,technical-statement,"The agent MUST change only what `asset-recovery-approval` names, in its order. Each secret MUST be cancelled where issued. Its replacement MUST allow no more, and go straight to where it is kept, never through a message. A lost account is regained by its `recovery-route`, else its provider's recovery, else its `successor`; then every other sign-in MUST be ended, each access the approval does not keep noted and removed, and a used or exposed second way renewed. What no declared `service-call` can do, whoever approved does, by ACTION, in one list, as `guide-each-screen` requires. Its result MUST be as `asset-recovery-state` states."
+unit-001057,governed-by,unit-000001
+unit-001057,permission,unit-000049
+unit-001057,name-evidence,unit-000072: An imperative verb names the action.
+unit-001057,dependency,unit-000378
+unit-001057,dependency,unit-000416
+unit-001057,dependency,unit-000493
+unit-001057,dependency,unit-000460
+unit-001057,needs,unit-001052
+unit-001057,produces,unit-001053
+unit-001057,status,active
+unit-001057,performer,agent
