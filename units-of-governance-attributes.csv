@@ -17370,12 +17370,13 @@ unit-001035,value-type,text
 unit-001035,cardinality,exactly-one
 unit-001036,unit-of-governance-type,parameter
 unit-001036,value,"A text naming whether an estate asset's secrets and plan are cancelled, set by the step that cancels them."
-unit-001036,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only when each secret to cancel is refused, or its issuer lists it no longer, and is gone from where it was kept; the asset had no agreement of its own with a provider, or that provider shows it ended, with nothing more to charge; and everything to stop or delete is stopped or deleted, with each day. An end still to come is WAITING, naming that day, as is a provider's awaited answer. Otherwise it MUST be ACTION, naming each fault and `owner` act. It MUST NOT hold a secret."
+unit-001036,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only when each secret to cancel is refused, or its issuer lists it no longer, and gone from where kept; each secret to keep is shown by name in its approved place; its provider shows any agreement ended, nothing more charged, unless kept; each thing to stop or delete is so, with its day; and one to archive is an `archived-asset`. It MUST be WAITING for a coming end, naming its day, or a provider's answer, otherwise ACTION, naming each fault and `owner` act. It MUST NOT hold a secret."
 unit-001036,governed-by,unit-000001
 unit-001036,permission,unit-000049
 unit-001036,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001036,dependency,unit-000190
 unit-001036,dependency,unit-000047
+unit-001036,dependency,unit-001091
 unit-001036,value-type,text
 unit-001036,cardinality,exactly-one
 unit-001037,unit-of-governance-type,process-step
