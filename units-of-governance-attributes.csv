@@ -17709,7 +17709,7 @@ unit-001060,output,unit-001059
 unit-001060,member-of,unit-000115
 unit-001060,status,placeholder
 unit-001061,unit-of-governance-type,rule
-unit-001061,value,Each lost account and each leaked secret must be reported and recovered by a declared step.
+unit-001061,value,"Each lost account, leaked secret and loss of data must be reported and recovered by a declared step."
 unit-001061,technical-statement,"Whoever learns of an `asset-incident` or suspects one, a person or an `ai-agent`, MUST report it to the `owner` at once, or to the `successor` where the owner cannot act, saying what and where, and never showing the secret. It MUST then be recovered by the steps of `recover-estate-asset`, and stays open until `asset-recovery-report` says that the asset is recovered or the owner says that it was a false alarm. A leaked secret MUST be cancelled, even where the text that showed it was deleted or no use of it was seen."
 unit-001061,governed-by,unit-000001
 unit-001061,permission,unit-000049
