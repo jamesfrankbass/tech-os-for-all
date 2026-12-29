@@ -12887,3 +12887,16 @@ unit-000813,scope,wherever-adopted
 unit-000813,dependency,unit-000002
 unit-000813,dependency,unit-000302
 unit-000813,dependency,unit-000806
+unit-000814,unit-of-governance-type,rule
+unit-000814,value,"Each command that work needs must be run by the agent, never given to a person to run."
+unit-000814,technical-statement,"The `ai-agent` MUST run each command the work needs itself and MUST NOT give one to a person to run. A command is a line typed where a machine carries it out. Where it cannot run one, it MUST ask for the access it lacks, by the process that gives it, and MUST say what stays undone until then. What a `process-step` has a person enter on a provider's screen, a text pasted whole included, is not a command here."
+unit-000814,governed-by,unit-000001
+unit-000814,permission,unit-000049
+unit-000814,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000814,rationale,A person who runs a command they cannot read can break something and cannot tell (loss).
+unit-000814,rule-execution,unit-000313
+unit-000814,session-hook,pre-response
+unit-000814,member-of,unit-000295
+unit-000814,scope,wherever-adopted
+unit-000814,dependency,unit-000050
+unit-000814,dependency,unit-000011
