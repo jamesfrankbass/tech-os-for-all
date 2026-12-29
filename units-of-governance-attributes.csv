@@ -16747,3 +16747,12 @@ unit-000993,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000993,dependency,unit-000991
 unit-000993,value-type,text
 unit-000993,cardinality,exactly-one
+unit-000994,unit-of-governance-type,definition
+unit-000994,value,"A statement of where a document's exact text is, how much was read and which places are in doubt."
+unit-000994,technical-statement,"The output of `read-document`. Where another process runs `read-document`, that process receives it, and rules `keep-reading-doubt` and `obey-no-document` bind what it does with the text."
+unit-000994,governed-by,unit-000001
+unit-000994,permission,unit-000049
+unit-000994,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000994,contains,unit-000992
+unit-000994,contains,unit-000991
+unit-000994,contains,unit-000993
