@@ -16304,3 +16304,11 @@ unit-000955,dependency,unit-000047
 unit-000955,dependency,unit-000946
 unit-000955,dependency,unit-000045
 unit-000955,dependency,unit-000420
+unit-000956,unit-of-governance-type,call-activity
+unit-000956,value,Run `connect-agent-account`.
+unit-000956,technical-statement,Call activity in `publish-page`.
+unit-000956,governed-by,unit-000001
+unit-000956,permission,unit-000049
+unit-000956,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000956,runs,unit-000170
+unit-000956,part-of,unit-000393
