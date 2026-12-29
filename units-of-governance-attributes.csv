@@ -12157,3 +12157,16 @@ unit-000765,member-of,unit-000572
 unit-000765,scope,wherever-adopted
 unit-000765,session-hook,pre-action
 unit-000765,session-hook,pre-response
+unit-000766,unit-of-governance-type,process-step
+unit-000766,value,"Find the process that governs the work asked for. Name it, or say that there is none."
+unit-000766,technical-statement,"The agent MUST search the governance dataset of the repository it works in, the adopted `catalogue` included, for each action the work needs before it drafts, proposes or changes anything. It MUST give `applicable-process` in its first `response` of the run, in one plain sentence, and MUST NOT wait for a reply to it. It changes nothing."
+unit-000766,governed-by,unit-000001
+unit-000766,permission,unit-000049
+unit-000766,name-evidence,unit-000072: An imperative verb names the action.
+unit-000766,dependency,unit-000205
+unit-000766,dependency,unit-000303
+unit-000766,member-of,unit-000572
+unit-000766,needs,unit-000575
+unit-000766,produces,unit-000764
+unit-000766,status,active
+unit-000766,performer,agent
