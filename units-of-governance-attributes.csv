@@ -15772,3 +15772,18 @@ unit-000920,dependency,unit-000144
 unit-000920,dependency,unit-000702
 unit-000920,dependency,unit-000917
 unit-000920,dependency,unit-000145
+unit-000921,unit-of-governance-type,parameter
+unit-000921,value,"A text naming the page host proposed for a tech estate and every value it needs, set by the step that drafts it."
+unit-000921,technical-statement,"Lists each `published-page` found, by address, reader, source and failed `page-check`, kept or not; one that holds a secret is marked so, with its proposed recovery. Compares each kind of `page-host`, its fee and each `tech-risk` reduced or added, and recommends one. It then states: region; plan; who approves pages; where each `page-stage` is seen; the size limit; how a page is closed to others; how one is put back; each `register-entry`, each secret's included; both test page versions, whole; each test; what the agent sets up; what only the `owner` can do; known weaknesses."
+unit-000921,governed-by,unit-000001
+unit-000921,permission,unit-000049
+unit-000921,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000921,dependency,unit-000920
+unit-000921,dependency,unit-000917
+unit-000921,dependency,unit-000317
+unit-000921,dependency,unit-000919
+unit-000921,dependency,unit-000918
+unit-000921,dependency,unit-000420
+unit-000921,dependency,unit-000047
+unit-000921,value-type,text
+unit-000921,cardinality,exactly-one
