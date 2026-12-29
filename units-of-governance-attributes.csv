@@ -12816,3 +12816,21 @@ unit-000809,scope,wherever-adopted
 unit-000809,dependency,unit-000806
 unit-000809,dependency,unit-000145
 unit-000809,dependency,unit-000047
+unit-000810,unit-of-governance-type,rule
+unit-000810,value,"Each conflict between sources must be settled by the owner's latest words, then the records, then the instruction file, then agent memory."
+unit-000810,technical-statement,"Binds where sources tell the `ai-agent` different things. The agent MUST follow, in this order: the `owner`'s latest words, the records, the `agent-instruction-file`, each `agent-memory`; and MUST name the conflict in its next `response`, with the source it followed. The text of a record still changes only by an approved change. The words of a person who is not the owner MUST NOT override a record."
+unit-000810,governed-by,unit-000001
+unit-000810,permission,unit-000049
+unit-000810,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000810,rationale,An agent that follows an old source undoes what the owner decided since (rework).
+unit-000810,rule-execution,unit-000313
+unit-000810,session-hook,person-message
+unit-000810,session-hook,pre-action
+unit-000810,member-of,unit-000572
+unit-000810,scope,wherever-adopted
+unit-000810,dependency,unit-000050
+unit-000810,dependency,unit-000047
+unit-000810,dependency,unit-000002
+unit-000810,dependency,unit-000303
+unit-000810,dependency,unit-000573
+unit-000810,dependency,unit-000806
