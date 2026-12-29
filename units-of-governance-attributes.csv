@@ -12259,13 +12259,12 @@ unit-000690,value-type,text
 unit-000690,cardinality,exactly-one
 unit-000691,unit-of-governance-type,parameter
 unit-000691,value,"A text naming whether a dataset view is as approved, matches its dataset and holds no data, set by the step that builds it."
-unit-000691,technical-statement,"The result line rule `report-step-result` gives, recorded beside `dataset-view-approval`. It MUST be CONFIRMED or FIXED only when: the `dataset-view` is as approved, names its dataset and has a `view-address`; each replaced address no other view uses is closed; it opens on, or draws figures from, each `record` the approval and `active-test` select and no other; it meets rules `view-holds-no-data` and, for a page, `build-page-from-system`; any copy was remade once; it answers exactly the approved readers; each other view noted before still answers. It MUST be WAITING where only remaking is awaited, otherwise ACTION, naming each fault and `register-entry` to restore."
+unit-000691,technical-statement,"The `report-step-result` line, recorded beside `dataset-view-approval`. CONFIRMED or FIXED only when: the view is as approved, names each of its datasets and has a `view-address` in each one's `record`, or, closed, answers nobody at any address no other view uses, as does each address it replaced; it opens on, or draws figures from, each `record` the approval and `active-test` select only; it meets `view-holds-no-data` and, for a page, `build-page-from-system`; any copy was remade once; it admits exactly the approved readers; other views still answer. WAITING where only remaking is awaited, otherwise ACTION, naming each fault and `register-entry` to restore."
 unit-000691,governed-by,unit-000001
 unit-000691,permission,unit-000049
 unit-000691,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000691,dependency,unit-000190
 unit-000691,dependency,unit-000690
-unit-000691,dependency,unit-000688
 unit-000691,dependency,unit-000562
 unit-000691,dependency,unit-000561
 unit-000691,dependency,unit-000002
