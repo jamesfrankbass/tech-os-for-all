@@ -5945,6 +5945,7 @@ unit-000382,technical-statement,"Placeholder until it has run once in an adoptin
 unit-000382,governed-by,unit-000001
 unit-000382,permission,unit-000049
 unit-000382,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-000382,member-of,unit-001149
 unit-000382,output,unit-000873
 unit-000382,dependency,unit-000315
 unit-000382,dependency,unit-000376
