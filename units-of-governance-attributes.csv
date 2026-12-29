@@ -9042,10 +9042,13 @@ unit-000497,value-type,text
 unit-000497,cardinality,at-most-one
 unit-000498,unit-of-governance-type,definition
 unit-000498,value,The attribute on a service call's record naming one value the call needs before it can be made.
-unit-000498,technical-statement,"Key `call-input`. Value: a name, a colon, a space and what the value holds, such as limit: the most items in one reply. One row for each value."
+unit-000498,technical-statement,"Key `call-input`. Value: a name, a colon, a space and what the value holds, such as limit: the most items in one reply. One row for each value. Two parts MAY follow, in this order: ""; sent in the"" and path, query, header or body, where a reader could not tell; and ""; tried with"" and what the proof sends: the value itself, the words the secret, or from, the `variable` of another `service-call` and the `field-path` in its reply, such as id: the item to remove; tried with from add-item id."
 unit-000498,governed-by,unit-000001
 unit-000498,permission,unit-000049
 unit-000498,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-000498,dependency,unit-000493
+unit-000498,dependency,unit-000017
+unit-000498,dependency,unit-000506
 unit-000498,member-of,unit-000108
 unit-000498,value-type,text
 unit-000498,cardinality,any
