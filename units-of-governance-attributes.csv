@@ -2801,13 +2801,13 @@ unit-000218,technical-statement,"When a review round's first commit is made, its
 unit-000218,governed-by,unit-000001
 unit-000218,permission,unit-000049
 unit-000218,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000218,scope,wherever-adopted
 unit-000218,rationale,"Without a stated order, the newest request displaces older ones the owner ranked higher."
 unit-000218,rule-execution,unit-000215
 unit-000218,dependency,unit-000214
 unit-000218,dependency,unit-000057
 unit-000218,dependency,unit-000051
 unit-000218,member-of,unit-000209
-unit-000218,scope,catalogue
 unit-000219,unit-of-governance-type,rule
 unit-000219,value,"Each repository must have at most one review round open at a time, unless the owner names a request to start now."
 unit-000219,technical-statement,"A review round MUST NOT start while another is open, unless the owner has named its request to start now. A review round is open from its first commit until its pull request is merged or closed. When the owner names a request to start while a round is open, the agent MUST say which open round will then need rebuilding on the latest main branch. When the open round waits on the owner, the agent MUST say so and offer the next request in the same message."
