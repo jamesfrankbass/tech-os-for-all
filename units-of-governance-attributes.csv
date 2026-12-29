@@ -10632,7 +10632,7 @@ unit-000561,value-type,text
 unit-000561,cardinality,at-most-one
 unit-000562,unit-of-governance-type,definition
 unit-000562,value,The attribute on a dataset's register record stating where one kind of reader reads a dataset view of it.
-unit-000562,technical-statement,"Key `view-address`. Value: the reader, person or ai-agent, then a colon, a space and the address, holding no space, at which that reader reads a `dataset-view` of the `read-dataset`. A person here is any human reader; ai-agent is any `ai-agent`. One row for each reader and address, which MAY serve more than one dataset view; none where the dataset has no view."
+unit-000562,technical-statement,"Key `view-address`. Value: the reader, person or ai-agent, then a colon, a space and the address, holding no space, at which that reader reads a `dataset-view` of the `read-dataset`, or a `combined-view` that draws on it. A person here is any human reader; ai-agent is any `ai-agent`. One row for each reader and address, which MAY serve more than one view; none where the dataset has no view."
 unit-000562,governed-by,unit-000001
 unit-000562,permission,unit-000049
 unit-000562,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the address of a dataset view."
@@ -10640,6 +10640,7 @@ unit-000562,dependency,unit-000004
 unit-000562,dependency,unit-000006
 unit-000562,dependency,unit-000050
 unit-000562,dependency,unit-000688
+unit-000562,dependency,unit-000965
 unit-000562,member-of,unit-000108
 unit-000562,value-type,text
 unit-000562,cardinality,any
