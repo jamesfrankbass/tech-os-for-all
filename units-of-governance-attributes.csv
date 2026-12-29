@@ -13053,3 +13053,12 @@ unit-000827,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000827,runs,unit-000822
 unit-000827,part-of,unit-000825
 unit-000827,predecessor,unit-000826
+unit-000828,unit-of-governance-type,call-activity
+unit-000828,value,Run `set-up-session`.
+unit-000828,technical-statement,Call activity in `confirm-session-setup`.
+unit-000828,governed-by,unit-000001
+unit-000828,permission,unit-000049
+unit-000828,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000828,runs,unit-000823
+unit-000828,part-of,unit-000825
+unit-000828,predecessor,unit-000827
