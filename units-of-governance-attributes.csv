@@ -17482,3 +17482,12 @@ unit-001044,permission,unit-000049
 unit-001044,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001044,runs,unit-000170
 unit-001044,part-of,unit-001042
+unit-001045,unit-of-governance-type,call-activity
+unit-001045,value,Run `propose-asset-closure`.
+unit-001045,technical-statement,Call activity in `close-estate-asset`.
+unit-001045,governed-by,unit-000001
+unit-001045,permission,unit-000049
+unit-001045,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001045,runs,unit-001037
+unit-001045,part-of,unit-001042
+unit-001045,predecessor,unit-001044
