@@ -15965,3 +15965,11 @@ unit-000931,dependency,unit-000422
 unit-000931,dependency,unit-000917
 unit-000931,dependency,unit-000702
 unit-000931,dependency,unit-000391
+unit-000932,unit-of-governance-type,call-activity
+unit-000932,value,Run `connect-agent-account`.
+unit-000932,technical-statement,Call activity in `confirm-page-host`.
+unit-000932,governed-by,unit-000001
+unit-000932,permission,unit-000049
+unit-000932,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000932,runs,unit-000170
+unit-000932,part-of,unit-000392
