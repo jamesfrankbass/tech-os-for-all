@@ -14872,3 +14872,13 @@ unit-000905,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000905,runs,unit-000868
 unit-000905,part-of,unit-000381
 unit-000905,predecessor,unit-000904
+unit-000906,unit-of-governance-type,call-activity
+unit-000906,value,Run `seal-secret`.
+unit-000906,technical-statement,Call activity in `confirm-ai-agent`.
+unit-000906,governed-by,unit-000001
+unit-000906,permission,unit-000049
+unit-000906,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000906,runs,unit-000871
+unit-000906,part-of,unit-000381
+unit-000906,predecessor,unit-000905
+unit-000906,wait-reason,"unit-000904: The page names each sign-in from the register. Asked first, the owner would paste a sign-in under a name no server accepts."
