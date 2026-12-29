@@ -954,7 +954,7 @@ unit-000096,governed-by,unit-000001
 unit-000096,permission,unit-000049
 unit-000096,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000096,rationale,"Bundled decisions must change together, which multiplies rework."
-unit-000096,rule-execution,unit-000132
+unit-000096,rule-execution,unit-000792
 unit-000096,dependency,unit-000002
 unit-000096,member-of,unit-000112
 unit-000096,preferred-term,easy to change
@@ -1269,8 +1269,9 @@ unit-000132,technical-statement,Placeholder. Applies rule `isolate-independent-d
 unit-000132,governed-by,unit-000001
 unit-000132,permission,unit-000049
 unit-000132,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000132,replaced-by,unit-000792
 unit-000132,member-of,unit-000115
-unit-000132,status,placeholder
+unit-000132,status,retired
 unit-000133,unit-of-governance-type,governance-process
 unit-000133,value,Apply the declare once rule within its scope.
 unit-000133,technical-statement,Placeholder. Applies rule `declare-once` within its scope; its steps are added in a later payload.
