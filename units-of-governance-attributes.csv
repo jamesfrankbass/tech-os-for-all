@@ -18622,7 +18622,7 @@ unit-001136,part-of,unit-001133
 unit-001136,predecessor,unit-001135
 unit-001137,unit-of-governance-type,parameter
 unit-001137,value,"A text naming every choice still open in setting up a tech estate, each with a recommended answer, set by the step that drafts it."
-unit-001137,technical-statement,"One numbered line for each question a person's step asks in a process `confirm-tech-estate` runs, unless an earlier answer stands. Each process is one group, opening with what it settles for good and what the `owner` needs at hand. A line holds the question, the recommended answer, why, each `tech-risk` reduced and added, and any price. What the step must show stands below, whole. A question that must wait is named as such. The last line invites the owner's own words. It MUST NOT hold a secret."
+unit-001137,technical-statement,"One numbered line for each question a person's step asks in a process `confirm-tech-estate` runs, unless an earlier reply settles it. Each process is one group, opening with what cannot be changed later, what the `owner` needs at hand and, where the estate can do without it, whether to have it. A line holds the question, the recommended answer, why, each `tech-risk` reduced and added, and any price. What the step must show stands below, whole. A question that must wait is named as such. The last invites the owner's own words. It MUST NOT hold a secret."
 unit-001137,governed-by,unit-000001
 unit-001137,permission,unit-000049
 unit-001137,name-evidence,unit-000069: Transparency: names the value by what it holds.
