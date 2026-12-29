@@ -18018,3 +18018,12 @@ unit-001087,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001087,runs,unit-001075
 unit-001087,part-of,unit-001078
 unit-001087,predecessor,unit-001086
+unit-001088,unit-of-governance-type,call-activity
+unit-001088,value,Run `restore-asset-backup`.
+unit-001088,technical-statement,Call activity in `confirm-estate-backup`.
+unit-001088,governed-by,unit-000001
+unit-001088,permission,unit-000049
+unit-001088,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001088,runs,unit-001076
+unit-001088,part-of,unit-001078
+unit-001088,predecessor,unit-001087
