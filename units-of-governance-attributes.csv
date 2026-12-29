@@ -6925,7 +6925,7 @@ unit-000427,status,active
 unit-000427,performer,agent
 unit-000428,unit-of-governance-type,process-step
 unit-000428,value,"Confirm the checklist with one word, or answer in your own words in one reply. Add anyone it misses. Name who takes over each asset."
-unit-000428,technical-statement,"The agent MUST show `person-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires. One answer MAY cover many assets. From the reply it MUST write one `register-entry` for each `record` of the `person-register` or the `estate-register` that the owner confirms, corrects, adds or retires, none for any other, changing only what the form of `register-entry` forbids. It MUST enter each `owner-action` reported done that it cannot check in the `owner-answer-log`. It MUST NOT ask again for a detail left out."
+unit-000428,technical-statement,"The agent MUST show `person-checklist` and say that the reply is the approval rule `register-checks` requires, and approves each access change listed, an invitation or removal only where the reply names it. One answer MAY cover many assets. From the reply it MUST write one `register-entry` for each `record` of the `person-register` or the `estate-register` that the owner confirms, corrects, adds or retires, none for any other, changing only what the form of `register-entry` forbids. It MUST enter each `owner-action` reported done that it cannot check in the `owner-answer-log`. It MUST NOT ask again for a detail left out."
 unit-000428,governed-by,unit-000001
 unit-000428,permission,unit-000049
 unit-000428,name-evidence,unit-000072: An imperative verb names the action.
