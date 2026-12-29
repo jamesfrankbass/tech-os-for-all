@@ -9368,18 +9368,380 @@ unit-000513,value-type,text
 unit-000513,cardinality,exactly-one
 unit-000518,unit-of-governance-type,process-step
 unit-000518,value,"Confirm each declared service call works. Make once each call your agent may make, and read the call log for the rest."
-unit-000518,technical-statement,"Reads the `tool-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the main branch. The step MUST make, with the secret `call-secret` names, each `service-call` that names in `permitted-caller` the agent running it and has no current passed use, and MUST write that use to the `call-log`. A call whose `call-kind` is write or delete MUST change only what its `proof-item` states. It MUST make no other call but one declared for that agent that makes or removes what a `proof-item` names. Its result MUST be as `call-proof-state` states."
+unit-000518,technical-statement,"Reads each `register` on the `main-branch`, the `task-log` and `call-log`; writes only the `call-log`. As `proving-agent`, it MUST make and log each `service-call` that names it in `permitted-caller`, needs no secret but its own sign-in, has no current passed use and an allowing `use-approval`. It MUST make no other but one declared for it that gives a `call-input` value, or makes or removes a `proof-item`. A write or delete call (`call-kind`) MUST change only its `proof-item` and take no value from a read call. It MUST print and log no secret or reply value, and keys as `field-path` states."
 unit-000518,governed-by,unit-000001
 unit-000518,permission,unit-000049
 unit-000518,name-evidence,unit-000072: An imperative verb names the action.
+unit-000518,script,"set -uf
+command -v python3 >/dev/null 2>&1 || { echo ""ACTION: install Python 3 on the machine your agent runs on; this step needs it.""; exit 1; }
+program='import base64, csv, datetime, io, json, os, re, subprocess, sys, time
+REPO = ""repos/{owner}/{repo}""
+def end(word, text):
+    text = re.sub(""[^ -~]+"", "" "", text)
+    for secret in SECRETS: text = text.replace(secret, ""(secret)"")
+    print(""%s: %s"" % (word, text)); sys.exit({""CONFIRMED"": 0, ""FIXED"": 0, ""ACTION"": 1, ""INVALID"": 2, ""WAITING"": 3}[word])
+SECRETS = []
+def broken(kind, *rest): print(""ACTION: ask your agent to look at this step; it stopped on a fault of the kind %s."" % kind.__name__)
+sys.excepthook = broken
+def host(path, body=None, method=None, may=()):
+    """"""One request to the repository host. Gives None where it answers with a code named in may.""""""
+    command = [""gh"", ""api"", path] + ([""-X"", method or ""POST"", ""--input"", ""-""] if body is not None else [])
+    try: done = subprocess.run(command, input=json.dumps(body) if body is not None else """", capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired: end(""WAITING"", ""the repository host did not answer in two minutes. Your agent runs this step again later."")
+    except OSError: end(""ACTION"", ""ask your agent to install the program that reaches the repository host, named gh; it is missing."")
+    if done.returncode == 0:
+        try: return json.loads(done.stdout)
+        except ValueError: end(""WAITING"", ""the repository host gave an answer that cannot be read. Your agent runs this step again later."")
+    code = re.search(""HTTP ([0-9]{3})"", done.stderr + done.stdout)
+    code = code.group(1) if code else """"
+    limited = ""rate limit"" in (done.stderr + done.stdout).lower()
+    if code in may and not limited: return None
+    if code in (""401"", ""403"", ""404"", ""410"") and not limited: end(""ACTION"", ""allow your agent to reach %s of the repository it is working in; the repository host answered %s."" % (""the branch call-log"" if ""call-log"" in path or body is not None else ""the files"", code))
+    if code in (""400"", ""409"", ""422""): end(""ACTION"", ""ask your agent to look at the request %s; the repository host refused it with %s."" % (path.replace(REPO, """").split(""?"")[0], code))
+    end(""WAITING"", ""the repository host did not answer. Your agent runs this step again later."")
+BLOBS, TREES = {}, {}
+def files(commit):
+    if commit not in TREES:
+        tree = host(""%s/git/trees/%s?recursive=1"" % (REPO, commit))
+        if tree.get(""truncated""): end(""ACTION"", ""ask your agent how to list the files of the repository; it holds more than the repository host lists at once."")
+        TREES[commit] = {item[""path""]: item[""sha""] for item in tree[""tree""] if item[""type""] == ""blob""}
+    return TREES[commit]
+def rows(sha, path):
+    if sha not in BLOBS:
+        try: BLOBS[sha] = list(csv.reader(io.StringIO(base64.b64decode(host(""%s/git/blobs/%s"" % (REPO, sha))[""content""]).decode(""utf-8""), newline=""""), strict=True))[1:]
+        except (ValueError, csv.Error): BLOBS[sha] = [None]
+        if [1 for row in BLOBS[sha] if not row or len(row) != (3 if path.endswith(""-attributes.csv"") else 2)]: end(""ACTION"", ""ask your agent to correct the file %s; it cannot be read as a table."" % path)
+    return BLOBS[sha]
+def table(commit, name):
+    """"""The records of one dataset at one commit: name of the record -> its number and its rows. None where it is not there.""""""
+    paths = [name + "".csv"", name + ""-attributes.csv""]
+    held = [files(commit).get(path) for path in paths]
+    if held == [None, None]: return None
+    if None in held: end(""ACTION"", ""ask your agent to restore the missing table of %s; only one of its two tables is there."" % name)
+    named, found = {}, {}
+    for number, item in rows(held[0], paths[0]): named[number] = item; found[item] = {""id"": number, ""rows"": []}
+    for number, key, text in rows(held[1], paths[1]):
+        if number not in named: end(""ACTION"", ""ask your agent to correct the file %s; it names a record that the other table lacks."" % paths[1])
+        found[named[number]][""rows""].append((key, text))
+    return found
+def live(records): return {name: item for name, item in (records or {}).items() if (""status"", ""retired"") not in item[""rows""]}
+def every(item, key): return [text for held, text in item[""rows""] if held == key]
+def one(item, key): return (every(item, key) or [""""])[0]
+def moment(text):
+    try: return datetime.datetime.strptime(text, ""%Y-%m-%dT%H:%M:%SZ"")
+    except ValueError: return None
+def start(register):
+    """"""Reads the main branch and the logs. Ends the step where the register is not there or not private.""""""
+    global HEAD, CALLS, FIELDS, TASKS, AGENTS, LOG, TASKLOG, LOGHEAD
+    about = host(REPO)
+    if about.get(""private"") is not True: end(""ACTION"", ""make the repository private, or move its registers to a private one; rule keep-register-private allows no other place."")
+    HEAD = host(REPO + ""/git/ref/heads/main"")[""object""][""sha""]
+    CALLS = live(table(HEAD, ""tool-register"")); FIELDS = live(table(HEAD, ""field-register"")); TASKS = live(table(HEAD, ""task-register""))
+    AGENTS = [name for name, item in live(table(HEAD, ""estate-register"")).items() if one(item, ""asset-kind"") == ""ai-agent""]
+    if not CALLS and not (register == ""field-register"" and FIELDS): end(""CONFIRMED"", ""the main branch declares no service call, so there is nothing to %s."" % (""prove"" if register == ""tool-register"" else ""compare""))
+    read_log()
+    ref = host(REPO + ""/git/ref/heads/task-log"", may=(""404"",))
+    TASKLOG = (table(ref[""object""][""sha""], ""task-log"") if ref else None) or {}
+def read_log():
+    global LOG, LOGHEAD
+    ref = host(REPO + ""/git/ref/heads/call-log"", may=(""404"", ""409""))
+    LOGHEAD = ref[""object""][""sha""] if ref else None
+    LOG = (table(LOGHEAD, ""call-log"") if ref else None) or {}
+def history():
+    """"""Which commit the main branch stood at, for each moment the logs name.""""""
+    global LINE
+    if ""LINE"" in globals(): return LINE
+    times = [moment(one(item, key)) for held, key in ((LOG, ""use-time""), (TASKLOG, ""end-time"")) for item in held.values()]
+    times = sorted(when for when in times if when)
+    LINE, page = {}, 1
+    while times:
+        got = host(""%s/commits?sha=%s&since=%s&per_page=100&page=%d"" % (REPO, HEAD, times[0].strftime(""%Y-%m-%dT%H:%M:%SZ""), page))
+        for item in got: LINE[item[""sha""]] = (moment(item[""commit""][""committer""][""date""]), item[""parents""][0][""sha""] if item[""parents""] else None)
+        if len(got) < 100: break
+        page += 1
+    return LINE
+def main_at(when):
+    commit, line = HEAD, history()
+    while commit in line and not (line[commit][0] and line[commit][0] <= when): commit = line[commit][1]
+    return commit
+def same_record(call, when):
+    """"""Whether the call was declared at that moment as it is declared now.""""""
+    commit = main_at(when)
+    before = live(table(commit, ""tool-register"")).get(call) if commit else None
+    return bool(before) and sorted(before[""rows""]) == sorted(CALLS[call][""rows""])
+def current_use(call):
+    """"""The use of the call in the log where it counts: passed, by a caller the call allows, since its record last changed.""""""
+    use = LOG.get(call)
+    when = moment(one(use, ""use-time"")) if use else None
+    if not when or one(use, ""use-result"") != ""passed"" or one(use, ""use-caller"") not in every(CALLS[call], ""permitted-caller""): return None
+    return use if same_record(call, when) else None
+def callers(call):
+    names = every(CALLS[call], ""permitted-caller"")
+    return [name for name in names if name not in TASKS and name in AGENTS], [name for name in names if name in TASKS]
+def task_point(call, tasks):
+    """"""What stands where only scheduled tasks may make a call that has no current passed use: (settled later, text).""""""
+    ran = []
+    for task in tasks:
+        when = moment(one(TASKLOG.get(task, {""rows"": []}), ""end-time""))
+        if not when or not same_record(call, when): continue
+        then = main_at(when)
+        old = live(table(then, ""task-register"")).get(task)
+        if not old or sorted(old[""rows""]) != sorted(TASKS[task][""rows""]): continue
+        words = set(re.findall(""[A-Za-z0-9_./-]+"", one(TASKS[task], ""task-command"")))
+        words = {word[2:] if word.startswith(""./"") else word for word in words}
+        if [1 for path in words if files(then).get(path) != files(HEAD).get(path)]: continue
+        ran.append(task)
+    if not ran: return True, ""%s waits for the next run of %s"" % (call, "" or "".join(tasks))
+    use = LOG.get(call)
+    failed = use and one(use, ""use-result"") == ""failed""
+    return False, ""ask your agent to look at the task %s: it ran, but %s %s"" % ("" and "".join(ran), ""its latest use of"" if failed else ""the call log holds no use of"", call + ("" failed"" if failed else """"))
+def lacks(item, keys): return [key for key in keys.split() if not every(item, key)]
+CALL_KEYS = ""call-asset call-kind call-address call-purpose call-limit call-secret permitted-caller use-approval proof-item""
+FIELD_KEYS = ""field-call field-path field-type personal-data documented mirrored""
+import http.client, urllib.error, urllib.parse, urllib.request
+ME = os.environ.get(""INPUT_PROVING_AGENT"", """").strip()
+if not re.fullmatch(""[a-z0-9]+(-[a-z0-9]+)*"", ME): end(""INVALID"", ""PROVING_AGENT must hold the name the estate register gives the agent that runs this step, in lower-case letters, digits and hyphens."")
+# A call its owner approves at each use is made only where an entry of this run, which only the owner confirms, names it.
+YES = {entry.split(""|"")[0].partition("":"")[2].strip() for entry in os.environ.get(""INPUT_REGISTER_ENTRY"", """").split("","") if entry.strip().startswith(""tool-register:"") and ""|status=retired"" not in entry}
+def yes(call): return one(CALLS[call], ""use-approval"") != ""each-use"" or call in YES
+ASK = ""; you approve each use of it, so ask your agent to run confirm-tool-register from draft-call-checklist, where you say yes to one use""
+start(""tool-register"")
+if ME not in AGENTS: end(""ACTION"", ""ask your agent to give its own name in the estate register, which declares no AI agent named %s. It declares %s."" % (ME, "", "".join(AGENTS) or ""none; run confirm-tech-estate first""))
+SECRET_LIST = live(table(HEAD, ""secret-register""))
+class Stay(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *given): return None
+OPENER = urllib.request.build_opener(Stay)
+class Cannot(Exception): pass
+class Later(Exception): pass
+def secret_name(call, asset):
+    """"""The secret a call uses at one asset: its only one, else the one the secret register declares for that asset.""""""
+    held = every(CALLS[call], ""call-secret"")
+    own = [text for text in held if len(held) == 1 or text in SECRET_LIST and asset in every(SECRET_LIST[text], ""secret-asset"")]
+    return own[0].strip() if len(own) == 1 else """"
+def secret_of(call, asset):
+    """"""The value the secret store handed this step, or nothing where the call needs none.""""""
+    name = secret_name(call, asset)
+    if not name: raise Cannot(""declare in the secret register which one secret of its call-secret opens %s"" % asset)
+    if name == ""none"": return """"
+    if name not in SECRET_LIST or every(SECRET_LIST[name], ""secret-asset"") != [ME]: raise Cannot(""make each call that needs the secret %s part of a scheduled task, which proves it when it runs; rule read-own-secret lets an AI agent use only its own sign-in"" % name)
+    held = os.environ.get(""SECRET_"" + re.sub(""[^A-Z0-9]"", ""_"", name.upper()), """").strip()
+    if not held: raise Cannot(""have the secret %s handed to this step by your secret store, where you keep it or sign in for it"" % name)
+    if held not in SECRETS: SECRETS.append(held)
+    if re.search(""[^!-~]"", held): raise Cannot(""store the secret %s again; it holds a space, a line break or another letter no request can carry"" % name)
+    return held
+def inputs_of(call):
+    found = []
+    for text in every(CALLS[call], ""call-input""):
+        name, colon, rest = text.partition("":"")
+        tried = re.search(""; tried with (.+)$"", rest)
+        place = re.search(""; sent in the (path|query|header|body)(;|$)"", rest)
+        found.append((name.strip(), place.group(1) if place else """", tried.group(1).strip() if tried else """"))
+    return found
+def unread(call): return [text for text in every(CALLS[call], ""call-input"") if "":"" not in text]
+def source_of(tried):
+    """"""The call and the field a value comes from, where it comes from another reply.""""""
+    got = re.fullmatch(""from ([a-z0-9-]+) ([^ ].*)"", tried)
+    return got.groups() if got else None
+def pick(value, path):
+    """"""The first value at one field path of a reply.""""""
+    if value is None: return None
+    if not path: return value
+    if path.startswith(""[]""):
+        for item in value if isinstance(value, list) else []:
+            found = pick(item, path[2:].lstrip("".""))
+            if found is not None: return found
+        return None
+    name, dot, rest = re.match(r""([^.\[]*)([.]?)(.*)$"", path, re.S).groups()
+    return pick(value.get(urllib.parse.unquote(name)), rest) if isinstance(value, dict) else None
+def scalar(value): return None if value is None or isinstance(value, (dict, list)) else (""true"" if value is True else ""false"" if value is False else str(value))
+MADE, REPLIES, PASSED = {}, {}, []
+def build(call, asset):
+    item = CALLS[call]
+    kind = one(item, ""call-kind"")
+    shape = re.fullmatch(""(GET|HEAD|POST|PUT|PATCH|DELETE) ([A-Za-z0-9.-]+(?::[0-9]+)?)(/[^ ?#]*)"", one(item, ""call-address""))
+    if not shape or re.search(""[^!-~]"", shape.group(3)): raise Cannot("""")
+    method, home, path = shape.groups()
+    secret, query, headers, body, bearer, taken = secret_of(call, asset), [], {""Accept"": ""application/json"", ""User-Agent"": ""service-call-proof""}, {}, True, 0
+    for name, place, tried in inputs_of(call):
+        slot = ""{"" + name + ""}""
+        if slot in path: place = ""path""
+        if not tried:
+            if place == ""path"": raise Cannot(""ask your agent to add to the call-input %s the value it is tried with"" % name)
+            continue
+        source, own = source_of(tried), False
+        if tried == ""the secret"":
+            if not secret: raise Cannot(""name the secret of this call in its call-secret, or take the words the secret out of its call-input %s"" % name)
+            value, bearer, own = secret, False, True
+        elif source:
+            if source[0] not in CALLS: raise Cannot(""ask your agent to correct its call-input %s; it takes a value from %s, which is not declared"" % (name, source[0]))
+            if kind != ""read"" and one(CALLS[source[0]], ""call-kind"") == ""read"": raise Cannot(""ask your agent to correct its call-input %s; a call that writes or deletes must be tried on what this proof made, never on what a read call found"" % name)
+            if source[0] not in PASSED and not allowed(source[0]): raise Cannot(""ask your agent to complete the record of %s, to name this agent as one that may make it and, where you approve each use, to ask you for one; its call-input %s takes a value from it"" % (source[0], name))
+            if source[0] not in PASSED: raise Later(""%s needs a value from %s, which did not pass"" % (call, source[0]))
+            if kind != ""read"" and (source[0], asset) not in REPLIES: raise Cannot(""ask your agent to name the same call-assets in this call and in %s; it may change at %s only what the proof made there"" % (source[0], asset))
+            value = scalar(pick(REPLIES.get((source[0], asset), REPLIES[source[0], every(CALLS[source[0]], ""call-asset"")[0]]), source[1]))
+            if value is None: raise Cannot(""ask your agent to correct its call-input %s; the reply of %s holds no value at %s"" % (name, source[0], source[1]))
+            taken += 1
+        else: value = tried
+        if place == ""path"":
+            if slot not in path or value in ("""", ""."", ""..""): raise Cannot(""ask your agent to correct its call-input %s; its call-address has no place for that value"" % name)
+            path = path.replace(slot, urllib.parse.quote(value, safe=""""))
+        elif place == ""header"":
+            if re.search(""[^ -~]"", value) or not re.fullmatch(""[A-Za-z0-9-]+"", name) or name.lower() in (""host"", ""content-length"", ""transfer-encoding"", ""connection""): raise Cannot(""ask your agent to correct its call-input %s; it cannot be sent in the header"" % name)
+            headers[name] = value
+        elif place == ""body"" or (not place and method in (""POST"", ""PUT"", ""PATCH"")):
+            try: body[name] = value if source or own else json.loads(value)
+            except ValueError: body[name] = value
+        else: query.append((name, value))
+    if ""{"" in path or ""}"" in path: raise Cannot(""ask your agent to add a call-input for each part of its call-address that stands in braces"")
+    if kind == ""delete"" and not taken: raise Cannot(""ask your agent to give one call-input a value from the write call that makes what this delete removes; without it the proof could remove real data"")
+    if secret and bearer: headers[""Authorization""] = ""Bearer "" + secret
+    data = None
+    if body or method in (""POST"", ""PUT"", ""PATCH""): data = json.dumps(body).encode(); headers[""Content-Type""] = ""application/json""
+    near = home.split("":"")[0] in (""127.0.0.1"", ""localhost"")
+    return urllib.request.Request(""%s:%s%s%s%s"" % (""http"" if near else ""https"", ""//"", home, path, ""?"" + urllib.parse.urlencode(query) if query else """"), data=data, headers=headers, method=method)
+def data_name(name):
+    """"""Whether a name in a reply is itself data, so that the log must not hold it.""""""
+    return bool(re.fullmatch(r""[+]?[0-9][0-9 ()./:-]*|[0-9a-fA-F-]{16,}|[0-9]{4}-[0-9]{2}.*"", name) or not re.fullmatch(""[A-Za-z_$@#][A-Za-z0-9_$@#:.-]*"", name) or ""@"" in name[1:] or (len(name) >= 20 and re.search(""[0-9]"", name) and re.fullmatch(""[A-Za-z0-9_=-]+"", name)))
+def type_of(value, name):
+    if isinstance(value, bool): return ""yes-no""
+    if isinstance(value, (int, float)): return ""time"" if re.search(""(^|_)(time|at)(_ms)?$|[a-z](Time|At)$|[tT]imestamp$"", name) else ""number""
+    if isinstance(value, (list, dict)): return ""list"" if isinstance(value, list) else ""object""
+    return ""time"" if re.fullmatch(""[0-9]{4}-[0-9]{2}-[0-9]{2}([T ][0-9:.]+ ?(Z|UTC|[+-][0-9]{2}:?[0-9]{2})?)?"", value) else ""text""
+def fields(value, path="""", found=None, name=""""):
+    found = {} if found is None else found
+    if path and value is not None and not (path == ""[]"" or path.endswith(""[]"") and isinstance(value, dict)): found.setdefault(path, set()).add(type_of(value, name))
+    if isinstance(value, dict):
+        many = (len(value) > 1 and all(isinstance(inner, dict) for inner in value.values()) and len({frozenset(inner) for inner in value.values()}) == 1) or (len(value) > 50 and len({type_of(inner, """") for inner in value.values() if inner is not None}) < 2)
+        for key, inner in value.items():
+            written = ""{key}"" if many or data_name(key) else re.sub(r""[%.,|\[\]{}]|[^!-~ ]"", lambda got: """".join(""%%%02X"" % byte for byte in got.group(0).encode(""utf-8"", ""replace"")), key)
+            fields(inner, (path + ""."" if path else """") + written, found, key)
+    elif isinstance(value, list):
+        for inner in value: fields(inner, path + ""[]"", found, name)
+    return found
+def send(call, asset, request):
+    """"""Makes one call once at one asset. Gives whether what is wrong may pass by itself, and what is wrong.""""""
+    result, point, wait, reply = ""failed"", """", False, None
+    time.sleep(0.4)
+    try:
+        with OPENER.open(request, timeout=60) as answer:
+            raw = answer.read(10000001)
+            if len(raw) > 10000000: point = ""answered with more than ten million characters; ask your agent to set a smaller limit in its call-input""
+            elif not raw.strip(): result = ""passed""
+            else:
+                reply = json.loads(raw.decode(""utf-8-sig""))
+                error = isinstance(reply, dict) and (reply.get(""ok"") is False or reply.get(""success"") is False or bool(reply.get(""error"") or reply.get(""errors"")))
+                if error: point = ""answered, but its reply reports an error; ask your agent to look at the call""
+                else: result = ""passed""
+    except urllib.error.HTTPError as fault:
+        code = fault.code; fault.close()
+        if code == 429 or code >= 500: wait, point = True, ""was refused for now (%d)"" % code
+        elif code in (401, 403): point = ""was refused (%d); renew the secret %s in your secret store, or allow it to do this"" % (code, secret_name(call, asset)) if secret_name(call, asset) not in ("""", ""none"") else ""was refused (%d); ask the service to allow this call without sign-in, or ask your agent to correct its call-address"" % code
+        elif 300 <= code < 400: point = ""was sent on to another address (%d); ask your agent to correct its call-address"" % code
+        else: point = ""was refused (%d); ask your agent to correct its call-address or its call-input"" % code
+    except ValueError: point = ""gave a reply that is not in the form this step reads (JSON); your agent must make it with its own program""
+    except (OSError, urllib.error.URLError, http.client.HTTPException): wait, point = True, ""was not answered""
+    if result == ""passed"": REPLIES[call, asset] = reply
+    return wait, point
+def make(call):
+    """"""Makes one call once at each asset it names. Gives nothing where all passed, else what is wrong.""""""
+    assets, wrong = every(CALLS[call], ""call-asset""), None
+    requests = [(asset, build(call, asset)) for asset in assets]
+    for asset, request in requests:
+        wait, point = send(call, asset, request)
+        if point: wrong = (wait, ""at %s %s"" % (asset, point) if len(assets) > 1 else point); break
+    seen = {}
+    for asset in assets if not wrong else []:
+        for path, kinds in fields(REPLIES[call, asset]).items(): seen.setdefault(path, set()).update(kinds)
+    if not wrong: PASSED.append(call)
+    MADE[call] = [[""use-time"", time.strftime(""%Y-%m-%dT%H:%M:%SZ"", time.gmtime())], [""use-caller"", ME], [""use-result"", ""failed"" if wrong else ""passed""]] + [[""seen-field"", ""%s %s"" % (path, list(kinds)[0] if len(kinds) == 1 else ""text"")] for path, kinds in sorted(seen.items())]
+    return wrong
+def write_log():
+    """"""Puts each use made in this run in the call log, in place of what it held for that call.""""""
+    for turn in range(4):
+        order = sorted(LOG, key=lambda name: LOG[name][""id""])
+        records = [[LOG[name][""id""], name] for name in order]
+        held = {name: [list(row) for row in LOG[name][""rows""]] for name in order}
+        last = max([500000] + [int(number.rsplit(""-"", 1)[1]) for number, name in records])
+        for call in MADE:
+            if call not in held: last += 1; records.append([""use-%06d"" % last, call])
+            held[call] = MADE[call]
+        def text(lines):
+            out = io.StringIO(newline=""""); csv.writer(out, lineterminator=""\r\n"").writerows(lines); return out.getvalue()
+        tree = [{""path"": path, ""mode"": ""100644"", ""type"": ""blob"", ""content"": text(lines)} for path, lines in (
+            (""call-log.csv"", [[""record_id"", ""variable""]] + records),
+            (""call-log-attributes.csv"", [[""record_id"", ""attribute"", ""value""]] + [[number] + row for number, name in records for row in held[name]]))]
+        made = host(REPO + ""/git/trees"", dict({""tree"": tree}, **({""base_tree"": LOGHEAD} if LOGHEAD else {})))
+        commit = host(REPO + ""/git/commits"", {""message"": ""Log each use: "" + "", "".join(MADE), ""tree"": made[""sha""], ""parents"": [LOGHEAD] if LOGHEAD else []})
+        if LOGHEAD: done = host(REPO + ""/git/refs/heads/call-log"", {""sha"": commit[""sha""], ""force"": False}, ""PATCH"", may=(""422"", ""409""))
+        else: done = host(REPO + ""/git/refs"", {""ref"": ""refs/heads/call-log"", ""sha"": commit[""sha""]}, may=(""422"", ""409""))
+        if done: return
+        time.sleep(1 + turn); read_log()
+    end(""WAITING"", ""another caller was writing the call log each time this step tried. Your agent runs this step again later."")
+faults, waits, due, others = [], [], [], {}
+for call in sorted(CALLS):
+    missing = lacks(CALLS[call], CALL_KEYS)
+    if missing: faults.append(""give your agent for the call %s: %s"" % (call, "", "".join(missing))); continue
+    if unread(call): faults.append(""ask your agent to write each call-input of the call %s as a name, a colon and what it holds"" % call); continue
+    if current_use(call): continue
+    agents, tasks = callers(call)
+    if ME in agents and not yes(call): faults.append(""%s was not made%s"" % (call, ASK))
+    elif ME in agents: due.append(call)
+    elif agents: others.setdefault("" or "".join(agents), []).append(call)
+    elif tasks:
+        later, text = task_point(call, tasks)
+        (waits if later else faults).append(text)
+    else: faults.append(""say who may make the call %s; each caller it names is retired or not declared"" % call)
+for names, calls in sorted(others.items()): faults.append(""ask %s to run this step, for %s"" % (names, "", "".join(calls)))
+def needed(call): return [source[0] for source in (source_of(tried) for name, place, tried in inputs_of(call)) if source]
+def allowed(call): return call in CALLS and yes(call) and ME in callers(call)[0] and not lacks(CALLS[call], CALL_KEYS) and not unread(call)
+plan, own = [], []
+def add(call, line=()):
+    if call in line: faults.append(""ask your agent to correct the call-input of %s; calls take values from each other in a ring"" % call); return
+    if call in plan: return
+    for before in needed(call):
+        if allowed(before): add(before, line + (call,))
+    plan.append(call)
+rank = {""read"": 0, ""write"": 1, ""delete"": 2}
+for call in sorted(due, key=lambda name: (rank.get(one(CALLS[name], ""call-kind""), 3), name)): add(call)
+# What a write call makes for the proof goes again in the same run, by the delete call declared for it.
+# Without the yes that delete call needs, the write call is not made either: what it made would stand.
+for call in sorted(CALLS):
+    if one(CALLS[call], ""call-kind"") == ""delete"" and ME in callers(call)[0] and not yes(call):
+        for source in [name for name in needed(call) if name in plan and one(CALLS[name], ""call-kind"") == ""write""]:
+            plan.remove(source); faults.append(""%s was not made, as %s removes what it makes%s"" % (source, call, ASK))
+for call in sorted(CALLS):
+    if call not in plan and one(CALLS[call], ""call-kind"") == ""delete"" and allowed(call) and [1 for source in needed(call) if source in plan and one(CALLS[source], ""call-kind"") == ""write""]: add(call)
+plan.sort(key=lambda name: one(CALLS[name], ""call-kind"") == ""delete"")
+try:
+    for call in plan:
+        try:
+            wrong = make(call)
+            asks = one(CALLS[call], ""use-approval"") == ""each-use""
+            if wrong: (waits if wrong[0] and not asks else faults).append(""%s %s%s"" % (call, wrong[1], ASK if asks else """"))
+        except Later as text: (faults if one(CALLS[call], ""use-approval"") == ""each-use"" else waits).append(str(text))
+        except Cannot as text: own.append(call) if not str(text) else faults.append(""for %s, %s"" % (call, text))
+finally:
+    if MADE: write_log()
+if own: faults.append(""ask your agent to make these calls with the program it uses for that service, which writes each use to the call log, and then to run this step again: "" + "", "".join(own))
+left = [call for call in sorted({made[0] for made in REPLIES}) if one(CALLS[call], ""call-kind"") == ""write"" and not [1 for name in PASSED if one(CALLS[name], ""call-kind"") == ""delete"" and call in needed(name)]]
+note = """".join("" What %s made stands: %s."" % (call, one(CALLS[call], ""proof-item"").rstrip(""."")) for call in left)
+said = "" This run made %d and wrote each use to the call log."" % len(MADE) if MADE else """"
+if faults: end(""ACTION"", ""; "".join(faults + waits) + ""."" + said + note)
+if waits: end(""WAITING"", ""; "".join(waits) + "". Your agent runs this step again later."" + said + note)
+end(""FIXED"" if PASSED else ""CONFIRMED"", ""each of the %d declared service calls has a use that passed since its record last changed."" % len(CALLS) + said + note)'
+python3 -I -c ""$program"""
 unit-000518,dependency,unit-000503
 unit-000518,dependency,unit-000545
-unit-000518,dependency,unit-000500
 unit-000518,dependency,unit-000493
 unit-000518,dependency,unit-000501
 unit-000518,dependency,unit-000495
 unit-000518,dependency,unit-000540
+unit-000518,dependency,unit-000498
+unit-000518,dependency,unit-000443
+unit-000518,dependency,unit-000502
 unit-000518,needs,unit-000147
+unit-000518,needs,unit-000911
+unit-000518,needs,unit-000420
 unit-000518,produces,unit-000513
 unit-000518,prerequisite,unit-000170
 unit-000518,prerequisite,unit-000422
