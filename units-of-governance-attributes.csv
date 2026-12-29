@@ -14532,3 +14532,12 @@ unit-000885,runs,unit-000871
 unit-000885,part-of,unit-000389
 unit-000885,predecessor,unit-000884
 unit-000885,wait-reason,"unit-000758: Each secret is made there, and the page names it from the register. Asked first, the owner would paste a secret under a name no server accepts."
+unit-000886,unit-of-governance-type,call-activity
+unit-000886,value,Run `confirm-held-secret`.
+unit-000886,technical-statement,Call activity in `confirm-file-store`.
+unit-000886,governed-by,unit-000001
+unit-000886,permission,unit-000049
+unit-000886,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000886,runs,unit-000872
+unit-000886,part-of,unit-000389
+unit-000886,predecessor,unit-000885
