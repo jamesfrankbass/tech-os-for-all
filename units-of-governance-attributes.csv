@@ -18454,3 +18454,12 @@ unit-001123,wait-reason,"unit-001121: The page names each secret from the regist
 unit-001123,runs,unit-000871
 unit-001123,part-of,unit-001117
 unit-001123,predecessor,unit-001122
+unit-001124,unit-of-governance-type,call-activity
+unit-001124,value,Run `confirm-held-secret`.
+unit-001124,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001124,governed-by,unit-000001
+unit-001124,permission,unit-000049
+unit-001124,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001124,runs,unit-000872
+unit-001124,part-of,unit-001117
+unit-001124,predecessor,unit-001123
