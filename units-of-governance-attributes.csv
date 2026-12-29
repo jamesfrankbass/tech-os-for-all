@@ -17104,19 +17104,23 @@ unit-001019,value-type,text
 unit-001019,cardinality,exactly-one
 unit-001021,unit-of-governance-type,definition
 unit-001021,value,"A statement of whether each estate asset is still as declared, what the estate costs and what falls due soon."
-unit-001021,technical-statement,"It MUST open with how many assets are as declared, different and not seen, the total monthly fee, and what falls due within 60 days. It is finished when neither result is WAITING or names a provider still to answer, each ACTION point has an answer, and every approved entry is recorded. Until then the next run MUST start at the first step not CONFIRMED or FIXED. The agent MUST record it, only where `keep-register-private` allows, on an `issue` beside the `estate-register`, with its day, the next review's day, and each `owner` answer whose point is unchanged."
+unit-001021,technical-statement,"It MUST open with how many assets are as declared, different and not seen, the total monthly fee, what falls due within 60 days, each failed or stopped `scheduled-task`, and each asset no `estate-backup-report` within `backup-interval` covers. It is finished once no result is WAITING, each ACTION answered and every approved entry recorded; until then, within `review-interval` days of its start, the next run MUST start at the first step not CONFIRMED or FIXED. The agent MUST record it, only where `keep-register-private` allows, on an `issue` beside the `estate-register`, with its day, the next review's and each standing `owner` answer."
 unit-001021,governed-by,unit-000001
 unit-001021,permission,unit-000049
 unit-001021,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-001021,contains,unit-001017
 unit-001021,contains,unit-001018
 unit-001021,contains,unit-000421
+unit-001021,contains,unit-000448
 unit-001021,dependency,unit-000047
 unit-001021,dependency,unit-001019
 unit-001021,dependency,unit-000054
 unit-001021,dependency,unit-000359
 unit-001021,dependency,unit-000375
 unit-001021,dependency,unit-000422
+unit-001021,dependency,unit-001077
+unit-001021,dependency,unit-000437
+unit-001021,dependency,unit-001020
 unit-001022,unit-of-governance-type,process-step
 unit-001022,value,Add up what the estate assets cost each month. List each renewal that is near.
 unit-001022,technical-statement,Reads the `estate-register` and any `secret-register` on the `main-branch` of the repository whose working copy it runs in; writes nothing. Its result MUST be as `estate-tally` states.
