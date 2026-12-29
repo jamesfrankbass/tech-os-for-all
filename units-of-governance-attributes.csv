@@ -17518,3 +17518,12 @@ unit-001048,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001048,runs,unit-001040
 unit-001048,part-of,unit-001042
 unit-001048,predecessor,unit-001047
+unit-001049,unit-of-governance-type,call-activity
+unit-001049,value,Run `record-register-entry`.
+unit-001049,technical-statement,Call activity in `close-estate-asset`.
+unit-001049,governed-by,unit-000001
+unit-001049,permission,unit-000049
+unit-001049,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001049,runs,unit-000422
+unit-001049,part-of,unit-001042
+unit-001049,predecessor,unit-001048
