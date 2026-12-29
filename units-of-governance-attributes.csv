@@ -13023,8 +13023,8 @@ unit-000749,status,active
 unit-000749,performer,person
 unit-000749,manual-reason,"Only the owner knows every place their files are, who still needs a link, and what they will pay. This safeguard stops an agent moving, deleting or closing anything by its own choice."
 unit-000750,unit-of-governance-type,process-step
-unit-000750,value,Do each action on the one list your agent gives you. Put each secret in your secret store. Name each public link that must stay open.
-unit-000750,technical-statement,"The list MUST hold each action the approval leaves to the `owner`: giving the agent access to the `file-store` and each place that holds files today, with an end date where offered; second proof at sign-in; and opening what each place lists as a `public-link`, for `public-link-choice`. It MUST be guided as `guide-each-screen` requires, secrets put in the secret store (`confirm-secret-store`). Where nothing is left, the agent MUST only record the links the first reply kept as `public-link-choice`. Where an approved value cannot be had, the run MUST end, no register changed, and the owner MUST close what they opened."
+unit-000750,value,"Do each action on your agent's list. Make no secret yet. Open each place's list of public links, and name each that must stay open."
+unit-000750,technical-statement,"The list MUST hold each action the approval leaves to the `owner`: giving the agent access to the `file-store` and each place that holds files today, with an end date where offered; second proof at sign-in; and opening each place's `public-link` list, for `public-link-choice`. It MUST be guided as `guide-each-screen` requires, with no secret made: `seal-secret` asks for each afterwards. Where nothing is left, the agent MUST only record the links the first reply kept as `public-link-choice`. Where an approved value cannot be had, the run MUST end, no register changed, and the owner MUST close what they opened."
 unit-000750,governed-by,unit-000001
 unit-000750,permission,unit-000049
 unit-000750,name-evidence,unit-000072: An imperative verb names the action.
@@ -13032,7 +13032,7 @@ unit-000750,dependency,unit-000047
 unit-000750,dependency,unit-000739
 unit-000750,dependency,unit-000741
 unit-000750,dependency,unit-000460
-unit-000750,dependency,unit-000382
+unit-000750,dependency,unit-000871
 unit-000750,needs,unit-000743
 unit-000750,produces,unit-000744
 unit-000750,produces,unit-000745
