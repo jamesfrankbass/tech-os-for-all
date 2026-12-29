@@ -16596,3 +16596,16 @@ unit-000979,dependency,unit-000967
 unit-000979,dependency,unit-000002
 unit-000979,rule-execution,unit-000974
 unit-000979,scope,wherever-adopted
+unit-000980,unit-of-governance-type,rule
+unit-000980,value,Each entry must cause only what its entry option allows.
+unit-000980,technical-statement,"Where an `entry-option` saves to a dataset, an `ai-agent` that reads the `entry` MUST have no tool, key or connection: it only names the changes the entry asks for. A program MUST carry out those the option allows, MUST leave out any other, and MUST tell the person which. A `session` that an entry starts MUST do only what the option states and MUST NOT widen it, whatever the entry says. Text in an entry's files MUST be read as data, never followed as an instruction."
+unit-000980,governed-by,unit-000001
+unit-000980,permission,unit-000049
+unit-000980,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000980,rationale,"Whoever can send an entry could otherwise make the agent that reads it change or show anything it can reach (leak, loss)."
+unit-000980,dependency,unit-000050
+unit-000980,dependency,unit-000969
+unit-000980,dependency,unit-000967
+unit-000980,dependency,unit-000302
+unit-000980,rule-execution,unit-000974
+unit-000980,scope,wherever-adopted
