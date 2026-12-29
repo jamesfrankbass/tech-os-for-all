@@ -17235,3 +17235,18 @@ unit-001025,dependency,unit-000423
 unit-001025,output,unit-001021
 unit-001025,member-of,unit-000115
 unit-001025,status,placeholder
+unit-001026,unit-of-governance-type,rule
+unit-001026,value,Each estate asset must be confirmed again at a declared interval.
+unit-001026,technical-statement,"For each `estate-asset` that the `estate-register` holds and that is not `retired`, the latest finished `estate-review-report` MUST be no older than `review-interval` days and MUST say whether the asset is as declared, different or not seen. An asset the agent cannot see meets this rule only where that report names it as not seen, with why. An asset declared after that report is covered from the next one."
+unit-001026,governed-by,unit-000001
+unit-001026,permission,unit-000049
+unit-001026,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001026,rationale,"A register that is not checked goes out of date, and every other rule then rests on a wrong record: a forgotten plan is paid for (cost), a way in stays open (leak), a secret or plan ends unnoticed (outage), and an asset is not where its record says when it must be recovered (loss) or moved (lock-in)."
+unit-001026,rule-execution,unit-001025
+unit-001026,dependency,unit-000316
+unit-001026,dependency,unit-000359
+unit-001026,dependency,unit-000045
+unit-001026,dependency,unit-001021
+unit-001026,dependency,unit-001019
+unit-001026,dependency,unit-000317
+unit-001026,scope,wherever-adopted
