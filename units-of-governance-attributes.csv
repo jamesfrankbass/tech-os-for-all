@@ -12642,3 +12642,21 @@ unit-000799,dependency,unit-000578
 unit-000799,dependency,unit-000002
 unit-000799,dependency,unit-000302
 unit-000799,dependency,unit-000376
+unit-000800,unit-of-governance-type,rule
+unit-000800,value,"Each response in a goal session or grill session must open with the same parts, in one fixed order."
+unit-000800,technical-statement,"Each `response` in a `goal-session` or `grill-session` MUST open with these parts, named, in this order: page, the link to `session-page`, left out where none exists; progress, as `show-session-position` states; context size, as `report-context-size` states, left out where unknown; required from you, the exact reply each stop needs, in full or in one line as `ask-question-once` states, or nothing, and, only when every task is done, whether the goal is reached and the session can close; context, in at most two sentences, what each reply asked in full decides, reminding of the link. All else MUST come after, answers first."
+unit-000800,governed-by,unit-000001
+unit-000800,permission,unit-000049
+unit-000800,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000800,rationale,"A person who must search each reply for what is asked of them misses it, and the work waits (delay)."
+unit-000800,rule-execution,unit-000313
+unit-000800,session-hook,pre-response
+unit-000800,member-of,unit-000295
+unit-000800,scope,wherever-adopted
+unit-000800,dependency,unit-000303
+unit-000800,dependency,unit-000310
+unit-000800,dependency,unit-000311
+unit-000800,dependency,unit-000799
+unit-000800,dependency,unit-000589
+unit-000800,dependency,unit-000592
+unit-000800,dependency,unit-000776
