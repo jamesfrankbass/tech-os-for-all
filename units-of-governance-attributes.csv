@@ -1981,7 +1981,7 @@ esac
 "
 unit-000178,unit-of-governance-type,process-step
 unit-000178,value,Confirm the main branch is protected as its rule requires. Protect it if it is not.
-unit-000178,technical-statement,"Required state: rule `protect-main-branch`, read from the limits in force on the main branch, counting only active rule sets whose bypass list is empty, with merge commit as the only merge method and the check named in `required-check-name`. When that state is not met, the script MUST first read that the check passed, as rule `prove-check-before-requiring` requires, and then creates one rule set named main-branch-protection. It MUST NOT change or remove any existing rule set."
+unit-000178,technical-statement,"Required state: rule `protect-main-branch`, read from the limits in force on the main branch, counting only active rule sets whose bypass list is empty, with merge commit as the only merge method and the check named in `required-check-name`. When that state is not met, the script MUST first read that the check passed, as rule `prove-check-before-requiring` requires, and then creates one rule set named main-branch-protection. It MUST NOT change or remove any existing rule set. The result MUST be ACTION where the host refuses protection because of the plan of the account that owns the repository."
 unit-000178,governed-by,unit-000001
 unit-000178,permission,unit-000049
 unit-000178,name-evidence,unit-000072: An imperative verb names the action.
@@ -2027,8 +2027,10 @@ met() {
   ask ""$repo/rules/branches/main"" --jq ""[.[] | select(.ruleset_id as \$i | $1 | index(\$i))] | (any(.[]; .type == \""deletion\"") and any(.[]; .type == \""non_fast_forward\"") and any(.[]; .type == \""pull_request\"" and .parameters.allowed_merge_methods == [\""merge\""]) and any(.[]; .type == \""required_status_checks\"" and .parameters.strict_required_status_checks_policy == true and any(.parameters.required_status_checks[]; .context == \""$INPUT_REQUIRED_CHECK_NAME\"")))"" || refused $?
   [ ""$out"" = ""true"" ]
 }
+plan() { case ""$1"" in *""make this repository public""*|*Upgrade*""HTTP 403""*) echo ""ACTION: the plan of the account that owns repository $INPUT_REPOSITORY_NAME does not protect a private repository. Choose a plan for that account that does; rule keep-register-private does not allow this repository to be made public while it holds a register.""; exit 1;; esac; }
 refused() {
   [ $1 -eq 5 ] && later
+  plan ""$out""
   echo ""$manual Your agent could not read the rules in force ($(said)).""; exit 1
 }
 survey() {
@@ -2061,6 +2063,7 @@ JSON
 refusal=$(said)
 survey
 if met ""$closed""; then echo ""FIXED: the main branch is now protected and requires check $INPUT_REQUIRED_CHECK_NAME.""; exit 0; fi
+plan ""$refusal""
 echo ""$manual Your agent could not do it ($refusal).""; exit 1
 "
 unit-000179,unit-of-governance-type,process-step
