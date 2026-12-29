@@ -12900,3 +12900,18 @@ unit-000814,member-of,unit-000295
 unit-000814,scope,wherever-adopted
 unit-000814,dependency,unit-000050
 unit-000814,dependency,unit-000011
+unit-000815,unit-of-governance-type,rule
+unit-000815,value,Each build that an earlier session planned must have its goal checked against the owner's exact words there before it starts.
+unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there what the `owner` wrote, not a summary of it, before `build-specification` is written, and that text MUST quote the words each check rests on. Where the words and the plan differ, the words hold, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
+unit-000815,governed-by,unit-000001
+unit-000815,permission,unit-000049
+unit-000815,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000815,rationale,"A plan retold from one session to the next drifts, and the wrong thing gets built (rework)."
+unit-000815,rule-execution,unit-000629
+unit-000815,session-hook,pre-action
+unit-000815,member-of,unit-000620
+unit-000815,scope,wherever-adopted
+unit-000815,dependency,unit-000302
+unit-000815,dependency,unit-000582
+unit-000815,dependency,unit-000047
+unit-000815,dependency,unit-000622
