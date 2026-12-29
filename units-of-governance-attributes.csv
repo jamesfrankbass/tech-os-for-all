@@ -11817,12 +11817,13 @@ unit-000714,performer,person
 unit-000714,manual-reason,"Only the owner can sign in to a provider account, move a name into it or make a secret there. This safeguard stops an agent holding a name or giving itself access."
 unit-000711,unit-of-governance-type,definition
 unit-000711,value,"A statement of whether each domain name is declared, in its owner's control, renewed by itself and answered as approved."
-unit-000711,technical-statement,"The output of `confirm-domain-name-host`. The domain names are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `domain-name-host-state` is CONFIRMED or FIXED. It MUST name each test alert the check sent. Otherwise a further run follows, after any awaited event. Its agent MUST set each changed `register-entry` only as `choose-domain-name-host` allows. Where nothing is needed of the `owner`, it starts at `record-register-entry`. Where the owner must act, it starts at `secure-domain-name-host`, for a move on the day named, and asks only for actions then due; where the approval must change, at `propose-domain-name-host`."
+unit-000711,technical-statement,"The output of `confirm-domain-name-host`. Names are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, `secret-store-state` is CONFIRMED, and `domain-name-host-state` is CONFIRMED or FIXED. It MUST name each test alert the check sent. Otherwise a further run follows, after any awaited event. Its agent MUST set each changed `register-entry` only as `choose-domain-name-host` allows. Where nothing is needed of the `owner`, it starts at `record-register-entry`. Where the owner must act, it starts at `secure-domain-name-host`, for a move on the day named, and asks only for actions then due; where the approval must change, at `propose-domain-name-host`."
 unit-000711,governed-by,unit-000001
 unit-000711,permission,unit-000049
 unit-000711,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-000711,contains,unit-000421
 unit-000711,contains,unit-000710
+unit-000711,contains,unit-000869
 unit-000711,dependency,unit-000190
 unit-000711,dependency,unit-000047
 unit-000711,dependency,unit-000702
