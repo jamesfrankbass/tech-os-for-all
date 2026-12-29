@@ -12579,7 +12579,7 @@ unit-000713,performer,person
 unit-000713,manual-reason,"Only the owner knows every domain name they hold, and can say who keeps its name records and what they will pay. This safeguard stops an agent moving a name by itself."
 unit-000715,unit-of-governance-type,process-step
 unit-000715,value,"Set up what the approval leaves to your agent. Prove each domain name is held, renewed and answered as approved. Remove any test name record."
-unit-000715,technical-statement,"The agent MUST set up only what `domain-name-host-approval` leaves to it, and have the declared `expiry-alert` check send a test alert. It MUST take from `domain-name-host-access` only what public registration does not state. It MUST compare each `name-record` answered with `name-record-list`. Where a secret changes a `name-record`, it MUST read what it allows, from its host or `domain-name-host-access`, add one test `name-record`, see it answered, remove it, and see each other unchanged; only then MUST it enter `name-record-list` at a new `name-record-host`. It MUST change no other setting and ask nothing. Its result MUST be as `domain-name-host-state` states."
+unit-000715,technical-statement,"The agent MUST set up only what `domain-name-host-approval` leaves to it, each program by merged `pull-request`, then have the declared `expiry-alert` check send a test alert. It MUST take from `domain-name-host-access` only what public registration lacks. It MUST compare each `name-record` answered with `name-record-list`. Where a secret changes a `name-record`, it MUST read what it allows, from its host or that access, add one test `name-record`, see it answered, remove it, see each other unchanged; only then MUST it enter `name-record-list` at a new `name-record-host`. It MUST change and ask nothing else. Its result MUST be as `domain-name-host-state` states."
 unit-000715,governed-by,unit-000001
 unit-000715,permission,unit-000049
 unit-000715,name-evidence,unit-000072: An imperative verb names the action.
@@ -12587,6 +12587,7 @@ unit-000715,dependency,unit-000702
 unit-000715,dependency,unit-000704
 unit-000715,dependency,unit-000705
 unit-000715,dependency,unit-000724
+unit-000715,dependency,unit-000056
 unit-000715,needs,unit-000147
 unit-000715,needs,unit-000707
 unit-000715,needs,unit-000708
