@@ -12689,3 +12689,13 @@ unit-000802,dependency,unit-000303
 unit-000802,dependency,unit-000310
 unit-000802,dependency,unit-000311
 unit-000802,dependency,unit-000302
+unit-000803,unit-of-governance-type,definition
+unit-000803,value,A folder that holds one session's written state and a copy of every file made or received in it.
+unit-000803,technical-statement,"One folder for one run of `conduct-session`, kept after the run closes. A `session` that continues the run uses the same folder. Its name is the date the run opened, then the title agreed under `agree-session-title`, in lower case with hyphens."
+unit-000803,governed-by,unit-000001
+unit-000803,permission,unit-000049
+unit-000803,name-evidence,unit-000069: Transparency: names the folder by what it belongs to.
+unit-000803,member-of,unit-000572
+unit-000803,dependency,unit-000313
+unit-000803,dependency,unit-000302
+unit-000803,dependency,unit-000802
