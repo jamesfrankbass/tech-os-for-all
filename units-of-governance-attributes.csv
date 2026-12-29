@@ -6279,9 +6279,9 @@ unit-000405,technical-statement,Call activity in `confirm-tech-estate`.
 unit-000405,governed-by,unit-000001
 unit-000405,permission,unit-000049
 unit-000405,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000405,predecessor,unit-001152
 unit-000405,runs,unit-000389
 unit-000405,part-of,unit-000318
-unit-000405,predecessor,unit-000404
 unit-000406,unit-of-governance-type,call-activity
 unit-000406,value,Run `confirm-domain-name-host`.
 unit-000406,technical-statement,Call activity in `confirm-tech-estate`.
