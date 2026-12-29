@@ -17294,3 +17294,12 @@ unit-001031,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001031,runs,unit-000422
 unit-001031,part-of,unit-001025
 unit-001031,predecessor,unit-001030
+unit-001032,unit-of-governance-type,call-activity
+unit-001032,value,Run `review-tech-estate`.
+unit-001032,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001032,governed-by,unit-000001
+unit-001032,permission,unit-000049
+unit-001032,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001032,runs,unit-001025
+unit-001032,part-of,unit-000318
+unit-001032,predecessor,unit-000409
