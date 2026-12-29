@@ -16882,3 +16882,12 @@ unit-001004,dependency,unit-001003
 unit-001004,dependency,unit-000047
 unit-001004,value-type,text
 unit-001004,cardinality,exactly-one
+unit-001005,unit-of-governance-type,definition
+unit-001005,value,"A statement of whether a dataset's classifier is declared, built as its owner approved, and sorts each new record by itself."
+unit-001005,technical-statement,"The output of `confirm-dataset-classifier`. The classifier is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `dataset-classifier-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-001005,governed-by,unit-000001
+unit-001005,permission,unit-000049
+unit-001005,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001005,dependency,unit-000422
+unit-001005,contains,unit-000421
+unit-001005,contains,unit-001004
