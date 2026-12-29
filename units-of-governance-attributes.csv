@@ -3159,7 +3159,7 @@ unit-000276,member-of,unit-000143
 unit-000276,scope,wherever-adopted
 unit-000223,unit-of-governance-type,definition
 unit-000223,value,"A review round that covers one or more requests in queue order, decided by the owner in one sitting."
-unit-000223,technical-statement,"One pull request holding the final cards of each request in it, each request's commits together and in `request-queue` order."
+unit-000223,technical-statement,"One pull request from one branch, holding the final cards of each request in it, each request's commits together and in `request-queue` order. The branch's name MUST hold only letters, digits, dots, hyphens and slashes. It MUST hold at most 250 commits. Each commit message MUST hold exactly one line that reads ""Request #n."" or ""Sub-issue #m, request #n."", where n is the request's issue number and m the record's sub-issue number. The pull request MUST name each request by its number, without a closing keyword."
 unit-000223,governed-by,unit-000001
 unit-000223,permission,unit-000049
 unit-000223,name-evidence,"unit-000069: Appropriateness: batch is already the alternative term for a review round, and closing says what this one is for."
