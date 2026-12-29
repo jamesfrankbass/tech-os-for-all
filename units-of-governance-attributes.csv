@@ -17972,3 +17972,12 @@ unit-001082,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001082,runs,unit-001074
 unit-001082,part-of,unit-001078
 unit-001082,predecessor,unit-001081
+unit-001083,unit-of-governance-type,call-activity
+unit-001083,value,Run `record-register-entry`.
+unit-001083,technical-statement,Call activity in `confirm-estate-backup`.
+unit-001083,governed-by,unit-000001
+unit-001083,permission,unit-000049
+unit-001083,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001083,runs,unit-000422
+unit-001083,part-of,unit-001078
+unit-001083,predecessor,unit-001082
