@@ -12495,3 +12495,13 @@ unit-000791,member-of,unit-000111
 unit-000791,runs,unit-000787
 unit-000791,part-of,unit-000792
 unit-000791,predecessor,unit-000790
+unit-000793,unit-of-governance-type,call-activity
+unit-000793,value,Run `prepare-proposed-change`.
+unit-000793,technical-statement,Call activity in `handle-request`.
+unit-000793,governed-by,unit-000001
+unit-000793,permission,unit-000049
+unit-000793,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000793,member-of,unit-000209
+unit-000793,runs,unit-000792
+unit-000793,part-of,unit-000215
+unit-000793,predecessor,unit-000774
