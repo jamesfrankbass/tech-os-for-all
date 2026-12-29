@@ -5865,7 +5865,7 @@ unit-000374,part-of,unit-000369
 unit-000374,predecessor,unit-000424
 unit-000379,unit-of-governance-type,definition
 unit-000379,value,"A statement of which steps of setting up a tech estate are confirmed, which wait and which are not built."
-unit-000379,technical-statement,"The output of `confirm-tech-estate`. It holds one numbered line for each call activity of that process that runs a governance process, in step order: that process's `value`, then the first state that fits. Not built: the process is a `placeholder`. Confirmed: its `output` shows it confirmed. Waiting on the owner: that output holds an ACTION result or an unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: any other case. Its first line counts the confirmed lines out of all lines. The estate is confirmed when every line is confirmed."
+unit-000379,technical-statement,"The output of `confirm-tech-estate`. One numbered line for each call activity of that process that runs a governance process, in step order: that process's `value`, then the first state that fits. Not built: the process is a `placeholder`. Confirmed: its `output` shows it confirmed. Waiting on the owner: that output holds an ACTION result or an unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: any other case. Its first line counts the confirmed lines out of all. The estate is confirmed when every line is. Each run's report MUST be recorded with `estate-choice-reply`."
 unit-000379,governed-by,unit-000001
 unit-000379,permission,unit-000049
 unit-000379,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -5876,8 +5876,21 @@ unit-000379,dependency,unit-000190
 unit-000379,dependency,unit-000044
 unit-000379,dependency,unit-000047
 unit-000379,dependency,unit-000256
+unit-000379,dependency,unit-001138
 unit-000379,contains,unit-000266
 unit-000379,contains,unit-000364
+unit-000379,contains,unit-001140
+unit-000379,contains,unit-000430
+unit-000379,contains,unit-000485
+unit-000379,contains,unit-000692
+unit-000379,contains,unit-000450
+unit-000379,contains,unit-000522
+unit-000379,contains,unit-000523
+unit-000379,contains,unit-000675
+unit-000379,contains,unit-000653
+unit-000379,contains,unit-000753
+unit-000379,contains,unit-000711
+unit-000379,contains,unit-000730
 unit-000380,unit-of-governance-type,governance-process
 unit-000380,value,Confirm each person with access is declared and each asset is protected.
 unit-000380,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `person-register` and the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
