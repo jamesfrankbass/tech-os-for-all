@@ -17612,14 +17612,15 @@ unit-001054,dependency,unit-001052
 unit-001054,value-type,text
 unit-001054,cardinality,exactly-one
 unit-001055,unit-of-governance-type,process-step
-unit-001055,value,"Find everything the lost account or leaked secret opens. Propose how to recover, the most urgent first. Change nothing."
-unit-001055,technical-statement,"It has cause to run only where an `asset-incident` is reported, seen or open, and the `owner` has not refused it on the same facts. It MUST first tell the `owner` of one it saw. It MUST read each `register`, from the working copy where the account that holds them is lost, for whatever the incident opens, following each account or secret to its end. It MUST name as unknown what it cannot find, and not wait for it. `asset-recovery-plan` MUST hold what its record states. The agent MUST NOT change anything, print a secret, or use a leaked one."
+unit-001055,value,"Find everything the lost account, leaked secret or lost data affects. Propose how to recover, the most urgent first. Change nothing."
+unit-001055,technical-statement,"It has cause to run only where an `asset-incident` is reported, seen or open, and the `owner` has not refused it on the same facts. It MUST first tell the `owner` of one it saw. It MUST read each `register`, from a working copy or its `asset-backup` where their account is lost, for whatever the incident opens, following each account or secret to its end. It MUST name as unknown what it cannot find, and not wait for it. The agent MUST NOT change anything, print a secret, or use a leaked one. `asset-recovery-plan` MUST hold what its record states."
 unit-001055,governed-by,unit-000001
 unit-001055,permission,unit-000049
 unit-001055,name-evidence,unit-000072: An imperative verb names the action.
 unit-001055,dependency,unit-001050
 unit-001055,dependency,unit-000047
 unit-001055,dependency,unit-000411
+unit-001055,dependency,unit-001068
 unit-001055,produces,unit-001051
 unit-001055,status,active
 unit-001055,performer,agent
