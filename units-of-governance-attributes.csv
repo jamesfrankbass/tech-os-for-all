@@ -9815,7 +9815,7 @@ unit-000583,contains,unit-000764
 unit-000583,member-of,unit-000572
 unit-000584,unit-of-governance-type,rule
 unit-000584,value,Each agent instruction file must point to the catalogue its repository adopted and restate none of its records.
-unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the `catalogue` is read. A rule, step or definition that a record of the `catalogue` states MUST NOT be written in it; the file MUST name where the record is read."
+unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the `catalogue` is read. A rule, step or definition that a record of the `catalogue` states MUST NOT be written in it; the file MUST name where the record is read. It MUST be at most 40 lines."
 unit-000584,governed-by,unit-000001
 unit-000584,permission,unit-000049
 unit-000584,name-evidence,unit-000071: Names the rule by the constraint it states.
