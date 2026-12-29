@@ -17656,7 +17656,7 @@ unit-001057,status,active
 unit-001057,performer,agent
 unit-001058,unit-of-governance-type,process-step
 unit-001058,value,"List everything that was reached, or may have been, while it was open. Change nothing."
-unit-001058,technical-statement,"It has cause to run once each exposed access has ended or its provider finally refused to end it, whatever else is open. The agent MUST read each provider log of the whole time it was open, and compare each asset with any earlier copy. Each further account or secret found reached is a new `asset-incident`, and a run for it MUST start at once at `draft-asset-recovery`. Where data about other people may have been read, the agent MUST tell whoever approved that the law may require telling them, and contact nobody itself. Its result MUST be as `incident-reach` states."
+unit-001058,technical-statement,"It has cause to run once each exposed access has ended or its provider finally refused to end it, whatever else is open. The agent MUST read each provider log of the whole time it was open, and compare each asset with any earlier copy. Each further account or secret found reached that no open `asset-incident` covers is a new one, whose run MUST start at once at `draft-asset-recovery`. Where other people's data may have been read, the agent MUST tell whoever approved that the law may require telling them, and contact nobody. Its result MUST be as `incident-reach` states."
 unit-001058,governed-by,unit-000001
 unit-001058,permission,unit-000049
 unit-001058,name-evidence,unit-000072: An imperative verb names the action.
