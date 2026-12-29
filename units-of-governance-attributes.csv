@@ -14421,3 +14421,11 @@ unit-000873,dependency,unit-000422
 unit-000873,dependency,unit-000859
 unit-000873,contains,unit-000421
 unit-000873,contains,unit-000869
+unit-000874,unit-of-governance-type,call-activity
+unit-000874,value,Run `connect-agent-account`.
+unit-000874,technical-statement,Call activity in `confirm-secret-store`.
+unit-000874,governed-by,unit-000001
+unit-000874,permission,unit-000049
+unit-000874,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000874,runs,unit-000170
+unit-000874,part-of,unit-000382
