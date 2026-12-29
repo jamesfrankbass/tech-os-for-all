@@ -14607,3 +14607,22 @@ unit-000891,dependency,unit-000050
 unit-000891,dependency,unit-000436
 unit-000891,value-type,text
 unit-000891,cardinality,exactly-one
+unit-000892,unit-of-governance-type,process-step
+unit-000892,value,"List each AI agent that acts for the owner, where it runs, what it costs and what it can reach."
+unit-000892,technical-statement,"The agent MUST read the `estate-register`, `tool-register` and `secret-register` on the `main-branch` of the repository whose working copy it runs in. It MUST list itself, each `ai-agent` it finds in the owner's accounts, connections and `task-register`, and each the owner named in the `session`. It MUST find what each can reach from its connections, tools and sign-ins, never by trying them. It MUST look up each plan and fee on the provider's own pages. It MUST name each new `record` under FOUNDATION.md section 4 rules 2, 5, 6 and 8, and MUST NOT write a secret, as `no-secret-in-register` defines one."
+unit-000892,governed-by,unit-000001
+unit-000892,permission,unit-000049
+unit-000892,name-evidence,unit-000072: An imperative verb names the action.
+unit-000892,dependency,unit-000359
+unit-000892,dependency,unit-000503
+unit-000892,dependency,unit-000855
+unit-000892,dependency,unit-000148
+unit-000892,dependency,unit-000050
+unit-000892,dependency,unit-000442
+unit-000892,dependency,unit-000302
+unit-000892,dependency,unit-000002
+unit-000892,dependency,unit-000376
+unit-000892,needs,unit-000147
+unit-000892,produces,unit-000891
+unit-000892,status,active
+unit-000892,performer,agent
