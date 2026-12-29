@@ -9094,7 +9094,7 @@ unit-000501,value-type,text
 unit-000501,cardinality,any
 unit-000502,unit-of-governance-type,definition
 unit-000502,value,The attribute on a service call's record stating whether its owner approves each use of the call.
-unit-000502,technical-statement,"Key `use-approval`. Value: each-use: the caller asks the `owner` before every use. standing: the owner approved the `service-call` once, when it was declared."
+unit-000502,technical-statement,"Key `use-approval`. Value: each-use: the caller asks the `owner` before every use. standing: the owner approved the `service-call` once, when it was declared. For its proof, a `register-entry` of the same run naming the call is that yes, for one use; without one `prove-service-call` MUST NOT make it."
 unit-000502,governed-by,unit-000001
 unit-000502,permission,unit-000049
 unit-000502,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
