@@ -16162,3 +16162,17 @@ unit-000948,dependency,unit-000477
 unit-000948,dependency,unit-000918
 unit-000948,value-type,text
 unit-000948,cardinality,exactly-one
+unit-000949,unit-of-governance-type,parameter
+unit-000949,value,"A text naming the one version of a page that its approver approved, set by that person."
+unit-000949,technical-statement,"The `page-proposal` as the approver's last reply left it, with `page-preview`'s mark and commit, its `page-design-state` line and who approved. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is served, only where rule `keep-register-private` allows it; elsewhere the step is ACTION, asking for a private one. A later run MUST read the page's latest there. It covers no other version, except one differing only by an exact change the approver stated, whose mark and commit the agent MUST add. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000949,governed-by,unit-000001
+unit-000949,permission,unit-000049
+unit-000949,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000949,dependency,unit-000947
+unit-000949,dependency,unit-000948
+unit-000949,dependency,unit-000478
+unit-000949,dependency,unit-000054
+unit-000949,dependency,unit-000375
+unit-000949,dependency,unit-000376
+unit-000949,value-type,text
+unit-000949,cardinality,exactly-one
