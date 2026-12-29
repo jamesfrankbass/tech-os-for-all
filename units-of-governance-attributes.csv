@@ -14541,3 +14541,12 @@ unit-000886,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000886,runs,unit-000872
 unit-000886,part-of,unit-000389
 unit-000886,predecessor,unit-000885
+unit-000887,unit-of-governance-type,call-activity
+unit-000887,value,Run `make-secret-page`.
+unit-000887,technical-statement,Call activity in `confirm-domain-name-host`.
+unit-000887,governed-by,unit-000001
+unit-000887,permission,unit-000049
+unit-000887,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000887,runs,unit-000868
+unit-000887,part-of,unit-000390
+unit-000887,predecessor,unit-000722
