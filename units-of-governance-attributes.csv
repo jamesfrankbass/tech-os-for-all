@@ -4378,7 +4378,7 @@ unit-000331,performer,person
 unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
 unit-000332,unit-of-governance-type,process-step
 unit-000332,value,"Confirm the main branch holds the catalogue at the chosen commit, exactly as given. Take that commit if it does not, keeping the repository's own records."
-unit-000332,technical-statement,"Before writing, it MUST show the connected account may administer the repository, not moved to another account; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the adopted catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept and repointed from retired records, passes its validator; and, where readable, FOUNDATION.md section 8 permits whoever opens the pull request. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request, closing an issue recording approval, after check `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
+unit-000332,technical-statement,"Before writing, it MUST show the connected account may administer the repository, which has not moved; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept and repointed from retired records, passes its validator against main; and, where readable, FOUNDATION.md section 8 permits the pull request's author. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request, closing an issue recording approval, after check `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
 unit-000332,governed-by,unit-000001
 unit-000332,permission,unit-000049
 unit-000332,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4724,7 +4724,9 @@ ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""
 ask ""$repo/compare/main...$head"" --jq '.ahead_by | tostring'; rc=$?
 [ $rc -eq 5 ] && later
 if [ $rc -ne 0 ] || [ ""$out"" != ""0"" ]; then
+  out=$(gh pr view ""$request"" --repo ""$INPUT_REPOSITORY_NAME"" --json reviewDecision --jq .reviewDecision 2>&1) || case ""$refusal"" in *""erge commits are""*) ;; *) case ""$out"" in *""rate limit""*|*""HTTP 5""*|*""error connecting""*|*imeout*|*""timed out""*) later;; esac; stop ""ask your agent to run this step again; pull request #$request is open but not merged ($refusal), and whether it needs a review could not be read ($(said))."";; esac; review=$out
   case ""$refusal"" in *""erge commits are not allowed""*) stop ""in the settings of repository $INPUT_REPOSITORY_NAME, allow merge commits, then tell your agent; pull request #$request holds the update, and the repository host refuses merge commits."";; esac
+  case ""$review $refusal"" in *REVIEW_REQUIRED*|*CHANGES_REQUESTED*|*""approving review""*) stop ""have someone with review rights on repository $INPUT_REPOSITORY_NAME approve pull request #$request on the repository host, or, only where you set that review yourself, remove it from the settings of its main branch, then tell your agent."";; esac
   stop ""ask your agent to run this step again; pull request #$request holds the update and is open but not merged ($refusal).""
 fi
 tidy
