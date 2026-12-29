@@ -18689,3 +18689,11 @@ unit-001144,produces,unit-001140
 unit-001144,status,active
 unit-001144,performer,person
 unit-001144,manual-reason,"Only the owner can sign in to their own accounts, accept a provider's terms and pay."
+unit-001145,unit-of-governance-type,call-activity
+unit-001145,value,Run `draft-estate-choice-list`.
+unit-001145,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001145,governed-by,unit-000001
+unit-001145,permission,unit-000049
+unit-001145,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001145,runs,unit-001141
+unit-001145,part-of,unit-000318
