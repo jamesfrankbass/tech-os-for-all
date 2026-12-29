@@ -13488,3 +13488,19 @@ unit-000852,dependency,unit-000160
 unit-000852,dependency,unit-000341
 unit-000852,value-type,text
 unit-000852,cardinality,exactly-one
+unit-000853,unit-of-governance-type,process-step
+unit-000853,value,"Give or withdraw each access the owner confirmed, at its provider. Then read there who can get in."
+unit-000853,technical-statement,"The agent MUST compare the people each provider lets in with the `access-holder` values on the main branch. Where its access allows, it MUST make each change the reply to `person-checklist` approved, an invitation or removal by name, at the lowest level the person's `duty` needs. It MUST NOT withdraw an `owner`'s access, its own, or any the owner did not name. It MUST then read each provider again. Each shared sign-in a withdrawn person knew is an `owner-action`: make a new secret, then cancel the old. That, and what the agent may not change or read, goes in `access-change-state`."
+unit-000853,governed-by,unit-000001
+unit-000853,permission,unit-000049
+unit-000853,name-evidence,unit-000072: An imperative verb names the action.
+unit-000853,dependency,unit-000354
+unit-000853,dependency,unit-000413
+unit-000853,dependency,unit-000047
+unit-000853,dependency,unit-000359
+unit-000853,needs,unit-000147
+unit-000853,needs,unit-000426
+unit-000853,needs,unit-000420
+unit-000853,produces,unit-000852
+unit-000853,status,active
+unit-000853,performer,agent
