@@ -9781,11 +9781,182 @@ unit-000515,dependency,unit-000437
 unit-000515,value-type,text
 unit-000515,cardinality,exactly-one
 unit-000519,unit-of-governance-type,process-step
-unit-000519,value,List every field that each declared read call really returns. Mark each one the field register lacks as new.
-unit-000519,technical-statement,"Reads the `tool-register` and the `field-register` on the main branch of the repository whose working copy it runs in, and the `call-log`; writes nothing to the repository. It MUST make no call. It MUST take each `reply-field` from each `seen-field` that the `call-log` holds for a `service-call` whose `call-kind` is read, and MUST compare it with the documentation. `field-checklist` holds what its record states."
+unit-000519,value,"List each field of a real reply that the field register lacks, holds differently or leaves undecided."
+unit-000519,technical-statement,"Reads the `tool-register`, `field-register`, `task-register` and `estate-register` on the main branch of the repository whose working copy it runs in, the `task-log` and the `call-log`; writes nothing to the repository. It MUST make no call. It MUST take each `reply-field` from each `seen-field` that the `call-log` holds for a `service-call` whose `call-kind` is read, and compare it with the `field-register`. `field-checklist` holds what its record states."
 unit-000519,governed-by,unit-000001
 unit-000519,permission,unit-000049
 unit-000519,name-evidence,unit-000072: An imperative verb names the action.
+unit-000519,script,"set -uf
+command -v python3 >/dev/null 2>&1 || { echo ""ACTION: install Python 3 on the machine your agent runs on; this step needs it.""; exit 1; }
+program='import base64, csv, datetime, io, json, os, re, subprocess, sys, time
+REPO = ""repos/{owner}/{repo}""
+def end(word, text):
+    text = re.sub(""[^ -~]+"", "" "", text)
+    for secret in SECRETS: text = text.replace(secret, ""(secret)"")
+    print(""%s: %s"" % (word, text)); sys.exit({""CONFIRMED"": 0, ""FIXED"": 0, ""ACTION"": 1, ""INVALID"": 2, ""WAITING"": 3}[word])
+SECRETS = []
+def broken(kind, *rest): print(""ACTION: ask your agent to look at this step; it stopped on a fault of the kind %s."" % kind.__name__)
+sys.excepthook = broken
+def host(path, body=None, method=None, may=()):
+    """"""One request to the repository host. Gives None where it answers with a code named in may.""""""
+    command = [""gh"", ""api"", path] + ([""-X"", method or ""POST"", ""--input"", ""-""] if body is not None else [])
+    try: done = subprocess.run(command, input=json.dumps(body) if body is not None else """", capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired: end(""WAITING"", ""the repository host did not answer in two minutes. Your agent runs this step again later."")
+    except OSError: end(""ACTION"", ""ask your agent to install the program that reaches the repository host, named gh; it is missing."")
+    if done.returncode == 0:
+        try: return json.loads(done.stdout)
+        except ValueError: end(""WAITING"", ""the repository host gave an answer that cannot be read. Your agent runs this step again later."")
+    code = re.search(""HTTP ([0-9]{3})"", done.stderr + done.stdout)
+    code = code.group(1) if code else """"
+    limited = ""rate limit"" in (done.stderr + done.stdout).lower()
+    if code in may and not limited: return None
+    if code in (""401"", ""403"", ""404"", ""410"") and not limited: end(""ACTION"", ""allow your agent to reach %s of the repository it is working in; the repository host answered %s."" % (""the branch call-log"" if ""call-log"" in path or body is not None else ""the files"", code))
+    if code in (""400"", ""409"", ""422""): end(""ACTION"", ""ask your agent to look at the request %s; the repository host refused it with %s."" % (path.replace(REPO, """").split(""?"")[0], code))
+    end(""WAITING"", ""the repository host did not answer. Your agent runs this step again later."")
+BLOBS, TREES = {}, {}
+def files(commit):
+    if commit not in TREES:
+        tree = host(""%s/git/trees/%s?recursive=1"" % (REPO, commit))
+        if tree.get(""truncated""): end(""ACTION"", ""ask your agent how to list the files of the repository; it holds more than the repository host lists at once."")
+        TREES[commit] = {item[""path""]: item[""sha""] for item in tree[""tree""] if item[""type""] == ""blob""}
+    return TREES[commit]
+def rows(sha, path):
+    if sha not in BLOBS:
+        try: BLOBS[sha] = list(csv.reader(io.StringIO(base64.b64decode(host(""%s/git/blobs/%s"" % (REPO, sha))[""content""]).decode(""utf-8""), newline=""""), strict=True))[1:]
+        except (ValueError, csv.Error): BLOBS[sha] = [None]
+        if [1 for row in BLOBS[sha] if not row or len(row) != (3 if path.endswith(""-attributes.csv"") else 2)]: end(""ACTION"", ""ask your agent to correct the file %s; it cannot be read as a table."" % path)
+    return BLOBS[sha]
+def table(commit, name):
+    """"""The records of one dataset at one commit: name of the record -> its number and its rows. None where it is not there.""""""
+    paths = [name + "".csv"", name + ""-attributes.csv""]
+    held = [files(commit).get(path) for path in paths]
+    if held == [None, None]: return None
+    if None in held: end(""ACTION"", ""ask your agent to restore the missing table of %s; only one of its two tables is there."" % name)
+    named, found = {}, {}
+    for number, item in rows(held[0], paths[0]): named[number] = item; found[item] = {""id"": number, ""rows"": []}
+    for number, key, text in rows(held[1], paths[1]):
+        if number not in named: end(""ACTION"", ""ask your agent to correct the file %s; it names a record that the other table lacks."" % paths[1])
+        found[named[number]][""rows""].append((key, text))
+    return found
+def live(records): return {name: item for name, item in (records or {}).items() if (""status"", ""retired"") not in item[""rows""]}
+def every(item, key): return [text for held, text in item[""rows""] if held == key]
+def one(item, key): return (every(item, key) or [""""])[0]
+def moment(text):
+    try: return datetime.datetime.strptime(text, ""%Y-%m-%dT%H:%M:%SZ"")
+    except ValueError: return None
+def start(register):
+    """"""Reads the main branch and the logs. Ends the step where the register is not there or not private.""""""
+    global HEAD, CALLS, FIELDS, TASKS, AGENTS, LOG, TASKLOG, LOGHEAD
+    about = host(REPO)
+    if about.get(""private"") is not True: end(""ACTION"", ""make the repository private, or move its registers to a private one; rule keep-register-private allows no other place."")
+    HEAD = host(REPO + ""/git/ref/heads/main"")[""object""][""sha""]
+    CALLS = live(table(HEAD, ""tool-register"")); FIELDS = live(table(HEAD, ""field-register"")); TASKS = live(table(HEAD, ""task-register""))
+    AGENTS = [name for name, item in live(table(HEAD, ""estate-register"")).items() if one(item, ""asset-kind"") == ""ai-agent""]
+    if not CALLS and not (register == ""field-register"" and FIELDS): end(""CONFIRMED"", ""the main branch declares no service call, so there is nothing to %s."" % (""prove"" if register == ""tool-register"" else ""compare""))
+    read_log()
+    ref = host(REPO + ""/git/ref/heads/task-log"", may=(""404"",))
+    TASKLOG = (table(ref[""object""][""sha""], ""task-log"") if ref else None) or {}
+def read_log():
+    global LOG, LOGHEAD
+    ref = host(REPO + ""/git/ref/heads/call-log"", may=(""404"", ""409""))
+    LOGHEAD = ref[""object""][""sha""] if ref else None
+    LOG = (table(LOGHEAD, ""call-log"") if ref else None) or {}
+def history():
+    """"""Which commit the main branch stood at, for each moment the logs name.""""""
+    global LINE
+    if ""LINE"" in globals(): return LINE
+    times = [moment(one(item, key)) for held, key in ((LOG, ""use-time""), (TASKLOG, ""end-time"")) for item in held.values()]
+    times = sorted(when for when in times if when)
+    LINE, page = {}, 1
+    while times:
+        got = host(""%s/commits?sha=%s&since=%s&per_page=100&page=%d"" % (REPO, HEAD, times[0].strftime(""%Y-%m-%dT%H:%M:%SZ""), page))
+        for item in got: LINE[item[""sha""]] = (moment(item[""commit""][""committer""][""date""]), item[""parents""][0][""sha""] if item[""parents""] else None)
+        if len(got) < 100: break
+        page += 1
+    return LINE
+def main_at(when):
+    commit, line = HEAD, history()
+    while commit in line and not (line[commit][0] and line[commit][0] <= when): commit = line[commit][1]
+    return commit
+def same_record(call, when):
+    """"""Whether the call was declared at that moment as it is declared now.""""""
+    commit = main_at(when)
+    before = live(table(commit, ""tool-register"")).get(call) if commit else None
+    return bool(before) and sorted(before[""rows""]) == sorted(CALLS[call][""rows""])
+def current_use(call):
+    """"""The use of the call in the log where it counts: passed, by a caller the call allows, since its record last changed.""""""
+    use = LOG.get(call)
+    when = moment(one(use, ""use-time"")) if use else None
+    if not when or one(use, ""use-result"") != ""passed"" or one(use, ""use-caller"") not in every(CALLS[call], ""permitted-caller""): return None
+    return use if same_record(call, when) else None
+def callers(call):
+    names = every(CALLS[call], ""permitted-caller"")
+    return [name for name in names if name not in TASKS and name in AGENTS], [name for name in names if name in TASKS]
+def task_point(call, tasks):
+    """"""What stands where only scheduled tasks may make a call that has no current passed use: (settled later, text).""""""
+    ran = []
+    for task in tasks:
+        when = moment(one(TASKLOG.get(task, {""rows"": []}), ""end-time""))
+        if not when or not same_record(call, when): continue
+        then = main_at(when)
+        old = live(table(then, ""task-register"")).get(task)
+        if not old or sorted(old[""rows""]) != sorted(TASKS[task][""rows""]): continue
+        words = set(re.findall(""[A-Za-z0-9_./-]+"", one(TASKS[task], ""task-command"")))
+        words = {word[2:] if word.startswith(""./"") else word for word in words}
+        if [1 for path in words if files(then).get(path) != files(HEAD).get(path)]: continue
+        ran.append(task)
+    if not ran: return True, ""%s waits for the next run of %s"" % (call, "" or "".join(tasks))
+    use = LOG.get(call)
+    failed = use and one(use, ""use-result"") == ""failed""
+    return False, ""ask your agent to look at the task %s: it ran, but %s %s"" % ("" and "".join(ran), ""its latest use of"" if failed else ""the call log holds no use of"", call + ("" failed"" if failed else """"))
+def lacks(item, keys): return [key for key in keys.split() if not every(item, key)]
+CALL_KEYS = ""call-asset call-kind call-address call-purpose call-limit call-secret permitted-caller use-approval proof-item""
+FIELD_KEYS = ""field-call field-path field-type personal-data documented mirrored""
+start(""field-register"")
+unproved, waits, faults = [], [], []
+seen, reads = {}, [call for call in sorted(CALLS) if one(CALLS[call], ""call-kind"") == ""read""]
+for call in reads:
+    use = current_use(call)
+    if use:
+        if [text for text in every(use, ""seen-field"") if "" "" not in text.strip()]: faults.append(""ask your agent to correct the call log of %s; a seen-field there gives no field-type"" % call); continue
+        seen[call] = dict(text.rsplit("" "", 1) for text in every(use, ""seen-field""))
+        continue
+    agents, tasks = callers(call)
+    later, text = task_point(call, tasks) if tasks and not agents else (False, """")
+    if later: waits.append(text)
+    elif text: faults.append(text)
+    else: unproved.append(call)
+if unproved: faults.append(""run confirm-tool-register first for these calls, whose replies the call log does not hold: "" + "", "".join(unproved))
+held, points, unseen = {}, [], []
+suggested = set(FIELDS)
+def new_name(call, path):
+    words = re.sub(r""([a-z0-9])([A-Z])"", r""\1 \2"", call + "" "" + re.sub(r""%[0-9A-F]{2}|\{key\}"", "" "", path))
+    words = re.findall(r""[a-z]+"", words.lower())
+    for count in range(1, 5):
+        name = ""-"".join(words[-count:])
+        if name and name not in suggested: suggested.add(name); return name
+    return ""choose a name""
+for name in sorted(FIELDS):
+    item = FIELDS[name]
+    call, path, missing = one(item, ""field-call""), one(item, ""field-path""), lacks(item, FIELD_KEYS)
+    place = ""%s (%s %s, %s)"" % (name, call, path, one(item, ""field-type"") or ""no type"")
+    if (call, path) in held: points.append(""%s: the same place as %s; retire one"" % (place, held[call, path])); continue
+    held[call, path] = name
+    if call and call not in reads: points.append(""%s: no declared read call; retire it"" % place)
+    elif call in seen and path not in seen[call] and one(item, ""documented"") != ""yes"": points.append(""%s: gone from the reply and not in the documentation; retire it"" % place)
+    elif missing: points.append(""%s: no value yet for %s"" % (place, "", "".join(missing)))
+    elif call in seen and path in seen[call] and seen[call][path] != one(item, ""field-type""): points.append(""%s: registered as %s, seen as %s"" % (place, one(item, ""field-type""), seen[call][path]))
+    elif call in seen and path not in seen[call]: unseen.append(name)
+for call in sorted(seen):
+    for path in sorted(seen[call]):
+        if (call, path) not in held: points.append(""new: %s %s, %s, suggested name: %s"" % (call, path, seen[call][path], new_name(call, path)))
+listed = ""; "".join(""%d. %s"" % (count, text) for count, text in enumerate(points, 1))
+rest = "" %d fields are registered for %d read calls."" % (len(held), len(reads)) + ("" The latest reply left out these documented ones: %s."" % "", "".join(unseen) if unseen else """")
+if points: end(""ACTION"", ""decide each of these fields with your agent: "" + listed + ""."" + rest + ("" Also: %s."" % ""; "".join(faults + waits) if faults or waits else """"))
+if faults: end(""ACTION"", ""; "".join(faults + waits) + ""."" + rest)
+if waits: end(""WAITING"", ""; "".join(waits) + ""."" + rest)
+end(""CONFIRMED"", ""no field is new or needs a decision."" + rest)'
+python3 -I -c ""$program"""
 unit-000519,dependency,unit-000503
 unit-000519,dependency,unit-000511
 unit-000519,dependency,unit-000545
@@ -9793,6 +9964,9 @@ unit-000519,dependency,unit-000504
 unit-000519,dependency,unit-000544
 unit-000519,dependency,unit-000493
 unit-000519,dependency,unit-000495
+unit-000519,dependency,unit-000443
+unit-000519,dependency,unit-000442
+unit-000519,dependency,unit-000359
 unit-000519,needs,unit-000147
 unit-000519,produces,unit-000514
 unit-000519,prerequisite,unit-000170
