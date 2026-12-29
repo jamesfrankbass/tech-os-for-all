@@ -12294,3 +12294,17 @@ unit-000776,dependency,unit-000612
 unit-000776,member-of,unit-000295
 unit-000776,scope,wherever-adopted
 unit-000776,session-hook,pre-response
+unit-000777,unit-of-governance-type,rule
+unit-000777,value,"Each response must say what is new since the last one, and not repeat what was already said."
+unit-000777,technical-statement,"In a `session`, a `response` MUST hold, as far as `response-length` allows, what is new since the last `response` to that person, such as a result, an answer, a correction, a failure or a changed next step. It MUST NOT say again, in the same or other words, what an earlier `response` told that person, unless the person asks for it, another record requires it, or something new cannot be understood without it, then in one sentence. Where nothing is new and a `response` is still sent, it MUST say so in one line."
+unit-000777,governed-by,unit-000001
+unit-000777,permission,unit-000049
+unit-000777,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000777,rationale,"Messages that are nearly the same bury the one new fact in each. The person reads all of them to find it, or misses it (cost)."
+unit-000777,rule-execution,unit-000313
+unit-000777,dependency,unit-000303
+unit-000777,dependency,unit-000302
+unit-000777,dependency,unit-000297
+unit-000777,member-of,unit-000295
+unit-000777,scope,wherever-adopted
+unit-000777,session-hook,pre-response
