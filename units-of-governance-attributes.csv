@@ -4359,8 +4359,8 @@ unit-000327,technical-statement,"A record's number is the six digits of its `rec
 unit-000327,governed-by,unit-000001
 unit-000327,permission,unit-000049
 unit-000327,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000327,rule-execution,unit-000792
 unit-000327,rationale,"A later catalogue record given the number of a record the repository added would force one of the two to be renumbered, breaking every reference to it, or would block the update."
-unit-000327,rule-execution,unit-000215
 unit-000327,dependency,unit-000003
 unit-000327,dependency,unit-000192
 unit-000327,dependency,unit-000205
