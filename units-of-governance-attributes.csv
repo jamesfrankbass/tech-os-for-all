@@ -9236,7 +9236,7 @@ unit-000512,value-type,text
 unit-000512,cardinality,exactly-one
 unit-000516,unit-of-governance-type,process-step
 unit-000516,value,"List each declared service call, and each other call you or a scheduled task makes or needs. Fill in every detail the documentation gives."
-unit-000516,technical-statement,"The agent MUST read the `tool-register` and `task-register` on the main branch of the repository whose working copy it runs in. It MUST look for each other `service-call` in its connections and tools, each `task-command` with the files it runs, and what the owner said. It MUST read the published documentation of each service, and suggest each value it can work out, in the form `register-entry` allows. It MUST NOT write a secret (`no-secret-in-register`). `call-checklist` and `proving-agent` hold what their records state."
+unit-000516,technical-statement,"The agent MUST read the `tool-register` and `task-register` on the main branch of the repository whose working copy it runs in. It MUST look for each other `service-call` in its connections and tools, each `task-command` with the files it runs, and what the owner said. It MUST read the published documentation of each service, and suggest each value it can work out, in the form `register-entry` allows. It MUST suggest a new call only as rule `declare-call-once` allows, named by what it does. It MUST NOT write a secret (`no-secret-in-register`). `call-checklist` and `proving-agent` hold what their records state."
 unit-000516,governed-by,unit-000001
 unit-000516,permission,unit-000049
 unit-000516,name-evidence,unit-000072: An imperative verb names the action.
