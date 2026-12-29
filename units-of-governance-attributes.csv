@@ -6569,7 +6569,7 @@ def entries():
         for text in given.get(""view-address"", []):
             if text.lower() != ""none"" and not re.fullmatch(""(person|ai-agent): [^ ]+"", text): bad(""give each view-address of %s as person or ai-agent, a colon, a space and the address."" % item)
         for text in given.get(""name-destination"", []):
-            if text.lower() != ""none"" and not re.fullmatch(""(website|email|other) ([*][.])?([a-z0-9_]([a-z0-9_-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?: [a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give each name-destination of %s as website, email or other, a space, the full name in lower case, a colon, a space and the name of the item it must reach; or as none alone."" % item)
+            if text != ""none"" and not re.fullmatch(""(website|email|other) ([*][.])?([a-z0-9_]([a-z0-9_-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?: [a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give each name-destination of %s as website, email or other, a space, the full name in lower case, a colon, a space and the name of the item it must reach; or as none alone."" % item)
         for text in given.get(""page-address"", []):
             if not re.fullmatch(""https:[/][/]([a-z0-9]([a-z0-9-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?(:(?!443(/|$))[0-9]+)?(/[A-Za-z0-9._~%!$&()*+;=:/-]*)?"", text): bad(""give the page-address of %s as a secure web address: https, a colon, two slashes, the host in lower case and the path, with no port 443, space, question mark, number sign or sign-in detail."" % item)
         for text in given.get(""page-source"", []):
@@ -6680,8 +6680,10 @@ for register in SHAPES:
         for text in now.get(""mirror-path"", []):
             if re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}: .+"", text) and text.split("":"")[0] not in known[""store-asset""][0]: bad(""give the mirror-path of the item %s of the dataset register with the name of an asset the estate register holds before the colon; %s is not one."" % (name, text.split("":"")[0]))
         for text in now.get(""name-destination"", []):
-            if text.lower() == ""none"": continue
             home = """".join(now.get(""location"", [])).lower()
+            if now.get(""asset-kind"") != [""service""] or not re.fullmatch(""([a-z0-9-]+[.])+[a-z0-9-]+"", home): bad(""leave out the name-destination of the item %s of the estate register; it marks the record of a domain name, whose asset-kind is service and whose location is that name alone."" % name)
+            if text == ""none"" and len(now[""name-destination""]) > 1: bad(""give the name-destination of the item %s of the estate register as none alone, or as each one it has."" % name)
+            if text == ""none"": continue
             if not home or not (""."" + text.split("": "")[0].split("" "")[-1]).endswith(""."" + home): bad(""give the name-destination of the item %s of the estate register for the name its location holds, or for a name below it; %s is neither."" % (name, text.split("": "")[0].split("" "")[-1]))
             if text.split("": "")[-1] == name: bad(""give the name-destination of the item %s of the estate register as another item; a name does not point at itself."" % name)
             if text.split("": "")[-1] not in known[""store-asset""][0]: bad(""give the name-destination of the item %s of the estate register with the name of an asset the estate register holds after the colon; %s is not one."" % (name, text.split("": "")[-1]))
