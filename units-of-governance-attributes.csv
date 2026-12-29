@@ -13423,3 +13423,11 @@ unit-000830,dependency,unit-000414
 unit-000830,dependency,unit-000837
 unit-000830,dependency,unit-000317
 unit-000830,scope,wherever-adopted
+unit-000847,unit-of-governance-type,call-activity
+unit-000847,value,Run `connect-agent-account`.
+unit-000847,technical-statement,Call activity in `confirm-organisation-register`.
+unit-000847,governed-by,unit-000001
+unit-000847,permission,unit-000049
+unit-000847,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000847,runs,unit-000170
+unit-000847,part-of,unit-000831
