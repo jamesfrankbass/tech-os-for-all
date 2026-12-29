@@ -2814,6 +2814,7 @@ unit-000219,technical-statement,"A review round MUST NOT start while another is 
 unit-000219,governed-by,unit-000001
 unit-000219,permission,unit-000049
 unit-000219,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000219,scope,wherever-adopted
 unit-000219,rationale,"Each branch has to contain the latest main branch, so a second open round forces one of the two to be rebuilt."
 unit-000219,rule-execution,unit-000215
 unit-000219,dependency,unit-000057
@@ -2821,7 +2822,6 @@ unit-000219,dependency,unit-000056
 unit-000219,dependency,unit-000210
 unit-000219,member-of,unit-000209
 unit-000219,member-of,unit-000111
-unit-000219,scope,catalogue
 unit-000220,unit-of-governance-type,rule
 unit-000220,value,Each waiting request must name what it waits for.
 unit-000220,technical-statement,"A request whose `request-status` is waiting, and a request whose open review round cannot proceed, MUST name in its issue the request, decision or event it waits for."
