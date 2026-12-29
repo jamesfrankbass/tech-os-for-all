@@ -17564,3 +17564,12 @@ unit-001052,dependency,unit-000578
 unit-001052,dependency,unit-000416
 unit-001052,value-type,text
 unit-001052,cardinality,exactly-one
+unit-001053,unit-of-governance-type,parameter
+unit-001053,value,"A text naming whether exposed secrets are cancelled and replaced and lost accounts regained, set by the step that does it."
+unit-001053,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only when each exposed secret is refused or its issuer no longer lists it; each replacement works and is kept only where approved; and whoever approved is in each lost account, with an unexposed second way in and no access the approval does not keep. For an account finally refused, it is enough that nothing trusts it or its secrets, and its asset is rebuilt or given up as approved. It MUST be WAITING only for a provider, else ACTION, naming each act. It MUST NOT hold a secret."
+unit-001053,governed-by,unit-000001
+unit-001053,permission,unit-000049
+unit-001053,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001053,dependency,unit-000190
+unit-001053,value-type,text
+unit-001053,cardinality,exactly-one
