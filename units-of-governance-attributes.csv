@@ -12565,3 +12565,15 @@ unit-000796,dependency,unit-000011
 unit-000796,dependency,unit-000013
 unit-000796,dependency,unit-000020
 unit-000796,member-of,unit-000143
+unit-000797,unit-of-governance-type,rule
+unit-000797,value,"Each stop for a person must ask them, in one message, for everything they can answer then."
+unit-000797,technical-statement,"A stop is a point in a run where the agent asks a person. It MUST ask each person, in one message, for every question that is a `due-step`, and for anything else the agent then knows it will need from them that no later question asks for. Between stops the agent MUST run every other `due-step`. A value the agent can work out MUST be offered as a suggestion, not asked as an open question. Decisions on separate changes MAY be recorded one by one, in the same sitting."
+unit-000797,governed-by,unit-000001
+unit-000797,permission,unit-000049
+unit-000797,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000797,rationale,Asking one question at a time turns one sitting into many.
+unit-000797,rule-execution,unit-000313
+unit-000797,dependency,unit-000796
+unit-000797,member-of,unit-000143
+unit-000797,scope,wherever-adopted
+unit-000797,session-hook,pre-response
