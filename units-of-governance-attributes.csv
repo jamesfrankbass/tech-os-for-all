@@ -16626,3 +16626,17 @@ unit-000981,needs,unit-000147
 unit-000981,produces,unit-000970
 unit-000981,status,active
 unit-000981,performer,agent
+unit-000982,unit-of-governance-type,process-step
+unit-000982,value,"Look at the example. Approve the option in one reply, or name what you want changed. Do each action it lists, guided by your agent."
+unit-000982,technical-statement,"The agent MUST show `entry-option-proposal` whole, in one message, and say what the reply approves: writing each `register-entry`, as rule `register-checks` requires, building each thing named, and each cost, shown apart. Where a reply changes a value, the agent MUST show, in that stop, each thing the change alters. The owner's last reply in that stop, given after seeing them, is the approval: it sets `entry-option-approval` and each `register-entry`. The agent MUST guide each action the proposal lists for the owner within that stop, as rule `guide-each-screen` requires."
+unit-000982,governed-by,unit-000001
+unit-000982,permission,unit-000049
+unit-000982,name-evidence,unit-000072: An imperative verb names the action.
+unit-000982,dependency,unit-000460
+unit-000982,dependency,unit-000423
+unit-000982,needs,unit-000970
+unit-000982,produces,unit-000971
+unit-000982,produces,unit-000420
+unit-000982,manual-reason,Only the owner can say who may enter data and what an entry may change. This safeguard stops an agent opening a way into the datasets by itself.
+unit-000982,status,active
+unit-000982,performer,person
