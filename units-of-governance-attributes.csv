@@ -12039,3 +12039,21 @@ unit-001161,dependency,unit-000047
 unit-001161,dependency,unit-000205
 unit-001161,member-of,unit-000572
 unit-001161,preferred-term,process brief
+unit-001156,unit-of-governance-type,parameter
+unit-001156,value,"A choice naming where a briefed process will be authorised, set by the step that settles it."
+unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process, new or found, is to be authorised in the `repository` and in the `catalogue`. The value MUST be both where the owner said so and may write to a `catalogue` other than the `repository`, and only there. existing: otherwise, where the owner confirmed a process found, which is used, or changed where it is authorised. repository: otherwise, a new one is built for the `repository` alone."
+unit-001156,governed-by,unit-000001
+unit-001156,permission,unit-000049
+unit-001156,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001156,dependency,unit-001161
+unit-001156,dependency,unit-000578
+unit-001156,dependency,unit-000148
+unit-001156,dependency,unit-000047
+unit-001156,dependency,unit-000145
+unit-001156,dependency,unit-000205
+unit-001156,member-of,unit-000572
+unit-001156,value-type,enum
+unit-001156,cardinality,any
+unit-001156,allowed-value,existing
+unit-001156,allowed-value,repository
+unit-001156,allowed-value,both
