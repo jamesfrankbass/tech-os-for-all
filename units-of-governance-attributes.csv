@@ -18356,3 +18356,16 @@ unit-001114,produces,unit-000420
 unit-001114,status,active
 unit-001114,performer,person
 unit-001114,manual-reason,Only the owner can unlock the phone and act in its apps. This safeguard stops an agent copying private messages without a yes.
+unit-001115,unit-of-governance-type,process-step
+unit-001115,value,Build the receiving end as approved. Open the newest copy with the kept secret. Watch the next one arrive by itself.
+unit-001115,technical-statement,"The agent MUST build only what `phone-copy-approval` names. The phone's key MUST open one program, which adds a file to one folder once its name, size and checksum fit; the agent MUST show that this key cannot read, list, replace, delete or run anything else. The phone MUST send a copy only once it has stopped changing, and try again until received. A declared `scheduled-task` MUST open the smallest file first, then a whole copy, and give the agent counts and days only. It MUST then see a later copy arrive by itself, and one held back reported missing."
+unit-001115,governed-by,unit-000001
+unit-001115,permission,unit-000049
+unit-001115,name-evidence,unit-000072: An imperative verb names the action.
+unit-001115,needs,unit-000147
+unit-001115,needs,unit-001111
+unit-001115,produces,unit-001112
+unit-001115,prerequisite,unit-000170
+unit-001115,prerequisite,unit-000422
+unit-001115,status,active
+unit-001115,performer,agent
