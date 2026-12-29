@@ -14493,3 +14493,13 @@ unit-000881,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000881,runs,unit-000868
 unit-000881,part-of,unit-000387
 unit-000881,predecessor,unit-000686
+unit-000882,unit-of-governance-type,call-activity
+unit-000882,value,Run `seal-secret`.
+unit-000882,technical-statement,Call activity in `confirm-dataset-store`.
+unit-000882,governed-by,unit-000001
+unit-000882,permission,unit-000049
+unit-000882,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000882,runs,unit-000871
+unit-000882,part-of,unit-000387
+unit-000882,predecessor,unit-000881
+unit-000882,wait-reason,"unit-000685: Each secret is made there, and the page names it from the register. Asked first, the owner would paste a secret under a name no server accepts."
