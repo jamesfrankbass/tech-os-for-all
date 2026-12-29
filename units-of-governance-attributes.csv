@@ -885,7 +885,7 @@ unit-000091,governed-by,unit-000001
 unit-000091,permission,unit-000049
 unit-000091,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000091,rationale,"A first merge has no earlier round, issues or assessments for those rules to rely on."
-unit-000091,rule-execution,unit-000127
+unit-000091,rule-execution,unit-000197
 unit-000091,dependency,unit-000058
 unit-000091,dependency,unit-000080
 unit-000091,dependency,unit-000081
@@ -1229,8 +1229,9 @@ unit-000127,technical-statement,Placeholder. Applies rule `founding-merge-exempt
 unit-000127,governed-by,unit-000001
 unit-000127,permission,unit-000049
 unit-000127,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000127,replaced-by,unit-000197
 unit-000127,member-of,unit-000115
-unit-000127,status,placeholder
+unit-000127,status,retired
 unit-000128,unit-of-governance-type,governance-process
 unit-000128,value,Apply the follow writing templates rule within its scope.
 unit-000128,technical-statement,Placeholder. Applies rule `follow-writing-templates` within its scope; its steps are added in a later payload.
