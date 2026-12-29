@@ -832,7 +832,7 @@ unit-000087,name-evidence,unit-000071: Names the rule by the constraint it state
 unit-000087,session-hook,person-message
 unit-000087,session-hook,pre-action
 unit-000087,rationale,"Requests tracked only in chat sessions get lost, repeated or misdated."
-unit-000087,rule-execution,unit-000123
+unit-000087,rule-execution,unit-000215
 unit-000087,dependency,unit-000054
 unit-000087,dependency,unit-000055
 unit-000087,dependency,unit-000588
@@ -1192,8 +1192,9 @@ unit-000123,technical-statement,Placeholder. Applies rule `one-issue-per-request
 unit-000123,governed-by,unit-000001
 unit-000123,permission,unit-000049
 unit-000123,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000123,replaced-by,unit-000215
 unit-000123,member-of,unit-000115
-unit-000123,status,placeholder
+unit-000123,status,retired
 unit-000124,unit-of-governance-type,governance-process
 unit-000124,value,Apply the merge by pull request rule within its scope.
 unit-000124,technical-statement,Placeholder. Applies rule `merge-by-pull-request` within its scope; its steps are added in a later payload.
