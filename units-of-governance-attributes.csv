@@ -6307,7 +6307,7 @@ unit-000413,member-of,unit-000108
 unit-000413,value-type,text
 unit-000413,cardinality,at-most-one
 unit-000414,unit-of-governance-type,definition
-unit-000414,value,The dataset in which an owner declares every person who can use an estate asset of one tech estate.
+unit-000414,value,The dataset in which an owner declares every person who can use or who supplies an estate asset of one tech estate.
 unit-000414,technical-statement,"The `register` that rule `declare-every-person` requires, with the prefix person. Each `record` describes one person, whom its `variable` names. A record declares its person only when it holds `person-role` and `duty`, and is then complete."
 unit-000414,governed-by,unit-000001
 unit-000414,permission,unit-000049
