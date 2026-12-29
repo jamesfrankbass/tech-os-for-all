@@ -16215,3 +16215,22 @@ unit-000951,produces,unit-000477
 unit-000951,produces,unit-000947
 unit-000951,status,active
 unit-000951,performer,agent
+unit-000952,unit-of-governance-type,process-step
+unit-000952,value,Test the draft with each page check. Then show it where only its approver can open it.
+unit-000952,technical-statement,"It MUST run only where `page-design-state` is CONFIRMED or FIXED. The agent MUST run every `page-check` on `page-folder` as that step left it, and on its source. Where one fails, it MUST show nothing, and a further run starts at `draft-page`. Otherwise it MUST place exactly those files where `page-host-approval` says a preview is seen, and MUST see it open as its approver and refused to anyone else. It MUST NOT change the page, serve it at its `page-address` or send its address to anyone but the approver."
+unit-000952,governed-by,unit-000001
+unit-000952,permission,unit-000049
+unit-000952,name-evidence,unit-000072: An imperative verb names the action.
+unit-000952,dependency,unit-000918
+unit-000952,dependency,unit-000951
+unit-000952,dependency,unit-000922
+unit-000952,dependency,unit-000942
+unit-000952,needs,unit-000147
+unit-000952,needs,unit-000477
+unit-000952,needs,unit-000478
+unit-000952,needs,unit-000947
+unit-000952,produces,unit-000948
+unit-000952,prerequisite,unit-000170
+unit-000952,prerequisite,unit-000483
+unit-000952,status,active
+unit-000952,performer,agent
