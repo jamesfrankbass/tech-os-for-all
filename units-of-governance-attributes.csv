@@ -17794,3 +17794,17 @@ unit-001069,dependency,unit-000857
 unit-001069,dependency,unit-000859
 unit-001069,value-type,text
 unit-001069,cardinality,exactly-one
+unit-001070,unit-of-governance-type,parameter
+unit-001070,value,"A text naming the estate backup proposal as it was approved, set by the owner."
+unit-001070,technical-statement,"The `estate-backup-proposal` as the last reply in the approving step left it, set only by a yes. It names each asset the `owner` chose to keep without an `asset-backup`. The agent MUST record it on an `issue` beside the `estate-register`, only where rule `keep-register-private` allows, else the run ends with ACTION. It holds until a later one replaces it, and a later run MUST read the latest there. It MUST NOT hold a secret."
+unit-001070,governed-by,unit-000001
+unit-001070,permission,unit-000049
+unit-001070,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001070,dependency,unit-001069
+unit-001070,dependency,unit-000047
+unit-001070,dependency,unit-001068
+unit-001070,dependency,unit-000054
+unit-001070,dependency,unit-000359
+unit-001070,dependency,unit-000375
+unit-001070,value-type,text
+unit-001070,cardinality,exactly-one
