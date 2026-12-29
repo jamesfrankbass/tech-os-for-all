@@ -932,7 +932,7 @@ unit-000094,governed-by,unit-000001
 unit-000094,permission,unit-000049
 unit-000094,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000094,rationale,Governance only works if the people it binds can read it.
-unit-000094,rule-execution,unit-000130
+unit-000094,rule-execution,unit-000792
 unit-000094,dependency,unit-000019
 unit-000094,member-of,unit-000112
 unit-000094,scope,wherever-adopted
@@ -1251,8 +1251,9 @@ unit-000130,technical-statement,Placeholder. Applies rule `plain-language-value`
 unit-000130,governed-by,unit-000001
 unit-000130,permission,unit-000049
 unit-000130,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000130,replaced-by,unit-000792
 unit-000130,member-of,unit-000115
-unit-000130,status,placeholder
+unit-000130,status,retired
 unit-000131,unit-of-governance-type,governance-process
 unit-000131,value,Apply the precise technical statement rule within its scope.
 unit-000131,technical-statement,Placeholder. Applies rule `precise-technical-statement` within its scope; its steps are added in a later payload.
