@@ -18146,3 +18146,11 @@ unit-001099,permission,unit-000049
 unit-001099,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001099,dependency,unit-001098
 unit-001099,dependency,unit-001093
+unit-001100,unit-of-governance-type,definition
+unit-001100,value,The level of browser access at which a person enters a site through an account they hold elsewhere.
+unit-001100,technical-statement,"The level after `code-sign-in`. The person signs in during a `screen-takeover` in which no program is attached to the browser, as the other account may refuse one. Where it still refuses, a sign-in by mail at the same site is the next to try."
+unit-001100,governed-by,unit-000001
+unit-001100,permission,unit-000049
+unit-001100,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001100,dependency,unit-001099
+unit-001100,dependency,unit-001093
