@@ -17014,3 +17014,12 @@ unit-001014,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001014,runs,unit-001010
 unit-001014,part-of,unit-001006
 unit-001014,predecessor,unit-001013
+unit-001015,unit-of-governance-type,call-activity
+unit-001015,value,Run `record-register-entry`.
+unit-001015,technical-statement,Call activity in `confirm-dataset-classifier`.
+unit-001015,governed-by,unit-000001
+unit-001015,permission,unit-000049
+unit-001015,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001015,runs,unit-000422
+unit-001015,part-of,unit-001006
+unit-001015,predecessor,unit-001014
