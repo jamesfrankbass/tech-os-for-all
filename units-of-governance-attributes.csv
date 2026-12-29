@@ -17095,3 +17095,94 @@ unit-001021,dependency,unit-000054
 unit-001021,dependency,unit-000359
 unit-001021,dependency,unit-000375
 unit-001021,dependency,unit-000422
+unit-001022,unit-of-governance-type,process-step
+unit-001022,value,Add up what the estate assets cost each month. List each renewal that is near.
+unit-001022,technical-statement,Reads the `estate-register` and any `secret-register` on the `main-branch` of the repository whose working copy it runs in; writes nothing. Its result MUST be as `estate-tally` states.
+unit-001022,governed-by,unit-000001
+unit-001022,permission,unit-000049
+unit-001022,name-evidence,unit-000072: An imperative verb names the action.
+unit-001022,dependency,unit-000359
+unit-001022,dependency,unit-000148
+unit-001022,dependency,unit-000855
+unit-001022,needs,unit-000147
+unit-001022,produces,unit-001017
+unit-001022,prerequisite,unit-000170
+unit-001022,status,active
+unit-001022,script,"set -uf
+program='import csv, datetime, decimal, io, os, re, sys
+def table(path):
+    with io.open(path, encoding=""utf-8"", newline="""") as source: return list(csv.reader(source, strict=True))[1:]
+folder, today, home = sys.argv[1], datetime.date.fromisoformat(sys.argv[2]), sys.argv[3]
+def records(register):
+    held = {}
+    if not os.path.exists(""%s/%s.csv"" % (folder, register)): return []
+    for number, key, text in table(""%s/%s-attributes.csv"" % (folder, register)): held.setdefault(number, {})[key] = text.strip()
+    return [(name, held.get(number, {})) for number, name in table(""%s/%s.csv"" % (folder, register)) if held.get(number, {}).get(""status"") != ""retired""]
+assets, secrets = records(""estate-register""), records(""secret-register"")
+total, near, monthly, passed, wrong, unpriced, undated = {}, [], [], [], [], [], []
+for name, mine, charged in [(name, mine, True) for name, mine in assets] + [(""secret "" + name, mine, False) for name, mine in secrets]:
+    fee, date = mine.get(""monthly-fee"", """"), mine.get(""renewal-date"", """")
+    if not charged: pass
+    elif re.fullmatch(""(0|[1-9][0-9]*)([.][0-9]{1,2})? [A-Z]{3}"", fee): total[fee[-3:]] = total.get(fee[-3:], 0) + decimal.Decimal(fee[:-4])
+    elif not fee: unpriced.append(name)
+    else: wrong.append(name + "" (monthly-fee)"")
+    if date == ""monthly"" and charged: monthly.append(name)
+    elif not date: undated.append(name)
+    elif date != ""none"":
+        try: day = datetime.date.fromisoformat(date) if re.fullmatch(""[0-9]{4}-[0-9]{2}-[0-9]{2}"", date) else None
+        except ValueError: day = None
+        if day is None: wrong.append(name + "" (renewal-date)"")
+        elif day < today: passed.append((day, name))
+        elif (day - today).days <= 60: near.append((day, name))
+def dated(found): return "", "".join(""%s on %s"" % (name, day) for day, name in sorted(found))
+facts = ""The %d assets of %s cost %s a month."" % (len(assets), home, "" and "".join(""%.2f %s"" % (total[code], code) for code in sorted(total)) or ""no stated amount"")
+facts += "" Renewed or ending within 60 days: %s."" % (dated(near) or ""none"")
+facts += "" Charged every month: %s."" % ("", "".join(monthly) or ""none"")
+if unpriced: facts += "" Not in the total, because no fee is held: %s."" % "", "".join(unpriced)
+if undated: facts += "" No renewal date is held: %s."" % "", "".join(undated)
+faults = []
+if passed: faults.append(""say what became of each asset or secret whose renewal date has passed: %s"" % dated(passed))
+if wrong: faults.append(""give again each detail that is not in its form: %s"" % "", "".join(wrong))
+print("" "".join((""ACTION: %s. %s"" % (""; "".join(faults), facts) if faults else ""CONFIRMED: "" + facts).split()))'
+registers=""estate-register secret-register""
+repo='repos/{owner}/{repo}'
+ask() {
+  out=$(gh api ""$@"" 2>&1) && return 0
+  case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
+}
+said() { printf '%s\n' ""$out"" | sed -n 's/.*gh: //p; $p' | head -n 1 | cut -c 1-160; }
+later() { echo ""WAITING: the repository host did not answer ($(said)). Your agent runs this step again later.""; exit 3; }
+stop() { echo ""ACTION: $1""; exit 1; }
+need() { [ $1 -eq 0 ] && return 0; [ $1 -eq 5 ] && later; stop ""$2 ($(said)).""; }
+plain() { printf '%s' ""$1"" | tr - ' '; }
+command -v gh >/dev/null 2>&1 || stop ""install the repository host's command-line tool on the machine your agent runs on.""
+ask ""$repo"" --jq '""\(.full_name) \(.private)""'
+need $? ""allow your agent to read the repository it is working in""
+name=${out% *}; private=${out#* }
+ask ""$repo/git/ref/heads/main"" --jq .object.sha
+need $? ""allow your agent to read the branches of $name""
+ask ""$repo/git/trees/$out?recursive=1"" --jq 'if .truncated then ""- cut"" else (.tree[] | select(.type == ""blob"") | ""\(.path) \(.sha)"") end'
+need $? ""allow your agent to read the files of $name""
+listed=$out
+[ ""$listed"" != ""- cut"" ] || stop ""ask your agent how to list the files of $name; it holds more than the repository host lists at once.""
+work=$(mktemp -d) || stop ""free some space on the machine your agent runs on; it could not make a working folder.""
+trap 'rm -rf ""$work""' EXIT
+sha_of() { printf '%s\n' ""$listed"" | awk -v p=""$1"" '$1 == p { print $2 }'; }
+held=""""
+for reg in $registers; do
+  first=$(sha_of ""$reg.csv""); second=$(sha_of ""$reg-attributes.csv"")
+  [ -n ""$first$second"" ] || continue
+  { [ -n ""$first"" ] && [ -n ""$second"" ]; } || stop ""ask your agent to restore the missing table of the $(plain ""$reg"") of $name; the main branch holds only one of its two tables.""
+  for path in ""$reg.csv"" ""$reg-attributes.csv""; do
+    ask ""$repo/git/blobs/$(sha_of ""$path"")"" --jq .content
+    need $? ""allow your agent to read the file $path""
+    printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$path"" 2>/dev/null || stop ""ask your agent to run this step again; it could not read the copy of $path it received.""
+  done
+  held=""$held $reg""
+done
+[ -n ""$held"" ] || { echo ""CONFIRMED: the main branch of $name holds no estate register and no secret register, so there is nothing to add up.""; exit 0; }
+[ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
+found=$(python3 -I -c ""$program"" ""$work"" ""$(date -u +%Y-%m-%d)"" ""$name"" 2>&1) || stop ""ask your agent to correct the estate register and the secret register of $name; its tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
+printf '%s\n' ""$found""
+case ""$found"" in CONFIRMED:*) exit 0;; esac
+exit 1"
