@@ -12085,10 +12085,10 @@ unit-001158,technical-statement,Call activity in `conduct-session`.
 unit-001158,governed-by,unit-000001
 unit-001158,permission,unit-000049
 unit-001158,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001158,predecessor,unit-000767
 unit-001158,member-of,unit-000572
 unit-001158,runs,unit-001157
 unit-001158,part-of,unit-000313
-unit-001158,predecessor,unit-000599
 unit-001159,unit-of-governance-type,rule
 unit-001159,value,Each process built for a repository and the catalogue must have each version tested on the other's cases.
 unit-001159,technical-statement,"Applies where `process-destination` is both. A case: inputs, required result. Each limit, and each detail about a person or that `no-party-names` bars, MUST be a `parameter` in both versions, a detail's value only in the `repository`. Before the catalogue's version is authorised, the agent MUST write cases for each: usual, at and past each limit, details made up. An `ai-agent` with fresh context MUST run copies of both on every case, values alike, changing nothing real. A version failing one MUST be repaired and pass all, the repository's also in a real run. The catalogue's `request` MUST hold each case."
