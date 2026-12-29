@@ -17990,3 +17990,12 @@ unit-001084,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001084,runs,unit-000868
 unit-001084,part-of,unit-001078
 unit-001084,predecessor,unit-001083
+unit-001085,unit-of-governance-type,call-activity
+unit-001085,value,Run `seal-secret`.
+unit-001085,technical-statement,Call activity in `confirm-estate-backup`.
+unit-001085,governed-by,unit-000001
+unit-001085,permission,unit-000049
+unit-001085,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001085,runs,unit-000871
+unit-001085,part-of,unit-001078
+unit-001085,predecessor,unit-001084
