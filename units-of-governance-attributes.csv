@@ -18154,3 +18154,11 @@ unit-001100,permission,unit-000049
 unit-001100,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001100,dependency,unit-001099
 unit-001100,dependency,unit-001093
+unit-001101,unit-of-governance-type,definition
+unit-001101,value,The level of browser access at which a site asks for a key kept on the person's own device.
+unit-001101,technical-statement,"The level after `linked-sign-in`. The person uses another sign-in that the site offers, or adds a second such key for the agent's browser, in a `screen-takeover`. The key on the person's own device MUST NOT be copied."
+unit-001101,governed-by,unit-000001
+unit-001101,permission,unit-000049
+unit-001101,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
+unit-001101,dependency,unit-001100
+unit-001101,dependency,unit-001093
