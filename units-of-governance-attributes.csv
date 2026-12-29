@@ -3454,7 +3454,7 @@ unit-000242,member-of,unit-000209
 unit-000242,value-type,text
 unit-000242,cardinality,exactly-one
 unit-000243,unit-of-governance-type,parameter
-unit-000243,value,"A text naming the pull request that holds a closing batch's cards and one request's last commit in it, set by the step that drafts it."
+unit-000243,value,"A text naming a closing batch's pull request and one request's last commit in it, set by the step that drafts the batch."
 unit-000243,technical-statement,"Form: the pull request's number, a slash, the request's issue number, an at sign, and the 40-character ID of that request's last commit when the cards are presented. One value for each request in the batch, in the batch's order. It has no value where no request could be made final."
 unit-000243,governed-by,unit-000001
 unit-000243,permission,unit-000049
