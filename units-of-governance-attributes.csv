@@ -18541,3 +18541,11 @@ unit-001131,needs,unit-001127
 unit-001131,produces,unit-001128
 unit-001131,status,active
 unit-001131,performer,agent
+unit-001132,unit-of-governance-type,definition
+unit-001132,value,"A statement of whether one group of people is described and saved, and which group comes next."
+unit-001132,technical-statement,"The output of `describe-group-contacts`. The group is finished only when `contact-save-state` is CONFIRMED or FIXED and each of its people is described or left out. The agent MUST give the counts, the next group and how many remain, and MUST NOT start that one unless the owner says so or said so beforehand."
+unit-001132,governed-by,unit-000001
+unit-001132,permission,unit-000049
+unit-001132,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001132,dependency,unit-000047
+unit-001132,contains,unit-001128
