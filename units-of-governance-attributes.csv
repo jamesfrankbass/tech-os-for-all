@@ -6353,7 +6353,7 @@ unit-000416,value-type,text
 unit-000416,cardinality,at-most-one
 unit-000417,unit-of-governance-type,rule
 unit-000417,value,Each person who can use an estate asset must be declared with one role and what they do.
-unit-000417,technical-statement,"Each person who can sign in to an `estate-asset` or act on it MUST be named in an `access-holder` value of its `record` in the `estate-register`, by the `variable` of exactly one record in the `person-register` that is not `retired` and holds `person-role` and `duty`. An `ai-agent` named in an `access-holder` value MUST have a record in the `estate-register` whose `asset-kind` is ai-agent. A person whose record is retired MUST NOT be named in any `access-holder` value."
+unit-000417,technical-statement,"Each `estate-asset` whose `record` in the `estate-register` is not `retired` MUST hold at least one `access-holder` value, and one for each person who can sign in to it or act on it. Each value MUST be the `variable` of exactly one record in the `person-register` that is not retired and holds `person-role` and `duty`, or of an `ai-agent` whose record in the `estate-register` has the `asset-kind` ai-agent. A person whose record is retired MUST NOT be named in any `access-holder` value."
 unit-000417,governed-by,unit-000001
 unit-000417,permission,unit-000049
 unit-000417,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -6370,6 +6370,7 @@ unit-000417,dependency,unit-000017
 unit-000417,dependency,unit-000050
 unit-000417,dependency,unit-000349
 unit-000417,dependency,unit-000317
+unit-000417,dependency,unit-000316
 unit-000417,scope,wherever-adopted
 unit-000418,unit-of-governance-type,rule
 unit-000418,value,Each account that holds an estate asset must ask for a second proof at sign-in.
