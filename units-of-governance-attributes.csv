@@ -18400,3 +18400,11 @@ unit-001117,dependency,unit-000388
 unit-001117,dependency,unit-001050
 unit-001117,output,unit-001116
 unit-001117,status,placeholder
+unit-001118,unit-of-governance-type,call-activity
+unit-001118,value,Run `connect-agent-account`.
+unit-001118,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001118,governed-by,unit-000001
+unit-001118,permission,unit-000049
+unit-001118,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001118,runs,unit-000170
+unit-001118,part-of,unit-001117
