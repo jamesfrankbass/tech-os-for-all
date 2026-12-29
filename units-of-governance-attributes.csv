@@ -15899,3 +15899,18 @@ unit-000928,produces,unit-000420
 unit-000928,status,active
 unit-000928,performer,person
 unit-000928,manual-reason,"Only the owner can say who may approve a page, which pages stay open and what they will pay. This safeguard stops an agent choosing a host or publishing by itself."
+unit-000929,unit-of-governance-type,process-step
+unit-000929,value,"Do each action on the list your agent gives you, as guided. Make no secret yet: a later page asks for it."
+unit-000929,technical-statement,"The list MUST hold every action `page-host-approval` leaves to the `owner`, such as opening an account. The agent MUST guide each as rule `guide-each-screen` requires. The step has no cause to run where there is none. It makes no secret: `seal-secret` asks for each afterwards, allowing only publishing. Where a value cannot be had as approved, the run ends there: the owner MUST close what they opened, the agent MUST NOT record any `register-entry`, and a further run proposes again. The owner's reply sets `page-host-access`."
+unit-000929,governed-by,unit-000001
+unit-000929,permission,unit-000049
+unit-000929,name-evidence,unit-000072: An imperative verb names the action.
+unit-000929,dependency,unit-000047
+unit-000929,dependency,unit-000460
+unit-000929,dependency,unit-000420
+unit-000929,dependency,unit-000871
+unit-000929,needs,unit-000922
+unit-000929,produces,unit-000925
+unit-000929,status,active
+unit-000929,performer,person
+unit-000929,manual-reason,"Only the owner can open an account, pay for it or make a secret in their own name. This safeguard stops an agent giving itself access."
