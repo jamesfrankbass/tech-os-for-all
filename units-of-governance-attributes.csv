@@ -16549,3 +16549,14 @@ unit-000975,rationale,"An entry that leaves the device before it is held elsewhe
 unit-000975,dependency,unit-000969
 unit-000975,rule-execution,unit-000974
 unit-000975,scope,wherever-adopted
+unit-000976,unit-of-governance-type,rule
+unit-000976,value,"Each entry must be saved whole and once, however often it is sent."
+unit-000976,technical-statement,"The receiving program MUST know an `entry` by the number it was given when made. One sent again MUST change nothing further and MUST get the answer it got first. Where one change its `entry-option` allows cannot be saved, none MUST stand. A run broken off halfway MUST be finished or taken back, never repeated from the start."
+unit-000976,governed-by,unit-000001
+unit-000976,permission,unit-000049
+unit-000976,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000976,rationale,"A page that is not sure its entry arrived sends it again. Saved twice, or by half, it puts wrong records in the dataset (loss)."
+unit-000976,dependency,unit-000969
+unit-000976,dependency,unit-000967
+unit-000976,rule-execution,unit-000974
+unit-000976,scope,wherever-adopted
