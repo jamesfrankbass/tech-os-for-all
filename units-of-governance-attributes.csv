@@ -16728,3 +16728,13 @@ unit-000991,cardinality,exactly-one
 unit-000991,allowed-value,read
 unit-000991,allowed-value,partly-read
 unit-000991,allowed-value,not-read
+unit-000992,unit-of-governance-type,parameter
+unit-000992,value,"A text naming each file that holds the document's text, set by the step that copies it."
+unit-000992,technical-statement,"Together the files named hold `exact-text`, with the marks their format needs for structure, and nothing else. Where `reading-result` is not-read, no file is made and `text-file-list` says so."
+unit-000992,governed-by,unit-000001
+unit-000992,permission,unit-000049
+unit-000992,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000992,dependency,unit-000989
+unit-000992,dependency,unit-000991
+unit-000992,value-type,text
+unit-000992,cardinality,exactly-one
