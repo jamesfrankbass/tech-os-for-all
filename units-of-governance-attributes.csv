@@ -15932,3 +15932,21 @@ unit-000930,prerequisite,unit-000170
 unit-000930,prerequisite,unit-000422
 unit-000930,status,active
 unit-000930,performer,agent
+unit-000931,unit-of-governance-type,definition
+unit-000931,value,"A statement of whether the page host is declared, serves only approved pages and can put a page back."
+unit-000931,technical-statement,"The `page-host` is confirmed when the latest `register-state`, `secret-store-state` and `page-host-state` for this approval are CONFIRMED or FIXED, the first two only where their step had cause to run; a further run starts at `propose-page-host`, only where the `owner` wants a change or an unapproved page is found. Otherwise it starts there where the approval is missing or must change, at `open-page-host` where the owner must act, or at `record-register-entry`, asking only a secret not held. It MUST name who approves pages, each `published-page` kept, taken down or to move, and each `domain-name` that `confirm-domain-name` must still point at it."
+unit-000931,governed-by,unit-000001
+unit-000931,permission,unit-000049
+unit-000931,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000931,contains,unit-000421
+unit-000931,contains,unit-000869
+unit-000931,contains,unit-000926
+unit-000931,dependency,unit-000190
+unit-000931,dependency,unit-000920
+unit-000931,dependency,unit-000927
+unit-000931,dependency,unit-000929
+unit-000931,dependency,unit-000047
+unit-000931,dependency,unit-000422
+unit-000931,dependency,unit-000917
+unit-000931,dependency,unit-000702
+unit-000931,dependency,unit-000391
