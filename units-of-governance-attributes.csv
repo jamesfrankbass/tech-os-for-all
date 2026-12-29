@@ -13933,3 +13933,13 @@ unit-000863,dependency,unit-000085
 unit-000863,dependency,unit-000048
 unit-000863,dependency,unit-000317
 unit-000863,scope,wherever-adopted
+unit-000864,unit-of-governance-type,parameter
+unit-000864,value,"A text naming each secret to add, replace or cancel, and what it opens, set by the step that drafts it."
+unit-000864,technical-statement,"In everyday words, without key names. One numbered line for each secret a `server` keeps or should keep: its name; the account it opens; what uses it; the server that keeps it; how it is cancelled; the day by which it is replaced; and what happens now, one of nothing, add, replace or cancel, with the reason. A secret past its `renewal-date` is replaced. Lines with nothing to do come last. A last list alone names records: each `variable` suggested, with its source. It MUST name each place where a readable copy was found, without showing the copy."
+unit-000864,governed-by,unit-000001
+unit-000864,permission,unit-000049
+unit-000864,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000864,dependency,unit-000436
+unit-000864,dependency,unit-000017
+unit-000864,value-type,text
+unit-000864,cardinality,exactly-one
