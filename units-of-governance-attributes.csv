@@ -16407,3 +16407,14 @@ unit-000963,dependency,unit-000002
 unit-000963,dependency,unit-000017
 unit-000963,rule-execution,unit-000388
 unit-000963,scope,wherever-adopted
+unit-000964,unit-of-governance-type,rule
+unit-000964,value,Each file kept for a dataset must sit directly in one folder that holds no other folder.
+unit-000964,technical-statement,"Covers a `mirror` kept as files, at the path `mirror-path` names, and what a dataset keeps as files instead of tables. What an inner folder would tell, such as a year or a kind, MUST stand in the file's name: the date first, as yyyy-mm-dd, where there is one, its parts joined by hyphens. Files arranged otherwise when the repository first held this rule MAY stay until they are next moved or their dataset is rebuilt. A program's own files are not covered."
+unit-000964,governed-by,unit-000001
+unit-000964,permission,unit-000049
+unit-000964,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000964,rationale,"Files in folders within folders need a separate search at every level, and one sorted under the wrong folder is not found again (loss, cost)."
+unit-000964,dependency,unit-000648
+unit-000964,dependency,unit-000568
+unit-000964,rule-execution,unit-000388
+unit-000964,scope,wherever-adopted
