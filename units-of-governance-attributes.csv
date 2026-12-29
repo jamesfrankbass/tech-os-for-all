@@ -12127,3 +12127,16 @@ unit-001160,session-hook,opening
 unit-001160,session-hook,person-message
 unit-001160,session-hook,pre-action
 unit-001160,member-of,unit-000572
+unit-000764,unit-of-governance-type,parameter
+unit-000764,value,"A text naming each process that governs the work asked for, or saying that there is none, set by the step that finds it."
+unit-000764,technical-statement,"Each `governance-process` in the governance dataset of the repository the agent works in, the adopted `catalogue` included, that covers an action the work needs, found by what the action does, not by its topic, and whether it is a `placeholder`. An action that none covers is named as such. `conduct-session`, and the grill or build process that `session-type` will name, are left out: they run anyway. Where the work turns out to need a further action, the agent MUST bring this up to date before that action."
+unit-000764,governed-by,unit-000001
+unit-000764,permission,unit-000049
+unit-000764,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000764,dependency,unit-000012
+unit-000764,dependency,unit-000205
+unit-000764,dependency,unit-000044
+unit-000764,dependency,unit-000305
+unit-000764,member-of,unit-000572
+unit-000764,value-type,text
+unit-000764,cardinality,exactly-one
