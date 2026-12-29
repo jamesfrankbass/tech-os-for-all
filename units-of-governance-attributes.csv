@@ -14626,3 +14626,18 @@ unit-000892,needs,unit-000147
 unit-000892,produces,unit-000891
 unit-000892,status,active
 unit-000892,performer,agent
+unit-000893,unit-of-governance-type,parameter
+unit-000893,value,"A text naming each AI agent whose details or reach are not declared whole, set by the step that lists them."
+unit-000893,technical-statement,"Holds the result line rule `report-step-result` gives. Where each `register` was read whole from the `main-branch`, it MUST be ACTION when rule `declare-every-agent` is broken in what those registers show, naming each `ai-agent`, the detail concerned, each value that still names a `retired` one, and each `permitted-caller` that names no `scheduled-task` or `ai-agent` in use, and CONFIRMED otherwise. It MUST be ACTION where no agent is declared, since the agent that runs the step is one."
+unit-000893,governed-by,unit-000001
+unit-000893,permission,unit-000049
+unit-000893,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000893,dependency,unit-000190
+unit-000893,dependency,unit-000411
+unit-000893,dependency,unit-000148
+unit-000893,dependency,unit-000050
+unit-000893,dependency,unit-000501
+unit-000893,dependency,unit-000437
+unit-000893,dependency,unit-000045
+unit-000893,value-type,text
+unit-000893,cardinality,exactly-one
