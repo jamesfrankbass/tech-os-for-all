@@ -12673,3 +12673,19 @@ unit-000801,scope,wherever-adopted
 unit-000801,dependency,unit-000050
 unit-000801,dependency,unit-000047
 unit-000801,dependency,unit-000302
+unit-000802,unit-of-governance-type,rule
+unit-000802,value,Each goal session or grill session must have a title of two to five words that the person agreed.
+unit-000802,technical-statement,"The title names the outcome in two to five words. Where none is agreed, the first `response` of a `goal-session` or `grill-session` MUST propose one, and a reply that leaves it unchanged agrees it. A name the person gave the `session` is agreed: the agent MUST read the name the `session` has now before it sets one. An agreed title MUST change only with the person's yes."
+unit-000802,governed-by,unit-000001
+unit-000802,permission,unit-000049
+unit-000802,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000802,rationale,Sessions without a clear title cannot be told apart or found again (delay).
+unit-000802,rule-execution,unit-000313
+unit-000802,session-hook,opening
+unit-000802,session-hook,pre-response
+unit-000802,member-of,unit-000572
+unit-000802,scope,wherever-adopted
+unit-000802,dependency,unit-000303
+unit-000802,dependency,unit-000310
+unit-000802,dependency,unit-000311
+unit-000802,dependency,unit-000302
