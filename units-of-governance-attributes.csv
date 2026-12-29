@@ -18463,3 +18463,12 @@ unit-001124,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001124,runs,unit-000872
 unit-001124,part-of,unit-001117
 unit-001124,predecessor,unit-001123
+unit-001125,unit-of-governance-type,call-activity
+unit-001125,value,Run `prove-phone-copy`.
+unit-001125,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001125,governed-by,unit-000001
+unit-001125,permission,unit-000049
+unit-001125,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001125,runs,unit-001115
+unit-001125,part-of,unit-001117
+unit-001125,predecessor,unit-001124
