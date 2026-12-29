@@ -9986,7 +9986,7 @@ unit-000519,prerequisite,unit-000170
 unit-000519,status,placeholder
 unit-000520,unit-of-governance-type,process-step
 unit-000520,value,"Say for each field listed whether you keep a copy of it. Confirm the rest with one word, or name each detail you want changed. Answer in one reply."
-unit-000520,technical-statement,"The agent MUST first set the `register-entry` of each `reply-field` whose `mirrored` value the owner gave approving a dataset, and MUST NOT ask it again. No cause to run where nothing is then left to answer. It MUST look up each new field in the service's documentation, show the rest with `documented` as found, `personal-data` as suggested and each new `variable` as suggested, sourced, and say that the reply approves writing it to the `field-register`, as rule `register-checks` requires. The reply sets the other entries. Silence on a field MUST NOT be taken as a value of `mirrored`."
+unit-000520,technical-statement,"The agent MUST first set the `register-entry` of each `reply-field` whose `mirrored` value the owner gave approving a dataset, and MUST NOT ask it again. No cause to run where nothing is then left to answer. It MUST look up each new field in the service's documentation, show the rest with `documented` as found, `personal-data` as suggested and each new `variable` as suggested, sourced, and say that the reply approves writing it to the `field-register`, as rules `confirm-suggested-name` and `register-checks` require. The reply sets the other entries. Silence on a field MUST NOT be taken as a value of `mirrored`."
 unit-000520,governed-by,unit-000001
 unit-000520,permission,unit-000049
 unit-000520,name-evidence,unit-000072: An imperative verb names the action.
