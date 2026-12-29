@@ -9037,7 +9037,7 @@ unit-000544,value-type,text
 unit-000544,cardinality,any
 unit-000545,unit-of-governance-type,definition
 unit-000545,value,The dataset in which each caller states when it last made each service call and how the call ended.
-unit-000545,technical-statement,"The `read-dataset` of two tables, call-log.csv and call-log-attributes.csv, on the branch named call-log of the `repository` that holds the `tool-register`, with the prefix use. The caller writes it after each use; no person does. It holds one `record` for each `service-call` that has been made, whose `variable` is the call's. A record holds `use-time`, `use-caller` and `use-result`, and one `seen-field` for each field of the reply. It is not a `register`, and holds no value from a reply."
+unit-000545,technical-statement,"The `read-dataset` of two tables, call-log.csv and call-log-attributes.csv, on the branch named call-log of the `repository` that holds the `tool-register`, with the prefix use. It is written as rule `log-every-call` states; no person writes it. It holds one `record` for each `service-call` that has been made, whose `variable` is the call's. A record holds `use-time`, `use-caller` and `use-result`, and one `seen-field` for each field of the reply. It is not a `register`, and holds no value from a reply."
 unit-000545,governed-by,unit-000001
 unit-000545,permission,unit-000049
 unit-000545,name-evidence,"unit-000069: Appropriateness: log is the established computing term for a record of what was done, as in the task log."
