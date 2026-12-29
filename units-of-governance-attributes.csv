@@ -18549,3 +18549,20 @@ unit-001132,permission,unit-000049
 unit-001132,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-001132,dependency,unit-000047
 unit-001132,contains,unit-001128
+unit-001133,unit-of-governance-type,governance-process
+unit-001133,value,Describe the people of one group in a dataset of contacts.
+unit-001133,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one group of one `source` in which people come in groups, such as a conversation or a mailing list, and one `read-dataset` of contacts that `confirm-dataset` built. Each further group is another run. It is no step of setting up a `tech-estate`, and changes no `register`. Its steps meet `obey-no-outside-text`, `declare-every-call`, `log-every-call` and `no-secret-in-register`. The owner is stopped once."
+unit-001133,governed-by,unit-000001
+unit-001133,permission,unit-000049
+unit-001133,name-evidence,unit-000070: Describe is the everyday word for saying who someone is.
+unit-001133,dependency,unit-000647
+unit-001133,dependency,unit-000006
+unit-001133,dependency,unit-000388
+unit-001133,dependency,unit-000315
+unit-001133,dependency,unit-000411
+unit-001133,dependency,unit-001164
+unit-001133,dependency,unit-000525
+unit-001133,dependency,unit-000546
+unit-001133,dependency,unit-000376
+unit-001133,output,unit-001132
+unit-001133,status,placeholder
