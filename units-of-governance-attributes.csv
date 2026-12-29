@@ -17638,3 +17638,19 @@ unit-001058,needs,unit-001053
 unit-001058,produces,unit-001054
 unit-001058,status,active
 unit-001058,performer,agent
+unit-001059,unit-of-governance-type,definition
+unit-001059,value,"A statement of whether an estate asset is recovered from an incident, and what was reached meanwhile."
+unit-001059,technical-statement,"The output of `recover-estate-asset`. The asset is recovered only when `asset-recovery-state`, `incident-reach` and `register-state` are CONFIRMED or FIXED. The agent MUST record it on the `issue` holding `asset-recovery-approval`, with each cancelled secret's name, when access ended and what was reached. Otherwise it MUST say what is open, who is awaited and until when; where the `successor` approved, that each `register-entry` waits for the `owner`. After a yes, a run starts at `restore-asset-control` and asks no new approval; but at `draft-asset-recovery` where the approval must change, as when a provider finally refuses an account or the `owner` can act again."
+unit-001059,governed-by,unit-000001
+unit-001059,permission,unit-000049
+unit-001059,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001059,contains,unit-001053
+unit-001059,contains,unit-001054
+unit-001059,contains,unit-000421
+unit-001059,dependency,unit-000054
+unit-001059,dependency,unit-000416
+unit-001059,dependency,unit-000420
+unit-001059,dependency,unit-000047
+unit-001059,dependency,unit-001052
+unit-001059,dependency,unit-001057
+unit-001059,dependency,unit-001055
