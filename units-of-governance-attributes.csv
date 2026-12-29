@@ -17677,3 +17677,18 @@ unit-001060,dependency,unit-001053
 unit-001060,output,unit-001059
 unit-001060,member-of,unit-000115
 unit-001060,status,placeholder
+unit-001061,unit-of-governance-type,rule
+unit-001061,value,Each lost account and each leaked secret must be reported and recovered by a declared step.
+unit-001061,technical-statement,"Whoever learns of an `asset-incident` or suspects one, a person or an `ai-agent`, MUST report it to the `owner` at once, or to the `successor` where the owner cannot act, saying what and where, and never showing the secret. It MUST then be recovered by the steps of `recover-estate-asset`, and stays open until `asset-recovery-report` says that the asset is recovered or the owner says that it was a false alarm. A leaked secret MUST be cancelled, even where the text that showed it was deleted or no use of it was seen."
+unit-001061,governed-by,unit-000001
+unit-001061,permission,unit-000049
+unit-001061,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001061,rationale,"The first hour decides the damage: a stranger reads and changes what the secret opens (leak), and work that needs the account stops (outage). It is the wrong hour to design a process."
+unit-001061,rule-execution,unit-001060
+unit-001061,dependency,unit-001050
+unit-001061,dependency,unit-000050
+unit-001061,dependency,unit-000047
+unit-001061,dependency,unit-000416
+unit-001061,dependency,unit-001059
+unit-001061,dependency,unit-000317
+unit-001061,scope,wherever-adopted
