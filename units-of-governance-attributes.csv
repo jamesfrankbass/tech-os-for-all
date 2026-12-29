@@ -16857,3 +16857,17 @@ unit-001002,dependency,unit-000420
 unit-001002,dependency,unit-000047
 unit-001002,value-type,text
 unit-001002,cardinality,exactly-one
+unit-001003,unit-of-governance-type,parameter
+unit-001003,value,"A text naming a classifier's proposal as its owner approved it, set by the owner."
+unit-001003,technical-statement,"The `dataset-classifier-proposal` as the owner's last reply in the stop of `approve-dataset-classifier` left it, its preview kept only as the ID and approved answer of each `record`. The agent MUST record it on an `issue` of the repository whose working copy it runs in before anything is built, only where rule `keep-register-private` allows that repository, and a later run MUST read there the latest for that dataset and classifier. Where the `owner` has said that the classifier is not automatic, it MUST hold those words. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-001003,governed-by,unit-000001
+unit-001003,permission,unit-000049
+unit-001003,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001003,dependency,unit-001002
+unit-001003,dependency,unit-000002
+unit-001003,dependency,unit-000054
+unit-001003,dependency,unit-000375
+unit-001003,dependency,unit-000047
+unit-001003,dependency,unit-000376
+unit-001003,value-type,text
+unit-001003,cardinality,exactly-one
