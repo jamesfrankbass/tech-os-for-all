@@ -1585,8 +1585,8 @@ unit-000165,technical-statement,"Applies to failures that have happened, not to 
 unit-000165,governed-by,unit-000001
 unit-000165,permission,unit-000049
 unit-000165,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000165,rule-execution,unit-000313
 unit-000165,rationale,"A failure solved once in conversation is met again by the next person, who starts from nothing."
-unit-000165,rule-execution,unit-000792
 unit-000165,dependency,unit-000012
 unit-000165,dependency,unit-000152
 unit-000165,dependency,unit-000054
