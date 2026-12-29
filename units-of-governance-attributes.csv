@@ -16826,3 +16826,11 @@ unit-000999,produces,unit-000991
 unit-000999,produces,unit-000993
 unit-000999,status,active
 unit-000999,performer,agent
+unit-001000,unit-of-governance-type,call-activity
+unit-001000,value,Run `settle-reading-instruction`.
+unit-001000,technical-statement,Call activity in `read-document`.
+unit-001000,governed-by,unit-000001
+unit-001000,permission,unit-000049
+unit-001000,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001000,runs,unit-000998
+unit-001000,part-of,unit-000995
