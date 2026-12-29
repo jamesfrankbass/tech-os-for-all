@@ -18663,3 +18663,16 @@ unit-001142,produces,unit-001138
 unit-001142,status,active
 unit-001142,performer,person
 unit-001142,manual-reason,"Only the owner can decide what they rely on, what it may cost and which risks they accept."
+unit-001143,unit-of-governance-type,process-step
+unit-001143,value,"List everything only the owner can do, by provider, each with its link and what to send back."
+unit-001143,technical-statement,"The agent MUST find each act a person's step in a process `confirm-tech-estate` runs asks for: from `estate-choice-reply`, from each ACTION in the last `tech-estate-report` that no `owner-answer-log` entry covers, and what it can check now without a change. It MUST leave out each act it can do itself. It MUST first make what an act needs, such as text to paste, where the step that makes it may already run, and nothing beyond that; else the act waits. It MUST check the provider's present screens, products and prices. With nothing left to the `owner`, the list says so."
+unit-001143,governed-by,unit-000001
+unit-001143,permission,unit-000049
+unit-001143,name-evidence,unit-000072: An imperative verb names the action.
+unit-001143,dependency,unit-000047
+unit-001143,dependency,unit-000379
+unit-001143,dependency,unit-000341
+unit-001143,needs,unit-001138
+unit-001143,produces,unit-001139
+unit-001143,status,active
+unit-001143,performer,agent
