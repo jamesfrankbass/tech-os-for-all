@@ -12258,3 +12258,13 @@ unit-000773,runs,unit-000769
 unit-000773,part-of,unit-000215
 unit-000773,predecessor,unit-000771
 unit-000773,predecessor,unit-000772
+unit-000774,unit-of-governance-type,call-activity
+unit-000774,value,Run `triage-request`.
+unit-000774,technical-statement,Call activity in `handle-request`.
+unit-000774,governed-by,unit-000001
+unit-000774,permission,unit-000049
+unit-000774,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000774,member-of,unit-000209
+unit-000774,runs,unit-000225
+unit-000774,part-of,unit-000215
+unit-000774,predecessor,unit-000773
