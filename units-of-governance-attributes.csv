@@ -15678,3 +15678,14 @@ unit-000913,dependency,unit-000495
 unit-000913,dependency,unit-000494
 unit-000913,dependency,unit-000045
 unit-000913,scope,wherever-adopted
+unit-000914,unit-of-governance-type,rule
+unit-000914,value,"Each service must be reached through one program of its own, which no dataset or task owns."
+unit-000914,technical-statement,The program that makes the declared `service-call`s of one service MUST be kept apart from what uses it and be named for what it reaches. A program of a dataset or a `scheduled-task` MUST hold only that work's own rules and MUST reach the service through that program. The rule binds a program first written or changed after its repository held this rule.
+unit-000914,governed-by,unit-000001
+unit-000914,permission,unit-000049
+unit-000914,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000914,rationale,"Access written again into each program must be repaired in each when the service changes, and one copy is forgotten (cost, outage)."
+unit-000914,rule-execution,unit-000386
+unit-000914,dependency,unit-000493
+unit-000914,dependency,unit-000437
+unit-000914,scope,wherever-adopted
