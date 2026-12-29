@@ -12098,3 +12098,25 @@ unit-001159,rationale,Two versions of one process that are tested apart drift ap
 unit-001159,rule-execution,unit-000313
 unit-001159,scope,wherever-adopted
 unit-001159,member-of,unit-000572
+unit-001160,unit-of-governance-type,rule
+unit-001160,value,Each process an owner briefs must first have it settled whether it exists and where it will be authorised.
+unit-001160,technical-statement,"Applies whenever the `owner` of a `repository` gives a `process-brief`, also partway through a `session`. Before stating or restating `session-goal` or drafting anything for that process, the agent MUST carry out `settle-process-destination`, or, where the run is past it, do what it states within the step running; a goal another rule requires sooner MUST name the destination as open. Other work MAY go on meanwhile. `session-state` MUST hold, for each, `process-destination`, how access was established, what was searched and found, and the owner's exact answer. That answer changes `session-goal`, which MUST be stated or restated with the checks `state-session-goal` requires."
+unit-001160,governed-by,unit-000001
+unit-001160,permission,unit-000049
+unit-001160,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001160,dependency,unit-000047
+unit-001160,dependency,unit-000145
+unit-001160,dependency,unit-001161
+unit-001160,dependency,unit-000302
+unit-001160,dependency,unit-000576
+unit-001160,dependency,unit-001157
+unit-001160,dependency,unit-000578
+unit-001160,dependency,unit-001156
+unit-001160,dependency,unit-000596
+unit-001160,rationale,"A process briefed without this is built twice, or built for one owner and never reaches the others who need it."
+unit-001160,rule-execution,unit-000313
+unit-001160,scope,wherever-adopted
+unit-001160,session-hook,opening
+unit-001160,session-hook,person-message
+unit-001160,session-hook,pre-action
+unit-001160,member-of,unit-000572
