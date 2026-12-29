@@ -12699,3 +12699,23 @@ unit-000803,member-of,unit-000572
 unit-000803,dependency,unit-000313
 unit-000803,dependency,unit-000302
 unit-000803,dependency,unit-000802
+unit-000804,unit-of-governance-type,rule
+unit-000804,value,Each goal session or grill session must keep its state and a copy of every file made or received in one folder.
+unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the `owner`'s `file-store`, once one is declared, and until then in one place the agent's program keeps between sessions. It MUST NOT be public. It MUST hold `session-state`, which says what is done and what comes next, and a copy of each file, put there when it is made or received. A secret, as rule `no-secret-in-register` defines one, MUST NOT be put there. Code, and any other file a `repository` holds, stays there and MUST NOT be copied."
+unit-000804,governed-by,unit-000001
+unit-000804,permission,unit-000049
+unit-000804,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000804,rationale,A file left in the conversation where it was made cannot be found again (loss).
+unit-000804,rule-execution,unit-000313
+unit-000804,session-hook,pre-action
+unit-000804,session-hook,pre-response
+unit-000804,member-of,unit-000572
+unit-000804,scope,wherever-adopted
+unit-000804,dependency,unit-000803
+unit-000804,dependency,unit-000310
+unit-000804,dependency,unit-000311
+unit-000804,dependency,unit-000047
+unit-000804,dependency,unit-000739
+unit-000804,dependency,unit-000578
+unit-000804,dependency,unit-000376
+unit-000804,dependency,unit-000145
