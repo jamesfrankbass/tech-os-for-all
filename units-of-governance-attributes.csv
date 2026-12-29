@@ -3971,8 +3971,8 @@ unit-000291,technical-statement,"A `technical-statement` that a change adds or e
 unit-000291,governed-by,unit-000001
 unit-000291,permission,unit-000049
 unit-000291,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000291,rule-execution,unit-000792
 unit-000291,rationale,"A statement that retells its script drifts from it, and cannot show the script is wrong."
-unit-000291,rule-execution,unit-000215
 unit-000291,dependency,unit-000020
 unit-000291,dependency,unit-000042
 unit-000291,member-of,unit-000112
