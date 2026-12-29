@@ -13226,3 +13226,20 @@ unit-000842,dependency,unit-000832
 unit-000842,dependency,unit-000017
 unit-000842,value-type,text
 unit-000842,cardinality,exactly-one
+unit-000843,unit-of-governance-type,process-step
+unit-000843,value,List each organisation the tech estate belongs to and each party that supplies an asset. Fill in every detail you can find.
+unit-000843,technical-statement,"The agent MUST read the `organisation-register`, `person-register` and `estate-register` on the main branch of the repository whose working copy it runs in. It MUST find who supplies each `estate-asset`, and bring the different spellings of one party together. It MUST look up each detail not held in the `organisation`'s own pages and its country's public list. It MUST work out whose the estate is from the connected `host-account` and what the owner said in the `session`. It MUST name each new record under FOUNDATION.md section 4 rules 5, 6 and 8."
+unit-000843,governed-by,unit-000001
+unit-000843,permission,unit-000049
+unit-000843,name-evidence,unit-000072: An imperative verb names the action.
+unit-000843,dependency,unit-000829
+unit-000843,dependency,unit-000414
+unit-000843,dependency,unit-000359
+unit-000843,dependency,unit-000316
+unit-000843,dependency,unit-000832
+unit-000843,dependency,unit-000146
+unit-000843,dependency,unit-000302
+unit-000843,needs,unit-000147
+unit-000843,produces,unit-000842
+unit-000843,status,active
+unit-000843,performer,agent
