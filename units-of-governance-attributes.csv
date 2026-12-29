@@ -12140,3 +12140,20 @@ unit-000764,dependency,unit-000305
 unit-000764,member-of,unit-000572
 unit-000764,value-type,text
 unit-000764,cardinality,exactly-one
+unit-000765,unit-of-governance-type,rule
+unit-000765,value,"Each piece of work must run under the process that governs its action, or the agent must say there is none."
+unit-000765,technical-statement,"Before an action that drafts, proposes, adds, changes or removes anything, the agent MUST have told the person `applicable-process`. It MUST run each process named there from its first step with cause to run. For a `placeholder`, the agent MUST say so and follow each rule that names it in `rule-execution`, and MUST NOT run a step of it unless that step runs an active process, another rule requires it or the `owner` agreed to a first run. Where there is none, it MUST say so once, and MAY go on. Reading, searching and answering a question need no process."
+unit-000765,governed-by,unit-000001
+unit-000765,permission,unit-000049
+unit-000765,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000765,rationale,"Work done outside its process skips the checks and approvals that process holds: it is done again (cost), or overwrites what was right (loss)."
+unit-000765,rule-execution,unit-000313
+unit-000765,dependency,unit-000764
+unit-000765,dependency,unit-000044
+unit-000765,dependency,unit-000029
+unit-000765,dependency,unit-000047
+unit-000765,dependency,unit-000317
+unit-000765,member-of,unit-000572
+unit-000765,scope,wherever-adopted
+unit-000765,session-hook,pre-action
+unit-000765,session-hook,pre-response
