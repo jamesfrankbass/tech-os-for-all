@@ -13570,3 +13570,17 @@ unit-000862,dependency,unit-000047
 unit-000862,member-of,unit-000108
 unit-000862,value-type,text
 unit-000862,cardinality,at-most-one
+unit-000855,unit-of-governance-type,definition
+unit-000855,value,"The dataset in which an owner declares each secret a server keeps, by name only."
+unit-000855,technical-statement,"The `register` that rule `hold-secret-once` requires, with the prefix secret. Each `record` describes one secret, which its `variable` names. It never holds the secret itself, as rule `no-secret-in-register` states. A record declares its secret only when it holds `secret-asset`, `secret-holder` and `cancel-route`. It is complete when it also holds `renewal-date`. What uses the secret is read from each `service-call` that names it."
+unit-000855,governed-by,unit-000001
+unit-000855,permission,unit-000049
+unit-000855,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and secret states what it lists."
+unit-000855,dependency,unit-000411
+unit-000855,dependency,unit-000002
+unit-000855,dependency,unit-000017
+unit-000855,dependency,unit-000376
+unit-000855,dependency,unit-000860
+unit-000855,dependency,unit-000861
+unit-000855,dependency,unit-000862
+unit-000855,dependency,unit-000357
