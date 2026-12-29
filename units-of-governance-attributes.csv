@@ -16701,3 +16701,9 @@ unit-000988,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000988,runs,unit-000983
 unit-000988,part-of,unit-000974
 unit-000988,predecessor,unit-000987
+unit-000989,unit-of-governance-type,definition
+unit-000989,value,"The words, numbers and signs a person sees in a document, copied as they stand, with each doubtful place marked."
+unit-000989,technical-statement,"Every word, number and sign a person sees in the document, printed, stamped or handwritten, on every page and sheet not hidden, in reading order, mistakes included. Nothing is added, corrected, translated, summarised, worked out from the rest or left out. Readable struck-out words are copied. Structure is kept where the format can show it. A place not read with certainty stands as [unclear: best reading], or [unclear: one / other] where readings differ; one that cannot be read, such as a signature that is no readable name, stands as [unreadable]. Pictures are not described; words in them are copied."
+unit-000989,governed-by,unit-000001
+unit-000989,permission,unit-000049
+unit-000989,name-evidence,"unit-000069: Transparency: names the text by what sets it apart, being exact."
