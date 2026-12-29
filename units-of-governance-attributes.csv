@@ -18484,3 +18484,12 @@ unit-001126,dependency,unit-000006
 unit-001126,dependency,unit-000047
 unit-001126,value-type,text
 unit-001126,cardinality,exactly-one
+unit-001127,unit-of-governance-type,parameter
+unit-001127,value,"A text naming what to save about each person of a group, set by the owner."
+unit-001127,technical-statement,"Each value to save, for each person by number, as the owner's last reply in `name-group-members` left it; each person left out; and the view of the dataset the group belongs in, or none. A value the reply does not cover MUST NOT be saved. It MUST be kept for later runs only where the dataset itself is kept, never on an `issue` or in a log."
+unit-001127,governed-by,unit-000001
+unit-001127,permission,unit-000049
+unit-001127,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001127,dependency,unit-000054
+unit-001127,value-type,text
+unit-001127,cardinality,exactly-one
