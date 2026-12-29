@@ -13062,3 +13062,10 @@ unit-000828,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000828,runs,unit-000823
 unit-000828,part-of,unit-000825
 unit-000828,predecessor,unit-000827
+unit-000832,unit-of-governance-type,definition
+unit-000832,value,"A company, public body, non-profit or group that people act through under one name."
+unit-000832,technical-statement,"A juristic person: it holds rights or acts under a name of its own, apart from its members. A division, branch or brand is an `organisation` of its own only where its `owner` declares it apart from the larger one."
+unit-000832,governed-by,unit-000001
+unit-000832,permission,unit-000049
+unit-000832,name-evidence,unit-000069: Appropriateness: organisation is the everyday word for people acting together under one name.
+unit-000832,dependency,unit-000047
