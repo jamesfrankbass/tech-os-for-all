@@ -17349,3 +17349,21 @@ unit-001036,dependency,unit-000190
 unit-001036,dependency,unit-000047
 unit-001036,value-type,text
 unit-001036,cardinality,exactly-one
+unit-001037,unit-of-governance-type,process-step
+unit-001037,value,Find everything the asset holds and everything that still needs it. Propose how to close it. Change nothing.
+unit-001037,technical-statement,"The agent MUST take the asset the `owner` named, else one in the `estate-register`, not `retired`, archived, refused or already approved, without sign of use. It MUST read each `register`, and the asset, for whatever still needs it: a `scheduled-task`, a `record` naming it, or another asset's sign-in or `recovery-route`. Where a `scheduled-task`, or anything not closed or stopped with it, needs it, or no asset is found, `asset-closure-proposal` MUST say so and propose no closing, and the run ends. Otherwise it holds what its record states. The agent MUST NOT change or ask anything, or open a secret."
+unit-001037,governed-by,unit-000001
+unit-001037,permission,unit-000049
+unit-001037,name-evidence,unit-000072: An imperative verb names the action.
+unit-001037,dependency,unit-000047
+unit-001037,dependency,unit-000359
+unit-001037,dependency,unit-000045
+unit-001037,dependency,unit-000411
+unit-001037,dependency,unit-000437
+unit-001037,dependency,unit-000002
+unit-001037,dependency,unit-000378
+unit-001037,needs,unit-000147
+unit-001037,produces,unit-001033
+unit-001037,prerequisite,unit-000170
+unit-001037,status,active
+unit-001037,performer,agent
