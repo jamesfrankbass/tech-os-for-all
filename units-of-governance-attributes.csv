@@ -16430,3 +16430,14 @@ unit-000965,dependency,unit-000050
 unit-000965,dependency,unit-000688
 unit-000965,dependency,unit-000006
 unit-000965,dependency,unit-000411
+unit-000966,unit-of-governance-type,rule
+unit-000966,value,"Each combined view must be shown as a view, never as a dataset."
+unit-000966,technical-statement,"A `combined-view` MUST show its own name, which no `read-dataset` or other view has, and MUST name each dataset it draws on. A list of datasets given to a reader MUST mark a combined view as a view and MUST leave it out of the count of datasets."
+unit-000966,governed-by,unit-000001
+unit-000966,permission,unit-000049
+unit-000966,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000966,rationale,"A view taken for a dataset is counted twice, corrected in the wrong place or thought to be the only copy (loss)."
+unit-000966,dependency,unit-000965
+unit-000966,dependency,unit-000006
+unit-000966,rule-execution,unit-000384
+unit-000966,scope,wherever-adopted
