@@ -17932,3 +17932,17 @@ unit-001078,dependency,unit-000548
 unit-001078,dependency,unit-000375
 unit-001078,member-of,unit-000115
 unit-001078,status,placeholder
+unit-001079,unit-of-governance-type,rule
+unit-001079,value,"Each estate asset holding what cannot be made again must have a backup proven by restoring it, unless its owner chose none."
+unit-001079,technical-statement,"For each unretired `estate-asset`, the latest finished `estate-backup-report` MUST be no older than `backup-interval` days, and MUST name an `asset-backup` whose data came back whole, or why none: all it holds can be made again, or the `owner` chose none. An asset declared since is covered from the next one. Each backup MUST be encrypted before it leaves the asset, and a person MUST hold its key outside everything it restores. What takes a backup MUST NOT be able to change or delete an earlier one. A store proved on test data by its own process still needs this."
+unit-001079,governed-by,unit-000001
+unit-001079,permission,unit-000049
+unit-001079,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001079,dependency,unit-000316
+unit-001079,dependency,unit-001077
+unit-001079,dependency,unit-001020
+unit-001079,dependency,unit-001068
+unit-001079,dependency,unit-000047
+unit-001079,rationale,"A backup nobody has restored is a guess: a lost account, a fault or a deletion then ends the data for good (loss), keeps work stopped (outage) or ties the owner to a provider that will not let go (lock-in). A copy that is not encrypted is a second way to read it all (leak)."
+unit-001079,rule-execution,unit-001078
+unit-001079,scope,wherever-adopted
