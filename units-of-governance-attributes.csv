@@ -967,7 +967,7 @@ unit-000097,governed-by,unit-000001
 unit-000097,permission,unit-000049
 unit-000097,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000097,rationale,Repeated declarations drift apart into competing versions.
-unit-000097,rule-execution,unit-000133
+unit-000097,rule-execution,unit-000792
 unit-000097,dependency,unit-000003
 unit-000097,member-of,unit-000112
 unit-000097,preferred-term,don't repeat yourself
@@ -1278,8 +1278,9 @@ unit-000133,technical-statement,Placeholder. Applies rule `declare-once` within 
 unit-000133,governed-by,unit-000001
 unit-000133,permission,unit-000049
 unit-000133,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000133,replaced-by,unit-000792
 unit-000133,member-of,unit-000115
-unit-000133,status,placeholder
+unit-000133,status,retired
 unit-000134,unit-of-governance-type,governance-process
 unit-000134,value,Apply the membership grants no authority rule within its scope.
 unit-000134,technical-statement,Placeholder. Applies rule `membership-grants-no-authority` within its scope; its steps are added in a later payload.
