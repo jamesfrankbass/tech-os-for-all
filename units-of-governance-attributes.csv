@@ -12772,3 +12772,19 @@ unit-000805,dependency,unit-000806
 unit-000805,dependency,unit-000210
 unit-000805,dependency,unit-000087
 unit-000805,dependency,unit-000145
+unit-000807,unit-of-governance-type,rule
+unit-000807,value,"Each agent memory must state a fact or where something is kept, and never what an agent must do."
+unit-000807,technical-statement,"Before it writes an `agent-memory`, the agent MUST check whether the text tells an agent what to do beyond one `session`. It MUST NOT write such a text to an `agent-memory`: rule `agree-rule-with-owner` says how a `working-rule` is agreed and kept. Where a memory gives what a person said, it MUST quote their exact words, and mark the agent's own reading as its reading. An `agent-memory` MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000807,governed-by,unit-000001
+unit-000807,permission,unit-000049
+unit-000807,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-000807,rationale,"A rule hidden in memory binds agents without the owner having seen it, and nobody can check it (error)."
+unit-000807,rule-execution,unit-000313
+unit-000807,session-hook,pre-action
+unit-000807,member-of,unit-000572
+unit-000807,scope,wherever-adopted
+unit-000807,dependency,unit-000806
+unit-000807,dependency,unit-000302
+unit-000807,dependency,unit-000805
+unit-000807,dependency,unit-001163
+unit-000807,dependency,unit-000376
