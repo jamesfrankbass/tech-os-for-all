@@ -1026,7 +1026,7 @@ unit-000102,governed-by,unit-000001
 unit-000102,permission,unit-000049
 unit-000102,name-evidence,unit-000079: Uses the source's own name for the waiver.
 unit-000102,rationale,"Without a stated licence, reuse defaults to all rights reserved."
-unit-000102,rule-execution,unit-000138
+unit-000102,rule-execution,unit-000792
 unit-000102,dependency,unit-000079
 unit-000102,member-of,unit-000113
 unit-000102,scope,catalogue
@@ -1323,8 +1323,9 @@ unit-000138,technical-statement,Placeholder. Applies rule `public-domain-dedicat
 unit-000138,governed-by,unit-000001
 unit-000138,permission,unit-000049
 unit-000138,name-evidence,unit-000070: Names the process by the rule it applies.
+unit-000138,replaced-by,unit-000792
 unit-000138,member-of,unit-000115
-unit-000138,status,placeholder
+unit-000138,status,retired
 unit-000139,unit-of-governance-type,governance-process
 unit-000139,value,Apply the no party names rule within its scope.
 unit-000139,technical-statement,Placeholder. Applies rule `no-party-names` within its scope; its steps are added in a later payload.
