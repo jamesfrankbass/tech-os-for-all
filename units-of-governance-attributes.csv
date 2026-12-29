@@ -18417,3 +18417,12 @@ unit-001119,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001119,runs,unit-001113
 unit-001119,part-of,unit-001117
 unit-001119,predecessor,unit-001118
+unit-001120,unit-of-governance-type,call-activity
+unit-001120,value,Run `approve-phone-copy`.
+unit-001120,technical-statement,Call activity in `confirm-phone-copy`.
+unit-001120,governed-by,unit-000001
+unit-001120,permission,unit-000049
+unit-001120,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001120,runs,unit-001114
+unit-001120,part-of,unit-001117
+unit-001120,predecessor,unit-001119
