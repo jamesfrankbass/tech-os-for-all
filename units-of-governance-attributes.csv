@@ -16495,3 +16495,16 @@ unit-000971,dependency,unit-000375
 unit-000971,dependency,unit-000376
 unit-000971,value-type,text
 unit-000971,cardinality,exactly-one
+unit-000972,unit-of-governance-type,parameter
+unit-000972,value,"A text naming whether an entry option saves, corrects, hides, brings back and undoes as approved, set by the step that builds it."
+unit-000972,technical-statement,"The `report-step-result` line, recorded beside `entry-option-approval`. It MUST be CONFIRMED or FIXED only when each other `entry-option` still works, a closed one is not offered and, for one added or changed: each thing built is as approved; on made-up records since removed, one made without a connection arrived later and, sent twice, was saved once, each action allowed worked as rules `keep-replaced-value` and `undo-whole-entry` require, any other was refused; and one real entry the `owner` sent since reads back unchanged, with its origin. It MUST be ACTION otherwise, naming each fault, or the first real `entry` the `owner` must send."
+unit-000972,governed-by,unit-000001
+unit-000972,permission,unit-000049
+unit-000972,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000972,dependency,unit-000969
+unit-000972,dependency,unit-000967
+unit-000972,dependency,unit-000971
+unit-000972,dependency,unit-000047
+unit-000972,dependency,unit-000190
+unit-000972,value-type,text
+unit-000972,cardinality,exactly-one
