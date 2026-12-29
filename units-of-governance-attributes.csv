@@ -16018,3 +16018,13 @@ unit-000937,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000937,runs,unit-000868
 unit-000937,part-of,unit-000392
 unit-000937,predecessor,unit-000936
+unit-000938,unit-of-governance-type,call-activity
+unit-000938,value,Run `seal-secret`.
+unit-000938,technical-statement,Call activity in `confirm-page-host`.
+unit-000938,governed-by,unit-000001
+unit-000938,permission,unit-000049
+unit-000938,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000938,runs,unit-000871
+unit-000938,part-of,unit-000392
+unit-000938,predecessor,unit-000937
+unit-000938,wait-reason,"unit-000935: Each account is opened there, and the page names its secret from the register. Asked first, the owner would paste a secret under a name no server accepts."
