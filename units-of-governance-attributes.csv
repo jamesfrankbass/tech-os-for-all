@@ -14513,3 +14513,12 @@ unit-000883,name-evidence,"unit-000078: A call activity is named for what it run
 unit-000883,runs,unit-000872
 unit-000883,part-of,unit-000387
 unit-000883,predecessor,unit-000882
+unit-000884,unit-of-governance-type,call-activity
+unit-000884,value,Run `make-secret-page`.
+unit-000884,technical-statement,Call activity in `confirm-file-store`.
+unit-000884,governed-by,unit-000001
+unit-000884,permission,unit-000049
+unit-000884,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-000884,runs,unit-000868
+unit-000884,part-of,unit-000389
+unit-000884,predecessor,unit-000759
