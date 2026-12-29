@@ -6126,13 +6126,31 @@ unit-000392,dependency,unit-000170
 unit-000392,status,placeholder
 unit-000393,unit-of-governance-type,governance-process
 unit-000393,value,"Publish one page built from the design system, after its owner approves."
-unit-000393,technical-statement,Placeholder. It has cause to run only when the owner names a page to publish. The design system is as `design-system` defines it. Its output and steps are added in a later review round.
+unit-000393,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `published-page` of one `tech-estate`: a new one, a change to one, or one to move to the `page-host`. It has cause to run only when the `owner` names a page to publish. Where and with what agent connection it runs: as `confirm-estate-register` states. Its steps meet `approve-page-first`, `keep-page-restorable`, `build-page-from-system`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `declare-every-asset`, `declare-every-person`, `declare-every-call`, `log-every-call`, `least-privilege-secret` and `ask-before-irreversible-action`. A run MUST hold at most one stop for the owner, beside the agent connection. A further run leaves out each step, `connect-agent-account` apart, before the one `page-report` names."
 unit-000393,governed-by,unit-000001
 unit-000393,permission,unit-000049
 unit-000393,name-evidence,unit-000069: Appropriateness: publish is the everyday word for making a page available to its readers.
+unit-000393,output,unit-000955
 unit-000393,dependency,unit-000315
 unit-000393,dependency,unit-000383
 unit-000393,dependency,unit-000467
+unit-000393,dependency,unit-000917
+unit-000393,dependency,unit-000920
+unit-000393,dependency,unit-000047
+unit-000393,dependency,unit-000392
+unit-000393,dependency,unit-000369
+unit-000393,dependency,unit-000923
+unit-000393,dependency,unit-000924
+unit-000393,dependency,unit-000471
+unit-000393,dependency,unit-000423
+unit-000393,dependency,unit-000375
+unit-000393,dependency,unit-000376
+unit-000393,dependency,unit-000417
+unit-000393,dependency,unit-000525
+unit-000393,dependency,unit-000546
+unit-000393,dependency,unit-000539
+unit-000393,dependency,unit-000588
+unit-000393,dependency,unit-000170
 unit-000393,status,placeholder
 unit-000394,unit-of-governance-type,call-activity
 unit-000394,value,Run `confirm-repository-setup`.
