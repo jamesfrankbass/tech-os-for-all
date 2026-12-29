@@ -14184,3 +14184,21 @@ esac
 found=${found#*|}; rest=${found#*|}
 echo ""CONFIRMED: the page that seals a secret for the servers of $name is in the file $page; it holds no secret and sends nothing. Its look comes from design-system.css, which the step confirm-page-design writes beside it once the design register is complete. Not yet held: ${found%%|*}. Held, pasted only to replace: ${rest%%|*}. Server key: ${rest#*|}.""
 "
+unit-000869,unit-of-governance-type,parameter
+unit-000869,value,"A text naming each declared secret that is not held by its server alone, set by the step that checks it."
+unit-000869,technical-statement,"The `report-step-result` line. ACTION, naming why: `keep-register-private` is broken or a register unreadable; a server could not open a secret; a declared one is not held, past its `renewal-date`, or lacks a `cancel-route`, or a `secret-asset` or `secret-holder` the `estate-register` declares; a sealed text waits for an undeclared server; a `call-secret` names none declared, or no declared task or one off its server may make that call; or a secret serves neither such a call nor an `ai-agent`'s sign-in there. WAITING while a server has yet to open or erase one. Otherwise CONFIRMED, naming each secret held, or none declared."
+unit-000869,governed-by,unit-000001
+unit-000869,permission,unit-000049
+unit-000869,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000869,dependency,unit-000190
+unit-000869,dependency,unit-000436
+unit-000869,dependency,unit-000357
+unit-000869,dependency,unit-000500
+unit-000869,dependency,unit-000375
+unit-000869,dependency,unit-000359
+unit-000869,dependency,unit-000860
+unit-000869,dependency,unit-000861
+unit-000869,dependency,unit-000862
+unit-000869,dependency,unit-000050
+unit-000869,value-type,text
+unit-000869,cardinality,exactly-one
