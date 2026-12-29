@@ -859,3 +859,4 @@ unit-000869,secret-store-state
 unit-000870,sealed-secret
 unit-000871,seal-secret
 unit-000872,confirm-held-secret
+unit-000873,secret-store-report

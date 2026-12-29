@@ -14402,3 +14402,14 @@ fi
 [ ""$count"" != 0 ] || { echo ""CONFIRMED: $name declares no secret, and no call of its tool register needs one.""; exit 0; }
 echo ""CONFIRMED: each of the $count secrets $name declares ($6) is held by its server alone and is not past its renewal date; each call that needs one names a declared secret and a scheduled task on that server. No secret was read.""
 "
+unit-000873,unit-of-governance-type,definition
+unit-000873,value,A statement of whether each secret is declared and held only in the secret store.
+unit-000873,technical-statement,"The output of `confirm-secret-store`. The secrets are confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `secret-store-state` is CONFIRMED. A WAITING state, or ACTION only for a secret not held, means the report is unfinished; once any awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again, except for a secret `secret-store-state` does not yet show as held. The report MUST name each replaced secret the owner has not said is cancelled."
+unit-000873,governed-by,unit-000001
+unit-000873,permission,unit-000049
+unit-000873,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-000873,dependency,unit-000190
+unit-000873,dependency,unit-000422
+unit-000873,dependency,unit-000859
+unit-000873,contains,unit-000421
+unit-000873,contains,unit-000869
