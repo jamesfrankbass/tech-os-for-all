@@ -13243,3 +13243,22 @@ unit-000843,needs,unit-000147
 unit-000843,produces,unit-000842
 unit-000843,status,active
 unit-000843,performer,agent
+unit-000844,unit-of-governance-type,process-step
+unit-000844,value,"Confirm the list with one word, or correct it in your own words in one reply. Say whose the tech estate is."
+unit-000844,technical-statement,"The agent MUST show `organisation-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires. The reply sets one `register-entry` for each `organisation` it confirms, corrects, adds or retires; one for each person who supplies an asset and is not yet declared, with `person-role` and `duty`; and one for each `estate-asset` whose `provider` value then changes. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask the owner for one. It MUST NOT ask again for a detail the reply leaves out; `organisation-gap-listing` names it."
+unit-000844,governed-by,unit-000001
+unit-000844,permission,unit-000049
+unit-000844,name-evidence,unit-000072: An imperative verb names the action.
+unit-000844,dependency,unit-000423
+unit-000844,dependency,unit-000832
+unit-000844,dependency,unit-000412
+unit-000844,dependency,unit-000413
+unit-000844,dependency,unit-000316
+unit-000844,dependency,unit-000351
+unit-000844,dependency,unit-000047
+unit-000844,dependency,unit-000841
+unit-000844,needs,unit-000842
+unit-000844,produces,unit-000420
+unit-000844,status,active
+unit-000844,performer,person
+unit-000844,manual-reason,Only the owner knows whose the estate is and whom they deal with. This safeguard stops an agent declaring an organisation its owner does not know.
