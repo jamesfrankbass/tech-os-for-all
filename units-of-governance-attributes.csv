@@ -18636,3 +18636,16 @@ unit-001140,dependency,unit-001139
 unit-001140,dependency,unit-001138
 unit-001140,value-type,text
 unit-001140,cardinality,exactly-one
+unit-001141,unit-of-governance-type,process-step
+unit-001141,value,"Draft one list of every choice left to the owner, each with a recommended answer and why."
+unit-001141,technical-statement,"The agent MUST find each fact itself, in each `register`, what the `owner` said and what it can reach. For each process `confirm-tech-estate` runs that has steps, it MUST first do its own steps that a question there waits for, where they change nothing and need no answer. The list MUST ask whether the `owner` agrees to run each `placeholder` among them. The agent itself MUST NOT ask the `owner`, change, open or buy anything. Where `agent-connection` is missing, the list first holds only how to make it, then, in one stop, everything. With no choice open, it says so."
+unit-001141,governed-by,unit-000001
+unit-001141,permission,unit-000049
+unit-001141,name-evidence,unit-000072: An imperative verb names the action.
+unit-001141,dependency,unit-000411
+unit-001141,dependency,unit-000047
+unit-001141,dependency,unit-000044
+unit-001141,dependency,unit-000147
+unit-001141,produces,unit-001137
+unit-001141,status,active
+unit-001141,performer,agent
