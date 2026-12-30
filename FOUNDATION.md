@@ -57,9 +57,9 @@ A record's `variable` is its name. Other records, scripts and text in backticks 
 4. **Choose the word by what is named.** Definitions, parameters and other keys are nouns, except that a yes-or-no key names its property and a reference key names its relationship. Governance processes and process steps start with a verb. Call activities are nouns naming what they run. Rules name their constraint. Collections name their topic.
 5. **Keep names short and plain:** at most four words, lower case, joined by hyphens, singular for nouns other than collection topics, in British English. Abbreviate only when the abbreviation is the established term.
 6. **Keep names distinct.** No two names in a dataset are synonyms, or the same word in singular and plural.
-7. **Derive a name only from names that never change.** The only derived names are `<type>-template` for a type's writing template, whose own words are the parent name's, and a call activity's noun for what it runs, which rule 6 does not count as its synonym. A record named `apply-<rule>` before that name was given up keeps it, with the rule's words as its own; no new one is made.
+7. **Derive a name only from names that never change.** The only derived names are `<type>-template` for a type's writing template, whose own words are the parent name's, and a call activity's noun for what it runs, which rule 6 does not count as its synonym. The form `apply-<rule>` was given up on 29 December 2026: a record that has it, or an adopted copy of one, keeps it, with the rule's words as its own, and no other record added since takes it, whatever its status.
 8. **Never reuse a name,** even after its record is retired.
-9. **Test every name before it is approved:** would it still be true if the record moved collection, changed type, was reworded, or the tool behind it changed?
+9. **Test every name before it is approved:** would it still be true if the record moved collection, changed type or was reworded, if the tool behind it changed, or if a second item of the same kind were added?
 
 ## 5. The eight unit types
 
