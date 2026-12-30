@@ -17332,7 +17332,7 @@ unit-001024,performer,person
 unit-001024,manual-reason,Only the owner knows whether a change was meant. This safeguard stops an agent declaring a mistake or a break-in as correct.
 unit-001025,unit-of-governance-type,governance-process
 unit-001025,value,Confirm each declared estate asset is still as its register states.
-unit-001025,technical-statement,"Placeholder until it has run once in an adopting repository. Covers every asset the `estate-register` of one `tech-estate` holds. It has cause to run where no finished `estate-review-report` is younger than `review-interval` days, or the `owner` asks. Where and with what agent connection it runs: as `confirm-estate-register` states. What it reads meets rules `declare-every-call`, `log-every-call` and `least-privilege-secret`; it writes only to registers, as rule `register-checks` requires, and its report. A run MUST hold at most one stop for the owner, beside the agent connection, and none where no result is ACTION. It applies each rule that names it in `rule-execution`."
+unit-001025,technical-statement,"Covers every asset the `estate-register` of one `tech-estate` holds. It has cause to run where no finished `estate-review-report` is younger than `review-interval` days, or the `owner` asks. Where and with what agent connection it runs: as `confirm-estate-register` states. What it reads meets rules `declare-every-call`, `log-every-call` and `least-privilege-secret`; it writes only to registers, as rule `register-checks` requires, and its report. A run MUST hold at most one stop for the owner, beside the agent connection, and none where no result is ACTION. It applies each rule that names it in `rule-execution`."
 unit-001025,governed-by,unit-000001
 unit-001025,permission,unit-000049
 unit-001025,name-evidence,unit-000069: Appropriateness: review is the everyday word for looking again at what was settled before.
@@ -17348,7 +17348,7 @@ unit-001025,dependency,unit-000423
 unit-001025,output,unit-001021
 unit-001025,member-of,unit-000115
 unit-001025,member-of,unit-001149
-unit-001025,status,placeholder
+unit-001025,status,active
 unit-001026,unit-of-governance-type,rule
 unit-001026,value,Each estate asset must be confirmed again at a declared interval.
 unit-001026,technical-statement,"For each `estate-asset` that the `estate-register` holds and that is not `retired`, the latest finished `estate-review-report` MUST be no older than `review-interval` days and MUST say whether the asset is as declared, different or not seen. An asset the agent cannot see meets this rule only where that report names it as not seen, with why. An asset declared after that report is covered from the next one."
