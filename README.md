@@ -16,7 +16,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session` and `review-tech-estate` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session`, `review-tech-estate` and `confirm-dataset` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -51,6 +51,10 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 ## Review what you rely on
 
 In a private repository that holds such a register, ask your agent to run the review. Your agent looks at each thing in the register where it is held, and changes nothing while it looks. It writes a private report of what is still as declared, what differs, what it could not see, the monthly cost, what falls due within 60 days, and which scheduled tasks failed. Where something needs your answer, it asks once, with everything in one message, and writes in the register only what you approve. A review is due every 30 days, or at the interval you set, up to 60. Nothing starts it by itself.
+
+## Add a dataset
+
+In a private repository that holds such a register, ask your agent to "run `confirm-dataset`" and say what the data is. Your agent stops for you twice. First it asks what it needs to know about the data and its source, all in one message. Then it shows one proposal, made from your answers, of what it will declare and build; your yes approves it, and it guides you through what only you can do at the provider. After that it records the dataset in the register, builds it as approved, and proves it: it counts the dataset against its source, confirms it refreshes with no person acting, and gives you each figure and the address of each view.
 
 ## Run work on a server you control
 

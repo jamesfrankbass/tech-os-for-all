@@ -6045,7 +6045,7 @@ unit-000387,output,unit-000675
 unit-000387,status,placeholder
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
-unit-000388,technical-statement,"Placeholder until a run in an adopting repository takes at most two stops for the owner. Covers one `read-dataset` of the `dataset-register`; changing a declared one, or dropping a field from its `mirror`, is another run. Where no `dataset-store` meets rule `keep-dataset-in-store`, `confirm-dataset-store` runs first. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `view-holds-no-data`, `declare-every-asset`, `declare-every-person`, `declare-every-task` and `declare-every-call`. A run again after WAITING asks nothing. Afterwards `confirm-field-register` declares each `reply-field`."
+unit-000388,technical-statement,"Covers one `read-dataset` of the `dataset-register`; changing a declared one, or dropping a field from its `mirror`, is another run. Where no `dataset-store` meets rule `keep-dataset-in-store`, `confirm-dataset-store` runs first. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `view-holds-no-data`, `declare-every-asset`, `declare-every-person`, `declare-every-task` and `declare-every-call`. A run again after WAITING asks nothing. Afterwards `confirm-field-register` declares each `reply-field`."
 unit-000388,governed-by,unit-000001
 unit-000388,permission,unit-000049
 unit-000388,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -6066,7 +6066,7 @@ unit-000388,dependency,unit-000670
 unit-000388,dependency,unit-000417
 unit-000388,dependency,unit-000444
 unit-000388,output,unit-000653
-unit-000388,status,placeholder
+unit-000388,status,active
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
 unit-000389,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `file-store` of one `tech-estate`. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `control-every-asset`, `name-asset-successor`, `leave-without-loss`, `open-to-every-agent`, `least-privilege-secret`, `one-asset-per-purpose`, `no-delete-by-task`, `log-every-call`, `limit-first-use`, `unattended-work-on-server`, `standing-approval-for-task`, `ask-before-irreversible-action` and `protect-every-sign-in`. It MUST hold at most two stops for the owner, beside the agent connection and what `seal-secret` asks. A further run leaves out steps before the one `file-store-report` names, `connect-agent-account` apart, and MUST NOT undo a register value changed since the approval."
