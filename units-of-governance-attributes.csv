@@ -8105,7 +8105,7 @@ unit-000455,part-of,unit-000385
 unit-000455,predecessor,unit-000454
 unit-000456,unit-of-governance-type,rule
 unit-000456,value,"Each piece of work with no person present must run on a declared server, except a phone sending its own files to one."
-unit-000456,technical-statement,"Work that runs for an `owner` with no person present MUST run only on a `server` the `estate-register` declares. Run at set times, it MUST be a `scheduled-task`. This covers all an `ai-agent` does unattended. It does not cover what `server-build-text` installs for a `server`'s upkeep; a check a repository host runs on a change to a `repository`; a function a provider builds into its offer, such as forwarding mail, that runs no code or prompt of the owner's; or a declared phone adding its own files, by a program `phone-copy-approval` names, to one folder on its owner's `server`."
+unit-000456,technical-statement,"Work for an `owner` with no person present MUST run only on a `server` the `estate-register` declares. Run at set times, it MUST be a `scheduled-task`. This covers all an `ai-agent` does unattended. Not covered: the upkeep `server-build-text` installs, which updates a `server`, runs its tasks and holds its secrets; a repository host's check on a change to a `repository`; a provider's own function, such as forwarding mail, that runs no code or prompt of the owner's; or a phone in the `estate-register` adding its own files, by a program `phone-copy-approval` names, to one folder on its owner's `server`."
 unit-000456,governed-by,unit-000001
 unit-000456,permission,unit-000049
 unit-000456,name-evidence,unit-000071: Names the rule by the constraint it states.
