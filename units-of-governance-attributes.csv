@@ -6566,7 +6566,7 @@ unit-000421,value-type,text
 unit-000421,cardinality,at-most-one
 unit-000422,unit-of-governance-type,process-step
 unit-000422,value,Confirm each register holds each item as its owner gave it. Write each item that differs.
-unit-000422,technical-statement,"Covers its working copy's repository. Before writing, it MUST show that rule `keep-register-private` allows that repository; each `register-entry` is in form, without likely secret (`no-secret-in-register`) or call declared twice (`declare-call-once`); the new tables pass the check rule `register-checks` names; and validate ran on main's latest commit. The merge MUST change only registers an entry names, by a pull request closing an issue recording each entry, after validate passed on it, no other check failed and any required review was given. Result: as `register-state` states. Without a `register-entry` it has no cause to run."
+unit-000422,technical-statement,"Covers its working copy's repository. Before writing, it MUST show that rule `keep-register-private` allows that repository; each `register-entry` is in its form, without likely secret (`no-secret-in-register`) or call declared twice (`declare-call-once`); the new tables pass the check rule `register-checks` names; and check `validate` ran on main's latest commit. The merge MUST change only registers an entry names, by a pull request closing an issue recording each entry, after check `validate` passed on it, no other check failed and any required review was given. Result: as `register-state` states. Without a `register-entry` it has no cause to run."
 unit-000422,governed-by,unit-000001
 unit-000422,permission,unit-000049
 unit-000422,name-evidence,unit-000072: An imperative verb names the action.
@@ -6777,14 +6777,15 @@ for register in SHAPES:
         held[number] = after
     if register == ""tool-register"":
         calls = [(name, {key: sorted(text for held_key, text in held.get(number, []) if held_key == key) for key in keys}) for number, name in records if (""status"", ""retired"") not in held.get(number, [])]
-        alike = lambda call: [call[""call-address""], call[""call-kind""], sorted(re.sub(""; ?tried with .*"", """", text) for text in call[""call-input""])]
+        # As rule declare-call-once has it: only a call-input can fix another call-kind or purpose. Two calls to one asset may need secrets that allow different things, which no register shows, so they pass where they share no secret. At different assets one item serves both, with a secret for each asset.
+        alike = lambda call: [call[""call-address""], sorted(re.sub(""; ?tried with .*"", """", text) for text in call[""call-input""])]
         for name, now in calls:
             if name not in [item for item, values in mine if values]: continue
             for text in now[""call-input""]:
                 if re.search(""; ?(sent in|tried with)"", text) and not re.fullmatch(""[^ :]+: [^;]+(; sent in the (path|query|header|body))?(; tried with [^ ].*)?"", text): bad(""give each call-input of the item %s of the tool register as a name, a colon, a space and what it holds; then, where needed, a semicolon and sent in the path, query, header or body; then a semicolon and tried with the value."" % name)
             if len(now[""call-secret""]) > max(1, len(now[""call-asset""])): bad(""give the item %s of the tool register one call-secret for all its call-assets, or at most one for each."" % name)
             for other, held_now in calls:
-                if other != name and alike(now) == alike(held_now) and (now[""call-secret""] == held_now[""call-secret""] or not set(now[""call-asset""]) & set(held_now[""call-asset""])): bad(""declare this call once: the items %s and %s of the tool register are the same call. Keep one, add to it each call-asset, call-secret and permitted-caller of the other, and retire the other in the same reply."" % (name, other))
+                if other != name and alike(now) == alike(held_now) and (now[""call-secret""] == held_now[""call-secret""] or set(now[""call-secret""]) & set(held_now[""call-secret""]) or not set(now[""call-asset""]) & set(held_now[""call-asset""])): bad(""declare this call once: the items %s and %s of the tool register are the same call. Keep one, add to it each call-asset, call-secret and permitted-caller of the other, and retire the other in the same reply."" % (name, other))
     if register == ""page-register"":
         homes = {}
         for number, name in records:
