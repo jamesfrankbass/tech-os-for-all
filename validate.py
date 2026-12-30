@@ -245,7 +245,7 @@ for k_ref, (ref,) in enumerate(args_after("--baseline", 1)):
     for c in column_keys(B, bvar, border, bact):
         if c not in COLUMNS: fail(f"column key '{c}' at {ref} is no longer a column key; a column key never stops being one")
     for r in order:
-        if r not in border and var[r].startswith("apply-") and status(r) != "retired": fail(f"{r} {var[r]}: no new record takes a name that starts with 'apply-' (FOUNDATION.md section 4, rule 7)")
+        if r not in border and var[r].startswith("apply-"): fail(f"{r} {var[r]}: no new record takes a name that starts with 'apply-' (FOUNDATION.md section 4, rule 7)")
     imm = {var[d] for d in order if flag(d, "immutable")} | {bvar[d] for d in border if flag(d, "immutable", B)}
     if k_ref == 0:
         for r in order:
