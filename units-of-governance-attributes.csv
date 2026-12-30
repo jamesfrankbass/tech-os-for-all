@@ -7458,14 +7458,14 @@ printf '%s:%s.git\n' ""$HOST"" ""$REPOSITORY"" > /etc/task-runner/source
 cat > /usr/local/bin/task-runner <<'RUNNER'
 #!/usr/bin/env python3
 # Runs each due scheduled task that the task register declares for this server, then writes the task log.
-import csv, datetime, fcntl, io, json, os, re, signal, socket, subprocess, sys, threading, time
+import csv, datetime, fcntl, io, json, os, re, socket, subprocess, sys, time
 HOME = os.path.expanduser(""~"")
 URL = os.environ.get(""TASK_RUNNER_URL"") or io.open(""/etc/task-runner/source"").read().strip()
 NAME = os.environ.get(""TASK_RUNNER_NAME"") or socket.gethostname().split(""."")[0].lower()
 MAIN, LOG, STATE, UNWRITTEN = HOME + ""/main"", HOME + ""/log"", HOME + ""/state.json"", HOME + ""/unwritten.json""
 KEYS = (""task-purpose"", ""schedule"", ""task-server"", ""task-command"")
 CLOCK = ""([01][0-9]|2[0-3]):([0-5][0-9])""
-LIMIT, BEAT, FRESH = 6 * 3600, 300, 55 * 60  # seconds: the longest a task may run; how often a running task is looked at; how old the server's row may grow
+BEAT, FRESH = 300, 55 * 60  # seconds: how often a running task is looked at; how old the server's row may grow
 DAYS = [""monday"", ""tuesday"", ""wednesday"", ""thursday"", ""friday"", ""saturday"", ""sunday""]
 def git(where, *words):
     # One git command; a command that does not end in fifteen minutes counts as failed.
@@ -7574,19 +7574,11 @@ def main():
         if due is None or not command: result = ""failed""
         else:
             with io.open(""%s/output/%s.txt"" % (HOME, name), ""w"") as output:
-                task = subprocess.Popen([""sudo"", ""-n"", ""/usr/local/bin/run-with-secrets"", name], cwd=MAIN, stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, env={""PATH"": ""/usr/local/bin:/usr/bin:/bin"", ""HOME"": HOME, ""TASK_NAME"": name, ""TASK_DATA"": HOME + ""/data"", ""LANG"": ""C.UTF-8""})
-                # At its limit the task is stopped with all it started, whatever else this program is doing then.
-                over = threading.Event()
-                def stop(group=task.pid):
-                    over.set()
-                    try: os.killpg(group, signal.SIGKILL)
-                    except OSError: pass
-                watch = threading.Timer(LIMIT, stop); watch.daemon = True; watch.start()
+                task = subprocess.Popen([""sudo"", ""-n"", ""/usr/local/bin/run-with-secrets"", name], cwd=MAIN, stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env={""PATH"": ""/usr/local/bin:/usr/bin:/bin"", ""HOME"": HOME, ""TASK_NAME"": name, ""TASK_DATA"": HOME + ""/data"", ""LANG"": ""C.UTF-8""})
+                # run-with-secrets has the server hold the limit of six hours. This program runs without the rights to stop a task.
                 while True:
                     try: code = task.wait(timeout=BEAT); break
                     except subprocess.TimeoutExpired: write_log(present())  # the task still runs: say that the server works
-                watch.cancel()
-                if over.is_set(): code = 124
             result = ""passed"" if code == 0 else ""failed""
         entry[""ran""] = stamp(present())
         owe(name, entry[""ran""], result); ended += 1
@@ -7603,8 +7595,7 @@ RUNNER
 chmod 755 /usr/local/bin/task-runner
 printf '[Unit]\nDescription=Run each due scheduled task\nAfter=network-online.target\nWants=network-online.target\n[Service]\nType=oneshot\nUser=tasks\nExecStart=/usr/local/bin/task-runner\nTimeoutStartSec=7h\n' > /etc/systemd/system/task-runner.service
 printf '[Unit]\nDescription=Look for due scheduled tasks every five minutes\n[Timer]\nOnCalendar=*:0/5\nPersistent=true\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/task-runner.timer
-systemctl daemon-reload && systemctl enable --now task-runner.timer >/dev/null 2>&1 || fail ""the task runner could not be switched on""
-# The secret store, and what each AI agent's own account needs; start-agent makes that account. Where a part of this fails, the server can run no task, and the result line says so.
+# The secret store, and what each AI agent's own account needs; start-agent makes that account. Where a part of this fails, the server can run no task: the task runner stays off, and the result line says so.
 make_store() {
   apt-get install -y -q openssl sudo tmux libnss-systemd || return 1
   id secrets || useradd --system --create-home --home-dir /home/secrets --shell /usr/sbin/nologin secrets || return 1
@@ -7824,16 +7815,17 @@ if not re.fullmatch(""[a-z0-9]+(-[a-z0-9]+)*"", name): end(""give the name of on
 subprocess.run([""systemctl"", ""start"", ""secret-receiver.service""], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 task, secrets, calls = load(""task-register"").get(name, {}), load(""secret-register""), load(""tool-register"")
 if task.get(""task-server"") != [here] or len(task.get(""task-command"", [])) != 1: end(""the task register declares no task %s for this server"" % name)
+# Each task runs as a unit of its own, which the server stops after six hours with all the task started. An agent that a task starts has a unit of its own, without that limit.
+words = [""systemd-run"", ""--quiet"", ""--wait"", ""--pipe"", ""--collect"", ""-p"", ""RuntimeMaxSec=21600""]
 # A task that starts an AI agent works as that agent's own account; no other task can reach that account.
 script, agent = starts(task, load(""estate-register""))
 if script:
     if not agent: end(""the estate register declares no AI agent on this server for %s; the script that starts an agent has the name of that agent, then .sh"" % script[:90])
-    sys.exit(1 if subprocess.run([""/usr/local/bin/start-agent"", script], stdin=subprocess.DEVNULL).returncode else 0)
+    sys.exit(1 if subprocess.run(words + [""/usr/local/bin/start-agent"", script], stdin=subprocess.DEVNULL).returncode else 0)
 wanted = sorted({text for call in calls.values() if name in call.get(""permitted-caller"", []) for text in call.get(""call-secret"", []) if text != ""none""})
 missing = [text for text in wanted if text not in secrets or not os.path.isfile(""%s/held/%s"" % (STORE, text))]
 if missing: end(""the secret store does not hold %s; run confirm-secret-store"" % "", "".join(missing))
-words = [""systemd-run"", ""--quiet"", ""--wait"", ""--pipe"", ""--collect""]
-for text in [""DynamicUser=yes"", ""ProtectHome=yes"", ""StateDirectory=task-data/"" + name, ""StateDirectoryMode=0700"", ""RuntimeMaxSec=21600"", ""BindReadOnlyPaths=%s/main:%s"" % (STORE, COPY)] + [""LoadCredential=%s:%s/held/%s"" % (text, STORE, text) for text in wanted]: words += [""-p"", text]
+for text in [""DynamicUser=yes"", ""ProtectHome=yes"", ""StateDirectory=task-data/"" + name, ""StateDirectoryMode=0700"", ""BindReadOnlyPaths=%s/main:%s"" % (STORE, COPY)] + [""LoadCredential=%s:%s/held/%s"" % (text, STORE, text) for text in wanted]: words += [""-p"", text]
 for key, text in {""PATH"": ""/usr/local/bin:/usr/bin:/bin"", ""LANG"": ""C.UTF-8"", ""TASK_NAME"": name, ""TASK_COMMAND"": task[""task-command""][0]}.items(): words.append(""--setenv=%s=%s"" % (key, text))
 # Where a task prints a secret, that line leaves here without it.
 hidden = []
@@ -7869,7 +7861,9 @@ systemctl is-active -q ""$unit"" || { echo ""$agent ended within 20 seconds of i
 echo ""$agent was started""
 STARTAGENT
 chmod 755 /usr/local/bin/secret-receiver /usr/local/bin/run-with-secrets /usr/local/bin/start-agent
-if make_store >/dev/null 2>&1; then store=""Its secret store is ready; the public key of the store has the fingerprint $(openssl pkey -in /home/secrets/key.pem -pubout -outform DER 2>/dev/null | sha256sum | cut -c 1-12).""
+if make_store >/dev/null 2>&1; then
+  systemctl daemon-reload && systemctl enable --now task-runner.timer >/dev/null 2>&1 || fail ""the task runner could not be switched on""
+  store=""Its secret store is ready; the public key of the store has the fingerprint $(openssl pkey -in /home/secrets/key.pem -pubout -outform DER 2>/dev/null | sha256sum | cut -c 1-12).""
 else made=ACTION; store=""Its secret store could not be made, so it can run no task. Delete this machine and create it again with the same text; where that fails twice, have your agent read what the machine printed.""
 fi
 echo ""$made: this machine is the server $(hostname | cut -d. -f1 | tr 'A-Z' 'a-z'), and takes its tasks from $REPOSITORY at $HOST, whose key ($met) has the fingerprint $marks. $store Add this key to that repository as a deploy key with write access: $(cat /home/tasks/.ssh/id_ed25519.pub)""
