@@ -16,7 +16,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session` and `conduct-session` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session` and `review-tech-estate` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -47,6 +47,10 @@ Each of these processes works the same whoever owns the records, one person or a
 ## Keep a register of what you rely on
 
 In a private repository that adopted this catalogue, ask your agent to "run `confirm-estate-register`". Your agent shows one checklist of the services, data stores, tools and AI agents it can find, with the ones it can fill in listed first. You confirm those with one word, or correct and add lines, in one reply. Your agent writes the register, which never holds a password or code, and lists the details still missing.
+
+## Review what you rely on
+
+In a private repository that holds such a register, ask your agent to run the review. Your agent looks at each thing in the register where it is held, and changes nothing while it looks. It writes a private report of what is still as declared, what differs, what it could not see, the monthly cost, what falls due within 60 days, and which scheduled tasks failed. Where something needs your answer, it asks once, with everything in one message, and writes in the register only what you approve. A review is due every 30 days, or at the interval you set, up to 60. Nothing starts it by itself.
 
 ## Run work on a server you control
 
