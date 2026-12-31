@@ -19074,3 +19074,21 @@ unit-001178,dependency,unit-000634
 unit-001178,dependency,unit-000047
 unit-001178,dependency,unit-000303
 unit-001178,dependency,unit-000810
+unit-001174,unit-of-governance-type,rule
+unit-001174,value,Each decision of an owner must be settled once and take effect everywhere in the tech estate it applies.
+unit-001174,technical-statement,"Before putting a drafted decision to the `owner`, the agent MUST search every `repository`, `register`, dataset, program, `agent-instruction-file` and open `request` of the `tech-estate` for what it touches, and MUST show the list with it, and each place it could not search. The work MUST NOT be called done until each place is changed, or the `owner` said to leave it."
+unit-001174,governed-by,unit-000001
+unit-001174,permission,unit-000049
+unit-001174,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001174,rationale,A decision carried out in one place and not the others comes back to the owner as a new fault (cost).
+unit-001174,rule-execution,unit-000313
+unit-001174,session-hook,pre-action
+unit-001174,session-hook,pre-response
+unit-001174,member-of,unit-000572
+unit-001174,scope,wherever-adopted
+unit-001174,dependency,unit-000047
+unit-001174,dependency,unit-000145
+unit-001174,dependency,unit-000411
+unit-001174,dependency,unit-000573
+unit-001174,dependency,unit-000210
+unit-001174,dependency,unit-000315
