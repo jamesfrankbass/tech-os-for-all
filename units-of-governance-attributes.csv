@@ -10982,16 +10982,16 @@ unit-000578,value-type,text
 unit-000578,cardinality,exactly-one
 unit-000573,unit-of-governance-type,definition
 unit-000573,value,A file that an AI agent's program loads at the start of every session.
-unit-000573,technical-statement,"It holds where the `catalogue` is read; that the agent carries out `conduct-session` and obeys each rule at the moment its `session-hook` names; each parameter value the owner set; and where the records of the `repository` the agent works in, and its `session-state`, are kept. An agent's program is the software that starts the agent and shows its responses."
+unit-000573,technical-statement,"It holds where the records `opening-text` holds are read; that the agent carries out `conduct-session` and obeys each rule at the moment its `session-hook` names; each parameter value the owner set; and where the records of the `repository` the agent works in, and its `session-state`, are kept. An agent's program is the software that starts the agent and shows its responses."
 unit-000573,governed-by,unit-000001
 unit-000573,permission,unit-000049
 unit-000573,name-evidence,unit-000069: Transparency: names the concept by what it is.
-unit-000573,dependency,unit-000205
 unit-000573,dependency,unit-000313
 unit-000573,dependency,unit-000304
 unit-000573,dependency,unit-000145
 unit-000573,dependency,unit-000578
 unit-000573,member-of,unit-000572
+unit-000573,dependency,unit-000816
 unit-000577,unit-of-governance-type,parameter
 unit-000577,value,"A text naming what was done and what shows a session goal's checks and intent are met, set by the step pursuing it."
 unit-000577,technical-statement,"One line for each check in `session-goal`: met, not met or not checked, then what the agent ran or read and what it showed. Then, where `session-intent` holds the person's words, one line saying how the result meets each part of them, or where it does not. A check that was not run in this run, a continued `session` counting as the same run, MUST NOT be given as met."
@@ -11063,18 +11063,19 @@ unit-000583,contains,unit-000764
 unit-000583,contains,unit-001166
 unit-000583,member-of,unit-000572
 unit-000584,unit-of-governance-type,rule
-unit-000584,value,Each agent instruction file must point to the catalogue its repository adopted and restate none of its records.
-unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the `catalogue` is read. A rule, step or definition that a record of the `catalogue` states MUST NOT be written in it; the file MUST name where the record is read. It MUST be at most 40 lines."
+unit-000584,value,"Each agent instruction file must state where the records its opening text holds are read, and restate no record."
+unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the records `opening-text` holds are read. A rule, step or definition that a `record` states MUST NOT be written in it; the file MUST name where that record is read. It MUST be at most 40 lines."
 unit-000584,governed-by,unit-000001
 unit-000584,permission,unit-000049
 unit-000584,name-evidence,unit-000071: Names the rule by the constraint it states.
-unit-000584,rationale,"Instructions copied into a file drift from the records they came from, and a long file is read in full at every session whether it is needed or not."
+unit-000584,rationale,"Instructions copied into a file drift from the records they came from, and a long file is read in full at every session whether it is needed or not (error, cost)."
 unit-000584,rule-execution,unit-000313
 unit-000584,dependency,unit-000573
-unit-000584,dependency,unit-000205
 unit-000584,member-of,unit-000572
 unit-000584,scope,wherever-adopted
 unit-000584,session-hook,opening
+unit-000584,dependency,unit-000816
+unit-000584,dependency,unit-000002
 unit-000589,unit-of-governance-type,rule
 unit-000589,value,"Each response in a goal session or grill session must show its progress: share of tasks done, goal, step reached and what it waits for."
 unit-000589,technical-statement,"The progress part of each `response` in a `goal-session` or `grill-session` MUST hold: the share of tasks in `session-state` done, in per cent, or that none is set yet; the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process doing the work, each as its number among the call activities with cause to run, in `predecessor` order, their count, and what the step does in plain words; then working, waiting on you with what for, or done."
@@ -14013,8 +14014,8 @@ unit-001163,member-of,unit-000572
 unit-001163,dependency,unit-000047
 unit-001163,dependency,unit-000002
 unit-000816,unit-of-governance-type,definition
-unit-000816,value,"The text that a program gives an AI agent as a session opens, before the agent acts."
-unit-000816,technical-statement,"Given at the opening of each `session` and again each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. Its steps and rules are read at that moment from the `catalogue` and the `owner`'s own `repository`; where they cannot be, it is the last copy, with its date. A rule that names no hook binds too, and is read where its `record` is."
+unit-000816,value,"The text that a program gives an AI agent as a session opens, before the agent acts, and again each time its context was shortened."
+unit-000816,technical-statement,"Given at each `session`'s opening and each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. They are read from the `main-branch` of the `catalogue`'s own `repository` where the session works in it, else of the `owner`'s own; each working rule from the owner's own. A `repository-user` reads them, never working rules, in the `dataset-view` named for them at setup. Failing that, it is the dated last copy. A rule naming no hook binds too, read where its `record` is."
 unit-000816,governed-by,unit-000001
 unit-000816,permission,unit-000049
 unit-000816,name-evidence,unit-000069: Transparency: names the text by when it is given.
@@ -14026,6 +14027,12 @@ unit-000816,dependency,unit-000304
 unit-000816,dependency,unit-001163
 unit-000816,dependency,unit-000205
 unit-000816,dependency,unit-000045
+unit-000816,dependency,unit-000148
+unit-000816,dependency,unit-000688
+unit-000816,dependency,unit-001170
+unit-000816,dependency,unit-000047
+unit-000816,dependency,unit-000145
+unit-000816,dependency,unit-000002
 unit-000806,unit-of-governance-type,definition
 unit-000806,value,"A text an AI agent writes for itself, which its program gives it again in later sessions."
 unit-000806,technical-statement,"One text on one thing, kept by the program of the `ai-agent`. `session-state` is not one: it serves one run. The `agent-instruction-file` is not one either."
@@ -14211,7 +14218,7 @@ unit-000817,dependency,unit-000800
 unit-000817,dependency,unit-000303
 unit-000818,unit-of-governance-type,parameter
 unit-000818,value,"A text naming what setting up sessions would change in an agent's program, set by the step that drafts it."
-unit-000818,technical-statement,"States: which of `agent-instruction-file`, `opening-text`, `response-check` and `session-page` the program can hold, and which are there already; for each to add or change, every file and setting, what stands there now and what replaces it; where the `catalogue` is read and its last copy is kept; how each is proved; and how each is undone. A part the program cannot hold MUST be named as left out, with why. A session page not made yet is left out too, naming `confirm-dataset` and `publish-page` as what makes it. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000818,technical-statement,"States: which of `agent-instruction-file`, `session-plugin`, `opening-text`, `response-check` and `session-page` the program can hold; plugin source, version, keeper; each file and setting changed, old and new; each rule the plugin may stop actions for, with its test; each `repository-user`'s `dataset-view`; the last copy's place; the session list's place off the `main-branch`, one per `repository`, fixed at first setup, each entry dated on receipt and readable only by its person and the `owner`, each plugin adding entries as its person may; proof and undoing. Each part not held for someone MUST be named, with why. It MUST hold no secret (`no-secret-in-register`)."
 unit-000818,governed-by,unit-000001
 unit-000818,permission,unit-000049
 unit-000818,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -14222,13 +14229,17 @@ unit-000818,dependency,unit-000573
 unit-000818,dependency,unit-000816
 unit-000818,dependency,unit-000817
 unit-000818,dependency,unit-000799
-unit-000818,dependency,unit-000205
-unit-000818,dependency,unit-000388
-unit-000818,dependency,unit-000393
 unit-000818,dependency,unit-000376
+unit-000818,dependency,unit-000148
+unit-000818,dependency,unit-001349
+unit-000818,dependency,unit-000688
+unit-000818,dependency,unit-001170
+unit-000818,dependency,unit-000047
+unit-000818,dependency,unit-000436
+unit-000818,dependency,unit-000145
 unit-000819,unit-of-governance-type,parameter
-unit-000819,value,"A text naming the session setup proposal as the person approved it, set by the person."
-unit-000819,technical-statement,"The `session-setup-proposal` as the person's last reply after seeing it whole left it, set only by a yes. The agent MUST keep it, with its date, in `session-state` and beside the settings it covers, where a later run MUST read the latest. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-000819,value,"A text naming the session setup proposal as approved, set by the person who approves it."
+unit-000819,technical-statement,"The `session-setup-proposal` as its approver's last reply after seeing it whole left it, set only by a yes. The agent MUST keep it, with its date, in `session-state` and beside the settings it covers, where a later run MUST read the latest. It MUST hold no secret, as rule `no-secret-in-register` defines one."
 unit-000819,governed-by,unit-000001
 unit-000819,permission,unit-000049
 unit-000819,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -14240,7 +14251,7 @@ unit-000819,dependency,unit-000578
 unit-000819,dependency,unit-000376
 unit-000820,unit-of-governance-type,parameter
 unit-000820,value,"A text naming whether each part of the session setup works, set by the step that sets it up."
-unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where, for each part approved, a new `session` showed that: the agent held `opening-text` before it acted, and after `session-context` was shortened; it got the last copy while the `catalogue` was out of reach; `response-check` sent back an incomplete `response` twice at most, then let one through, marked; an answer on `session-page` reached the agent, and a stranger could not open it; and a session opened although a part failed. Otherwise it MUST be ACTION, naming each fault and what the person must do."
+unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where a new `session` showed, per approved part: the agent held `opening-text` first and after `session-context` was shortened, and each later `session-hook` moment's rules; it got the last copy, its source unreachable; the `session-plugin` made each stop `session-setup-approval` names, and keeps its list where that names; `response-check` returned an incomplete `response` at most twice, then passed one marked; a `session-page` answer reached the agent, closed to strangers; a session opened despite a failed part. Otherwise, or where a covered account's first session failed, it MUST be ACTION, naming faults."
 unit-000820,governed-by,unit-000001
 unit-000820,permission,unit-000049
 unit-000820,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -14251,13 +14262,16 @@ unit-000820,dependency,unit-000190
 unit-000820,dependency,unit-000302
 unit-000820,dependency,unit-000816
 unit-000820,dependency,unit-000574
-unit-000820,dependency,unit-000205
 unit-000820,dependency,unit-000817
 unit-000820,dependency,unit-000303
 unit-000820,dependency,unit-000799
+unit-000820,dependency,unit-000304
+unit-000820,dependency,unit-001349
+unit-000820,dependency,unit-000819
+unit-000820,dependency,unit-000818
 unit-000821,unit-of-governance-type,process-step
-unit-000821,value,Find what the agent's program can do as a session opens and before a response is shown. Propose the setup. Change nothing.
-unit-000821,technical-statement,"The agent MUST read which settings its own program offers for the opening of a `session`, the shortening of `session-context` and the end of a `response`, and what is set there now. It MUST propose the fewest files and settings that give the `opening-text` and each rule at its `session-hook`, and keep each setting that serves something else. It MUST draft the whole text of `agent-instruction-file` and say where the program reads it. Where the latest `session-setup-approval` still fits and is all in place, the proposal MUST say that nothing changes. The agent MUST NOT change or ask anything."
+unit-000821,value,Find what the agent's program can do at each moment a rule names. Propose the setup. Change nothing.
+unit-000821,technical-statement,"The agent MUST read the settings its program offers for each `session-hook` moment and the shortening of `session-context`, and what each holds; whether and from where it loads a `session-plugin`; and whether it has settings for every account of a group. It MUST propose the fewest files and settings that give `opening-text` and each rule at its moment, keeping each setting serving something else. It MUST draft `agent-instruction-file` whole and say where the program reads it. Where the latest `session-setup-approval` still fits and is in place, the proposal MUST say nothing changes. It MUST NOT change or ask anything."
 unit-000821,governed-by,unit-000001
 unit-000821,permission,unit-000049
 unit-000821,name-evidence,unit-000072: An imperative verb names the action.
@@ -14266,13 +14280,14 @@ unit-000821,status,active
 unit-000821,performer,agent
 unit-000821,dependency,unit-000302
 unit-000821,dependency,unit-000574
-unit-000821,dependency,unit-000303
 unit-000821,dependency,unit-000819
 unit-000821,dependency,unit-000816
 unit-000821,dependency,unit-000304
+unit-000821,dependency,unit-001349
+unit-000821,dependency,unit-000573
 unit-000822,unit-of-governance-type,process-step
 unit-000822,value,"Approve what your agent will add to its own program, or name what you want changed."
-unit-000822,technical-statement,"No cause to run where `session-setup-proposal` says that nothing changes. The agent MUST show the proposal whole and say what a yes approves: each file and setting added or replaced, the text of `agent-instruction-file` whole, that these run by themselves in every later `session`, the test sessions, naming each only the person can open, and putting the old settings back where a proof fails. What a reply alters MUST be shown again. The last reply sets `session-setup-approval`. On a no, the run ends unchanged. Each `agent-instruction-file` change needs the `owner`'s yes, as rule `approve-instruction-file` requires."
+unit-000822,technical-statement,"No cause to run where `session-setup-proposal` says nothing changes. The agent MUST show the proposal whole and what a yes approves: each file and setting changed, `agent-instruction-file` whole, that they run unattended in each later `session`, each test session, who alone opens it, and old settings restored on failure. For other accounts, the person who may change settings for every account of a group approves; each is proved at its first session. Each `agent-instruction-file` change also needs the `owner`'s yes (`approve-instruction-file`). A reply's alterations MUST be shown again. The last reply sets `session-setup-approval`; a no ends it unchanged."
 unit-000822,governed-by,unit-000001
 unit-000822,permission,unit-000049
 unit-000822,name-evidence,unit-000072: An imperative verb names the action.
@@ -14283,6 +14298,8 @@ unit-000822,performer,person
 unit-000822,manual-reason,What is added runs by itself in every later session. This safeguard stops an agent changing its own program unseen.
 unit-000822,dependency,unit-000302
 unit-000822,dependency,unit-000811
+unit-000822,dependency,unit-000047
+unit-000822,dependency,unit-000573
 unit-000823,unit-of-governance-type,process-step
 unit-000823,value,Set up each part approved. Prove it in a new session. Put the old settings back where a proof fails.
 unit-000823,technical-statement,"The agent MUST keep a copy of each setting before it changes it, and change only what `session-setup-approval` names. A part already right is left alone. A part MUST NOT keep a `session` from opening or hold back a `response` for good. The agent MUST then prove each part as `session-setup-state` states. Where only the person can open the test session, the result is ACTION, saying how, and the next run goes on from there. Where a proof fails, the agent MUST put the old settings back and show that a session opens."
@@ -14297,7 +14314,7 @@ unit-000823,dependency,unit-000302
 unit-000823,dependency,unit-000303
 unit-000824,unit-of-governance-type,definition
 unit-000824,value,A statement of whether an agent's program opens and checks each session as the records say.
-unit-000824,technical-statement,"The output of `confirm-session-setup`. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
+unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
 unit-000824,governed-by,unit-000001
 unit-000824,permission,unit-000049
 unit-000824,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -14305,7 +14322,7 @@ unit-000824,contains,unit-000820
 unit-000824,member-of,unit-000572
 unit-000825,unit-of-governance-type,governance-process
 unit-000825,value,Confirm that an agent's program opens and checks each session as recorded.
-unit-000825,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one program of one person's `ai-agent` on one machine; each further person or program has a run of its own. It has cause to run only where the person asks for it: `conduct-session` works without it, from the `agent-instruction-file` alone. Its steps meet `keep-instruction-file-minimal`, `run-own-commands`, `look-before-acting` and `declare-every-call`. A run MUST hold at most one stop for the person, apart from showing again what a reply altered; a test session only the person can open is asked for in that same stop and checked in the next run."
+unit-000825,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one program, on one machine, of one person's `ai-agent`, or every account of a group the program's settings cover; it sets up the `session-plugin` there, else in the person's. It has cause to run only where the person asks. Its steps meet `keep-instruction-file-minimal`, `run-own-commands`, `look-before-acting` and `declare-every-call`. A run MUST hold at most one stop for the person, besides re-showing altered replies; a test session only the person can open is asked for in it; it and each covered account's first `session` are checked next run."
 unit-000825,governed-by,unit-000001
 unit-000825,permission,unit-000049
 unit-000825,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -14314,12 +14331,12 @@ unit-000825,member-of,unit-000115
 unit-000825,member-of,unit-000572
 unit-000825,status,placeholder
 unit-000825,dependency,unit-000050
-unit-000825,dependency,unit-000313
-unit-000825,dependency,unit-000573
 unit-000825,dependency,unit-000584
 unit-000825,dependency,unit-000814
 unit-000825,dependency,unit-000813
 unit-000825,dependency,unit-000525
+unit-000825,dependency,unit-001349
+unit-000825,dependency,unit-000302
 unit-000826,unit-of-governance-type,call-activity
 unit-000826,value,Run `propose-session-setup`.
 unit-000826,technical-statement,Call activity in `confirm-session-setup`.
@@ -19667,3 +19684,116 @@ unit-001217,scope,wherever-adopted
 unit-001217,dependency,unit-001204
 unit-001217,dependency,unit-000605
 unit-001217,dependency,unit-000273
+unit-001349,unit-of-governance-type,definition
+unit-001349,value,"An extension an AI agent's program loads each session, to give it its rules again at each message and each other moment they name."
+unit-001349,technical-statement,"Loaded by an `ai-agent`'s program for each `session`. At opening, each person-message moment and after `session-context` was shortened it reads again and gives the agent the steps and every rule `opening-text` holds; at each other `session-hook` moment, that moment's rules. It reads from where `opening-text` says, with the person's access only: a `repository-user` reads only what that access opens. Failing that, it gives the dated last copy made with that access; else the session goes on, and the agent MUST say so once, in one line. Its `owner` owns the `repository` it was set up for."
+unit-001349,governed-by,unit-000001
+unit-001349,permission,unit-000049
+unit-001349,name-evidence,"unit-000069: Appropriateness: plugin, written as one word as is usual in software, is the everyday term for an extension that a program loads, whatever the program or its maker; session names what it is loaded for."
+unit-001349,member-of,unit-000572
+unit-001349,dependency,unit-000302
+unit-001349,dependency,unit-000050
+unit-001349,dependency,unit-000304
+unit-001349,dependency,unit-000816
+unit-001349,dependency,unit-001170
+unit-001349,dependency,unit-000145
+unit-001349,dependency,unit-000574
+unit-001349,dependency,unit-000047
+unit-001350,unit-of-governance-type,rule
+unit-001350,value,"Each session must run with a session plugin whose setup is confirmed, where its program can load one."
+unit-001350,technical-statement,"Each `session` of an `ai-agent` MUST run with a `session-plugin` set up as `confirm-session-setup` confirms it. Where the agent finds none loaded, or no `session-setup-report` beside its settings saying confirmed, its first `response` MUST say so in one line, naming `confirm-session-setup`, and MUST NOT run or propose that process unless the person asks. Where the program cannot load one, `session-setup-report` names it as left out, and this rule asks nothing more of that program."
+unit-001350,governed-by,unit-000001
+unit-001350,permission,unit-000049
+unit-001350,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001350,rationale,"Without it, an agent works from what it was told when the session opened, so sessions differ, a changed rule reaches it late, and a forbidden disclosure goes unstopped (error, leak)."
+unit-001350,rule-execution,unit-000313
+unit-001350,session-hook,opening
+unit-001350,member-of,unit-000572
+unit-001350,scope,wherever-adopted
+unit-001350,dependency,unit-000302
+unit-001350,dependency,unit-000050
+unit-001350,dependency,unit-001349
+unit-001350,dependency,unit-000825
+unit-001350,dependency,unit-000303
+unit-001350,dependency,unit-000824
+unit-001353,unit-of-governance-type,rule
+unit-001353,value,"Each action a session plugin stops must be one that a rule its opening text holds forbids, by a test approved at setup."
+unit-001353,technical-statement,"Before an action of an `ai-agent`, its `session-plugin` MAY stop it, but only for a rule that `opening-text` holds and `session-setup-approval` names, by the test named there with it, which reads only the action itself, such as its command or file path. It MUST name that rule to the agent, and stop nothing else; the agent MUST tell the person, naming the rule. A stop cannot show that the agent obeyed a rule, as `response-check` states of itself."
+unit-001353,governed-by,unit-000001
+unit-001353,permission,unit-000049
+unit-001353,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001353,rationale,"A plugin that only reads the rules cannot keep an agent from an action they plainly forbid (error, leak); one that stops by a test nobody approved holds up the person's work (delay, outage)."
+unit-001353,rule-execution,unit-000313
+unit-001353,session-hook,pre-action
+unit-001353,member-of,unit-000572
+unit-001353,scope,wherever-adopted
+unit-001353,dependency,unit-000050
+unit-001353,dependency,unit-001349
+unit-001353,dependency,unit-000816
+unit-001353,dependency,unit-000819
+unit-001353,dependency,unit-000817
+unit-001351,unit-of-governance-type,rule
+unit-001351,value,"Each later catalogue commit must be reported to the owner daily, again after failed runs, and whenever the owner asks."
+unit-001351,technical-statement,"In a `repository` that came by `adoption` and whose `tech-estate` holds a `server`, a `scheduled-task` declared as `declare-every-task` requires MUST, at least once a day, make the comparison `start-from-latest-catalogue` states and tell the `owner` each later commit's identifier, and that `take-catalogue-update` takes it. It names only what merged after six hours before the task's `end-time` in `task-log` where its `run-result` there is passed, else since adoption. Whenever the owner asks, the agent MUST make the same comparison in that `session`, from that same time. Neither changes anything."
+unit-001351,governed-by,unit-000001
+unit-001351,permission,unit-000049
+unit-001351,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001351,rationale,"An owner who does not hear of a later commit keeps records the catalogue has corrected, which may leave a fault or a leak unrepaired (error, outage, leak)."
+unit-001351,rule-execution,unit-000385
+unit-001351,member-of,unit-001149
+unit-001351,scope,wherever-adopted
+unit-001351,dependency,unit-000145
+unit-001351,dependency,unit-000192
+unit-001351,dependency,unit-000315
+unit-001351,dependency,unit-000436
+unit-001351,dependency,unit-000437
+unit-001351,dependency,unit-000444
+unit-001351,dependency,unit-000047
+unit-001351,dependency,unit-000333
+unit-001351,dependency,unit-001175
+unit-001351,dependency,unit-000302
+unit-001351,dependency,unit-000050
+unit-001351,dependency,unit-000443
+unit-001351,dependency,unit-000458
+unit-001351,dependency,unit-000459
+unit-001352,unit-of-governance-type,rule
+unit-001352,value,"Each session in the repository that the agent's program records without its session plugin must be named once, then marked so, dated."
+unit-001352,technical-statement,"Each `session-plugin` MUST list each `session` it is loaded for in the `repository` it was set up for, with the program's identifier, person, program and machine, each entry readable only by that person and the `owner`. The `ai-agent`'s first `response` MUST name each unlisted session in that `repository` the program's records on that machine place after the earliest listed session of this session's person they still hold, and before this one. With none held, none is named. Before that response, the agent MUST add each to the list, marked as run without the plugin, dated by the list on receipt."
+unit-001352,governed-by,unit-000001
+unit-001352,permission,unit-000049
+unit-001352,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001352,rationale,"A session that ran without its rules may have done what they forbid, such as showing data to someone not allowed, and nobody knows to check it (error, leak)."
+unit-001352,rule-execution,unit-000313
+unit-001352,session-hook,opening
+unit-001352,member-of,unit-000572
+unit-001352,scope,wherever-adopted
+unit-001352,dependency,unit-000302
+unit-001352,dependency,unit-000050
+unit-001352,dependency,unit-001349
+unit-001352,dependency,unit-000303
+unit-001352,dependency,unit-000047
+unit-001352,dependency,unit-000145
+unit-001354,unit-of-governance-type,rule
+unit-001354,value,"Each session a plugin's list marks as run without it must be reported to the owner daily, and whenever the owner asks."
+unit-001354,technical-statement,"In a `repository` whose `tech-estate` holds a `server`, a `scheduled-task` declared as `declare-every-task` requires MUST, at least once a day, tell the `owner` each `session` that the list of each `session-plugin` set up for that `repository`, kept where `session-setup-approval` names, marks as run without the plugin, received by the list after six hours before the task's `end-time` in `task-log` where its `run-result` there is passed; else every mark. Whenever the owner asks, the agent MUST make the same report in that `session`, from that same time. Neither changes anything."
+unit-001354,governed-by,unit-000001
+unit-001354,permission,unit-000049
+unit-001354,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001354,rationale,"An owner who does not hear of a session run without its rules, or marked late, cannot check what it did or whom it showed data to (error, leak)."
+unit-001354,rule-execution,unit-000385
+unit-001354,member-of,unit-001149
+unit-001354,scope,wherever-adopted
+unit-001354,dependency,unit-000145
+unit-001354,dependency,unit-000315
+unit-001354,dependency,unit-000436
+unit-001354,dependency,unit-000437
+unit-001354,dependency,unit-000444
+unit-001354,dependency,unit-000047
+unit-001354,dependency,unit-000302
+unit-001354,dependency,unit-000050
+unit-001354,dependency,unit-001349
+unit-001354,dependency,unit-000443
+unit-001354,dependency,unit-000458
+unit-001354,dependency,unit-000459
+unit-001354,dependency,unit-000819
+unit-001354,dependency,unit-001352
