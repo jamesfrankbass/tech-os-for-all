@@ -14013,8 +14013,8 @@ unit-001163,member-of,unit-000572
 unit-001163,dependency,unit-000047
 unit-001163,dependency,unit-000002
 unit-000816,unit-of-governance-type,definition
-unit-000816,value,"The text that a program gives an AI agent as a session opens, before the agent acts."
-unit-000816,technical-statement,"Given at the opening of each `session` and again each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. Its steps and rules are read at that moment from the `catalogue` and the `owner`'s own `repository`; where they cannot be, it is the last copy, with its date. A rule that names no hook binds too, and is read where its `record` is."
+unit-000816,value,"The text that a program gives an AI agent as a session opens, before the agent acts, and again each time its context was shortened."
+unit-000816,technical-statement,"Given at each `session`'s opening and each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. They are read from the `main-branch` of the `catalogue`'s own `repository` where the session works in it, else of the `owner`'s own; each working rule from the owner's own. A `repository-user` reads them, never working rules, in the `dataset-view` named for them at setup. Failing that, it is the dated last copy. A rule naming no hook binds too, read where its `record` is."
 unit-000816,governed-by,unit-000001
 unit-000816,permission,unit-000049
 unit-000816,name-evidence,unit-000069: Transparency: names the text by when it is given.
@@ -14026,6 +14026,12 @@ unit-000816,dependency,unit-000304
 unit-000816,dependency,unit-001163
 unit-000816,dependency,unit-000205
 unit-000816,dependency,unit-000045
+unit-000816,dependency,unit-000148
+unit-000816,dependency,unit-000688
+unit-000816,dependency,unit-001170
+unit-000816,dependency,unit-000047
+unit-000816,dependency,unit-000145
+unit-000816,dependency,unit-000002
 unit-000806,unit-of-governance-type,definition
 unit-000806,value,"A text an AI agent writes for itself, which its program gives it again in later sessions."
 unit-000806,technical-statement,"One text on one thing, kept by the program of the `ai-agent`. `session-state` is not one: it serves one run. The `agent-instruction-file` is not one either."
