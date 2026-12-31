@@ -19538,3 +19538,10 @@ unit-001208,member-of,unit-000604
 unit-001208,runs,unit-001207
 unit-001208,part-of,unit-000610
 unit-001208,predecessor,unit-000616
+unit-001209,unit-of-governance-type,definition
+unit-001209,value,A field of work or of life whose people share their own terms for what they do.
+unit-001209,technical-statement,"A trade, a field a profession works in, a medical specialty and a personal situation each count as one where its people brief their work in terms of their own."
+unit-001209,governed-by,unit-000001
+unit-001209,permission,unit-000049
+unit-001209,name-evidence,unit-000069: Appropriateness: industry is the everyday word for a field of work; the statement widens it to fields of life.
+unit-001209,member-of,unit-000112
