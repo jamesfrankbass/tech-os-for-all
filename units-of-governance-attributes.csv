@@ -13602,11 +13602,12 @@ unit-000778,scope,wherever-adopted
 unit-000778,session-hook,pre-response
 unit-000779,unit-of-governance-type,definition
 unit-000779,value,A set of items put up for approval that belong together to the owner and are approved in one action.
-unit-000779,technical-statement,"An item is the smallest part of what is put up for approval that the `owner` can approve or refuse without the rest. An item needs an answer where approving it leaves a choice only the owner can make. Items belong together by what they are to the owner, such as the people of one club or the changes to one page, never only by when or in what order they were found or prepared. Each item is in exactly one group, unless a rule sets it apart."
+unit-000779,technical-statement,"An item is the smallest part of what is put up for approval that the `owner` can approve or refuse without the rest. An item needs an answer where approving it leaves a choice only the owner can make. Items belong together by what they are to the owner, such as the people of one club or the parameters of one dataset or `collection`, never only by when or in what order they were found or prepared. Each item is in exactly one group, unless a rule sets it apart."
 unit-000779,governed-by,unit-000001
 unit-000779,permission,unit-000049
 unit-000779,name-evidence,unit-000069: Transparency: names the group by what is done with it.
 unit-000779,dependency,unit-000047
+unit-000779,dependency,unit-000015
 unit-000779,member-of,unit-000111
 unit-000780,unit-of-governance-type,definition
 unit-000780,value,An item put up for approval that rests on something the agent cannot show to be true.
