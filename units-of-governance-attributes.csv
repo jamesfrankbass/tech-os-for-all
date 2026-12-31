@@ -3582,7 +3582,7 @@ unit-000234,performer,person
 unit-000234,manual-reason,Only the owner decides each change. This safeguard stops an agent merging work the owner has not approved.
 unit-000235,unit-of-governance-type,process-step
 unit-000235,value,Merge the approved requests at the front of the batch and close them. Write on each other request why it was not closed.
-unit-000235,technical-statement,"It has no cause to run when no batch was decided. It MUST change nothing where the pull request does not merge this repository's branch into its main branch, names no drafted request, or a drafted number is not a request. It MUST merge only a pull request matching `closing-batch-commit`, and only its leading approved requests in progress, with approval recorded as `decide-each-change` requires, no check running or failed, and the host allowing it. Commits it removes from the pull request MUST first be kept on a branch whose name starts with closing-batch. Its result MUST be as `batch-closure-state` states."
+unit-000235,technical-statement,"It has no cause to run when no batch was decided. It MUST change nothing where the pull request does not merge this repository's branch into its main branch, names no drafted request, or a drafted number is not a request. It MUST merge only a pull request matching `closing-batch-commit`, and only its leading approved requests in progress, with patch identities approved as `decide-each-change` requires, no check's latest run running or failed, and the host allowing it. Commits it removes MUST first be kept on a branch whose name starts with closing-batch. Its result MUST be as `batch-closure-state` states."
 unit-000235,governed-by,unit-000001
 unit-000235,permission,unit-000049
 unit-000235,name-evidence,unit-000072: An imperative verb names the action.
@@ -3804,9 +3804,12 @@ if [ ""$merged"" != true ]; then
 
 | Commit | Patch identity | Decision |
 |---|---|---|$rows""; changed=yes; }
-  pages ""$repo/commits/$head/check-runs"" '.check_runs[] | if .status != ""completed"" then ""running"" elif (.conclusion == ""success"" or .conclusion == ""neutral"" or .conclusion == ""skipped"") then ""passed"" else ""failed"" end' .check_runs
+  pages ""$repo/commits/$head/check-runs"" '.check_runs[] | ""\(.app.id)\t\(.id)\t\(if .status != ""completed"" then ""running"" elif (.conclusion == ""success"" or .conclusion == ""neutral"" or .conclusion == ""skipped"") then ""passed"" else ""failed"" end)\t\(.name)""' .check_runs
+  all=$(printf '%s\n' ""$all"" | awk -F'\t' '{ k = $1 FS $4; if (!(k in top) || $2 + 0 > top[k]) { top[k] = $2 + 0; state[k] = $3 } } END { for (k in state) print state[k] }')
   case ""$all"" in
-    *failed*) order=$kept; end_batch ""a check failed on the pull request"";;
+    *failed*) read_or_stop ""$repo/pulls/$pull"" --jq '(now - (.updated_at | fromdateiso8601) > 600 | tostring)'
+      [ ""$out"" = true ] || { echo ""WAITING: a check failed on pull request #$pull, which changed in the last 10 minutes, so the check may be starting again. Your agent runs this step again later.""; exit 3; }
+      order=$kept; end_batch ""a check failed on the pull request"";;
     *running*) echo ""WAITING: the check on pull request #$pull has not finished. Your agent runs this step again later.""; exit 3;;
   esac
   checks=$all
