@@ -19230,3 +19230,14 @@ unit-001184,dependency,unit-001180
 unit-001184,member-of,unit-000108
 unit-001184,value-type,text
 unit-001184,cardinality,at-most-one
+unit-001185,unit-of-governance-type,definition
+unit-001185,value,"A form of address written before a person's name, such as Dr or Prof."
+unit-001185,technical-statement,"Key `name-prefix`. Describes a `contact`. Value: text on one line, as the source holds it."
+unit-001185,governed-by,unit-000001
+unit-001185,permission,unit-000049
+unit-001185,name-evidence,unit-000069: Appropriateness: name prefix is the established term for a form of address placed before a name.
+unit-001185,dependency,unit-000004
+unit-001185,dependency,unit-001180
+unit-001185,member-of,unit-000108
+unit-001185,value-type,text
+unit-001185,cardinality,at-most-one
