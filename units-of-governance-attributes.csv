@@ -19688,3 +19688,20 @@ unit-001349,dependency,unit-001170
 unit-001349,dependency,unit-000145
 unit-001349,dependency,unit-000574
 unit-001349,dependency,unit-000047
+unit-001350,unit-of-governance-type,rule
+unit-001350,value,"Each session must run with a session plugin whose setup is confirmed, where its program can load one."
+unit-001350,technical-statement,"Each `session` of an `ai-agent` MUST run with a `session-plugin` set up as `confirm-session-setup` confirms it. Where the agent finds none loaded, or no `session-setup-report` beside its settings saying confirmed, its first `response` MUST say so in one line, naming `confirm-session-setup`, and MUST NOT run or propose that process unless the person asks. Where the program cannot load one, `session-setup-report` names it as left out, and this rule asks nothing more of that program."
+unit-001350,governed-by,unit-000001
+unit-001350,permission,unit-000049
+unit-001350,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001350,rationale,"Without it, an agent works from what it was told when the session opened, so sessions differ, a changed rule reaches it late, and a forbidden disclosure goes unstopped (error, leak)."
+unit-001350,rule-execution,unit-000313
+unit-001350,session-hook,opening
+unit-001350,member-of,unit-000572
+unit-001350,scope,wherever-adopted
+unit-001350,dependency,unit-000302
+unit-001350,dependency,unit-000050
+unit-001350,dependency,unit-001349
+unit-001350,dependency,unit-000825
+unit-001350,dependency,unit-000303
+unit-001350,dependency,unit-000824
