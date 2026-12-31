@@ -7,6 +7,9 @@ Run from the root of a git checkout, with Python 3.8 or later (standard library 
       --interim leaves out rule use-every-produced-value, for a commit that is not the last of a pull request;
       each --baseline adds the checks against COMMIT (no deleted record, no changed immutable value, no dropped column key, no active record made a placeholder);
       the first --baseline also limits each technical-statement added or edited since it (rule short-technical-statement)
+  python3 -I validate.py [--catalogue] --cards [--approved FILE] [--baseline COMMIT]
+      print the exact text of each governed change since COMMIT, or of everything where none is given, and the approval line of each, and check nothing else;
+      --approved FILE refuses each change whose approval line is not in FILE
   python3 -I validate.py --dataset PREFIX RECORDS ATTRIBUTES
       check another read dataset's format against FOUNDATION.md sections 2 and 3
 Exit code 0 means every check passed; 1 means at least one failed; 2 means it could not run.
@@ -14,7 +17,7 @@ Exit code 0 means every check passed; 1 means at least one failed; 2 means it co
 import sys
 if sys.version_info < (3, 8):
     print("validate.py needs Python 3.8 or later (FOUNDATION.md section 9)"); sys.exit(2)
-import csv, collections, hashlib, io, os, re, subprocess
+import csv, collections, difflib, hashlib, io, json, os, re, subprocess
 
 RECORDS = "units-of-governance.csv"
 ATTRS = "units-of-governance-attributes.csv"
@@ -572,6 +575,116 @@ if CATALOGUE:
             fail("the workflow must run on pull_request_target with VALIDATE_FLAGS: --catalogue")
     if os.path.exists("LICENSE") and hashlib.sha256(open("LICENSE", "rb").read()).hexdigest() != LICENSE_SHA256:
         fail("LICENSE is not the unmodified CC0-1.0 text")
+
+# ---------------------------------------------------------------- section 9: the exact text of each governed change, and its approval
+def git_text(ref, path):
+    """The text of a file at a commit, or in the checkout where ref is None; empty where it is not there."""
+    try:
+        if ref is None: return open(path, encoding="utf-8", errors="backslashreplace", newline="").read()
+        return subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, check=True).stdout.decode("utf-8", "backslashreplace")
+    except (OSError, subprocess.CalledProcessError): return ""
+
+def git_paths(ref):
+    """Each file of a commit, or of the checkout where ref is None, with its mode, such as 100755 for one that can be run."""
+    cmd = ["git", "ls-files", "-s", "-z"] if ref is None else ["git", "ls-tree", "-r", "-z", ref]
+    listed = subprocess.run(cmd, capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
+    return {x.split("\t", 1)[1]: x[:6] for x in listed if x}
+
+def register_keys(ref, governed):
+    """The columns and other attribute keys of each table that has an attributes table beside it, the governance dataset left out."""
+    out, paths = {}, git_paths(ref)
+    for p in sorted(paths):
+        beside = p[:-4] + "-attributes.csv"
+        if not p.endswith(".csv") or beside not in paths or p == RECORDS: continue
+        head = next(csv.reader(io.StringIO(git_text(ref, p))), [])
+        rows = list(csv.reader(io.StringIO(git_text(ref, beside))))
+        # A column or key that is a record of the governance dataset is approved there, so its first use in a table is not a change.
+        out[p] = [c for c in head[1:] if c.replace("_", "-") not in governed] + sorted({r[1] for r in rows[1:] if len(r) == 3} - governed)
+    return out
+
+def change_cards(ref):
+    """Each governed change since ref: (group, key, name, old lines, new lines). A line is a key, a space and its whole text."""
+    bcols, brecs, border, brows, _ = load_dataset(git_text(ref, RECORDS), git_text(ref, ATTRS), RECORDS, ATTRS, say=lambda m: None)
+    B = merge(bcols, brecs, brows)
+    names = [{r: (M[r]["variable"] or [""])[0] for r in o} for M, o in ((B, border), (A, order))]
+    def lines(M, rid, known, called):
+        return [f"{k} {v}" + (f" ({called[v]})" if v in called else "") for k in sorted(M[rid]) for v in sorted(M[rid][k])] if rid in known else []
+    out, update = [], ([], [])
+    was, now = git_paths(ref), git_paths(None)
+    paths = {p for p in {**was, **now} if p in ("FOUNDATION.md", "validate.py") or p.startswith(".github/") or CATALOGUE and p == "README.md"}
+    for p in sorted(paths):
+        old, new = ([f"{p} (mode {m[p]})\n{git_text(r, p)}"] if p in m else [] for r, m in ((ref, was), (None, now)))
+        if old == new: continue
+        if CATALOGUE: out.append(("foundation files", p, p, old, new))
+        else: update[0].append("".join(old) or p); update[1].append("".join(new) or p)
+    for rid in sorted(set(border) | set(order)):
+        # The text decides, not the name shown beside a reference: a record renamed elsewhere changes nothing here.
+        if rid in brecs and rid in ids and {k: sorted(v) for k, v in B[rid].items() if v} == {k: sorted(v) for k, v in A[rid].items() if v}: continue
+        old, new = lines(B, rid, brecs, names[0]), lines(A, rid, ids, names[1])
+        if not CATALOGUE and int(rid[-6:]) < 500001:
+            update[0].append("\n".join([rid] + old)); update[1].append("\n".join([rid] + new)); continue
+        M, called = (A, names[1]) if rid in ids else (B, names[0])
+        home = (M[rid]["member-of"] or [None])[0]
+        out.append((called.get(home, "in no collection"), rid, called[rid], old, new))
+    if update[0]: out.append(("catalogue update", "catalogue-update", f"{len(update[0])} records and files of the adopted catalogue", *update))
+    governed = set(names[0].values()) | set(names[1].values())
+    was, now = register_keys(ref, governed), register_keys(None, governed)
+    for p in sorted(set(was) | set(now)):
+        if was.get(p, []) != now.get(p, []): out.append((p[:-4], p, "columns and attribute keys", was.get(p, []), now.get(p, [])))
+    return sorted(out, key=lambda c: (c[0], c[1]))
+
+def identity(card):
+    """One changed character, old or new, gives another identity."""
+    return hashlib.sha256(json.dumps([card[1], card[3], card[4]], ensure_ascii=False).encode("utf-8")).hexdigest()[:32]
+
+def visible(line):
+    """Only the plain characters from space to tilde are printed as they are: a backslash as two, every other character as its code, and each space that ends a line as its code."""
+    body = line.rstrip(" ")
+    return "".join(c if " " <= c <= "~" and c != "\\" else c.encode("unicode_escape").decode() for c in body) + "\\x20" * (len(line) - len(body))
+
+def shown(old, new):
+    """Each line that differs. A value of several lines, such as a script, is compared line by line with the one it replaces, under its own key."""
+    gone, come = [x for x in old if x not in new], [x for x in new if x not in old]
+    if not gone and not come: gone, come = old, new  # only the order differs
+    out = []
+    first = lambda x: re.split(r"[ \n]", x, maxsplit=1)[0]  # a record folded into an update is headed by its ID alone
+    for head in dict.fromkeys(first(x) for x in sorted(gone + come)):
+        a, b = ([x for x in side if first(x) == head] for side in (gone, come))
+        if any("\n" in x for x in a + b):
+            a, b = ([l for x in side for l in x.split("\n")] for side in (a, b))
+            tops = [s.pop(0) if s and s[0].startswith(head + " (mode ") else None for s in (a, b)]  # a file's own line, kept out of its line numbers
+            if tops[0] != tops[1]: out += [f"{m} {t}" for m, t in zip("-+", tops) if t]
+            out.append(f"  {head}, line by line:")
+            for l in list(difflib.unified_diff(a, b, lineterm="", n=0))[2:]:
+                at = re.match(r"@@ -(\d+)\S* \+(\d+)", l)
+                out.append(f"  at old line {at[1]}, new line {at[2]}:" if at else f"{l[0]} {l[1:]}")  # the space keeps a removed line from looking like a card's heading
+        else: out += [f"- {x}" for x in a] + [f"+ {x}" for x in b]
+    return out
+
+if "--approved" in ARGS and "--cards" not in ARGS:
+    print("--approved needs --cards (FOUNDATION.md section 9)"); sys.exit(2)
+if "--cards" in ARGS:
+    base, files = args_after("--baseline", 1), args_after("--approved", 1)
+    start = base[0][0] if base else "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # git's empty tree: a founding commit, where everything is new
+    if base and subprocess.run(["git", "rev-parse", "-q", "--verify", start + "^{commit}"], capture_output=True).returncode:
+        print(f"no commit {start} here to compare with"); sys.exit(2)
+    given = {l.strip() for (path,) in files for l in (read_text(path) or "").splitlines()}
+    group, refused = None, []
+    for card in change_cards(start):
+        g, key, name, old, new = card
+        if g != group: print(f"\n==== Group: {visible(g)}"); group = g
+        print(f"\n-- {visible(key)} {visible(name)}: {'new' if not old else 'removed' if not new else 'edited'}")
+        lines = shown(old, new)
+        if old and new and not any(l.startswith(("- value ", "+ value ", "- technical-statement ", "+ technical-statement ")) for l in lines):
+            lines = [f"  unchanged: {l}" for l in new if l.startswith("value ")] + lines  # so a card on a script or a status still says what the record is
+        print(*map(visible, lines), sep="\n")
+        line = f"Approved {key} {identity(card)}"
+        print(line)
+        if files and line not in given:
+            other = any(x.startswith(f"Approved {key} ") for x in given)
+            refused.append(f"REFUSED {visible(key)} {visible(name)}: " + ("its text differs from the text its owner approved" if other else "its owner has not approved its text"))
+    if files: print("", *refused, "REFUSED" if refused else "Every governed change has its owner's approval.", sep="\n")
+    sys.exit(1 if refused else 0)
 
 # ---------------------------------------------------------------- result
 finish(f"{' (catalogue)' if CATALOGUE else ''}" + "".join(f" (baseline {r[0]})" for r in args_after("--baseline", 1)), len(order), len(attr_rows))

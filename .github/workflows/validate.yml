@@ -37,6 +37,7 @@ jobs:
           AMENDERS: ${{ vars.AMENDMENT_AUTHORS }}
           REPO: ${{ github.repository }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          DESCRIPTION: ${{ github.event.pull_request.body }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = "pull_request_target" ]; then
@@ -63,8 +64,20 @@ jobs:
               echo "validate.py and files under .github/ change only in an amendment (FOUNDATION.md section 8):"
               git diff --no-renames --ignore-submodules=none --name-only "$BASE" "$HEAD" -- validate.py .github; exit 1
             fi
+            # The description is read as text only. A fork's author writes their own, so its approval lines do not count.
+            approved="$RUNNER_TEMP/approved.txt"
+            if [ "$HEAD_REPO" = "$REPO" ]; then printf '%s\n' "$DESCRIPTION" > "$approved"; else : > "$approved"; fi
             trusted="$RUNNER_TEMP/main-validate.py"
             git show "$BASE:validate.py" > "$trusted"
+            if ! grep -q -- '"--cards"' "$trusted"; then
+              echo "The base of this pull request holds a validate.py that cannot check approval of the exact text: update the branch from main (FOUNDATION.md section 9)"; exit 1
+            fi
+            # Approval is judged first, by main's own copy, also for an amendment: the checkout holds the last commit,
+            # and no code of the pull request has run yet, so none can have changed what is read here.
+            echo "::group::approval of the exact text"
+            refused=0
+            python3 -I "$trusted" $VALIDATE_FLAGS --cards --approved "$approved" --baseline "$BASE" || refused=$?
+            echo "::endgroup::"
             for c in $(git rev-list --reverse --topo-order "$BASE..$HEAD"); do
               baselines="--baseline $BASE"
               if [ "$c" != "$HEAD" ]; then baselines="--interim $baselines"; fi
@@ -77,6 +90,9 @@ jobs:
               else python3 -I "$trusted" $VALIDATE_FLAGS $baselines; fi
               echo "::endgroup::"
             done
+            if [ "$refused" -ne 0 ]; then
+              echo "The approval of the exact text was refused: see the group above (FOUNDATION.md section 9)"; exit 1
+            fi
           else
             baselines=""
             if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
