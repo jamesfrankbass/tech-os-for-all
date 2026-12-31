@@ -19636,3 +19636,13 @@ unit-001215,produces,unit-001213
 unit-001215,member-of,unit-000604
 unit-001215,status,active
 unit-001215,performer,agent
+unit-001216,unit-of-governance-type,call-activity
+unit-001216,value,Run `establish-universal-application`.
+unit-001216,technical-statement,Call activity in `conduct-grill-session`.
+unit-001216,governed-by,unit-000001
+unit-001216,permission,unit-000049
+unit-001216,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001216,member-of,unit-000604
+unit-001216,runs,unit-001215
+unit-001216,part-of,unit-000610
+unit-001216,predecessor,unit-000617
