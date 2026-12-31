@@ -1,6 +1,6 @@
 # tech-os-for-all
 
-A catalogue of proven ways to set up and run work with people and AI agents. Use what fits, and skip what doesn't.
+A catalogue of proven ways to set up and run work with people and AI agents. Use what fits, and skip what doesn't. It exists to save people time: a decision is made once, takes effect everywhere it applies, and does not come back as a fault.
 
 ## How to use it
 
@@ -20,7 +20,7 @@ Each rule names the process that applies it. `confirm-repository-setup`, `adopt-
 
 ## Confirm your repository is set up
 
-A repository is the shared folder where your records live, with the full history of every change. You are its **owner**: you decide on every change. Your AI agent is the **authorised writer**: it does the typing, checking and filing.
+A repository is the shared folder where your records live, with the full history of every change. You are its **owner**: you decide on every change. Anyone who uses it and may not change it is a **repository user**: what they ask to have changed reaches you as a request. Your AI agent is the **authorised writer**: it does the typing, checking and filing.
 
 Once a repository has had its founding merge, the process `confirm-repository-setup` checks three things, corrects what it can, and tells you exactly what is left:
 
@@ -72,14 +72,14 @@ Process `conduct-session` then runs each piece of work you ask for in these step
 2. Your agent finds the process that governs that work and names it, or says that there is none.
 3. Where you brief a process, your agent finds out whether it exists already. If you keep your own repository and may write to this catalogue, it asks whether a process the catalogue lacks is for it too.
 4. It settles what kind of session it is: a goal, a grill or a build.
-5. It states the goal in one sentence, with the checks that will show it is reached.
+5. It quotes why you want it, and states the goal in one sentence, with the checks that will show it is reached.
 6. Where the session is a grill or a build, that process runs here as a step of its own.
 7. It does everything else it can without you, and stops only for what you alone can give.
 8. You say whether the goal is reached. Your yes closes the run as confirmed. You can stop it at any time.
 
-For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with the same parts in the same order: the link to the page of the session, where there is one; the progress; how full the session is; what it needs from you; and what that decides. The details follow. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It asks you each question once, tells you only what is new since its last reply, and gathers the results of work in the background into one reply where they can wait. Where it asks you to approve several things, it puts them in named groups, each approved in one go, and leaves out of that yes whatever is doubtful, needs an answer or needs a yes of its own. It keeps a written state, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
+For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with the same parts in the same order: the link to the page of the session, where there is one; the progress; how full the session is; what it needs from you; and what that decides. The details follow. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It asks you each question once, tells you only what is new since its last reply, and gathers the results of work in the background into one reply where they can wait. It checks whatever it asks you to decide against every rule that binds it and what you want it for, repairs what fails, and says what it could not check. Where it asks you to approve several things, it puts them in named groups, each approved in one go, and leaves out of that yes whatever is doubtful, needs an answer or needs a yes of its own. It keeps a written state, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
 
-Say "grill me" to have a plan or idea tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`.
+Say "grill me" to have a plan or idea tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`. A record that an owner's change adds is drafted in words that suit any repository, and in the catalogue first where that owner may write there, unless it is for one repository alone.
 
 ## Changing this repository
 

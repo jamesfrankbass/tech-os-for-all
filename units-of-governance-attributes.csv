@@ -10934,7 +10934,7 @@ unit-000576,value-type,text
 unit-000576,cardinality,exactly-one
 unit-000578,unit-of-governance-type,parameter
 unit-000578,value,"A text naming a session's goal, what is done, what is open and the next action, set by the step that pursues the goal."
-unit-000578,technical-statement,"Where the agent can write a file, it MUST be kept in one, outside the `session-context` and not in a public place; where it cannot, it MUST be given in full in the `response` that offers to continue. The step that produces it leaves it up to date. It holds `opening-message`, `session-type`, `session-goal`, each correction and decision the person made with its date, each task toward the goal, done, open or waiting and on whom, each approach rejected with its reason, each idea set aside, and one next action."
+unit-000578,technical-statement,"Where the agent can write a file, it MUST be kept in one, outside the `session-context` and not in a public place; where it cannot, it MUST be given in full in the `response` that offers to continue. The step that produces it leaves it up to date. It holds `opening-message`, `session-type`, `session-intent`, `session-goal`, each correction and decision the person made with its date and what it changes in the `tech-estate`, drafted or open, each task toward the goal, done, open or waiting and on whom, each approach rejected with its reason, each idea set aside, and one next action."
 unit-000578,governed-by,unit-000001
 unit-000578,permission,unit-000049
 unit-000578,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -10943,6 +10943,8 @@ unit-000578,dependency,unit-000303
 unit-000578,dependency,unit-000575
 unit-000578,dependency,unit-000305
 unit-000578,dependency,unit-000576
+unit-000578,dependency,unit-001166
+unit-000578,dependency,unit-000315
 unit-000578,member-of,unit-000572
 unit-000578,value-type,text
 unit-000578,cardinality,exactly-one
@@ -10959,13 +10961,14 @@ unit-000573,dependency,unit-000145
 unit-000573,dependency,unit-000578
 unit-000573,member-of,unit-000572
 unit-000577,unit-of-governance-type,parameter
-unit-000577,value,"A text naming what was done for each check of a session goal and what shows it is met, set by the step pursuing it."
-unit-000577,technical-statement,"One line for each check in `session-goal`: met, not met or not checked, then what the agent ran or read and what it showed. A check that was not run in this run, a continued `session` counting as the same run, MUST NOT be given as met."
+unit-000577,value,"A text naming what was done and what shows a session goal's checks and intent are met, set by the step pursuing it."
+unit-000577,technical-statement,"One line for each check in `session-goal`: met, not met or not checked, then what the agent ran or read and what it showed. Then, where `session-intent` holds the person's words, one line saying how the result meets each part of them, or where it does not. A check that was not run in this run, a continued `session` counting as the same run, MUST NOT be given as met."
 unit-000577,governed-by,unit-000001
 unit-000577,permission,unit-000049
 unit-000577,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000577,dependency,unit-000576
 unit-000577,dependency,unit-000302
+unit-000577,dependency,unit-001166
 unit-000577,member-of,unit-000572
 unit-000577,value-type,text
 unit-000577,cardinality,exactly-one
@@ -10991,7 +10994,7 @@ unit-000580,value-type,text
 unit-000580,cardinality,exactly-one
 unit-000581,unit-of-governance-type,definition
 unit-000581,value,A line of text that a person pastes into a new session so that it continues an earlier session's work.
-unit-000581,technical-statement,"The words 'Continue session:', then where `session-state` is kept, then the next action in one sentence; where there is no file, the state itself follows. A `session` opened by it is the same run: its `opening-message`, `session-type` and `session-goal` are those that `session-state` holds. Its first `response` MUST give the goal and next action it read."
+unit-000581,technical-statement,"The words 'Continue session:', then where `session-state` is kept, then the next action in one sentence; where there is no file, the state itself follows. A `session` opened by it is the same run: its `opening-message`, `session-type`, `session-intent` and `session-goal` are those that `session-state` holds. Its first `response` MUST give the goal and next action it read."
 unit-000581,governed-by,unit-000001
 unit-000581,permission,unit-000049
 unit-000581,name-evidence,unit-000069: Transparency: names the concept by what it is.
@@ -11001,6 +11004,7 @@ unit-000581,dependency,unit-000575
 unit-000581,dependency,unit-000305
 unit-000581,dependency,unit-000576
 unit-000581,dependency,unit-000303
+unit-000581,dependency,unit-001166
 unit-000581,member-of,unit-000572
 unit-000582,unit-of-governance-type,definition
 unit-000582,value,A goal session whose outcome is something that keeps working after the session closes.
@@ -11024,6 +11028,7 @@ unit-000583,contains,unit-000577
 unit-000583,contains,unit-000578
 unit-000583,contains,unit-000579
 unit-000583,contains,unit-000764
+unit-000583,contains,unit-001166
 unit-000583,member-of,unit-000572
 unit-000584,unit-of-governance-type,rule
 unit-000584,value,Each agent instruction file must point to the catalogue its repository adopted and restate none of its records.
@@ -11206,8 +11211,8 @@ unit-000595,member-of,unit-000572
 unit-000595,status,active
 unit-000595,performer,agent
 unit-000596,unit-of-governance-type,process-step
-unit-000596,value,State the goal in one sentence. Add the checks that will show it is reached.
-unit-000596,technical-statement,"Produces `session-goal` as its record states. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject. For each process whose `process-destination` in `session-state` is both, the checks MUST include that it is authorised as that value states and that rule `cross-test-both-versions` is met."
+unit-000596,value,Quote why the person wants it. State the goal in one sentence. Add the checks that will show it is reached.
+unit-000596,technical-statement,"Produces `session-intent` first, then `session-goal`, as their records state. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject. For each process whose `process-destination` in `session-state` is both, the checks MUST include that it is authorised as that value states and that rule `cross-test-both-versions` is met."
 unit-000596,governed-by,unit-000001
 unit-000596,permission,unit-000049
 unit-000596,name-evidence,unit-000072: An imperative verb names the action.
@@ -11217,6 +11222,7 @@ unit-000596,needs,unit-000575
 unit-000596,needs,unit-000305
 unit-000596,needs,unit-001156
 unit-000596,produces,unit-000576
+unit-000596,produces,unit-001166
 unit-000596,member-of,unit-000572
 unit-000596,status,active
 unit-000596,performer,agent
@@ -11257,7 +11263,7 @@ unit-000625,value-type,text
 unit-000625,cardinality,exactly-one
 unit-000597,unit-of-governance-type,process-step
 unit-000597,value,Do everything you can toward the goal. Stop only for what the person alone can give.
-unit-000597,technical-statement,"Where `session-type` is `grill-session` or `build-session`, the process that the run ran for that type did the work: `goal-evidence` holds, for each check in `session-goal`, what that process's output shows, and the agent MUST do what is still due. Otherwise the agent MUST do the work itself, under each process `applicable-process` names, and `goal-evidence` holds what its record states. `session-state` holds what its record states."
+unit-000597,technical-statement,"Where `session-type` is `grill-session` or `build-session`, the process that the run ran for that type did the work: `goal-evidence` holds what that process's output shows for each check in `session-goal` and for `session-intent`, and the agent MUST do what is still due. Otherwise the agent MUST do the work itself, under each process `applicable-process` names, and `goal-evidence` holds what its record states. `session-state` holds what its record states."
 unit-000597,governed-by,unit-000001
 unit-000597,permission,unit-000049
 unit-000597,name-evidence,unit-000072: An imperative verb names the action.
@@ -11268,6 +11274,7 @@ unit-000597,needs,unit-000305
 unit-000597,needs,unit-000608
 unit-000597,needs,unit-000625
 unit-000597,needs,unit-000764
+unit-000597,needs,unit-001166
 unit-000597,produces,unit-000577
 unit-000597,produces,unit-000578
 unit-000597,member-of,unit-000572
@@ -11275,11 +11282,12 @@ unit-000597,status,active
 unit-000597,performer,agent
 unit-000598,unit-of-governance-type,process-step
 unit-000598,value,Say whether the goal is reached. Say what is missing where it is not.
-unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check is met. Where a process that did the work ended with the person's approval of its output, nothing was done after it and that output meets every check, that approval is this answer; the agent MUST NOT ask. It MUST NOT ask where `goal-confirmation` stays unset as its record states. A check that waits on someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
+unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check, and each part `session-intent` holds, is met. Where the work's process ended with the person's approval of its output, nothing was done after and that output meets every check and `session-intent`, that approval is this answer. The agent MUST NOT ask then, nor where `goal-confirmation` stays unset as its record states. A check awaiting someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
 unit-000598,governed-by,unit-000001
 unit-000598,permission,unit-000049
 unit-000598,name-evidence,unit-000072: An imperative verb names the action.
 unit-000598,needs,unit-000577
+unit-000598,needs,unit-001166
 unit-000598,produces,unit-000579
 unit-000598,member-of,unit-000572
 unit-000598,status,active
@@ -11337,11 +11345,12 @@ unit-000621,allowed-value,small
 unit-000621,allowed-value,large
 unit-000622,unit-of-governance-type,parameter
 unit-000622,value,"A text naming what a build will make and the proof of each check, set by the step that specifies it."
-unit-000622,technical-statement,"It MUST be written before anything is built. It holds each check the build must meet, taken from `opening-message` and each later message in which the person changed the outcome, each with a proof that anyone could run, and adds no check of its own."
+unit-000622,technical-statement,"It MUST be written before anything is built. It holds each check the build must meet, taken from `opening-message` and each later message in which the person changed the outcome, each with a proof that anyone could run, and adds no check of its own beyond those a `rule` binding the build requires, each naming that rule."
 unit-000622,governed-by,unit-000001
 unit-000622,permission,unit-000049
 unit-000622,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000622,dependency,unit-000575
+unit-000622,dependency,unit-000010
 unit-000622,member-of,unit-000620
 unit-000622,value-type,text
 unit-000622,cardinality,exactly-one
@@ -11486,12 +11495,13 @@ unit-000614,performer,person
 unit-000614,manual-reason,Only the person can make the result binding. This safeguard stops an agent publishing a decision in the person's name.
 unit-000630,unit-of-governance-type,process-step
 unit-000630,value,Size the build. Search for what already does the job.
-unit-000630,technical-statement,"`build-size` holds the size as its record states, and the agent MUST say the size and why in its next `response`. It MUST search the records of the `repository` it works in before it sizes, and MUST prefer using what exists, then extending it, then building new. It MUST name where each fact the build uses is kept, so that the build gives none a second home."
+unit-000630,technical-statement,"`build-size` holds the size as its record states, and the agent MUST say the size and why in its next `response`. It MUST search the records of the `repository` it works in and of its `catalogue` before it sizes, and MUST prefer using what exists, then extending it, then building new. It MUST name where each fact the build uses is kept, so that the build gives none a second home."
 unit-000630,governed-by,unit-000001
 unit-000630,permission,unit-000049
 unit-000630,name-evidence,unit-000072: An imperative verb names the action.
 unit-000630,dependency,unit-000303
 unit-000630,dependency,unit-000145
+unit-000630,dependency,unit-000205
 unit-000630,needs,unit-000575
 unit-000630,produces,unit-000621
 unit-000630,member-of,unit-000620
@@ -11499,11 +11509,13 @@ unit-000630,status,active
 unit-000630,performer,agent
 unit-000631,unit-of-governance-type,process-step
 unit-000631,value,Write what will be built. Write the proof of each check.
-unit-000631,technical-statement,"`build-specification` holds what its record states. For a large build it also holds what is out of scope; each part marked reused, new or changed; three to five cases at the edges, taken from the records; the thinnest version that works end to end; and the options rejected, with reasons. Where one unknown could sink the build, the agent MUST first test it at the smallest scale and record what that showed. Where another `session` planned the build, the agent MUST first meet rule `check-build-goal`."
+unit-000631,technical-statement,"`build-specification` holds what its record states, each part marked reused, new or changed, and each value an `owner` sets for their own `repository`. For a large build it also holds what is out of scope; three to five cases at the edges, taken from the records; the thinnest version that works end to end; and the options rejected, with reasons. Where one unknown could sink the build, the agent MUST first test it at the smallest scale and record what that showed. Where another `session` planned the build, the agent MUST first meet rule `check-build-goal`."
 unit-000631,governed-by,unit-000001
 unit-000631,permission,unit-000049
 unit-000631,name-evidence,unit-000072: An imperative verb names the action.
 unit-000631,dependency,unit-000622
+unit-000631,dependency,unit-000047
+unit-000631,dependency,unit-000145
 unit-000631,needs,unit-000575
 unit-000631,needs,unit-000621
 unit-000631,produces,unit-000622
@@ -14130,7 +14142,7 @@ unit-000814,dependency,unit-000050
 unit-000814,dependency,unit-000011
 unit-000815,unit-of-governance-type,rule
 unit-000815,value,Each build that an earlier session planned must have its goal checked against the owner's exact words there before it starts.
-unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there what the `owner` wrote, not a summary of it, before `build-specification` is written, and that text MUST quote the words each check rests on. Where the words and the plan differ, the words hold, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
+unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there what the `owner` wrote, not a summary of it, before `build-specification` is written, and that text MUST quote the words each check rests on, except a check a `rule` requires. Where the words and the plan differ, the words hold, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
 unit-000815,governed-by,unit-000001
 unit-000815,permission,unit-000049
 unit-000815,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14143,6 +14155,7 @@ unit-000815,dependency,unit-000302
 unit-000815,dependency,unit-000582
 unit-000815,dependency,unit-000047
 unit-000815,dependency,unit-000622
+unit-000815,dependency,unit-000010
 unit-000817,unit-of-governance-type,definition
 unit-000817,value,A program that checks that each response holds its required parts before the person relies on it.
 unit-000817,technical-statement,"It checks only that each part rule `order-response-parts` requires is there, in its order. It sends back a `response` that lacks one or holds them out of order, saying which, at most twice; then it lets the next through, marked incomplete. It cannot show that the agent obeyed a rule, and MUST NOT be named as proof of that. It leaves alone each response that rule does not bind."
@@ -18889,3 +18902,234 @@ unit-001155,member-of,unit-000108
 unit-001155,member-of,unit-000143
 unit-001155,value-type,reference
 unit-001155,cardinality,any
+unit-001166,unit-of-governance-type,parameter
+unit-001166,value,"A text naming why the person wants the outcome, set by the step that states the goal."
+unit-001166,technical-statement,"The person's own words, quoted, from `opening-message` and each later message that changes or adds to them, that say why the outcome is wanted. `session-goal` names the finished state; this names what that state is for. Where the words give no reason, it MUST say so and MUST NOT supply one. Only the person's words change it; the agent then restates it beside `session-goal`."
+unit-001166,governed-by,unit-000001
+unit-001166,permission,unit-000049
+unit-001166,name-evidence,"unit-000069: Transparency: names the value by what it holds: what the person intends the outcome to serve, where `session-goal` names the outcome itself."
+unit-001166,dependency,unit-000575
+unit-001166,dependency,unit-000576
+unit-001166,member-of,unit-000572
+unit-001166,value-type,text
+unit-001166,cardinality,exactly-one
+unit-001167,unit-of-governance-type,rule
+unit-001167,value,"Each item put to a person for a decision must first be checked against their intent and every rule that binds it, and repaired."
+unit-001167,technical-statement,"Before showing an item for a decision, the agent MUST find every `rule` that binds it, also where the process applying it is a `placeholder`, by searching the records for its kind and for what it does. It MUST check the item against each one and against `session-intent`, or `opening-message` where none is set, repair each failure it can, and check again. With the item it MUST say what it checked, what it repaired, what it could not check, and each failure left, with what that needs from the person."
+unit-001167,governed-by,unit-000001
+unit-001167,permission,unit-000049
+unit-001167,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001167,rationale,"A person who is shown unchecked work finds the faults themselves, decides twice and stops trusting what they are shown."
+unit-001167,rule-execution,unit-000313
+unit-001167,session-hook,pre-response
+unit-001167,member-of,unit-000111
+unit-001167,scope,wherever-adopted
+unit-001167,dependency,unit-000010
+unit-001167,dependency,unit-000044
+unit-001167,dependency,unit-001166
+unit-001167,dependency,unit-000575
+unit-001168,unit-of-governance-type,definition
+unit-001168,value,A unit of governance that a repository holds as a copy of the one in its catalogue.
+unit-001168,technical-statement,"A `unit-of-governance`. It came by `adoption` or a `catalogue-update`, and only a later `catalogue-update` changes it, as rule `keep-adoption-exact` requires. Rule `number-own-record-apart` states which numbers it may have."
+unit-001168,governed-by,unit-000001
+unit-001168,permission,unit-000049
+unit-001168,name-evidence,unit-000069: Transparency: names the record by how the repository came to hold it.
+unit-001168,dependency,unit-000008
+unit-001168,dependency,unit-000192
+unit-001168,dependency,unit-000326
+unit-001168,dependency,unit-000339
+unit-001168,dependency,unit-000327
+unit-001168,member-of,unit-000109
+unit-001169,unit-of-governance-type,definition
+unit-001169,value,A unit of governance that a repository added itself and that its catalogue does not hold.
+unit-001169,technical-statement,"A `unit-of-governance`. In an adopting `repository`, each `unit-of-governance` is an `adopted-record` or an own record. A `record` of a `register` is neither: it describes one thing the `tech-estate` holds, such as a dataset or tool."
+unit-001169,governed-by,unit-000001
+unit-001169,permission,unit-000049
+unit-001169,name-evidence,unit-000069: Transparency: own is the word rule `number-own-record-apart` already uses.
+unit-001169,dependency,unit-000008
+unit-001169,dependency,unit-001168
+unit-001169,dependency,unit-000411
+unit-001169,dependency,unit-000315
+unit-001169,dependency,unit-000002
+unit-001169,dependency,unit-000145
+unit-001169,member-of,unit-000109
+unit-001170,unit-of-governance-type,definition
+unit-001170,value,"The role of a person or agent that uses what a repository offers and has no permission to change its records, registers or programs."
+unit-001170,technical-statement,"A `role` held toward one `repository`, whatever the `person-role`. Each person who uses it holds it, except the `owner` and each `authorised-writer`; an `ai-agent` holds it in each `session` where the person it works for holds it, whatever its own access. It carries only the permissions the `owner` gave, and none to change the `repository`. Adding data to a dataset, in a way the `owner` opened to users, is use. Changing a `unit-of-governance`, a `register` or a program is not."
+unit-001170,governed-by,unit-000001
+unit-001170,permission,unit-000049
+unit-001170,name-evidence,unit-000069: Appropriateness: user is the everyday term for a person who uses a thing and does not run it.
+unit-001170,dependency,unit-000046
+unit-001170,dependency,unit-000412
+unit-001170,dependency,unit-000047
+unit-001170,dependency,unit-000145
+unit-001170,dependency,unit-000050
+unit-001170,dependency,unit-000411
+unit-001170,dependency,unit-000008
+unit-001170,dependency,unit-000048
+unit-001170,dependency,unit-000302
+unit-001170,member-of,unit-000110
+unit-001171,unit-of-governance-type,rule
+unit-001171,value,"Each record an owner's change adds must be drafted in words suiting any repository, and in the catalogue first where that owner may write there."
+unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process` and each record it uses are written as rule `share-proven-process` states."
+unit-001171,governed-by,unit-000001
+unit-001171,permission,unit-000049
+unit-001171,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001171,rationale,What is built for one person or one repository has to be built again for the next.
+unit-001171,rule-execution,unit-000313
+unit-001171,session-hook,pre-action
+unit-001171,session-hook,pre-response
+unit-001171,member-of,unit-000620
+unit-001171,scope,wherever-adopted
+unit-001171,dependency,unit-000205
+unit-001171,dependency,unit-000145
+unit-001171,dependency,unit-000047
+unit-001171,dependency,unit-000302
+unit-001171,dependency,unit-001169
+unit-001171,dependency,unit-001156
+unit-001171,dependency,unit-000210
+unit-001171,dependency,unit-000012
+unit-001171,dependency,unit-000762
+unit-001171,dependency,unit-000008
+unit-001172,unit-of-governance-type,rule
+unit-001172,value,"Each ask by a repository user to change the repository must go to its owner as a request, and change nothing itself."
+unit-001172,technical-statement,"When a `session` opens, the agent MUST establish whether the person is a `repository-user`, by the account the person is signed in with or, where the agent cannot read it, the `owner`'s recorded word, never by the agent's own access. A `repository-user` MUST be given what their permissions allow, adding data included. An ask of theirs to change the `repository` MUST be recorded as a `request` naming the account that asked, or, where the agent cannot, given to them as a text to send. The agent MUST tell them so, and MUST NOT build it before the `owner` accepts it."
+unit-001172,governed-by,unit-000001
+unit-001172,permission,unit-000049
+unit-001172,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001172,rationale,"A change made for someone the owner did not allow to change the repository is use the owner did not allow (leak), and has to be found and undone (cost)."
+unit-001172,rule-execution,unit-000313
+unit-001172,session-hook,opening
+unit-001172,session-hook,person-message
+unit-001172,member-of,unit-000110
+unit-001172,scope,wherever-adopted
+unit-001172,dependency,unit-001170
+unit-001172,dependency,unit-000047
+unit-001172,dependency,unit-000210
+unit-001172,dependency,unit-000302
+unit-001172,dependency,unit-000145
+unit-001173,unit-of-governance-type,rule
+unit-001173,value,"Each decision or correction in an owner's message that would alter a record, register, dataset, program or instruction file must be treated as a change."
+unit-001173,technical-statement,"Binds each message from the `owner`. A decision or correction in it that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow work on it; until then, and where the person ends the work, it stays listed as open. The agent MUST put each one that may be drafted to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
+unit-001173,governed-by,unit-000001
+unit-001173,permission,unit-000049
+unit-001173,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001173,rationale,"A decision left in a conversation is lost, and the owner has to notice, explain and decide it again (cost)."
+unit-001173,rule-execution,unit-000313
+unit-001173,session-hook,person-message
+unit-001173,session-hook,pre-response
+unit-001173,session-hook,closing
+unit-001173,member-of,unit-000572
+unit-001173,scope,wherever-adopted
+unit-001173,dependency,unit-000047
+unit-001173,dependency,unit-000578
+unit-001173,dependency,unit-000008
+unit-001173,dependency,unit-000411
+unit-001173,dependency,unit-000573
+unit-001173,dependency,unit-000598
+unit-001173,dependency,unit-001170
+unit-001173,dependency,unit-000087
+unit-001173,dependency,unit-000217
+unit-001173,dependency,unit-000218
+unit-001173,dependency,unit-001160
+unit-001176,unit-of-governance-type,rule
+unit-001176,value,Each session that changes a repository must have a fresh agent check what it will touch against every binding rule before its first draft.
+unit-001176,technical-statement,"Before the first draft, an `ai-agent` with fresh context MUST check each record, dataset and program a `session` changing a `repository` will touch against every `rule` binding it and each `request` and `session-state` on that subject. Each fault within `session-goal` MUST be repaired before that draft. One in a binding `rule` MUST be repaired first, as its own `request`, once `triage-before-work` and `work-in-queue-order` allow. Where the `owner` declines, or it is an `adopted-record` (repaired through its `catalogue`), the draft proceeds, naming it. `hold-session-goal` governs the others. Where no fresh agent can start, the agent MUST check itself and say so."
+unit-001176,governed-by,unit-000001
+unit-001176,permission,unit-000049
+unit-001176,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001176,rationale,"A fault found only at the end has by then been built upon, and costs more to repair (cost)."
+unit-001176,rule-execution,unit-000313
+unit-001176,session-hook,opening
+unit-001176,session-hook,pre-action
+unit-001176,member-of,unit-000620
+unit-001176,scope,wherever-adopted
+unit-001176,dependency,unit-000050
+unit-001176,dependency,unit-000302
+unit-001176,dependency,unit-000145
+unit-001176,dependency,unit-000010
+unit-001176,dependency,unit-000210
+unit-001176,dependency,unit-000578
+unit-001176,dependency,unit-000576
+unit-001176,dependency,unit-000590
+unit-001176,dependency,unit-000047
+unit-001176,dependency,unit-000217
+unit-001176,dependency,unit-000218
+unit-001176,dependency,unit-001168
+unit-001176,dependency,unit-000205
+unit-001178,unit-of-governance-type,rule
+unit-001178,value,Each decision entering a session's state must be checked by a fresh agent against every rule binding what it changes.
+unit-001178,technical-statement,"Binds each `session` that changes a `repository`. As each decision enters `session-state`, an `ai-agent` with a fresh context MUST check it against every `rule` binding what it changes, while the session goes on. A fault it finds MUST be named to the `owner` in the next `response`, before any draft that rests on the decision; the `owner`'s latest words hold, as rule `prefer-latest-owner-words` states. Where no such agent can start, the agent MUST check itself and say so. The whole change is checked as rule `independent-ai-agent-assessment` and step `verify-build` require; this rule adds no further check of it."
+unit-001178,governed-by,unit-000001
+unit-001178,permission,unit-000049
+unit-001178,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001178,rationale,A decision that breaks a rule is cheaper to correct as it is made than after work was built on it (cost).
+unit-001178,rule-execution,unit-000313
+unit-001178,session-hook,person-message
+unit-001178,session-hook,pre-response
+unit-001178,member-of,unit-000620
+unit-001178,scope,wherever-adopted
+unit-001178,dependency,unit-000302
+unit-001178,dependency,unit-000145
+unit-001178,dependency,unit-000578
+unit-001178,dependency,unit-000050
+unit-001178,dependency,unit-000010
+unit-001178,dependency,unit-000086
+unit-001178,dependency,unit-000634
+unit-001178,dependency,unit-000047
+unit-001178,dependency,unit-000303
+unit-001178,dependency,unit-000810
+unit-001174,unit-of-governance-type,rule
+unit-001174,value,Each decision of an owner must be settled once and take effect everywhere in the tech estate it applies.
+unit-001174,technical-statement,"Before putting a drafted decision to the `owner`, the agent MUST search every `repository`, `register`, dataset, program, `agent-instruction-file` and open `request` of the `tech-estate` for what it touches, and MUST show the list with it, and each place it could not search. The work MUST NOT be called done until each place is changed, or the `owner` said to leave it."
+unit-001174,governed-by,unit-000001
+unit-001174,permission,unit-000049
+unit-001174,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001174,rationale,A decision carried out in one place and not the others comes back to the owner as a new fault (cost).
+unit-001174,rule-execution,unit-000313
+unit-001174,session-hook,pre-action
+unit-001174,session-hook,pre-response
+unit-001174,member-of,unit-000572
+unit-001174,scope,wherever-adopted
+unit-001174,dependency,unit-000047
+unit-001174,dependency,unit-000145
+unit-001174,dependency,unit-000411
+unit-001174,dependency,unit-000573
+unit-001174,dependency,unit-000210
+unit-001174,dependency,unit-000315
+unit-001175,unit-of-governance-type,rule
+unit-001175,value,"Each change must start from the latest commit of its repository's catalogue, held in the repository or read in the catalogue itself."
+unit-001175,technical-statement,"Before a change's first draft, the agent MUST compare the commit the `repository` holds with the latest on the `main-branch` of its `catalogue`. Where it is behind, the agent MUST first put `take-catalogue-update` to the `owner`. When a change the `session` made merges in the `catalogue`, that session MUST put the update to the `owner` before it ends. Where the `owner` declines, or the `repository` cannot take the update, `session-state` MUST hold the reason, and the work MUST read the later records in the `catalogue` itself. In the `catalogue`'s own `repository`, a change starts from its latest `main-branch` commit."
+unit-001175,governed-by,unit-000001
+unit-001175,permission,unit-000049
+unit-001175,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001175,rationale,"A build on an old copy repeats work the catalogue has already done, or breaks a rule it has already changed (cost)."
+unit-001175,rule-execution,unit-000313
+unit-001175,session-hook,opening
+unit-001175,session-hook,pre-action
+unit-001175,session-hook,closing
+unit-001175,member-of,unit-000620
+unit-001175,scope,wherever-adopted
+unit-001175,dependency,unit-000205
+unit-001175,dependency,unit-000145
+unit-001175,dependency,unit-000333
+unit-001175,dependency,unit-000148
+unit-001175,dependency,unit-000047
+unit-001175,dependency,unit-000302
+unit-001175,dependency,unit-000578
+unit-001177,unit-of-governance-type,rule
+unit-001177,value,Each build that a repository user will use must be tested through an account that holds only a user's permissions.
+unit-001177,technical-statement,"Binds each build a `repository-user` will use. The test account MUST be apart from the `owner`'s, hold only what a `repository-user` may do, and be kept for this use. An `ai-agent` with a fresh context MUST use the build through it and try one harmless `repository` change: it MUST be refused, or undone and reported. The agent MUST show the `owner` the result before the build is done. Where none exists, the agent MUST ask the `owner` for one, who alone MAY leave the test out. `build-specification` MUST hold this test as a check with its proof, naming this rule."
+unit-001177,governed-by,unit-000001
+unit-001177,permission,unit-000049
+unit-001177,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001177,rationale,A test with the owner's access never meets what a user is refused or could wrongly change (leak).
+unit-001177,rule-execution,unit-000629
+unit-001177,session-hook,pre-action
+unit-001177,member-of,unit-000620
+unit-001177,scope,wherever-adopted
+unit-001177,dependency,unit-001170
+unit-001177,dependency,unit-000047
+unit-001177,dependency,unit-000145
+unit-001177,dependency,unit-000050
+unit-001177,dependency,unit-000622
