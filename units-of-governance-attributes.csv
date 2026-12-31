@@ -19052,3 +19052,25 @@ unit-001176,dependency,unit-000217
 unit-001176,dependency,unit-000218
 unit-001176,dependency,unit-001168
 unit-001176,dependency,unit-000205
+unit-001178,unit-of-governance-type,rule
+unit-001178,value,Each decision entering a session's state must be checked by a fresh agent against every rule binding what it changes.
+unit-001178,technical-statement,"Binds each `session` that changes a `repository`. As each decision enters `session-state`, an `ai-agent` with a fresh context MUST check it against every `rule` binding what it changes, while the session goes on. A fault it finds MUST be named to the `owner` in the next `response`, before any draft that rests on the decision; the `owner`'s latest words hold, as rule `prefer-latest-owner-words` states. Where no such agent can start, the agent MUST check itself and say so. The whole change is checked as rule `independent-ai-agent-assessment` and step `verify-build` require; this rule adds no further check of it."
+unit-001178,governed-by,unit-000001
+unit-001178,permission,unit-000049
+unit-001178,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001178,rationale,A decision that breaks a rule is cheaper to correct as it is made than after work was built on it (cost).
+unit-001178,rule-execution,unit-000313
+unit-001178,session-hook,person-message
+unit-001178,session-hook,pre-response
+unit-001178,member-of,unit-000620
+unit-001178,scope,wherever-adopted
+unit-001178,dependency,unit-000302
+unit-001178,dependency,unit-000145
+unit-001178,dependency,unit-000578
+unit-001178,dependency,unit-000050
+unit-001178,dependency,unit-000010
+unit-001178,dependency,unit-000086
+unit-001178,dependency,unit-000634
+unit-001178,dependency,unit-000047
+unit-001178,dependency,unit-000303
+unit-001178,dependency,unit-000810
