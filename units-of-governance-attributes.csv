@@ -19488,3 +19488,13 @@ unit-001204,dependency,unit-000605
 unit-001204,member-of,unit-000604
 unit-001204,value-type,text
 unit-001204,cardinality,exactly-one
+unit-001205,unit-of-governance-type,parameter
+unit-001205,value,"A text naming the fewest why answers given before the agent may put a root cause for agreement unasked, set by the owner."
+unit-001205,technical-statement,"A whole number of at least 1, written in digits. Suggested value, which holds where none was set: 3. `session-intent`, quoted as answer 1, counts as one. Where the person says enough, the root cause is put sooner."
+unit-001205,governed-by,unit-000001
+unit-001205,permission,unit-000049
+unit-001205,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001205,dependency,unit-001166
+unit-001205,member-of,unit-000604
+unit-001205,value-type,text
+unit-001205,cardinality,exactly-one
