@@ -11508,11 +11508,13 @@ unit-000630,status,active
 unit-000630,performer,agent
 unit-000631,unit-of-governance-type,process-step
 unit-000631,value,Write what will be built. Write the proof of each check.
-unit-000631,technical-statement,"`build-specification` holds what its record states. For a large build it also holds what is out of scope; each part marked reused, new or changed; three to five cases at the edges, taken from the records; the thinnest version that works end to end; and the options rejected, with reasons. Where one unknown could sink the build, the agent MUST first test it at the smallest scale and record what that showed. Where another `session` planned the build, the agent MUST first meet rule `check-build-goal`."
+unit-000631,technical-statement,"`build-specification` holds what its record states, each part marked reused, new or changed, and each value an `owner` sets for their own `repository`. For a large build it also holds what is out of scope; three to five cases at the edges, taken from the records; the thinnest version that works end to end; and the options rejected, with reasons. Where one unknown could sink the build, the agent MUST first test it at the smallest scale and record what that showed. Where another `session` planned the build, the agent MUST first meet rule `check-build-goal`."
 unit-000631,governed-by,unit-000001
 unit-000631,permission,unit-000049
 unit-000631,name-evidence,unit-000072: An imperative verb names the action.
 unit-000631,dependency,unit-000622
+unit-000631,dependency,unit-000047
+unit-000631,dependency,unit-000145
 unit-000631,needs,unit-000575
 unit-000631,needs,unit-000621
 unit-000631,produces,unit-000622
