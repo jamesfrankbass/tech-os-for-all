@@ -19362,3 +19362,14 @@ unit-001198,dependency,unit-001180
 unit-001198,member-of,unit-000108
 unit-001198,value-type,text
 unit-001198,cardinality,any
+unit-001199,unit-of-governance-type,definition
+unit-001199,value,The address of a picture of a contact.
+unit-001199,technical-statement,Key `photo`. Describes a `contact`. Value: the address of the picture at the source. A picture the source made up for a `contact` without one is left out.
+unit-001199,governed-by,unit-000001
+unit-001199,permission,unit-000049
+unit-001199,name-evidence,unit-000069: Appropriateness: photo is the everyday word for a picture of a person.
+unit-001199,dependency,unit-000004
+unit-001199,dependency,unit-001180
+unit-001199,member-of,unit-000108
+unit-001199,value-type,text
+unit-001199,cardinality,any
