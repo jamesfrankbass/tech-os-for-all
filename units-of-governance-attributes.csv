@@ -18923,3 +18923,15 @@ unit-001167,dependency,unit-000010
 unit-001167,dependency,unit-000044
 unit-001167,dependency,unit-001166
 unit-001167,dependency,unit-000575
+unit-001168,unit-of-governance-type,definition
+unit-001168,value,A unit of governance that a repository holds as a copy of the one in its catalogue.
+unit-001168,technical-statement,"A `unit-of-governance`. It came by `adoption` or a `catalogue-update`, and only a later `catalogue-update` changes it, as rule `keep-adoption-exact` requires. Rule `number-own-record-apart` states which numbers it may have."
+unit-001168,governed-by,unit-000001
+unit-001168,permission,unit-000049
+unit-001168,name-evidence,unit-000069: Transparency: names the record by how the repository came to hold it.
+unit-001168,dependency,unit-000008
+unit-001168,dependency,unit-000192
+unit-001168,dependency,unit-000326
+unit-001168,dependency,unit-000339
+unit-001168,dependency,unit-000327
+unit-001168,member-of,unit-000109
