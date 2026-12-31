@@ -13667,8 +13667,8 @@ unit-000781,scope,wherever-adopted
 unit-000781,session-hook,pre-action
 unit-000781,session-hook,pre-response
 unit-000782,unit-of-governance-type,rule
-unit-000782,value,"Each request to approve several items must present them in groups that make sense to the owner, each approved in one action."
-unit-000782,technical-statement,"A page or `response` asking the `owner` to approve several items MUST present them by `approval-group`. Each group MUST show a name saying what its items share, its items, and which are a `doubtful-item` or need an answer, with why and how many. The owner MUST be able to open in full, change or leave out any item before approving. One press or reply naming it MUST approve a group as `limit-group-approval` states; one reply MAY name several. Groups another record states, as `asset-checklist` does, stand. Approval of a review round's commits MUST be recorded for each, as `decide-each-change` requires."
+unit-000782,value,"Each request to approve several items must present them together, in groups that make sense to the owner, each approved in one action."
+unit-000782,technical-statement,"A page or `response` asking the `owner` to approve several items MUST show all then due together, by `approval-group`. Each group MUST show what its items share, its items in full, and which are a `doubtful-item` or need an answer, with why and how many. The owner MUST be able to change or omit any item before approving. One press or reply naming a group MUST approve it as `limit-group-approval` states; one reply MAY name several or all. Groups another record states, as `asset-checklist` does, stand. Each commit of a review round MUST be approved on record, as `decide-each-change` requires."
 unit-000782,governed-by,unit-000001
 unit-000782,permission,unit-000049
 unit-000782,name-evidence,unit-000071: Names the rule by the constraint it states.
