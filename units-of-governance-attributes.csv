@@ -18889,3 +18889,14 @@ unit-001155,member-of,unit-000108
 unit-001155,member-of,unit-000143
 unit-001155,value-type,reference
 unit-001155,cardinality,any
+unit-001166,unit-of-governance-type,parameter
+unit-001166,value,"A text naming why the person wants the outcome, set by the step that states the goal."
+unit-001166,technical-statement,"The person's own words, quoted, from `opening-message` and each later message that changes or adds to them, that say why the outcome is wanted. `session-goal` names the finished state; this names what that state is for. Where the words give no reason, it MUST say so and MUST NOT supply one. Only the person's words change it; the agent then restates it beside `session-goal`."
+unit-001166,governed-by,unit-000001
+unit-001166,permission,unit-000049
+unit-001166,name-evidence,"unit-000069: Transparency: names the value by what it holds: what the person intends the outcome to serve, where `session-goal` names the outcome itself."
+unit-001166,dependency,unit-000575
+unit-001166,dependency,unit-000576
+unit-001166,member-of,unit-000572
+unit-001166,value-type,text
+unit-001166,cardinality,exactly-one
