@@ -11345,7 +11345,7 @@ unit-000607,member-of,unit-000604
 unit-000607,value-type,text
 unit-000607,cardinality,exactly-one
 unit-000609,unit-of-governance-type,definition
-unit-000609,value,"A plan or record as agreed in a grill, with the decisions behind it and the person's authorisation."
+unit-000609,value,"A plan or record as agreed in a grill, with its why answers and agreed root cause, the decisions behind it and the person's authorisation."
 unit-000609,technical-statement,The output of `conduct-grill-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
 unit-000609,governed-by,unit-000001
 unit-000609,permission,unit-000049
@@ -11353,6 +11353,8 @@ unit-000609,name-evidence,unit-000069: Transparency: names the concept by what i
 unit-000609,contains,unit-000606
 unit-000609,contains,unit-000607
 unit-000609,contains,unit-000608
+unit-000609,contains,unit-001203
+unit-000609,contains,unit-001204
 unit-000609,member-of,unit-000604
 unit-000610,unit-of-governance-type,governance-process
 unit-000610,value,Question the person until the plan or idea is agreed in writing.
