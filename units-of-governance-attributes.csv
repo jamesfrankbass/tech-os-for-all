@@ -19618,3 +19618,21 @@ unit-001214,dependency,unit-001212
 unit-001214,dependency,unit-001209
 unit-001214,dependency,unit-000047
 unit-001214,dependency,unit-000210
+unit-001215,unit-of-governance-type,process-step
+unit-001215,value,Test each new name against every listed industry. Propose the term that holds in all of them.
+unit-001215,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value` that `grill-decision` creates or replaces. For each name and each `industry` of the `industry-list`, the agent MUST state the term a person there would use when briefing the same thing, and whether a person there understands the name unexplained. Where the list holds no industry, the agent MUST say so. Where a name fails rule `name-term-universally`, the agent MUST propose a `universal-term`. `universal-term-test` holds the result. Approval by the owner before creation is still required."
+unit-001215,governed-by,unit-000001
+unit-001215,permission,unit-000049
+unit-001215,name-evidence,unit-000072: An imperative verb names the action.
+unit-001215,dependency,unit-000014
+unit-001215,dependency,unit-000004
+unit-001215,dependency,unit-000037
+unit-001215,dependency,unit-001214
+unit-001215,dependency,unit-001209
+unit-001215,dependency,unit-001211
+unit-001215,dependency,unit-001212
+unit-001215,needs,unit-000606
+unit-001215,produces,unit-001213
+unit-001215,member-of,unit-000604
+unit-001215,status,active
+unit-001215,performer,agent
