@@ -19597,3 +19597,24 @@ unit-001213,dependency,unit-001212
 unit-001213,member-of,unit-000604
 unit-001213,value-type,text
 unit-001213,cardinality,exactly-one
+unit-001214,unit-of-governance-type,rule
+unit-001214,value,"Each new parameter, attribute key and allowed value must be named so that every industry its repository lists understands it, unless the owner approves otherwise."
+unit-001214,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The name MUST be a `universal-term`, or the `owner` MUST have approved it knowing each `industry` where it fails. For a name proposed for a `catalogue`, the approval on the `request` of the owner who proposes it is the evidence."
+unit-001214,governed-by,unit-000001
+unit-001214,permission,unit-000049
+unit-001214,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001214,rationale,"A name taken from one person's trade is not understood by people who work in another, who then cannot brief the system in their own words (delay)."
+unit-001214,rule-execution,unit-000792
+unit-001214,session-hook,pre-action
+unit-001214,member-of,unit-000111
+unit-001214,member-of,unit-000112
+unit-001214,scope,wherever-adopted
+unit-001214,dependency,unit-000014
+unit-001214,dependency,unit-000004
+unit-001214,dependency,unit-000037
+unit-001214,dependency,unit-000205
+unit-001214,dependency,unit-000006
+unit-001214,dependency,unit-001212
+unit-001214,dependency,unit-001209
+unit-001214,dependency,unit-000047
+unit-001214,dependency,unit-000210
