@@ -19027,3 +19027,28 @@ unit-001173,dependency,unit-000087
 unit-001173,dependency,unit-000217
 unit-001173,dependency,unit-000218
 unit-001173,dependency,unit-001160
+unit-001176,unit-of-governance-type,rule
+unit-001176,value,Each session that changes a repository must have a fresh agent check what it will touch against every binding rule before its first draft.
+unit-001176,technical-statement,"Before the first draft, an `ai-agent` with fresh context MUST check each record, dataset and program a `session` changing a `repository` will touch against every `rule` binding it and each `request` and `session-state` on that subject. Each fault within `session-goal` MUST be repaired before that draft. One in a binding `rule` MUST be repaired first, as its own `request`, once `triage-before-work` and `work-in-queue-order` allow. Where the `owner` declines, or it is an `adopted-record` (repaired through its `catalogue`), the draft proceeds, naming it. `hold-session-goal` governs the others. Where no fresh agent can start, the agent MUST check itself and say so."
+unit-001176,governed-by,unit-000001
+unit-001176,permission,unit-000049
+unit-001176,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001176,rationale,"A fault found only at the end has by then been built upon, and costs more to repair (cost)."
+unit-001176,rule-execution,unit-000313
+unit-001176,session-hook,opening
+unit-001176,session-hook,pre-action
+unit-001176,member-of,unit-000620
+unit-001176,scope,wherever-adopted
+unit-001176,dependency,unit-000050
+unit-001176,dependency,unit-000302
+unit-001176,dependency,unit-000145
+unit-001176,dependency,unit-000010
+unit-001176,dependency,unit-000210
+unit-001176,dependency,unit-000578
+unit-001176,dependency,unit-000576
+unit-001176,dependency,unit-000590
+unit-001176,dependency,unit-000047
+unit-001176,dependency,unit-000217
+unit-001176,dependency,unit-000218
+unit-001176,dependency,unit-001168
+unit-001176,dependency,unit-000205
