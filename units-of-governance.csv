@@ -1154,3 +1154,4 @@ unit-001173,treat-message-as-change
 unit-001176,check-quality-from-start
 unit-001178,check-each-session-decision
 unit-001174,settle-decision-everywhere
+unit-001175,start-from-latest-catalogue

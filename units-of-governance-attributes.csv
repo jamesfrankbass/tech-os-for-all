@@ -19092,3 +19092,23 @@ unit-001174,dependency,unit-000411
 unit-001174,dependency,unit-000573
 unit-001174,dependency,unit-000210
 unit-001174,dependency,unit-000315
+unit-001175,unit-of-governance-type,rule
+unit-001175,value,"Each change must start from the latest commit of its repository's catalogue, held in the repository or read in the catalogue itself."
+unit-001175,technical-statement,"Before a change's first draft, the agent MUST compare the commit the `repository` holds with the latest on the `main-branch` of its `catalogue`. Where it is behind, the agent MUST first put `take-catalogue-update` to the `owner`. When a change the `session` made merges in the `catalogue`, that session MUST put the update to the `owner` before it ends. Where the `owner` declines, or the `repository` cannot take the update, `session-state` MUST hold the reason, and the work MUST read the later records in the `catalogue` itself. In the `catalogue`'s own `repository`, a change starts from its latest `main-branch` commit."
+unit-001175,governed-by,unit-000001
+unit-001175,permission,unit-000049
+unit-001175,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001175,rationale,"A build on an old copy repeats work the catalogue has already done, or breaks a rule it has already changed (cost)."
+unit-001175,rule-execution,unit-000313
+unit-001175,session-hook,opening
+unit-001175,session-hook,pre-action
+unit-001175,session-hook,closing
+unit-001175,member-of,unit-000620
+unit-001175,scope,wherever-adopted
+unit-001175,dependency,unit-000205
+unit-001175,dependency,unit-000145
+unit-001175,dependency,unit-000333
+unit-001175,dependency,unit-000148
+unit-001175,dependency,unit-000047
+unit-001175,dependency,unit-000302
+unit-001175,dependency,unit-000578
