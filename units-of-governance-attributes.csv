@@ -19585,3 +19585,15 @@ unit-001212,dependency,unit-000093
 unit-001212,dependency,unit-000017
 unit-001212,dependency,unit-000037
 unit-001212,member-of,unit-000112
+unit-001213,unit-of-governance-type,parameter
+unit-001213,value,"A text naming each proposed name, each listed industry's term for it and the universal term proposed, set by the step that tests them."
+unit-001213,technical-statement,"One row for each proposed name and `industry` of the `industry-list`: the industry's term, whether the name is understood there, and verified or unverified. A term the agent did not check against a source from that industry MUST be marked unverified. Then one line for each name: kept, or the `universal-term` proposed in its place. Where no name is new or replaces another, it MUST say so."
+unit-001213,governed-by,unit-000001
+unit-001213,permission,unit-000049
+unit-001213,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001213,dependency,unit-001209
+unit-001213,dependency,unit-001211
+unit-001213,dependency,unit-001212
+unit-001213,member-of,unit-000604
+unit-001213,value-type,text
+unit-001213,cardinality,exactly-one
