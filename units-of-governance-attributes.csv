@@ -3551,7 +3551,7 @@ echo ""CONFIRMED: $count in the request queue, in order: $(printf '%s\n' ""$list
 "
 unit-000232,unit-of-governance-type,process-step
 unit-000232,value,"Put the final cards of each queued request you can finish in one pull request, in queue order."
-unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: passing the validator, assessed as they stand in the batch, as rule `independent-ai-agent-assessment` requires, and needing nothing further from the `owner`. One not final has no commit in the batch and MUST be set waiting, naming `prepare-proposed-change` as what makes it final, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. The agent MUST close as not planned the sub-issue of each record it dropped. It has no cause to run when the queue is empty."
+unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: passing the validator, assessed as they stand in the batch, as rule `independent-ai-agent-assessment` requires, and needing nothing further from the `owner`. One not final MUST be left out and set waiting, naming `prepare-proposed-change`, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. A request changing a record or file an earlier batch member changes MUST be set waiting, naming it. The agent MUST close as not planned the sub-issue of each dropped record. An empty queue starts no run."
 unit-000232,governed-by,unit-000001
 unit-000232,permission,unit-000049
 unit-000232,name-evidence,unit-000072: An imperative verb names the action.
