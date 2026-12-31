@@ -11708,7 +11708,6 @@ unit-000617,member-of,unit-000604
 unit-000617,runs,unit-000612
 unit-000617,part-of,unit-000610
 unit-000617,predecessor,unit-001208
-unit-000617,wait-reason,"unit-001208: The questions of a grill decide details of its subject. Asked before the why questions, the person would decide details of a subject whose reason is not yet agreed."
 unit-000618,unit-of-governance-type,call-activity
 unit-000618,value,Run `draft-grill-result`.
 unit-000618,technical-statement,Call activity in `conduct-grill-session`.
