@@ -13768,7 +13768,7 @@ unit-000788,contains,unit-000785
 unit-000788,member-of,unit-000111
 unit-000792,unit-of-governance-type,governance-process
 unit-000792,value,Draft a change and check it against every rule that binds it.
-unit-000792,technical-statement,"Placeholder until it has run once from start to end. Covers the commits of one branch. The change MUST be checked against every active `rule` that binds it, whichever process that rule names. A change to a `governance-process`, or to a step or call activity of one, MUST be checked against each rule in the collection `process-design`. It decides and merges nothing: `close-request` does. A founding merge is checked as rule `founding-merge-checks` states instead."
+unit-000792,technical-statement,"Covers the commits of one branch. The change MUST be checked against every active `rule` that binds it, whichever process that rule names. A change to a `governance-process`, or to a step or call activity of one, MUST be checked against each rule in the collection `process-design`. It decides and merges nothing: `close-request` does. A founding merge is checked as rule `founding-merge-checks` states instead."
 unit-000792,governed-by,unit-000001
 unit-000792,permission,unit-000049
 unit-000792,name-evidence,unit-000069: Appropriateness: check is the everyday word for comparing a thing with what is required of it.
@@ -13779,7 +13779,7 @@ unit-000792,dependency,unit-000143
 unit-000792,output,unit-000788
 unit-000792,member-of,unit-000115
 unit-000792,member-of,unit-000111
-unit-000792,status,placeholder
+unit-000792,status,active
 unit-000789,unit-of-governance-type,call-activity
 unit-000789,value,Run `connect-agent-account`.
 unit-000789,technical-statement,Call activity in `prepare-proposed-change`.
