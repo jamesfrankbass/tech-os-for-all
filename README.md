@@ -87,7 +87,7 @@ Everything here changes by one route, for people and agents alike. An ask to pro
 1. **Ask.** Open an issue that says what you want and why, or tell your agent. An agent opens the issue before it drafts or proposes anything. It holds no secrets or private details, and where others can read it, the agent shows you its text and asks first.
 2. **Triage.** The owner accepts the request with a priority of now, next or later, or declines it. Process `triage-request` does this.
 3. **Draft and review.** Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Each record drafted has its own sub-issue. Process `prepare-proposed-change`, in the collection `approval`, a placeholder until it has run once from start to end, drafts the change, then has two fresh agents check it against every rule and repairs what they find, until neither finds anything that must stop it.
-4. **Decide and merge.** Every change is a reviewed pull request, decided by the owner. Process `close-request` merges it and closes the request.
+4. **Decide and merge.** Every change is a reviewed pull request, decided by the owner, who is shown the exact old and new text. The check refuses text that differs from what the pull request's approval lines state. Process `close-request` merges it and closes the request.
 
 Process `handle-request` joins these steps. It is a placeholder until it has run once from start to end, but rule `one-issue-per-request` holds already. The records are in the collection `request-handling`.
 
