@@ -19307,3 +19307,14 @@ unit-001192,dependency,unit-001180
 unit-001192,member-of,unit-000108
 unit-001192,value-type,text
 unit-001192,cardinality,any
+unit-001193,unit-of-governance-type,definition
+unit-001193,value,"The date on which a person was born, or the day of the year on which it falls."
+unit-001193,technical-statement,"Key `birthday`. Describes a `contact`. Value: a date as year, month and day; month and day alone where the year is not known; the source's own words where it holds no date."
+unit-001193,governed-by,unit-000001
+unit-001193,permission,unit-000049
+unit-001193,name-evidence,unit-000069: Appropriateness: birthday is the everyday word for the day on which a person was born.
+unit-001193,dependency,unit-000004
+unit-001193,dependency,unit-001180
+unit-001193,member-of,unit-000108
+unit-001193,value-type,text
+unit-001193,cardinality,any
