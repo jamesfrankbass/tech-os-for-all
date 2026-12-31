@@ -19403,3 +19403,15 @@ unit-001202,dependency,unit-000205
 unit-001202,dependency,unit-000359
 unit-001202,dependency,unit-000047
 unit-001202,member-of,unit-000620
+unit-001189,unit-of-governance-type,definition
+unit-001189,value,The name of an organisation a contact works for or belongs to.
+unit-001189,technical-statement,Key `contact-organisation`. Describes a `contact`. Value: text on one line. One value for each `organisation`.
+unit-001189,governed-by,unit-000001
+unit-001189,permission,unit-000049
+unit-001189,name-evidence,"unit-000069: Transparency: the name says what the value is, an organisation of a contact."
+unit-001189,dependency,unit-000004
+unit-001189,dependency,unit-001180
+unit-001189,dependency,unit-000832
+unit-001189,member-of,unit-000108
+unit-001189,value-type,text
+unit-001189,cardinality,any
