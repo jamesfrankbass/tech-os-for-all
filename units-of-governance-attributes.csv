@@ -19197,3 +19197,14 @@ unit-001180,dependency,unit-000002
 unit-001180,dependency,unit-000005
 unit-001180,dependency,unit-000832
 unit-001180,member-of,unit-000108
+unit-001182,unit-of-governance-type,definition
+unit-001182,value,"The name a person was given, as apart from the name of their family."
+unit-001182,technical-statement,Key `first-name`. Describes a `contact`. Value: text on one line.
+unit-001182,governed-by,unit-000001
+unit-001182,permission,unit-000049
+unit-001182,name-evidence,unit-000069: Appropriateness: first name is the everyday term for a person's given name.
+unit-001182,dependency,unit-000004
+unit-001182,dependency,unit-001180
+unit-001182,member-of,unit-000108
+unit-001182,value-type,text
+unit-001182,cardinality,at-most-one
