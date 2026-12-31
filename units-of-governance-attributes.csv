@@ -19712,3 +19712,19 @@ unit-001350,dependency,unit-001349
 unit-001350,dependency,unit-000825
 unit-001350,dependency,unit-000303
 unit-001350,dependency,unit-000824
+unit-001353,unit-of-governance-type,rule
+unit-001353,value,"Each action a session plugin stops must be one that a rule its opening text holds forbids, by a test approved at setup."
+unit-001353,technical-statement,"Before an action of an `ai-agent`, its `session-plugin` MAY stop it, but only for a rule that `opening-text` holds and `session-setup-approval` names, by the test named there with it, which reads only the action itself, such as its command or file path. It MUST name that rule to the agent, and stop nothing else; the agent MUST tell the person, naming the rule. A stop cannot show that the agent obeyed a rule, as `response-check` states of itself."
+unit-001353,governed-by,unit-000001
+unit-001353,permission,unit-000049
+unit-001353,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001353,rationale,"A plugin that only reads the rules cannot keep an agent from an action they plainly forbid (error, leak); one that stops by a test nobody approved holds up the person's work (delay, outage)."
+unit-001353,rule-execution,unit-000313
+unit-001353,session-hook,pre-action
+unit-001353,member-of,unit-000572
+unit-001353,scope,wherever-adopted
+unit-001353,dependency,unit-000050
+unit-001353,dependency,unit-001349
+unit-001353,dependency,unit-000816
+unit-001353,dependency,unit-000819
+unit-001353,dependency,unit-000817
