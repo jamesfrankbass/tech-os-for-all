@@ -18948,3 +18948,19 @@ unit-001169,dependency,unit-000315
 unit-001169,dependency,unit-000002
 unit-001169,dependency,unit-000145
 unit-001169,member-of,unit-000109
+unit-001170,unit-of-governance-type,definition
+unit-001170,value,"The role of a person or agent that uses what a repository offers and has no permission to change its records, registers or programs."
+unit-001170,technical-statement,"A `role` held toward one `repository`, whatever the `person-role`. Each person who uses it holds it, except the `owner` and each `authorised-writer`; an `ai-agent` holds it in each `session` where the person it works for holds it, whatever its own access. It carries only the permissions the `owner` gave, and none to change the `repository`. Adding data to a dataset, in a way the `owner` opened to users, is use. Changing a `unit-of-governance`, a `register` or a program is not."
+unit-001170,governed-by,unit-000001
+unit-001170,permission,unit-000049
+unit-001170,name-evidence,unit-000069: Appropriateness: user is the everyday term for a person who uses a thing and does not run it.
+unit-001170,dependency,unit-000046
+unit-001170,dependency,unit-000412
+unit-001170,dependency,unit-000047
+unit-001170,dependency,unit-000145
+unit-001170,dependency,unit-000050
+unit-001170,dependency,unit-000411
+unit-001170,dependency,unit-000008
+unit-001170,dependency,unit-000048
+unit-001170,dependency,unit-000302
+unit-001170,member-of,unit-000110
