@@ -11335,16 +11335,17 @@ unit-000606,member-of,unit-000604
 unit-000606,value-type,text
 unit-000606,cardinality,exactly-one
 unit-000607,unit-of-governance-type,parameter
-unit-000607,value,"A text naming the wording drafted from a grill's decisions and each finding on it, set by the step that drafts it."
-unit-000607,technical-statement,"The findings MUST follow the wording, each marked fixed or open."
+unit-000607,value,"A text naming the wording drafted from a grill's decisions, each finding on it and the test of its new names, set by the step that drafts it."
+unit-000607,technical-statement,"The findings MUST follow the wording, each marked fixed or open. `universal-term-test` MUST follow the findings; each name it proposes to replace, or tested against no industry, is an open finding."
 unit-000607,governed-by,unit-000001
 unit-000607,permission,unit-000049
 unit-000607,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000607,dependency,unit-001213
 unit-000607,member-of,unit-000604
 unit-000607,value-type,text
 unit-000607,cardinality,exactly-one
 unit-000609,unit-of-governance-type,definition
-unit-000609,value,"A plan or record as agreed in a grill, with the decisions behind it and the person's authorisation."
+unit-000609,value,"A plan or record as agreed in a grill, with its why answers and agreed root cause, the decisions behind it and the person's authorisation."
 unit-000609,technical-statement,The output of `conduct-grill-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
 unit-000609,governed-by,unit-000001
 unit-000609,permission,unit-000049
@@ -11352,6 +11353,8 @@ unit-000609,name-evidence,unit-000069: Transparency: names the concept by what i
 unit-000609,contains,unit-000606
 unit-000609,contains,unit-000607
 unit-000609,contains,unit-000608
+unit-000609,contains,unit-001203
+unit-000609,contains,unit-001204
 unit-000609,member-of,unit-000604
 unit-000610,unit-of-governance-type,governance-process
 unit-000610,value,Question the person until the plan or idea is agreed in writing.
@@ -11489,12 +11492,13 @@ unit-000611,status,active
 unit-000611,performer,agent
 unit-000612,unit-of-governance-type,process-step
 unit-000612,value,Answer the questions put to you. Say enough when you want to stop.
-unit-000612,technical-statement,"Each `response` MUST ask together every question whose answer rests on no open answer: those of `grill-plan` and each further one an answer opens. Each has: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before asking again, and MUST change an earlier decision only by putting it back for agreement. Drafting follows when no question is open or, on enough, from the decisions so far."
+unit-000612,technical-statement,"Each `response` MUST ask together every question whose answer rests on no open answer: those of `grill-plan` that `root-cause` keeps, those it opens, and each an answer opens. Each has: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before asking again, and MUST change an earlier decision only by putting it back for agreement. Drafting follows when no question is open or, on enough, from the decisions so far."
 unit-000612,governed-by,unit-000001
 unit-000612,permission,unit-000049
 unit-000612,name-evidence,unit-000072: An imperative verb names the action.
 unit-000612,dependency,unit-000303
 unit-000612,needs,unit-000605
+unit-000612,needs,unit-001204
 unit-000612,produces,unit-000606
 unit-000612,member-of,unit-000604
 unit-000612,status,active
@@ -11502,13 +11506,16 @@ unit-000612,performer,person
 unit-000612,manual-reason,Only the person can agree the wording that will bind them. This safeguard stops a result holding text that nobody approved.
 unit-000613,unit-of-governance-type,process-step
 unit-000613,value,"Write the result from the agreed wording only. Have two fresh agents read it, where they can be started."
-unit-000613,technical-statement,"`grill-draft` holds what its record states. One `ai-agent` that starts with a fresh context MUST look for contradictions inside the wording; another MUST compare it with `opening-message` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. It MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
+unit-000613,technical-statement,"`grill-draft` holds what its record states. One `ai-agent` that starts with a fresh context MUST look for contradictions inside the wording; another MUST compare it with `opening-message`, `why-answer`, `root-cause` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. It MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
 unit-000613,governed-by,unit-000001
 unit-000613,permission,unit-000049
 unit-000613,name-evidence,unit-000072: An imperative verb names the action.
 unit-000613,dependency,unit-000050
 unit-000613,needs,unit-000575
 unit-000613,needs,unit-000606
+unit-000613,needs,unit-001203
+unit-000613,needs,unit-001204
+unit-000613,needs,unit-001213
 unit-000613,produces,unit-000607
 unit-000613,member-of,unit-000604
 unit-000613,status,active
@@ -11706,7 +11713,7 @@ unit-000617,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000617,member-of,unit-000604
 unit-000617,runs,unit-000612
 unit-000617,part-of,unit-000610
-unit-000617,predecessor,unit-000616
+unit-000617,predecessor,unit-001208
 unit-000618,unit-of-governance-type,call-activity
 unit-000618,value,Run `draft-grill-result`.
 unit-000618,technical-statement,Call activity in `conduct-grill-session`.
@@ -11716,7 +11723,7 @@ unit-000618,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000618,member-of,unit-000604
 unit-000618,runs,unit-000613
 unit-000618,part-of,unit-000610
-unit-000618,predecessor,unit-000617
+unit-000618,predecessor,unit-001216
 unit-000619,unit-of-governance-type,call-activity
 unit-000619,value,Run `authorise-grill-result`.
 unit-000619,technical-statement,Call activity in `conduct-grill-session`.
@@ -13886,7 +13893,7 @@ unit-001162,member-of,unit-000143
 unit-001162,scope,wherever-adopted
 unit-000798,unit-of-governance-type,rule
 unit-000798,value,"Each new parameter must be stress-tested, then approved by the owner, before it is made."
-unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions` and `follow-naming-conventions`, for a clashing name, and on real or sample records, and repair what fails. It MUST then show the `owner` a table giving each name, meaning and allowed values, word for word, how many a record may hold, and test result, marking each replacement, grouped as rule `approve-by-group` states. Creation MUST NOT precede that approval."
+unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions`, `follow-naming-conventions` and `name-term-universally`, for a clashing name, and on real or sample records, and repair what fails. It MUST then show the `owner` a table giving each name, meaning and allowed values, word for word, how many a record may hold, each industry where the name fails with its term, and test result, marking each replacement, grouped as rule `approve-by-group` states. Creation MUST NOT precede that approval."
 unit-000798,governed-by,unit-000001
 unit-000798,permission,unit-000049
 unit-000798,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13902,6 +13909,7 @@ unit-000798,dependency,unit-000047
 unit-000798,dependency,unit-000205
 unit-000798,dependency,unit-000006
 unit-000798,dependency,unit-000782
+unit-000798,dependency,unit-001214
 unit-000798,member-of,unit-000111
 unit-000798,scope,wherever-adopted
 unit-000798,session-hook,pre-action
@@ -19467,3 +19475,195 @@ unit-001201,dependency,unit-000148
 unit-001201,dependency,unit-000210
 unit-001201,dependency,unit-001159
 unit-001201,dependency,unit-001202
+unit-001203,unit-of-governance-type,parameter
+unit-001203,value,"A text naming each why question of a grill and the person's answer to it, set by the person."
+unit-001203,technical-statement,"Numbered in the order asked. Each question MUST be recorded as asked, and each answer in the person's own words, kept exactly. Where `session-intent` is quoted as answer 1, its question is why the subject is wanted."
+unit-001203,governed-by,unit-000001
+unit-001203,permission,unit-000049
+unit-001203,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001203,dependency,unit-001166
+unit-001203,member-of,unit-000604
+unit-001203,value-type,text
+unit-001203,cardinality,exactly-one
+unit-001204,unit-of-governance-type,parameter
+unit-001204,value,"A text naming the deepest reason why the subject of a grill is wanted, set by the person."
+unit-001204,technical-statement,"One sentence, agreed by the person after the why questions. Words the agent proposed MUST be marked as proposed until the person agrees them. `session-intent` quotes the person; this is the sentence both agree the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
+unit-001204,governed-by,unit-000001
+unit-001204,permission,unit-000049
+unit-001204,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001204,dependency,unit-001166
+unit-001204,dependency,unit-000605
+unit-001204,member-of,unit-000604
+unit-001204,value-type,text
+unit-001204,cardinality,exactly-one
+unit-001205,unit-of-governance-type,parameter
+unit-001205,value,"A text naming the fewest why answers given before the agent may put a root cause for agreement unasked, set by the owner."
+unit-001205,technical-statement,"A whole number of at least 1, written in digits. Suggested value, which holds where none was set: 3. `session-intent`, quoted as answer 1, counts as one. Where the person says enough, the root cause is put sooner."
+unit-001205,governed-by,unit-000001
+unit-001205,permission,unit-000049
+unit-001205,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001205,dependency,unit-001166
+unit-001205,member-of,unit-000604
+unit-001205,value-type,text
+unit-001205,cardinality,exactly-one
+unit-001206,unit-of-governance-type,parameter
+unit-001206,value,"A text naming the most why answers given before the root cause is put for agreement, set by the owner."
+unit-001206,technical-statement,"A whole number not below `least-why-count`, written in digits. Suggested value, which holds where none was set: 5. `session-intent`, quoted as answer 1, counts as one."
+unit-001206,governed-by,unit-000001
+unit-001206,permission,unit-000049
+unit-001206,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001206,dependency,unit-001205
+unit-001206,dependency,unit-001166
+unit-001206,member-of,unit-000604
+unit-001206,value-type,text
+unit-001206,cardinality,exactly-one
+unit-001207,unit-of-governance-type,process-step
+unit-001207,value,"Answer each why question put to you, or say enough. Agree the root cause in one sentence."
+unit-001207,technical-statement,"Where `session-intent` quotes a reason, the first `response` MUST quote it as answer 1, to why the subject is wanted, and ask why that matters; otherwise it MUST ask why the person wants the subject of `opening-message`. It MUST quote the cause `grill-plan` gives and say the person may say enough. Each later `response` MUST ask one why, of the last answer. `why-answer` records each. The agent MUST put `root-cause`, to agree or correct, once `most-why-count` answers are given, on enough, or once `least-why-count` are given and a further why would repeat an answer. A correction opens no further why."
+unit-001207,governed-by,unit-000001
+unit-001207,permission,unit-000049
+unit-001207,name-evidence,unit-000072: An imperative verb names the action.
+unit-001207,dependency,unit-000303
+unit-001207,dependency,unit-001205
+unit-001207,dependency,unit-001206
+unit-001207,dependency,unit-001166
+unit-001207,needs,unit-000575
+unit-001207,needs,unit-000605
+unit-001207,produces,unit-001203
+unit-001207,produces,unit-001204
+unit-001207,member-of,unit-000604
+unit-001207,status,active
+unit-001207,performer,person
+unit-001207,manual-reason,Only the person knows why they want the subject. This safeguard stops a result resting on a reason the agent supplied.
+unit-001208,unit-of-governance-type,call-activity
+unit-001208,value,Run `answer-why-question`.
+unit-001208,technical-statement,Call activity in `conduct-grill-session`.
+unit-001208,governed-by,unit-000001
+unit-001208,permission,unit-000049
+unit-001208,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001208,member-of,unit-000604
+unit-001208,runs,unit-001207
+unit-001208,part-of,unit-000610
+unit-001208,predecessor,unit-000616
+unit-001209,unit-of-governance-type,definition
+unit-001209,value,A field of work or of life whose people share their own terms for what they do.
+unit-001209,technical-statement,"A trade, a field a profession works in, a medical specialty and a personal situation each count as one where its people brief their work in terms of their own."
+unit-001209,governed-by,unit-000001
+unit-001209,permission,unit-000049
+unit-001209,name-evidence,unit-000069: Appropriateness: industry is the everyday word for a field of work; the statement widens it to fields of life.
+unit-001209,member-of,unit-000112
+unit-001210,unit-of-governance-type,definition
+unit-001210,value,"The attribute naming the term one industry uses for a name of its repository, where the two differ."
+unit-001210,technical-statement,"Key `industry-term`, held only by a record that describes an `industry`. Value: a name its repository uses, own or adopted, ': ' and the term that industry's people write for it. The name is a record's name or, for an `allowed-value`, the name of its key or parameter, a space and the value, written exactly. No row for a name means the industry uses the name itself. `alternative-term` names no industry. A row MUST be written only once the name is approved."
+unit-001210,governed-by,unit-000001
+unit-001210,permission,unit-000049
+unit-001210,name-evidence,"unit-000069: Transparency: the name says what the value is, one industry's term."
+unit-001210,dependency,unit-001209
+unit-001210,dependency,unit-000037
+unit-001210,dependency,unit-000034
+unit-001210,member-of,unit-000108
+unit-001210,member-of,unit-000112
+unit-001210,value-type,text
+unit-001210,cardinality,any
+unit-001211,unit-of-governance-type,definition
+unit-001211,value,The dataset in which an owner lists each industry against whose terms the names of one repository are tested.
+unit-001211,technical-statement,"The `read-dataset` of two tables, industry-list.csv and industry-list-attributes.csv, in the folder named industry-list of the `repository` whose names it tests, with the prefix industry. Its `owner` writes it. Each `record` describes one `industry`, which its `variable` names. Names of people and organisations MUST NOT appear in it. A `catalogue` holds none: a name proposed for it is tested against the list of the repository whose owner proposes it. Where a repository holds no such tables, each test covers no industry and MUST say so. It is not a `register`."
+unit-001211,governed-by,unit-000001
+unit-001211,permission,unit-000049
+unit-001211,name-evidence,unit-000069: Transparency: names the dataset by what it lists. Register is avoided: a register declares the items of one tech estate.
+unit-001211,dependency,unit-000006
+unit-001211,dependency,unit-000145
+unit-001211,dependency,unit-000002
+unit-001211,dependency,unit-001209
+unit-001211,dependency,unit-000017
+unit-001211,dependency,unit-000205
+unit-001211,dependency,unit-000047
+unit-001211,dependency,unit-000411
+unit-001211,member-of,unit-000112
+unit-001212,unit-of-governance-type,definition
+unit-001212,value,A name for a concept that a person in every listed industry understands without explanation.
+unit-001212,technical-statement,"A name that a person in every `industry` of the repository's `industry-list` understands unexplained, judged on the name alone, read without its definition. The definition still fixes the meaning. It MUST also meet rule `follow-naming-conventions`. It becomes the record's `variable`, or the value itself for an `allowed-value`."
+unit-001212,governed-by,unit-000001
+unit-001212,permission,unit-000049
+unit-001212,name-evidence,"unit-000069: Transparency: names the term by where it holds, everywhere listed."
+unit-001212,dependency,unit-001209
+unit-001212,dependency,unit-001211
+unit-001212,dependency,unit-000093
+unit-001212,dependency,unit-000017
+unit-001212,dependency,unit-000037
+unit-001212,member-of,unit-000112
+unit-001213,unit-of-governance-type,parameter
+unit-001213,value,"A text naming each proposed name, each listed industry's term for it and the universal term proposed, set by the step that tests them."
+unit-001213,technical-statement,"One row for each proposed name and `industry` of the `industry-list`: the industry's term, whether the name is understood there, and verified or unverified. A term the agent did not check against a source from that industry MUST be marked unverified. Then one line for each name: kept, or the `universal-term` proposed in its place. Where no name is new or replaces another, it MUST say so."
+unit-001213,governed-by,unit-000001
+unit-001213,permission,unit-000049
+unit-001213,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001213,dependency,unit-001209
+unit-001213,dependency,unit-001211
+unit-001213,dependency,unit-001212
+unit-001213,member-of,unit-000604
+unit-001213,value-type,text
+unit-001213,cardinality,exactly-one
+unit-001214,unit-of-governance-type,rule
+unit-001214,value,"Each new parameter, attribute key and allowed value must be named so that every industry its repository lists understands it, unless the owner approves otherwise."
+unit-001214,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The name MUST be a `universal-term`, or the `owner` MUST have approved it knowing each `industry` where it fails. For a name proposed for a `catalogue`, the approval on the `request` of the owner who proposes it is the evidence."
+unit-001214,governed-by,unit-000001
+unit-001214,permission,unit-000049
+unit-001214,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001214,rationale,"A name taken from one person's trade is not understood by people who work in another, who then cannot brief the system in their own words (delay)."
+unit-001214,rule-execution,unit-000792
+unit-001214,session-hook,pre-action
+unit-001214,member-of,unit-000111
+unit-001214,member-of,unit-000112
+unit-001214,scope,wherever-adopted
+unit-001214,dependency,unit-000014
+unit-001214,dependency,unit-000004
+unit-001214,dependency,unit-000037
+unit-001214,dependency,unit-000205
+unit-001214,dependency,unit-000006
+unit-001214,dependency,unit-001212
+unit-001214,dependency,unit-001209
+unit-001214,dependency,unit-000047
+unit-001214,dependency,unit-000210
+unit-001215,unit-of-governance-type,process-step
+unit-001215,value,Test each new name against every listed industry. Propose the term that holds in all of them.
+unit-001215,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value` that `grill-decision` creates or replaces. For each name and each `industry` of the `industry-list`, the agent MUST state the term a person there would use when briefing the same thing, and whether a person there understands the name unexplained. Where the list holds no industry, the agent MUST say so. Where a name fails rule `name-term-universally`, the agent MUST propose a `universal-term`. `universal-term-test` holds the result. Approval by the owner before creation is still required."
+unit-001215,governed-by,unit-000001
+unit-001215,permission,unit-000049
+unit-001215,name-evidence,unit-000072: An imperative verb names the action.
+unit-001215,dependency,unit-000014
+unit-001215,dependency,unit-000004
+unit-001215,dependency,unit-000037
+unit-001215,dependency,unit-001214
+unit-001215,dependency,unit-001209
+unit-001215,dependency,unit-001211
+unit-001215,dependency,unit-001212
+unit-001215,needs,unit-000606
+unit-001215,produces,unit-001213
+unit-001215,member-of,unit-000604
+unit-001215,status,active
+unit-001215,performer,agent
+unit-001216,unit-of-governance-type,call-activity
+unit-001216,value,Run `establish-universal-application`.
+unit-001216,technical-statement,Call activity in `conduct-grill-session`.
+unit-001216,governed-by,unit-000001
+unit-001216,permission,unit-000049
+unit-001216,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001216,member-of,unit-000604
+unit-001216,runs,unit-001215
+unit-001216,part-of,unit-000610
+unit-001216,predecessor,unit-000617
+unit-001217,unit-of-governance-type,rule
+unit-001217,value,Each grill must have its root cause agreed by the person before the first question of its plan is asked.
+unit-001217,technical-statement,"`root-cause` MUST be agreed by the person before the first question of `grill-plan` is asked. Before that question, the agent MUST leave out each of its questions that the agreed `root-cause` leaves without purpose, add each it opens, and name both to the person. Where the person agrees no `root-cause`, that counts as the person saying enough: those questions MUST NOT be asked, and rule `deliver-output-every-run` says how the output is given."
+unit-001217,governed-by,unit-000001
+unit-001217,permission,unit-000049
+unit-001217,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001217,rationale,"A grill that starts from the proposed solution settles details of a build whose reason nobody agreed, and the work is done again (cost)."
+unit-001217,rule-execution,unit-000610
+unit-001217,session-hook,pre-response
+unit-001217,member-of,unit-000604
+unit-001217,scope,wherever-adopted
+unit-001217,dependency,unit-001204
+unit-001217,dependency,unit-000605
+unit-001217,dependency,unit-000273
