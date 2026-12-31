@@ -19732,3 +19732,27 @@ unit-001353,dependency,unit-001349
 unit-001353,dependency,unit-000816
 unit-001353,dependency,unit-000819
 unit-001353,dependency,unit-000817
+unit-001351,unit-of-governance-type,rule
+unit-001351,value,"Each later catalogue commit must be reported to the owner daily, again after failed runs, and whenever the owner asks."
+unit-001351,technical-statement,"In a `repository` that came by `adoption` and whose `tech-estate` holds a `server`, a `scheduled-task` declared as `declare-every-task` requires MUST, at least once a day, make the comparison `start-from-latest-catalogue` states and tell the `owner` each later commit's identifier, and that `take-catalogue-update` takes it. It names only what merged after six hours before the task's `end-time` in `task-log` where its `run-result` there is passed, else since adoption. Whenever the owner asks, the agent MUST make the same comparison in that `session`, from that same time. Neither changes anything."
+unit-001351,governed-by,unit-000001
+unit-001351,permission,unit-000049
+unit-001351,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001351,rationale,"An owner who does not hear of a later commit keeps records the catalogue has corrected, which may leave a fault or a leak unrepaired (error, outage, leak)."
+unit-001351,rule-execution,unit-000385
+unit-001351,member-of,unit-001149
+unit-001351,scope,wherever-adopted
+unit-001351,dependency,unit-000145
+unit-001351,dependency,unit-000192
+unit-001351,dependency,unit-000315
+unit-001351,dependency,unit-000436
+unit-001351,dependency,unit-000437
+unit-001351,dependency,unit-000444
+unit-001351,dependency,unit-000047
+unit-001351,dependency,unit-000333
+unit-001351,dependency,unit-001175
+unit-001351,dependency,unit-000302
+unit-001351,dependency,unit-000050
+unit-001351,dependency,unit-000443
+unit-001351,dependency,unit-000458
+unit-001351,dependency,unit-000459
