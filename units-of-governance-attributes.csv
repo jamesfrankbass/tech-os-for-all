@@ -19318,3 +19318,14 @@ unit-001193,dependency,unit-001180
 unit-001193,member-of,unit-000108
 unit-001193,value-type,text
 unit-001193,cardinality,any
+unit-001195,unit-of-governance-type,definition
+unit-001195,value,"A person connected to a contact, with how they are connected."
+unit-001195,technical-statement,"Key `related-person`. Describes a `contact`. Value: the person's name, then, where known, ' | ' and the connection, such as spouse or assistant. One value for each person."
+unit-001195,governed-by,unit-000001
+unit-001195,permission,unit-000049
+unit-001195,name-evidence,unit-000069: Appropriateness: related person names the person and the connection in everyday words.
+unit-001195,dependency,unit-000004
+unit-001195,dependency,unit-001180
+unit-001195,member-of,unit-000108
+unit-001195,value-type,text
+unit-001195,cardinality,any
