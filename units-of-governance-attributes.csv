@@ -14283,7 +14283,7 @@ unit-000821,dependency,unit-001349
 unit-000821,dependency,unit-000573
 unit-000822,unit-of-governance-type,process-step
 unit-000822,value,"Approve what your agent will add to its own program, or name what you want changed."
-unit-000822,technical-statement,"No cause to run where `session-setup-proposal` says that nothing changes. The agent MUST show the proposal whole and say what a yes approves: each file and setting added or replaced, the text of `agent-instruction-file` whole, that these run by themselves in every later `session`, the test sessions, naming each only the person can open, and putting the old settings back where a proof fails. What a reply alters MUST be shown again. The last reply sets `session-setup-approval`. On a no, the run ends unchanged. Each `agent-instruction-file` change needs the `owner`'s yes, as rule `approve-instruction-file` requires."
+unit-000822,technical-statement,"No cause to run where `session-setup-proposal` says nothing changes. The agent MUST show the proposal whole and what a yes approves: each file and setting changed, `agent-instruction-file` whole, that they run unattended in each later `session`, each test session, who alone opens it, and old settings restored on failure. For other accounts, the person who may change settings for every account of a group approves; each is proved at its first session. Each `agent-instruction-file` change also needs the `owner`'s yes (`approve-instruction-file`). A reply's alterations MUST be shown again. The last reply sets `session-setup-approval`; a no ends it unchanged."
 unit-000822,governed-by,unit-000001
 unit-000822,permission,unit-000049
 unit-000822,name-evidence,unit-000072: An imperative verb names the action.
@@ -14294,6 +14294,8 @@ unit-000822,performer,person
 unit-000822,manual-reason,What is added runs by itself in every later session. This safeguard stops an agent changing its own program unseen.
 unit-000822,dependency,unit-000302
 unit-000822,dependency,unit-000811
+unit-000822,dependency,unit-000047
+unit-000822,dependency,unit-000573
 unit-000823,unit-of-governance-type,process-step
 unit-000823,value,Set up each part approved. Prove it in a new session. Put the old settings back where a proof fails.
 unit-000823,technical-statement,"The agent MUST keep a copy of each setting before it changes it, and change only what `session-setup-approval` names. A part already right is left alone. A part MUST NOT keep a `session` from opening or hold back a `response` for good. The agent MUST then prove each part as `session-setup-state` states. Where only the person can open the test session, the result is ACTION, saying how, and the next run goes on from there. Where a proof fails, the agent MUST put the old settings back and show that a session opens."
