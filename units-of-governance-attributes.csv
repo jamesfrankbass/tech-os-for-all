@@ -19340,3 +19340,14 @@ unit-001196,dependency,unit-001180
 unit-001196,member-of,unit-000108
 unit-001196,value-type,text
 unit-001196,cardinality,any
+unit-001197,unit-of-governance-type,definition
+unit-001197,value,A group in which a contact has been placed at the source.
+unit-001197,technical-statement,"Key `contact-group`. Describes a `contact`. Value: the group's name at the source, or its identifier there where no name is known. One value for each group."
+unit-001197,governed-by,unit-000001
+unit-001197,permission,unit-000049
+unit-001197,name-evidence,unit-000069: Appropriateness: contact group is the established term for a named set of contacts.
+unit-001197,dependency,unit-000004
+unit-001197,dependency,unit-001180
+unit-001197,member-of,unit-000108
+unit-001197,value-type,text
+unit-001197,cardinality,any
