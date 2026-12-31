@@ -19252,3 +19252,14 @@ unit-001186,dependency,unit-001180
 unit-001186,member-of,unit-000108
 unit-001186,value-type,text
 unit-001186,cardinality,any
+unit-001187,unit-of-governance-type,definition
+unit-001187,value,An email address at which a contact can be reached.
+unit-001187,technical-statement,"Key `email`. Describes a `contact`. Value: the address, then, where known, ' | ' and its kind, such as home or work. One value for each address."
+unit-001187,governed-by,unit-000001
+unit-001187,permission,unit-000049
+unit-001187,name-evidence,unit-000069: Appropriateness: email is the everyday word for an email address in a list of contact details.
+unit-001187,dependency,unit-000004
+unit-001187,dependency,unit-001180
+unit-001187,member-of,unit-000108
+unit-001187,value-type,text
+unit-001187,cardinality,any
