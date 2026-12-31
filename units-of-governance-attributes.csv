@@ -19403,3 +19403,64 @@ unit-001202,dependency,unit-000205
 unit-001202,dependency,unit-000359
 unit-001202,dependency,unit-000047
 unit-001202,member-of,unit-000620
+unit-001189,unit-of-governance-type,definition
+unit-001189,value,The name of an organisation a contact works for or belongs to.
+unit-001189,technical-statement,Key `contact-organisation`. Describes a `contact`. Value: text on one line. One value for each `organisation`.
+unit-001189,governed-by,unit-000001
+unit-001189,permission,unit-000049
+unit-001189,name-evidence,"unit-000069: Transparency: the name says what the value is, an organisation of a contact."
+unit-001189,dependency,unit-000004
+unit-001189,dependency,unit-001180
+unit-001189,dependency,unit-000832
+unit-001189,member-of,unit-000108
+unit-001189,value-type,text
+unit-001189,cardinality,any
+unit-001194,unit-of-governance-type,definition
+unit-001194,value,The web address of a page that belongs to or describes a contact.
+unit-001194,technical-statement,"Key `contact-web-address`. Describes a `contact`. Value: the address, then, where known, ' | ' and its kind, such as work. One value for each page. It is not `web-address`, which holds an `organisation`'s own main address."
+unit-001194,governed-by,unit-000001
+unit-001194,permission,unit-000049
+unit-001194,name-evidence,"unit-000069: Transparency: the name says what the value is, a web address of a contact."
+unit-001194,dependency,unit-000004
+unit-001194,dependency,unit-001180
+unit-001194,dependency,unit-000832
+unit-001194,dependency,unit-000839
+unit-001194,member-of,unit-000108
+unit-001194,value-type,text
+unit-001194,cardinality,any
+unit-001181,unit-of-governance-type,definition
+unit-001181,value,The name a contact is shown and sorted by.
+unit-001181,technical-statement,"Key `display-name`. Describes a `contact`. Value: text on one line: the name its `source` shows for the `contact`. Where the source shows none, a value of the first key in this list that the contact holds: `nickname`, `contact-organisation`, `email`, `phone`; of several values under that key, the first in the source's order; an `email` or `phone` without its kind. With none of these, the words No name."
+unit-001181,governed-by,unit-000001
+unit-001181,permission,unit-000049
+unit-001181,name-evidence,unit-000069: Appropriateness: display name is the established term for the name under which an entry is shown.
+unit-001181,dependency,unit-000004
+unit-001181,dependency,unit-001180
+unit-001181,dependency,unit-000647
+unit-001181,dependency,unit-001186
+unit-001181,dependency,unit-001189
+unit-001181,dependency,unit-001187
+unit-001181,dependency,unit-001188
+unit-001181,member-of,unit-000108
+unit-001181,value-type,text
+unit-001181,cardinality,exactly-one
+unit-001201,unit-of-governance-type,rule
+unit-001201,value,Each new or changed process must be carried out by a fresh agent that knows only its repository's records before it takes effect.
+unit-001201,technical-statement,"Binds each `governance-process` added or changed, before its `status` is set to active or, where active, before the change merges. An `ai-agent` with a fresh context, told only the process's name and that the run is a trial, MUST carry it out on a branch that holds the change, changing nothing real: for a `catalogue`, in its `catalogue-test-repository`; otherwise from its `repository`'s `main-branch`. The result and each guess made MUST be recorded on the `request`. Each guess MUST be repaired and the run repeated by another fresh agent until none is recorded. A run that `cross-test-both-versions` requires serves as this."
+unit-001201,governed-by,unit-000001
+unit-001201,permission,unit-000049
+unit-001201,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001201,rationale,"A process that only its writer has carried out fails for the next agent, who lacks what the writer knew but never wrote down, and the work is done again (cost)."
+unit-001201,rule-execution,unit-000313
+unit-001201,session-hook,pre-action
+unit-001201,member-of,unit-000620
+unit-001201,scope,wherever-adopted
+unit-001201,dependency,unit-000012
+unit-001201,dependency,unit-000030
+unit-001201,dependency,unit-000050
+unit-001201,dependency,unit-000205
+unit-001201,dependency,unit-000145
+unit-001201,dependency,unit-000148
+unit-001201,dependency,unit-000210
+unit-001201,dependency,unit-001159
+unit-001201,dependency,unit-001202
