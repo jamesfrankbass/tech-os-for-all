@@ -19003,3 +19003,27 @@ unit-001172,dependency,unit-000047
 unit-001172,dependency,unit-000210
 unit-001172,dependency,unit-000302
 unit-001172,dependency,unit-000145
+unit-001173,unit-of-governance-type,rule
+unit-001173,value,"Each decision or correction in an owner's message that would alter a record, register, dataset, program or instruction file must be treated as a change."
+unit-001173,technical-statement,"Binds each message from the `owner`. A decision or correction in it that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow work on it; until then, and where the person ends the work, it stays listed as open. The agent MUST put each one that may be drafted to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
+unit-001173,governed-by,unit-000001
+unit-001173,permission,unit-000049
+unit-001173,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001173,rationale,"A decision left in a conversation is lost, and the owner has to notice, explain and decide it again (cost)."
+unit-001173,rule-execution,unit-000313
+unit-001173,session-hook,person-message
+unit-001173,session-hook,pre-response
+unit-001173,session-hook,closing
+unit-001173,member-of,unit-000572
+unit-001173,scope,wherever-adopted
+unit-001173,dependency,unit-000047
+unit-001173,dependency,unit-000578
+unit-001173,dependency,unit-000008
+unit-001173,dependency,unit-000411
+unit-001173,dependency,unit-000573
+unit-001173,dependency,unit-000598
+unit-001173,dependency,unit-001170
+unit-001173,dependency,unit-000087
+unit-001173,dependency,unit-000217
+unit-001173,dependency,unit-000218
+unit-001173,dependency,unit-001160
