@@ -18986,3 +18986,20 @@ unit-001171,dependency,unit-000210
 unit-001171,dependency,unit-000012
 unit-001171,dependency,unit-000762
 unit-001171,dependency,unit-000008
+unit-001172,unit-of-governance-type,rule
+unit-001172,value,"Each ask by a repository user to change the repository must go to its owner as a request, and change nothing itself."
+unit-001172,technical-statement,"When a `session` opens, the agent MUST establish whether the person is a `repository-user`, by the account the person is signed in with or, where the agent cannot read it, the `owner`'s recorded word, never by the agent's own access. A `repository-user` MUST be given what their permissions allow, adding data included. An ask of theirs to change the `repository` MUST be recorded as a `request` naming the account that asked, or, where the agent cannot, given to them as a text to send. The agent MUST tell them so, and MUST NOT build it before the `owner` accepts it."
+unit-001172,governed-by,unit-000001
+unit-001172,permission,unit-000049
+unit-001172,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001172,rationale,"A change made for someone the owner did not allow to change the repository is use the owner did not allow (leak), and has to be found and undone (cost)."
+unit-001172,rule-execution,unit-000313
+unit-001172,session-hook,opening
+unit-001172,session-hook,person-message
+unit-001172,member-of,unit-000110
+unit-001172,scope,wherever-adopted
+unit-001172,dependency,unit-001170
+unit-001172,dependency,unit-000047
+unit-001172,dependency,unit-000210
+unit-001172,dependency,unit-000302
+unit-001172,dependency,unit-000145
