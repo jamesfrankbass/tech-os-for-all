@@ -19756,3 +19756,20 @@ unit-001351,dependency,unit-000050
 unit-001351,dependency,unit-000443
 unit-001351,dependency,unit-000458
 unit-001351,dependency,unit-000459
+unit-001352,unit-of-governance-type,rule
+unit-001352,value,"Each session in the repository that the agent's program records without its session plugin must be named once, then marked so, dated."
+unit-001352,technical-statement,"Each `session-plugin` MUST list each `session` it is loaded for in the `repository` it was set up for, with the program's identifier, person, program and machine, each entry readable only by that person and the `owner`. The `ai-agent`'s first `response` MUST name each unlisted session in that `repository` the program's records on that machine place after the earliest listed session of this session's person they still hold, and before this one. With none held, none is named. Before that response, the agent MUST add each to the list, marked as run without the plugin, dated by the list on receipt."
+unit-001352,governed-by,unit-000001
+unit-001352,permission,unit-000049
+unit-001352,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001352,rationale,"A session that ran without its rules may have done what they forbid, such as showing data to someone not allowed, and nobody knows to check it (error, leak)."
+unit-001352,rule-execution,unit-000313
+unit-001352,session-hook,opening
+unit-001352,member-of,unit-000572
+unit-001352,scope,wherever-adopted
+unit-001352,dependency,unit-000302
+unit-001352,dependency,unit-000050
+unit-001352,dependency,unit-001349
+unit-001352,dependency,unit-000303
+unit-001352,dependency,unit-000047
+unit-001352,dependency,unit-000145
