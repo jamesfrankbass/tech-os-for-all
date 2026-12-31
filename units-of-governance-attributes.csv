@@ -19166,3 +19166,24 @@ unit-001177,dependency,unit-000047
 unit-001177,dependency,unit-000145
 unit-001177,dependency,unit-000050
 unit-001177,dependency,unit-000622
+unit-001179,unit-of-governance-type,rule
+unit-001179,value,"Each decision on text that will be written must show every item in full, old beside new, all together, in the owner's groups."
+unit-001179,technical-statement,"Binds each decision that asks the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as rule `approve-by-group` states, each item as it will be written, with today's text beside it where one exists; for a governed change (FOUNDATION.md section 9), as `decision-card` states. The agent MUST mark each item `adopted-record`, `own-record` or neither. The decision MUST carry the page that shows them, tested as rule `test-decision-context` states, and its context MUST name each item."
+unit-001179,governed-by,unit-000001
+unit-001179,permission,unit-000049
+unit-001179,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001179,rationale,"An owner who approves a summary finds other words written than the ones they agreed to, and stops trusting approvals (rework)."
+unit-001179,rule-execution,unit-000313
+unit-001179,session-hook,pre-response
+unit-001179,member-of,unit-000111
+unit-001179,scope,wherever-adopted
+unit-001179,dependency,unit-000047
+unit-001179,dependency,unit-000145
+unit-001179,dependency,unit-000411
+unit-001179,dependency,unit-000573
+unit-001179,dependency,unit-000303
+unit-001179,dependency,unit-000782
+unit-001179,dependency,unit-000060
+unit-001179,dependency,unit-001168
+unit-001179,dependency,unit-001169
+unit-001179,dependency,unit-000801
