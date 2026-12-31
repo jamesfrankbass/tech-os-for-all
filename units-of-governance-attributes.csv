@@ -11063,18 +11063,19 @@ unit-000583,contains,unit-000764
 unit-000583,contains,unit-001166
 unit-000583,member-of,unit-000572
 unit-000584,unit-of-governance-type,rule
-unit-000584,value,Each agent instruction file must point to the catalogue its repository adopted and restate none of its records.
-unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the `catalogue` is read. A rule, step or definition that a record of the `catalogue` states MUST NOT be written in it; the file MUST name where the record is read. It MUST be at most 40 lines."
+unit-000584,value,"Each agent instruction file must state where the records its opening text holds are read, and restate no record."
+unit-000584,technical-statement,"An `agent-instruction-file` MUST state where the records `opening-text` holds are read. A rule, step or definition that a `record` states MUST NOT be written in it; the file MUST name where that record is read. It MUST be at most 40 lines."
 unit-000584,governed-by,unit-000001
 unit-000584,permission,unit-000049
 unit-000584,name-evidence,unit-000071: Names the rule by the constraint it states.
-unit-000584,rationale,"Instructions copied into a file drift from the records they came from, and a long file is read in full at every session whether it is needed or not."
+unit-000584,rationale,"Instructions copied into a file drift from the records they came from, and a long file is read in full at every session whether it is needed or not (error, cost)."
 unit-000584,rule-execution,unit-000313
 unit-000584,dependency,unit-000573
-unit-000584,dependency,unit-000205
 unit-000584,member-of,unit-000572
 unit-000584,scope,wherever-adopted
 unit-000584,session-hook,opening
+unit-000584,dependency,unit-000816
+unit-000584,dependency,unit-000002
 unit-000589,unit-of-governance-type,rule
 unit-000589,value,"Each response in a goal session or grill session must show its progress: share of tasks done, goal, step reached and what it waits for."
 unit-000589,technical-statement,"The progress part of each `response` in a `goal-session` or `grill-session` MUST hold: the share of tasks in `session-state` done, in per cent, or that none is set yet; the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process doing the work, each as its number among the call activities with cause to run, in `predecessor` order, their count, and what the step does in plain words; then working, waiting on you with what for, or done."
