@@ -19208,3 +19208,14 @@ unit-001182,dependency,unit-001180
 unit-001182,member-of,unit-000108
 unit-001182,value-type,text
 unit-001182,cardinality,at-most-one
+unit-001183,unit-of-governance-type,definition
+unit-001183,value,A name a person holds between the first name and the last name.
+unit-001183,technical-statement,"Key `middle-name`. Describes a `contact`. Value: text on one line; several middle names are written together, in their order."
+unit-001183,governed-by,unit-000001
+unit-001183,permission,unit-000049
+unit-001183,name-evidence,unit-000069: Appropriateness: middle name is the everyday term for a name between the first and the last.
+unit-001183,dependency,unit-000004
+unit-001183,dependency,unit-001180
+unit-001183,member-of,unit-000108
+unit-001183,value-type,text
+unit-001183,cardinality,at-most-one
