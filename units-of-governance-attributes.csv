@@ -19168,7 +19168,7 @@ unit-001177,dependency,unit-000050
 unit-001177,dependency,unit-000622
 unit-001179,unit-of-governance-type,rule
 unit-001179,value,"Each decision on text that will be written must show every item in full, old beside new, all together, in the owner's groups."
-unit-001179,technical-statement,"Binds each decision that asks the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as rule `approve-by-group` states, each item as it will be written, with today's text beside it where one exists; for a governed change (FOUNDATION.md section 9), as `decision-card` states. The agent MUST mark each item `adopted-record`, `own-record` or neither. The decision MUST carry the page that shows them, tested as rule `test-decision-context` states, and its context MUST name each item."
+unit-001179,technical-statement,"Binds each decision that asks the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as rule `approve-by-group` states, each item as it will be written, with today's text beside it where one exists; for a governed change (FOUNDATION.md section 9), as `decision-card` states. The agent MUST mark each item `adopted-record`, `own-record` or neither. The decision MUST carry the page that shows them, tested as rule `test-decision-context` states, and its context MUST name each item. It MUST state whether `branch-protection` with a `required-check` makes the host refuse text not shown."
 unit-001179,governed-by,unit-000001
 unit-001179,permission,unit-000049
 unit-001179,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19187,3 +19187,219 @@ unit-001179,dependency,unit-000060
 unit-001179,dependency,unit-001168
 unit-001179,dependency,unit-001169
 unit-001179,dependency,unit-000801
+unit-001179,dependency,unit-000151
+unit-001179,dependency,unit-000150
+unit-001180,unit-of-governance-type,definition
+unit-001180,value,A person or organisation whose details are kept so that they can be reached.
+unit-001180,technical-statement,One `record` of a `dataset` of contacts describes one `contact`. An `organisation` is a `contact` of its own only where it is kept apart from the people in it.
+unit-001180,governed-by,unit-000001
+unit-001180,permission,unit-000049
+unit-001180,name-evidence,unit-000069: Appropriateness: contact is the everyday word for someone whose details are kept to reach them.
+unit-001180,dependency,unit-000002
+unit-001180,dependency,unit-000005
+unit-001180,dependency,unit-000832
+unit-001180,member-of,unit-000108
+unit-001182,unit-of-governance-type,definition
+unit-001182,value,"The name a person was given, as apart from the name of their family."
+unit-001182,technical-statement,Key `first-name`. Describes a `contact`. Value: text on one line.
+unit-001182,governed-by,unit-000001
+unit-001182,permission,unit-000049
+unit-001182,name-evidence,unit-000069: Appropriateness: first name is the everyday term for a person's given name.
+unit-001182,dependency,unit-000004
+unit-001182,dependency,unit-001180
+unit-001182,member-of,unit-000108
+unit-001182,value-type,text
+unit-001182,cardinality,at-most-one
+unit-001183,unit-of-governance-type,definition
+unit-001183,value,A name a person holds between the first name and the last name.
+unit-001183,technical-statement,"Key `middle-name`. Describes a `contact`. Value: text on one line; several middle names are written together, in their order."
+unit-001183,governed-by,unit-000001
+unit-001183,permission,unit-000049
+unit-001183,name-evidence,unit-000069: Appropriateness: middle name is the everyday term for a name between the first and the last.
+unit-001183,dependency,unit-000004
+unit-001183,dependency,unit-001180
+unit-001183,member-of,unit-000108
+unit-001183,value-type,text
+unit-001183,cardinality,at-most-one
+unit-001184,unit-of-governance-type,definition
+unit-001184,value,The name a person shares with their family.
+unit-001184,technical-statement,Key `last-name`. Describes a `contact`. Value: text on one line.
+unit-001184,governed-by,unit-000001
+unit-001184,permission,unit-000049
+unit-001184,name-evidence,unit-000069: Appropriateness: last name is the everyday term for a person's family name.
+unit-001184,dependency,unit-000004
+unit-001184,dependency,unit-001180
+unit-001184,member-of,unit-000108
+unit-001184,value-type,text
+unit-001184,cardinality,at-most-one
+unit-001185,unit-of-governance-type,definition
+unit-001185,value,"A form of address written before a person's name, such as Dr or Prof."
+unit-001185,technical-statement,"Key `name-prefix`. Describes a `contact`. Value: text on one line, as the source holds it."
+unit-001185,governed-by,unit-000001
+unit-001185,permission,unit-000049
+unit-001185,name-evidence,unit-000069: Appropriateness: name prefix is the established term for a form of address placed before a name.
+unit-001185,dependency,unit-000004
+unit-001185,dependency,unit-001180
+unit-001185,member-of,unit-000108
+unit-001185,value-type,text
+unit-001185,cardinality,at-most-one
+unit-001186,unit-of-governance-type,definition
+unit-001186,value,A name a contact is called by that is not their formal name.
+unit-001186,technical-statement,Key `nickname`. Describes a `contact`. Value: text on one line. One value for each nickname.
+unit-001186,governed-by,unit-000001
+unit-001186,permission,unit-000049
+unit-001186,name-evidence,unit-000069: Appropriateness: nickname is the everyday word for an informal name.
+unit-001186,dependency,unit-000004
+unit-001186,dependency,unit-001180
+unit-001186,member-of,unit-000108
+unit-001186,value-type,text
+unit-001186,cardinality,any
+unit-001187,unit-of-governance-type,definition
+unit-001187,value,An email address at which a contact can be reached.
+unit-001187,technical-statement,"Key `email`. Describes a `contact`. Value: the address, then, where known, ' | ' and its kind, such as home or work. One value for each address."
+unit-001187,governed-by,unit-000001
+unit-001187,permission,unit-000049
+unit-001187,name-evidence,unit-000069: Appropriateness: email is the everyday word for an email address in a list of contact details.
+unit-001187,dependency,unit-000004
+unit-001187,dependency,unit-001180
+unit-001187,member-of,unit-000108
+unit-001187,value-type,text
+unit-001187,cardinality,any
+unit-001188,unit-of-governance-type,definition
+unit-001188,value,A telephone number at which a contact can be reached.
+unit-001188,technical-statement,"Key `phone`. Describes a `contact`. Value: the number as it was entered, then, where known, ' | ' and its kind, such as mobile or work. One value for each number."
+unit-001188,governed-by,unit-000001
+unit-001188,permission,unit-000049
+unit-001188,name-evidence,unit-000069: Appropriateness: phone is the everyday word for a telephone number in a list of contact details.
+unit-001188,dependency,unit-000004
+unit-001188,dependency,unit-001180
+unit-001188,member-of,unit-000108
+unit-001188,value-type,text
+unit-001188,cardinality,any
+unit-001190,unit-of-governance-type,definition
+unit-001190,value,The name of the position a contact holds in an organisation.
+unit-001190,technical-statement,Key `job-title`. Describes a `contact`. Value: text on one line. One value for each position.
+unit-001190,governed-by,unit-000001
+unit-001190,permission,unit-000049
+unit-001190,name-evidence,unit-000069: Appropriateness: job title is the established term for the name of a position held at work.
+unit-001190,dependency,unit-000004
+unit-001190,dependency,unit-001180
+unit-001190,member-of,unit-000108
+unit-001190,value-type,text
+unit-001190,cardinality,any
+unit-001191,unit-of-governance-type,definition
+unit-001191,value,The part of an organisation in which a contact works.
+unit-001191,technical-statement,Key `department`. Describes a `contact`. Value: text on one line. One value for each part.
+unit-001191,governed-by,unit-000001
+unit-001191,permission,unit-000049
+unit-001191,name-evidence,unit-000069: Appropriateness: department is the everyday word for a part of an organisation.
+unit-001191,dependency,unit-000004
+unit-001191,dependency,unit-001180
+unit-001191,member-of,unit-000108
+unit-001191,value-type,text
+unit-001191,cardinality,any
+unit-001192,unit-of-governance-type,definition
+unit-001192,value,"A place where a contact lives, works or receives post."
+unit-001192,technical-statement,"Key `postal-address`. Describes a `contact`. Value: the address on one line, then, where known, ' | ' and its kind, such as home or work. One value for each place."
+unit-001192,governed-by,unit-000001
+unit-001192,permission,unit-000049
+unit-001192,name-evidence,"unit-000069: Appropriateness: postal address is the established term for the address of a place, as apart from one on the internet."
+unit-001192,dependency,unit-000004
+unit-001192,dependency,unit-001180
+unit-001192,member-of,unit-000108
+unit-001192,value-type,text
+unit-001192,cardinality,any
+unit-001193,unit-of-governance-type,definition
+unit-001193,value,"The date on which a person was born, or the day of the year on which it falls."
+unit-001193,technical-statement,"Key `birthday`. Describes a `contact`. Value: a date as year, month and day; month and day alone where the year is not known; the source's own words where it holds no date."
+unit-001193,governed-by,unit-000001
+unit-001193,permission,unit-000049
+unit-001193,name-evidence,unit-000069: Appropriateness: birthday is the everyday word for the day on which a person was born.
+unit-001193,dependency,unit-000004
+unit-001193,dependency,unit-001180
+unit-001193,member-of,unit-000108
+unit-001193,value-type,text
+unit-001193,cardinality,any
+unit-001195,unit-of-governance-type,definition
+unit-001195,value,"A person connected to a contact, with how they are connected."
+unit-001195,technical-statement,"Key `related-person`. Describes a `contact`. Value: the person's name, then, where known, ' | ' and the connection, such as spouse or assistant. One value for each person."
+unit-001195,governed-by,unit-000001
+unit-001195,permission,unit-000049
+unit-001195,name-evidence,unit-000069: Appropriateness: related person names the person and the connection in everyday words.
+unit-001195,dependency,unit-000004
+unit-001195,dependency,unit-001180
+unit-001195,member-of,unit-000108
+unit-001195,value-type,text
+unit-001195,cardinality,any
+unit-001196,unit-of-governance-type,definition
+unit-001196,value,"A date that matters to a contact, other than their birthday."
+unit-001196,technical-statement,"Key `significant-date`. Describes a `contact`. Value: a date as year, month and day, then, where known, ' | ' and what it marks, such as anniversary. One value for each date."
+unit-001196,governed-by,unit-000001
+unit-001196,permission,unit-000049
+unit-001196,name-evidence,unit-000069: Appropriateness: significant date is the plain term for a date worth remembering.
+unit-001196,dependency,unit-000004
+unit-001196,dependency,unit-001180
+unit-001196,member-of,unit-000108
+unit-001196,value-type,text
+unit-001196,cardinality,any
+unit-001197,unit-of-governance-type,definition
+unit-001197,value,A group in which a contact has been placed at the source.
+unit-001197,technical-statement,"Key `contact-group`. Describes a `contact`. Value: the group's name at the source, or its identifier there where no name is known. One value for each group."
+unit-001197,governed-by,unit-000001
+unit-001197,permission,unit-000049
+unit-001197,name-evidence,unit-000069: Appropriateness: contact group is the established term for a named set of contacts.
+unit-001197,dependency,unit-000004
+unit-001197,dependency,unit-001180
+unit-001197,member-of,unit-000108
+unit-001197,value-type,text
+unit-001197,cardinality,any
+unit-001198,unit-of-governance-type,definition
+unit-001198,value,"A detail of a contact under a name that was made up at the source, with its value."
+unit-001198,technical-statement,"Key `custom-detail`. Describes a `contact`. Value: the name given to the detail at the source, then ': ' and its value. One value for each detail."
+unit-001198,governed-by,unit-000001
+unit-001198,permission,unit-000049
+unit-001198,name-evidence,unit-000069: Appropriateness: custom detail is the plain term for a detail someone named themselves.
+unit-001198,dependency,unit-000004
+unit-001198,dependency,unit-001180
+unit-001198,member-of,unit-000108
+unit-001198,value-type,text
+unit-001198,cardinality,any
+unit-001199,unit-of-governance-type,definition
+unit-001199,value,The address of a picture of a contact.
+unit-001199,technical-statement,Key `photo`. Describes a `contact`. Value: the address of the picture at the source. A picture the source made up for a `contact` without one is left out.
+unit-001199,governed-by,unit-000001
+unit-001199,permission,unit-000049
+unit-001199,name-evidence,unit-000069: Appropriateness: photo is the everyday word for a picture of a person.
+unit-001199,dependency,unit-000004
+unit-001199,dependency,unit-001180
+unit-001199,member-of,unit-000108
+unit-001199,value-type,text
+unit-001199,cardinality,any
+unit-001200,unit-of-governance-type,definition
+unit-001200,value,The moment at which a contact's details were last changed at their source.
+unit-001200,technical-statement,"Key `change-time`. Describes a `contact`. Value: date and time, with the time zone, as the source states it."
+unit-001200,governed-by,unit-000001
+unit-001200,permission,unit-000049
+unit-001200,name-evidence,unit-000069: Appropriateness: change time is the plain term for the moment of a change.
+unit-001200,dependency,unit-000004
+unit-001200,dependency,unit-001180
+unit-001200,member-of,unit-000108
+unit-001200,value-type,text
+unit-001200,cardinality,at-most-one
+unit-001202,unit-of-governance-type,definition
+unit-001202,value,"A repository that holds only an up-to-date copy of a catalogue, used to try new additions with no other information."
+unit-001202,technical-statement,"A `repository` whose `main-branch` holds only what `adoption` and each `catalogue-update` wrote there: no record, program or other file of its own. Before each test it MUST hold the latest commit of its `catalogue`. A branch or a `pull-request` MAY exist there only for the length of one test; when the test ends the `pull-request` MUST be closed unmerged and the branch deleted. It has `branch-protection` with the `required-check`, as every adopting `repository` has. Its address is kept in the `estate-register` of its `owner`, never in the `catalogue`."
+unit-001202,governed-by,unit-000001
+unit-001202,permission,unit-000049
+unit-001202,name-evidence,"unit-000069: Transparency: the name says what the repository is for, testing a catalogue."
+unit-001202,dependency,unit-000145
+unit-001202,dependency,unit-000148
+unit-001202,dependency,unit-000192
+unit-001202,dependency,unit-000326
+unit-001202,dependency,unit-000056
+unit-001202,dependency,unit-000151
+unit-001202,dependency,unit-000150
+unit-001202,dependency,unit-000205
+unit-001202,dependency,unit-000359
+unit-001202,dependency,unit-000047
+unit-001202,member-of,unit-000620
