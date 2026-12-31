@@ -19384,3 +19384,20 @@ unit-001200,dependency,unit-001180
 unit-001200,member-of,unit-000108
 unit-001200,value-type,text
 unit-001200,cardinality,at-most-one
+unit-001202,unit-of-governance-type,definition
+unit-001202,value,"A repository that holds only an up-to-date copy of a catalogue, used to try new additions with no other information."
+unit-001202,technical-statement,"A `repository` whose `main-branch` holds only what `adoption` and each `catalogue-update` wrote there: no record, program or other file of its own. Before each test it MUST hold the latest commit of its `catalogue`. A branch or a `pull-request` MAY exist there only for the length of one test; when the test ends the `pull-request` MUST be closed unmerged and the branch deleted. It has `branch-protection` with the `required-check`, as every adopting `repository` has. Its address is kept in the `estate-register` of its `owner`, never in the `catalogue`."
+unit-001202,governed-by,unit-000001
+unit-001202,permission,unit-000049
+unit-001202,name-evidence,"unit-000069: Transparency: the name says what the repository is for, testing a catalogue."
+unit-001202,dependency,unit-000145
+unit-001202,dependency,unit-000148
+unit-001202,dependency,unit-000192
+unit-001202,dependency,unit-000326
+unit-001202,dependency,unit-000056
+unit-001202,dependency,unit-000151
+unit-001202,dependency,unit-000150
+unit-001202,dependency,unit-000205
+unit-001202,dependency,unit-000359
+unit-001202,dependency,unit-000047
+unit-001202,member-of,unit-000620
