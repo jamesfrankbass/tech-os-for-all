@@ -19652,3 +19652,17 @@ unit-001216,member-of,unit-000604
 unit-001216,runs,unit-001215
 unit-001216,part-of,unit-000610
 unit-001216,predecessor,unit-000617
+unit-001217,unit-of-governance-type,rule
+unit-001217,value,Each grill must have its root cause agreed by the person before the first question of its plan is asked.
+unit-001217,technical-statement,"`root-cause` MUST be agreed by the person before the first question of `grill-plan` is asked. Before that question, the agent MUST leave out each of its questions that the agreed `root-cause` leaves without purpose, add each it opens, and name both to the person. Where the person agrees no `root-cause`, that counts as the person saying enough: those questions MUST NOT be asked, and rule `deliver-output-every-run` says how the output is given."
+unit-001217,governed-by,unit-000001
+unit-001217,permission,unit-000049
+unit-001217,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001217,rationale,"A grill that starts from the proposed solution settles details of a build whose reason nobody agreed, and the work is done again (cost)."
+unit-001217,rule-execution,unit-000610
+unit-001217,session-hook,pre-response
+unit-001217,member-of,unit-000604
+unit-001217,scope,wherever-adopted
+unit-001217,dependency,unit-001204
+unit-001217,dependency,unit-000605
+unit-001217,dependency,unit-000273
