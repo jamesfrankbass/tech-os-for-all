@@ -1200,3 +1200,4 @@ unit-001350,run-session-plugin
 unit-001353,limit-plugin-stops
 unit-001351,report-later-catalogue-commit
 unit-001352,report-session-without-plugin
+unit-001354,report-marked-session

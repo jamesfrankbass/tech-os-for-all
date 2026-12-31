@@ -19773,3 +19773,27 @@ unit-001352,dependency,unit-001349
 unit-001352,dependency,unit-000303
 unit-001352,dependency,unit-000047
 unit-001352,dependency,unit-000145
+unit-001354,unit-of-governance-type,rule
+unit-001354,value,"Each session a plugin's list marks as run without it must be reported to the owner daily, and whenever the owner asks."
+unit-001354,technical-statement,"In a `repository` whose `tech-estate` holds a `server`, a `scheduled-task` declared as `declare-every-task` requires MUST, at least once a day, tell the `owner` each `session` that the list of each `session-plugin` set up for that `repository`, kept where `session-setup-approval` names, marks as run without the plugin, received by the list after six hours before the task's `end-time` in `task-log` where its `run-result` there is passed; else every mark. Whenever the owner asks, the agent MUST make the same report in that `session`, from that same time. Neither changes anything."
+unit-001354,governed-by,unit-000001
+unit-001354,permission,unit-000049
+unit-001354,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001354,rationale,"An owner who does not hear of a session run without its rules, or marked late, cannot check what it did or whom it showed data to (error, leak)."
+unit-001354,rule-execution,unit-000385
+unit-001354,member-of,unit-001149
+unit-001354,scope,wherever-adopted
+unit-001354,dependency,unit-000145
+unit-001354,dependency,unit-000315
+unit-001354,dependency,unit-000436
+unit-001354,dependency,unit-000437
+unit-001354,dependency,unit-000444
+unit-001354,dependency,unit-000047
+unit-001354,dependency,unit-000302
+unit-001354,dependency,unit-000050
+unit-001354,dependency,unit-001349
+unit-001354,dependency,unit-000443
+unit-001354,dependency,unit-000458
+unit-001354,dependency,unit-000459
+unit-001354,dependency,unit-000819
+unit-001354,dependency,unit-001352
