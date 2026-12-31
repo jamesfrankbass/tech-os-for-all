@@ -19573,3 +19573,15 @@ unit-001211,dependency,unit-000205
 unit-001211,dependency,unit-000047
 unit-001211,dependency,unit-000411
 unit-001211,member-of,unit-000112
+unit-001212,unit-of-governance-type,definition
+unit-001212,value,A name for a concept that a person in every listed industry understands without explanation.
+unit-001212,technical-statement,"A name that a person in every `industry` of the repository's `industry-list` understands unexplained, judged on the name alone, read without its definition. The definition still fixes the meaning. It MUST also meet rule `follow-naming-conventions`. It becomes the record's `variable`, or the value itself for an `allowed-value`."
+unit-001212,governed-by,unit-000001
+unit-001212,permission,unit-000049
+unit-001212,name-evidence,"unit-000069: Transparency: names the term by where it holds, everywhere listed."
+unit-001212,dependency,unit-001209
+unit-001212,dependency,unit-001211
+unit-001212,dependency,unit-000093
+unit-001212,dependency,unit-000017
+unit-001212,dependency,unit-000037
+unit-001212,member-of,unit-000112
