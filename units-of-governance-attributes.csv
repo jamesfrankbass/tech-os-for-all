@@ -18908,3 +18908,18 @@ unit-001166,dependency,unit-000576
 unit-001166,member-of,unit-000572
 unit-001166,value-type,text
 unit-001166,cardinality,exactly-one
+unit-001167,unit-of-governance-type,rule
+unit-001167,value,"Each item put to a person for a decision must first be checked against their intent and every rule that binds it, and repaired."
+unit-001167,technical-statement,"Before showing an item for a decision, the agent MUST find every `rule` that binds it, also where the process applying it is a `placeholder`, by searching the records for its kind and for what it does. It MUST check the item against each one and against `session-intent`, or `opening-message` where none is set, repair each failure it can, and check again. With the item it MUST say what it checked, what it repaired, what it could not check, and each failure left, with what that needs from the person."
+unit-001167,governed-by,unit-000001
+unit-001167,permission,unit-000049
+unit-001167,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001167,rationale,"A person who is shown unchecked work finds the faults themselves, decides twice and stops trusting what they are shown."
+unit-001167,rule-execution,unit-000313
+unit-001167,session-hook,pre-response
+unit-001167,member-of,unit-000111
+unit-001167,scope,wherever-adopted
+unit-001167,dependency,unit-000010
+unit-001167,dependency,unit-000044
+unit-001167,dependency,unit-001166
+unit-001167,dependency,unit-000575
