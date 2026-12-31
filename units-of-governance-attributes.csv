@@ -793,8 +793,8 @@ unit-000084,dependency,unit-000060
 unit-000084,member-of,unit-000109
 unit-000084,scope,wherever-adopted
 unit-000085,unit-of-governance-type,rule
-unit-000085,value,"Each change in a review round must receive the owner's decision, recorded against its patch identity, before the round merges."
-unit-000085,technical-statement,"Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Where the `owner` approved everything a commit changes, files and removals included, exactly as it stands, before the commit was made, that approval, quoted on the pull request with the commit's patch identity, is its approve decision, unless an `assessor` marked a finding on it blocking. Reject and defer remove the commit before merge."
+unit-000085,value,"Each change in a review round must receive the owner's decision, recorded with its patch identity and, where approved, its approval line, before it merges."
+unit-000085,technical-statement,"Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's own. Where the `owner` approved everything a commit changes, files and removals included, exactly as it stands, before it was made, that approval, quoted there with the patch identity, is that decision, unless an `assessor` marked a finding blocking. Each approved governed change MUST have its approval line, as FOUNDATION.md section 9 states, in the pull request's description. Reject or defer of a `decision-card` removes every commit making its change before merge; that commit's other cards are decided again."
 unit-000085,governed-by,unit-000001
 unit-000085,permission,unit-000049
 unit-000085,name-evidence,unit-000071: Names the rule by the constraint it states.
