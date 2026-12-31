@@ -14262,8 +14262,8 @@ unit-000820,dependency,unit-000817
 unit-000820,dependency,unit-000303
 unit-000820,dependency,unit-000799
 unit-000821,unit-of-governance-type,process-step
-unit-000821,value,Find what the agent's program can do as a session opens and before a response is shown. Propose the setup. Change nothing.
-unit-000821,technical-statement,"The agent MUST read which settings its own program offers for the opening of a `session`, the shortening of `session-context` and the end of a `response`, and what is set there now. It MUST propose the fewest files and settings that give the `opening-text` and each rule at its `session-hook`, and keep each setting that serves something else. It MUST draft the whole text of `agent-instruction-file` and say where the program reads it. Where the latest `session-setup-approval` still fits and is all in place, the proposal MUST say that nothing changes. The agent MUST NOT change or ask anything."
+unit-000821,value,Find what the agent's program can do at each moment a rule names. Propose the setup. Change nothing.
+unit-000821,technical-statement,"The agent MUST read the settings its program offers for each `session-hook` moment and the shortening of `session-context`, and what each holds; whether and from where it loads a `session-plugin`; and whether it has settings for every account of a group. It MUST propose the fewest files and settings that give `opening-text` and each rule at its moment, keeping each setting serving something else. It MUST draft `agent-instruction-file` whole and say where the program reads it. Where the latest `session-setup-approval` still fits and is in place, the proposal MUST say nothing changes. It MUST NOT change or ask anything."
 unit-000821,governed-by,unit-000001
 unit-000821,permission,unit-000049
 unit-000821,name-evidence,unit-000072: An imperative verb names the action.
@@ -14272,10 +14272,11 @@ unit-000821,status,active
 unit-000821,performer,agent
 unit-000821,dependency,unit-000302
 unit-000821,dependency,unit-000574
-unit-000821,dependency,unit-000303
 unit-000821,dependency,unit-000819
 unit-000821,dependency,unit-000816
 unit-000821,dependency,unit-000304
+unit-000821,dependency,unit-001349
+unit-000821,dependency,unit-000573
 unit-000822,unit-of-governance-type,process-step
 unit-000822,value,"Approve what your agent will add to its own program, or name what you want changed."
 unit-000822,technical-statement,"No cause to run where `session-setup-proposal` says that nothing changes. The agent MUST show the proposal whole and say what a yes approves: each file and setting added or replaced, the text of `agent-instruction-file` whole, that these run by themselves in every later `session`, the test sessions, naming each only the person can open, and putting the old settings back where a proof fails. What a reply alters MUST be shown again. The last reply sets `session-setup-approval`. On a no, the run ends unchanged. Each `agent-instruction-file` change needs the `owner`'s yes, as rule `approve-instruction-file` requires."
