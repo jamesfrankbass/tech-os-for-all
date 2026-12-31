@@ -19172,7 +19172,7 @@ unit-001179,technical-statement,"Binds each decision that asks the `owner` to ap
 unit-001179,governed-by,unit-000001
 unit-001179,permission,unit-000049
 unit-001179,name-evidence,unit-000071: Names the rule by the constraint it states.
-unit-001179,rationale,"An owner who approves a summary finds other words written than the ones they agreed to, and stops trusting approvals (rework)."
+unit-001179,rationale,"An owner who approves a summary finds other words written than the ones they agreed to, and stops trusting approvals (rework) sometimes."
 unit-001179,rule-execution,unit-000313
 unit-001179,session-hook,pre-response
 unit-001179,member-of,unit-000111
