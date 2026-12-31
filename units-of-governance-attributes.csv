@@ -14250,7 +14250,7 @@ unit-000819,dependency,unit-000578
 unit-000819,dependency,unit-000376
 unit-000820,unit-of-governance-type,parameter
 unit-000820,value,"A text naming whether each part of the session setup works, set by the step that sets it up."
-unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where, for each part approved, a new `session` showed that: the agent held `opening-text` before it acted, and after `session-context` was shortened; it got the last copy while the `catalogue` was out of reach; `response-check` sent back an incomplete `response` twice at most, then let one through, marked; an answer on `session-page` reached the agent, and a stranger could not open it; and a session opened although a part failed. Otherwise it MUST be ACTION, naming each fault and what the person must do."
+unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where a new `session` showed, per approved part: the agent held `opening-text` first and after `session-context` was shortened, and each later `session-hook` moment's rules; it got the last copy, its source unreachable; the `session-plugin` made each stop `session-setup-approval` names, and keeps its list where that names; `response-check` returned an incomplete `response` at most twice, then passed one marked; a `session-page` answer reached the agent, closed to strangers; a session opened despite a failed part. Otherwise, or where a covered account's first session failed, it MUST be ACTION, naming faults."
 unit-000820,governed-by,unit-000001
 unit-000820,permission,unit-000049
 unit-000820,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -14261,10 +14261,13 @@ unit-000820,dependency,unit-000190
 unit-000820,dependency,unit-000302
 unit-000820,dependency,unit-000816
 unit-000820,dependency,unit-000574
-unit-000820,dependency,unit-000205
 unit-000820,dependency,unit-000817
 unit-000820,dependency,unit-000303
 unit-000820,dependency,unit-000799
+unit-000820,dependency,unit-000304
+unit-000820,dependency,unit-001349
+unit-000820,dependency,unit-000819
+unit-000820,dependency,unit-000818
 unit-000821,unit-of-governance-type,process-step
 unit-000821,value,Find what the agent's program can do at each moment a rule names. Propose the setup. Change nothing.
 unit-000821,technical-statement,"The agent MUST read the settings its program offers for each `session-hook` moment and the shortening of `session-context`, and what each holds; whether and from where it loads a `session-plugin`; and whether it has settings for every account of a group. It MUST propose the fewest files and settings that give `opening-text` and each rule at its moment, keeping each setting serving something else. It MUST draft `agent-instruction-file` whole and say where the program reads it. Where the latest `session-setup-approval` still fits and is in place, the proposal MUST say nothing changes. It MUST NOT change or ask anything."
