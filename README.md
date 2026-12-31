@@ -16,7 +16,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session` and `review-tech-estate` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session` and `review-tech-estate` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -89,7 +89,7 @@ Everything here changes by one route, for people and agents alike. An ask to pro
 3. **Draft and review.** Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Each record drafted has its own sub-issue. Process `prepare-proposed-change`, in the collection `approval`, drafts the change, then has two fresh agents check it against every rule and repairs what they find, until neither finds anything that must stop it.
 4. **Decide and merge.** Every change is a reviewed pull request, decided by the owner, who is shown the exact old and new text. The check refuses text that differs from what the pull request's approval lines state. Process `close-request` merges it and closes the request.
 
-Process `handle-request` joins these steps. It is a placeholder until it has run once from start to end, but rule `one-issue-per-request` holds already. The records are in the collection `request-handling`.
+Process `handle-request` joins these steps. The records are in the collection `request-handling`.
 
 Before any other work that changes or proposes something, an agent names the process that governs it, or says that there is none: rule `follow-applicable-process`.
 
