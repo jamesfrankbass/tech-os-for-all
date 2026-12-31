@@ -19112,3 +19112,19 @@ unit-001175,dependency,unit-000148
 unit-001175,dependency,unit-000047
 unit-001175,dependency,unit-000302
 unit-001175,dependency,unit-000578
+unit-001177,unit-of-governance-type,rule
+unit-001177,value,Each build that a repository user will use must be tested through an account that holds only a user's permissions.
+unit-001177,technical-statement,"Binds each build a `repository-user` will use. The test account MUST be apart from the `owner`'s, hold only what a `repository-user` may do, and be kept for this use. An `ai-agent` with a fresh context MUST use the build through it and try one harmless `repository` change: it MUST be refused, or undone and reported. The agent MUST show the `owner` the result before the build is done. Where none exists, the agent MUST ask the `owner` for one, who alone MAY leave the test out. `build-specification` MUST hold this test as a check with its proof, naming this rule."
+unit-001177,governed-by,unit-000001
+unit-001177,permission,unit-000049
+unit-001177,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001177,rationale,A test with the owner's access never meets what a user is refused or could wrongly change (leak).
+unit-001177,rule-execution,unit-000629
+unit-001177,session-hook,pre-action
+unit-001177,member-of,unit-000620
+unit-001177,scope,wherever-adopted
+unit-001177,dependency,unit-001170
+unit-001177,dependency,unit-000047
+unit-001177,dependency,unit-000145
+unit-001177,dependency,unit-000050
+unit-001177,dependency,unit-000622
