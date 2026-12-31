@@ -11717,7 +11717,7 @@ unit-000618,name-evidence,unit-000078: A call activity is named for the task it 
 unit-000618,member-of,unit-000604
 unit-000618,runs,unit-000613
 unit-000618,part-of,unit-000610
-unit-000618,predecessor,unit-000617
+unit-000618,predecessor,unit-001216
 unit-000619,unit-of-governance-type,call-activity
 unit-000619,value,Run `authorise-grill-result`.
 unit-000619,technical-statement,Call activity in `conduct-grill-session`.
