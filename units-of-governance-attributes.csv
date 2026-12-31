@@ -13850,7 +13850,7 @@ unit-001162,member-of,unit-000143
 unit-001162,scope,wherever-adopted
 unit-000798,unit-of-governance-type,rule
 unit-000798,value,"Each new parameter must be stress-tested, then approved by the owner, before it is made."
-unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or in a `read-dataset`, and each one that replaces another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions` and `follow-naming-conventions`, for a clash with an existing name, and on real or sample records, and MUST repair what fails. It MUST then show the `owner` a table giving each one's name, meaning, allowed values, how many a record may hold, and test result. One reply MAY approve a whole `approval-group`. They MUST NOT be created before that approval."
+unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions` and `follow-naming-conventions`, for a clashing name, and on real or sample records, and repair what fails. It MUST then show the `owner` a table giving each name, meaning and allowed values, word for word, how many a record may hold, and test result, marking each replacement, grouped as rule `approve-by-group` states. Creation MUST NOT precede that approval."
 unit-000798,governed-by,unit-000001
 unit-000798,permission,unit-000049
 unit-000798,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13864,8 +13864,8 @@ unit-000798,dependency,unit-000096
 unit-000798,dependency,unit-000093
 unit-000798,dependency,unit-000047
 unit-000798,dependency,unit-000205
-unit-000798,dependency,unit-000779
 unit-000798,dependency,unit-000006
+unit-000798,dependency,unit-000782
 unit-000798,member-of,unit-000111
 unit-000798,scope,wherever-adopted
 unit-000798,session-hook,pre-action
