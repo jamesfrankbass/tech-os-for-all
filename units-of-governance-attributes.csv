@@ -4434,7 +4434,7 @@ unit-000331,performer,person
 unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
 unit-000332,unit-of-governance-type,process-step
 unit-000332,value,"Confirm the main branch holds the catalogue at the chosen commit, exactly as given. Take that commit if it does not, keeping the repository's own records."
-unit-000332,technical-statement,"Before writing, it MUST show the connected account may administer the repository, which has not moved; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept and repointed from retired records, passes its validator against main; and, where readable, FOUNDATION.md section 8 permits the pull request's author. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request, closing an issue recording approval, after check `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
+unit-000332,technical-statement,"It MUST first show the connected account may administer the repository, which has not moved; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept, repointed from retired records, passes its validator against main; and, where readable, FOUNDATION.md section 8 permits the pull request's author. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request with approval lines main's validator prints, closing an issue recording approval, once `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST follow `catalogue-update-state`."
 unit-000332,governed-by,unit-000001
 unit-000332,permission,unit-000049
 unit-000332,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4524,7 +4524,7 @@ tidy() {
 }
 gone() { [ $removed = yes ] && echo "" The branch the update used is removed.""; }
 command -v git >/dev/null 2>&1 || stop ""install the version-control tool on the machine your agent runs on; it is needed to check the copied files.""
-passed() { ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
+passed() { ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" -f per_page=100 --jq '[.check_runs | group_by([.app.id, .name])[] | max_by(.id) | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
 sides=old; request=none
 if [ ""$held"" != ""$INPUT_CATALOGUE_COMMIT"" ]; then
   sides=""old new""
@@ -4690,6 +4690,12 @@ done
 result=$(cd ""$work/git"" && env -i PATH=""$PATH"" python3 -I validate.py --baseline HEAD~1 2>&1); ok=$?
 result=$(printf '%s\n' ""$result"" | tail -n 1)
 { [ $ok -eq 0 ] && case ""$result"" in PASSED*) true;; *) false;; esac; } || stop ""ask your agent to explain the validator's result, and the catalogue's owner to correct it if the fault is the catalogue's; with commit $INPUT_CATALOGUE_COMMIT taken, $INPUT_REPOSITORY_NAME does not pass ($result).""
+approved=""""
+if grep -q -- '""--cards""' ""$work/mine/validate.py""; then
+  cards=$(cd ""$work/git"" && env -i PATH=""$PATH"" python3 -I ""$work/mine/validate.py"" --cards --baseline HEAD~1 2>&1)
+  approved=$(printf '%s\n' ""$cards"" | grep -E '^Approved [^ ]+ [0-9a-f]{32}$')
+  [ -n ""$approved"" ] || stop ""ask your agent to explain why the validator of $INPUT_REPOSITORY_NAME printed no approval line for the update, and the catalogue's owner to correct it if the fault is the catalogue's; its last line was: $(printf '%s\n' ""$cards"" | tail -n 1 | cut -c 1-160).""
+fi
 send() {
   out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
@@ -4765,16 +4771,39 @@ if [ ""$request"" = ""none"" ]; then
     ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner approved taking a later copy of the catalogue, in one decision given in the reply that started this run. Catalogue: $catalogue, from commit $held to commit $INPUT_CATALOGUE_COMMIT, which the script showed to follow it on that catalogue's main branch. Before writing, the script showed that this repository's copy equalled the catalogue's at the earlier commit, apart from the record prefix, the workflow's flags and the records this repository added itself; that restoring the prefix gives back the catalogue's tables exactly; and that the new copy, with this repository's own records kept, passes its validator against the main branch: $result. References of this repository's own records repointed from records the catalogue retired to the records that replace them: $list.$first The pull request that closes this issue holds the update."" --jq .number
     need $? ""allow your agent to open issues in $INPUT_REPOSITORY_NAME""
   fi
-  ask -X POST ""$repo/pulls"" -f title=""$title"" -f head=catalogue-update -f base=main -f body=""Closes #$out."" --jq .number
+  ask -X POST ""$repo/pulls"" -f title=""$title"" -f head=catalogue-update -f base=main -f body=""Closes #$out.${approved:+
+
+$approved}"" --jq .number
   need $? ""allow your agent to open pull requests in $INPUT_REPOSITORY_NAME""
   request=$out
+elif [ -n ""$approved"" ]; then
+  ask ""$repo/pulls/$request"" --jq '.body // """" | gsub(""\r""; """")'
+  need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+  body=$out
+  closes=$(printf '%s\n' ""$body"" | grep -E '^Closes #[0-9]+\.$' | head -n 1)
+  [ -n ""$closes"" ] || stop ""put back the line that says which issue pull request #$request of $INPUT_REPOSITORY_NAME closes, as Closes #<issue number>., then run this step again.""
+  lacking() { printf '%s\n' ""$approved"" | while IFS= read -r line; do printf '%s\n' ""$1"" | grep -Fxq -- ""$line"" || printf '%s\n' ""$line""; done; }
+  lines=$(lacking ""$body"")
+  if [ -n ""$lines"" ]; then
+    ask -X PATCH ""$repo/pulls/$request"" -f body=""$body
+
+$lines"" --jq .number
+    need $? ""allow your agent to edit pull request #$request in $INPUT_REPOSITORY_NAME""
+    ask ""$repo/pulls/$request"" --jq '.body // """" | gsub(""\r""; """")'
+    need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+    [ -z ""$(lacking ""$out"")"" ] || stop ""ask your agent to explain why the host did not keep the approval lines it wrote into the description of pull request #$request of $INPUT_REPOSITORY_NAME.""
+    echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is starting again on pull request #$request of $INPUT_REPOSITORY_NAME, whose description now holds the update's approval lines. Your agent runs this step again when it ends.""; exit 3
+  fi
 fi
 passed ""$head""
 need $? ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME""
 case ""$out"" in
   success) ;;
   none|running) echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is running on pull request #$request of $INPUT_REPOSITORY_NAME, which holds the update. Your agent runs this step again when it ends.""; exit 3;;
-  *) stop ""ask your agent to read the log of check $INPUT_REQUIRED_CHECK_NAME on pull request #$request and explain it; the check did not pass (result: $out)."";;
+  *) failed=$out; ask ""$repo/pulls/$request"" --jq '(now - (.updated_at | fromdateiso8601) > 600 | tostring)'
+    need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+    [ ""$out"" = true ] || { echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME failed on pull request #$request of $INPUT_REPOSITORY_NAME, which changed in the last 10 minutes, so the check may be starting again. Your agent runs this step again later.""; exit 3; }
+    stop ""ask your agent to read the log of check $INPUT_REQUIRED_CHECK_NAME on pull request #$request and explain it; the check did not pass (result: $failed)."";;
 esac
 ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
 ask ""$repo/compare/main...$head"" --jq '.ahead_by | tostring'; rc=$?
