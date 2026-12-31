@@ -19428,3 +19428,19 @@ unit-001194,dependency,unit-000839
 unit-001194,member-of,unit-000108
 unit-001194,value-type,text
 unit-001194,cardinality,any
+unit-001181,unit-of-governance-type,definition
+unit-001181,value,The name a contact is shown and sorted by.
+unit-001181,technical-statement,"Key `display-name`. Describes a `contact`. Value: text on one line: the name its `source` shows for the `contact`. Where the source shows none, a value of the first key in this list that the contact holds: `nickname`, `contact-organisation`, `email`, `phone`; of several values under that key, the first in the source's order; an `email` or `phone` without its kind. With none of these, the words No name."
+unit-001181,governed-by,unit-000001
+unit-001181,permission,unit-000049
+unit-001181,name-evidence,unit-000069: Appropriateness: display name is the established term for the name under which an entry is shown.
+unit-001181,dependency,unit-000004
+unit-001181,dependency,unit-001180
+unit-001181,dependency,unit-000647
+unit-001181,dependency,unit-001186
+unit-001181,dependency,unit-001189
+unit-001181,dependency,unit-001187
+unit-001181,dependency,unit-001188
+unit-001181,member-of,unit-000108
+unit-001181,value-type,text
+unit-001181,cardinality,exactly-one
