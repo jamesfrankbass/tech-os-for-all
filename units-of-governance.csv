@@ -1156,3 +1156,4 @@ unit-001178,check-each-session-decision
 unit-001174,settle-decision-everywhere
 unit-001175,start-from-latest-catalogue
 unit-001177,test-as-user
+unit-001179,present-exact-text

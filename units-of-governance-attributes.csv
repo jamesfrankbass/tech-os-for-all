@@ -581,7 +581,7 @@ unit-000059,dependency,unit-000051
 unit-000059,member-of,unit-000111
 unit-000060,unit-of-governance-type,definition
 unit-000060,value,"A card presenting one change, its assessments and the records relying on it, on which the owner records one decision."
-unit-000060,technical-statement,"One card per change in a review round or founding merge. It MUST open with the change in one plain sentence and the word count, as rule `short-technical-statement` counts words, of each changed `value` and `technical-statement` at the baseline and as proposed, 0 where there is none, marking each count that grows; then show each changed attribute and, for an edit, the `value` and `technical-statement`, coloured as `ratification-colour` sets; then assessments and dependants; and take approve, reject or defer. A verified adoption is one change."
+unit-000060,technical-statement,"One card per change in a review round or founding merge, even across several commits. It MUST open with one sentence, then show every line that differs, marked current (minus) or proposed (plus) and coloured as `ratification-colour` states: for a governed change (FOUNDATION.md section 9), as `validate.py --cards` prints against the `baseline`, if any, with its approval line. It MUST count old and new words, as rule `short-technical-statement` counts, of each changed `value` and `technical-statement`, marking growth; then assessments and dependants, and take approve, reject or defer. A summary MUST NOT replace the text. A verified adoption is one change."
 unit-000060,governed-by,unit-000001
 unit-000060,permission,unit-000049
 unit-000060,name-evidence,unit-000069: Transparency: names the card by the decision it takes.
@@ -793,8 +793,8 @@ unit-000084,dependency,unit-000060
 unit-000084,member-of,unit-000109
 unit-000084,scope,wherever-adopted
 unit-000085,unit-of-governance-type,rule
-unit-000085,value,"Each change in a review round must receive the owner's decision, recorded against its patch identity, before the round merges."
-unit-000085,technical-statement,"Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's current patch identity. Where the `owner` approved everything a commit changes, files and removals included, exactly as it stands, before the commit was made, that approval, quoted on the pull request with the commit's patch identity, is its approve decision, unless an `assessor` marked a finding on it blocking. Reject and defer remove the commit before merge."
+unit-000085,value,"Each change in a review round must receive the owner's decision, recorded with its patch identity and, where approved, its approval line, before it merges."
+unit-000085,technical-statement,"Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's own. Where the `owner` approved everything a commit changes, files and removals included, exactly as it stands, before it was made, that approval, quoted there with the patch identity, is that decision, unless an `assessor` marked a finding blocking. Each approved governed change MUST have its approval line, as FOUNDATION.md section 9 states, in the pull request's description. Reject or defer of a `decision-card` removes every commit making its change before merge; that commit's other cards are decided again."
 unit-000085,governed-by,unit-000001
 unit-000085,permission,unit-000049
 unit-000085,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -3551,7 +3551,7 @@ echo ""CONFIRMED: $count in the request queue, in order: $(printf '%s\n' ""$list
 "
 unit-000232,unit-of-governance-type,process-step
 unit-000232,value,"Put the final cards of each queued request you can finish in one pull request, in queue order."
-unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: passing the validator, assessed as they stand in the batch, as rule `independent-ai-agent-assessment` requires, and needing nothing further from the `owner`. One not final has no commit in the batch and MUST be set waiting, naming `prepare-proposed-change` as what makes it final, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. The agent MUST close as not planned the sub-issue of each record it dropped. It has no cause to run when the queue is empty."
+unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: passing the validator, assessed as they stand in the batch, as rule `independent-ai-agent-assessment` requires, and needing nothing further from the `owner`. One not final MUST be left out and set waiting, naming `prepare-proposed-change`, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. A request changing a record or file an earlier batch member changes MUST be set waiting, naming it. The agent MUST close as not planned the sub-issue of each dropped record. An empty queue starts no run."
 unit-000232,governed-by,unit-000001
 unit-000232,permission,unit-000049
 unit-000232,name-evidence,unit-000072: An imperative verb names the action.
@@ -3567,7 +3567,7 @@ unit-000232,prerequisite,unit-000231
 unit-000232,performer,agent
 unit-000234,unit-of-governance-type,process-step
 unit-000234,value,"Decide, in one reply, every card of the batch you have not already approved."
-unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each request it set waiting with the reason. The owner's reply gives approve, reject or defer for each card, and approves only cards that message presented. A card approved earlier, as rule `decide-each-change` states, needs no reply; where all are, the agent MUST go on without one. The agent MUST quote that reply and each earlier approval, with the `closing-batch-commit` and `closing-batch-decision` values, on the pull request before `merge-closing-batch` runs. It has no cause to run when no batch was drafted."
+unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each waiting request with its reason. The owner's reply approves, rejects or defers each card, approving only cards that message presented. A card approved earlier, as rule `decide-each-change` states, needs no reply; where all are, the agent MUST go on without one. Before `merge-closing-batch` runs, the agent MUST quote that reply and each earlier approval on the pull request, with `closing-batch-commit` and `closing-batch-decision`, and write each approved card's approval line into that pull request's description. Without a drafted batch it does not run."
 unit-000234,governed-by,unit-000001
 unit-000234,permission,unit-000049
 unit-000234,name-evidence,unit-000072: An imperative verb names the action.
@@ -3582,7 +3582,7 @@ unit-000234,performer,person
 unit-000234,manual-reason,Only the owner decides each change. This safeguard stops an agent merging work the owner has not approved.
 unit-000235,unit-of-governance-type,process-step
 unit-000235,value,Merge the approved requests at the front of the batch and close them. Write on each other request why it was not closed.
-unit-000235,technical-statement,"It has no cause to run when no batch was decided. It MUST change nothing where the pull request does not merge this repository's branch into its main branch, names no drafted request, or a drafted number is not a request. It MUST merge only a pull request matching `closing-batch-commit`, and only its leading approved requests in progress, with approval recorded as `decide-each-change` requires, no check running or failed, and the host allowing it. Commits it removes from the pull request MUST first be kept on a branch whose name starts with closing-batch. Its result MUST be as `batch-closure-state` states."
+unit-000235,technical-statement,"It has no cause to run when no batch was decided. It MUST change nothing where the pull request does not merge this repository's branch into its main branch, names no drafted request, or a drafted number is not a request. It MUST merge only a pull request matching `closing-batch-commit`, and only its leading approved requests in progress, with patch identities approved as `decide-each-change` requires, no check's latest run running or failed, and the host allowing it. Commits it removes MUST first be kept on a branch whose name starts with closing-batch. Its result MUST be as `batch-closure-state` states."
 unit-000235,governed-by,unit-000001
 unit-000235,permission,unit-000049
 unit-000235,name-evidence,unit-000072: An imperative verb names the action.
@@ -3804,9 +3804,12 @@ if [ ""$merged"" != true ]; then
 
 | Commit | Patch identity | Decision |
 |---|---|---|$rows""; changed=yes; }
-  pages ""$repo/commits/$head/check-runs"" '.check_runs[] | if .status != ""completed"" then ""running"" elif (.conclusion == ""success"" or .conclusion == ""neutral"" or .conclusion == ""skipped"") then ""passed"" else ""failed"" end' .check_runs
+  pages ""$repo/commits/$head/check-runs"" '.check_runs[] | ""\(.app.id)\t\(.id)\t\(if .status != ""completed"" then ""running"" elif (.conclusion == ""success"" or .conclusion == ""neutral"" or .conclusion == ""skipped"") then ""passed"" else ""failed"" end)\t\(.name)""' .check_runs
+  all=$(printf '%s\n' ""$all"" | awk -F'\t' '{ k = $1 FS $4; if (!(k in top) || $2 + 0 > top[k]) { top[k] = $2 + 0; state[k] = $3 } } END { for (k in state) print state[k] }')
   case ""$all"" in
-    *failed*) order=$kept; end_batch ""a check failed on the pull request"";;
+    *failed*) read_or_stop ""$repo/pulls/$pull"" --jq '(now - (.updated_at | fromdateiso8601) > 600 | tostring)'
+      [ ""$out"" = true ] || { echo ""WAITING: a check failed on pull request #$pull, which changed in the last 10 minutes, so the check may be starting again. Your agent runs this step again later.""; exit 3; }
+      order=$kept; end_batch ""a check failed on the pull request"";;
     *running*) echo ""WAITING: the check on pull request #$pull has not finished. Your agent runs this step again later.""; exit 3;;
   esac
   checks=$all
@@ -4431,7 +4434,7 @@ unit-000331,performer,person
 unit-000331,manual-reason,Only the owner decides which rules bind their repository. This safeguard stops an agent taking rules its owner has not approved.
 unit-000332,unit-of-governance-type,process-step
 unit-000332,value,"Confirm the main branch holds the catalogue at the chosen commit, exactly as given. Take that commit if it does not, keeping the repository's own records."
-unit-000332,technical-statement,"Before writing, it MUST show the connected account may administer the repository, which has not moved; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept and repointed from retired records, passes its validator against main; and, where readable, FOUNDATION.md section 8 permits the pull request's author. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request, closing an issue recording approval, after check `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST be as `catalogue-update-state` states."
+unit-000332,technical-statement,"It MUST first show the connected account may administer the repository, which has not moved; `catalogue-update-approval` is yes; `catalogue-commit` is or follows the commit held, on the catalogue's main; `keep-adoption-exact` and `number-own-record-apart` hold; the copy, own records kept, repointed from retired records, passes its validator against main; and, where readable, FOUNDATION.md section 8 permits the pull request's author. The merge MUST change only FOUNDATION.md, validator, tables and workflow, by pull request with approval lines main's validator prints, closing an issue recording approval, once `required-check-name` passes, never while its branch's open pull request records another update. Its result MUST follow `catalogue-update-state`."
 unit-000332,governed-by,unit-000001
 unit-000332,permission,unit-000049
 unit-000332,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -4521,7 +4524,7 @@ tidy() {
 }
 gone() { [ $removed = yes ] && echo "" The branch the update used is removed.""; }
 command -v git >/dev/null 2>&1 || stop ""install the version-control tool on the machine your agent runs on; it is needed to check the copied files.""
-passed() { ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" --jq '[.check_runs[] | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
+passed() { ask -X GET ""$repo/commits/$1/check-runs"" -f check_name=""$INPUT_REQUIRED_CHECK_NAME"" -f per_page=100 --jq '[.check_runs | group_by([.app.id, .name])[] | max_by(.id) | (.conclusion // ""running"")] | if length == 0 then ""none"" elif all(. == ""success"") then ""success"" elif any(. == ""running"") then ""running"" else (map(select(. != ""success"")) | .[0]) end'; }
 sides=old; request=none
 if [ ""$held"" != ""$INPUT_CATALOGUE_COMMIT"" ]; then
   sides=""old new""
@@ -4687,6 +4690,12 @@ done
 result=$(cd ""$work/git"" && env -i PATH=""$PATH"" python3 -I validate.py --baseline HEAD~1 2>&1); ok=$?
 result=$(printf '%s\n' ""$result"" | tail -n 1)
 { [ $ok -eq 0 ] && case ""$result"" in PASSED*) true;; *) false;; esac; } || stop ""ask your agent to explain the validator's result, and the catalogue's owner to correct it if the fault is the catalogue's; with commit $INPUT_CATALOGUE_COMMIT taken, $INPUT_REPOSITORY_NAME does not pass ($result).""
+approved=""""
+if grep -q -- '""--cards""' ""$work/mine/validate.py""; then
+  cards=$(cd ""$work/git"" && env -i PATH=""$PATH"" python3 -I ""$work/mine/validate.py"" --cards --baseline HEAD~1 2>&1)
+  approved=$(printf '%s\n' ""$cards"" | grep -E '^Approved [^ ]+ [0-9a-f]{32}$')
+  [ -n ""$approved"" ] || stop ""ask your agent to explain why the validator of $INPUT_REPOSITORY_NAME printed no approval line for the update, and the catalogue's owner to correct it if the fault is the catalogue's; its last line was: $(printf '%s\n' ""$cards"" | tail -n 1 | cut -c 1-160).""
+fi
 send() {
   out=$(gh api -X ""$1"" ""$2"" --input ""$work/body"" --jq ""$3"" 2>&1) && return 0
   case ""$out"" in *""rate limit""*) return 5;; *""HTTP 404""*) return 4;; *""HTTP 422""*|*""HTTP 409""*|*""HTTP 405""*|*""HTTP 400""*) return 6;; *""HTTP 401""*|*""HTTP 403""*|*""HTTP 410""*) return 3;; *) return 5;; esac
@@ -4762,16 +4771,39 @@ if [ ""$request"" = ""none"" ]; then
     ask -X POST ""$repo/issues"" -f title=""$title"" -f body=""The owner approved taking a later copy of the catalogue, in one decision given in the reply that started this run. Catalogue: $catalogue, from commit $held to commit $INPUT_CATALOGUE_COMMIT, which the script showed to follow it on that catalogue's main branch. Before writing, the script showed that this repository's copy equalled the catalogue's at the earlier commit, apart from the record prefix, the workflow's flags and the records this repository added itself; that restoring the prefix gives back the catalogue's tables exactly; and that the new copy, with this repository's own records kept, passes its validator against the main branch: $result. References of this repository's own records repointed from records the catalogue retired to the records that replace them: $list.$first The pull request that closes this issue holds the update."" --jq .number
     need $? ""allow your agent to open issues in $INPUT_REPOSITORY_NAME""
   fi
-  ask -X POST ""$repo/pulls"" -f title=""$title"" -f head=catalogue-update -f base=main -f body=""Closes #$out."" --jq .number
+  ask -X POST ""$repo/pulls"" -f title=""$title"" -f head=catalogue-update -f base=main -f body=""Closes #$out.${approved:+
+
+$approved}"" --jq .number
   need $? ""allow your agent to open pull requests in $INPUT_REPOSITORY_NAME""
   request=$out
+elif [ -n ""$approved"" ]; then
+  ask ""$repo/pulls/$request"" --jq '.body // """" | gsub(""\r""; """")'
+  need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+  body=$out
+  closes=$(printf '%s\n' ""$body"" | grep -E '^Closes #[0-9]+\.$' | head -n 1)
+  [ -n ""$closes"" ] || stop ""put back the line that says which issue pull request #$request of $INPUT_REPOSITORY_NAME closes, as Closes #<issue number>., then run this step again.""
+  lacking() { printf '%s\n' ""$approved"" | while IFS= read -r line; do printf '%s\n' ""$1"" | grep -Fxq -- ""$line"" || printf '%s\n' ""$line""; done; }
+  lines=$(lacking ""$body"")
+  if [ -n ""$lines"" ]; then
+    ask -X PATCH ""$repo/pulls/$request"" -f body=""$body
+
+$lines"" --jq .number
+    need $? ""allow your agent to edit pull request #$request in $INPUT_REPOSITORY_NAME""
+    ask ""$repo/pulls/$request"" --jq '.body // """" | gsub(""\r""; """")'
+    need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+    [ -z ""$(lacking ""$out"")"" ] || stop ""ask your agent to explain why the host did not keep the approval lines it wrote into the description of pull request #$request of $INPUT_REPOSITORY_NAME.""
+    echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is starting again on pull request #$request of $INPUT_REPOSITORY_NAME, whose description now holds the update's approval lines. Your agent runs this step again when it ends.""; exit 3
+  fi
 fi
 passed ""$head""
 need $? ""allow your agent to read the check results of $INPUT_REPOSITORY_NAME""
 case ""$out"" in
   success) ;;
   none|running) echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME is running on pull request #$request of $INPUT_REPOSITORY_NAME, which holds the update. Your agent runs this step again when it ends.""; exit 3;;
-  *) stop ""ask your agent to read the log of check $INPUT_REQUIRED_CHECK_NAME on pull request #$request and explain it; the check did not pass (result: $out)."";;
+  *) failed=$out; ask ""$repo/pulls/$request"" --jq '(now - (.updated_at | fromdateiso8601) > 600 | tostring)'
+    need $? ""allow your agent to read the pull requests of $INPUT_REPOSITORY_NAME""
+    [ ""$out"" = true ] || { echo ""WAITING: check $INPUT_REQUIRED_CHECK_NAME failed on pull request #$request of $INPUT_REPOSITORY_NAME, which changed in the last 10 minutes, so the check may be starting again. Your agent runs this step again later.""; exit 3; }
+    stop ""ask your agent to read the log of check $INPUT_REQUIRED_CHECK_NAME on pull request #$request and explain it; the check did not pass (result: $failed)."";;
 esac
 ask -X PUT ""$repo/pulls/$request/merge"" -f merge_method=merge -f sha=""$head""; refusal=$(said)
 ask ""$repo/compare/main...$head"" --jq '.ahead_by | tostring'; rc=$?
@@ -13602,11 +13634,12 @@ unit-000778,scope,wherever-adopted
 unit-000778,session-hook,pre-response
 unit-000779,unit-of-governance-type,definition
 unit-000779,value,A set of items put up for approval that belong together to the owner and are approved in one action.
-unit-000779,technical-statement,"An item is the smallest part of what is put up for approval that the `owner` can approve or refuse without the rest. An item needs an answer where approving it leaves a choice only the owner can make. Items belong together by what they are to the owner, such as the people of one club or the changes to one page, never only by when or in what order they were found or prepared. Each item is in exactly one group, unless a rule sets it apart."
+unit-000779,technical-statement,"An item is the smallest part of what is put up for approval that the `owner` can approve or refuse without the rest. An item needs an answer where approving it leaves a choice only the owner can make. Items belong together by what they are to the owner, such as the people of one club or the parameters of one dataset or `collection`, never only by when or in what order they were found or prepared. Each item is in exactly one group, unless a rule sets it apart."
 unit-000779,governed-by,unit-000001
 unit-000779,permission,unit-000049
 unit-000779,name-evidence,unit-000069: Transparency: names the group by what is done with it.
 unit-000779,dependency,unit-000047
+unit-000779,dependency,unit-000015
 unit-000779,member-of,unit-000111
 unit-000780,unit-of-governance-type,definition
 unit-000780,value,An item put up for approval that rests on something the agent cannot show to be true.
@@ -13634,8 +13667,8 @@ unit-000781,scope,wherever-adopted
 unit-000781,session-hook,pre-action
 unit-000781,session-hook,pre-response
 unit-000782,unit-of-governance-type,rule
-unit-000782,value,"Each request to approve several items must present them in groups that make sense to the owner, each approved in one action."
-unit-000782,technical-statement,"A page or `response` asking the `owner` to approve several items MUST present them by `approval-group`. Each group MUST show a name saying what its items share, its items, and which are a `doubtful-item` or need an answer, with why and how many. The owner MUST be able to open in full, change or leave out any item before approving. One press or reply naming it MUST approve a group as `limit-group-approval` states; one reply MAY name several. Groups another record states, as `asset-checklist` does, stand. Approval of a review round's commits MUST be recorded for each, as `decide-each-change` requires."
+unit-000782,value,"Each request to approve several items must present them together, in groups that make sense to the owner, each approved in one action."
+unit-000782,technical-statement,"A page or `response` asking the `owner` to approve several items MUST show all then due together, by `approval-group`. Each group MUST show what its items share, its items in full, and which are a `doubtful-item` or need an answer, with why and how many. The owner MUST be able to change or omit any item before approving. One press or reply naming a group MUST approve it as `limit-group-approval` states; one reply MAY name several or all. Groups another record states, as `asset-checklist` does, stand. Each commit of a review round MUST be approved on record, as `decide-each-change` requires."
 unit-000782,governed-by,unit-000001
 unit-000782,permission,unit-000049
 unit-000782,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13850,7 +13883,7 @@ unit-001162,member-of,unit-000143
 unit-001162,scope,wherever-adopted
 unit-000798,unit-of-governance-type,rule
 unit-000798,value,"Each new parameter must be stress-tested, then approved by the owner, before it is made."
-unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or in a `read-dataset`, and each one that replaces another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions` and `follow-naming-conventions`, for a clash with an existing name, and on real or sample records, and MUST repair what fails. It MUST then show the `owner` a table giving each one's name, meaning, allowed values, how many a record may hold, and test result. One reply MAY approve a whole `approval-group`. They MUST NOT be created before that approval."
+unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions` and `follow-naming-conventions`, for a clashing name, and on real or sample records, and repair what fails. It MUST then show the `owner` a table giving each name, meaning and allowed values, word for word, how many a record may hold, and test result, marking each replacement, grouped as rule `approve-by-group` states. Creation MUST NOT precede that approval."
 unit-000798,governed-by,unit-000001
 unit-000798,permission,unit-000049
 unit-000798,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13864,8 +13897,8 @@ unit-000798,dependency,unit-000096
 unit-000798,dependency,unit-000093
 unit-000798,dependency,unit-000047
 unit-000798,dependency,unit-000205
-unit-000798,dependency,unit-000779
 unit-000798,dependency,unit-000006
+unit-000798,dependency,unit-000782
 unit-000798,member-of,unit-000111
 unit-000798,scope,wherever-adopted
 unit-000798,session-hook,pre-action
@@ -13901,7 +13934,7 @@ unit-000800,dependency,unit-000592
 unit-000800,dependency,unit-000776
 unit-000801,unit-of-governance-type,rule
 unit-000801,value,Each decision put to the owner must first be understood by a fresh AI agent that sees only what the owner will see.
-unit-000801,technical-statement,"A fresh `ai-agent` is one started for this test, which has read nothing of the `session`. It MUST be given only the question, the context and the recommendation, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. One agent MAY test several decisions together."
+unit-000801,technical-statement,"A fresh `ai-agent` is one started for this test, which has read nothing of the `session`. It MUST be given only the question, the context, the recommendation and each page the decision carries, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. One agent MAY test several decisions together."
 unit-000801,governed-by,unit-000001
 unit-000801,permission,unit-000049
 unit-000801,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19133,3 +19166,24 @@ unit-001177,dependency,unit-000047
 unit-001177,dependency,unit-000145
 unit-001177,dependency,unit-000050
 unit-001177,dependency,unit-000622
+unit-001179,unit-of-governance-type,rule
+unit-001179,value,"Each decision on text that will be written must show every item in full, old beside new, all together, in the owner's groups."
+unit-001179,technical-statement,"Binds each decision that asks the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as rule `approve-by-group` states, each item as it will be written, with today's text beside it where one exists; for a governed change (FOUNDATION.md section 9), as `decision-card` states. The agent MUST mark each item `adopted-record`, `own-record` or neither. The decision MUST carry the page that shows them, tested as rule `test-decision-context` states, and its context MUST name each item."
+unit-001179,governed-by,unit-000001
+unit-001179,permission,unit-000049
+unit-001179,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001179,rationale,"An owner who approves a summary finds other words written than the ones they agreed to, and stops trusting approvals (rework)."
+unit-001179,rule-execution,unit-000313
+unit-001179,session-hook,pre-response
+unit-001179,member-of,unit-000111
+unit-001179,scope,wherever-adopted
+unit-001179,dependency,unit-000047
+unit-001179,dependency,unit-000145
+unit-001179,dependency,unit-000411
+unit-001179,dependency,unit-000573
+unit-001179,dependency,unit-000303
+unit-001179,dependency,unit-000782
+unit-001179,dependency,unit-000060
+unit-001179,dependency,unit-001168
+unit-001179,dependency,unit-001169
+unit-001179,dependency,unit-000801
