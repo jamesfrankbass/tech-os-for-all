@@ -19351,3 +19351,14 @@ unit-001197,dependency,unit-001180
 unit-001197,member-of,unit-000108
 unit-001197,value-type,text
 unit-001197,cardinality,any
+unit-001198,unit-of-governance-type,definition
+unit-001198,value,"A detail of a contact under a name that was made up at the source, with its value."
+unit-001198,technical-statement,"Key `custom-detail`. Describes a `contact`. Value: the name given to the detail at the source, then ': ' and its value. One value for each detail."
+unit-001198,governed-by,unit-000001
+unit-001198,permission,unit-000049
+unit-001198,name-evidence,unit-000069: Appropriateness: custom detail is the plain term for a detail someone named themselves.
+unit-001198,dependency,unit-000004
+unit-001198,dependency,unit-001180
+unit-001198,member-of,unit-000108
+unit-001198,value-type,text
+unit-001198,cardinality,any
