@@ -19329,3 +19329,14 @@ unit-001195,dependency,unit-001180
 unit-001195,member-of,unit-000108
 unit-001195,value-type,text
 unit-001195,cardinality,any
+unit-001196,unit-of-governance-type,definition
+unit-001196,value,"A date that matters to a contact, other than their birthday."
+unit-001196,technical-statement,"Key `significant-date`. Describes a `contact`. Value: a date as year, month and day, then, where known, ' | ' and what it marks, such as anniversary. One value for each date."
+unit-001196,governed-by,unit-000001
+unit-001196,permission,unit-000049
+unit-001196,name-evidence,unit-000069: Appropriateness: significant date is the plain term for a date worth remembering.
+unit-001196,dependency,unit-000004
+unit-001196,dependency,unit-001180
+unit-001196,member-of,unit-000108
+unit-001196,value-type,text
+unit-001196,cardinality,any
