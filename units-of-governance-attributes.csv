@@ -19415,3 +19415,16 @@ unit-001189,dependency,unit-000832
 unit-001189,member-of,unit-000108
 unit-001189,value-type,text
 unit-001189,cardinality,any
+unit-001194,unit-of-governance-type,definition
+unit-001194,value,The web address of a page that belongs to or describes a contact.
+unit-001194,technical-statement,"Key `contact-web-address`. Describes a `contact`. Value: the address, then, where known, ' | ' and its kind, such as work. One value for each page. It is not `web-address`, which holds an `organisation`'s own main address."
+unit-001194,governed-by,unit-000001
+unit-001194,permission,unit-000049
+unit-001194,name-evidence,"unit-000069: Transparency: the name says what the value is, a web address of a contact."
+unit-001194,dependency,unit-000004
+unit-001194,dependency,unit-001180
+unit-001194,dependency,unit-000832
+unit-001194,dependency,unit-000839
+unit-001194,member-of,unit-000108
+unit-001194,value-type,text
+unit-001194,cardinality,any
