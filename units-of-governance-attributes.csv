@@ -19498,3 +19498,14 @@ unit-001205,dependency,unit-001166
 unit-001205,member-of,unit-000604
 unit-001205,value-type,text
 unit-001205,cardinality,exactly-one
+unit-001206,unit-of-governance-type,parameter
+unit-001206,value,"A text naming the most why answers given before the root cause is put for agreement, set by the owner."
+unit-001206,technical-statement,"A whole number not below `least-why-count`, written in digits. Suggested value, which holds where none was set: 5. `session-intent`, quoted as answer 1, counts as one."
+unit-001206,governed-by,unit-000001
+unit-001206,permission,unit-000049
+unit-001206,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001206,dependency,unit-001205
+unit-001206,dependency,unit-001166
+unit-001206,member-of,unit-000604
+unit-001206,value-type,text
+unit-001206,cardinality,exactly-one
