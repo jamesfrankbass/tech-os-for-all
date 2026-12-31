@@ -18964,3 +18964,25 @@ unit-001170,dependency,unit-000008
 unit-001170,dependency,unit-000048
 unit-001170,dependency,unit-000302
 unit-001170,member-of,unit-000110
+unit-001171,unit-of-governance-type,rule
+unit-001171,value,"Each record an owner's change adds must be drafted in words suiting any repository, and in the catalogue first where that owner may write there."
+unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process` and each record it uses are written as rule `share-proven-process` states."
+unit-001171,governed-by,unit-000001
+unit-001171,permission,unit-000049
+unit-001171,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001171,rationale,What is built for one person or one repository has to be built again for the next.
+unit-001171,rule-execution,unit-000313
+unit-001171,session-hook,pre-action
+unit-001171,session-hook,pre-response
+unit-001171,member-of,unit-000620
+unit-001171,scope,wherever-adopted
+unit-001171,dependency,unit-000205
+unit-001171,dependency,unit-000145
+unit-001171,dependency,unit-000047
+unit-001171,dependency,unit-000302
+unit-001171,dependency,unit-001169
+unit-001171,dependency,unit-001156
+unit-001171,dependency,unit-000210
+unit-001171,dependency,unit-000012
+unit-001171,dependency,unit-000762
+unit-001171,dependency,unit-000008
