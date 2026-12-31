@@ -19509,3 +19509,21 @@ unit-001206,dependency,unit-001166
 unit-001206,member-of,unit-000604
 unit-001206,value-type,text
 unit-001206,cardinality,exactly-one
+unit-001207,unit-of-governance-type,process-step
+unit-001207,value,"Answer each why question put to you, or say enough. Agree the root cause in one sentence."
+unit-001207,technical-statement,"Where `session-intent` quotes a reason, the first `response` MUST quote it as answer 1, to why the subject is wanted, and ask why that matters; otherwise it MUST ask why the person wants the subject of `opening-message`. It MUST quote the cause `grill-plan` gives and say the person may say enough. Each later `response` MUST ask one why, of the last answer. `why-answer` records each. The agent MUST put `root-cause`, to agree or correct, once `most-why-count` answers are given, on enough, or once `least-why-count` are given and a further why would repeat an answer. A correction opens no further why."
+unit-001207,governed-by,unit-000001
+unit-001207,permission,unit-000049
+unit-001207,name-evidence,unit-000072: An imperative verb names the action.
+unit-001207,dependency,unit-000303
+unit-001207,dependency,unit-001205
+unit-001207,dependency,unit-001206
+unit-001207,dependency,unit-001166
+unit-001207,needs,unit-000575
+unit-001207,needs,unit-000605
+unit-001207,produces,unit-001203
+unit-001207,produces,unit-001204
+unit-001207,member-of,unit-000604
+unit-001207,status,active
+unit-001207,performer,person
+unit-001207,manual-reason,Only the person knows why they want the subject. This safeguard stops a result resting on a reason the agent supplied.
