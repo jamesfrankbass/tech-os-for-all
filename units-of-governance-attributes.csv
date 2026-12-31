@@ -19373,3 +19373,14 @@ unit-001199,dependency,unit-001180
 unit-001199,member-of,unit-000108
 unit-001199,value-type,text
 unit-001199,cardinality,any
+unit-001200,unit-of-governance-type,definition
+unit-001200,value,The moment at which a contact's details were last changed at their source.
+unit-001200,technical-statement,"Key `change-time`. Describes a `contact`. Value: date and time, with the time zone, as the source states it."
+unit-001200,governed-by,unit-000001
+unit-001200,permission,unit-000049
+unit-001200,name-evidence,unit-000069: Appropriateness: change time is the plain term for the moment of a change.
+unit-001200,dependency,unit-000004
+unit-001200,dependency,unit-001180
+unit-001200,member-of,unit-000108
+unit-001200,value-type,text
+unit-001200,cardinality,at-most-one
