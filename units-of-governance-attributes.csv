@@ -19967,6 +19967,8 @@ unit-001217,scope,wherever-adopted
 unit-001217,dependency,unit-001204
 unit-001217,dependency,unit-000605
 unit-001217,dependency,unit-000273
+unit-001217,status,retired
+unit-001217,replaced-by,unit-001432
 unit-001349,unit-of-governance-type,definition
 unit-001349,value,"An extension an AI agent's program loads each session, to give it its rules again at each message and each other moment they name."
 unit-001349,technical-statement,"Loaded by an `ai-agent`'s program for each `session`. At opening, each person-message moment and after `session-context` was shortened it reads again and gives the agent the steps and every rule `opening-text` holds; at each other `session-hook` moment, that moment's rules. It reads from where `opening-text` says, with the person's access only: a `repository-user` reads only what that access opens. Failing that, it gives the dated last copy made with that access or given at setup; else the session goes on, and the agent MUST say so once, in one line. Its `owner` owns the `repository` it was set up for."
@@ -22504,3 +22506,19 @@ unit-001428,dependency,unit-000302
 unit-001428,dependency,unit-000578
 unit-001428,dependency,unit-000303
 unit-001428,dependency,unit-000824
+unit-001432,unit-of-governance-type,rule
+unit-001432,value,"Each grill must put its root cause for agreement ahead of the first question of its plan, in the same message."
+unit-001432,technical-statement,"`root-cause`, as proposed or as a guess, MUST come before the `grill-plan` questions resting on it, in one `response`. Where the person corrects it, the agent MUST withdraw each question it leaves without purpose, and treat each it opens as rule `vote-before-asking` states. An answer it would change stands, final approval showing the new proposal. Where the reply neither agrees nor rejects it, it stays proposed, in line with the reply, the answers count, and final approval shows it as unsettled. Where the person rejects it and gives no other, no answer counts, nothing is drafted, and rule `deliver-output-every-run` holds."
+unit-001432,governed-by,unit-000001
+unit-001432,permission,unit-000049
+unit-001432,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001432,rationale,"A grill that settles details before its reason is stated builds the wrong thing; one that asks for the reason in its own rounds stops the person again and again (cost, delay)."
+unit-001432,scope,wherever-adopted
+unit-001432,rule-execution,unit-000610
+unit-001432,session-hook,pre-response
+unit-001432,member-of,unit-000604
+unit-001432,dependency,unit-001204
+unit-001432,dependency,unit-000605
+unit-001432,dependency,unit-000303
+unit-001432,dependency,unit-001421
+unit-001432,dependency,unit-000273
