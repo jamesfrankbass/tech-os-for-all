@@ -22110,3 +22110,12 @@ unit-001397,member-of,unit-001392
 unit-001397,value-type,text
 unit-001397,cardinality,exactly-one
 unit-001397,dependency,unit-001396
+unit-001398,unit-of-governance-type,parameter
+unit-001398,value,"A text naming everything each fresh agent of one run is given, set by the step that writes it."
+unit-001398,technical-statement,"For each agent: its viewpoint or role, the question, the answers it may give, and each source it reads, by where it is held. Sources MUST be the originals, never the writer's summary of them. It MUST NOT say which answer is recommended or hoped for. For a vote it MUST hold, for each answer, what speaks against it as well as for it."
+unit-001398,governed-by,unit-000001
+unit-001398,permission,unit-000049
+unit-001398,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001398,member-of,unit-001392
+unit-001398,value-type,text
+unit-001398,cardinality,exactly-one
