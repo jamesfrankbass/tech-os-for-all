@@ -21419,3 +21419,22 @@ unit-001360,dependency,unit-000050
 unit-001360,dependency,unit-000146
 unit-001360,dependency,unit-000317
 unit-001360,dependency,unit-000017
+unit-001361,unit-of-governance-type,process-step
+unit-001361,value,"List each repository the estate needs, each agent that will write in one, and what is still to be made."
+unit-001361,technical-statement,"The agent MUST read the `person-register`, `organisation-register` and `estate-register` on the `main-branch`, and at the `repository-host` which repositories exist and whom each lets in. It MUST suggest an existing one that serves, and MUST list each `ai-agent` as `draft-agent-checklist` finds them. It MUST find out whether its `agent-connection` may make repositories and give access, never by trying. For a `session-repository` it MUST suggest the name: the organisation's short name, if any, the word user and the part of the person's work address before the @, or where unknown their `variable`, joined by hyphens. It MUST change nothing."
+unit-001361,governed-by,unit-000001
+unit-001361,permission,unit-000049
+unit-001361,name-evidence,unit-000072: An imperative verb names the action.
+unit-001361,needs,unit-000147
+unit-001361,produces,unit-001360
+unit-001361,status,active
+unit-001361,performer,agent
+unit-001361,dependency,unit-000414
+unit-001361,dependency,unit-000829
+unit-001361,dependency,unit-000359
+unit-001361,dependency,unit-000148
+unit-001361,dependency,unit-000144
+unit-001361,dependency,unit-000050
+unit-001361,dependency,unit-000892
+unit-001361,dependency,unit-001355
+unit-001361,dependency,unit-000017
