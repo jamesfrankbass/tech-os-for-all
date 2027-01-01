@@ -18732,6 +18732,7 @@ unit-001107,dependency,unit-001102
 unit-001107,dependency,unit-000050
 unit-001107,dependency,unit-001093
 unit-001107,dependency,unit-000317
+unit-001107,member-of,unit-000572
 unit-001107,scope,wherever-adopted
 unit-001107,session-hook,pre-action
 unit-001108,unit-of-governance-type,rule
