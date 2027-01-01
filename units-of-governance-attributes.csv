@@ -18646,6 +18646,7 @@ unit-001093,technical-statement,"It has a fixed order. The agent stops and tells
 unit-001093,governed-by,unit-000001
 unit-001093,permission,unit-000049
 unit-001093,name-evidence,unit-000069: Appropriateness: taking over is the everyday word for doing by hand what a program was doing.
+unit-001093,member-of,unit-001377
 unit-001094,unit-of-governance-type,definition
 unit-001094,value,The level of browser access at which a page opens for anyone who asks for its address.
 unit-001094,technical-statement,"The lowest level. The agent fetches the page directly, with no browser. The person does nothing. Where the page is gone, a saved public copy MAY be used, and its date MUST be given."
