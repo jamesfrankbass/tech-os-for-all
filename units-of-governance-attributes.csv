@@ -22069,6 +22069,18 @@ unit-001393,name-evidence,unit-000069: Transparency: fresh is the everyday word 
 unit-001393,member-of,unit-001392
 unit-001393,dependency,unit-000050
 unit-001393,dependency,unit-000574
+unit-001394,unit-of-governance-type,definition
+unit-001394,value,"A fixed text that fills in, for one kind of work, a process that fresh agents carry out."
+unit-001394,technical-statement,"It names: the process it fills in; when it MUST run; what each `fresh-agent` reads; the viewpoint of each, and so their number, which for a vote is `voter-count`; the answers each may give; and what counts as a pass. Its `value` opens with the words: The agent brief that. It adds no step to that process and loosens no rule. One that holds private prices, clients or terms MUST be kept in the private `repository` that uses it. It is not the `process-brief` an owner gives."
+unit-001394,governed-by,unit-000001
+unit-001394,permission,unit-000049
+unit-001394,name-evidence,"unit-000069: Consistency: follows assessment-brief, the text that starts an assessor."
+unit-001394,member-of,unit-001392
+unit-001394,dependency,unit-001393
+unit-001394,dependency,unit-001396
+unit-001394,dependency,unit-000019
+unit-001394,dependency,unit-000145
+unit-001394,dependency,unit-001161
 unit-001395,unit-of-governance-type,definition
 unit-001395,value,"A choice the work needs made, where more than one answer would do and no record or earlier word of the person settles it."
 unit-001395,technical-statement,"A fact that only the person knows is not one: it is asked. A choice that a `record`, or the person's own words in `session-state`, already settles is not one: it is followed."
