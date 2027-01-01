@@ -17083,6 +17083,7 @@ unit-000991,governed-by,unit-000001
 unit-000991,permission,unit-000049
 unit-000991,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000991,dependency,unit-000989
+unit-000991,member-of,unit-001381
 unit-000991,value-type,enum
 unit-000991,cardinality,exactly-one
 unit-000991,allowed-value,read
