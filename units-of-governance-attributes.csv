@@ -14756,6 +14756,7 @@ unit-000846,dependency,unit-000190
 unit-000846,dependency,unit-000422
 unit-000846,contains,unit-000421
 unit-000846,contains,unit-000841
+unit-000846,member-of,unit-001149
 unit-000831,unit-of-governance-type,governance-process
 unit-000831,value,Confirm each organisation the estate belongs to or names is declared once.
 unit-000831,technical-statement,"Placeholder until it has run once in an adopting repository. Covers the `organisation-register`, and each `provider` value of the `estate-register`, of one `tech-estate`, kept in the repository whose working copy the agent runs in. It works the same whether the estate belongs to a person or to an `organisation`. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
