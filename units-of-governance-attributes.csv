@@ -17435,6 +17435,7 @@ unit-001005,name-evidence,unit-000069: Transparency: names the output by what it
 unit-001005,dependency,unit-000422
 unit-001005,contains,unit-000421
 unit-001005,contains,unit-001004
+unit-001005,member-of,unit-001380
 unit-001006,unit-of-governance-type,governance-process
 unit-001006,value,Confirm that a classifier sorts each new record as its owner approved.
 unit-001006,technical-statement,"Placeholder until it has run once in an adopting repository. Covers adding or changing one `dataset-classifier` that rule `classify-every-new-record` covers, for one built `read-dataset` the `dataset-register` covers; for a new dataset, it runs after `confirm-dataset` has built it. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-task`, `declare-every-call`, `write-through-dataset-program` and `build-dataset-as-approved`. Its steps hold one stop for the owner, beside making the agent connection; a run again after WAITING asks nothing."
