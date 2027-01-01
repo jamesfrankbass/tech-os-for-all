@@ -21607,3 +21607,12 @@ unit-001372,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001372,runs,unit-001363
 unit-001372,part-of,unit-001368
 unit-001372,predecessor,unit-001371
+unit-001373,unit-of-governance-type,call-activity
+unit-001373,value,Run `record-register-entry`.
+unit-001373,technical-statement,Call activity in `confirm-estate-repository`.
+unit-001373,governed-by,unit-000001
+unit-001373,permission,unit-000049
+unit-001373,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001373,runs,unit-000422
+unit-001373,part-of,unit-001368
+unit-001373,predecessor,unit-001372
