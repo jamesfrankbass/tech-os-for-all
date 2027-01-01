@@ -4278,6 +4278,7 @@ unit-000319,dependency,unit-000315
 unit-000319,dependency,unit-000047
 unit-000319,dependency,unit-000050
 unit-000319,dependency,unit-000317
+unit-000319,member-of,unit-001149
 unit-000319,scope,wherever-adopted
 unit-000320,unit-of-governance-type,rule
 unit-000320,value,"Each estate asset must be declared with its location, its purpose and its owning account."
