@@ -1394,6 +1394,7 @@ unit-001419,vote-agent-start
 unit-001420,vote-counting
 unit-001421,vote-before-asking
 unit-001422,reserve-person-decision
+unit-001423,limit-person-stops
 unit-001426,show-settled-vote
 unit-001427,run-brief-when-due
 unit-001428,log-agent-run

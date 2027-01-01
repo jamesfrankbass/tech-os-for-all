@@ -22410,6 +22410,24 @@ unit-001422,dependency,unit-001396
 unit-001422,dependency,unit-001397
 unit-001422,dependency,unit-001394
 unit-001422,dependency,unit-001411
+unit-001423,unit-of-governance-type,rule
+unit-001423,value,"Each goal or grill must stop for the person at most twice, unless something only they can give or do could not be asked first."
+unit-001423,technical-statement,"Binds each run of `conduct-session` in a `goal-session` or `grill-session`. The first stop asks for every input any step needs, earlier steps' questions joining it; the second, final approval of the finished work. Rule `ask-everything-due` says what a stop is; a reply to the person's question, or a correction they asked for, is none. A further one MUST be only for what rule `reserve-person-decision` names or only the person can give or do, that could not be asked first. `session-state` MUST then hold why. A program MUST count them where possible. A `session-goal` MUST NOT be split to gain stops."
+unit-001423,governed-by,unit-000001
+unit-001423,permission,unit-000049
+unit-001423,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001423,rationale,"Each stop costs the person a wait, a switch of attention and a reply; many of them turn one sitting into days (delay)."
+unit-001423,scope,wherever-adopted
+unit-001423,rule-execution,unit-000313
+unit-001423,session-hook,person-message
+unit-001423,session-hook,pre-response
+unit-001423,member-of,unit-001392
+unit-001423,dependency,unit-000310
+unit-001423,dependency,unit-000311
+unit-001423,dependency,unit-000797
+unit-001423,dependency,unit-001422
+unit-001423,dependency,unit-000578
+unit-001423,dependency,unit-000576
 unit-001426,unit-of-governance-type,rule
 unit-001426,value,"Each final approval must show the choices settled by vote and those left unsettled, so that the person can overturn any."
 unit-001426,technical-statement,"The `response` or page that asks for final approval MUST show, after what rule `order-response-parts` puts first, each choice a vote left unsettled, with the answer taken meanwhile, then at most three settled ones: those that decide most, each with what is done again if the person overturns it. The full list MUST follow or be linked. A choice the person does not mention MUST be recorded as not reviewed, never as agreed, and stands, unless rule `reserve-person-decision` names it outside the text approved. Each one overturned MUST be recorded, and holds as the person's own words on that subject."
