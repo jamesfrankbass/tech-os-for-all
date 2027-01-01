@@ -15855,7 +15855,7 @@ unit-000898,cardinality,exactly-one
 unit-000898,dependency,unit-001390
 unit-000899,unit-of-governance-type,process-step
 unit-000899,value,Have each AI agent do one harmless piece of work and check the answer.
-unit-000899,technical-statement,"For each `ai-agent` that the `estate-register` declares and is not `retired`, the agent MUST have that agent open its `agent-instruction-file`, follow it to the rules it names, and give the latest commit of the `main-branch` and the text of one rule. The work MUST only read. An agent on a `server` MUST be asked only through a declared `scheduled-task` that needs no secret. The agent MUST compare each answer with the source itself and, where a provider logs an agent's calls, check that none went beyond its declared reach. The result MUST be as `agent-work-state` states."
+unit-000899,technical-statement,"The agent MUST have each `ai-agent` the `estate-register` declares, unless `retired`, open its `agent-instruction-file`, follow it to the rules it names, and give the latest commit of the `main-branch` and the text of one rule. The work MUST only read. One on a `server` MUST be asked only through a declared `scheduled-task` that needs no secret. One holding `use-only` yes MUST instead read something opened to it or its test file. The agent MUST compare each answer with the source and, where a provider logs calls, check that none went beyond declared reach. The result MUST be as `agent-work-state` states."
 unit-000899,governed-by,unit-000001
 unit-000899,permission,unit-000049
 unit-000899,name-evidence,unit-000072: An imperative verb names the action.
@@ -15870,6 +15870,7 @@ unit-000899,needs,unit-000147
 unit-000899,produces,unit-000898
 unit-000899,status,active
 unit-000899,performer,agent
+unit-000899,dependency,unit-001390
 unit-000900,unit-of-governance-type,definition
 unit-000900,value,"A statement of whether each AI agent is declared, confined and proved to work."
 unit-000900,technical-statement,"The output of `confirm-ai-agent`. The agents are confirmed when `agent-gap-listing` and `agent-work-state` are CONFIRMED, and each of `register-state`, `secret-store-state` and `server-agent-state` is CONFIRMED or FIXED, or its step had no cause to run. A WAITING state, or ACTION only for a secret not held, means the report is unfinished; once any awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again, except for a secret `secret-store-state` does not yet show as held."
