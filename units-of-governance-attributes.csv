@@ -17292,6 +17292,7 @@ unit-001008,dependency,unit-000047
 unit-001008,dependency,unit-000002
 unit-001008,dependency,unit-001007
 unit-001008,rule-execution,unit-001006
+unit-001008,member-of,unit-001380
 unit-001008,scope,wherever-adopted
 unit-001009,unit-of-governance-type,process-step
 unit-001009,value,"Read the owner's words, the registers and the dataset. Propose one whole classifier, with a preview of ten records. Neither ask nor change anything."
