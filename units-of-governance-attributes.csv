@@ -15171,6 +15171,7 @@ unit-000866,governed-by,unit-000001
 unit-000866,permission,unit-000049
 unit-000866,name-evidence,unit-000072: An imperative verb names the action.
 unit-000866,dependency,unit-000423
+unit-000866,member-of,unit-001379
 unit-000866,needs,unit-000864
 unit-000866,produces,unit-000420
 unit-000866,status,active
