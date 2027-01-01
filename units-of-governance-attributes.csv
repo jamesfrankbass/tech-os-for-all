@@ -16737,6 +16737,7 @@ unit-000965,dependency,unit-000050
 unit-000965,dependency,unit-000688
 unit-000965,dependency,unit-000006
 unit-000965,dependency,unit-000411
+unit-000965,member-of,unit-001380
 unit-000966,unit-of-governance-type,rule
 unit-000966,value,"Each combined view must be shown as a view, never as a dataset."
 unit-000966,technical-statement,"A `combined-view` MUST show its own name, which no `read-dataset` or other view has, and MUST name each dataset it draws on. A list of datasets given to a reader MUST mark a combined view as a view and MUST leave it out of the count of datasets."
