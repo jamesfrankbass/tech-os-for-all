@@ -18100,6 +18100,7 @@ unit-001072,permission,unit-000049
 unit-001072,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001072,dependency,unit-000190
 unit-001072,dependency,unit-001068
+unit-001072,member-of,unit-001383
 unit-001072,value-type,text
 unit-001072,cardinality,at-most-one
 unit-001073,unit-of-governance-type,process-step
