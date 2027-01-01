@@ -22119,3 +22119,12 @@ unit-001398,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001398,member-of,unit-001392
 unit-001398,value-type,text
 unit-001398,cardinality,exactly-one
+unit-001399,unit-of-governance-type,parameter
+unit-001399,value,"A text naming what each fresh agent of one run answered, set by the step that starts it."
+unit-001399,technical-statement,"Each agent's answer, word for word, under its viewpoint or role. An agent that gave none MUST be named as having given none; an answer the starting agent wrote itself MUST be marked not independent."
+unit-001399,governed-by,unit-000001
+unit-001399,permission,unit-000049
+unit-001399,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001399,member-of,unit-001392
+unit-001399,value-type,text
+unit-001399,cardinality,exactly-one
