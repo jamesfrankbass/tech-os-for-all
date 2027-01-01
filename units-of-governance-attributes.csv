@@ -22169,3 +22169,14 @@ unit-001403,contains,unit-001399
 unit-001403,contains,unit-001400
 unit-001403,member-of,unit-001392
 unit-001403,dependency,unit-000273
+unit-001404,unit-of-governance-type,definition
+unit-001404,value,"A statement of how fresh agents, standing in for a person, voted on open choices."
+unit-001404,technical-statement,"The output of `hold-agent-vote`. It is never the person's yes, and MUST NOT be recorded as one. Rule `deliver-output-every-run` says how it is given when a value is missing."
+unit-001404,governed-by,unit-000001
+unit-001404,permission,unit-000049
+unit-001404,name-evidence,unit-000069: Transparency: names the vote by who casts it.
+unit-001404,contains,unit-001398
+unit-001404,contains,unit-001399
+unit-001404,contains,unit-001401
+unit-001404,member-of,unit-001392
+unit-001404,dependency,unit-000273
