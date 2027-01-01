@@ -21438,3 +21438,25 @@ unit-001361,dependency,unit-000050
 unit-001361,dependency,unit-000892
 unit-001361,dependency,unit-001355
 unit-001361,dependency,unit-000017
+unit-001362,unit-of-governance-type,process-step
+unit-001362,value,"Confirm the list with one word, or correct any line in your own words in one reply."
+unit-001362,technical-statement,"The agent MUST show `repository-checklist` and say that the reply is the one approval rule `register-checks` requires, and also approves making each repository and giving each access listed. The reply sets one `register-entry` for each repository, holding its `asset-kind`, `purpose`, `location`, `owning-account`, `two-step-sign-in`, `successor` and each `access-holder`, and one for each agent, holding the same and its `plan`, `monthly-fee` and `exit-route`. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask again for a detail the reply leaves out."
+unit-001362,governed-by,unit-000001
+unit-001362,permission,unit-000049
+unit-001362,name-evidence,unit-000072: An imperative verb names the action.
+unit-001362,needs,unit-001360
+unit-001362,produces,unit-000420
+unit-001362,status,active
+unit-001362,performer,person
+unit-001362,manual-reason,Only the owner decides who may read whose work. This safeguard stops an agent opening one person's sessions to another.
+unit-001362,dependency,unit-000423
+unit-001362,dependency,unit-000349
+unit-001362,dependency,unit-000350
+unit-001362,dependency,unit-000352
+unit-001362,dependency,unit-000353
+unit-001362,dependency,unit-000415
+unit-001362,dependency,unit-000416
+unit-001362,dependency,unit-000354
+unit-001362,dependency,unit-000355
+unit-001362,dependency,unit-000356
+unit-001362,dependency,unit-000358
