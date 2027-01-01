@@ -13509,6 +13509,7 @@ unit-000753,dependency,unit-000748
 unit-000753,dependency,unit-000750
 unit-000753,dependency,unit-000422
 unit-000753,dependency,unit-000871
+unit-000753,member-of,unit-001381
 unit-000754,unit-of-governance-type,rule
 unit-000754,value,Each file the owner keeps must be held in a declared file store.
 unit-000754,technical-statement,"Each file an `owner` keeps MUST be held in a `file-store`, held as `control-every-asset` requires, whose latest `file-store-proof-state` other than WAITING is CONFIRMED or FIXED. This does not cover a file held for a dataset, `repository` or program, an offline copy of a stored file, or a message attachment the owner has not said to keep. Once a store is proved, an `ai-agent` MUST put each file to keep in the one whose purpose fits, named as `file-store-approval` states. Files elsewhere when the `repository` first held this rule MUST be moved, or their place declared and proved, by `confirm-file-store`."
