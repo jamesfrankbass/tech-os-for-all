@@ -21403,3 +21403,19 @@ unit-001358,member-of,unit-000572
 unit-001358,dependency,unit-000803
 unit-001358,dependency,unit-000050
 unit-001358,dependency,unit-000017
+unit-001360,unit-of-governance-type,parameter
+unit-001360,value,"A text naming each repository a tech estate needs and who may use it, set by the step that drafts it."
+unit-001360,technical-statement,"In everyday words, without key names. One numbered line for each `repository` needed: the one holding the `estate-register`; one `reference-repository`, where anything from before exists; one `session-repository` per person an `ai-agent` works for; with who may open it, administrators and tasks included, who may write, and what happens now. Then one per such agent: its person, program, `host-account`, plan, monthly fee and closing. Each line MUST show kind, name, purpose, address, owning account, two-step sign-in, successor and each `tech-risk` reduced and added, marking details found, suggested or unknown. Apart, last: each suggested `variable`, four words at most, with its source."
+unit-001360,governed-by,unit-000001
+unit-001360,permission,unit-000049
+unit-001360,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001360,value-type,text
+unit-001360,cardinality,exactly-one
+unit-001360,dependency,unit-000145
+unit-001360,dependency,unit-000359
+unit-001360,dependency,unit-001356
+unit-001360,dependency,unit-001355
+unit-001360,dependency,unit-000050
+unit-001360,dependency,unit-000146
+unit-001360,dependency,unit-000317
+unit-001360,dependency,unit-000017
