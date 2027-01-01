@@ -21372,3 +21372,20 @@ unit-001355,dependency,unit-000316
 unit-001355,dependency,unit-000205
 unit-001355,dependency,unit-000210
 unit-001355,dependency,unit-000056
+unit-001356,unit-of-governance-type,definition
+unit-001356,value,A private repository that holds the indexes of what an owner had before their estate was set up.
+unit-001356,technical-statement,"A `repository` whose `repository-visibility` is private, used as the `dataset-store` of each `reference-index` of one `tech-estate`. It is an `estate-asset` of its own, apart from the repository that holds the `estate-register`. What it may hold of a `reference-item` is as `keep-reference-apart` states. An `owner` with nothing from before needs none."
+unit-001356,governed-by,unit-000001
+unit-001356,permission,unit-000049
+unit-001356,name-evidence,unit-000069: Transparency: names the repository by what it holds.
+unit-001356,member-of,unit-001149
+unit-001356,dependency,unit-000145
+unit-001356,dependency,unit-000194
+unit-001356,dependency,unit-000670
+unit-001356,dependency,unit-001262
+unit-001356,dependency,unit-000315
+unit-001356,dependency,unit-000316
+unit-001356,dependency,unit-000359
+unit-001356,dependency,unit-001219
+unit-001356,dependency,unit-001338
+unit-001356,dependency,unit-000047
