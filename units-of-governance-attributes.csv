@@ -13544,7 +13544,7 @@ unit-001156,allowed-value,repository
 unit-001156,allowed-value,both
 unit-001157,unit-of-governance-type,process-step
 unit-001157,value,Find out whether a briefed process exists already. Ask an owner who may write to the catalogue whether one it lacks is for it too.
-unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes doing nearly that work. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, if unclear; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination` as that record states."
+unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes nearly like it. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, unless the host shows it, suggesting no; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination`."
 unit-001157,governed-by,unit-000001
 unit-001157,permission,unit-000049
 unit-001157,name-evidence,unit-000072: An imperative verb names the action.
