@@ -2797,13 +2797,13 @@ unit-000215,member-of,unit-000209
 unit-000215,status,active
 unit-000215,dependency,unit-000057
 unit-000217,unit-of-governance-type,rule
-unit-000217,value,Each request must have the owner's triage before work on it starts.
-unit-000217,technical-statement,"A commit for a request MUST NOT be made while its `request-status` is new or declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
+unit-000217,value,"Each request must have the owner's triage before work on it, beyond a draft not yet shared, starts."
+unit-000217,technical-statement,"A commit for a request MUST NOT be shared while its `request-status` is new, nor made while it is declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
 unit-000217,governed-by,unit-000001
 unit-000217,permission,unit-000049
 unit-000217,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000217,scope,wherever-adopted
-unit-000217,rationale,Work started on a request the owner has not accepted spends effort the owner may not want spent.
+unit-000217,rationale,"Work shared on a request the owner has not accepted takes attention, and others may rely on it before the owner has decided."
 unit-000217,rule-execution,unit-000215
 unit-000217,dependency,unit-000210
 unit-000217,dependency,unit-000213
@@ -2811,6 +2811,7 @@ unit-000217,dependency,unit-000211
 unit-000217,dependency,unit-000212
 unit-000217,dependency,unit-000051
 unit-000217,member-of,unit-000209
+unit-000217,dependency,unit-000057
 unit-000218,unit-of-governance-type,rule
 unit-000218,value,"Each review round must take the first request in the request queue, or the request the owner names."
 unit-000218,technical-statement,"When a review round's first commit is made, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
