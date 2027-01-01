@@ -20819,6 +20819,7 @@ unit-001270,name-evidence,unit-000069: Transparency: names the output by what it
 unit-001270,contains,unit-001268
 unit-001270,contains,unit-000421
 unit-001270,contains,unit-001266
+unit-001270,member-of,unit-001384
 unit-001271,unit-of-governance-type,process-step
 unit-001271,value,Publish the capture option. Show each section to answer.
 unit-001271,technical-statement,"Placeholder until a program stands. It MUST build the `capture-option`, its program holding the wording apart from its logic, keyed by `page-language`, list each service of `known-service` in the order `service-order` gives, and publish it where only the `owner` and each person the owner names in the session can open it."
