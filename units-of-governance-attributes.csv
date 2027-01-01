@@ -11443,7 +11443,7 @@ unit-000607,dependency,unit-001204
 unit-000607,dependency,unit-000210
 unit-000607,dependency,unit-000213
 unit-000609,unit-of-governance-type,definition
-unit-000609,value,"A plan or record as agreed in a grill, with its why answers and agreed root cause, the decisions behind it and the person's authorisation."
+unit-000609,value,"A plan or record as agreed in a grill, with its why answers and root cause, the decisions behind it and the person's authorisation."
 unit-000609,technical-statement,The output of `conduct-grill-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
 unit-000609,governed-by,unit-000001
 unit-000609,permission,unit-000049
