@@ -20583,6 +20583,7 @@ unit-001247,dependency,unit-001243
 unit-001247,dependency,unit-001244
 unit-001247,dependency,unit-001245
 unit-001247,dependency,unit-001246
+unit-001247,member-of,unit-001384
 unit-001248,unit-of-governance-type,parameter
 unit-001248,value,"A choice naming which known services a capture page lists first, set by the owner."
 unit-001248,technical-statement,"Where the adopter's own `organisation` record holds `home-country`: local-first lists first the services whose `service-country` holds that country, then those holding ZZ; worldwide-first, the reverse. Where no such record holds it, services are listed by `service-group` alone, whatever this value. Suggested value: local-first."
