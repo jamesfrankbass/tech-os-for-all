@@ -14389,7 +14389,7 @@ unit-000824,member-of,unit-000572
 unit-000824,dependency,unit-001355
 unit-000825,unit-of-governance-type,governance-process
 unit-000825,value,Confirm that an agent's program opens and checks each session as recorded.
-unit-000825,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one program, on one machine, of one person's `ai-agent`, or every account of a group the program's settings cover; it sets up the `session-plugin` there, else in the person's. It has cause to run only where the person asks. Its steps meet `keep-instruction-file-minimal`, `run-own-commands`, `look-before-acting` and `declare-every-call`. A run MUST hold at most one stop for the person, besides re-showing altered replies; a test session only the person can open is asked for in it; it and each covered account's first `session` are checked next run."
+unit-000825,technical-statement,"Placeholder until it has run where adopted. Covers one program, on one machine, of one person's `ai-agent`, or every account of a group the program's settings cover; it sets up the `session-plugin` there, else in the person's. It runs only where the person asks or `confirm-tech-estate` or rule `test-session-before-work` requires it. Its steps meet `keep-instruction-file-minimal`, `run-own-commands`, `look-before-acting` and `declare-every-call`. A run MUST hold at most one stop for the person, besides re-showing altered replies; a test session only the person can open is asked for in it; it and each covered account's first `session` are checked next run."
 unit-000825,governed-by,unit-000001
 unit-000825,permission,unit-000049
 unit-000825,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
