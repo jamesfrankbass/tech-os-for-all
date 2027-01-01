@@ -11171,8 +11171,8 @@ unit-000584,session-hook,opening
 unit-000584,dependency,unit-000816
 unit-000584,dependency,unit-000002
 unit-000589,unit-of-governance-type,rule
-unit-000589,value,"Each response in a goal session or grill session must show its progress: share of tasks done, goal, step reached and what it waits for."
-unit-000589,technical-statement,"The progress part of each `response` in a `goal-session` or `grill-session` MUST hold: the share of tasks in `session-state` done, in per cent, or that none is set yet; the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process doing the work, each as its number among the call activities with cause to run, in `predecessor` order, their count, and what the step does in plain words; then working, waiting on you with what for, or done."
+unit-000589,value,"Each response in a goal or grill session must show its progress: tasks done, goal, step reached, stops left and what it waits for."
+unit-000589,technical-statement,"The progress part of each `response` in a `goal-session` or `grill-session` MUST hold: the per cent of tasks in `session-state` done, or that none is set; the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process doing the work, each as its number and count among call activities with cause to run, in `predecessor` order, and what it does; the stops left, as rule `limit-person-stops` counts them; then working, waiting on you with what for, or done."
 unit-000589,governed-by,unit-000001
 unit-000589,permission,unit-000049
 unit-000589,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -11188,6 +11188,7 @@ unit-000589,dependency,unit-000578
 unit-000589,member-of,unit-000572
 unit-000589,scope,wherever-adopted
 unit-000589,session-hook,pre-response
+unit-000589,dependency,unit-001423
 unit-000585,unit-of-governance-type,rule
 unit-000585,value,Each goal session must state its goal before its first change and start work without waiting for a reply.
 unit-000585,technical-statement,"In a `goal-session` the agent MUST give the person `session-goal` before its first action that changes anything, and MUST go on working without waiting for a reply. Where the agent's program shows the person nothing until the work ends, the first `response` MUST state `session-goal` in full, directly after the parts rule `order-response-parts` requires. The person MAY correct the goal at any time; the work then follows the corrected goal."
