@@ -22199,7 +22199,7 @@ unit-001406,permission,unit-000049
 unit-001406,name-evidence,unit-000069: Appropriateness: the established verb for attacking a plan as an opponent would.
 unit-001406,output,unit-001403
 unit-001406,member-of,unit-001392
-unit-001406,status,placeholder
+unit-001406,status,active
 unit-001406,dependency,unit-001393
 unit-001406,dependency,unit-001394
 unit-001406,dependency,unit-001405
