@@ -21519,3 +21519,11 @@ unit-001368,dependency,unit-000460
 unit-001368,dependency,unit-000539
 unit-001368,dependency,unit-000047
 unit-001368,dependency,unit-000160
+unit-001369,unit-of-governance-type,call-activity
+unit-001369,value,Run `connect-agent-account`.
+unit-001369,technical-statement,Call activity in `confirm-estate-repository`.
+unit-001369,governed-by,unit-000001
+unit-001369,permission,unit-000049
+unit-001369,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001369,runs,unit-000170
+unit-001369,part-of,unit-001368
