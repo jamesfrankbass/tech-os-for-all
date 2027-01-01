@@ -16903,6 +16903,7 @@ unit-000978,rationale,An entry undone by half leaves records that nobody entered
 unit-000978,dependency,unit-000969
 unit-000978,dependency,unit-000002
 unit-000978,rule-execution,unit-000974
+unit-000978,member-of,unit-001380
 unit-000978,scope,wherever-adopted
 unit-000979,unit-of-governance-type,rule
 unit-000979,value,"Each change made by an entry must be traceable to who sent it, by which way in and when."
