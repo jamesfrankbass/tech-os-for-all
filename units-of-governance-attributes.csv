@@ -21554,7 +21554,7 @@ unit-001364,dependency,unit-001360
 unit-001364,dependency,unit-000047
 unit-001365,unit-of-governance-type,process-step
 unit-001365,value,Have each AI agent write one test file where its sessions are kept and read it back.
-unit-001365,technical-statement,"For each `ai-agent` a person works with, the running agent MUST make a new one-time text and give it to that agent alone; where it cannot start that agent, its person MUST paste one message to it. That agent MUST itself write one file, in a folder named access-test of the person's `session-repository`, holding its `variable`, the time and that text, and read it back. The running agent MUST then check at the `repository-host` that each file is there and holds them. The files MUST be kept. The result MUST be as `repository-proof-state` states."
+unit-001365,technical-statement,"For each `ai-agent` a person works with, the running agent MUST make a new one-time text and give it to that agent alone; where it cannot start that agent, its person MUST paste one message to it. That agent MUST itself write one file, in a folder named access-test of its `assigned-repository`, holding its `variable`, the time and that text, and read it back. The running agent MUST then check at the `repository-host` that each file is there and holds them. The files MUST be kept. The result MUST be as `repository-proof-state` states."
 unit-001365,governed-by,unit-000001
 unit-001365,permission,unit-000049
 unit-001365,name-evidence,unit-000072: An imperative verb names the action.
@@ -21567,6 +21567,7 @@ unit-001365,dependency,unit-000050
 unit-001365,dependency,unit-001355
 unit-001365,dependency,unit-000017
 unit-001365,dependency,unit-000144
+unit-001365,dependency,unit-001389
 unit-001366,unit-of-governance-type,parameter
 unit-001366,value,"A text naming each AI agent a person works with that cannot yet write their sessions, set by the step that tests it."
 unit-001366,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only where each `ai-agent` that works for a person wrote its test file in its `assigned-repository`, as the `repository-host` shows, and read it back. An agent that works only with no person present keeps no person's `session`, and is left out. In later sessions, that file is the proof. It MUST be ACTION, naming the agent, the repository and what to do, otherwise."
