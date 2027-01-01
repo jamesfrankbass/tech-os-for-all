@@ -14083,8 +14083,8 @@ unit-000800,dependency,unit-000589
 unit-000800,dependency,unit-000592
 unit-000800,dependency,unit-000776
 unit-000801,unit-of-governance-type,rule
-unit-000801,value,Each decision put to the owner must first be understood by a fresh AI agent that sees only what the owner will see.
-unit-000801,technical-statement,"A fresh `ai-agent` is one started for this test, which has read nothing of the `session`. It MUST be given only the question, the context, the recommendation and each page the decision carries, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. One agent MAY test several decisions together."
+unit-000801,value,"Each decision put to the owner must first be understood by a fresh agent, where one can start, given only what the owner will see."
+unit-000801,technical-statement,"One `fresh-agent` MUST be given only the question, the context, the recommendation and each page the decision carries, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. Where none can be started, the agent MUST check it itself and say so. One agent MAY test several decisions together."
 unit-000801,governed-by,unit-000001
 unit-000801,permission,unit-000049
 unit-000801,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14093,9 +14093,8 @@ unit-000801,rule-execution,unit-000313
 unit-000801,session-hook,pre-response
 unit-000801,member-of,unit-000111
 unit-000801,scope,wherever-adopted
-unit-000801,dependency,unit-000050
 unit-000801,dependency,unit-000047
-unit-000801,dependency,unit-000302
+unit-000801,dependency,unit-001393
 unit-000802,unit-of-governance-type,rule
 unit-000802,value,Each goal session or grill session must have a title of two to five words that the person agreed.
 unit-000802,technical-statement,"The title names the outcome in two to five words. Where none is agreed, the first `response` of a `goal-session` or `grill-session` MUST propose one, and a reply that leaves it unchanged agrees it. A name the person gave the `session` is agreed: the agent MUST read the name the `session` has now before it sets one. An agreed title MUST change only with the person's yes."
