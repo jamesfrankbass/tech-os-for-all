@@ -18954,6 +18954,7 @@ unit-001140,permission,unit-000049
 unit-001140,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001140,dependency,unit-001139
 unit-001140,dependency,unit-001138
+unit-001140,member-of,unit-001149
 unit-001140,value-type,text
 unit-001140,cardinality,exactly-one
 unit-001141,unit-of-governance-type,process-step
