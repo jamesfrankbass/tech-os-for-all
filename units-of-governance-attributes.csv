@@ -16674,6 +16674,7 @@ unit-000946,dependency,unit-000944
 unit-000946,dependency,unit-000943
 unit-000946,dependency,unit-000945
 unit-000946,dependency,unit-000148
+unit-000946,member-of,unit-001382
 unit-000947,unit-of-governance-type,parameter
 unit-000947,value,"A text naming one page to publish and every value it needs, set by the step that drafts it."
 unit-000947,technical-statement,"States, for one page, new or changed: its name; each value its `page-register` record will hold; why each is suggested, or that the `owner` gave it; its approver; where its source is now and will be; whatever tells who a person is, named; its last published version, or none; what changes since; each `register-entry`, those for an undeclared `estate-asset`, person or `service-call` included; each other thing to change, and any old address to close; the `tech-risk` kinds reduced and added; each known weakness. It MUST hold no secret, as rule `no-secret-in-register` defines one."
