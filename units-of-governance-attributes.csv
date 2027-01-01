@@ -21820,6 +21820,20 @@ unit-001391,dependency,unit-000047
 unit-001391,dependency,unit-001170
 unit-001391,dependency,unit-000144
 unit-001391,dependency,unit-000145
+unit-001433,unit-of-governance-type,rule
+unit-001433,value,Each AI agent a person works with must be assigned to exactly one of that person's session repositories.
+unit-001433,technical-statement,"Each `ai-agent` a person works with MUST hold one `assigned-repository`, and MUST write that person's sessions to no `session-repository` but the one it names, as `keep-session-folder` states. Several agents of one person MAY be assigned to the same one. An agent at work before this rule MAY lack the key until the estate's repositories are next confirmed; until then it counts as assigned to the one its sessions are already in."
+unit-001433,governed-by,unit-000001
+unit-001433,permission,unit-000049
+unit-001433,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001433,rationale,"Where an agent may choose where it writes, sessions end up where someone else can read them, or where nobody finds them again (leak, loss)."
+unit-001433,rule-execution,unit-001368
+unit-001433,scope,wherever-adopted
+unit-001433,member-of,unit-000110
+unit-001433,dependency,unit-000050
+unit-001433,dependency,unit-001389
+unit-001433,dependency,unit-001355
+unit-001433,dependency,unit-000804
 unit-001434,unit-of-governance-type,rule
 unit-001434,value,Each AI agent must share no repository login with an agent assigned to another session repository.
 unit-001434,technical-statement,Two agents whose `assigned-repository` differs MUST NOT use the same `host-account`. An agent at work before this rule MAY keep a shared `host-account` until the estate's repositories are next confirmed.
