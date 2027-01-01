@@ -16,7 +16,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session` and `review-tech-estate` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session`, `review-tech-estate`, `stress-test`, `red-team` and `hold-agent-vote` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -80,6 +80,16 @@ Process `conduct-session` then runs each piece of work you ask for in these step
 For a goal, your agent tells you the goal before it changes anything and starts work without waiting. In a goal or a grill each reply opens with the same parts in the same order: the link to the page of the session, where there is one; the progress; how full the session is; what it needs from you; and what that decides. The details follow. It shows you, and asks, before any action that cannot be undone, spends money or reaches another person. It asks you each question once, tells you only what is new since its last reply, and gathers the results of work in the background into one reply where they can wait. It checks whatever it asks you to decide against every rule that binds it and what you want it for, repairs what fails, and says what it could not check. Where it asks you to approve several things, it puts them in named groups, each approved in one go, and leaves out of that yes whatever is doubtful, needs an answer or needs a yes of its own. It keeps a written state, and offers to continue in a new session only when the session is above the limit you set, its program has shortened what it holds, or you ask.
 
 Say "grill me" to have a plan or idea tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`. A record that an owner's change adds is drafted in words that suit any repository, and in the catalogue first where that owner may write there, unless it is for one repository alone.
+
+### Let agents test and decide before you do
+
+Your agent uses fresh agents, which have seen nothing of the session, to test its plans and settle the choices that would otherwise stop you.
+
+- **`stress-test`** finds where a plan fails, what it overlooked and what it contradicts.
+- **`red-team`** attacks a plan as the other party would.
+- **`hold-agent-vote`** settles the open choices that would otherwise stop you. You set how many agents vote and how many must agree: five of five, unless you say otherwise. One voter who says you must be asked is enough to leave a choice open. Where a choice stays open, can be undone and is not yours alone, your agent takes the answer easiest to undo and shows you at the end; otherwise it waits for you.
+
+No vote decides a goal, a merge, exact wording, a value you set, or anything that cannot be undone, spends money or reaches another person. Your final approval shows what was settled by vote and what the vote left unsettled, and you can overturn any of it. Where your agent's program allows it, a program logs each run with what it cost. The records are in the collection `decision-testing`.
 
 ## Changing this repository
 
