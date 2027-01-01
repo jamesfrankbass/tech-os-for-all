@@ -18462,6 +18462,7 @@ unit-001020,governed-by,unit-000001
 unit-001020,permission,unit-000049
 unit-001020,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001020,dependency,unit-000047
+unit-001020,member-of,unit-001383
 unit-001020,value-type,text
 unit-001020,cardinality,exactly-one
 unit-001078,unit-of-governance-type,governance-process
