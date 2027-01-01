@@ -4335,6 +4335,7 @@ unit-000323,rule-execution,unit-000318
 unit-000323,dependency,unit-000315
 unit-000323,dependency,unit-000316
 unit-000323,dependency,unit-000317
+unit-000323,member-of,unit-001149
 unit-000323,scope,wherever-adopted
 unit-000324,unit-of-governance-type,rule
 unit-000324,value,Each choice of estate asset must state the tech risk it reduces and the tech risk it adds.
