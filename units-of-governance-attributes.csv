@@ -18707,6 +18707,7 @@ unit-001095,governed-by,unit-000001
 unit-001095,permission,unit-000049
 unit-001095,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001095,dependency,unit-001094
+unit-001095,member-of,unit-001378
 unit-001096,unit-of-governance-type,definition
 unit-001096,value,"The level of browser access at which whoever holds a private link, or a password shared by many, may read the page."
 unit-001096,technical-statement,"The level after `rendered-page`. The link or shared password is a secret: the person seals it as rule `seal-each-secret` states, and a declared `scheduled-task` opens the page with it, as `read-own-secret` allows. Where it stops working, the agent asks for a new one, sealed."
