@@ -22217,3 +22217,14 @@ unit-001407,dependency,unit-001395
 unit-001407,dependency,unit-001396
 unit-001407,dependency,unit-001394
 unit-001407,dependency,unit-000002
+unit-001408,unit-of-governance-type,process-step
+unit-001408,value,"Write what each fresh agent gets. Use the brief for this kind of work, where there is one."
+unit-001408,technical-statement,"The agent MUST use the `agent-brief` for the work where one exists, and the process's own numbers and viewpoints where none does. Where the run is a vote, its sources MUST include the person's earlier decisions on the subject. `agent-assignment` holds what its record states."
+unit-001408,governed-by,unit-000001
+unit-001408,permission,unit-000049
+unit-001408,name-evidence,unit-000072: An imperative verb names the action.
+unit-001408,produces,unit-001398
+unit-001408,member-of,unit-001392
+unit-001408,status,active
+unit-001408,performer,agent
+unit-001408,dependency,unit-001394
