@@ -21389,3 +21389,17 @@ unit-001356,dependency,unit-000359
 unit-001356,dependency,unit-001219
 unit-001356,dependency,unit-001338
 unit-001356,dependency,unit-000047
+unit-001358,unit-of-governance-type,rule
+unit-001358,value,"Each session folder must name each AI agent that writes in it, one at a time."
+unit-001358,technical-statement,"Each `session-folder` MUST name the `ai-agent` that writes in it, by its `variable` once it is declared. Another agent MUST NOT write there, unless the person has it continue that work; it MUST then first add its own name and the time, and the earlier agent MUST NOT write there again until the person gives the work back."
+unit-001358,governed-by,unit-000001
+unit-001358,permission,unit-000049
+unit-001358,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001358,rationale,"Two agents writing in one folder overwrite each other's state, and nobody can tell which of them did what (loss, error)."
+unit-001358,rule-execution,unit-000313
+unit-001358,session-hook,pre-action
+unit-001358,scope,wherever-adopted
+unit-001358,member-of,unit-000572
+unit-001358,dependency,unit-000803
+unit-001358,dependency,unit-000050
+unit-001358,dependency,unit-000017
