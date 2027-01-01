@@ -21643,6 +21643,7 @@ unit-001340,technical-statement,"Before asking the `owner` how a piece of work w
 unit-001340,governed-by,unit-000001
 unit-001340,permission,unit-000049
 unit-001340,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001340,member-of,unit-001384
 unit-001340,session-hook,pre-action
 unit-001340,rationale,The owner already handed the material over. Asking again for what was captured wastes their time and invites an answer that differs from the record (error).
 unit-001340,rule-execution,unit-001333
