@@ -14085,7 +14085,7 @@ unit-001163,dependency,unit-000047
 unit-001163,dependency,unit-000002
 unit-000816,unit-of-governance-type,definition
 unit-000816,value,"The text that a program gives an AI agent as a session opens, before the agent acts, and again each time its context was shortened."
-unit-000816,technical-statement,"Given at each `session`'s opening and each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. They are read from the `main-branch` of the `catalogue`'s own `repository` where the session works in it, else of the `owner`'s own; each working rule from the owner's own. A `repository-user` reads them, never working rules, in the `dataset-view` named for them at setup. Failing that, it is the dated last copy. A rule naming no hook binds too, read where its `record` is."
+unit-000816,technical-statement,"Given at each `session`'s opening and each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. Read from the `main-branch` of the `catalogue`'s own `repository` where the session works in it, else of the `owner`'s own; working rules from the owner's own. A `repository-user` reads them, never working rules, in the `dataset-view` named for them at setup. Failing that, it is the dated last copy, for them given at setup. A rule naming no hook binds too, read where its `record` is."
 unit-000816,governed-by,unit-000001
 unit-000816,permission,unit-000049
 unit-000816,name-evidence,unit-000069: Transparency: names the text by when it is given.
