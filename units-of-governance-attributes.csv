@@ -12589,6 +12589,7 @@ unit-000694,dependency,unit-000423
 unit-000694,dependency,unit-000047
 unit-000694,dependency,unit-000460
 unit-000694,dependency,unit-000693
+unit-000694,member-of,unit-001380
 unit-000694,needs,unit-000689
 unit-000694,produces,unit-000690
 unit-000694,produces,unit-000420
