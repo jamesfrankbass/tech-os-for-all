@@ -20262,6 +20262,7 @@ unit-001221,governed-by,unit-000001
 unit-001221,permission,unit-000049
 unit-001221,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001221,dependency,unit-000047
+unit-001221,member-of,unit-001382
 unit-001221,value-type,text
 unit-001221,cardinality,exactly-one
 unit-001222,unit-of-governance-type,parameter
