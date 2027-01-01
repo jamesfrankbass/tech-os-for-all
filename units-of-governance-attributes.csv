@@ -21500,7 +21500,7 @@ unit-001361,dependency,unit-001355
 unit-001361,dependency,unit-000017
 unit-001362,unit-of-governance-type,process-step
 unit-001362,value,"Confirm the list with one word, or correct any line in your own words in one reply."
-unit-001362,technical-statement,"The agent MUST show `repository-checklist` and say that the reply is the one approval rule `register-checks` requires, and also approves making each repository and giving each access listed. The reply sets one `register-entry` for each repository, holding its `asset-kind`, `purpose`, `location`, `owning-account`, `two-step-sign-in`, `successor` and each `access-holder`, and one for each agent, holding the same and its `plan`, `monthly-fee` and `exit-route`. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask again for a detail the reply leaves out."
+unit-001362,technical-statement,"The agent MUST show `repository-checklist` and say that the reply is the one approval rule `register-checks` requires, and also approves making each repository and giving each access listed. The reply sets one `register-entry` for each repository, holding its `asset-kind`, `purpose`, `location`, `owning-account`, `two-step-sign-in`, `successor` and each `access-holder`, and one for each agent, holding the same and its `plan`, `monthly-fee`, `exit-route`, `assigned-repository` and `use-only`. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask again for a detail the reply leaves out."
 unit-001362,governed-by,unit-000001
 unit-001362,permission,unit-000049
 unit-001362,name-evidence,unit-000072: An imperative verb names the action.
@@ -21520,6 +21520,8 @@ unit-001362,dependency,unit-000354
 unit-001362,dependency,unit-000355
 unit-001362,dependency,unit-000356
 unit-001362,dependency,unit-000358
+unit-001362,dependency,unit-001389
+unit-001362,dependency,unit-001390
 unit-001363,unit-of-governance-type,process-step
 unit-001363,value,Make each repository approved and give each person and agent its access. Guide the owner through what the agent may not do.
 unit-001363,technical-statement,"The agent MUST make each `repository` the reply to `repository-checklist` approved, private, and give each access it approved, at the lowest level that allows the work. What its `agent-connection` may not do is an `owner-action`, guided as rule `guide-each-screen` requires. It MUST NOT change the `repository-visibility` of an existing repository, or withdraw an access, unless the reply named it. It MUST then read each repository's visibility and access list again. The result MUST be as `repository-access-state` states."
