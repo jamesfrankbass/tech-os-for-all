@@ -21366,8 +21366,8 @@ unit-001348,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001348,runs,unit-000170
 unit-001348,part-of,unit-001333
 unit-001355,unit-of-governance-type,definition
-unit-001355,value,A private repository that holds the sessions of one person.
-unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person, whichever `ai-agent`, account, program or machine ran the `session`, the list of those sessions, a copy of each report on the session setup of those agents, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
+unit-001355,value,A private repository that holds the sessions one person has with the AI agents assigned to it.
+unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person with each `ai-agent` assigned to it, on whichever program or machine the `session` ran, the list of those sessions, a copy of each report on the session setup of those agents, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
 unit-001355,governed-by,unit-000001
 unit-001355,permission,unit-000049
 unit-001355,name-evidence,unit-000069: Transparency: names the repository by what it holds.
