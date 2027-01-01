@@ -17723,6 +17723,7 @@ unit-001041,dependency,unit-000170
 unit-001041,dependency,unit-000350
 unit-001041,dependency,unit-000422
 unit-001041,dependency,unit-000420
+unit-001041,member-of,unit-001383
 unit-001042,unit-of-governance-type,governance-process
 unit-001042,value,Close an estate asset that is no longer used.
 unit-001042,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `estate-asset` the `estate-register` holds, other than a `domain-name`, which `keep-every-domain-name` keeps. One not held is declared first, by `confirm-estate-register`. Where and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `justify-by-tech-risk`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. `record-register-entry` MUST NOT run before `asset-closure-state` is CONFIRMED or FIXED. A run MUST hold at most two stops for the owner, beside the agent connection: the approval, then one list of what only the owner can do."
