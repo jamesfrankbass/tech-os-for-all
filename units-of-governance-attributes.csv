@@ -4155,8 +4155,8 @@ unit-000310,dependency,unit-000302
 unit-000310,dependency,unit-000305
 unit-000310,member-of,unit-000572
 unit-000311,unit-of-governance-type,definition
-unit-000311,value,"A session in which the agent interviews the person relentlessly on a plan or idea, down every decision tree, until both agree the outcome."
-unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree is left unanswered, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise."
+unit-000311,value,"A session in which the agent interviews the person relentlessly on a plan or idea, within the stops left, until both agree the outcome."
+unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree, or no stop but final approval, is left, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise. The goal of the session is that outcome in writing; making what it describes is a later run, unless the person told the agent to build it."
 unit-000311,governed-by,unit-000001
 unit-000311,permission,unit-000049
 unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
