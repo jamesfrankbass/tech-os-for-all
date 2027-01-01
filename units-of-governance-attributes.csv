@@ -5914,7 +5914,7 @@ unit-000374,part-of,unit-000369
 unit-000374,predecessor,unit-000424
 unit-000379,unit-of-governance-type,definition
 unit-000379,value,"A statement of which steps of setting up a tech estate are confirmed, waiting, not needed or not built."
-unit-000379,technical-statement,"The output of `confirm-tech-estate`. One numbered line for each `governance-process` it runs, in step order: that process's `value`, then the first state that fits. Not needed: the `owner` last said the estate does without it. Not built: the process is a `placeholder`. Confirmed: its `output` shows it. Waiting on the owner: that output holds an ACTION result or unanswered question, which the line names. Waiting: it holds a WAITING result. Not run: otherwise. Line one counts each state. The estate is confirmed when every line is confirmed or not needed. It also holds `owner-action-reply` and MUST be recorded with `estate-choice-reply`."
+unit-000379,technical-statement,"The output of `confirm-tech-estate`. One numbered line for each `governance-process` it runs, in step order: that process's `value`, then the first state that fits. Not needed: the `owner` last said the estate does without it. Not built: the process is a `placeholder`. Confirmed: each run's `output` shows it. Waiting on the owner: one holds an ACTION result or unanswered question, which the line names. Waiting: one holds a WAITING result. Not run: otherwise. Line one counts each state. The estate is confirmed when every line is confirmed or not needed. It also holds `owner-action-reply` and MUST be recorded with `estate-choice-reply`."
 unit-000379,governed-by,unit-000001
 unit-000379,permission,unit-000049
 unit-000379,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -5949,6 +5949,8 @@ unit-000379,contains,unit-001005
 unit-000379,contains,unit-001116
 unit-000379,contains,unit-000973
 unit-000379,contains,unit-001077
+unit-000379,contains,unit-001367
+unit-000379,contains,unit-000824
 unit-000380,unit-of-governance-type,governance-process
 unit-000380,value,Confirm each person with access is declared and each asset is protected.
 unit-000380,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `person-register` and the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
