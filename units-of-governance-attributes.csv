@@ -21527,3 +21527,12 @@ unit-001369,permission,unit-000049
 unit-001369,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001369,runs,unit-000170
 unit-001369,part-of,unit-001368
+unit-001370,unit-of-governance-type,call-activity
+unit-001370,value,Run `draft-repository-checklist`.
+unit-001370,technical-statement,Call activity in `confirm-estate-repository`.
+unit-001370,governed-by,unit-000001
+unit-001370,permission,unit-000049
+unit-001370,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001370,runs,unit-001361
+unit-001370,part-of,unit-001368
+unit-001370,predecessor,unit-001369
