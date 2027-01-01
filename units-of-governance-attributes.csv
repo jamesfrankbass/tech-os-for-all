@@ -20747,6 +20747,7 @@ unit-001263,dependency,unit-000968
 unit-001263,dependency,unit-001218
 unit-001263,dependency,unit-001247
 unit-001263,dependency,unit-000969
+unit-001263,member-of,unit-001384
 unit-001264,unit-of-governance-type,definition
 unit-001264,value,The entry option that walks a person through each approved action for each asset.
 unit-001264,technical-statement,"An `entry-option` set up as `capture-option` is. It shows one checklist for each asset, the `password-manager` first, then the most dangerous first. Each line is guided as rule `guide-each-screen` requires: it links to the exact page, says why, and is struck out when done. A finished checklist is sent as an `entry` and starts a run that secures that asset, while the person goes on. It asks for no secret: a secret is sealed on the page that `make-secret-page` makes."
