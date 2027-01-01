@@ -22137,3 +22137,13 @@ unit-001400,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001400,member-of,unit-001392
 unit-001400,value-type,text
 unit-001400,cardinality,exactly-one
+unit-001401,unit-of-governance-type,parameter
+unit-001401,value,"A text naming how each open choice came out of a vote, set by the step that counts it."
+unit-001401,technical-statement,"For each `open-choice`: the count for each answer, or that nobody voted; settled, with the answer, or not settled; and where not settled, the answer taken meanwhile or that it waits for the person. One left out of the vote is listed as small, with the answer taken, or as the person's."
+unit-001401,governed-by,unit-000001
+unit-001401,permission,unit-000049
+unit-001401,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001401,member-of,unit-001392
+unit-001401,value-type,text
+unit-001401,cardinality,exactly-one
+unit-001401,dependency,unit-001395
