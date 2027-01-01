@@ -22055,3 +22055,9 @@ unit-001435,dependency,unit-000050
 unit-001435,dependency,unit-000316
 unit-001435,dependency,unit-000002
 unit-001435,dependency,unit-000359
+unit-001392,unit-of-governance-type,collection
+unit-001392,value,"A collection of the records about testing plans, settling choices and finishing work with few stops for the person."
+unit-001392,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-001392,governed-by,unit-000001
+unit-001392,permission,unit-000049
+unit-001392,name-evidence,unit-000069: Transparency: names the topic by the work its records describe.

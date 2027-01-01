@@ -1363,3 +1363,4 @@ unit-001391,confine-use-only-agent
 unit-001433,assign-session-repository
 unit-001434,separate-agent-login
 unit-001435,declare-agent-per-person
+unit-001392,decision-testing
