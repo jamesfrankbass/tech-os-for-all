@@ -20734,6 +20734,7 @@ unit-001262,dependency,unit-001257
 unit-001262,dependency,unit-001258
 unit-001262,dependency,unit-001259
 unit-001262,dependency,unit-001260
+unit-001262,member-of,unit-001384
 unit-001263,unit-of-governance-type,definition
 unit-001263,value,"The entry option on which a person gives every capture answer, one asset at a time."
 unit-001263,technical-statement,"An `entry-option` that `confirm-entry-option` sets up, on an `entry-surface`. It shows six sections: devices; sign-ins; the `password-manager`; second proofs; the wall of services, drawn from `known-service`; and where keys may lie. A person answers one asset at a time and MAY save and go on later. Each finished part is sent as an `entry` and starts a run of `capture-reference-estate` for it while the person goes on. It MUST say beside each box never to type a password, and MUST refuse and clear anything shaped like one."
