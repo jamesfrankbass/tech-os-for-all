@@ -14456,7 +14456,7 @@ unit-000823,dependency,unit-000302
 unit-000823,dependency,unit-000303
 unit-000824,unit-of-governance-type,definition
 unit-000824,value,A statement of whether an agent's program opens and checks each session as the records say.
-unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers, and a copy in the agent's `session-repository`, once there is one. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
+unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers, and a copy in the agent's `session-repository`, once there is one. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. It MUST also name what rule `log-agent-run` requires there. Where it is not confirmed, it MUST say what is still to do and by whom."
 unit-000824,governed-by,unit-000001
 unit-000824,permission,unit-000049
 unit-000824,name-evidence,unit-000069: Transparency: names the output by what it is.
