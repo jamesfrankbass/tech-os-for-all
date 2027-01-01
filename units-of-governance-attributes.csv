@@ -8418,6 +8418,7 @@ unit-000471,dependency,unit-000461
 unit-000471,dependency,unit-000466
 unit-000471,dependency,unit-000047
 unit-000471,dependency,unit-000050
+unit-000471,member-of,unit-001382
 unit-000471,scope,wherever-adopted
 unit-000472,unit-of-governance-type,rule
 unit-000472,value,"Each text must stand out from its background by the contrast minimum, on light and on dark pages."
