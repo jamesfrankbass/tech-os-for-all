@@ -20477,6 +20477,7 @@ unit-001265,dependency,unit-000047
 unit-001265,dependency,unit-000375
 unit-001265,dependency,unit-000350
 unit-001265,dependency,unit-001225
+unit-001265,member-of,unit-001377
 unit-001266,unit-of-governance-type,parameter
 unit-001266,value,"A text naming what one person answered about one asset on the capture option, set by the person who answers."
 unit-001266,technical-statement,"One `entry` of the `capture-option`, for one asset and one person: the answers of each section that person finished, and each `register-entry` they make. It is kept where the option keeps its entries. It MUST NOT hold a password, a recovery code or a key; an answer shaped like one is refused. One value for each asset a person sends."
