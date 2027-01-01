@@ -22158,3 +22158,14 @@ unit-001402,contains,unit-001399
 unit-001402,contains,unit-001400
 unit-001402,member-of,unit-001392
 unit-001402,dependency,unit-000273
+unit-001403,unit-of-governance-type,definition
+unit-001403,value,"A statement of how the other party would attack a plan, with what was done about each attack."
+unit-001403,technical-statement,The output of `red-team`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-001403,governed-by,unit-000001
+unit-001403,permission,unit-000049
+unit-001403,name-evidence,unit-000069: Transparency: names the statement by the test it reports.
+unit-001403,contains,unit-001398
+unit-001403,contains,unit-001399
+unit-001403,contains,unit-001400
+unit-001403,member-of,unit-001392
+unit-001403,dependency,unit-000273
