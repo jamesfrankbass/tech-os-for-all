@@ -21876,6 +21876,7 @@ unit-001361,technical-statement,"The agent MUST read the `person-register`, `org
 unit-001361,governed-by,unit-000001
 unit-001361,permission,unit-000049
 unit-001361,name-evidence,unit-000072: An imperative verb names the action.
+unit-001361,member-of,unit-001149
 unit-001361,needs,unit-000147
 unit-001361,produces,unit-001360
 unit-001361,status,active
