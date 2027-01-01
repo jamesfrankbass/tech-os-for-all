@@ -22147,3 +22147,14 @@ unit-001401,member-of,unit-001392
 unit-001401,value-type,text
 unit-001401,cardinality,exactly-one
 unit-001401,dependency,unit-001395
+unit-001402,unit-of-governance-type,definition
+unit-001402,value,"A statement of where a plan fails, what it overlooked and what it contradicts, with what was done about each."
+unit-001402,technical-statement,The output of `stress-test`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-001402,governed-by,unit-000001
+unit-001402,permission,unit-000049
+unit-001402,name-evidence,unit-000069: Transparency: names the statement by the test it reports.
+unit-001402,contains,unit-001398
+unit-001402,contains,unit-001399
+unit-001402,contains,unit-001400
+unit-001402,member-of,unit-001392
+unit-001402,dependency,unit-000273
