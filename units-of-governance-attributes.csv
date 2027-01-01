@@ -8373,6 +8373,7 @@ unit-000467,dependency,unit-000466
 unit-000467,dependency,unit-000461
 unit-000467,dependency,unit-000463
 unit-000467,dependency,unit-000375
+unit-000467,member-of,unit-001382
 unit-000468,unit-of-governance-type,definition
 unit-000468,value,A number from 1 to 21 stating how clearly one colour stands out from another.
 unit-000468,technical-statement,"For two colours, (L1 + 0.05) / (L2 + 0.05), where L1 is the relative luminance of the lighter colour and L2 that of the darker, each as the published standard ISO/IEC 40500 defines relative luminance for the sRGB colour space."
