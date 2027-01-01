@@ -19101,7 +19101,7 @@ unit-001169,dependency,unit-000145
 unit-001169,member-of,unit-000109
 unit-001170,unit-of-governance-type,definition
 unit-001170,value,"The role of a person or agent that uses what a repository offers and has no permission to change its records, registers or programs."
-unit-001170,technical-statement,"A `role` held toward one `repository`, whatever the `person-role`. Each person who uses it holds it, except the `owner` and each `authorised-writer`; an `ai-agent` holds it in each `session` where the person it works for holds it, whatever its own access. It carries only the permissions the `owner` gave, and none to change the `repository`. Adding data to a dataset, in a way the `owner` opened to users, is use. Changing a `unit-of-governance`, a `register` or a program is not."
+unit-001170,technical-statement,"A `role` held toward one `repository`, whatever the `person-role`. Each person who uses it holds it, except the `owner` and each `authorised-writer`; an `ai-agent` holds it in each `session` where the person it works for holds it, whatever its own access. Whatever the above, an agent holding `use-only` yes, and its person in its sessions, hold it toward each `repository` but its `assigned-repository`. It carries only permissions the `owner` gave, none to change the `repository`. Adding data to a dataset as the `owner` opened to users is use. Changing a `unit-of-governance`, a `register` or a program is not."
 unit-001170,governed-by,unit-000001
 unit-001170,permission,unit-000049
 unit-001170,name-evidence,unit-000069: Appropriateness: user is the everyday term for a person who uses a thing and does not run it.
@@ -19115,6 +19115,8 @@ unit-001170,dependency,unit-000008
 unit-001170,dependency,unit-000048
 unit-001170,dependency,unit-000302
 unit-001170,member-of,unit-000110
+unit-001170,dependency,unit-001390
+unit-001170,dependency,unit-001389
 unit-001171,unit-of-governance-type,rule
 unit-001171,value,"Each record an owner's change adds must be drafted in words suiting any repository, and in the catalogue first where that owner may write there."
 unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process` and each record it uses are written as rule `share-proven-process` states."
