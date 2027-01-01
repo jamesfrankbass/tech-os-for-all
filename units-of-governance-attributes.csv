@@ -5399,6 +5399,7 @@ unit-000359,dependency,unit-001237
 unit-000359,dependency,unit-001238
 unit-000359,dependency,unit-001389
 unit-000359,dependency,unit-001390
+unit-000359,member-of,unit-001149
 unit-000360,unit-of-governance-type,parameter
 unit-000360,value,"A text naming each estate asset found, with the details known of it, set by the step that drafts it."
 unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line names the asset and says, in everyday words and without the name of a key, each detail that `estate-register` lists, `name-destination` apart, as held, suggested or not known. Lines come in two groups. First, each new asset for which the agent can give every value its record needs to declare it, as `estate-register` defines. Then every other line. Each new `variable` the agent suggests follows apart, marked so, with its source."
