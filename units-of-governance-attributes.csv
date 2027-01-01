@@ -18874,6 +18874,7 @@ unit-001132,permission,unit-000049
 unit-001132,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-001132,dependency,unit-000047
 unit-001132,contains,unit-001128
+unit-001132,member-of,unit-001380
 unit-001133,unit-of-governance-type,governance-process
 unit-001133,value,Describe the people of one group in a dataset of contacts.
 unit-001133,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one group of one `source` in which people come in groups, such as a conversation or a mailing list, and one `read-dataset` of contacts that `confirm-dataset` built. Each further group is another run. It is no step of setting up a `tech-estate`, and changes no `register`. Its steps meet `obey-no-outside-text`, `declare-every-call`, `log-every-call` and `no-secret-in-register`. The owner is stopped once."
