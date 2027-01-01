@@ -20831,6 +20831,7 @@ unit-001264,dependency,unit-001218
 unit-001264,dependency,unit-000460
 unit-001264,dependency,unit-000969
 unit-001264,dependency,unit-000868
+unit-001264,member-of,unit-001384
 unit-001265,unit-of-governance-type,definition
 unit-001265,value,"The published page stating every captured asset and whether it is protected, with no secret on it."
 unit-001265,technical-statement,"A `published-page`, made anew each time an asset is secured, and published only where the `owner` chose, as rule `keep-register-private` allows. It lists each asset by name, with its `purpose` and whether it is protected, each `sign-in-name` masked. It carries its date and MAY be printed. It MUST NOT show a weakness, a password location or any secret."
