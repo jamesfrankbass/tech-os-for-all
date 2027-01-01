@@ -10547,6 +10547,7 @@ unit-000525,dependency,unit-000045
 unit-000525,dependency,unit-000501
 unit-000525,dependency,unit-000502
 unit-000525,dependency,unit-000047
+unit-000525,member-of,unit-001378
 unit-000525,scope,wherever-adopted
 unit-000526,unit-of-governance-type,rule
 unit-000526,value,"Each service call must be declared as one kind only: read, write or delete."
