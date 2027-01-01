@@ -21616,3 +21616,12 @@ unit-001373,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001373,runs,unit-000422
 unit-001373,part-of,unit-001368
 unit-001373,predecessor,unit-001372
+unit-001374,unit-of-governance-type,call-activity
+unit-001374,value,Run `prove-repository-access`.
+unit-001374,technical-statement,Call activity in `confirm-estate-repository`.
+unit-001374,governed-by,unit-000001
+unit-001374,permission,unit-000049
+unit-001374,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001374,runs,unit-001365
+unit-001374,part-of,unit-001368
+unit-001374,predecessor,unit-001373
