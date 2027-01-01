@@ -21410,8 +21410,8 @@ unit-001356,dependency,unit-001219
 unit-001356,dependency,unit-001338
 unit-001356,dependency,unit-000047
 unit-001357,unit-of-governance-type,rule
-unit-001357,value,Each person an AI agent works for must have one private repository for their sessions and nobody else's.
-unit-001357,technical-statement,"Each person for whom an `ai-agent` of the `tech-estate` works MUST have exactly one `session-repository`, and each such agent MUST write that person's sessions there as `keep-session-folder` states, under every account it uses. An earlier list of those sessions MUST be moved there. Only these MAY open it: that person, those agents, the `owner`, an administrator of the account that owns it whom the `repository-host` always lets in, and, to read only, the `owner`'s own agent and a declared `scheduled-task`, each where a `rule` or a process it runs requires it to."
+unit-001357,value,Each person an AI agent works for must have a private repository for their sessions and nobody else's.
+unit-001357,technical-statement,"Each person for whom an `ai-agent` of the `tech-estate` works MUST have at least one `session-repository`. Each such agent MUST write those sessions as `keep-session-folder` states and, unless it holds `use-only` yes, move its own earlier list there. Only these MAY open it: that person, the agents assigned to it, the `owner`, an administrator of the account that owns it whom the `repository-host` always lets in, and, to read only, a declared `scheduled-task` and the `owner`'s agents without `use-only` yes, where a `rule` or process requires it."
 unit-001357,governed-by,unit-000001
 unit-001357,permission,unit-000049
 unit-001357,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -21427,6 +21427,7 @@ unit-001357,dependency,unit-000047
 unit-001357,dependency,unit-000144
 unit-001357,dependency,unit-000437
 unit-001357,dependency,unit-000010
+unit-001357,dependency,unit-001390
 unit-001358,unit-of-governance-type,rule
 unit-001358,value,"Each session folder must name each AI agent that writes in it, one at a time."
 unit-001358,technical-statement,"Each `session-folder` MUST name the `ai-agent` that writes in it, by its `variable` once it is declared. Another agent MUST NOT write there, unless it is assigned to the same `session-repository` and the person has it continue that work; it MUST then first add its own name and the time, and the earlier agent MUST NOT write there again until the person gives the work back."
