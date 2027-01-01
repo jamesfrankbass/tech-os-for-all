@@ -21649,3 +21649,14 @@ unit-001374,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001374,runs,unit-001365
 unit-001374,part-of,unit-001368
 unit-001374,predecessor,unit-001373
+unit-001375,unit-of-governance-type,call-activity
+unit-001375,value,Run `confirm-estate-repository`.
+unit-001375,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001375,governed-by,unit-000001
+unit-001375,permission,unit-000049
+unit-001375,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001375,answered-by,unit-001146
+unit-001375,answered-by,unit-001148
+unit-001375,runs,unit-001368
+unit-001375,part-of,unit-000318
+unit-001375,predecessor,unit-000396
