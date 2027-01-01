@@ -22188,7 +22188,7 @@ unit-001405,permission,unit-000049
 unit-001405,name-evidence,unit-000069: Appropriateness: the established term for testing something under load until it fails.
 unit-001405,output,unit-001402
 unit-001405,member-of,unit-001392
-unit-001405,status,placeholder
+unit-001405,status,active
 unit-001405,dependency,unit-001393
 unit-001405,dependency,unit-001394
 unit-001406,unit-of-governance-type,governance-process
