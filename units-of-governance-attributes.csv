@@ -18779,6 +18779,7 @@ unit-001103,governed-by,unit-000001
 unit-001103,permission,unit-000049
 unit-001103,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001103,dependency,unit-001102
+unit-001103,member-of,unit-001378
 unit-001104,unit-of-governance-type,definition
 unit-001104,value,The attribute on an estate asset's record naming the highest level at which an agent may open its website in a browser.
 unit-001104,technical-statement,"Key `browser-access-level`. Value: the name of one level, each defined by the record of that name, which says which level it follows; `open-page` is the lowest. A value allows each lower level too. Where no record of the site holds one, `human-check` is the highest allowed."
