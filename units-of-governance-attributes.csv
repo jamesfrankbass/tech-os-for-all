@@ -22426,3 +22426,19 @@ unit-001427,member-of,unit-001392
 unit-001427,dependency,unit-001394
 unit-001427,dependency,unit-000145
 unit-001427,dependency,unit-000578
+unit-001428,unit-of-governance-type,rule
+unit-001428,value,"Each run of a process by fresh agents must be logged by a program, where one can, with its message and as its own record."
+unit-001428,technical-statement,"A program MUST read from the agent program's own files which processes ran. Where a dataset of a session's messages is kept, the message's record MUST name them. A record for each run MUST hold: the process, `agent-brief`, `session`, message, number of agents, model, tokens, time and how many answered. The agent MUST add: findings repaired and left open; choices settled, left open or overturned; whether the `agent-brief` passed. Where no program can, the agent MUST note each in `session-state`, or else the `response`, as its own word. `session-setup-report`, if any, MUST name where both are kept."
+unit-001428,governed-by,unit-000001
+unit-001428,permission,unit-000049
+unit-001428,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001428,rationale,Nobody can tell whether the runs are worth what they cost where only the agent says they happened (cost).
+unit-001428,scope,wherever-adopted
+unit-001428,rule-execution,unit-000313
+unit-001428,session-hook,pre-response
+unit-001428,member-of,unit-001392
+unit-001428,dependency,unit-001394
+unit-001428,dependency,unit-000302
+unit-001428,dependency,unit-000578
+unit-001428,dependency,unit-000303
+unit-001428,dependency,unit-000824
