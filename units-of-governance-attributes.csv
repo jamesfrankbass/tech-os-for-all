@@ -21429,6 +21429,26 @@ unit-001358,member-of,unit-000572
 unit-001358,dependency,unit-000803
 unit-001358,dependency,unit-000050
 unit-001358,dependency,unit-000017
+unit-001359,unit-of-governance-type,rule
+unit-001359,value,Each AI agent a person works with must have its sessions set up and tested before its first real work.
+unit-001359,technical-statement,"Until `repository-proof-state` shows that an `ai-agent` working for a person writes where that person's sessions are kept, and its `session-setup-report` says confirmed, it MUST be given only work of `confirm-estate-repository`, `confirm-session-setup`, `confirm-ai-agent` or `take-catalogue-update`, of `confirm-tech-estate` before these, or what `recover-every-incident` requires. In `confirm-tech-estate`, a process after `confirm-session-setup` MUST NOT start while such an agent is untested, unless the `owner` leaves it without work. This does not bind an agent that works only with no person present; one in use before this rule, until its next `confirm-estate-repository`; or one whose `owner` has not agreed to both the first two processes."
+unit-001359,governed-by,unit-000001
+unit-001359,permission,unit-000049
+unit-001359,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001359,rationale,"An agent given work before this behaves differently from session to session, and what it did and why may be kept nowhere another agent can go on from (error, loss)."
+unit-001359,rule-execution,unit-000318
+unit-001359,session-hook,opening
+unit-001359,scope,wherever-adopted
+unit-001359,member-of,unit-000572
+unit-001359,dependency,unit-001366
+unit-001359,dependency,unit-000050
+unit-001359,dependency,unit-000824
+unit-001359,dependency,unit-001368
+unit-001359,dependency,unit-000825
+unit-001359,dependency,unit-000381
+unit-001359,dependency,unit-000333
+unit-001359,dependency,unit-001061
+unit-001359,dependency,unit-000047
 unit-001360,unit-of-governance-type,parameter
 unit-001360,value,"A text naming each repository a tech estate needs and who may use it, set by the step that drafts it."
 unit-001360,technical-statement,"In everyday words, without key names. One numbered line for each `repository` needed: the one holding the `estate-register`; one `reference-repository`, where anything from before exists; one `session-repository` per person an `ai-agent` works for; with who may open it, administrators and tasks included, who may write, and what happens now. Then one per such agent: its person, program, `host-account`, plan, monthly fee and closing. Each line MUST show kind, name, purpose, address, owning account, two-step sign-in, successor and each `tech-risk` reduced and added, marking details found, suggested or unknown. Apart, last: each suggested `variable`, four words at most, with its source."

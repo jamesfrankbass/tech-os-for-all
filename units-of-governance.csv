@@ -1330,6 +1330,7 @@ unit-001355,session-repository
 unit-001356,reference-repository
 unit-001357,keep-session-repository
 unit-001358,write-own-session-folder
+unit-001359,test-session-before-work
 unit-001360,repository-checklist
 unit-001361,draft-repository-checklist
 unit-001362,give-repository-details
