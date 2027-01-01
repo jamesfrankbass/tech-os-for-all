@@ -22203,3 +22203,17 @@ unit-001406,status,placeholder
 unit-001406,dependency,unit-001393
 unit-001406,dependency,unit-001394
 unit-001406,dependency,unit-001405
+unit-001407,unit-of-governance-type,governance-process
+unit-001407,value,Have fresh agents settle open choices in the person's place.
+unit-001407,technical-statement,"Holds one vote on every `open-choice` due; small ones, and those the person must decide, except to propose one, are left out; with none left, no agent starts. `voter-count` agents MUST vote, each from one viewpoint: the person's words; cost and time; risk and what can be undone; rules and earlier decisions; the sceptic. Fewer voters take the first; more start again. An `agent-brief` MAY name other viewpoints, never another number. Each MUST answer an option given or that the person must be asked, and name the words, `record` or checked fact it rests on. It asks the person nothing."
+unit-001407,governed-by,unit-000001
+unit-001407,permission,unit-000049
+unit-001407,name-evidence,unit-000069: Appropriateness: hold is the everyday verb for carrying out a vote.
+unit-001407,output,unit-001404
+unit-001407,member-of,unit-001392
+unit-001407,member-of,unit-000115
+unit-001407,status,placeholder
+unit-001407,dependency,unit-001395
+unit-001407,dependency,unit-001396
+unit-001407,dependency,unit-001394
+unit-001407,dependency,unit-000002
