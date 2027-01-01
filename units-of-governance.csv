@@ -1357,3 +1357,9 @@ unit-001382,pages-and-design
 unit-001383,closure-and-recovery
 unit-001384,earlier-ways-of-working
 unit-001385,place-every-record
+unit-001389,assigned-repository
+unit-001390,use-only
+unit-001391,confine-use-only-agent
+unit-001433,assign-session-repository
+unit-001434,separate-agent-login
+unit-001435,declare-agent-per-person

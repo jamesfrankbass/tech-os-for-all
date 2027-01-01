@@ -5349,7 +5349,7 @@ unit-000378,value-type,text
 unit-000378,cardinality,at-most-one
 unit-000359,unit-of-governance-type,definition
 unit-000359,value,The dataset in which an owner declares every estate asset of one tech estate.
-unit-000359,technical-statement,"The `register` that rule `declare-every-asset` requires, with the prefix asset. Each `record` describes one `estate-asset`, which its `variable` names. A record declares its asset only when it holds `asset-kind`, `purpose`, `location` and `owning-account`. It is complete when it also holds `provider`, `access-holder`, `plan`, `monthly-fee`, `renewal-date`, `recovery-route`, `exit-route`, `two-step-sign-in` and `successor`. The `record` of a `domain-name` also holds `name-destination`, as rule `declare-name-destination` requires; being complete does not depend on it, nor on these, which a record MAY hold: `browser-access-level`, `sign-in-provider`, `allowed-agent-action`, `api-wanted`, `site-access-wanted`, `index-wanted`, `asset-visit-interval`, `capture-note` and `device-kind`."
+unit-000359,technical-statement,"The `register` that rule `declare-every-asset` requires, with the prefix asset. Each `record` describes one `estate-asset`, which its `variable` names. A record declares its asset only when it holds `asset-kind`, `purpose`, `location` and `owning-account`. It is complete when it also holds `provider`, `access-holder`, `plan`, `monthly-fee`, `renewal-date`, `recovery-route`, `exit-route`, `two-step-sign-in` and `successor`. The `record` of a `domain-name` also holds `name-destination`, as rule `declare-name-destination` requires; being complete does not depend on it, nor on these, which a record MAY hold: `browser-access-level`, `sign-in-provider`, `allowed-agent-action`, `api-wanted`, `site-access-wanted`, `index-wanted`, `asset-visit-interval`, `capture-note`, `device-kind`, `assigned-repository` and `use-only`."
 unit-000359,governed-by,unit-000001
 unit-000359,permission,unit-000049
 unit-000359,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list of items, and estate states what it lists."
@@ -5382,6 +5382,8 @@ unit-000359,dependency,unit-001235
 unit-000359,dependency,unit-001236
 unit-000359,dependency,unit-001237
 unit-000359,dependency,unit-001238
+unit-000359,dependency,unit-001389
+unit-000359,dependency,unit-001390
 unit-000360,unit-of-governance-type,parameter
 unit-000360,value,"A text naming each estate asset found, with the details known of it, set by the step that drafts it."
 unit-000360,technical-statement,"One numbered line for each `record` the `estate-register` holds that is not `retired`, and one for each other `estate-asset` the agent found, marked new. A line names the asset and says, in everyday words and without the name of a key, each detail that `estate-register` lists, `name-destination` apart, as held, suggested or not known. Lines come in two groups. First, each new asset for which the agent can give every value its record needs to declare it, as `estate-register` defines. Then every other line. Each new `variable` the agent suggests follows apart, marked so, with its source."
@@ -14052,7 +14054,7 @@ unit-000803,dependency,unit-000302
 unit-000803,dependency,unit-000802
 unit-000804,unit-of-governance-type,rule
 unit-000804,value,Each goal session or grill session must keep its state and a copy of every file made or received in one folder.
-unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the person's `session-repository`, once `repository-proof-state` shows that agent's test file there, and until then in the `file-store` or, with none, one place the agent's program keeps; earlier folders MUST then move there. It MUST NOT be public. It MUST hold `session-state` and a copy of each file, put there when made or received, or, where the host refuses its size, a note of its place. A secret (`no-secret-in-register`) MUST NOT be put there. Code, and any other file another `repository` holds, stays there and MUST NOT be copied."
+unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the `session-repository` its agent is assigned to, once `repository-proof-state` shows its test file, and until then in the `file-store` or, with none or an agent holding `use-only` yes, one place its program keeps; folders kept there MUST then move. It MUST NOT be public. It MUST hold `session-state` and a copy of each file, put there when made or received, or, where the host refuses its size, a note of its place. It MUST hold no secret (`no-secret-in-register`). Code, and any other file another `repository` holds, MUST NOT be copied."
 unit-000804,governed-by,unit-000001
 unit-000804,permission,unit-000049
 unit-000804,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14071,6 +14073,7 @@ unit-000804,dependency,unit-000578
 unit-000804,dependency,unit-000376
 unit-000804,dependency,unit-000145
 unit-000804,dependency,unit-001355
+unit-000804,dependency,unit-001390
 unit-001163,unit-of-governance-type,definition
 unit-001163,value,"A text telling AI agents what to do or leave undone beyond one session, held by no record yet."
 unit-001163,technical-statement,A text whose wording the `owner` has agreed. It counts as the owner's words of the day its wording was agreed; a `record` approved later takes its place.
@@ -14082,7 +14085,7 @@ unit-001163,dependency,unit-000047
 unit-001163,dependency,unit-000002
 unit-000816,unit-of-governance-type,definition
 unit-000816,value,"The text that a program gives an AI agent as a session opens, before the agent acts, and again each time its context was shortened."
-unit-000816,technical-statement,"Given at each `session`'s opening and each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. They are read from the `main-branch` of the `catalogue`'s own `repository` where the session works in it, else of the `owner`'s own; each working rule from the owner's own. A `repository-user` reads them, never working rules, in the `dataset-view` named for them at setup. Failing that, it is the dated last copy. A rule naming no hook binds too, read where its `record` is."
+unit-000816,technical-statement,"Given at each `session`'s opening and each time `session-context` was shortened. It holds the steps of `conduct-session`; each rule not `retired` that names a `session-hook`, under each moment it names; and each agreed `working-rule`. Read from the `main-branch` of the `catalogue`'s own `repository` where the session works in it, else of the `owner`'s own; working rules from the owner's own. A `repository-user` reads them, never working rules, in the `dataset-view` named for them at setup. Failing that, it is the dated last copy, for them given at setup. A rule naming no hook binds too, read where its `record` is."
 unit-000816,governed-by,unit-000001
 unit-000816,permission,unit-000049
 unit-000816,name-evidence,unit-000069: Transparency: names the text by when it is given.
@@ -14285,7 +14288,7 @@ unit-000817,dependency,unit-000800
 unit-000817,dependency,unit-000303
 unit-000818,unit-of-governance-type,parameter
 unit-000818,value,"A text naming what setting up sessions would change in an agent's program, set by the step that drafts it."
-unit-000818,technical-statement,"States: which of `agent-instruction-file`, `session-plugin`, `opening-text`, `response-check` and `session-page` the program can hold; plugin source, version, keeper; each file and setting changed, old and new; each rule the plugin may stop actions for, with its test; each `repository-user`'s `dataset-view`; the last copy's place; the session list's place, off the `main-branch` until `repository-proof-state` shows the person's `session-repository`, which MUST then hold it, each entry dated on receipt and naming its `repository`, each plugin adding entries as its person may; proof and undoing. Each part not held for someone MUST be named, with why. It MUST hold no secret (`no-secret-in-register`)."
+unit-000818,technical-statement,"States: which of `agent-instruction-file`, `session-plugin`, `opening-text`, `response-check` and `session-page` the program can hold; plugin source, version, keeper; each file and setting changed, old and new; each rule the plugin may stop actions for, with its test; each `repository-user`'s `dataset-view`; the last copy's place; each session list's place, off the `main-branch` until `repository-proof-state` shows the agent's `session-repository`, which MUST then hold that agent's entries, each entry dated on receipt and naming its `repository`, each plugin adding entries as its person may; proof and undoing. Each part not held for someone MUST be named, with why. It MUST hold no secret (`no-secret-in-register`)."
 unit-000818,governed-by,unit-000001
 unit-000818,permission,unit-000049
 unit-000818,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -14383,7 +14386,7 @@ unit-000823,dependency,unit-000302
 unit-000823,dependency,unit-000303
 unit-000824,unit-of-governance-type,definition
 unit-000824,value,A statement of whether an agent's program opens and checks each session as the records say.
-unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers, and a copy in the person's `session-repository`, once there is one. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
+unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers, and a copy in the agent's `session-repository`, once there is one. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
 unit-000824,governed-by,unit-000001
 unit-000824,permission,unit-000049
 unit-000824,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -15657,7 +15660,7 @@ unit-000890,dependency,unit-000317
 unit-000890,scope,wherever-adopted
 unit-000891,unit-of-governance-type,parameter
 unit-000891,value,"A text naming each AI agent, what it can reach and what is to happen, set by the step that drafts it."
-unit-000891,technical-statement,"In everyday words, without key names. One numbered line for each `ai-agent`: what it is for; whose account it uses; where it runs; its plan and monthly fee; each asset it can reach; each call it may make; how it is stopped for good; and what happens now: nothing, add, change or remove. For an agent on a `server`, it also gives its sign-in name and shows whole the tasks and files that start and check it. Each detail is marked found, suggested or not known. A last list alone names records: each `variable` suggested, with its source."
+unit-000891,technical-statement,"In everyday words, without key names. One numbered line per `ai-agent`: what it is for; whose account it uses; where it runs; its plan and monthly fee; its `assigned-repository`; whether `use-only`; each asset it can reach and call it may make; how it is stopped for good; and what happens now: nothing, add, change or remove. For an agent on a `server`, it also gives its sign-in name and shows whole the tasks and files that start and check it. Each detail is marked found, suggested or unknown. A last list alone names records: each `variable` suggested, with its source."
 unit-000891,governed-by,unit-000001
 unit-000891,permission,unit-000049
 unit-000891,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -15665,6 +15668,8 @@ unit-000891,dependency,unit-000050
 unit-000891,dependency,unit-000436
 unit-000891,value-type,text
 unit-000891,cardinality,exactly-one
+unit-000891,dependency,unit-001389
+unit-000891,dependency,unit-001390
 unit-000892,unit-of-governance-type,process-step
 unit-000892,value,"List each AI agent that acts for the owner, where it runs, what it costs and what it can reach."
 unit-000892,technical-statement,"The agent MUST read the `estate-register`, `tool-register` and `secret-register` on the `main-branch` of the repository whose working copy it runs in. It MUST list itself, each `ai-agent` it finds in the owner's accounts, connections and `task-register`, and each the owner named in the `session`. It MUST find what each can reach from its connections, tools and sign-ins, never by trying them. It MUST look up each plan and fee on the provider's own pages. It MUST name each new `record` under FOUNDATION.md section 4 rules 2, 5, 6 and 8, and MUST NOT write a secret, as `no-secret-in-register` defines one."
@@ -15836,7 +15841,7 @@ echo ""CONFIRMED: each of the $count AI agents $name declares holds its account,
 "
 unit-000898,unit-of-governance-type,parameter
 unit-000898,value,"A text naming each AI agent that did not pass one harmless check, set by the step that runs it."
-unit-000898,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only where each `ai-agent` in use gave the latest commit of the `main-branch` and one rule its `agent-instruction-file` points it to, both compared with the source and found right, and, where its provider logs its calls, made none its declared reach leaves out. It MUST be WAITING while only the run of a `scheduled-task` that asks one is still to come, and ACTION, naming the agent and what it could not do, otherwise."
+unit-000898,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only where each `ai-agent` in use gave the latest commit of the `main-branch` and one rule its `agent-instruction-file` points it to, both compared with the source and found right, or, holding `use-only` yes, read something opened to it or its test file, rightly, and, where its provider logs its calls, made none its declared reach leaves out. It MUST be WAITING while only the run of a `scheduled-task` that asks one is still to come, and ACTION, naming the agent and what it could not do, otherwise."
 unit-000898,governed-by,unit-000001
 unit-000898,permission,unit-000049
 unit-000898,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -15847,9 +15852,10 @@ unit-000898,dependency,unit-000573
 unit-000898,dependency,unit-000437
 unit-000898,value-type,text
 unit-000898,cardinality,exactly-one
+unit-000898,dependency,unit-001390
 unit-000899,unit-of-governance-type,process-step
 unit-000899,value,Have each AI agent do one harmless piece of work and check the answer.
-unit-000899,technical-statement,"For each `ai-agent` that the `estate-register` declares and is not `retired`, the agent MUST have that agent open its `agent-instruction-file`, follow it to the rules it names, and give the latest commit of the `main-branch` and the text of one rule. The work MUST only read. An agent on a `server` MUST be asked only through a declared `scheduled-task` that needs no secret. The agent MUST compare each answer with the source itself and, where a provider logs an agent's calls, check that none went beyond its declared reach. The result MUST be as `agent-work-state` states."
+unit-000899,technical-statement,"The agent MUST have each `ai-agent` the `estate-register` declares, unless `retired`, open its `agent-instruction-file`, follow it to the rules it names, and give the latest commit of the `main-branch` and the text of one rule. The work MUST only read. One on a `server` MUST be asked only through a declared `scheduled-task` that needs no secret. One holding `use-only` yes MUST instead read something opened to it or its test file. The agent MUST compare each answer with the source and, where a provider logs calls, check that none went beyond declared reach. The result MUST be as `agent-work-state` states."
 unit-000899,governed-by,unit-000001
 unit-000899,permission,unit-000049
 unit-000899,name-evidence,unit-000072: An imperative verb names the action.
@@ -15864,6 +15870,7 @@ unit-000899,needs,unit-000147
 unit-000899,produces,unit-000898
 unit-000899,status,active
 unit-000899,performer,agent
+unit-000899,dependency,unit-001390
 unit-000900,unit-of-governance-type,definition
 unit-000900,value,"A statement of whether each AI agent is declared, confined and proved to work."
 unit-000900,technical-statement,"The output of `confirm-ai-agent`. The agents are confirmed when `agent-gap-listing` and `agent-work-state` are CONFIRMED, and each of `register-state`, `secret-store-state` and `server-agent-state` is CONFIRMED or FIXED, or its step had no cause to run. A WAITING state, or ACTION only for a secret not held, means the report is unfinished; once any awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again, except for a secret `secret-store-state` does not yet show as held."
@@ -19094,7 +19101,7 @@ unit-001169,dependency,unit-000145
 unit-001169,member-of,unit-000109
 unit-001170,unit-of-governance-type,definition
 unit-001170,value,"The role of a person or agent that uses what a repository offers and has no permission to change its records, registers or programs."
-unit-001170,technical-statement,"A `role` held toward one `repository`, whatever the `person-role`. Each person who uses it holds it, except the `owner` and each `authorised-writer`; an `ai-agent` holds it in each `session` where the person it works for holds it, whatever its own access. It carries only the permissions the `owner` gave, and none to change the `repository`. Adding data to a dataset, in a way the `owner` opened to users, is use. Changing a `unit-of-governance`, a `register` or a program is not."
+unit-001170,technical-statement,"A `role` held toward one `repository`, whatever the `person-role`. Each person who uses it holds it, except the `owner` and each `authorised-writer`; an `ai-agent` holds it in each `session` where the person it works for holds it, whatever its own access. Whatever the above, an agent holding `use-only` yes, and its person in its sessions, hold it toward each `repository` but its `assigned-repository`. It carries only permissions the `owner` gave, none to change the `repository`. Adding data to a dataset as the `owner` opened to users is use. Changing a `unit-of-governance`, a `register` or a program is not."
 unit-001170,governed-by,unit-000001
 unit-001170,permission,unit-000049
 unit-001170,name-evidence,unit-000069: Appropriateness: user is the everyday term for a person who uses a thing and does not run it.
@@ -19108,6 +19115,8 @@ unit-001170,dependency,unit-000008
 unit-001170,dependency,unit-000048
 unit-001170,dependency,unit-000302
 unit-001170,member-of,unit-000110
+unit-001170,dependency,unit-001390
+unit-001170,dependency,unit-001389
 unit-001171,unit-of-governance-type,rule
 unit-001171,value,"Each record an owner's change adds must be drafted in words suiting any repository, and in the catalogue first where that owner may write there."
 unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process` and each record it uses are written as rule `share-proven-process` states."
@@ -19132,7 +19141,7 @@ unit-001171,dependency,unit-000762
 unit-001171,dependency,unit-000008
 unit-001172,unit-of-governance-type,rule
 unit-001172,value,"Each ask by a repository user to change the repository must go to its owner as a request, and change nothing itself."
-unit-001172,technical-statement,"When a `session` opens, the agent MUST establish whether the person is a `repository-user`, by the account the person is signed in with or, where the agent cannot read it, the `owner`'s recorded word, never by the agent's own access. A `repository-user` MUST be given what their permissions allow, adding data included. An ask of theirs to change the `repository` MUST be recorded as a `request` naming the account that asked, or, where the agent cannot, given to them as a text to send. The agent MUST tell them so, and MUST NOT build it before the `owner` accepts it."
+unit-001172,technical-statement,"When a `session` opens, the agent MUST establish whether the person is a `repository-user`, by the account the person is signed in with or, where unreadable, the `owner`'s recorded word, never by the agent's own access; with an agent holding `use-only` yes, as `repository-user` states. A `repository-user` MUST be given what their permissions allow, adding data included. Their ask to change the `repository` MUST be recorded as a `request` naming the account that asked, or else given to them as a text to send. The agent MUST say so, and MUST NOT build it before the `owner` accepts it."
 unit-001172,governed-by,unit-000001
 unit-001172,permission,unit-000049
 unit-001172,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19147,9 +19156,10 @@ unit-001172,dependency,unit-000047
 unit-001172,dependency,unit-000210
 unit-001172,dependency,unit-000302
 unit-001172,dependency,unit-000145
+unit-001172,dependency,unit-001390
 unit-001173,unit-of-governance-type,rule
-unit-001173,value,"Each decision or correction in an owner's message that would alter a record, register, dataset, program or instruction file must be treated as a change."
-unit-001173,technical-statement,"Binds each message from the `owner`. A decision or correction in it that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow work on it; until then, and where the person ends the work, it stays listed as open. The agent MUST put each one that may be drafted to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
+unit-001173,value,"Each decision or correction an owner sends as owner that would alter a record, register, dataset, program or instruction file must be treated as change."
+unit-001173,technical-statement,"Binds each message from the `owner`, unless as a `repository-user`. A decision or correction that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow it; until then, and where the person ends the work, it stays open. The agent MUST put each one that may be drafted to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
 unit-001173,governed-by,unit-000001
 unit-001173,permission,unit-000049
 unit-001173,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19258,7 +19268,7 @@ unit-001175,dependency,unit-000302
 unit-001175,dependency,unit-000578
 unit-001177,unit-of-governance-type,rule
 unit-001177,value,Each build that a repository user will use must be tested through an account that holds only a user's permissions.
-unit-001177,technical-statement,"Binds each build a `repository-user` will use. The test account MUST be apart from the `owner`'s, hold only what a `repository-user` may do, and be kept for this use. An `ai-agent` with a fresh context MUST use the build through it and try one harmless `repository` change: it MUST be refused, or undone and reported. The agent MUST show the `owner` the result before the build is done. Where none exists, the agent MUST ask the `owner` for one, who alone MAY leave the test out. `build-specification` MUST hold this test as a check with its proof, naming this rule."
+unit-001177,technical-statement,"Binds each build a `repository-user` will use. The test account MUST be apart from the `owner`'s, hold only what a `repository-user` may do, and be kept for use only. Its `ai-agent`, holding `use-only` yes, context fresh, MUST use the build through it and try one harmless `repository` change: it MUST be refused, or undone and reported. The running agent MUST show the `owner` the result before the build is done. Without a test account it MUST ask for one. Only the `owner` MAY omit the test. `build-specification` MUST hold this test as a check with its proof, naming this rule."
 unit-001177,governed-by,unit-000001
 unit-001177,permission,unit-000049
 unit-001177,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19272,6 +19282,7 @@ unit-001177,dependency,unit-000047
 unit-001177,dependency,unit-000145
 unit-001177,dependency,unit-000050
 unit-001177,dependency,unit-000622
+unit-001177,dependency,unit-001390
 unit-001179,unit-of-governance-type,rule
 unit-001179,value,"Each decision on text that will be written must show every item in full, old beside new, all together, in the owner's groups."
 unit-001179,technical-statement,"Binds each decision that asks the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as rule `approve-by-group` states, each item as it will be written, with today's text beside it where one exists; for a governed change (FOUNDATION.md section 9), as `decision-card` states. The agent MUST mark each item `adopted-record`, `own-record` or neither. The decision MUST carry the page that shows them, tested as rule `test-decision-context` states, and its context MUST name each item. It MUST state whether `branch-protection` with a `required-check` makes the host refuse text not shown."
@@ -19764,7 +19775,7 @@ unit-001217,dependency,unit-000605
 unit-001217,dependency,unit-000273
 unit-001349,unit-of-governance-type,definition
 unit-001349,value,"An extension an AI agent's program loads each session, to give it its rules again at each message and each other moment they name."
-unit-001349,technical-statement,"Loaded by an `ai-agent`'s program for each `session`. At opening, each person-message moment and after `session-context` was shortened it reads again and gives the agent the steps and every rule `opening-text` holds; at each other `session-hook` moment, that moment's rules. It reads from where `opening-text` says, with the person's access only: a `repository-user` reads only what that access opens. Failing that, it gives the dated last copy made with that access; else the session goes on, and the agent MUST say so once, in one line. Its `owner` owns the `repository` it was set up for."
+unit-001349,technical-statement,"Loaded by an `ai-agent`'s program for each `session`. At opening, each person-message moment and after `session-context` was shortened it reads again and gives the agent the steps and every rule `opening-text` holds; at each other `session-hook` moment, that moment's rules. It reads from where `opening-text` says, with the person's access only: a `repository-user` reads only what that access opens. Failing that, it gives the dated last copy made with that access or given at setup; else the session goes on, and the agent MUST say so once, in one line. Its `owner` owns the `repository` it was set up for."
 unit-001349,governed-by,unit-000001
 unit-001349,permission,unit-000049
 unit-001349,name-evidence,"unit-000069: Appropriateness: plugin, written as one word as is usual in software, is the everyday term for an extension that a program loads, whatever the program or its maker; session names what it is loaded for."
@@ -19836,8 +19847,8 @@ unit-001351,dependency,unit-000443
 unit-001351,dependency,unit-000458
 unit-001351,dependency,unit-000459
 unit-001352,unit-of-governance-type,rule
-unit-001352,value,"Each session in the repository that the agent's program records without its session plugin must be named once, then marked so, dated."
-unit-001352,technical-statement,"Each `session-plugin` MUST list, where `session-setup-approval` names, each `session` it is loaded for in its `repository`, with the program's identifier, person, program and machine, each entry readable only by that person and the `owner`, or as `keep-session-repository` allows. The `ai-agent`'s first `response` MUST name each unlisted session in that `repository` the program's records on that machine place after the earliest listed session of this session's person they still hold, and before this one. With none held, none is named. Before that response, the agent MUST list each, marked as run without the plugin, dated by the list on receipt."
+unit-001352,value,"Each session the program records without its session plugin must be named once, by an agent of the same session repository, then marked so, dated."
+unit-001352,technical-statement,"Each `session-plugin` MUST list, where `session-setup-approval` names, each `session` it is loaded for in its `repository`, with the program's identifier, agent, person, program and machine, each entry readable only by that person and the `owner`, or as `keep-session-repository` allows. The `ai-agent`'s first `response` MUST name each unlisted session in that `repository` that the program's records on that machine place after this person's earliest listed one they hold, and before this one. It MUST leave out those of agents assigned elsewhere, asking the person where unclear. Before that, it MUST list each, marked as without the plugin, dated on receipt."
 unit-001352,governed-by,unit-000001
 unit-001352,permission,unit-000049
 unit-001352,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19853,6 +19864,7 @@ unit-001352,dependency,unit-000303
 unit-001352,dependency,unit-000047
 unit-001352,dependency,unit-000145
 unit-001352,dependency,unit-001357
+unit-001352,dependency,unit-001389
 unit-001354,unit-of-governance-type,rule
 unit-001354,value,"Each session a plugin's list marks as run without it must be reported to the owner daily, and whenever the owner asks."
 unit-001354,technical-statement,"In a `repository` whose `tech-estate` holds a `server`, a `scheduled-task` declared as `declare-every-task` requires MUST, at least once a day, tell the `owner` each `session` that the list of each `session-plugin` set up for that `repository`, kept where `session-setup-approval` names, marks as run there without the plugin, received by the list after six hours before the task's `end-time` in `task-log` where its `run-result` there is passed; else every mark. Whenever the owner asks, the agent MUST make the same report in that `session`, from that same time. Neither changes anything."
@@ -21365,8 +21377,8 @@ unit-001348,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001348,runs,unit-000170
 unit-001348,part-of,unit-001333
 unit-001355,unit-of-governance-type,definition
-unit-001355,value,A private repository that holds the sessions of one person.
-unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person, whichever `ai-agent`, account, program or machine ran the `session`, the list of those sessions, a copy of each report on the session setup of those agents, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
+unit-001355,value,A private repository that holds the sessions one person has with the AI agents assigned to it.
+unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person with each `ai-agent` assigned to it, on whichever program or machine the `session` ran, the list of those sessions, a copy of each report on the session setup of those agents, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
 unit-001355,governed-by,unit-000001
 unit-001355,permission,unit-000049
 unit-001355,name-evidence,unit-000069: Transparency: names the repository by what it holds.
@@ -21399,8 +21411,8 @@ unit-001356,dependency,unit-001219
 unit-001356,dependency,unit-001338
 unit-001356,dependency,unit-000047
 unit-001357,unit-of-governance-type,rule
-unit-001357,value,Each person an AI agent works for must have one private repository for their sessions and nobody else's.
-unit-001357,technical-statement,"Each person for whom an `ai-agent` of the `tech-estate` works MUST have exactly one `session-repository`, and each such agent MUST write that person's sessions there as `keep-session-folder` states, under every account it uses. An earlier list of those sessions MUST be moved there. Only these MAY open it: that person, those agents, the `owner`, an administrator of the account that owns it whom the `repository-host` always lets in, and, to read only, the `owner`'s own agent and a declared `scheduled-task`, each where a `rule` or a process it runs requires it to."
+unit-001357,value,Each person an AI agent works for must have a private repository for their sessions and nobody else's.
+unit-001357,technical-statement,"Each person for whom an `ai-agent` of the `tech-estate` works MUST have at least one `session-repository`. Each such agent MUST write those sessions as `keep-session-folder` states and, unless it holds `use-only` yes, move its own earlier list there. Only these MAY open it: that person, the agents assigned to it, the `owner`, an administrator of the account that owns it whom the `repository-host` always lets in, and, to read only, a declared `scheduled-task` and the `owner`'s agents without `use-only` yes, where a `rule` or process requires it."
 unit-001357,governed-by,unit-000001
 unit-001357,permission,unit-000049
 unit-001357,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -21416,13 +21428,14 @@ unit-001357,dependency,unit-000047
 unit-001357,dependency,unit-000144
 unit-001357,dependency,unit-000437
 unit-001357,dependency,unit-000010
+unit-001357,dependency,unit-001390
 unit-001358,unit-of-governance-type,rule
 unit-001358,value,"Each session folder must name each AI agent that writes in it, one at a time."
-unit-001358,technical-statement,"Each `session-folder` MUST name the `ai-agent` that writes in it, by its `variable` once it is declared. Another agent MUST NOT write there, unless the person has it continue that work; it MUST then first add its own name and the time, and the earlier agent MUST NOT write there again until the person gives the work back."
+unit-001358,technical-statement,"Each `session-folder` MUST name the `ai-agent` that writes in it, by its `variable` once it is declared. Another agent MUST NOT write there, unless it is assigned to the same `session-repository` and the person has it continue that work; it MUST then first add its own name and the time, and the earlier agent MUST NOT write there again until the person gives the work back."
 unit-001358,governed-by,unit-000001
 unit-001358,permission,unit-000049
 unit-001358,name-evidence,unit-000071: Names the rule by the constraint it states.
-unit-001358,rationale,"Two agents writing in one folder overwrite each other's state, and nobody can tell which of them did what (loss, error)."
+unit-001358,rationale,"Two agents writing in one folder overwrite each other's state, and nobody can tell which of them did what (loss, error, leak)."
 unit-001358,rule-execution,unit-000313
 unit-001358,session-hook,pre-action
 unit-001358,scope,wherever-adopted
@@ -21430,9 +21443,10 @@ unit-001358,member-of,unit-000572
 unit-001358,dependency,unit-000803
 unit-001358,dependency,unit-000050
 unit-001358,dependency,unit-000017
+unit-001358,dependency,unit-001355
 unit-001359,unit-of-governance-type,rule
 unit-001359,value,Each AI agent a person works with must have its sessions set up and tested before its first real work.
-unit-001359,technical-statement,"Until `repository-proof-state` shows that an `ai-agent` working for a person writes where that person's sessions are kept, and its `session-setup-report` says confirmed, it MUST be given only work of `confirm-estate-repository`, `confirm-session-setup`, `confirm-ai-agent` or `take-catalogue-update`, of `confirm-tech-estate` before these, or what `recover-every-incident` requires. In `confirm-tech-estate`, a process after `confirm-session-setup` MUST NOT start while such an agent is untested, unless the `owner` leaves it without work. This does not bind an agent that works only with no person present; one in use before this rule, until its next `confirm-estate-repository`; or one whose `owner` has not agreed to both the first two processes."
+unit-001359,technical-statement,"Until `repository-proof-state` shows that an `ai-agent` working for a person writes in its `assigned-repository`, and its `session-setup-report` says confirmed, it MUST be given only work of `confirm-estate-repository`, `confirm-session-setup`, `confirm-ai-agent` or `take-catalogue-update`, of `confirm-tech-estate` before these, or what `recover-every-incident` requires. In `confirm-tech-estate`, a process after `confirm-session-setup` MUST NOT start while such an agent is untested, unless the `owner` leaves it without work. This does not bind an agent that works only with no person present; one in use before this rule, until its next `confirm-estate-repository`; or one whose `owner` has not agreed to both the first two processes."
 unit-001359,governed-by,unit-000001
 unit-001359,permission,unit-000049
 unit-001359,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -21450,9 +21464,10 @@ unit-001359,dependency,unit-000381
 unit-001359,dependency,unit-000333
 unit-001359,dependency,unit-001061
 unit-001359,dependency,unit-000047
+unit-001359,dependency,unit-001389
 unit-001360,unit-of-governance-type,parameter
 unit-001360,value,"A text naming each repository a tech estate needs and who may use it, set by the step that drafts it."
-unit-001360,technical-statement,"In everyday words, without key names. One numbered line for each `repository` needed: the one holding the `estate-register`; one `reference-repository`, where anything from before exists; one `session-repository` per person an `ai-agent` works for; with who may open it, administrators and tasks included, who may write, and what happens now. Then one per such agent: its person, program, `host-account`, plan, monthly fee and closing. Each line MUST show kind, name, purpose, address, owning account, two-step sign-in, successor and each `tech-risk` reduced and added, marking details found, suggested or unknown. Apart, last: each suggested `variable`, four words at most, with its source."
+unit-001360,technical-statement,"In everyday words, without key names. One numbered line per `repository` needed: the one holding the `estate-register`; one `reference-repository`, for anything from before; each `session-repository` an `ai-agent` is assigned to; with who may open it, administrators and tasks included, who may write, and what happens now. Then one per such agent: its person, `session-repository`, whether for use only, program, `host-account`, plan, monthly fee and closing. Each line MUST show kind, name, purpose, address, owning account, two-step sign-in, successor and each `tech-risk` reduced and added, marked found, suggested or unknown. Last: each suggested `variable`, four words at most, with its source."
 unit-001360,governed-by,unit-000001
 unit-001360,permission,unit-000049
 unit-001360,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -21468,7 +21483,7 @@ unit-001360,dependency,unit-000317
 unit-001360,dependency,unit-000017
 unit-001361,unit-of-governance-type,process-step
 unit-001361,value,"List each repository the estate needs, each agent that will write in one, and what is still to be made."
-unit-001361,technical-statement,"The agent MUST read the `person-register`, `organisation-register` and `estate-register` on the `main-branch`, and at the `repository-host` which repositories exist and whom each lets in. It MUST suggest an existing one that serves, and MUST list each `ai-agent` as `draft-agent-checklist` finds them. It MUST find out whether its `agent-connection` may make repositories and give access, never by trying. For a `session-repository` it MUST suggest the name: the organisation's short name, if any, the word user and the part of the person's work address before the @, or where unknown their `variable`, joined by hyphens. It MUST change nothing."
+unit-001361,technical-statement,"The agent MUST read the `person-register`, `organisation-register` and `estate-register` on the `main-branch`, and at the `repository-host` each repository and whom it lets in. It MUST suggest existing ones that serve, list each `ai-agent` as `draft-agent-checklist` finds them, and find out whether its `agent-connection` may make repositories and give access, never by trying. It MUST suggest one `session-repository` for each person's agents, another for their use-only ones, named with hyphens, unlike any other, shortened to four words if longer: any organisation short name; user; their work address before the @, else `variable`; for a second, its purpose. It MUST change nothing."
 unit-001361,governed-by,unit-000001
 unit-001361,permission,unit-000049
 unit-001361,name-evidence,unit-000072: An imperative verb names the action.
@@ -21487,7 +21502,7 @@ unit-001361,dependency,unit-001355
 unit-001361,dependency,unit-000017
 unit-001362,unit-of-governance-type,process-step
 unit-001362,value,"Confirm the list with one word, or correct any line in your own words in one reply."
-unit-001362,technical-statement,"The agent MUST show `repository-checklist` and say that the reply is the one approval rule `register-checks` requires, and also approves making each repository and giving each access listed. The reply sets one `register-entry` for each repository, holding its `asset-kind`, `purpose`, `location`, `owning-account`, `two-step-sign-in`, `successor` and each `access-holder`, and one for each agent, holding the same and its `plan`, `monthly-fee` and `exit-route`. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask again for a detail the reply leaves out."
+unit-001362,technical-statement,"The agent MUST show `repository-checklist` and say that the reply is the one approval rule `register-checks` requires, and also approves making each repository and giving each access listed. The reply sets one `register-entry` for each repository, holding its `asset-kind`, `purpose`, `location`, `owning-account`, `two-step-sign-in`, `successor` and each `access-holder`, and one for each agent, holding the same and its `plan`, `monthly-fee`, `exit-route`, `assigned-repository` and `use-only`. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask again for a detail the reply leaves out."
 unit-001362,governed-by,unit-000001
 unit-001362,permission,unit-000049
 unit-001362,name-evidence,unit-000072: An imperative verb names the action.
@@ -21507,6 +21522,8 @@ unit-001362,dependency,unit-000354
 unit-001362,dependency,unit-000355
 unit-001362,dependency,unit-000356
 unit-001362,dependency,unit-000358
+unit-001362,dependency,unit-001389
+unit-001362,dependency,unit-001390
 unit-001363,unit-of-governance-type,process-step
 unit-001363,value,Make each repository approved and give each person and agent its access. Guide the owner through what the agent may not do.
 unit-001363,technical-statement,"The agent MUST make each `repository` the reply to `repository-checklist` approved, private, and give each access it approved, at the lowest level that allows the work. What its `agent-connection` may not do is an `owner-action`, guided as rule `guide-each-screen` requires. It MUST NOT change the `repository-visibility` of an existing repository, or withdraw an access, unless the reply named it. It MUST then read each repository's visibility and access list again. The result MUST be as `repository-access-state` states."
@@ -21537,7 +21554,7 @@ unit-001364,dependency,unit-001360
 unit-001364,dependency,unit-000047
 unit-001365,unit-of-governance-type,process-step
 unit-001365,value,Have each AI agent write one test file where its sessions are kept and read it back.
-unit-001365,technical-statement,"For each `ai-agent` a person works with, the running agent MUST make a new one-time text and give it to that agent alone; where it cannot start that agent, its person MUST paste one message to it. That agent MUST itself write one file, in a folder named access-test of the person's `session-repository`, holding its `variable`, the time and that text, and read it back. The running agent MUST then check at the `repository-host` that each file is there and holds them. The files MUST be kept. The result MUST be as `repository-proof-state` states."
+unit-001365,technical-statement,"For each `ai-agent` a person works with, the running agent MUST make a new one-time text and give it to that agent alone; where it cannot start that agent, its person MUST paste one message to it. That agent MUST itself write one file, in a folder named access-test of its `assigned-repository`, holding its `variable`, the time and that text, and read it back. The running agent MUST then check at the `repository-host` that each file is there and holds them. The files MUST be kept. The result MUST be as `repository-proof-state` states."
 unit-001365,governed-by,unit-000001
 unit-001365,permission,unit-000049
 unit-001365,name-evidence,unit-000072: An imperative verb names the action.
@@ -21550,9 +21567,10 @@ unit-001365,dependency,unit-000050
 unit-001365,dependency,unit-001355
 unit-001365,dependency,unit-000017
 unit-001365,dependency,unit-000144
+unit-001365,dependency,unit-001389
 unit-001366,unit-of-governance-type,parameter
 unit-001366,value,"A text naming each AI agent a person works with that cannot yet write their sessions, set by the step that tests it."
-unit-001366,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only where each `ai-agent` that works for a person wrote its test file in that person's `session-repository`, as the `repository-host` shows, and read it back. An agent that works only with no person present keeps no person's `session`, and is left out. In later sessions, that file is the proof. It MUST be ACTION, naming the agent, the repository and what to do, otherwise."
+unit-001366,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only where each `ai-agent` that works for a person wrote its test file in its `assigned-repository`, as the `repository-host` shows, and read it back. An agent that works only with no person present keeps no person's `session`, and is left out. In later sessions, that file is the proof. It MUST be ACTION, naming the agent, the repository and what to do, otherwise."
 unit-001366,governed-by,unit-000001
 unit-001366,permission,unit-000049
 unit-001366,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -21563,6 +21581,7 @@ unit-001366,dependency,unit-000050
 unit-001366,dependency,unit-001355
 unit-001366,dependency,unit-000144
 unit-001366,dependency,unit-000302
+unit-001366,dependency,unit-001389
 unit-001367,unit-of-governance-type,definition
 unit-001367,value,"A statement of whether each repository a tech estate needs is made, private and proved to be written by its agents."
 unit-001367,technical-statement,"The output of `confirm-estate-repository`. The repositories are confirmed when `repository-proof-state` is CONFIRMED and each of `repository-access-state` and `register-state` is CONFIRMED or FIXED, or its step had no cause to run. A WAITING state means the report is unfinished; once the awaited event has happened, the agent MUST run the process again from the step that waits, and MUST NOT ask the `owner` anything again."
@@ -21663,7 +21682,7 @@ unit-001375,part-of,unit-000318
 unit-001375,predecessor,unit-000396
 unit-001376,unit-of-governance-type,call-activity
 unit-001376,value,Run `confirm-session-setup`.
-unit-001376,technical-statement,"Call activity in `confirm-tech-estate`. There MUST be one run for each program, on each machine, of each `ai-agent` that `repository-proof-state` covers, unless another run's group covers it, and that agent MUST make it itself. Where the running agent cannot start it, its person MUST paste one message to it. The running agent MUST read each `session-setup-report` in the person's `session-repository`."
+unit-001376,technical-statement,"Call activity in `confirm-tech-estate`. There MUST be one run for each program, on each machine, of each `ai-agent` that `repository-proof-state` covers, unless another run's group covers it, and that agent MUST make it itself, except each change in a `repository` that an agent holding `use-only` yes may not make, which the running agent MUST make. Where the running agent cannot start it, its person MUST paste one message to it. The running agent MUST read each `session-setup-report` in that agent's `session-repository`."
 unit-001376,governed-by,unit-000001
 unit-001376,permission,unit-000049
 unit-001376,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
@@ -21674,6 +21693,8 @@ unit-001376,dependency,unit-000050
 unit-001376,dependency,unit-001366
 unit-001376,dependency,unit-000824
 unit-001376,dependency,unit-001355
+unit-001376,dependency,unit-001390
+unit-001376,dependency,unit-000145
 unit-001377,unit-of-governance-type,collection
 unit-001377,value,A collection of the records about the people who use a tech estate and how they sign in.
 unit-001377,technical-statement,Collection. Members are the records whose `member-of` names this record.
@@ -21753,3 +21774,92 @@ unit-001385,dependency,unit-000032
 unit-001385,dependency,unit-000045
 unit-001385,member-of,unit-000106
 unit-001385,scope,wherever-adopted
+unit-001389,unit-of-governance-type,definition
+unit-001389,value,The attribute on an AI agent's record naming the one session repository it is assigned to.
+unit-001389,technical-statement,Key `assigned-repository`. Value: the `variable` of the one `record` that declares the `session-repository` the `ai-agent` writes to. Held only where `asset-kind` is ai-agent and a person works with the agent.
+unit-001389,governed-by,unit-000001
+unit-001389,permission,unit-000049
+unit-001389,name-evidence,unit-000069: Transparency: names the repository by its link to the agent.
+unit-001389,member-of,unit-000108
+unit-001389,value-type,text
+unit-001389,cardinality,at-most-one
+unit-001389,dependency,unit-000004
+unit-001389,dependency,unit-000017
+unit-001389,dependency,unit-000002
+unit-001389,dependency,unit-001355
+unit-001389,dependency,unit-000050
+unit-001389,dependency,unit-000349
+unit-001390,unit-of-governance-type,definition
+unit-001390,value,The attribute on an AI agent's record stating whether it may do only what a repository user may.
+unit-001390,technical-statement,"Key `use-only`. Value: yes where the `owner` gives the `ai-agent`, and its person in its sessions, only what a repository user is given; no otherwise. Held only where `asset-kind` is ai-agent; not held counts as no."
+unit-001390,governed-by,unit-000001
+unit-001390,permission,unit-000049
+unit-001390,name-evidence,unit-000069: Transparency: names the limit by what the agent may do.
+unit-001390,member-of,unit-000108
+unit-001390,value-type,yes-no
+unit-001390,cardinality,at-most-one
+unit-001390,dependency,unit-000004
+unit-001390,dependency,unit-000047
+unit-001390,dependency,unit-000050
+unit-001390,dependency,unit-000349
+unit-001391,unit-of-governance-type,rule
+unit-001391,value,"Each AI agent declared for use only must be unable to reach more than a user may, beyond its own sessions."
+unit-001391,technical-statement,"Binds each `ai-agent` whose `record` holds `use-only` yes. Its `host-account`, its account at each service holding data of the `tech-estate` and its `assigned-repository` MUST be shared with no agent without `use-only` yes. Those accounts MUST administer no `estate-asset` but the agent itself, and MUST open only that repository and what the `owner` opened to a `repository-user`. It MUST run where it can read no other account's files or sign-in. Before its first use, the `repository-host` MUST show that its account opens no private `repository` of the `tech-estate` beyond these, and the agent MUST try another and be refused."
+unit-001391,governed-by,unit-000001
+unit-001391,permission,unit-000049
+unit-001391,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001391,rationale,"An agent told not to look can still be misled into looking, and a test through it proves nothing where it sees what its owner sees (leak)."
+unit-001391,rule-execution,unit-001368
+unit-001391,scope,wherever-adopted
+unit-001391,member-of,unit-000110
+unit-001391,dependency,unit-000050
+unit-001391,dependency,unit-000002
+unit-001391,dependency,unit-001390
+unit-001391,dependency,unit-000146
+unit-001391,dependency,unit-000315
+unit-001391,dependency,unit-001389
+unit-001391,dependency,unit-000316
+unit-001391,dependency,unit-000047
+unit-001391,dependency,unit-001170
+unit-001391,dependency,unit-000144
+unit-001391,dependency,unit-000145
+unit-001433,unit-of-governance-type,rule
+unit-001433,value,Each AI agent a person works with must be assigned to exactly one of that person's session repositories.
+unit-001433,technical-statement,"Each `ai-agent` a person works with MUST hold one `assigned-repository`, and MUST write that person's sessions to no `session-repository` but the one it names, as `keep-session-folder` states. Several agents of one person MAY be assigned to the same one. An agent at work before this rule MAY lack the key until the estate's repositories are next confirmed; until then it counts as assigned to the one its sessions are already in."
+unit-001433,governed-by,unit-000001
+unit-001433,permission,unit-000049
+unit-001433,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001433,rationale,"Where an agent may choose where it writes, sessions end up where someone else can read them, or where nobody finds them again (leak, loss)."
+unit-001433,rule-execution,unit-001368
+unit-001433,scope,wherever-adopted
+unit-001433,member-of,unit-000110
+unit-001433,dependency,unit-000050
+unit-001433,dependency,unit-001389
+unit-001433,dependency,unit-001355
+unit-001433,dependency,unit-000804
+unit-001434,unit-of-governance-type,rule
+unit-001434,value,Each AI agent must share no repository login with an agent assigned to another session repository.
+unit-001434,technical-statement,Two agents whose `assigned-repository` differs MUST NOT use the same `host-account`. An agent at work before this rule MAY keep a shared `host-account` until the estate's repositories are next confirmed.
+unit-001434,governed-by,unit-000001
+unit-001434,permission,unit-000049
+unit-001434,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001434,rationale,"A repository host lets in a login, not an agent. Two agents behind one login can each open whatever the other may, so one person's sessions reach another (leak)."
+unit-001434,rule-execution,unit-001368
+unit-001434,scope,wherever-adopted
+unit-001434,member-of,unit-000110
+unit-001434,dependency,unit-001389
+unit-001434,dependency,unit-000146
+unit-001435,unit-of-governance-type,rule
+unit-001435,value,Each AI agent that several persons work with must be declared once for each of them.
+unit-001435,technical-statement,"Where several persons work with one `ai-agent`, what each person uses, with their own sign-in and sessions, is one `estate-asset`, and MUST have one `record` in the `estate-register`. An agent at work before this rule MAY keep one record for all until the estate's repositories are next confirmed."
+unit-001435,governed-by,unit-000001
+unit-001435,permission,unit-000049
+unit-001435,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001435,rationale,"One record for several persons can name only one place for sessions, so one person's work lands where another reads it (leak)."
+unit-001435,rule-execution,unit-001368
+unit-001435,scope,wherever-adopted
+unit-001435,member-of,unit-000110
+unit-001435,dependency,unit-000050
+unit-001435,dependency,unit-000316
+unit-001435,dependency,unit-000002
+unit-001435,dependency,unit-000359
