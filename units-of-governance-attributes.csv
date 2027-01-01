@@ -22607,3 +22607,18 @@ unit-001438,value-type,text
 unit-001438,cardinality,at-most-one
 unit-001438,dependency,unit-000004
 unit-001438,dependency,unit-000354
+unit-001439,unit-of-governance-type,rule
+unit-001439,value,"Each thing built must work for any of 500 people, with no person's own values written into it unless it concerns that person alone."
+unit-001439,technical-statement,"Each thing an `ai-agent` builds MUST work for any of 500 people with no change to it, only new records, unless it concerns one person alone and says why. A person's own value, such as an account, folder, ID, `time-zone` or `ai-agent`, MUST NOT be written into it: it MUST be declared on one `record` that describes or names that person, and read from there."
+unit-001439,governed-by,unit-000001
+unit-001439,permission,unit-000049
+unit-001439,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001439,rationale,"A thing built around one person's values must be built again for the next person, and the owner pays for each repair."
+unit-001439,rule-execution,unit-000313
+unit-001439,dependency,unit-000050
+unit-001439,dependency,unit-000002
+unit-001439,dependency,unit-001437
+unit-001439,member-of,unit-000620
+unit-001439,scope,wherever-adopted
+unit-001439,session-hook,person-message
+unit-001439,session-hook,pre-action
