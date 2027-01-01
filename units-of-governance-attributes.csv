@@ -22429,6 +22429,21 @@ unit-001423,dependency,unit-000797
 unit-001423,dependency,unit-001422
 unit-001423,dependency,unit-000578
 unit-001423,dependency,unit-000576
+unit-001424,unit-of-governance-type,rule
+unit-001424,value,Each response in a goal or grill must wait until the agent has settled how the person can answer just once more.
+unit-001424,technical-statement,"Binds as rule `limit-person-stops` does, except where rule `obey-stop-at-once` holds. Before each `response`, the agent MUST settle what it would take for the person to answer only once more, at final approval, and whether it can deliver that itself. Where it cannot, it MUST start a more capable agent for that part, or name at that stop what is missing. Final approval MUST ask with it each yes the work after it needs, such as one to send, publish or update. The agent MUST NOT print this question."
+unit-001424,governed-by,unit-000001
+unit-001424,permission,unit-000049
+unit-001424,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001424,rationale,"An agent that does not look ahead finds each question only when it reaches it, and stops the person for each (delay)."
+unit-001424,scope,wherever-adopted
+unit-001424,rule-execution,unit-000313
+unit-001424,session-hook,person-message
+unit-001424,session-hook,pre-response
+unit-001424,member-of,unit-001392
+unit-001424,dependency,unit-001423
+unit-001424,dependency,unit-000587
+unit-001424,dependency,unit-000303
 unit-001426,unit-of-governance-type,rule
 unit-001426,value,"Each final approval must show the choices settled by vote and those left unsettled, so that the person can overturn any."
 unit-001426,technical-statement,"The `response` or page that asks for final approval MUST show, after what rule `order-response-parts` puts first, each choice a vote left unsettled, with the answer taken meanwhile, then at most three settled ones: those that decide most, each with what is done again if the person overturns it. The full list MUST follow or be linked. A choice the person does not mention MUST be recorded as not reviewed, never as agreed, and stands, unless rule `reserve-person-decision` names it outside the text approved. Each one overturned MUST be recorded, and holds as the person's own words on that subject."
