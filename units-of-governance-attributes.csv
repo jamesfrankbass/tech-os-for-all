@@ -22312,3 +22312,13 @@ unit-001419,runs,unit-001409
 unit-001419,part-of,unit-001407
 unit-001419,predecessor,unit-001418
 unit-001419,member-of,unit-001392
+unit-001420,unit-of-governance-type,call-activity
+unit-001420,value,Run `count-agent-vote`.
+unit-001420,technical-statement,Call activity in `hold-agent-vote`.
+unit-001420,governed-by,unit-000001
+unit-001420,permission,unit-000049
+unit-001420,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001420,runs,unit-001411
+unit-001420,part-of,unit-001407
+unit-001420,predecessor,unit-001419
+unit-001420,member-of,unit-001392
