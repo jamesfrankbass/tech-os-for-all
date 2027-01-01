@@ -5493,6 +5493,7 @@ unit-000376,rule-execution,unit-000369
 unit-000376,dependency,unit-000411
 unit-000376,dependency,unit-000042
 unit-000376,dependency,unit-000317
+unit-000376,member-of,unit-001149
 unit-000376,scope,wherever-adopted
 unit-000365,unit-of-governance-type,process-step
 unit-000365,value,List each asset the estate register holds and each other asset you can find. Fill in every detail you can work out.
