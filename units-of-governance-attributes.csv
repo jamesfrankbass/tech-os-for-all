@@ -20310,6 +20310,7 @@ unit-001222,permission,unit-000049
 unit-001222,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001222,dependency,unit-000047
 unit-001222,dependency,unit-000499
+unit-001222,member-of,unit-001378
 unit-001222,value-type,text
 unit-001222,cardinality,exactly-one
 unit-001223,unit-of-governance-type,definition
