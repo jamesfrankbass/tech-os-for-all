@@ -22548,3 +22548,19 @@ unit-001386,dependency,unit-000609
 unit-001386,dependency,unit-000608
 unit-001386,member-of,unit-000209
 unit-001386,preferred-term,settled work
+unit-001387,unit-of-governance-type,rule
+unit-001387,value,"Each request must hold or link the work already settled for it, word for word and whole apart from what may not be shown there."
+unit-001387,technical-statement,"The `issue` of a `request`, its comments included, MUST hold its `settled-work` whole and word for word, or link an existing `commit` on a kept branch that does, which counts as part of the `request` and which whoever drafts, assesses or decides on the change can read. Each secret, private detail and whatever another active `record` bars there, and nothing else, MUST be left out of both, and the `issue` MUST say what kind was left out. A summary MAY stand beside the work, never in its place. Work settled or found later MUST be added before drafting next starts."
+unit-001387,governed-by,unit-000001
+unit-001387,permission,unit-000049
+unit-001387,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001387,rationale,"Work reduced to a summary is done a second time, and the decisions behind it are lost or come out differently."
+unit-001387,rule-execution,unit-000215
+unit-001387,session-hook,pre-action
+unit-001387,dependency,unit-000054
+unit-001387,dependency,unit-000210
+unit-001387,dependency,unit-001386
+unit-001387,dependency,unit-000051
+unit-001387,dependency,unit-000002
+unit-001387,member-of,unit-000209
+unit-001387,scope,wherever-adopted
