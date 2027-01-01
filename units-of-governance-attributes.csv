@@ -7480,6 +7480,7 @@ unit-000443,dependency,unit-000145
 unit-000443,dependency,unit-000017
 unit-000443,dependency,unit-000002
 unit-000443,dependency,unit-000411
+unit-000443,member-of,unit-001379
 unit-000444,unit-of-governance-type,rule
 unit-000444,value,"Each scheduled task must be declared in the task register, and a server must run only those, the agents they start and its own upkeep."
 unit-000444,technical-statement,"A `server` MUST run only each `scheduled-task` whose `record` in the `task-register` on the `main-branch` is not `retired` and names it in `task-server`; each `ai-agent` such a task starts, until the task is `retired` or its `task-server` no longer names that `server`; and the upkeep `server-build-text` installs. Tasks MUST change only through that branch. While none runs, it MUST read that register at least every ten minutes. It MUST run one task at a time, started within ten minutes after its `schedule` or, where earlier ones run or wait, after the last ends, and write each result to the `task-log`."
