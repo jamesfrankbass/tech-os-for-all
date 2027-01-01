@@ -22376,3 +22376,19 @@ unit-001426,member-of,unit-001392
 unit-001426,dependency,unit-000303
 unit-001426,dependency,unit-000800
 unit-001426,dependency,unit-001422
+unit-001427,unit-of-governance-type,rule
+unit-001427,value,"Each agent brief must be run at the moment it names, before the agent goes on."
+unit-001427,technical-statement,"Where work reaches the moment named by an `agent-brief` the `repository` where the agent works holds, adopted or own, the agent MUST run the process it fills in and treat each finding before it goes on. Where `session-state` is kept, it MUST note each `agent-brief` and its moment. Where the brief is not passed, the agent MUST repair and, where fresh agents can be started, run it once more, then show what is missing. The person MUST be shown the repaired result, what was found in at most three lines, output linked, and in full each finding they must decide."
+unit-001427,governed-by,unit-000001
+unit-001427,permission,unit-000049
+unit-001427,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001427,rationale,"A test that waits to be asked for is forgotten when it matters most, just before something leaves the person's hands (loss)."
+unit-001427,scope,wherever-adopted
+unit-001427,rule-execution,unit-000313
+unit-001427,session-hook,opening
+unit-001427,session-hook,pre-action
+unit-001427,session-hook,pre-response
+unit-001427,member-of,unit-001392
+unit-001427,dependency,unit-001394
+unit-001427,dependency,unit-000145
+unit-001427,dependency,unit-000578
