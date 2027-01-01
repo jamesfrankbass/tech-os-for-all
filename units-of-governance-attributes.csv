@@ -22242,3 +22242,16 @@ unit-001409,performer,agent
 unit-001409,dependency,unit-001393
 unit-001409,dependency,unit-001394
 unit-001409,dependency,unit-000302
+unit-001411,unit-of-governance-type,process-step
+unit-001411,value,Count the votes on each open choice. Act on what is settled.
+unit-001411,technical-statement,"A choice is settled where at least `vote-margin` voters give the same answer and none says the person must be asked. A vote for an option that names no words, `record` or checked fact it rests on, or rests on words about another subject, counts as not given. Where a choice is not settled, can be undone and is not the person's alone, the agent MUST take the answer easiest to undo, then the one closest to the person's words, then the one it recommended, and go on. Else it waits for the person. `vote-result` holds what its record states."
+unit-001411,governed-by,unit-000001
+unit-001411,permission,unit-000049
+unit-001411,name-evidence,unit-000072: An imperative verb names the action.
+unit-001411,needs,unit-001399
+unit-001411,produces,unit-001401
+unit-001411,member-of,unit-001392
+unit-001411,status,active
+unit-001411,performer,agent
+unit-001411,dependency,unit-001397
+unit-001411,dependency,unit-000002
