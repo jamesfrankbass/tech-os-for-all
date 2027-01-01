@@ -15660,7 +15660,7 @@ unit-000890,dependency,unit-000317
 unit-000890,scope,wherever-adopted
 unit-000891,unit-of-governance-type,parameter
 unit-000891,value,"A text naming each AI agent, what it can reach and what is to happen, set by the step that drafts it."
-unit-000891,technical-statement,"In everyday words, without key names. One numbered line for each `ai-agent`: what it is for; whose account it uses; where it runs; its plan and monthly fee; each asset it can reach; each call it may make; how it is stopped for good; and what happens now: nothing, add, change or remove. For an agent on a `server`, it also gives its sign-in name and shows whole the tasks and files that start and check it. Each detail is marked found, suggested or not known. A last list alone names records: each `variable` suggested, with its source."
+unit-000891,technical-statement,"In everyday words, without key names. One numbered line per `ai-agent`: what it is for; whose account it uses; where it runs; its plan and monthly fee; its `assigned-repository`; whether `use-only`; each asset it can reach and call it may make; how it is stopped for good; and what happens now: nothing, add, change or remove. For an agent on a `server`, it also gives its sign-in name and shows whole the tasks and files that start and check it. Each detail is marked found, suggested or unknown. A last list alone names records: each `variable` suggested, with its source."
 unit-000891,governed-by,unit-000001
 unit-000891,permission,unit-000049
 unit-000891,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -15668,6 +15668,8 @@ unit-000891,dependency,unit-000050
 unit-000891,dependency,unit-000436
 unit-000891,value-type,text
 unit-000891,cardinality,exactly-one
+unit-000891,dependency,unit-001389
+unit-000891,dependency,unit-001390
 unit-000892,unit-of-governance-type,process-step
 unit-000892,value,"List each AI agent that acts for the owner, where it runs, what it costs and what it can reach."
 unit-000892,technical-statement,"The agent MUST read the `estate-register`, `tool-register` and `secret-register` on the `main-branch` of the repository whose working copy it runs in. It MUST list itself, each `ai-agent` it finds in the owner's accounts, connections and `task-register`, and each the owner named in the `session`. It MUST find what each can reach from its connections, tools and sign-ins, never by trying them. It MUST look up each plan and fee on the provider's own pages. It MUST name each new `record` under FOUNDATION.md section 4 rules 2, 5, 6 and 8, and MUST NOT write a secret, as `no-secret-in-register` defines one."
