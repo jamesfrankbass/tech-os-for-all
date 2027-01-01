@@ -14490,6 +14490,7 @@ unit-000822,technical-statement,"No cause to run where `session-setup-proposal` 
 unit-000822,governed-by,unit-000001
 unit-000822,permission,unit-000049
 unit-000822,name-evidence,unit-000072: An imperative verb names the action.
+unit-000822,member-of,unit-000572
 unit-000822,needs,unit-000818
 unit-000822,produces,unit-000819
 unit-000822,status,active
