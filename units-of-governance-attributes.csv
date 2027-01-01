@@ -20304,6 +20304,7 @@ unit-001220,dependency,unit-000047
 unit-001220,dependency,unit-000012
 unit-001220,dependency,unit-000315
 unit-001220,dependency,unit-000316
+unit-001220,member-of,unit-001384
 unit-001221,unit-of-governance-type,parameter
 unit-001221,value,"A text naming the language in which pages show their text, set by the owner."
 unit-001221,technical-statement,"A language tag as BCP 47 writes it. Suggested value, which holds until the `owner` sets another: en. One value serves every page and every person of the adopting repository. A program that builds a page holds its wording apart from its logic, keyed by this value, and shows a text in English where it holds none in this language."
