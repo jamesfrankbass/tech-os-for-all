@@ -21755,6 +21755,21 @@ unit-001385,dependency,unit-000032
 unit-001385,dependency,unit-000045
 unit-001385,member-of,unit-000106
 unit-001385,scope,wherever-adopted
+unit-001389,unit-of-governance-type,definition
+unit-001389,value,The attribute on an AI agent's record naming the one session repository it is assigned to.
+unit-001389,technical-statement,Key `assigned-repository`. Value: the `variable` of the one `record` that declares the `session-repository` the `ai-agent` writes to. Held only where `asset-kind` is ai-agent and a person works with the agent.
+unit-001389,governed-by,unit-000001
+unit-001389,permission,unit-000049
+unit-001389,name-evidence,unit-000069: Transparency: names the repository by its link to the agent.
+unit-001389,member-of,unit-000108
+unit-001389,value-type,text
+unit-001389,cardinality,at-most-one
+unit-001389,dependency,unit-000004
+unit-001389,dependency,unit-000017
+unit-001389,dependency,unit-000002
+unit-001389,dependency,unit-001355
+unit-001389,dependency,unit-000050
+unit-001389,dependency,unit-000349
 unit-001390,unit-of-governance-type,definition
 unit-001390,value,The attribute on an AI agent's record stating whether it may do only what a repository user may.
 unit-001390,technical-statement,"Key `use-only`. Value: yes where the `owner` gives the `ai-agent`, and its person in its sessions, only what a repository user is given; no otherwise. Held only where `asset-kind` is ai-agent; not held counts as no."
