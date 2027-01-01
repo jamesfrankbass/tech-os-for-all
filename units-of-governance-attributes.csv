@@ -15070,6 +15070,7 @@ unit-000859,dependency,unit-000045
 unit-000859,dependency,unit-000437
 unit-000859,dependency,unit-000047
 unit-000859,dependency,unit-000316
+unit-000859,member-of,unit-001379
 unit-000860,unit-of-governance-type,definition
 unit-000860,value,The attribute on a secret's record naming the estate asset the secret opens.
 unit-000860,technical-statement,Key `secret-asset`. Value: the `variable` of the `record` in the `estate-register` that declares the `estate-asset` the secret opens.
