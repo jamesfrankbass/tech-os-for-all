@@ -22362,3 +22362,17 @@ unit-001422,dependency,unit-001396
 unit-001422,dependency,unit-001397
 unit-001422,dependency,unit-001394
 unit-001422,dependency,unit-001411
+unit-001426,unit-of-governance-type,rule
+unit-001426,value,"Each final approval must show the choices settled by vote and those left unsettled, so that the person can overturn any."
+unit-001426,technical-statement,"The `response` or page that asks for final approval MUST show, after what rule `order-response-parts` puts first, each choice a vote left unsettled, with the answer taken meanwhile, then at most three settled ones: those that decide most, each with what is done again if the person overturns it. The full list MUST follow or be linked. A choice the person does not mention MUST be recorded as not reviewed, never as agreed, and stands, unless rule `reserve-person-decision` names it outside the text approved. Each one overturned MUST be recorded, and holds as the person's own words on that subject."
+unit-001426,governed-by,unit-000001
+unit-001426,permission,unit-000049
+unit-001426,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001426,rationale,"A person who never learns what was decided in their place cannot correct it, and silence then looks like agreement (error)."
+unit-001426,scope,wherever-adopted
+unit-001426,rule-execution,unit-000313
+unit-001426,session-hook,pre-response
+unit-001426,member-of,unit-001392
+unit-001426,dependency,unit-000303
+unit-001426,dependency,unit-000800
+unit-001426,dependency,unit-001422
