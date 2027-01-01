@@ -20228,6 +20228,7 @@ unit-001219,permission,unit-000049
 unit-001219,name-evidence,unit-000069: Transparency: names one item kept for reference.
 unit-001219,dependency,unit-000316
 unit-001219,dependency,unit-000047
+unit-001219,member-of,unit-001384
 unit-001220,unit-of-governance-type,definition
 unit-001220,value,Everything an owner held or used before adopting the catalogue that no present process has yet handled.
 unit-001220,technical-statement,"A device, a sign-in, a service, a file, a message, a way of working or a place a secret may lie is part of it from the moment its `owner` names it in a capture until a `governance-process` has handled it or the owner says it is not wanted. It is not a second `tech-estate`: each `estate-asset` it names is declared in the one estate register."
