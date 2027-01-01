@@ -17878,6 +17878,7 @@ unit-001054,permission,unit-000049
 unit-001054,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001054,dependency,unit-000190
 unit-001054,dependency,unit-001052
+unit-001054,member-of,unit-001383
 unit-001054,value-type,text
 unit-001054,cardinality,exactly-one
 unit-001055,unit-of-governance-type,process-step
