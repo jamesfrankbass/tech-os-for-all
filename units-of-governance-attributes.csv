@@ -17073,6 +17073,7 @@ unit-000990,governed-by,unit-000001
 unit-000990,permission,unit-000049
 unit-000990,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000990,dependency,unit-000050
+unit-000990,member-of,unit-001381
 unit-000990,value-type,text
 unit-000990,cardinality,exactly-one
 unit-000991,unit-of-governance-type,parameter
