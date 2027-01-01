@@ -11590,7 +11590,7 @@ unit-000611,status,active
 unit-000611,performer,agent
 unit-000612,unit-of-governance-type,process-step
 unit-000612,value,Answer the questions put to you. Say enough when you want to stop.
-unit-000612,technical-statement,"Each `response` MUST ask together every question whose answer rests on no open answer: those of `grill-plan` that `root-cause` keeps, those it opens, and each an answer opens. Each has: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before asking again, and MUST change an earlier decision only by putting it back for agreement. Drafting follows when no question is open or, on enough, from the decisions so far."
+unit-000612,technical-statement,"With `root-cause` taken as agreed, the `response` that puts it MUST ask each `grill-plan` question that rests on no open answer, and each an offered answer would open, marked with it. Any other MAY be an `open-choice`. Each has: what it decides; two answers played out on cases from the records; options, the recommended one, any exact sentence. The agent MUST write each decision to `grill-decision`, one put to vote as proposed, and change an agreed one only by asking. Drafting follows when no question is open, only final approval remains, or on enough; it names what stays open."
 unit-000612,governed-by,unit-000001
 unit-000612,permission,unit-000049
 unit-000612,name-evidence,unit-000072: An imperative verb names the action.
@@ -11602,6 +11602,7 @@ unit-000612,member-of,unit-000604
 unit-000612,status,active
 unit-000612,performer,person
 unit-000612,manual-reason,Only the person can agree the wording that will bind them. This safeguard stops a result holding text that nobody approved.
+unit-000612,dependency,unit-001395
 unit-000613,unit-of-governance-type,process-step
 unit-000613,value,"Write the result from the grill decisions. List apart each one only proposed. Have two fresh agents read it, where they can be started."
 unit-000613,technical-statement,"`grill-draft` holds what its record states. One `fresh-agent` MUST look for contradictions inside the wording; another MUST compare it with `opening-message`, `why-answer`, `root-cause` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. Each decision that `root-cause` needs and the wording lacks MUST join those `grill-draft` lists as proposed; the wording itself MUST carry no such mark. The agent MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
