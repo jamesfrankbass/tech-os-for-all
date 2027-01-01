@@ -19309,7 +19309,7 @@ unit-001170,dependency,unit-001390
 unit-001170,dependency,unit-001389
 unit-001171,unit-of-governance-type,rule
 unit-001171,value,"Each record an owner's change adds must be drafted in words suiting any repository, and in the catalogue first where that owner may write there."
-unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process` and each record it uses are written as rule `share-proven-process` states."
+unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process`, each record it uses and each added for a `process-brief` are written as rule `share-proven-process` states."
 unit-001171,governed-by,unit-000001
 unit-001171,permission,unit-000049
 unit-001171,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19329,6 +19329,7 @@ unit-001171,dependency,unit-000210
 unit-001171,dependency,unit-000012
 unit-001171,dependency,unit-000762
 unit-001171,dependency,unit-000008
+unit-001171,dependency,unit-001161
 unit-001172,unit-of-governance-type,rule
 unit-001172,value,"Each ask by a repository user to change the repository must go to its owner as a request, and change nothing itself."
 unit-001172,technical-statement,"When a `session` opens, the agent MUST establish whether the person is a `repository-user`, by the account the person is signed in with or, where unreadable, the `owner`'s recorded word, never by the agent's own access; with an agent holding `use-only` yes, as `repository-user` states. A `repository-user` MUST be given what their permissions allow, adding data included. Their ask to change the `repository` MUST be recorded as a `request` naming the account that asked, or else given to them as a text to send. The agent MUST say so, and MUST NOT build it before the `owner` accepts it."
