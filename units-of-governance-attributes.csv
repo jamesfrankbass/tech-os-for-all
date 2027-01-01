@@ -19779,7 +19779,7 @@ unit-001349,dependency,unit-000574
 unit-001349,dependency,unit-000047
 unit-001350,unit-of-governance-type,rule
 unit-001350,value,"Each session must run with a session plugin whose setup is confirmed, where its program can load one."
-unit-001350,technical-statement,"Each `session` of an `ai-agent` MUST run with a `session-plugin` set up as `confirm-session-setup` confirms it. Where the agent finds none loaded, or no `session-setup-report` beside its settings saying confirmed, its first `response` MUST say so in one line, naming `confirm-session-setup`, and MUST NOT run or propose that process unless the person asks. Where the program cannot load one, `session-setup-report` names it as left out, and this rule asks nothing more of that program."
+unit-001350,technical-statement,"Each `session` of an `ai-agent` MUST run with a `session-plugin` set up as `confirm-session-setup` confirms it. Where the agent finds none loaded, or no `session-setup-report` beside its settings saying confirmed, its first `response` MUST say so in one line, naming `confirm-session-setup`, and MUST NOT run or propose that process unless the person asks or `test-session-before-work` requires it. Where the program cannot load one, `session-setup-report` names it as left out, and this rule asks nothing more of that program."
 unit-001350,governed-by,unit-000001
 unit-001350,permission,unit-000049
 unit-001350,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19794,6 +19794,7 @@ unit-001350,dependency,unit-001349
 unit-001350,dependency,unit-000825
 unit-001350,dependency,unit-000303
 unit-001350,dependency,unit-000824
+unit-001350,dependency,unit-001359
 unit-001353,unit-of-governance-type,rule
 unit-001353,value,"Each action a session plugin stops must be one that a rule its opening text holds forbids, by a test approved at setup."
 unit-001353,technical-statement,"Before an action of an `ai-agent`, its `session-plugin` MAY stop it, but only for a rule that `opening-text` holds and `session-setup-approval` names, by the test named there with it, which reads only the action itself, such as its command or file path. It MUST name that rule to the agent, and stop nothing else; the agent MUST tell the person, naming the rule. A stop cannot show that the agent obeyed a rule, as `response-check` states of itself."
