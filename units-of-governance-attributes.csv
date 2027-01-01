@@ -22584,3 +22584,13 @@ unit-001388,dependency,unit-000060
 unit-001388,dependency,unit-000056
 unit-001388,member-of,unit-000111
 unit-001388,scope,wherever-adopted
+unit-001437,unit-of-governance-type,definition
+unit-001437,value,The attribute on a person's record naming the time zone in which that person's dates and times are read.
+unit-001437,technical-statement,"Key `time-zone`. Value: a zone name of the tz database (RFC 6557), naming the zone in which that person's dates and times are read. Held on a person's record."
+unit-001437,governed-by,unit-000001
+unit-001437,permission,unit-000049
+unit-001437,name-evidence,unit-000069: Appropriateness: time zone is the everyday term for the region whose clock is used.
+unit-001437,member-of,unit-000108
+unit-001437,value-type,text
+unit-001437,cardinality,at-most-one
+unit-001437,dependency,unit-000004
