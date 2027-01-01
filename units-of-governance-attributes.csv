@@ -8403,6 +8403,7 @@ unit-000470,dependency,unit-000467
 unit-000470,dependency,unit-000047
 unit-000470,dependency,unit-000145
 unit-000470,dependency,unit-000002
+unit-000470,member-of,unit-001382
 unit-000470,scope,wherever-adopted
 unit-000471,unit-of-governance-type,rule
 unit-000471,value,"Each page made for an owner whose design register is complete must use only the design system, unless it is for choosing design values."
