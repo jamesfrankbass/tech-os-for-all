@@ -22191,3 +22191,15 @@ unit-001405,member-of,unit-001392
 unit-001405,status,placeholder
 unit-001405,dependency,unit-001393
 unit-001405,dependency,unit-001394
+unit-001406,unit-of-governance-type,governance-process
+unit-001406,value,Have fresh agents attack a plan as the other party would.
+unit-001406,technical-statement,"Each `fresh-agent` MUST play one named party, usually the one who receives the plan, and MUST argue from that side only: what it would refuse, doubt, exploit or bargain down, each with the words that let it. Where no `agent-brief` sets another number, one agent MUST run for each party. Where the other party is not known, `stress-test` runs instead. It MUST ask the person nothing."
+unit-001406,governed-by,unit-000001
+unit-001406,permission,unit-000049
+unit-001406,name-evidence,unit-000069: Appropriateness: the established verb for attacking a plan as an opponent would.
+unit-001406,output,unit-001403
+unit-001406,member-of,unit-001392
+unit-001406,status,placeholder
+unit-001406,dependency,unit-001393
+unit-001406,dependency,unit-001394
+unit-001406,dependency,unit-001405
