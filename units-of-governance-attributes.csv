@@ -14282,7 +14282,7 @@ unit-000817,dependency,unit-000800
 unit-000817,dependency,unit-000303
 unit-000818,unit-of-governance-type,parameter
 unit-000818,value,"A text naming what setting up sessions would change in an agent's program, set by the step that drafts it."
-unit-000818,technical-statement,"States: which of `agent-instruction-file`, `session-plugin`, `opening-text`, `response-check` and `session-page` the program can hold; plugin source, version, keeper; each file and setting changed, old and new; each rule the plugin may stop actions for, with its test; each `repository-user`'s `dataset-view`; the last copy's place; the session list's place off the `main-branch`, one per `repository`, fixed at first setup, each entry dated on receipt and readable only by its person and the `owner`, each plugin adding entries as its person may; proof and undoing. Each part not held for someone MUST be named, with why. It MUST hold no secret (`no-secret-in-register`)."
+unit-000818,technical-statement,"States: which of `agent-instruction-file`, `session-plugin`, `opening-text`, `response-check` and `session-page` the program can hold; plugin source, version, keeper; each file and setting changed, old and new; each rule the plugin may stop actions for, with its test; each `repository-user`'s `dataset-view`; the last copy's place; the session list's place, off the `main-branch` until `repository-proof-state` shows the person's `session-repository`, which MUST then hold it, each entry dated on receipt and naming its `repository`, each plugin adding entries as its person may; proof and undoing. Each part not held for someone MUST be named, with why. It MUST hold no secret (`no-secret-in-register`)."
 unit-000818,governed-by,unit-000001
 unit-000818,permission,unit-000049
 unit-000818,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -14301,6 +14301,8 @@ unit-000818,dependency,unit-001170
 unit-000818,dependency,unit-000047
 unit-000818,dependency,unit-000436
 unit-000818,dependency,unit-000145
+unit-000818,dependency,unit-001366
+unit-000818,dependency,unit-001355
 unit-000819,unit-of-governance-type,parameter
 unit-000819,value,"A text naming the session setup proposal as approved, set by the person who approves it."
 unit-000819,technical-statement,"The `session-setup-proposal` as its approver's last reply after seeing it whole left it, set only by a yes. The agent MUST keep it, with its date, in `session-state` and beside the settings it covers, where a later run MUST read the latest. It MUST hold no secret, as rule `no-secret-in-register` defines one."
