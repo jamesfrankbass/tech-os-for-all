@@ -8014,6 +8014,7 @@ unit-000447,dependency,unit-000437
 unit-000447,dependency,unit-000443
 unit-000447,dependency,unit-000050
 unit-000447,dependency,unit-000047
+unit-000447,member-of,unit-001379
 unit-000447,needs,unit-000445
 unit-000447,produces,unit-000420
 unit-000447,status,active
