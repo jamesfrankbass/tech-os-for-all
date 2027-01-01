@@ -16877,6 +16877,7 @@ unit-000976,rationale,"A page that is not sure its entry arrived sends it again.
 unit-000976,dependency,unit-000969
 unit-000976,dependency,unit-000967
 unit-000976,rule-execution,unit-000974
+unit-000976,member-of,unit-001380
 unit-000976,scope,wherever-adopted
 unit-000977,unit-of-governance-type,rule
 unit-000977,value,Each value an entry corrects or hides must be kept.
