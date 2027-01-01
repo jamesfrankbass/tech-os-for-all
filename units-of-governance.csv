@@ -1388,6 +1388,7 @@ unit-001413,stress-test-agent-start
 unit-001414,stress-test-treatment
 unit-001415,red-team-assignment
 unit-001416,red-team-agent-start
+unit-001417,red-team-treatment
 unit-001418,vote-assignment
 unit-001419,vote-agent-start
 unit-001420,vote-counting
