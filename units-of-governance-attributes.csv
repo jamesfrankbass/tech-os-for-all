@@ -15125,6 +15125,7 @@ unit-000855,dependency,unit-000860
 unit-000855,dependency,unit-000861
 unit-000855,dependency,unit-000862
 unit-000855,dependency,unit-000357
+unit-000855,member-of,unit-001379
 unit-000857,unit-of-governance-type,rule
 unit-000857,value,Each secret a tool or server uses must be declared once and kept only in the secret store of one server.
 unit-000857,technical-statement,"Each secret that a `service-call`, a `scheduled-task` or an `ai-agent` on a `server` uses MUST be declared by one `record` of the `secret-register` not `retired`, and kept only in the `secret-store` of the server its `secret-holder` names. Another copy MUST NOT remain in a repository or its history, a file, a message, a note or anywhere else, save a `server` agent's sign-in in its own account and a backup key a person holds as `keep-asset-restorable` requires. One found elsewhere MUST be cancelled where issued and replaced, not only removed. One no longer used MUST be cancelled, then its record retired."
