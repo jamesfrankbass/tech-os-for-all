@@ -13754,7 +13754,7 @@ unit-000775,part-of,unit-000215
 unit-000775,wait-reason,"unit-000774: Only work on a request the owner accepted is shared. Asked together, the owner would decide on changes for requests not yet accepted."
 unit-000776,unit-of-governance-type,rule
 unit-000776,value,"Each open question must be asked once, and after that only be named in one line."
-unit-000776,technical-statement,"A question to the person is open until that person answers or the agent withdraws it. In a `session` it MUST be asked in full once. While open, a later `response` MUST NOT restate it, or name it unless the work stops for it or ends; then one line MUST name all, saying what each is about. It MUST be asked in full again only where the person asks, `answer-grill-question` requires it, or it blocks something new, which the agent MUST name. Where a question changes, the `response` MUST say what changed, and give in full any action `ask-before-irreversible-action` covers."
+unit-000776,technical-statement,"A question to the person is open until that person answers or the agent withdraws it. In a `session` it MUST be asked in full once. While open, a later `response` MUST NOT restate it, or name it unless the work stops for it or ends; then one line MUST name all, saying what each is about. It MUST be asked in full again only where the person asks or it blocks something new, which the agent MUST name. Where a question changes, the `response` MUST say what changed, and give in full any action `ask-before-irreversible-action` covers."
 unit-000776,governed-by,unit-000001
 unit-000776,permission,unit-000049
 unit-000776,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13763,7 +13763,6 @@ unit-000776,rule-execution,unit-000313
 unit-000776,dependency,unit-000303
 unit-000776,dependency,unit-000302
 unit-000776,dependency,unit-000588
-unit-000776,dependency,unit-000612
 unit-000776,member-of,unit-000295
 unit-000776,scope,wherever-adopted
 unit-000776,session-hook,pre-response
