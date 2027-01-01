@@ -11421,7 +11421,7 @@ unit-000598,status,active
 unit-000598,performer,person
 unit-000598,manual-reason,Only the person can say that what they wanted now exists. This safeguard stops an agent closing work that it alone judged finished.
 unit-000606,unit-of-governance-type,parameter
-unit-000606,value,"A text naming each decision of a grill in the words the person agreed, set by the person."
+unit-000606,value,"A text naming each decision of a grill in words the person agreed, or else marked as proposed, set by the person."
 unit-000606,technical-statement,"Numbered, in the order agreed. Words the agent added that the person has not agreed MUST be marked as proposed."
 unit-000606,governed-by,unit-000001
 unit-000606,permission,unit-000049
