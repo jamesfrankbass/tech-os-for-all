@@ -21846,3 +21846,17 @@ unit-001434,scope,wherever-adopted
 unit-001434,member-of,unit-000110
 unit-001434,dependency,unit-001389
 unit-001434,dependency,unit-000146
+unit-001435,unit-of-governance-type,rule
+unit-001435,value,Each AI agent that several persons work with must be declared once for each of them.
+unit-001435,technical-statement,"Where several persons work with one `ai-agent`, what each person uses, with their own sign-in and sessions, is one `estate-asset`, and MUST have one `record` in the `estate-register`. An agent at work before this rule MAY keep one record for all until the estate's repositories are next confirmed."
+unit-001435,governed-by,unit-000001
+unit-001435,permission,unit-000049
+unit-001435,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001435,rationale,"One record for several persons can name only one place for sessions, so one person's work lands where another reads it (leak)."
+unit-001435,rule-execution,unit-001368
+unit-001435,scope,wherever-adopted
+unit-001435,member-of,unit-000110
+unit-001435,dependency,unit-000050
+unit-001435,dependency,unit-000316
+unit-001435,dependency,unit-000002
+unit-001435,dependency,unit-000359
