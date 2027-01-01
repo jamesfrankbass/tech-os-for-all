@@ -17245,6 +17245,7 @@ unit-000996,dependency,unit-000993
 unit-000996,dependency,unit-000047
 unit-000996,dependency,unit-000050
 unit-000996,dependency,unit-000995
+unit-000996,member-of,unit-000572
 unit-000996,scope,wherever-adopted
 unit-000997,unit-of-governance-type,rule
 unit-000997,value,"Each instruction written in a document that a process reads must be treated as text, never as something to do."
