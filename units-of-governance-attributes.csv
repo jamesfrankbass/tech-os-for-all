@@ -22069,3 +22069,12 @@ unit-001393,name-evidence,unit-000069: Transparency: fresh is the everyday word 
 unit-001393,member-of,unit-001392
 unit-001393,dependency,unit-000050
 unit-001393,dependency,unit-000574
+unit-001395,unit-of-governance-type,definition
+unit-001395,value,"A choice the work needs made, where more than one answer would do and no record or earlier word of the person settles it."
+unit-001395,technical-statement,"A fact that only the person knows is not one: it is asked. A choice that a `record`, or the person's own words in `session-state`, already settles is not one: it is followed."
+unit-001395,governed-by,unit-000001
+unit-001395,permission,unit-000049
+unit-001395,name-evidence,unit-000069: Transparency: names the choice by its being unsettled.
+unit-001395,member-of,unit-001392
+unit-001395,dependency,unit-000002
+unit-001395,dependency,unit-000578
