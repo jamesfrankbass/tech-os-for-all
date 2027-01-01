@@ -17668,6 +17668,7 @@ unit-001039,technical-statement,"The agent MUST first stop whatever `asset-closu
 unit-001039,governed-by,unit-000001
 unit-001039,permission,unit-000049
 unit-001039,name-evidence,unit-000072: An imperative verb names the action.
+unit-001039,member-of,unit-001383
 unit-001039,needs,unit-000147
 unit-001039,needs,unit-001034
 unit-001039,produces,unit-001035
