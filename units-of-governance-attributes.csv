@@ -21482,6 +21482,22 @@ unit-001362,dependency,unit-000354
 unit-001362,dependency,unit-000355
 unit-001362,dependency,unit-000356
 unit-001362,dependency,unit-000358
+unit-001363,unit-of-governance-type,process-step
+unit-001363,value,Make each repository approved and give each person and agent its access. Guide the owner through what the agent may not do.
+unit-001363,technical-statement,"The agent MUST make each `repository` the reply to `repository-checklist` approved, private, and give each access it approved, at the lowest level that allows the work. What its `agent-connection` may not do is an `owner-action`, guided as rule `guide-each-screen` requires. It MUST NOT change the `repository-visibility` of an existing repository, or withdraw an access, unless the reply named it. It MUST then read each repository's visibility and access list again. The result MUST be as `repository-access-state` states."
+unit-001363,governed-by,unit-000001
+unit-001363,permission,unit-000049
+unit-001363,name-evidence,unit-000072: An imperative verb names the action.
+unit-001363,needs,unit-000147
+unit-001363,needs,unit-001360
+unit-001363,needs,unit-000420
+unit-001363,produces,unit-001364
+unit-001363,status,active
+unit-001363,performer,agent
+unit-001363,dependency,unit-000145
+unit-001363,dependency,unit-000160
+unit-001363,dependency,unit-000460
+unit-001363,dependency,unit-000194
 unit-001364,unit-of-governance-type,parameter
 unit-001364,value,"A text naming each repository not yet made or open to the wrong people, set by the step that makes them."
 unit-001364,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only where each `repository` approved exists, is private and lets in the people and agents approved and nobody else. An administrator the host always lets in counts as approved where `repository-checklist` named them. An access list the agent may not read counts as read where the `owner` reads it out or sends a picture of it. It MUST be ACTION, naming the repository and what is left to do, otherwise."
