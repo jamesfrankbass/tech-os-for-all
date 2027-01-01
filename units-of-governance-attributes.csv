@@ -22061,3 +22061,12 @@ unit-001392,technical-statement,Collection. Members are the records whose `membe
 unit-001392,governed-by,unit-000001
 unit-001392,permission,unit-000049
 unit-001392,name-evidence,unit-000069: Transparency: names the topic by the work its records describe.
+unit-001393,unit-of-governance-type,definition
+unit-001393,value,"An AI agent started for one task, which has read nothing of the session that started it."
+unit-001393,technical-statement,An `ai-agent` whose context at its start holds only what its starter gives it and what its program adds by itself. It has not seen the starter's reasoning or the answer the starter expects. An agent that gets a copy of the `session-context` is not one.
+unit-001393,governed-by,unit-000001
+unit-001393,permission,unit-000049
+unit-001393,name-evidence,unit-000069: Transparency: fresh is the everyday word for not yet influenced.
+unit-001393,member-of,unit-001392
+unit-001393,dependency,unit-000050
+unit-001393,dependency,unit-000574
