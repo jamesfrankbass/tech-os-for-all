@@ -17034,6 +17034,7 @@ unit-000973,name-evidence,unit-000069: Transparency: names the output by what it
 unit-000973,dependency,unit-000422
 unit-000973,contains,unit-000421
 unit-000973,contains,unit-000972
+unit-000973,member-of,unit-001380
 unit-000974,unit-of-governance-type,governance-process
 unit-000974,value,Confirm one way of entering data works as its owner approved.
 unit-000974,technical-statement,"Placeholder until it has run in an adopting repository. Covers adding, changing or closing one `entry-option`, for built datasets, a task started for each finished `entry`, or both. Where no `entry-surface` stands, `publish-page` runs first, with it as the page the `owner` names. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-task`, `declare-every-call`, `declare-every-person` and `write-through-dataset-program`. It holds one stop for the owner, beside the connection and their first real `entry`; a run after WAITING asks nothing."
