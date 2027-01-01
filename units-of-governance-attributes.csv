@@ -15474,6 +15474,7 @@ unit-000870,permission,unit-000049
 unit-000870,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000870,dependency,unit-000436
 unit-000870,dependency,unit-000302
+unit-000870,member-of,unit-001379
 unit-000870,value-type,text
 unit-000870,cardinality,at-most-one
 unit-000871,unit-of-governance-type,process-step
