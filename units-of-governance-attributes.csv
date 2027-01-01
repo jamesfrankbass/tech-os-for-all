@@ -12823,6 +12823,7 @@ unit-000709,dependency,unit-000702
 unit-000709,dependency,unit-000705
 unit-000709,dependency,unit-000707
 unit-000709,dependency,unit-000047
+unit-000709,member-of,unit-001382
 unit-000709,value-type,text
 unit-000709,cardinality,exactly-one
 unit-000717,unit-of-governance-type,rule
