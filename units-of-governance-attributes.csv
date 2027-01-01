@@ -8361,6 +8361,7 @@ unit-000466,dependency,unit-000462
 unit-000466,dependency,unit-000464
 unit-000466,dependency,unit-000465
 unit-000466,dependency,unit-000047
+unit-000466,member-of,unit-001382
 unit-000467,unit-of-governance-type,definition
 unit-000467,value,"The design values, design elements and typeface files from which an owner's pages are built."
 unit-000467,technical-statement,"For one `tech-estate`: the `design-register`; each `design-element`; each `typeface-file`; and the design stylesheet, the one file that tells a browser how each element looks. Step `confirm-page-design` builds the design stylesheet from the register and the elements, and places it beside a page as the file design-system.css, with the typeface files in a folder typefaces. A page is a file that a browser shows, with the files it loads. Rule `build-page-from-system` states when a page is built only from the design system. The design stylesheet holds a copy of the register's values, so rule `keep-register-private` binds where a page is placed."
