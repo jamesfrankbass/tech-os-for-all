@@ -4322,6 +4322,7 @@ unit-000322,dependency,unit-000316
 unit-000322,dependency,unit-000050
 unit-000322,dependency,unit-000047
 unit-000322,dependency,unit-000317
+unit-000322,member-of,unit-001149
 unit-000322,scope,wherever-adopted
 unit-000323,unit-of-governance-type,rule
 unit-000323,value,Each purpose must be served by no more than one estate asset.
