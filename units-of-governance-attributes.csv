@@ -22535,3 +22535,52 @@ unit-001436,session-hook,pre-response
 unit-001436,member-of,unit-001392
 unit-001436,dependency,unit-000578
 unit-001436,dependency,unit-000002
+unit-001386,unit-of-governance-type,definition
+unit-001386,value,"The work already agreed for a request before its change is drafted, in its exact words and values."
+unit-001386,technical-statement,"What the person asking or the `owner` agreed for a `request` before its change is drafted, or drafted again: each wording, `parameter`, other value, decision with its reason and option refused, with each thing built and test result behind them. The latest agreement counts, and the `owner`'s comes first. A `grill-result` for that `request` whose `grill-authorisation` is authorise is such work. Anything else neither of them agreed is not."
+unit-001386,governed-by,unit-000001
+unit-001386,permission,unit-000049
+unit-001386,name-evidence,"unit-000069: Transparency: names the work by its state, already settled."
+unit-001386,dependency,unit-000210
+unit-001386,dependency,unit-000047
+unit-001386,dependency,unit-000014
+unit-001386,dependency,unit-000609
+unit-001386,dependency,unit-000608
+unit-001386,member-of,unit-000209
+unit-001386,preferred-term,settled work
+unit-001387,unit-of-governance-type,rule
+unit-001387,value,"Each request must hold or link the work already settled for it, word for word and whole apart from what may not be shown there."
+unit-001387,technical-statement,"The `issue` of a `request`, its comments included, MUST hold its `settled-work` whole and word for word, or link an existing `commit` on a kept branch that does, which counts as part of the `request` and which whoever drafts, assesses or decides on the change can read. Each secret, private detail and whatever another active `record` bars there, and nothing else, MUST be left out of both, and the `issue` MUST say what kind was left out. A summary MAY stand beside the work, never in its place. Work settled or found later MUST be added before drafting next starts."
+unit-001387,governed-by,unit-000001
+unit-001387,permission,unit-000049
+unit-001387,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001387,rationale,"Work reduced to a summary is done a second time, and the decisions behind it are lost or come out differently."
+unit-001387,rule-execution,unit-000215
+unit-001387,session-hook,pre-action
+unit-001387,dependency,unit-000054
+unit-001387,dependency,unit-000210
+unit-001387,dependency,unit-001386
+unit-001387,dependency,unit-000051
+unit-001387,dependency,unit-000002
+unit-001387,member-of,unit-000209
+unit-001387,scope,wherever-adopted
+unit-001388,unit-of-governance-type,rule
+unit-001388,value,"Each change drafted for a request must start from its settled work and alter only what a record, a failed test or the owner requires."
+unit-001388,technical-statement,"Where a `request` has `settled-work`, the change MUST start from it, MUST keep each wording, value, decision and thing built as it stands, and MUST depart from it only where an active `record`, FOUNDATION.md, the `owner`, or a test that the `request` or a `record` asks for and the work fails, requires it. Each departure, work left out included, MUST be named, with what requires it, on its record's `sub-issue`, or the request's `issue` where it has none, on the change's `decision-card`, if any, and in the `pull-request`."
+unit-001388,governed-by,unit-000001
+unit-001388,permission,unit-000049
+unit-001388,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001388,rationale,"A draft that starts afresh repeats work already done, and can undo what was agreed without anyone noticing."
+unit-001388,rule-execution,unit-000792
+unit-001388,session-hook,pre-action
+unit-001388,session-hook,pre-response
+unit-001388,dependency,unit-000210
+unit-001388,dependency,unit-001386
+unit-001388,dependency,unit-000002
+unit-001388,dependency,unit-000047
+unit-001388,dependency,unit-000055
+unit-001388,dependency,unit-000054
+unit-001388,dependency,unit-000060
+unit-001388,dependency,unit-000056
+unit-001388,member-of,unit-000111
+unit-001388,scope,wherever-adopted
