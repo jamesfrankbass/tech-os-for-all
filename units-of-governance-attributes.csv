@@ -16749,6 +16749,7 @@ unit-000966,rationale,"A view taken for a dataset is counted twice, corrected in
 unit-000966,dependency,unit-000965
 unit-000966,dependency,unit-000006
 unit-000966,rule-execution,unit-000384
+unit-000966,member-of,unit-001380
 unit-000966,scope,wherever-adopted
 unit-000967,unit-of-governance-type,definition
 unit-000967,value,"One choice a person has when entering data, stating what they give and what may be done with it."
