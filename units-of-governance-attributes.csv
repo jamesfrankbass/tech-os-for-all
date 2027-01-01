@@ -8302,6 +8302,7 @@ unit-000461,governed-by,unit-000001
 unit-000461,permission,unit-000049
 unit-000461,name-evidence,unit-000069: Appropriateness: element is the established term for a building block of a page.
 unit-000461,dependency,unit-000042
+unit-000461,member-of,unit-001382
 unit-000462,unit-of-governance-type,definition
 unit-000462,value,"A named amount, such as a colour or a size, that an owner chooses for the look of pages."
 unit-000462,technical-statement,"One amount that a `design-element` uses. Its kind is one of: colour, typeface, text size, finger height (the least height of something pressed), length, number, time, screen width at which the layout changes, or choice between the forms of one element, a form being one of the looks that element offers. The `script` of step `confirm-page-design` names each design value the elements need, its kind, how its amount is written and what it is for. Each `owner` chooses the amounts and holds them in a `design-register`."
