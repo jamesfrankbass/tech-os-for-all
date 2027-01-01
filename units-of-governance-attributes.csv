@@ -21961,6 +21961,7 @@ unit-001365,technical-statement,"For each `ai-agent` a person works with, the ru
 unit-001365,governed-by,unit-000001
 unit-001365,permission,unit-000049
 unit-001365,name-evidence,unit-000072: An imperative verb names the action.
+unit-001365,member-of,unit-000572
 unit-001365,needs,unit-000147
 unit-001365,needs,unit-001364
 unit-001365,produces,unit-001366
