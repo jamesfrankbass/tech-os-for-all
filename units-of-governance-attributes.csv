@@ -22264,3 +22264,13 @@ unit-001412,name-evidence,unit-000078: A call activity is named for the task it 
 unit-001412,runs,unit-001408
 unit-001412,part-of,unit-001405
 unit-001412,member-of,unit-001392
+unit-001413,unit-of-governance-type,call-activity
+unit-001413,value,Run `start-fresh-agent`.
+unit-001413,technical-statement,Call activity in `stress-test`.
+unit-001413,governed-by,unit-000001
+unit-001413,permission,unit-000049
+unit-001413,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001413,runs,unit-001409
+unit-001413,part-of,unit-001405
+unit-001413,predecessor,unit-001412
+unit-001413,member-of,unit-001392
