@@ -6518,6 +6518,7 @@ unit-000414,dependency,unit-000413
 unit-000414,dependency,unit-000315
 unit-000414,dependency,unit-000316
 unit-000414,dependency,unit-000047
+unit-000414,member-of,unit-001377
 unit-000415,unit-of-governance-type,definition
 unit-000415,value,The attribute on an estate asset's record stating whether its account asks for a second proof at sign-in.
 unit-000415,technical-statement,"Key `two-step-sign-in`. Value: on where no one can sign in to the account that holds the `estate-asset` without a second proof beyond the password, such as a code from a device; off where a password alone is enough; none where the asset needs no sign-in."
