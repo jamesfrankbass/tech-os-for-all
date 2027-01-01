@@ -17065,6 +17065,7 @@ unit-000989,technical-statement,"Every word, number and sign a person sees in th
 unit-000989,governed-by,unit-000001
 unit-000989,permission,unit-000049
 unit-000989,name-evidence,"unit-000069: Transparency: names the text by what sets it apart, being exact."
+unit-000989,member-of,unit-001381
 unit-000990,unit-of-governance-type,parameter
 unit-000990,value,"A text naming the file to read, where its text goes and whether outside services may see it, set by the settling step."
 unit-000990,technical-statement,"It names one file and the folder for the result, which is made where it is missing, or says which of the two nobody gave. It MAY name a text format; where it does not, a spreadsheet becomes comma-separated values, one file for each sheet, and anything else Markdown. An outside service is any service that would receive the file or part of it, other than the `ai-agent` that runs the process, what that agent runs on, and the place that holds the named folder. Where nothing says that the file may go to one, it MUST NOT."
