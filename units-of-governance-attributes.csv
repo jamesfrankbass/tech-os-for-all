@@ -22444,6 +22444,20 @@ unit-001424,member-of,unit-001392
 unit-001424,dependency,unit-001423
 unit-001424,dependency,unit-000587
 unit-001424,dependency,unit-000303
+unit-001425,unit-of-governance-type,rule
+unit-001425,value,"Each response that ends the agent's work must give the final output, ready to use, unless a rule allows or requires stopping first."
+unit-001425,technical-statement,"Before each `response` that ends its work, except where rule `obey-stop-at-once` holds, the agent MUST settle whether it gives the final output, never a summary of it. Where not, it MUST go on working, unless rule `limit-person-stops` allows the stop, outside its runs only the person can give what is missing, or another rule or step bars going on. The agent MUST NOT print this question."
+unit-001425,governed-by,unit-000001
+unit-001425,permission,unit-000049
+unit-001425,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001425,rationale,"A summary shown where the finished work was due has the person decide twice (rework, delay)."
+unit-001425,scope,wherever-adopted
+unit-001425,rule-execution,unit-000313
+unit-001425,session-hook,pre-response
+unit-001425,member-of,unit-001392
+unit-001425,dependency,unit-000303
+unit-001425,dependency,unit-000587
+unit-001425,dependency,unit-001423
 unit-001426,unit-of-governance-type,rule
 unit-001426,value,"Each final approval must show the choices settled by vote and those left unsettled, so that the person can overturn any."
 unit-001426,technical-statement,"The `response` or page that asks for final approval MUST show, after what rule `order-response-parts` puts first, each choice a vote left unsettled, with the answer taken meanwhile, then at most three settled ones: those that decide most, each with what is done again if the person overturns it. The full list MUST follow or be linked. A choice the person does not mention MUST be recorded as not reviewed, never as agreed, and stands, unless rule `reserve-person-decision` names it outside the text approved. Each one overturned MUST be recorded, and holds as the person's own words on that subject."
