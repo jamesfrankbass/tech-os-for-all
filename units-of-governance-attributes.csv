@@ -5510,6 +5510,7 @@ unit-000365,dependency,unit-000316
 unit-000365,dependency,unit-000146
 unit-000365,dependency,unit-000302
 unit-000365,dependency,unit-000420
+unit-000365,member-of,unit-001149
 unit-000365,needs,unit-000147
 unit-000365,produces,unit-000360
 unit-000365,status,active
