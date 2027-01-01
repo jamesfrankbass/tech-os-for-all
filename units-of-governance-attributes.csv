@@ -21514,6 +21514,7 @@ unit-001330,contains,unit-001328
 unit-001330,contains,unit-001329
 unit-001330,contains,unit-001327
 unit-001330,contains,unit-000788
+unit-001330,member-of,unit-001384
 unit-001331,unit-of-governance-type,process-step
 unit-001331,value,Search the reference indexes for how the owner did this before. Show what you find.
 unit-001331,technical-statement,"The agent MUST search every `reference-index` by `item-summary` and `item-tag` for the work the `process-brief` names, which the owner gives in the session, and MUST read an item found only within a `readable-part`. It MUST show `reference-example` before asking the owner anything about the earlier way."
