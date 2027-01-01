@@ -12841,6 +12841,7 @@ unit-000717,dependency,unit-000704
 unit-000717,dependency,unit-000702
 unit-000717,dependency,unit-000703
 unit-000717,dependency,unit-000317
+unit-000717,member-of,unit-001382
 unit-000717,scope,wherever-adopted
 unit-000710,unit-of-governance-type,parameter
 unit-000710,value,"A text naming whether each domain name is held, renewed, locked and answered as approved, set by the step that proves it."
