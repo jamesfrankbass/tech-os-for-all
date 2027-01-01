@@ -16865,6 +16865,7 @@ unit-000975,name-evidence,unit-000071: Names the rule by the constraint it state
 unit-000975,rationale,"An entry that leaves the device before it is held elsewhere is gone when the connection breaks, and the person believes it was saved (loss)."
 unit-000975,dependency,unit-000969
 unit-000975,rule-execution,unit-000974
+unit-000975,member-of,unit-001380
 unit-000975,scope,wherever-adopted
 unit-000976,unit-of-governance-type,rule
 unit-000976,value,"Each entry must be saved whole and once, however often it is sent."
