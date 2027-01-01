@@ -21699,3 +21699,10 @@ unit-001379,permission,unit-000049
 unit-001379,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-001379,dependency,unit-000032
 unit-001379,dependency,unit-000436
+unit-001380,unit-of-governance-type,collection
+unit-001380,value,"A collection of the records about keeping, showing and entering data."
+unit-001380,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-001380,governed-by,unit-000001
+unit-001380,permission,unit-000049
+unit-001380,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-001380,dependency,unit-000032
