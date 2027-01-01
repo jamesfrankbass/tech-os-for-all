@@ -10559,6 +10559,7 @@ unit-000522,name-evidence,unit-000069: Transparency: names the output by what it
 unit-000522,contains,unit-000421
 unit-000522,contains,unit-000550
 unit-000522,contains,unit-000513
+unit-000522,member-of,unit-001378
 unit-000525,unit-of-governance-type,rule
 unit-000525,value,Each call that an AI agent or a scheduled task makes to an outside service must be declared in the tool register.
 unit-000525,technical-statement,"An `ai-agent` or a `scheduled-task` MUST make a `service-call` only where a `record` of the `tool-register` on the `main-branch` declares it, is not `retired`, and names that caller in `permitted-caller`. Where its `use-approval` is each-use, the caller MUST have the yes of the `owner` for that use. The rule binds an `owner` once their `tool-register` holds a `record`."
