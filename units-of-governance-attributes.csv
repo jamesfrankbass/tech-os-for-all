@@ -18771,6 +18771,7 @@ unit-001102,permission,unit-000049
 unit-001102,name-evidence,unit-000069: Transparency: names the level by what stands at the entrance of the site.
 unit-001102,dependency,unit-001101
 unit-001102,dependency,unit-001093
+unit-001102,member-of,unit-001378
 unit-001103,unit-of-governance-type,definition
 unit-001103,value,The level of browser access at which an agent works in the browser on the person's own computer.
 unit-001103,technical-statement,"The highest level, after `bank-sign-in`, for a site that refuses each other browser. The person keeps the computer on and the site signed in, and sees what the agent does. Each limit of the site's lower level still holds. Where the person does not want this, they fetch the page or file themselves and hand it over."
