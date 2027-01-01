@@ -16112,6 +16112,7 @@ unit-000900,contains,unit-000869
 unit-000900,contains,unit-000895
 unit-000900,contains,unit-000893
 unit-000900,contains,unit-000898
+unit-000900,member-of,unit-001378
 unit-000901,unit-of-governance-type,call-activity
 unit-000901,value,Run `connect-agent-account`.
 unit-000901,technical-statement,Call activity in `confirm-ai-agent`.
