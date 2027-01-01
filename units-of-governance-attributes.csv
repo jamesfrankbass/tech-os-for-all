@@ -12762,6 +12762,7 @@ unit-000716,dependency,unit-000319
 unit-000716,dependency,unit-000351
 unit-000716,dependency,unit-000317
 unit-000716,dependency,unit-000724
+unit-000716,member-of,unit-001382
 unit-000716,scope,wherever-adopted
 unit-000706,unit-of-governance-type,parameter
 unit-000706,value,"A text naming each domain name found, where it is registered and what is proposed for it, set by the step that drafts it."
