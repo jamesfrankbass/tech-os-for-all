@@ -21536,3 +21536,12 @@ unit-001370,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001370,runs,unit-001361
 unit-001370,part-of,unit-001368
 unit-001370,predecessor,unit-001369
+unit-001371,unit-of-governance-type,call-activity
+unit-001371,value,Run `give-repository-details`.
+unit-001371,technical-statement,Call activity in `confirm-estate-repository`.
+unit-001371,governed-by,unit-000001
+unit-001371,permission,unit-000049
+unit-001371,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001371,runs,unit-001362
+unit-001371,part-of,unit-001368
+unit-001371,predecessor,unit-001370
