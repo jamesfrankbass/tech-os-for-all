@@ -4357,6 +4357,7 @@ unit-000325,dependency,unit-000010
 unit-000325,dependency,unit-000316
 unit-000325,dependency,unit-000027
 unit-000325,dependency,unit-000317
+unit-000325,member-of,unit-000111
 unit-000325,scope,wherever-adopted
 unit-000326,unit-of-governance-type,definition
 unit-000326,value,The act by which a repository that adopted a catalogue takes a later commit of that catalogue.
