@@ -15872,6 +15872,7 @@ unit-000894,dependency,unit-000423
 unit-000894,dependency,unit-000460
 unit-000894,dependency,unit-000045
 unit-000894,dependency,unit-000893
+unit-000894,member-of,unit-001378
 unit-000894,needs,unit-000891
 unit-000894,produces,unit-000420
 unit-000894,status,active
