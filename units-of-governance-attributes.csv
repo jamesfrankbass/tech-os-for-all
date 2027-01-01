@@ -19835,7 +19835,7 @@ unit-001351,dependency,unit-000458
 unit-001351,dependency,unit-000459
 unit-001352,unit-of-governance-type,rule
 unit-001352,value,"Each session in the repository that the agent's program records without its session plugin must be named once, then marked so, dated."
-unit-001352,technical-statement,"Each `session-plugin` MUST list each `session` it is loaded for in the `repository` it was set up for, with the program's identifier, person, program and machine, each entry readable only by that person and the `owner`. The `ai-agent`'s first `response` MUST name each unlisted session in that `repository` the program's records on that machine place after the earliest listed session of this session's person they still hold, and before this one. With none held, none is named. Before that response, the agent MUST add each to the list, marked as run without the plugin, dated by the list on receipt."
+unit-001352,technical-statement,"Each `session-plugin` MUST list, where `session-setup-approval` names, each `session` it is loaded for in its `repository`, with the program's identifier, person, program and machine, each entry readable only by that person and the `owner`, or as `keep-session-repository` allows. The `ai-agent`'s first `response` MUST name each unlisted session in that `repository` the program's records on that machine place after the earliest listed session of this session's person they still hold, and before this one. With none held, none is named. Before that response, the agent MUST list each, marked as run without the plugin, dated by the list on receipt."
 unit-001352,governed-by,unit-000001
 unit-001352,permission,unit-000049
 unit-001352,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19850,6 +19850,7 @@ unit-001352,dependency,unit-001349
 unit-001352,dependency,unit-000303
 unit-001352,dependency,unit-000047
 unit-001352,dependency,unit-000145
+unit-001352,dependency,unit-001357
 unit-001354,unit-of-governance-type,rule
 unit-001354,value,"Each session a plugin's list marks as run without it must be reported to the owner daily, and whenever the owner asks."
 unit-001354,technical-statement,"In a `repository` whose `tech-estate` holds a `server`, a `scheduled-task` declared as `declare-every-task` requires MUST, at least once a day, tell the `owner` each `session` that the list of each `session-plugin` set up for that `repository`, kept where `session-setup-approval` names, marks as run without the plugin, received by the list after six hours before the task's `end-time` in `task-log` where its `run-result` there is passed; else every mark. Whenever the owner asks, the agent MUST make the same report in that `session`, from that same time. Neither changes anything."
