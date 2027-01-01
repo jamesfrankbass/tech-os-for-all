@@ -22180,3 +22180,14 @@ unit-001404,contains,unit-001399
 unit-001404,contains,unit-001401
 unit-001404,member-of,unit-001392
 unit-001404,dependency,unit-000273
+unit-001405,unit-of-governance-type,governance-process
+unit-001405,value,Have fresh agents find where a plan fails before it is used.
+unit-001405,technical-statement,"Each `fresh-agent` MUST get the plan and only the context it must hold in: without an `agent-brief`, the rules, laws and terms of service that bind it and each document it names, each one it cannot open, or is not sure it found, named as unchecked. It MUST report where it would fail, what it overlooked, and which rule, record or earlier decision it contradicts, each with its evidence. Where no `agent-brief` sets another number, two agents MUST run: one looks for failures and gaps, one for contradictions. It MUST ask the person nothing."
+unit-001405,governed-by,unit-000001
+unit-001405,permission,unit-000049
+unit-001405,name-evidence,unit-000069: Appropriateness: the established term for testing something under load until it fails.
+unit-001405,output,unit-001402
+unit-001405,member-of,unit-001392
+unit-001405,status,placeholder
+unit-001405,dependency,unit-001393
+unit-001405,dependency,unit-001394
