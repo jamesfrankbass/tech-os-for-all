@@ -22288,6 +22288,16 @@ unit-001413,runs,unit-001409
 unit-001413,part-of,unit-001405
 unit-001413,predecessor,unit-001412
 unit-001413,member-of,unit-001392
+unit-001414,unit-of-governance-type,call-activity
+unit-001414,value,Run `treat-agent-finding`.
+unit-001414,technical-statement,Call activity in `stress-test`.
+unit-001414,governed-by,unit-000001
+unit-001414,permission,unit-000049
+unit-001414,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001414,runs,unit-001410
+unit-001414,part-of,unit-001405
+unit-001414,predecessor,unit-001413
+unit-001414,member-of,unit-001392
 unit-001415,unit-of-governance-type,call-activity
 unit-001415,value,Run `write-agent-assignment`.
 unit-001415,technical-statement,Call activity in `red-team`.
