@@ -21373,6 +21373,7 @@ unit-001319,name-evidence,unit-000069: Transparency: names the output by what it
 unit-001319,contains,unit-001318
 unit-001319,contains,unit-001317
 unit-001319,contains,unit-000653
+unit-001319,member-of,unit-001384
 unit-001320,unit-of-governance-type,process-step
 unit-001320,value,List each item in the parts of the asset that may be read.
 unit-001320,technical-statement,"Placeholder until a program stands. It MUST read only each `readable-part` that the asset's `record` in the `reference-register` lists, and only names and places, no more often than `site-visit-interval`, or the asset's `asset-visit-interval`, allows. It MUST add one entry to the `reference-index` for each new item, with `processing-status` unprocessed, and MUST change no item."
