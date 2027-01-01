@@ -22255,3 +22255,12 @@ unit-001411,status,active
 unit-001411,performer,agent
 unit-001411,dependency,unit-001397
 unit-001411,dependency,unit-000002
+unit-001412,unit-of-governance-type,call-activity
+unit-001412,value,Run `write-agent-assignment`.
+unit-001412,technical-statement,Call activity in `stress-test`.
+unit-001412,governed-by,unit-000001
+unit-001412,permission,unit-000049
+unit-001412,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001412,runs,unit-001408
+unit-001412,part-of,unit-001405
+unit-001412,member-of,unit-001392
