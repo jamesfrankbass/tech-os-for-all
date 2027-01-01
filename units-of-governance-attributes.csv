@@ -18130,6 +18130,7 @@ unit-001073,technical-statement,"The agent MUST read each `register`, the latest
 unit-001073,governed-by,unit-000001
 unit-001073,permission,unit-000049
 unit-001073,name-evidence,unit-000072: An imperative verb names the action.
+unit-001073,member-of,unit-001383
 unit-001073,needs,unit-000147
 unit-001073,produces,unit-001069
 unit-001073,prerequisite,unit-000170
