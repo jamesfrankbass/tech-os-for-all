@@ -20994,6 +20994,7 @@ unit-001286,contains,unit-001285
 unit-001286,contains,unit-001269
 unit-001286,contains,unit-000421
 unit-001286,contains,unit-001283
+unit-001286,member-of,unit-001384
 unit-001287,unit-of-governance-type,process-step
 unit-001287,value,Check how each captured asset is protected. Name each danger in everyday words.
 unit-001287,technical-statement,"The agent MUST read, on the main branch, each `record` of the `estate-register` and of `sign-in-register`, and `secret-place-list`. It MUST assess the `password-manager` first, and the screen lock of each device whose `owning-account` is none. It MUST name in `asset-assessment` the public addresses it finds for a service the person named; they reach `known-service` only through that dataset's own program, as rule `write-through-dataset-program` states. It MUST judge each danger as `tech-risk` states, and MUST NOT sign in anywhere."
