@@ -18705,6 +18705,7 @@ unit-001105,dependency,unit-001104
 unit-001105,dependency,unit-000047
 unit-001105,dependency,unit-000369
 unit-001105,dependency,unit-000317
+unit-001105,member-of,unit-000572
 unit-001105,scope,wherever-adopted
 unit-001105,session-hook,pre-action
 unit-001106,unit-of-governance-type,rule
