@@ -21720,3 +21720,11 @@ unit-001382,governed-by,unit-000001
 unit-001382,permission,unit-000049
 unit-001382,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-001382,dependency,unit-000032
+unit-001383,unit-of-governance-type,collection
+unit-001383,value,"A collection of the records about closing, losing and recovering an estate asset."
+unit-001383,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-001383,governed-by,unit-000001
+unit-001383,permission,unit-000049
+unit-001383,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-001383,dependency,unit-000032
+unit-001383,dependency,unit-000316
