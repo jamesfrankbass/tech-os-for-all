@@ -21460,3 +21460,15 @@ unit-001362,dependency,unit-000354
 unit-001362,dependency,unit-000355
 unit-001362,dependency,unit-000356
 unit-001362,dependency,unit-000358
+unit-001364,unit-of-governance-type,parameter
+unit-001364,value,"A text naming each repository not yet made or open to the wrong people, set by the step that makes them."
+unit-001364,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only where each `repository` approved exists, is private and lets in the people and agents approved and nobody else. An administrator the host always lets in counts as approved where `repository-checklist` named them. An access list the agent may not read counts as read where the `owner` reads it out or sends a picture of it. It MUST be ACTION, naming the repository and what is left to do, otherwise."
+unit-001364,governed-by,unit-000001
+unit-001364,permission,unit-000049
+unit-001364,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001364,value-type,text
+unit-001364,cardinality,exactly-one
+unit-001364,dependency,unit-000190
+unit-001364,dependency,unit-000145
+unit-001364,dependency,unit-001360
+unit-001364,dependency,unit-000047
