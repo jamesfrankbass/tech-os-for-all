@@ -17107,6 +17107,7 @@ unit-000993,governed-by,unit-000001
 unit-000993,permission,unit-000049
 unit-000993,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000993,dependency,unit-000991
+unit-000993,member-of,unit-001381
 unit-000993,value-type,text
 unit-000993,cardinality,exactly-one
 unit-000994,unit-of-governance-type,definition
