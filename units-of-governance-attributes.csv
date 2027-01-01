@@ -15145,6 +15145,7 @@ unit-000864,permission,unit-000049
 unit-000864,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000864,dependency,unit-000436
 unit-000864,dependency,unit-000017
+unit-000864,member-of,unit-001379
 unit-000864,value-type,text
 unit-000864,cardinality,exactly-one
 unit-000865,unit-of-governance-type,process-step
