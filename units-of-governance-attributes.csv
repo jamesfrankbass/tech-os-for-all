@@ -22100,3 +22100,13 @@ unit-001396,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001396,member-of,unit-001392
 unit-001396,value-type,text
 unit-001396,cardinality,exactly-one
+unit-001397,unit-of-governance-type,parameter
+unit-001397,value,"A text naming how many voters must give the same answer to settle an open choice, set by the owner."
+unit-001397,technical-statement,"A whole number, written in digits, more than half of `voter-count` and not above it. Suggested value, which holds where none was set: the whole of `voter-count`."
+unit-001397,governed-by,unit-000001
+unit-001397,permission,unit-000049
+unit-001397,name-evidence,unit-000069: Appropriateness: margin is the word the request uses for how many voters must agree.
+unit-001397,member-of,unit-001392
+unit-001397,value-type,text
+unit-001397,cardinality,exactly-one
+unit-001397,dependency,unit-001396
