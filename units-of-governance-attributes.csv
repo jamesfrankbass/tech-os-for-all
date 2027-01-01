@@ -2782,7 +2782,7 @@ unit-000214,member-of,unit-000209
 unit-000214,preferred-term,request queue
 unit-000215,unit-of-governance-type,governance-process
 unit-000215,value,Handle each request from capture to completion.
-unit-000215,technical-statement,"Covers each `request`, as rule `one-issue-per-request` states. `triage-request` has cause to run only where the `request` has no `triage` yet. `prepare-proposed-change` and `close-request` have cause to run once the `request` has its turn in the `request-queue`, alone or in a `closing-batch`, or the `owner` says to start it now; until then the run waits, and `request-report` says so. A declined `request` ends the run. Applies each rule that names this record in `rule-execution`."
+unit-000215,technical-statement,"Covers each `request`, as rule `one-issue-per-request` states. `triage-request` has cause to run only where the `request` has no `triage` yet. `prepare-proposed-change` and `close-request` have cause to run once the `request` has its turn in the `request-queue`, alone or in a `closing-batch`, or the `owner` says to start it now; until then the run waits, but for a draft not yet shared, and `request-report` says so. A declined `request` ends the run. Applies each rule that names this record in `rule-execution`."
 unit-000215,governed-by,unit-000001
 unit-000215,permission,unit-000049
 unit-000215,name-evidence,unit-000069: Appropriateness: handle is the everyday term for dealing with an item from receipt to closure.
@@ -2795,6 +2795,7 @@ unit-000215,dependency,unit-000047
 unit-000215,member-of,unit-000115
 unit-000215,member-of,unit-000209
 unit-000215,status,active
+unit-000215,dependency,unit-000057
 unit-000217,unit-of-governance-type,rule
 unit-000217,value,Each request must have the owner's triage before work on it starts.
 unit-000217,technical-statement,"A commit for a request MUST NOT be made while its `request-status` is new or declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
