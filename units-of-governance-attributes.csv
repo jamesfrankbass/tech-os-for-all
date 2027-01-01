@@ -18090,6 +18090,7 @@ unit-001050,name-evidence,unit-000069: Transparency: names an event that harms a
 unit-001050,dependency,unit-000047
 unit-001050,dependency,unit-000316
 unit-001050,dependency,unit-000376
+unit-001050,member-of,unit-001383
 unit-001051,unit-of-governance-type,parameter
 unit-001051,value,"A text naming everything that recovering from one asset incident would cancel, regain, replace and change, set by the step that drafts it."
 unit-001051,technical-statement,"For one `asset-incident`: what was lost or leaked, since when; each `estate-asset`, account and secret it opens, even indirectly; for each secret, who cancels it, what stops meanwhile, where its replacement is kept, whether to cancel first, which MUST be recommended unless the outage does more harm; for each lost account, its `recovery-route`, `successor`, who keeps access and, if finally refused, rebuilding or giving it up; for lost data, the `asset-backup` and where to restore it; each kind of `tech-risk` reduced and each added; one or more `register-entry` per asset; each act of a person. It MUST hold no secret."
