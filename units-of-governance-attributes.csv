@@ -9328,6 +9328,7 @@ unit-000493,permission,unit-000049
 unit-000493,name-evidence,unit-000069: Appropriateness: call is the established computing term for a request made to a service.
 unit-000493,dependency,unit-000144
 unit-000493,dependency,unit-000147
+unit-000493,member-of,unit-001378
 unit-000494,unit-of-governance-type,definition
 unit-000494,value,The attribute on a service call's record naming an estate asset the call is made to.
 unit-000494,technical-statement,"Key `call-asset`. Value: the `variable` of one `record` of the `estate-register` that is not `retired`. One row for each asset, such as each account at the service, the call serves. A proof makes the call once at each."
