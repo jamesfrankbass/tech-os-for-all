@@ -20878,6 +20878,7 @@ unit-001300,permission,unit-000049
 unit-001300,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001300,dependency,unit-000190
 unit-001300,dependency,unit-001299
+unit-001300,member-of,unit-001377
 unit-001300,value-type,text
 unit-001300,cardinality,exactly-one
 unit-001301,unit-of-governance-type,parameter
