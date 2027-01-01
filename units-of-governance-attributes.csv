@@ -20377,6 +20377,7 @@ unit-001230,dependency,unit-001227
 unit-001230,dependency,unit-001228
 unit-001230,dependency,unit-001229
 unit-001230,dependency,unit-000047
+unit-001230,member-of,unit-001377
 unit-001231,unit-of-governance-type,definition
 unit-001231,value,The attribute on an estate asset's record naming the estate asset through which the asset is signed in to.
 unit-001231,technical-statement,"Key `sign-in-provider`. Value: the `variable` of the `record`, not `retired`, of another `estate-asset` whose account signs the person in to this one. Not held where the asset has a sign-in of its own."
