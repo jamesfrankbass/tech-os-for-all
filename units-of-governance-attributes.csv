@@ -22535,3 +22535,16 @@ unit-001436,session-hook,pre-response
 unit-001436,member-of,unit-001392
 unit-001436,dependency,unit-000578
 unit-001436,dependency,unit-000002
+unit-001386,unit-of-governance-type,definition
+unit-001386,value,"The work already agreed for a request before its change is drafted, in its exact words and values."
+unit-001386,technical-statement,"What the person asking or the `owner` agreed for a `request` before its change is drafted, or drafted again: each wording, `parameter`, other value, decision with its reason and option refused, with each thing built and test result behind them. The latest agreement counts, and the `owner`'s comes first. A `grill-result` for that `request` whose `grill-authorisation` is authorise is such work. Anything else neither of them agreed is not."
+unit-001386,governed-by,unit-000001
+unit-001386,permission,unit-000049
+unit-001386,name-evidence,"unit-000069: Transparency: names the work by its state, already settled."
+unit-001386,dependency,unit-000210
+unit-001386,dependency,unit-000047
+unit-001386,dependency,unit-000014
+unit-001386,dependency,unit-000609
+unit-001386,dependency,unit-000608
+unit-001386,member-of,unit-000209
+unit-001386,preferred-term,settled work
