@@ -7465,6 +7465,7 @@ unit-000442,dependency,unit-000440
 unit-000442,dependency,unit-000441
 unit-000442,dependency,unit-000315
 unit-000442,dependency,unit-000047
+unit-000442,member-of,unit-001379
 unit-000443,unit-of-governance-type,definition
 unit-000443,value,The dataset in which a server states when it last worked and how each scheduled task last ended.
 unit-000443,technical-statement,"The `read-dataset` of two tables, task-log.csv and task-log-attributes.csv, on the branch named task-log of the `repository` that holds the `task-register`, with the prefix log. A `server` writes it; no person does. It holds one `record` for each server that has looked for work and each `scheduled-task` that has run, whose `variable` is that server's or task's; a server and a task of one name share a record. A server's record holds `look-time`; a task's holds `end-time` and `run-result`. It is not a `register`, and holds nothing a task printed."
