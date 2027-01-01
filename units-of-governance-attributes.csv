@@ -18992,6 +18992,7 @@ unit-001116,dependency,unit-001115
 unit-001116,contains,unit-001112
 unit-001116,contains,unit-000869
 unit-001116,contains,unit-000421
+unit-001116,member-of,unit-001381
 unit-001117,unit-of-governance-type,governance-process
 unit-001117,value,Confirm that a phone's messages reach a copy their owner can read.
 unit-001117,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one messaging app on one phone its `owner` holds. Where and with what agent connection it runs: as `confirm-estate-register` states. Its steps meet `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-task`, `hold-secret-once` and `read-own-secret`. A lost phone is an `asset-incident`; its key MUST be removed at once. The app itself stays the `source`; a `read-dataset` of the messages is made from the copy by a run of `confirm-dataset`. The owner is stopped once beside the agent connection and what `seal-secret` asks; a run again after WAITING asks only what `seal-secret` asks."
