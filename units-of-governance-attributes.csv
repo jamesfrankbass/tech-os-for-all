@@ -12345,6 +12345,7 @@ unit-000678,dependency,unit-000047
 unit-000678,dependency,unit-000460
 unit-000678,dependency,unit-000420
 unit-000678,dependency,unit-000871
+unit-000678,member-of,unit-001380
 unit-000678,needs,unit-000672
 unit-000678,produces,unit-000673
 unit-000678,status,active
