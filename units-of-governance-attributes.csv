@@ -17524,6 +17524,7 @@ unit-001024,permission,unit-000049
 unit-001024,name-evidence,unit-000072: An imperative verb names the action.
 unit-001024,dependency,unit-000047
 unit-001024,dependency,unit-001021
+unit-001024,member-of,unit-001149
 unit-001024,needs,unit-001017
 unit-001024,needs,unit-001018
 unit-001024,needs,unit-000448
