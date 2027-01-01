@@ -12483,6 +12483,7 @@ unit-000689,dependency,unit-000050
 unit-000689,dependency,unit-000420
 unit-000689,dependency,unit-000047
 unit-000689,dependency,unit-000965
+unit-000689,member-of,unit-001380
 unit-000689,value-type,text
 unit-000689,cardinality,exactly-one
 unit-000690,unit-of-governance-type,parameter
