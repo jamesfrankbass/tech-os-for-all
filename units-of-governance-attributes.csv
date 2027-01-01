@@ -10657,6 +10657,7 @@ unit-000527,dependency,unit-000511
 unit-000527,dependency,unit-000510
 unit-000527,dependency,unit-000047
 unit-000527,dependency,unit-000515
+unit-000527,member-of,unit-001378
 unit-000527,scope,wherever-adopted
 unit-000533,unit-of-governance-type,call-activity
 unit-000533,value,Run `connect-agent-account`.
