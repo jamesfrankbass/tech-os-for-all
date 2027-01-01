@@ -21425,6 +21425,7 @@ unit-001341,rule-execution,unit-000974
 unit-001341,dependency,unit-000317
 unit-001341,dependency,unit-000968
 unit-001341,dependency,unit-000969
+unit-001341,member-of,unit-001380
 unit-001341,scope,wherever-adopted
 unit-001342,unit-of-governance-type,call-activity
 unit-001342,value,Run `record-register-entry`.
