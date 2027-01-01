@@ -4226,6 +4226,7 @@ unit-000315,name-evidence,unit-000069: Appropriateness: tech estate is the every
 unit-000315,dependency,unit-000047
 unit-000315,dependency,unit-000050
 unit-000315,dependency,unit-000145
+unit-000315,member-of,unit-001149
 unit-000316,unit-of-governance-type,definition
 unit-000316,value,"An item of a tech estate that can be held, replaced or closed on its own."
 unit-000316,technical-statement,"One service, device, data store, tool or `ai-agent` of a `tech-estate`. Two items that can be replaced separately are two estate assets."
@@ -4277,6 +4278,7 @@ unit-000319,dependency,unit-000315
 unit-000319,dependency,unit-000047
 unit-000319,dependency,unit-000050
 unit-000319,dependency,unit-000317
+unit-000319,member-of,unit-001149
 unit-000319,scope,wherever-adopted
 unit-000320,unit-of-governance-type,rule
 unit-000320,value,"Each estate asset must be declared with its location, its purpose and its owning account."
@@ -4294,6 +4296,7 @@ unit-000320,dependency,unit-000005
 unit-000320,dependency,unit-000145
 unit-000320,dependency,unit-000317
 unit-000320,dependency,unit-000375
+unit-000320,member-of,unit-001149
 unit-000320,scope,wherever-adopted
 unit-000321,unit-of-governance-type,rule
 unit-000321,value,Each estate asset must be replaceable at another provider without loss of the owner's data.
@@ -4306,6 +4309,7 @@ unit-000321,rule-execution,unit-000318
 unit-000321,dependency,unit-000316
 unit-000321,dependency,unit-000047
 unit-000321,dependency,unit-000317
+unit-000321,member-of,unit-001149
 unit-000321,scope,wherever-adopted
 unit-000322,unit-of-governance-type,rule
 unit-000322,value,Each estate asset other than an AI agent must be usable by every AI agent its owner grants access to.
@@ -4319,6 +4323,7 @@ unit-000322,dependency,unit-000316
 unit-000322,dependency,unit-000050
 unit-000322,dependency,unit-000047
 unit-000322,dependency,unit-000317
+unit-000322,member-of,unit-001149
 unit-000322,scope,wherever-adopted
 unit-000323,unit-of-governance-type,rule
 unit-000323,value,Each purpose must be served by no more than one estate asset.
@@ -4331,6 +4336,7 @@ unit-000323,rule-execution,unit-000318
 unit-000323,dependency,unit-000315
 unit-000323,dependency,unit-000316
 unit-000323,dependency,unit-000317
+unit-000323,member-of,unit-001149
 unit-000323,scope,wherever-adopted
 unit-000324,unit-of-governance-type,rule
 unit-000324,value,Each choice of estate asset must state the tech risk it reduces and the tech risk it adds.
@@ -4344,6 +4350,7 @@ unit-000324,dependency,unit-000316
 unit-000324,dependency,unit-000317
 unit-000324,dependency,unit-000050
 unit-000324,dependency,unit-000047
+unit-000324,member-of,unit-001149
 unit-000324,scope,wherever-adopted
 unit-000325,unit-of-governance-type,rule
 unit-000325,value,Each added or edited rule that requires or limits an estate asset must give as its reason the tech risk it reduces.
@@ -4357,6 +4364,7 @@ unit-000325,dependency,unit-000010
 unit-000325,dependency,unit-000316
 unit-000325,dependency,unit-000027
 unit-000325,dependency,unit-000317
+unit-000325,member-of,unit-000111
 unit-000325,scope,wherever-adopted
 unit-000326,unit-of-governance-type,definition
 unit-000326,value,The act by which a repository that adopted a catalogue takes a later commit of that catalogue.
@@ -5394,6 +5402,7 @@ unit-000360,dependency,unit-000359
 unit-000360,dependency,unit-000316
 unit-000360,dependency,unit-000045
 unit-000360,dependency,unit-000725
+unit-000360,member-of,unit-001149
 unit-000360,value-type,text
 unit-000360,cardinality,exactly-one
 unit-000361,unit-of-governance-type,parameter
@@ -5434,6 +5443,7 @@ unit-000363,dependency,unit-000190
 unit-000363,dependency,unit-000359
 unit-000363,dependency,unit-000148
 unit-000363,dependency,unit-000045
+unit-000363,member-of,unit-001149
 unit-000363,value-type,text
 unit-000363,cardinality,exactly-one
 unit-000364,unit-of-governance-type,definition
@@ -5446,6 +5456,7 @@ unit-000364,dependency,unit-000359
 unit-000364,dependency,unit-000190
 unit-000364,contains,unit-000421
 unit-000364,contains,unit-000363
+unit-000364,member-of,unit-001149
 unit-000369,unit-of-governance-type,governance-process
 unit-000369,value,Confirm the estate register declares each asset its owner holds.
 unit-000369,technical-statement,"Covers the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. The agent connection MUST allow reading and writing that repository's files, opening issues, and opening and merging pull requests, and the first message MUST say so. The process MAY be run at any time; a starting question is not repeated while its answer stands."
@@ -5473,6 +5484,7 @@ unit-000375,dependency,unit-000047
 unit-000375,dependency,unit-000042
 unit-000375,dependency,unit-000190
 unit-000375,dependency,unit-000317
+unit-000375,member-of,unit-001149
 unit-000375,scope,wherever-adopted
 unit-000376,unit-of-governance-type,rule
 unit-000376,value,Each value in a register must hold no secret.
@@ -5485,6 +5497,7 @@ unit-000376,rule-execution,unit-000369
 unit-000376,dependency,unit-000411
 unit-000376,dependency,unit-000042
 unit-000376,dependency,unit-000317
+unit-000376,member-of,unit-001149
 unit-000376,scope,wherever-adopted
 unit-000365,unit-of-governance-type,process-step
 unit-000365,value,List each asset the estate register holds and each other asset you can find. Fill in every detail you can work out.
@@ -5497,6 +5510,7 @@ unit-000365,dependency,unit-000316
 unit-000365,dependency,unit-000146
 unit-000365,dependency,unit-000302
 unit-000365,dependency,unit-000420
+unit-000365,member-of,unit-001149
 unit-000365,needs,unit-000147
 unit-000365,produces,unit-000360
 unit-000365,status,active
@@ -5509,6 +5523,7 @@ unit-000366,permission,unit-000049
 unit-000366,name-evidence,unit-000072: An imperative verb names the action.
 unit-000366,dependency,unit-000359
 unit-000366,dependency,unit-000047
+unit-000366,member-of,unit-001149
 unit-000366,needs,unit-000360
 unit-000366,produces,unit-000420
 unit-000366,status,active
@@ -5788,6 +5803,7 @@ unit-000368,name-evidence,unit-000072: An imperative verb names the action.
 unit-000368,dependency,unit-000359
 unit-000368,dependency,unit-000148
 unit-000368,dependency,unit-000422
+unit-000368,member-of,unit-001149
 unit-000368,needs,unit-000147
 unit-000368,produces,unit-000363
 unit-000368,status,active
@@ -5954,6 +5970,7 @@ unit-000379,contains,unit-000973
 unit-000379,contains,unit-001077
 unit-000379,contains,unit-001367
 unit-000379,contains,unit-000824
+unit-000379,member-of,unit-001149
 unit-000380,unit-of-governance-type,governance-process
 unit-000380,value,Confirm each person with access is declared and each asset is protected.
 unit-000380,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `person-register` and the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
@@ -6547,6 +6564,7 @@ unit-000417,dependency,unit-000050
 unit-000417,dependency,unit-000349
 unit-000417,dependency,unit-000317
 unit-000417,dependency,unit-000316
+unit-000417,member-of,unit-001377
 unit-000417,scope,wherever-adopted
 unit-000418,unit-of-governance-type,rule
 unit-000418,value,Each account that holds an estate asset must ask for a second proof at sign-in.
@@ -6562,6 +6580,7 @@ unit-000418,dependency,unit-000359
 unit-000418,dependency,unit-000045
 unit-000418,dependency,unit-000415
 unit-000418,dependency,unit-000317
+unit-000418,member-of,unit-001377
 unit-000418,scope,wherever-adopted
 unit-000419,unit-of-governance-type,rule
 unit-000419,value,Each estate asset must name one declared person who takes over when its owner cannot act.
@@ -6582,6 +6601,7 @@ unit-000419,dependency,unit-000413
 unit-000419,dependency,unit-000047
 unit-000419,dependency,unit-000317
 unit-000419,dependency,unit-000354
+unit-000419,member-of,unit-001377
 unit-000419,scope,wherever-adopted
 unit-000420,unit-of-governance-type,parameter
 unit-000420,value,"A text naming one item of a register and the details its owner confirmed for it, set by the owner."
@@ -7145,6 +7165,7 @@ unit-000426,dependency,unit-000002
 unit-000426,dependency,unit-000316
 unit-000426,dependency,unit-000047
 unit-000426,dependency,unit-000017
+unit-000426,member-of,unit-001377
 unit-000426,value-type,text
 unit-000426,cardinality,exactly-one
 unit-000427,unit-of-governance-type,process-step
@@ -7158,6 +7179,7 @@ unit-000427,dependency,unit-000359
 unit-000427,dependency,unit-000316
 unit-000427,dependency,unit-000146
 unit-000427,dependency,unit-000302
+unit-000427,member-of,unit-001377
 unit-000427,needs,unit-000147
 unit-000427,produces,unit-000426
 unit-000427,status,active
@@ -7172,6 +7194,7 @@ unit-000428,dependency,unit-000414
 unit-000428,dependency,unit-000359
 unit-000428,dependency,unit-000047
 unit-000428,dependency,unit-000002
+unit-000428,member-of,unit-001377
 unit-000428,needs,unit-000426
 unit-000428,produces,unit-000420
 unit-000428,status,active
@@ -10958,6 +10981,7 @@ unit-000563,dependency,unit-000568
 unit-000563,dependency,unit-000569
 unit-000563,dependency,unit-000570
 unit-000563,dependency,unit-000571
+unit-000563,member-of,unit-001380
 unit-000564,unit-of-governance-type,rule
 unit-000564,value,"Each read dataset the dataset register covers must be declared in it before a table, task, store, view, mirror or program is built for it."
 unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror, program, `dataset-store` or `dataset-view` is made for it. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
@@ -10974,6 +10998,7 @@ unit-000564,dependency,unit-000045
 unit-000564,dependency,unit-000437
 unit-000564,dependency,unit-000670
 unit-000564,dependency,unit-000688
+unit-000564,member-of,unit-001380
 unit-000564,scope,wherever-adopted
 unit-000565,unit-of-governance-type,rule
 unit-000565,value,"Each dataset's owner must state what one record of it describes, unprompted or when asked with the choices named, before the dataset is declared."
@@ -10990,6 +11015,7 @@ unit-000565,dependency,unit-000050
 unit-000565,dependency,unit-000047
 unit-000565,dependency,unit-000006
 unit-000565,dependency,unit-000302
+unit-000565,member-of,unit-001380
 unit-000565,scope,wherever-adopted
 unit-000572,unit-of-governance-type,collection
 unit-000572,value,A collection of the records about a session between a person and an AI agent.
@@ -11888,6 +11914,7 @@ unit-000647,dependency,unit-000006
 unit-000647,dependency,unit-000316
 unit-000647,dependency,unit-000493
 unit-000647,dependency,unit-000047
+unit-000647,member-of,unit-001380
 unit-000648,unit-of-governance-type,definition
 unit-000648,value,The copy of a dataset's source that its owner keeps in a store they control.
 unit-000648,technical-statement,"A mirror holds every item its `source` gives for the period its owner chose to keep, and every value of each item, but for each `reply-field`, or other field, that the `owner` chose not to keep. Where the `owner` gives files, each file is an item, its content kept as given and its name as rule `keep-dataset-files-flat` states. It is kept apart from the tables of the `read-dataset` made from it. A dataset MAY have no mirror: its `read-dataset` is then made from its `source` directly."
@@ -11898,6 +11925,7 @@ unit-000648,dependency,unit-000647
 unit-000648,dependency,unit-000504
 unit-000648,dependency,unit-000047
 unit-000648,dependency,unit-000006
+unit-000648,member-of,unit-001380
 unit-000649,unit-of-governance-type,parameter
 unit-000649,value,"A text naming what a dataset is, where its data is today and what its owner wants from it, set by the owner."
 unit-000649,technical-statement,"The owner's own words, in one message. It MAY leave out any point but the first. Its points: what the dataset is and where its data is today; its name; what the owner wants to ask of it; what must not be kept or shown; the first date kept; how fresh it must be; which records count as active; the groups its records are sorted by; who may read it; how long it is kept; what kind of sign-in its `source` uses, never a secret."
@@ -11923,6 +11951,7 @@ unit-000650,dependency,unit-000647
 unit-000650,dependency,unit-000006
 unit-000650,dependency,unit-000689
 unit-000650,dependency,unit-000510
+unit-000650,member-of,unit-001380
 unit-000650,value-type,text
 unit-000650,cardinality,exactly-one
 unit-000668,unit-of-governance-type,parameter
@@ -11939,6 +11968,7 @@ unit-000668,dependency,unit-000376
 unit-000668,dependency,unit-000511
 unit-000668,dependency,unit-000510
 unit-000668,dependency,unit-000524
+unit-000668,member-of,unit-001380
 unit-000668,value-type,text
 unit-000668,cardinality,exactly-one
 unit-000651,unit-of-governance-type,parameter
@@ -11954,6 +11984,7 @@ unit-000651,dependency,unit-000563
 unit-000651,dependency,unit-000148
 unit-000651,dependency,unit-000006
 unit-000651,dependency,unit-000647
+unit-000651,member-of,unit-001380
 unit-000651,value-type,text
 unit-000651,cardinality,exactly-one
 unit-000652,unit-of-governance-type,parameter
@@ -11974,6 +12005,7 @@ unit-000652,dependency,unit-000443
 unit-000652,dependency,unit-000668
 unit-000652,dependency,unit-000651
 unit-000652,dependency,unit-000691
+unit-000652,member-of,unit-001380
 unit-000652,value-type,text
 unit-000652,cardinality,exactly-one
 unit-000653,unit-of-governance-type,definition
@@ -12012,6 +12044,7 @@ unit-000655,dependency,unit-000525
 unit-000655,dependency,unit-000913
 unit-000655,dependency,unit-000097
 unit-000655,dependency,unit-000096
+unit-000655,member-of,unit-001380
 unit-000655,needs,unit-000147
 unit-000655,needs,unit-000649
 unit-000655,produces,unit-000650
@@ -12026,6 +12059,7 @@ unit-000656,name-evidence,unit-000072: An imperative verb names the action.
 unit-000656,dependency,unit-000423
 unit-000656,dependency,unit-000460
 unit-000656,dependency,unit-000047
+unit-000656,member-of,unit-001380
 unit-000656,needs,unit-000650
 unit-000656,produces,unit-000420
 unit-000656,produces,unit-000668
@@ -12047,6 +12081,7 @@ unit-000657,dependency,unit-000647
 unit-000657,dependency,unit-000493
 unit-000657,dependency,unit-000525
 unit-000657,dependency,unit-000056
+unit-000657,member-of,unit-001380
 unit-000657,needs,unit-000147
 unit-000657,needs,unit-000420
 unit-000657,needs,unit-000668
@@ -12070,6 +12105,7 @@ unit-000658,dependency,unit-000006
 unit-000658,dependency,unit-000443
 unit-000658,dependency,unit-000562
 unit-000658,dependency,unit-000657
+unit-000658,member-of,unit-001380
 unit-000658,needs,unit-000147
 unit-000658,needs,unit-000668
 unit-000658,needs,unit-000651
@@ -12093,6 +12129,7 @@ unit-000666,dependency,unit-000006
 unit-000666,dependency,unit-000563
 unit-000666,dependency,unit-000562
 unit-000666,dependency,unit-000668
+unit-000666,member-of,unit-001380
 unit-000666,scope,wherever-adopted
 unit-000667,unit-of-governance-type,rule
 unit-000667,value,"Each dataset's name must say exactly what the dataset holds, in words its owner gave or approved."
@@ -12108,6 +12145,7 @@ unit-000667,dependency,unit-000563
 unit-000667,dependency,unit-000006
 unit-000667,dependency,unit-000047
 unit-000667,dependency,unit-000315
+unit-000667,member-of,unit-001380
 unit-000667,scope,wherever-adopted
 unit-000659,unit-of-governance-type,call-activity
 unit-000659,value,Run `connect-agent-account`.
@@ -12203,6 +12241,7 @@ unit-000670,dependency,unit-000350
 unit-000670,dependency,unit-000047
 unit-000670,dependency,unit-000436
 unit-000670,dependency,unit-000145
+unit-000670,member-of,unit-001380
 unit-000671,unit-of-governance-type,parameter
 unit-000671,value,"A text naming the dataset store proposed for a tech estate and every value it needs, set by the step that drafts it."
 unit-000671,technical-statement,"Opens with why a `dataset-store` is needed, naming each `record` of the `dataset-register` whose `store-asset` names no confirmed one. It compares each kind of store that `dataset-store` names, each with its cost and each kind of `tech-risk` it reduces and adds, and recommends one. For that one it states: region, the other regions offered, and whether it can change; plan and fee; each `register-entry`, each secret's included; address, where known; backup, restore and export; each test; what the agent sets up; what only the `owner` can do; each known weakness, such as a backup only in the store's own account."
@@ -12216,6 +12255,7 @@ unit-000671,dependency,unit-000567
 unit-000671,dependency,unit-000317
 unit-000671,dependency,unit-000420
 unit-000671,dependency,unit-000047
+unit-000671,member-of,unit-001380
 unit-000671,value-type,text
 unit-000671,cardinality,exactly-one
 unit-000672,unit-of-governance-type,parameter
@@ -12230,6 +12270,7 @@ unit-000672,dependency,unit-000670
 unit-000672,dependency,unit-000054
 unit-000672,dependency,unit-000375
 unit-000672,dependency,unit-000376
+unit-000672,member-of,unit-001380
 unit-000672,value-type,text
 unit-000672,cardinality,exactly-one
 unit-000673,unit-of-governance-type,parameter
@@ -12243,6 +12284,7 @@ unit-000673,dependency,unit-000147
 unit-000673,dependency,unit-000672
 unit-000673,dependency,unit-000047
 unit-000673,dependency,unit-000420
+unit-000673,member-of,unit-001380
 unit-000673,value-type,text
 unit-000673,cardinality,exactly-one
 unit-000674,unit-of-governance-type,parameter
@@ -12258,6 +12300,7 @@ unit-000674,dependency,unit-000002
 unit-000674,dependency,unit-000359
 unit-000674,dependency,unit-000382
 unit-000674,dependency,unit-000673
+unit-000674,member-of,unit-001380
 unit-000674,value-type,text
 unit-000674,cardinality,exactly-one
 unit-000675,unit-of-governance-type,definition
@@ -12285,6 +12328,7 @@ unit-000676,dependency,unit-000670
 unit-000676,dependency,unit-000493
 unit-000676,dependency,unit-000525
 unit-000676,dependency,unit-000420
+unit-000676,member-of,unit-001380
 unit-000676,needs,unit-000147
 unit-000676,produces,unit-000671
 unit-000676,status,active
@@ -12299,6 +12343,7 @@ unit-000677,dependency,unit-000423
 unit-000677,dependency,unit-000047
 unit-000677,dependency,unit-000673
 unit-000677,dependency,unit-000678
+unit-000677,member-of,unit-001380
 unit-000677,needs,unit-000671
 unit-000677,produces,unit-000672
 unit-000677,produces,unit-000420
@@ -12315,6 +12360,7 @@ unit-000678,dependency,unit-000047
 unit-000678,dependency,unit-000460
 unit-000678,dependency,unit-000420
 unit-000678,dependency,unit-000871
+unit-000678,member-of,unit-001380
 unit-000678,needs,unit-000672
 unit-000678,produces,unit-000673
 unit-000678,status,active
@@ -12327,6 +12373,7 @@ unit-000679,governed-by,unit-000001
 unit-000679,permission,unit-000049
 unit-000679,name-evidence,unit-000072: An imperative verb names the action.
 unit-000679,dependency,unit-000670
+unit-000679,member-of,unit-001380
 unit-000679,needs,unit-000147
 unit-000679,needs,unit-000672
 unit-000679,needs,unit-000673
@@ -12354,6 +12401,7 @@ unit-000680,dependency,unit-000648
 unit-000680,dependency,unit-000316
 unit-000680,dependency,unit-000568
 unit-000680,dependency,unit-000388
+unit-000680,member-of,unit-001380
 unit-000680,scope,wherever-adopted
 unit-000681,unit-of-governance-type,rule
 unit-000681,value,"Each dataset store must be proved on test data that is then removed, with nothing made that belongs to a dataset."
@@ -12367,6 +12415,7 @@ unit-000681,dependency,unit-000670
 unit-000681,dependency,unit-000674
 unit-000681,dependency,unit-000145
 unit-000681,dependency,unit-000666
+unit-000681,member-of,unit-001380
 unit-000681,scope,wherever-adopted
 unit-000682,unit-of-governance-type,call-activity
 unit-000682,value,Run `connect-agent-account`.
@@ -12444,6 +12493,7 @@ unit-000696,dependency,unit-000563
 unit-000696,dependency,unit-000647
 unit-000696,dependency,unit-000047
 unit-000696,dependency,unit-000965
+unit-000696,member-of,unit-001380
 unit-000696,scope,wherever-adopted
 unit-000689,unit-of-governance-type,parameter
 unit-000689,value,"A text naming the dataset view proposed and every value it needs, set by the step that drafts it."
@@ -12458,6 +12508,7 @@ unit-000689,dependency,unit-000050
 unit-000689,dependency,unit-000420
 unit-000689,dependency,unit-000047
 unit-000689,dependency,unit-000965
+unit-000689,member-of,unit-001380
 unit-000689,value-type,text
 unit-000689,cardinality,exactly-one
 unit-000690,unit-of-governance-type,parameter
@@ -12474,6 +12525,7 @@ unit-000690,dependency,unit-000688
 unit-000690,dependency,unit-000562
 unit-000690,dependency,unit-000668
 unit-000690,dependency,unit-000376
+unit-000690,member-of,unit-001380
 unit-000690,value-type,text
 unit-000690,cardinality,exactly-one
 unit-000691,unit-of-governance-type,parameter
@@ -12489,6 +12541,7 @@ unit-000691,dependency,unit-000561
 unit-000691,dependency,unit-000002
 unit-000691,dependency,unit-000420
 unit-000691,dependency,unit-000471
+unit-000691,member-of,unit-001380
 unit-000691,value-type,text
 unit-000691,cardinality,exactly-one
 unit-000692,unit-of-governance-type,definition
@@ -12524,6 +12577,7 @@ unit-000693,dependency,unit-000316
 unit-000693,dependency,unit-000354
 unit-000693,dependency,unit-000437
 unit-000693,dependency,unit-000493
+unit-000693,member-of,unit-001380
 unit-000693,needs,unit-000147
 unit-000693,produces,unit-000689
 unit-000693,status,active
@@ -12538,6 +12592,7 @@ unit-000694,dependency,unit-000423
 unit-000694,dependency,unit-000047
 unit-000694,dependency,unit-000460
 unit-000694,dependency,unit-000693
+unit-000694,member-of,unit-001380
 unit-000694,needs,unit-000689
 unit-000694,produces,unit-000690
 unit-000694,produces,unit-000420
@@ -12554,6 +12609,7 @@ unit-000695,dependency,unit-000056
 unit-000695,dependency,unit-000006
 unit-000695,dependency,unit-000561
 unit-000695,dependency,unit-000047
+unit-000695,member-of,unit-001380
 unit-000695,needs,unit-000147
 unit-000695,needs,unit-000690
 unit-000695,produces,unit-000691
@@ -13104,6 +13160,7 @@ unit-000739,dependency,unit-000350
 unit-000739,dependency,unit-000047
 unit-000739,dependency,unit-000436
 unit-000739,dependency,unit-000145
+unit-000739,member-of,unit-001381
 unit-000740,unit-of-governance-type,definition
 unit-000740,value,A list with one entry for each file a file store holds.
 unit-000740,technical-statement,"A dataset its owner sets up as any other: a run of `confirm-dataset` declares it in the `dataset-register`, with one `file-store` as its `source`, once that store is proved and its files are moved. An entry says where the file is, never what it contains; it MAY hold `origin-asset` and `original-location`."
@@ -13124,6 +13181,7 @@ unit-000741,permission,unit-000049
 unit-000741,name-evidence,unit-000069: Appropriateness: public link is the everyday name for such a link.
 unit-000741,dependency,unit-000145
 unit-000741,dependency,unit-000917
+unit-000741,member-of,unit-001381
 unit-000742,unit-of-governance-type,parameter
 unit-000742,value,"A text naming the file store proposed for a tech estate and every value it needs, set by the step that drafts it."
 unit-000742,technical-statement,"Opens with why a `file-store` is needed, known file places and usual ones to confirm. Compares keep, bring together or new, each with fee and each `tech-risk` reduced or added, recommends one, with account and region; who reads, changes or shares, by `person-role`; one folder and file name standard; backup and its account; each test; each program and `scheduled-task`, in full; what moves, how converted, what originals become; each `register-entry`, each secret's included; `file-index` `dataset-description` points; what only the owner does; each `public-link` seen, by file or folder alone; links needing a declared `service-call`, so a further run; known weaknesses."
@@ -13139,6 +13197,7 @@ unit-000742,dependency,unit-000649
 unit-000742,dependency,unit-000740
 unit-000742,dependency,unit-000741
 unit-000742,dependency,unit-000493
+unit-000742,member-of,unit-001381
 unit-000742,value-type,text
 unit-000742,cardinality,exactly-one
 unit-000743,unit-of-governance-type,parameter
@@ -13152,6 +13211,7 @@ unit-000743,dependency,unit-000047
 unit-000743,dependency,unit-000054
 unit-000743,dependency,unit-000375
 unit-000743,dependency,unit-000376
+unit-000743,member-of,unit-001381
 unit-000743,value-type,text
 unit-000743,cardinality,exactly-one
 unit-000744,unit-of-governance-type,parameter
@@ -13165,6 +13225,7 @@ unit-000744,dependency,unit-000743
 unit-000744,dependency,unit-000147
 unit-000744,dependency,unit-000047
 unit-000744,dependency,unit-000420
+unit-000744,member-of,unit-001381
 unit-000744,value-type,text
 unit-000744,cardinality,exactly-one
 unit-000745,unit-of-governance-type,parameter
@@ -13179,6 +13240,7 @@ unit-000745,dependency,unit-000743
 unit-000745,dependency,unit-000047
 unit-000745,dependency,unit-000493
 unit-000745,dependency,unit-000145
+unit-000745,member-of,unit-001381
 unit-000745,value-type,text
 unit-000745,cardinality,exactly-one
 unit-000746,unit-of-governance-type,parameter
@@ -13197,6 +13259,7 @@ unit-000746,dependency,unit-000437
 unit-000746,dependency,unit-000443
 unit-000746,dependency,unit-000741
 unit-000746,dependency,unit-000745
+unit-000746,member-of,unit-001381
 unit-000746,value-type,text
 unit-000746,cardinality,exactly-one
 unit-000747,unit-of-governance-type,parameter
@@ -13208,6 +13271,7 @@ unit-000747,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-000747,dependency,unit-000190
 unit-000747,dependency,unit-000743
 unit-000747,dependency,unit-000739
+unit-000747,member-of,unit-001381
 unit-000747,value-type,text
 unit-000747,cardinality,exactly-one
 unit-000748,unit-of-governance-type,process-step
@@ -13225,6 +13289,7 @@ unit-000748,dependency,unit-000437
 unit-000748,dependency,unit-000493
 unit-000748,dependency,unit-000525
 unit-000748,dependency,unit-000420
+unit-000748,member-of,unit-001381
 unit-000748,needs,unit-000147
 unit-000748,produces,unit-000742
 unit-000748,status,active
@@ -13240,6 +13305,7 @@ unit-000749,dependency,unit-000744
 unit-000749,dependency,unit-000741
 unit-000749,dependency,unit-000745
 unit-000749,dependency,unit-000437
+unit-000749,member-of,unit-001381
 unit-000749,needs,unit-000742
 unit-000749,produces,unit-000743
 unit-000749,produces,unit-000420
@@ -13257,6 +13323,7 @@ unit-000750,dependency,unit-000739
 unit-000750,dependency,unit-000741
 unit-000750,dependency,unit-000460
 unit-000750,dependency,unit-000871
+unit-000750,member-of,unit-001381
 unit-000750,needs,unit-000743
 unit-000750,produces,unit-000744
 unit-000750,produces,unit-000745
@@ -13272,6 +13339,7 @@ unit-000751,name-evidence,unit-000072: An imperative verb names the action.
 unit-000751,dependency,unit-000741
 unit-000751,dependency,unit-000047
 unit-000751,dependency,unit-000056
+unit-000751,member-of,unit-001381
 unit-000751,needs,unit-000147
 unit-000751,needs,unit-000743
 unit-000751,needs,unit-000744
@@ -13293,6 +13361,7 @@ unit-000752,dependency,unit-000741
 unit-000752,dependency,unit-001256
 unit-000752,dependency,unit-001252
 unit-000752,dependency,unit-001253
+unit-000752,member-of,unit-001381
 unit-000752,needs,unit-000147
 unit-000752,needs,unit-000743
 unit-000752,needs,unit-000744
@@ -13337,6 +13406,7 @@ unit-000754,dependency,unit-000746
 unit-000754,dependency,unit-000743
 unit-000754,dependency,unit-000145
 unit-000754,dependency,unit-000050
+unit-000754,member-of,unit-001381
 unit-000754,scope,wherever-adopted
 unit-000755,unit-of-governance-type,call-activity
 unit-000755,value,Run `connect-agent-account`.
@@ -14443,6 +14513,7 @@ unit-000832,governed-by,unit-000001
 unit-000832,permission,unit-000049
 unit-000832,name-evidence,unit-000069: Appropriateness: organisation is the everyday word for people acting together under one name.
 unit-000832,dependency,unit-000047
+unit-000832,member-of,unit-001149
 unit-000833,unit-of-governance-type,definition
 unit-000833,value,The attribute on an organisation's record holding the name the organisation gives itself.
 unit-000833,technical-statement,"Key `organisation-name`. Value: the name the `organisation` gives itself, without its legal ending, its town or a date."
@@ -14564,6 +14635,7 @@ unit-000829,dependency,unit-000837
 unit-000829,dependency,unit-000839
 unit-000829,dependency,unit-000840
 unit-000829,dependency,unit-000836
+unit-000829,member-of,unit-001149
 unit-000841,unit-of-governance-type,parameter
 unit-000841,value,"A text naming each organisation not declared once and each provider with no declared record, set by the step that lists them."
 unit-000841,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `organisation-register`, the `estate-register` and the `person-register` were read whole from the `main-branch`, a register that branch lacks counting as empty, it MUST be ACTION when rule `declare-every-organisation` is broken or a `record` of the `organisation-register` not `retired` does not declare its organisation, naming each such `organisation` and each such `provider` value with its assets, and CONFIRMED otherwise. It MUST name each detail a complete record still lacks, how many assets name no provider, and which organisation the `tech-estate` belongs to. These three alone never make it ACTION."
@@ -14580,6 +14652,7 @@ unit-000841,dependency,unit-000351
 unit-000841,dependency,unit-000315
 unit-000841,dependency,unit-000002
 unit-000841,dependency,unit-000045
+unit-000841,member-of,unit-001149
 unit-000841,value-type,text
 unit-000841,cardinality,exactly-one
 unit-000842,unit-of-governance-type,parameter
@@ -14592,6 +14665,7 @@ unit-000842,dependency,unit-000315
 unit-000842,dependency,unit-000316
 unit-000842,dependency,unit-000832
 unit-000842,dependency,unit-000017
+unit-000842,member-of,unit-001149
 unit-000842,value-type,text
 unit-000842,cardinality,exactly-one
 unit-000843,unit-of-governance-type,process-step
@@ -14607,6 +14681,7 @@ unit-000843,dependency,unit-000316
 unit-000843,dependency,unit-000832
 unit-000843,dependency,unit-000146
 unit-000843,dependency,unit-000302
+unit-000843,member-of,unit-001149
 unit-000843,needs,unit-000147
 unit-000843,produces,unit-000842
 unit-000843,status,active
@@ -14625,6 +14700,7 @@ unit-000844,dependency,unit-000316
 unit-000844,dependency,unit-000351
 unit-000844,dependency,unit-000047
 unit-000844,dependency,unit-000841
+unit-000844,member-of,unit-001149
 unit-000844,needs,unit-000842
 unit-000844,produces,unit-000420
 unit-000844,status,active
@@ -14641,6 +14717,7 @@ unit-000845,dependency,unit-000359
 unit-000845,dependency,unit-000414
 unit-000845,dependency,unit-000148
 unit-000845,dependency,unit-000422
+unit-000845,member-of,unit-001149
 unit-000845,needs,unit-000147
 unit-000845,produces,unit-000841
 unit-000845,status,active
@@ -14737,6 +14814,7 @@ unit-000846,dependency,unit-000190
 unit-000846,dependency,unit-000422
 unit-000846,contains,unit-000421
 unit-000846,contains,unit-000841
+unit-000846,member-of,unit-001149
 unit-000831,unit-of-governance-type,governance-process
 unit-000831,value,Confirm each organisation the estate belongs to or names is declared once.
 unit-000831,technical-statement,"Placeholder until it has run once in an adopting repository. Covers the `organisation-register`, and each `provider` value of the `estate-register`, of one `tech-estate`, kept in the repository whose working copy the agent runs in. It works the same whether the estate belongs to a person or to an `organisation`. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
@@ -14772,6 +14850,7 @@ unit-000830,dependency,unit-000017
 unit-000830,dependency,unit-000414
 unit-000830,dependency,unit-000837
 unit-000830,dependency,unit-000317
+unit-000830,member-of,unit-001149
 unit-000830,scope,wherever-adopted
 unit-000847,unit-of-governance-type,call-activity
 unit-000847,value,Run `connect-agent-account`.
@@ -14831,6 +14910,7 @@ unit-000852,dependency,unit-000354
 unit-000852,dependency,unit-000047
 unit-000852,dependency,unit-000160
 unit-000852,dependency,unit-000341
+unit-000852,member-of,unit-001377
 unit-000852,value-type,text
 unit-000852,cardinality,exactly-one
 unit-000853,unit-of-governance-type,process-step
@@ -14843,6 +14923,7 @@ unit-000853,dependency,unit-000354
 unit-000853,dependency,unit-000413
 unit-000853,dependency,unit-000047
 unit-000853,dependency,unit-000359
+unit-000853,member-of,unit-001377
 unit-000853,needs,unit-000147
 unit-000853,needs,unit-000426
 unit-000853,needs,unit-000420
@@ -16046,6 +16127,7 @@ unit-000915,dependency,unit-000047
 unit-000915,dependency,unit-000303
 unit-000915,dependency,unit-000351
 unit-000915,dependency,unit-000045
+unit-000915,member-of,unit-001149
 unit-000915,scope,wherever-adopted
 unit-000916,unit-of-governance-type,rule
 unit-000916,value,Each name an agent suggests for an item must be shown to the owner as a name of its own.
@@ -16058,6 +16140,7 @@ unit-000916,rule-execution,unit-000369
 unit-000916,dependency,unit-000047
 unit-000916,dependency,unit-000420
 unit-000916,dependency,unit-000017
+unit-000916,member-of,unit-001149
 unit-000916,scope,wherever-adopted
 unit-000917,unit-of-governance-type,definition
 unit-000917,value,"A page placed where its readers open it, at an address that stays the same."
@@ -16676,6 +16759,7 @@ unit-000963,dependency,unit-000006
 unit-000963,dependency,unit-000002
 unit-000963,dependency,unit-000017
 unit-000963,rule-execution,unit-000388
+unit-000963,member-of,unit-001380
 unit-000963,scope,wherever-adopted
 unit-000964,unit-of-governance-type,rule
 unit-000964,value,Each file kept for a dataset must sit directly in one folder that holds no other folder.
@@ -16687,6 +16771,7 @@ unit-000964,rationale,"Files in folders within folders need a separate search at
 unit-000964,dependency,unit-000648
 unit-000964,dependency,unit-000568
 unit-000964,rule-execution,unit-000388
+unit-000964,member-of,unit-001380
 unit-000964,scope,wherever-adopted
 unit-000965,unit-of-governance-type,definition
 unit-000965,value,"One display, with its own name and lasting address, of the dataset views of two or more read datasets together."
@@ -16698,6 +16783,7 @@ unit-000965,dependency,unit-000050
 unit-000965,dependency,unit-000688
 unit-000965,dependency,unit-000006
 unit-000965,dependency,unit-000411
+unit-000965,member-of,unit-001380
 unit-000966,unit-of-governance-type,rule
 unit-000966,value,"Each combined view must be shown as a view, never as a dataset."
 unit-000966,technical-statement,"A `combined-view` MUST show its own name, which no `read-dataset` or other view has, and MUST name each dataset it draws on. A list of datasets given to a reader MUST mark a combined view as a view and MUST leave it out of the count of datasets."
@@ -16708,6 +16794,7 @@ unit-000966,rationale,"A view taken for a dataset is counted twice, corrected in
 unit-000966,dependency,unit-000965
 unit-000966,dependency,unit-000006
 unit-000966,rule-execution,unit-000384
+unit-000966,member-of,unit-001380
 unit-000966,scope,wherever-adopted
 unit-000967,unit-of-governance-type,definition
 unit-000967,value,"One choice a person has when entering data, stating what they give and what may be done with it."
@@ -16719,6 +16806,7 @@ unit-000967,dependency,unit-000148
 unit-000967,dependency,unit-000145
 unit-000967,dependency,unit-000006
 unit-000967,dependency,unit-000302
+unit-000967,member-of,unit-001380
 unit-000968,unit-of-governance-type,definition
 unit-000968,value,The one place where the people of a tech estate enter data for its datasets.
 unit-000968,technical-statement,"One `published-page` for each `tech-estate`, at which a person chooses an `entry-option` they may use, sends what it asks for and sees what became of it. A new use is a new `entry-option`, never a second page. A way in that a program offers, such as a `session`, is not one."
@@ -16738,6 +16826,7 @@ unit-000969,name-evidence,unit-000069: Appropriateness: entry is the everyday wo
 unit-000969,dependency,unit-000967
 unit-000969,dependency,unit-000968
 unit-000969,dependency,unit-000420
+unit-000969,member-of,unit-001380
 unit-000970,unit-of-governance-type,parameter
 unit-000970,value,"A text naming the entry option proposed and everything it needs, set by the step that drafts it."
 unit-000970,technical-statement,"For one `entry-option` to add, change or close: each value that record states; the program that carries out its actions on each `read-dataset`, or starts its task; the program that receives an `entry`, and the one folder that keeps entries and their files, where none stands; any service or `ai-agent` that reads an entry, and its cost; personal data marked; one example entry, with each change it would make; each thing to build; each `register-entry`; what only the `owner` can do; each known weakness. Each value MUST carry why it is suggested, or that the owner gave it."
@@ -16750,6 +16839,7 @@ unit-000970,dependency,unit-000967
 unit-000970,dependency,unit-000047
 unit-000970,dependency,unit-000006
 unit-000970,dependency,unit-000420
+unit-000970,member-of,unit-001380
 unit-000970,value-type,text
 unit-000970,cardinality,exactly-one
 unit-000971,unit-of-governance-type,parameter
@@ -16763,6 +16853,7 @@ unit-000971,dependency,unit-000970
 unit-000971,dependency,unit-000054
 unit-000971,dependency,unit-000375
 unit-000971,dependency,unit-000376
+unit-000971,member-of,unit-001380
 unit-000971,value-type,text
 unit-000971,cardinality,exactly-one
 unit-000972,unit-of-governance-type,parameter
@@ -16776,6 +16867,7 @@ unit-000972,dependency,unit-000967
 unit-000972,dependency,unit-000971
 unit-000972,dependency,unit-000047
 unit-000972,dependency,unit-000190
+unit-000972,member-of,unit-001380
 unit-000972,value-type,text
 unit-000972,cardinality,exactly-one
 unit-000973,unit-of-governance-type,definition
@@ -16819,6 +16911,7 @@ unit-000975,name-evidence,unit-000071: Names the rule by the constraint it state
 unit-000975,rationale,"An entry that leaves the device before it is held elsewhere is gone when the connection breaks, and the person believes it was saved (loss)."
 unit-000975,dependency,unit-000969
 unit-000975,rule-execution,unit-000974
+unit-000975,member-of,unit-001380
 unit-000975,scope,wherever-adopted
 unit-000976,unit-of-governance-type,rule
 unit-000976,value,"Each entry must be saved whole and once, however often it is sent."
@@ -16830,6 +16923,7 @@ unit-000976,rationale,"A page that is not sure its entry arrived sends it again.
 unit-000976,dependency,unit-000969
 unit-000976,dependency,unit-000967
 unit-000976,rule-execution,unit-000974
+unit-000976,member-of,unit-001380
 unit-000976,scope,wherever-adopted
 unit-000977,unit-of-governance-type,rule
 unit-000977,value,Each value an entry corrects or hides must be kept.
@@ -16843,6 +16937,7 @@ unit-000977,dependency,unit-000969
 unit-000977,dependency,unit-000002
 unit-000977,dependency,unit-000047
 unit-000977,rule-execution,unit-000974
+unit-000977,member-of,unit-001380
 unit-000977,scope,wherever-adopted
 unit-000978,unit-of-governance-type,rule
 unit-000978,value,Each entry a person undoes must be undone whole.
@@ -16854,6 +16949,7 @@ unit-000978,rationale,An entry undone by half leaves records that nobody entered
 unit-000978,dependency,unit-000969
 unit-000978,dependency,unit-000002
 unit-000978,rule-execution,unit-000974
+unit-000978,member-of,unit-001380
 unit-000978,scope,wherever-adopted
 unit-000979,unit-of-governance-type,rule
 unit-000979,value,"Each change made by an entry must be traceable to who sent it, by which way in and when."
@@ -16866,6 +16962,7 @@ unit-000979,dependency,unit-000969
 unit-000979,dependency,unit-000967
 unit-000979,dependency,unit-000002
 unit-000979,rule-execution,unit-000974
+unit-000979,member-of,unit-001380
 unit-000979,scope,wherever-adopted
 unit-000980,unit-of-governance-type,rule
 unit-000980,value,Each entry must cause only what its entry option allows.
@@ -16879,6 +16976,7 @@ unit-000980,dependency,unit-000969
 unit-000980,dependency,unit-000967
 unit-000980,dependency,unit-000302
 unit-000980,rule-execution,unit-000974
+unit-000980,member-of,unit-001380
 unit-000980,scope,wherever-adopted
 unit-000981,unit-of-governance-type,process-step
 unit-000981,value,"Read the owner's words, the registers and the options there are. Propose one entry option and everything it needs. Make nothing."
@@ -16893,6 +16991,7 @@ unit-000981,dependency,unit-000047
 unit-000981,dependency,unit-000393
 unit-000981,dependency,unit-000006
 unit-000981,dependency,unit-000411
+unit-000981,member-of,unit-001380
 unit-000981,needs,unit-000147
 unit-000981,produces,unit-000970
 unit-000981,status,active
@@ -16905,6 +17004,7 @@ unit-000982,permission,unit-000049
 unit-000982,name-evidence,unit-000072: An imperative verb names the action.
 unit-000982,dependency,unit-000460
 unit-000982,dependency,unit-000423
+unit-000982,member-of,unit-001380
 unit-000982,needs,unit-000970
 unit-000982,produces,unit-000971
 unit-000982,produces,unit-000420
@@ -16921,6 +17021,7 @@ unit-000983,dependency,unit-000969
 unit-000983,dependency,unit-000056
 unit-000983,dependency,unit-000006
 unit-000983,dependency,unit-000002
+unit-000983,member-of,unit-001380
 unit-000983,needs,unit-000147
 unit-000983,needs,unit-000971
 unit-000983,produces,unit-000972
@@ -16978,6 +17079,7 @@ unit-000989,technical-statement,"Every word, number and sign a person sees in th
 unit-000989,governed-by,unit-000001
 unit-000989,permission,unit-000049
 unit-000989,name-evidence,"unit-000069: Transparency: names the text by what sets it apart, being exact."
+unit-000989,member-of,unit-001381
 unit-000990,unit-of-governance-type,parameter
 unit-000990,value,"A text naming the file to read, where its text goes and whether outside services may see it, set by the settling step."
 unit-000990,technical-statement,"It names one file and the folder for the result, which is made where it is missing, or says which of the two nobody gave. It MAY name a text format; where it does not, a spreadsheet becomes comma-separated values, one file for each sheet, and anything else Markdown. An outside service is any service that would receive the file or part of it, other than the `ai-agent` that runs the process, what that agent runs on, and the place that holds the named folder. Where nothing says that the file may go to one, it MUST NOT."
@@ -16985,6 +17087,7 @@ unit-000990,governed-by,unit-000001
 unit-000990,permission,unit-000049
 unit-000990,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000990,dependency,unit-000050
+unit-000990,member-of,unit-001381
 unit-000990,value-type,text
 unit-000990,cardinality,exactly-one
 unit-000991,unit-of-governance-type,parameter
@@ -16994,6 +17097,7 @@ unit-000991,governed-by,unit-000001
 unit-000991,permission,unit-000049
 unit-000991,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000991,dependency,unit-000989
+unit-000991,member-of,unit-001381
 unit-000991,value-type,enum
 unit-000991,cardinality,exactly-one
 unit-000991,allowed-value,read
@@ -17007,6 +17111,7 @@ unit-000992,permission,unit-000049
 unit-000992,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000992,dependency,unit-000989
 unit-000992,dependency,unit-000991
+unit-000992,member-of,unit-001381
 unit-000992,value-type,text
 unit-000992,cardinality,exactly-one
 unit-000993,unit-of-governance-type,parameter
@@ -17016,6 +17121,7 @@ unit-000993,governed-by,unit-000001
 unit-000993,permission,unit-000049
 unit-000993,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000993,dependency,unit-000991
+unit-000993,member-of,unit-001381
 unit-000993,value-type,text
 unit-000993,cardinality,exactly-one
 unit-000994,unit-of-governance-type,definition
@@ -17027,6 +17133,7 @@ unit-000994,name-evidence,unit-000069: Transparency: names the output by what it
 unit-000994,contains,unit-000992
 unit-000994,contains,unit-000991
 unit-000994,contains,unit-000993
+unit-000994,member-of,unit-001381
 unit-000995,unit-of-governance-type,governance-process
 unit-000995,value,Read one document into its exact text.
 unit-000995,technical-statement,"Placeholder until it has run once in an adopting repository. The owner may ask for it alone, and any process that needs a document's text may run it; each further file is a run of its own. It picks out no value, judges nothing and saves to no `read-dataset`: the process that ran it does that, and is handed each `reading-doubt`. It leaves the file as it was, and keeps no copy of it or its text outside the folder `reading-instruction` names. Where it uses a `service-call`, `confirm-tool-register` comes first, and its steps meet rules `declare-every-call` and `log-every-call`."
@@ -17041,6 +17148,7 @@ unit-000995,dependency,unit-000386
 unit-000995,dependency,unit-000525
 unit-000995,dependency,unit-000546
 unit-000995,output,unit-000994
+unit-000995,member-of,unit-001381
 unit-000995,status,placeholder
 unit-000996,unit-of-governance-type,rule
 unit-000996,value,Each value taken from a document's text must stay in doubt where the text or its report says so.
@@ -17084,6 +17192,7 @@ unit-000998,dependency,unit-000047
 unit-000998,dependency,unit-000493
 unit-000998,dependency,unit-000502
 unit-000998,produces,unit-000990
+unit-000998,member-of,unit-001381
 unit-000998,status,active
 unit-000998,performer,agent
 unit-000999,unit-of-governance-type,process-step
@@ -17093,6 +17202,7 @@ unit-000999,governed-by,unit-000001
 unit-000999,permission,unit-000049
 unit-000999,name-evidence,unit-000072: An imperative verb names the action.
 unit-000999,dependency,unit-000989
+unit-000999,member-of,unit-001381
 unit-000999,needs,unit-000990
 unit-000999,produces,unit-000992
 unit-000999,produces,unit-000991
@@ -17128,6 +17238,7 @@ unit-001002,dependency,unit-000002
 unit-001002,dependency,unit-000050
 unit-001002,dependency,unit-000420
 unit-001002,dependency,unit-000047
+unit-001002,member-of,unit-001380
 unit-001002,value-type,text
 unit-001002,cardinality,exactly-one
 unit-001003,unit-of-governance-type,parameter
@@ -17142,6 +17253,7 @@ unit-001003,dependency,unit-000054
 unit-001003,dependency,unit-000375
 unit-001003,dependency,unit-000047
 unit-001003,dependency,unit-000376
+unit-001003,member-of,unit-001380
 unit-001003,value-type,text
 unit-001003,cardinality,exactly-one
 unit-001004,unit-of-governance-type,parameter
@@ -17153,6 +17265,7 @@ unit-001004,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001004,dependency,unit-000190
 unit-001004,dependency,unit-001003
 unit-001004,dependency,unit-000047
+unit-001004,member-of,unit-001380
 unit-001004,value-type,text
 unit-001004,cardinality,exactly-one
 unit-001005,unit-of-governance-type,definition
@@ -17201,6 +17314,7 @@ unit-001007,dependency,unit-000002
 unit-001007,dependency,unit-000006
 unit-001007,dependency,unit-001003
 unit-001007,rule-execution,unit-001006
+unit-001007,member-of,unit-001380
 unit-001007,scope,wherever-adopted
 unit-001008,unit-of-governance-type,rule
 unit-001008,value,Each classifier must be watched by a check that tells its owner when a record waits too long to be sorted.
@@ -17217,6 +17331,7 @@ unit-001008,dependency,unit-000047
 unit-001008,dependency,unit-000002
 unit-001008,dependency,unit-001007
 unit-001008,rule-execution,unit-001006
+unit-001008,member-of,unit-001380
 unit-001008,scope,wherever-adopted
 unit-001009,unit-of-governance-type,process-step
 unit-001009,value,"Read the owner's words, the registers and the dataset. Propose one whole classifier, with a preview of ten records. Neither ask nor change anything."
@@ -17228,6 +17343,7 @@ unit-001009,dependency,unit-000411
 unit-001009,dependency,unit-000006
 unit-001009,dependency,unit-000388
 unit-001009,dependency,unit-000047
+unit-001009,member-of,unit-001380
 unit-001009,needs,unit-000147
 unit-001009,produces,unit-001002
 unit-001009,status,active
@@ -17240,6 +17356,7 @@ unit-001010,permission,unit-000049
 unit-001010,name-evidence,unit-000072: An imperative verb names the action.
 unit-001010,dependency,unit-000423
 unit-001010,dependency,unit-000460
+unit-001010,member-of,unit-001380
 unit-001010,needs,unit-001002
 unit-001010,produces,unit-001003
 unit-001010,produces,unit-000420
@@ -17255,6 +17372,7 @@ unit-001011,name-evidence,unit-000072: An imperative verb names the action.
 unit-001011,dependency,unit-000056
 unit-001011,dependency,unit-000006
 unit-001011,dependency,unit-000002
+unit-001011,member-of,unit-001380
 unit-001011,needs,unit-000147
 unit-001011,needs,unit-001003
 unit-001011,produces,unit-001004
@@ -17320,6 +17438,7 @@ unit-001017,dependency,unit-000045
 unit-001017,dependency,unit-000356
 unit-001017,dependency,unit-000357
 unit-001017,dependency,unit-000855
+unit-001017,member-of,unit-001149
 unit-001017,value-type,text
 unit-001017,cardinality,exactly-one
 unit-001018,unit-of-governance-type,parameter
@@ -17336,6 +17455,7 @@ unit-001018,dependency,unit-000050
 unit-001018,dependency,unit-000414
 unit-001018,dependency,unit-000412
 unit-001018,dependency,unit-000413
+unit-001018,member-of,unit-001149
 unit-001018,value-type,text
 unit-001018,cardinality,exactly-one
 unit-001019,unit-of-governance-type,parameter
@@ -17345,6 +17465,7 @@ unit-001019,governed-by,unit-000001
 unit-001019,permission,unit-000049
 unit-001019,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001019,dependency,unit-001017
+unit-001019,member-of,unit-001149
 unit-001019,value-type,text
 unit-001019,cardinality,exactly-one
 unit-001021,unit-of-governance-type,definition
@@ -17366,6 +17487,7 @@ unit-001021,dependency,unit-000422
 unit-001021,dependency,unit-001077
 unit-001021,dependency,unit-000437
 unit-001021,dependency,unit-001020
+unit-001021,member-of,unit-001149
 unit-001022,unit-of-governance-type,process-step
 unit-001022,value,Add up what the estate assets cost each month. List each renewal that is near.
 unit-001022,technical-statement,Reads the `estate-register` and any `secret-register` on the `main-branch` of the repository whose working copy it runs in; writes nothing. Its result MUST be as `estate-tally` states.
@@ -17375,6 +17497,7 @@ unit-001022,name-evidence,unit-000072: An imperative verb names the action.
 unit-001022,dependency,unit-000359
 unit-001022,dependency,unit-000148
 unit-001022,dependency,unit-000855
+unit-001022,member-of,unit-001149
 unit-001022,needs,unit-000147
 unit-001022,produces,unit-001017
 unit-001022,prerequisite,unit-000170
@@ -17469,6 +17592,7 @@ unit-001023,dependency,unit-000353
 unit-001023,dependency,unit-000047
 unit-001023,dependency,unit-000503
 unit-001023,dependency,unit-000357
+unit-001023,member-of,unit-001149
 unit-001023,needs,unit-000147
 unit-001023,produces,unit-001018
 unit-001023,prerequisite,unit-000170
@@ -17482,6 +17606,7 @@ unit-001024,permission,unit-000049
 unit-001024,name-evidence,unit-000072: An imperative verb names the action.
 unit-001024,dependency,unit-000047
 unit-001024,dependency,unit-001021
+unit-001024,member-of,unit-001149
 unit-001024,needs,unit-001017
 unit-001024,needs,unit-001018
 unit-001024,needs,unit-000448
@@ -17522,6 +17647,7 @@ unit-001026,dependency,unit-000045
 unit-001026,dependency,unit-001021
 unit-001026,dependency,unit-001019
 unit-001026,dependency,unit-000317
+unit-001026,member-of,unit-001149
 unit-001026,scope,wherever-adopted
 unit-001027,unit-of-governance-type,call-activity
 unit-001027,value,Run `connect-agent-account`.
@@ -17591,6 +17717,7 @@ unit-001033,dependency,unit-000493
 unit-001033,dependency,unit-000420
 unit-001033,dependency,unit-000047
 unit-001033,dependency,unit-001091
+unit-001033,member-of,unit-001383
 unit-001033,value-type,text
 unit-001033,cardinality,exactly-one
 unit-001034,unit-of-governance-type,parameter
@@ -17603,6 +17730,7 @@ unit-001034,dependency,unit-001033
 unit-001034,dependency,unit-000054
 unit-001034,dependency,unit-000359
 unit-001034,dependency,unit-000375
+unit-001034,member-of,unit-001383
 unit-001034,value-type,text
 unit-001034,cardinality,exactly-one
 unit-001035,unit-of-governance-type,parameter
@@ -17614,6 +17742,7 @@ unit-001035,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001035,dependency,unit-000190
 unit-001035,dependency,unit-001034
 unit-001035,dependency,unit-001091
+unit-001035,member-of,unit-001383
 unit-001035,value-type,text
 unit-001035,cardinality,exactly-one
 unit-001036,unit-of-governance-type,parameter
@@ -17625,6 +17754,7 @@ unit-001036,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001036,dependency,unit-000190
 unit-001036,dependency,unit-000047
 unit-001036,dependency,unit-001091
+unit-001036,member-of,unit-001383
 unit-001036,value-type,text
 unit-001036,cardinality,exactly-one
 unit-001037,unit-of-governance-type,process-step
@@ -17640,6 +17770,7 @@ unit-001037,dependency,unit-000411
 unit-001037,dependency,unit-000437
 unit-001037,dependency,unit-000002
 unit-001037,dependency,unit-000378
+unit-001037,member-of,unit-001383
 unit-001037,needs,unit-000147
 unit-001037,produces,unit-001033
 unit-001037,prerequisite,unit-000170
@@ -17655,6 +17786,7 @@ unit-001038,dependency,unit-000355
 unit-001038,dependency,unit-000423
 unit-001038,dependency,unit-000047
 unit-001038,dependency,unit-000460
+unit-001038,member-of,unit-001383
 unit-001038,needs,unit-001033
 unit-001038,produces,unit-001034
 unit-001038,produces,unit-000420
@@ -17667,6 +17799,7 @@ unit-001039,technical-statement,"The agent MUST first stop whatever `asset-closu
 unit-001039,governed-by,unit-000001
 unit-001039,permission,unit-000049
 unit-001039,name-evidence,unit-000072: An imperative verb names the action.
+unit-001039,member-of,unit-001383
 unit-001039,needs,unit-000147
 unit-001039,needs,unit-001034
 unit-001039,produces,unit-001035
@@ -17685,6 +17818,7 @@ unit-001040,dependency,unit-000493
 unit-001040,dependency,unit-000047
 unit-001040,dependency,unit-000460
 unit-001040,dependency,unit-001091
+unit-001040,member-of,unit-001383
 unit-001040,needs,unit-000147
 unit-001040,needs,unit-001034
 unit-001040,needs,unit-001035
@@ -17714,6 +17848,7 @@ unit-001041,dependency,unit-000170
 unit-001041,dependency,unit-000350
 unit-001041,dependency,unit-000422
 unit-001041,dependency,unit-000420
+unit-001041,member-of,unit-001383
 unit-001042,unit-of-governance-type,governance-process
 unit-001042,value,Close an estate asset that is no longer used.
 unit-001042,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `estate-asset` the `estate-register` holds, other than a `domain-name`, which `keep-every-domain-name` keeps. One not held is declared first, by `confirm-estate-register`. Where and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `justify-by-tech-risk`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. `record-register-entry` MUST NOT run before `asset-closure-state` is CONFIRMED or FIXED. A run MUST hold at most two stops for the owner, beside the agent connection: the approval, then one list of what only the owner can do."
@@ -17758,6 +17893,7 @@ unit-001043,dependency,unit-000317
 unit-001043,dependency,unit-000702
 unit-001043,dependency,unit-000716
 unit-001043,dependency,unit-001091
+unit-001043,member-of,unit-001383
 unit-001043,scope,wherever-adopted
 unit-001044,unit-of-governance-type,call-activity
 unit-001044,value,Run `connect-agent-account`.
@@ -17834,6 +17970,7 @@ unit-001051,dependency,unit-000416
 unit-001051,dependency,unit-000317
 unit-001051,dependency,unit-000420
 unit-001051,dependency,unit-001068
+unit-001051,member-of,unit-001383
 unit-001051,value-type,text
 unit-001051,cardinality,exactly-one
 unit-001052,unit-of-governance-type,parameter
@@ -17848,6 +17985,7 @@ unit-001052,dependency,unit-000359
 unit-001052,dependency,unit-000375
 unit-001052,dependency,unit-000578
 unit-001052,dependency,unit-000416
+unit-001052,member-of,unit-001383
 unit-001052,value-type,text
 unit-001052,cardinality,exactly-one
 unit-001053,unit-of-governance-type,parameter
@@ -17857,6 +17995,7 @@ unit-001053,governed-by,unit-000001
 unit-001053,permission,unit-000049
 unit-001053,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001053,dependency,unit-000190
+unit-001053,member-of,unit-001383
 unit-001053,value-type,text
 unit-001053,cardinality,exactly-one
 unit-001054,unit-of-governance-type,parameter
@@ -17867,6 +18006,7 @@ unit-001054,permission,unit-000049
 unit-001054,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001054,dependency,unit-000190
 unit-001054,dependency,unit-001052
+unit-001054,member-of,unit-001383
 unit-001054,value-type,text
 unit-001054,cardinality,exactly-one
 unit-001055,unit-of-governance-type,process-step
@@ -17880,6 +18020,7 @@ unit-001055,dependency,unit-000047
 unit-001055,dependency,unit-000411
 unit-001055,dependency,unit-001068
 unit-001055,produces,unit-001051
+unit-001055,member-of,unit-001383
 unit-001055,status,active
 unit-001055,performer,agent
 unit-001056,unit-of-governance-type,process-step
@@ -17892,6 +18033,7 @@ unit-001056,dependency,unit-000047
 unit-001056,dependency,unit-000423
 unit-001056,dependency,unit-000416
 unit-001056,dependency,unit-001050
+unit-001056,member-of,unit-001383
 unit-001056,needs,unit-001051
 unit-001056,produces,unit-001052
 unit-001056,produces,unit-000420
@@ -17908,6 +18050,7 @@ unit-001057,dependency,unit-000378
 unit-001057,dependency,unit-000416
 unit-001057,dependency,unit-000493
 unit-001057,dependency,unit-000460
+unit-001057,member-of,unit-001383
 unit-001057,needs,unit-001052
 unit-001057,produces,unit-001053
 unit-001057,status,active
@@ -17920,6 +18063,7 @@ unit-001058,permission,unit-000049
 unit-001058,name-evidence,unit-000072: An imperative verb names the action.
 unit-001058,dependency,unit-001050
 unit-001058,dependency,unit-001055
+unit-001058,member-of,unit-001383
 unit-001058,needs,unit-001052
 unit-001058,needs,unit-001053
 unit-001058,produces,unit-001054
@@ -17943,6 +18087,7 @@ unit-001059,dependency,unit-001052
 unit-001059,dependency,unit-001057
 unit-001059,dependency,unit-001055
 unit-001059,dependency,unit-000170
+unit-001059,member-of,unit-001383
 unit-001060,unit-of-governance-type,governance-process
 unit-001060,value,"Recover from a lost account, a leaked secret or lost data."
 unit-001060,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `asset-incident`, before the agent's other work. It runs where and with the agent connection `confirm-estate-register` states; a missing one MUST stop only `record-register-entry`. It applies each rule whose `rule-execution` names it; its steps meet `justify-by-tech-risk`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. `record-register-entry` MUST NOT run before `asset-recovery-state` is CONFIRMED or FIXED. The yes of `approve-asset-recovery` also agrees to its first run. It MUST ask nothing in advance, and hold at most two stops beside that connection: that approval, then one list of a person's acts."
@@ -17981,6 +18126,7 @@ unit-001061,dependency,unit-000047
 unit-001061,dependency,unit-000416
 unit-001061,dependency,unit-001059
 unit-001061,dependency,unit-000317
+unit-001061,member-of,unit-001383
 unit-001061,scope,wherever-adopted
 unit-001062,unit-of-governance-type,call-activity
 unit-001062,value,Run `connect-agent-account`.
@@ -18043,6 +18189,7 @@ unit-001068,permission,unit-000049
 unit-001068,name-evidence,unit-000069: Transparency: names the thing by what it is.
 unit-001068,dependency,unit-000316
 unit-001068,dependency,unit-000648
+unit-001068,member-of,unit-001383
 unit-001069,unit-of-governance-type,parameter
 unit-001069,value,"A text naming how each asset of a tech estate is or would be backed up, set by the step that drafts it."
 unit-001069,technical-statement,"For each `estate-register` `record`: its `asset-backup`, or why none: all it holds can be made again, or its loss does no harm. Each `register` has one; a `secret-store` has none, as `hold-secret-once` states. For each backup: what it leaves out; where kept, by whose account; how often taken, how long kept, what ends old ones; how encrypted, who holds its key outside what it restores; size; fee; each `scheduled-task` and `service-call`; where it is test-restored. Then each `register-entry`, secrets' included; each kind of `tech-risk` reduced and each added; what only the `owner` can do. It MUST NOT hold a secret."
@@ -18060,6 +18207,7 @@ unit-001069,dependency,unit-000317
 unit-001069,dependency,unit-000047
 unit-001069,dependency,unit-000857
 unit-001069,dependency,unit-000859
+unit-001069,member-of,unit-001383
 unit-001069,value-type,text
 unit-001069,cardinality,exactly-one
 unit-001070,unit-of-governance-type,parameter
@@ -18074,6 +18222,7 @@ unit-001070,dependency,unit-001068
 unit-001070,dependency,unit-000054
 unit-001070,dependency,unit-000359
 unit-001070,dependency,unit-000375
+unit-001070,member-of,unit-001383
 unit-001070,value-type,text
 unit-001070,cardinality,exactly-one
 unit-001071,unit-of-governance-type,parameter
@@ -18086,6 +18235,7 @@ unit-001071,dependency,unit-000190
 unit-001071,dependency,unit-001068
 unit-001071,dependency,unit-001070
 unit-001071,dependency,unit-000047
+unit-001071,member-of,unit-001383
 unit-001071,value-type,text
 unit-001071,cardinality,exactly-one
 unit-001072,unit-of-governance-type,parameter
@@ -18096,6 +18246,7 @@ unit-001072,permission,unit-000049
 unit-001072,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001072,dependency,unit-000190
 unit-001072,dependency,unit-001068
+unit-001072,member-of,unit-001383
 unit-001072,value-type,text
 unit-001072,cardinality,at-most-one
 unit-001073,unit-of-governance-type,process-step
@@ -18104,6 +18255,7 @@ unit-001073,technical-statement,"The agent MUST read each `register`, the latest
 unit-001073,governed-by,unit-000001
 unit-001073,permission,unit-000049
 unit-001073,name-evidence,unit-000072: An imperative verb names the action.
+unit-001073,member-of,unit-001383
 unit-001073,needs,unit-000147
 unit-001073,produces,unit-001069
 unit-001073,prerequisite,unit-000170
@@ -18121,6 +18273,7 @@ unit-001074,technical-statement,"It has cause to run only where `estate-backup-p
 unit-001074,governed-by,unit-000001
 unit-001074,permission,unit-000049
 unit-001074,name-evidence,unit-000072: An imperative verb names the action.
+unit-001074,member-of,unit-001383
 unit-001074,needs,unit-001069
 unit-001074,produces,unit-001070
 unit-001074,produces,unit-000420
@@ -18135,6 +18288,7 @@ unit-001075,technical-statement,"The agent MUST set up only what `estate-backup-
 unit-001075,governed-by,unit-000001
 unit-001075,permission,unit-000049
 unit-001075,name-evidence,unit-000072: An imperative verb names the action.
+unit-001075,member-of,unit-001383
 unit-001075,needs,unit-000147
 unit-001075,needs,unit-001070
 unit-001075,produces,unit-001071
@@ -18153,6 +18307,7 @@ unit-001076,dependency,unit-001050
 unit-001076,dependency,unit-001052
 unit-001076,dependency,unit-001068
 unit-001076,dependency,unit-001070
+unit-001076,member-of,unit-001383
 unit-001076,status,active
 unit-001076,performer,agent
 unit-001077,unit-of-governance-type,definition
@@ -18214,6 +18369,7 @@ unit-001079,dependency,unit-001068
 unit-001079,dependency,unit-000047
 unit-001079,rationale,"A backup nobody has restored is a guess: a lost account, a fault or a deletion then ends the data for good (loss), keeps work stopped (outage) or ties the owner to a provider that will not let go (lock-in). A copy that is not encrypted is a second way to read it all (leak)."
 unit-001079,rule-execution,unit-001078
+unit-001079,member-of,unit-001383
 unit-001079,scope,wherever-adopted
 unit-001080,unit-of-governance-type,call-activity
 unit-001080,value,Run `connect-agent-account`.
@@ -18327,6 +18483,7 @@ unit-001091,dependency,unit-000045
 unit-001091,dependency,unit-000350
 unit-001091,dependency,unit-000420
 unit-001091,dependency,unit-000145
+unit-001091,member-of,unit-001383
 unit-001092,unit-of-governance-type,rule
 unit-001092,value,Each merged change that does harm must be undone by a new change that names each later change resting on it.
 unit-001092,technical-statement,"A merged change does harm when it breaks a `rule`, stops a process or `scheduled-task` that worked, or its `owner` says it was wrong. Whoever sees it MUST capture it as a `request`, and the agent MUST propose that it goes first. The `pull-request` that undoes it MUST put back or correct what it altered, name each later change resting on it, and say what shows the harm has ended. It MUST NOT rewrite the main branch's history. Each `record` it added MUST become `retired`, unless corrected there. A secret it showed is an `asset-incident`, which undoing does not end."
@@ -18553,6 +18710,7 @@ unit-001110,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001110,dependency,unit-000420
 unit-001110,dependency,unit-000437
 unit-001110,dependency,unit-000047
+unit-001110,member-of,unit-001381
 unit-001110,value-type,text
 unit-001110,cardinality,exactly-one
 unit-001111,unit-of-governance-type,parameter
@@ -18564,6 +18722,7 @@ unit-001111,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001111,dependency,unit-001110
 unit-001111,dependency,unit-000054
 unit-001111,dependency,unit-000375
+unit-001111,member-of,unit-001381
 unit-001111,value-type,text
 unit-001111,cardinality,exactly-one
 unit-001112,unit-of-governance-type,parameter
@@ -18573,6 +18732,7 @@ unit-001112,governed-by,unit-000001
 unit-001112,permission,unit-000049
 unit-001112,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001112,dependency,unit-000190
+unit-001112,member-of,unit-001381
 unit-001112,value-type,text
 unit-001112,cardinality,exactly-one
 unit-001113,unit-of-governance-type,process-step
@@ -18584,6 +18744,7 @@ unit-001113,name-evidence,unit-000072: An imperative verb names the action.
 unit-001113,dependency,unit-000047
 unit-001113,dependency,unit-000411
 unit-001113,dependency,unit-000316
+unit-001113,member-of,unit-001381
 unit-001113,needs,unit-000147
 unit-001113,produces,unit-001110
 unit-001113,prerequisite,unit-000170
@@ -18599,6 +18760,7 @@ unit-001114,dependency,unit-000047
 unit-001114,dependency,unit-000423
 unit-001114,dependency,unit-000460
 unit-001114,dependency,unit-000871
+unit-001114,member-of,unit-001381
 unit-001114,needs,unit-001110
 unit-001114,produces,unit-001111
 unit-001114,produces,unit-000420
@@ -18611,6 +18773,7 @@ unit-001115,technical-statement,"The agent MUST build only what `phone-copy-appr
 unit-001115,governed-by,unit-000001
 unit-001115,permission,unit-000049
 unit-001115,name-evidence,unit-000072: An imperative verb names the action.
+unit-001115,member-of,unit-001381
 unit-001115,needs,unit-000147
 unit-001115,needs,unit-001111
 unit-001115,produces,unit-001112
@@ -18731,6 +18894,7 @@ unit-001126,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001126,dependency,unit-000647
 unit-001126,dependency,unit-000006
 unit-001126,dependency,unit-000047
+unit-001126,member-of,unit-001380
 unit-001126,value-type,text
 unit-001126,cardinality,exactly-one
 unit-001127,unit-of-governance-type,parameter
@@ -18740,6 +18904,7 @@ unit-001127,governed-by,unit-000001
 unit-001127,permission,unit-000049
 unit-001127,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001127,dependency,unit-000054
+unit-001127,member-of,unit-001380
 unit-001127,value-type,text
 unit-001127,cardinality,exactly-one
 unit-001128,unit-of-governance-type,parameter
@@ -18750,6 +18915,7 @@ unit-001128,permission,unit-000049
 unit-001128,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001128,dependency,unit-000190
 unit-001128,dependency,unit-001127
+unit-001128,member-of,unit-001380
 unit-001128,value-type,text
 unit-001128,cardinality,exactly-one
 unit-001129,unit-of-governance-type,process-step
@@ -18763,6 +18929,7 @@ unit-001129,dependency,unit-000047
 unit-001129,dependency,unit-000493
 unit-001129,dependency,unit-001164
 unit-001129,produces,unit-001126
+unit-001129,member-of,unit-001380
 unit-001129,status,active
 unit-001129,performer,agent
 unit-001130,unit-of-governance-type,process-step
@@ -18773,6 +18940,7 @@ unit-001130,permission,unit-000049
 unit-001130,name-evidence,unit-000072: An imperative verb names the action.
 unit-001130,dependency,unit-000047
 unit-001130,dependency,unit-000388
+unit-001130,member-of,unit-001380
 unit-001130,needs,unit-001126
 unit-001130,produces,unit-001127
 unit-001130,status,active
@@ -18786,6 +18954,7 @@ unit-001131,permission,unit-000049
 unit-001131,name-evidence,unit-000072: An imperative verb names the action.
 unit-001131,dependency,unit-000569
 unit-001131,dependency,unit-001129
+unit-001131,member-of,unit-001380
 unit-001131,needs,unit-001127
 unit-001131,produces,unit-001128
 unit-001131,status,active
@@ -18798,6 +18967,7 @@ unit-001132,permission,unit-000049
 unit-001132,name-evidence,unit-000069: Transparency: names the output by what it is.
 unit-001132,dependency,unit-000047
 unit-001132,contains,unit-001128
+unit-001132,member-of,unit-001380
 unit-001133,unit-of-governance-type,governance-process
 unit-001133,value,Describe the people of one group in a dataset of contacts.
 unit-001133,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one group of one `source` in which people come in groups, such as a conversation or a mailing list, and one `read-dataset` of contacts that `confirm-dataset` built. Each further group is another run. It is no step of setting up a `tech-estate`, and changes no `register`. Its steps meet `obey-no-outside-text`, `declare-every-call`, `log-every-call` and `no-secret-in-register`. The owner is stopped once."
@@ -18814,6 +18984,7 @@ unit-001133,dependency,unit-000525
 unit-001133,dependency,unit-000546
 unit-001133,dependency,unit-000376
 unit-001133,output,unit-001132
+unit-001133,member-of,unit-001380
 unit-001133,status,placeholder
 unit-001134,unit-of-governance-type,call-activity
 unit-001134,value,Run `draft-contact-group`.
@@ -18849,6 +19020,7 @@ unit-001137,permission,unit-000049
 unit-001137,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001137,dependency,unit-000047
 unit-001137,dependency,unit-000317
+unit-001137,member-of,unit-001149
 unit-001137,value-type,text
 unit-001137,cardinality,exactly-one
 unit-001138,unit-of-governance-type,parameter
@@ -18863,6 +19035,7 @@ unit-001138,dependency,unit-000359
 unit-001138,dependency,unit-000375
 unit-001138,dependency,unit-000047
 unit-001138,dependency,unit-000341
+unit-001138,member-of,unit-001149
 unit-001138,value-type,text
 unit-001138,cardinality,exactly-one
 unit-001139,unit-of-governance-type,parameter
@@ -18873,6 +19046,7 @@ unit-001139,permission,unit-000049
 unit-001139,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001139,dependency,unit-001138
 unit-001139,dependency,unit-000047
+unit-001139,member-of,unit-001149
 unit-001139,value-type,text
 unit-001139,cardinality,exactly-one
 unit-001140,unit-of-governance-type,parameter
@@ -18883,6 +19057,7 @@ unit-001140,permission,unit-000049
 unit-001140,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001140,dependency,unit-001139
 unit-001140,dependency,unit-001138
+unit-001140,member-of,unit-001149
 unit-001140,value-type,text
 unit-001140,cardinality,exactly-one
 unit-001141,unit-of-governance-type,process-step
@@ -18896,6 +19071,7 @@ unit-001141,dependency,unit-000047
 unit-001141,dependency,unit-000044
 unit-001141,dependency,unit-000147
 unit-001141,produces,unit-001137
+unit-001141,member-of,unit-001149
 unit-001141,status,active
 unit-001141,performer,agent
 unit-001142,unit-of-governance-type,process-step
@@ -18907,6 +19083,7 @@ unit-001142,name-evidence,unit-000072: An imperative verb names the action.
 unit-001142,dependency,unit-000379
 unit-001142,dependency,unit-000047
 unit-001142,dependency,unit-000588
+unit-001142,member-of,unit-001149
 unit-001142,needs,unit-001137
 unit-001142,produces,unit-001138
 unit-001142,status,active
@@ -18921,6 +19098,7 @@ unit-001143,name-evidence,unit-000072: An imperative verb names the action.
 unit-001143,dependency,unit-000047
 unit-001143,dependency,unit-000379
 unit-001143,dependency,unit-000341
+unit-001143,member-of,unit-001149
 unit-001143,needs,unit-001138
 unit-001143,produces,unit-001139
 unit-001143,status,active
@@ -18933,6 +19111,7 @@ unit-001144,permission,unit-000049
 unit-001144,name-evidence,unit-000072: An imperative verb names the action.
 unit-001144,dependency,unit-000379
 unit-001144,dependency,unit-000460
+unit-001144,member-of,unit-001149
 unit-001144,needs,unit-001139
 unit-001144,produces,unit-001140
 unit-001144,status,active
@@ -20443,6 +20622,7 @@ unit-001265,dependency,unit-000047
 unit-001265,dependency,unit-000375
 unit-001265,dependency,unit-000350
 unit-001265,dependency,unit-001225
+unit-001265,member-of,unit-001377
 unit-001266,unit-of-governance-type,parameter
 unit-001266,value,"A text naming what one person answered about one asset on the capture option, set by the person who answers."
 unit-001266,technical-statement,"One `entry` of the `capture-option`, for one asset and one person: the answers of each section that person finished, and each `register-entry` they make. It is kept where the option keeps its entries. It MUST NOT hold a password, a recovery code or a key; an answer shaped like one is refused. One value for each asset a person sends."
@@ -20815,6 +20995,7 @@ unit-001298,permission,unit-000049
 unit-001298,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001298,dependency,unit-001283
 unit-001298,dependency,unit-001264
+unit-001298,member-of,unit-001377
 unit-001298,value-type,text
 unit-001298,cardinality,exactly-one
 unit-001299,unit-of-governance-type,parameter
@@ -20826,6 +21007,7 @@ unit-001299,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001299,dependency,unit-001232
 unit-001299,dependency,unit-001104
 unit-001299,dependency,unit-000359
+unit-001299,member-of,unit-001377
 unit-001299,value-type,text
 unit-001299,cardinality,exactly-one
 unit-001300,unit-of-governance-type,parameter
@@ -20836,6 +21018,7 @@ unit-001300,permission,unit-000049
 unit-001300,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001300,dependency,unit-000190
 unit-001300,dependency,unit-001299
+unit-001300,member-of,unit-001377
 unit-001300,value-type,text
 unit-001300,cardinality,exactly-one
 unit-001301,unit-of-governance-type,parameter
@@ -20847,6 +21030,7 @@ unit-001301,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001301,dependency,unit-000190
 unit-001301,dependency,unit-001343
 unit-001301,dependency,unit-001298
+unit-001301,member-of,unit-001377
 unit-001301,value-type,text
 unit-001301,cardinality,exactly-one
 unit-001302,unit-of-governance-type,definition
@@ -20860,6 +21044,7 @@ unit-001302,contains,unit-001300
 unit-001302,contains,unit-000869
 unit-001302,contains,unit-001265
 unit-001302,dependency,unit-001265
+unit-001302,member-of,unit-001377
 unit-001303,unit-of-governance-type,process-step
 unit-001303,value,Make the checklist of approved actions for one asset.
 unit-001303,technical-statement,"Placeholder until a program stands. It MUST write one line for each approved action of the asset, in the order to do them, each linking to the exact page and saying why and what to send back, and show it on the `action-option`. No cause to run where `action-state` is CONFIRMED or FIXED for the asset."
@@ -20868,6 +21053,7 @@ unit-001303,permission,unit-000049
 unit-001303,name-evidence,unit-000072: An imperative verb names the action.
 unit-001303,dependency,unit-001264
 unit-001303,dependency,unit-001301
+unit-001303,member-of,unit-001377
 unit-001303,needs,unit-001283
 unit-001303,produces,unit-001298
 unit-001303,status,placeholder
@@ -20879,6 +21065,7 @@ unit-001304,permission,unit-000049
 unit-001304,name-evidence,unit-000072: An imperative verb names the action.
 unit-001304,dependency,unit-001232
 unit-001304,dependency,unit-001104
+unit-001304,member-of,unit-001377
 unit-001304,needs,unit-001343
 unit-001304,needs,unit-001298
 unit-001304,needs,unit-000869
@@ -20896,6 +21083,7 @@ unit-001305,dependency,unit-001265
 unit-001305,dependency,unit-001221
 unit-001305,dependency,unit-000047
 unit-001305,dependency,unit-001225
+unit-001305,member-of,unit-001377
 unit-001305,needs,unit-001299
 unit-001305,needs,unit-001301
 unit-001305,status,placeholder
@@ -21279,6 +21467,7 @@ unit-001339,dependency,unit-000740
 unit-001339,dependency,unit-001256
 unit-001339,dependency,unit-001252
 unit-001339,dependency,unit-001253
+unit-001339,member-of,unit-001381
 unit-001339,scope,wherever-adopted
 unit-001340,unit-of-governance-type,rule
 unit-001340,value,Each question about how an owner did something before must first be looked up in the reference indexes.
@@ -21305,6 +21494,7 @@ unit-001341,rule-execution,unit-000974
 unit-001341,dependency,unit-000317
 unit-001341,dependency,unit-000968
 unit-001341,dependency,unit-000969
+unit-001341,member-of,unit-001380
 unit-001341,scope,wherever-adopted
 unit-001342,unit-of-governance-type,call-activity
 unit-001342,value,Run `record-register-entry`.
@@ -21323,6 +21513,7 @@ unit-001343,permission,unit-000049
 unit-001343,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001343,dependency,unit-001298
 unit-001343,dependency,unit-000054
+unit-001343,member-of,unit-001377
 unit-001343,value-type,text
 unit-001343,cardinality,exactly-one
 unit-001344,unit-of-governance-type,process-step
@@ -21336,6 +21527,7 @@ unit-001344,dependency,unit-000460
 unit-001344,dependency,unit-000868
 unit-001344,dependency,unit-001343
 unit-001344,dependency,unit-001301
+unit-001344,member-of,unit-001377
 unit-001344,needs,unit-001298
 unit-001344,produces,unit-001343
 unit-001344,produces,unit-001301
