@@ -14505,6 +14505,7 @@ unit-000823,technical-statement,"The agent MUST keep a copy of each setting befo
 unit-000823,governed-by,unit-000001
 unit-000823,permission,unit-000049
 unit-000823,name-evidence,unit-000072: An imperative verb names the action.
+unit-000823,member-of,unit-000572
 unit-000823,needs,unit-000819
 unit-000823,produces,unit-000820
 unit-000823,status,active
