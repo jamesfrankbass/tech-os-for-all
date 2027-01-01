@@ -18715,6 +18715,7 @@ unit-001112,governed-by,unit-000001
 unit-001112,permission,unit-000049
 unit-001112,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001112,dependency,unit-000190
+unit-001112,member-of,unit-001381
 unit-001112,value-type,text
 unit-001112,cardinality,exactly-one
 unit-001113,unit-of-governance-type,process-step
