@@ -21738,3 +21738,18 @@ unit-001384,dependency,unit-000032
 unit-001384,dependency,unit-000047
 unit-001384,dependency,unit-000192
 unit-001384,dependency,unit-000205
+unit-001385,unit-of-governance-type,rule
+unit-001385,value,"Each record that is not retired, other than a collection or a call activity, must name at least one collection."
+unit-001385,technical-statement,Each `record` of the governance dataset MUST hold the `member-of` that FOUNDATION.md section 6 requires of it. That section also states which records may hold none for now.
+unit-001385,governed-by,unit-000001
+unit-001385,permission,unit-000049
+unit-001385,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001385,rationale,"A record in no collection is not found or reviewed with the records it belongs to, so faults and repeats in it go unseen (rework)."
+unit-001385,rule-execution,unit-000792
+unit-001385,dependency,unit-000002
+unit-001385,dependency,unit-000013
+unit-001385,dependency,unit-000015
+unit-001385,dependency,unit-000032
+unit-001385,dependency,unit-000045
+unit-001385,member-of,unit-000106
+unit-001385,scope,wherever-adopted
