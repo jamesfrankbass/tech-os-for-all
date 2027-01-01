@@ -14031,7 +14031,7 @@ unit-001162,dependency,unit-001155
 unit-001162,member-of,unit-000143
 unit-001162,scope,wherever-adopted
 unit-000798,unit-of-governance-type,rule
-unit-000798,value,"Each new parameter must be stress-tested, then approved by the owner, before it is made."
+unit-000798,value,"Each new parameter must be tested, then approved by the owner, before it is made."
 unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions`, `follow-naming-conventions` and `name-term-universally`, for a clashing name, and on real or sample records, and repair what fails. It MUST then show the `owner` a table giving each name, meaning and allowed values, word for word, how many a record may hold, each industry where the name fails with its term, and test result, marking each replacement, grouped as rule `approve-by-group` states. Creation MUST NOT precede that approval."
 unit-000798,governed-by,unit-000001
 unit-000798,permission,unit-000049
