@@ -7385,6 +7385,7 @@ unit-000436,dependency,unit-000359
 unit-000436,dependency,unit-000349
 unit-000436,dependency,unit-000047
 unit-000436,dependency,unit-000050
+unit-000436,member-of,unit-001379
 unit-000437,unit-of-governance-type,definition
 unit-000437,value,A piece of work that a server runs at set times with no person present.
 unit-000437,technical-statement,"One command that one `server` runs at set times, in its copy of the files of the `repository` that declares the task. A run passes when the command ends with exit status 0. It fails otherwise, and when it has not ended after six hours. Where several of its times pass before it can start, it runs once for them all."
