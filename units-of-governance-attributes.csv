@@ -22078,3 +22078,12 @@ unit-001395,name-evidence,unit-000069: Transparency: names the choice by its bei
 unit-001395,member-of,unit-001392
 unit-001395,dependency,unit-000002
 unit-001395,dependency,unit-000578
+unit-001396,unit-of-governance-type,parameter
+unit-001396,value,"A text naming how many fresh agents vote on each open choice, set by the owner."
+unit-001396,technical-statement,"An odd whole number of at least 3, written in digits. Suggested value, which holds where none was set: 5."
+unit-001396,governed-by,unit-000001
+unit-001396,permission,unit-000049
+unit-001396,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001396,member-of,unit-001392
+unit-001396,value-type,text
+unit-001396,cardinality,exactly-one
