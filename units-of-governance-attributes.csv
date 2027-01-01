@@ -10736,6 +10736,7 @@ unit-000547,dependency,unit-000503
 unit-000547,dependency,unit-000437
 unit-000547,dependency,unit-000501
 unit-000547,dependency,unit-000502
+unit-000547,member-of,unit-001378
 unit-000547,scope,wherever-adopted
 unit-000548,unit-of-governance-type,rule
 unit-000548,value,Each service call that deletes must be one that no scheduled task may make.
