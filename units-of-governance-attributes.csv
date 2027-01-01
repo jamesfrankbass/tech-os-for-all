@@ -8523,6 +8523,7 @@ unit-000479,permission,unit-000049
 unit-000479,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000479,dependency,unit-000047
 unit-000479,dependency,unit-000467
+unit-000479,member-of,unit-001382
 unit-000479,value-type,yes-no
 unit-000479,cardinality,exactly-one
 unit-000480,unit-of-governance-type,process-step
