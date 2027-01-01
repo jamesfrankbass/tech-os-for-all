@@ -12482,6 +12482,7 @@ unit-000696,dependency,unit-000563
 unit-000696,dependency,unit-000647
 unit-000696,dependency,unit-000047
 unit-000696,dependency,unit-000965
+unit-000696,member-of,unit-001380
 unit-000696,scope,wherever-adopted
 unit-000689,unit-of-governance-type,parameter
 unit-000689,value,"A text naming the dataset view proposed and every value it needs, set by the step that drafts it."
