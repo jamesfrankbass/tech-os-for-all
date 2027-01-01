@@ -13000,6 +13000,7 @@ unit-000711,dependency,unit-000713
 unit-000711,dependency,unit-000420
 unit-000711,dependency,unit-000707
 unit-000711,dependency,unit-000708
+unit-000711,member-of,unit-001382
 unit-000718,unit-of-governance-type,call-activity
 unit-000718,value,Run `connect-agent-account`.
 unit-000718,technical-statement,Call activity in `confirm-domain-name-host`.
