@@ -8571,6 +8571,7 @@ unit-000482,dependency,unit-000462
 unit-000482,dependency,unit-000463
 unit-000482,dependency,unit-000422
 unit-000482,dependency,unit-000421
+unit-000482,member-of,unit-001382
 unit-000482,needs,unit-000147
 unit-000482,produces,unit-000477
 unit-000482,status,active
