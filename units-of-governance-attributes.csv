@@ -21860,6 +21860,7 @@ unit-001360,technical-statement,"In everyday words, without key names. One numbe
 unit-001360,governed-by,unit-000001
 unit-001360,permission,unit-000049
 unit-001360,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001360,member-of,unit-001149
 unit-001360,value-type,text
 unit-001360,cardinality,exactly-one
 unit-001360,dependency,unit-000145
