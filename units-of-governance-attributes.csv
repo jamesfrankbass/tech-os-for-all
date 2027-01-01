@@ -21753,3 +21753,16 @@ unit-001385,dependency,unit-000032
 unit-001385,dependency,unit-000045
 unit-001385,member-of,unit-000106
 unit-001385,scope,wherever-adopted
+unit-001390,unit-of-governance-type,definition
+unit-001390,value,The attribute on an AI agent's record stating whether it may do only what a repository user may.
+unit-001390,technical-statement,"Key `use-only`. Value: yes where the `owner` gives the `ai-agent`, and its person in its sessions, only what a repository user is given; no otherwise. Held only where `asset-kind` is ai-agent; not held counts as no."
+unit-001390,governed-by,unit-000001
+unit-001390,permission,unit-000049
+unit-001390,name-evidence,unit-000069: Transparency: names the limit by what the agent may do.
+unit-001390,member-of,unit-000108
+unit-001390,value-type,yes-no
+unit-001390,cardinality,at-most-one
+unit-001390,dependency,unit-000004
+unit-001390,dependency,unit-000047
+unit-001390,dependency,unit-000050
+unit-001390,dependency,unit-000349
