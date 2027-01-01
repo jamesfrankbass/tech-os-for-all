@@ -22322,3 +22322,25 @@ unit-001420,runs,unit-001411
 unit-001420,part-of,unit-001407
 unit-001420,predecessor,unit-001419
 unit-001420,member-of,unit-001392
+unit-001422,unit-of-governance-type,rule
+unit-001422,value,"Each decision on a goal, a merge, exact wording, an owner's value or an irreversible action must be the person's, never a vote's."
+unit-001422,technical-statement,"An `agent-vote` MUST NOT settle: `session-goal`; a merge; exact wording; a fact only the person knows; a `parameter` or its value set by the `owner`; what another rule or step has the person answer; an action `ask-before-irreversible-action` covers; a finding an `assessor` marked blocking; `voter-count`, `vote-margin` or an `agent-brief`. A vote MAY only say whether such an item is ready to be shown, or propose its text, which the person decides at final approval. Where one voter says an item belongs here, no vote settles it: where right, it waits for the person; else `count-agent-vote` says what is done."
+unit-001422,governed-by,unit-000001
+unit-001422,permission,unit-000049
+unit-001422,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001422,rationale,"Agents of one kind make the same mistake together, so a full count can still be wrong; what cannot be undone, or binds the person, would then stand unseen (loss, error)."
+unit-001422,scope,wherever-adopted
+unit-001422,rule-execution,unit-001407
+unit-001422,session-hook,pre-action
+unit-001422,session-hook,pre-response
+unit-001422,member-of,unit-001392
+unit-001422,dependency,unit-001404
+unit-001422,dependency,unit-000576
+unit-001422,dependency,unit-000014
+unit-001422,dependency,unit-000047
+unit-001422,dependency,unit-000588
+unit-001422,dependency,unit-000292
+unit-001422,dependency,unit-001396
+unit-001422,dependency,unit-001397
+unit-001422,dependency,unit-001394
+unit-001422,dependency,unit-001411
