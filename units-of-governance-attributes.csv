@@ -4249,6 +4249,7 @@ unit-000317,permission,unit-000049
 unit-000317,name-evidence,unit-000069: Appropriateness: tech risk is the everyday term for the harm technology can do to the work that relies on it.
 unit-000317,dependency,unit-000316
 unit-000317,dependency,unit-000047
+unit-000317,member-of,unit-001149
 unit-000318,unit-of-governance-type,governance-process
 unit-000318,value,Confirm a tech estate is set up as its rules require.
 unit-000318,technical-statement,"Placeholder until every process it runs is active and it has run in an adopting repository. Covers the `tech-estate` whose `estate-register` the agent's repository holds; `adopt-catalogue` makes a new estate's repository, `confirm-estate-register` its register. Two stops at most, `give-estate-choice` and `complete-listed-action`, beside each `owner-action`, message to paste and `approve-session-setup`. Then it MUST run, in step order, each active process the `owner` wants. It MUST NOT repeat a `human-step`: `estate-choice-reply` or `owner-action-reply` sets its value, or awaits another run. Work done for either list MUST NOT be repeated. It applies each rule naming it in `rule-execution` and MAY run any time."
