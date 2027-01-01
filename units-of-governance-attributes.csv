@@ -20663,6 +20663,7 @@ unit-001248,dependency,unit-000832
 unit-001248,dependency,unit-000838
 unit-001248,dependency,unit-001242
 unit-001248,dependency,unit-001241
+unit-001248,member-of,unit-001384
 unit-001248,value-type,enum
 unit-001248,cardinality,exactly-one
 unit-001248,allowed-value,local-first
