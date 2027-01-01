@@ -11409,7 +11409,7 @@ unit-000597,status,active
 unit-000597,performer,agent
 unit-000598,unit-of-governance-type,process-step
 unit-000598,value,Say whether the goal is reached. Say what is missing where it is not.
-unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check, and each part `session-intent` holds, is met. Where the work's process ended with the person's approval of its output, nothing was done after and that output meets every check and `session-intent`, that approval is this answer. The agent MUST NOT ask then, nor where `goal-confirmation` stays unset as its record states. A check awaiting someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
+unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check, and each part `session-intent` holds, is met. Where the work's process ended with the person's approval of its output, shown with anything it does not meet, and nothing was done after but what it covered, that approval is this answer. The agent MUST NOT ask then, nor where `goal-confirmation` stays unset as its record states. A check awaiting someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
 unit-000598,governed-by,unit-000001
 unit-000598,permission,unit-000049
 unit-000598,name-evidence,unit-000072: An imperative verb names the action.
