@@ -5,7 +5,7 @@ Run from the root of a git checkout, with Python 3.8 or later (standard library 
   python3 -I validate.py [--catalogue] [--interim] [--baseline COMMIT]...
       check the governance dataset; --catalogue adds the rules whose scope is `catalogue`;
       --interim leaves out rule use-every-produced-value, for a commit that is not the last of a pull request;
-      each --baseline adds the checks against COMMIT (no deleted record, no changed immutable value, no dropped column key, no active record made a placeholder);
+      each --baseline adds the checks against COMMIT (no deleted record, no changed immutable value, no dropped column key, no active record made a placeholder, no record newly without a collection);
       the first --baseline also limits each technical-statement added or edited since it (rule short-technical-statement)
   python3 -I validate.py [--catalogue] --cards [--approved FILE] [--baseline COMMIT]
       print the exact text of each governed change since COMMIT, or of everything where none is given, and the approval line of each, and check nothing else;
@@ -256,6 +256,10 @@ for k_ref, (ref,) in enumerate(args_after("--baseline", 1)):
             if r in border and (B[r]["technical-statement"] or [""])[0] == ts: continue
             n = len(ts.split())
             if n > WORD_CAP: fail(f"{r} {var[r]}: its technical-statement, added or edited since {ref}, has {n} words; at most {WORD_CAP} (rule short-technical-statement)")
+    def placeless(M, r): return not M[r]["member-of"] and (M[r]["status"] or ["active"])[0] != "retired" and (M[r]["unit-of-governance-type"] or [""])[0] not in ("collection", "call-activity")
+    for r in order:
+        if (CATALOGUE or int(r[-6:]) > 500000) and placeless(A, r) and not (r in border and placeless(B, r)):
+            fail(f"{r} {var[r]}: names no collection in member-of, and did not lack one at {ref} (rule place-every-record)")
     for r in border:
         if r not in ids: fail(f"{r} {bvar[r]}: deleted since {ref}; records are retired, never deleted"); continue
         if (B[r]["status"] or ["active"])[0] == "active" and status(r) == "placeholder":

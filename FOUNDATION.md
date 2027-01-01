@@ -106,6 +106,7 @@ A record's type may change. If its meaning changes too, it is retired and replac
 | `governed-by` | every record | The record ID of the one domain that governs it (section 7) |
 | `permission` | every record | The record ID of an access policy: a definition stating who may read, approve and change records |
 | `name-evidence` | every record | As in section 4, rule 3 |
+| `member-of` | every record that is not `retired`, except a `collection` or a `call-activity`. A record that needed one and held none when this row was added may hold none until it is given one | The record ID of a collection; a record may name several |
 | `rationale` | rule | The problem the rule prevents |
 | `scope` | rule | `catalogue` or `wherever-adopted`, as in section 1 |
 | `rule-execution` | rule | The record ID of the governance process that applies the rule |
@@ -153,7 +154,7 @@ A **domain** divides authority, never topic. It is an area of activity with its 
 
 - `--catalogue` adds the rules whose scope is `catalogue`. The workflow sets it in the catalogue's own repository only.
 - `--interim` leaves out rule `use-every-produced-value`, which looks across records that change in separate commits. The workflow sets it for every commit of a pull request except the last, so a producer can be recorded one commit before what uses it.
-- `--baseline <commit>` checks against that commit what sections 2, 3 and 5 say never happens: no record deleted, no immutable value changed or removed, no column key dropped, and no active record made a placeholder. It may be given more than once. The first `--baseline` also checks rule `short-technical-statement` on each `technical-statement` added or edited since that commit.
+- `--baseline <commit>` checks against that commit what sections 2, 3 and 5 say never happens: no record deleted, no immutable value changed or removed, no column key dropped, and no active record made a placeholder. It also refuses a record that section 6 requires to hold `member-of` and that holds none, unless the same was so at that commit. Only a baseline shows this, so a founding merge is not checked for it. Without `--catalogue`, the check on `member-of` leaves out the records that came from the catalogue, numbered up to 500000, since the catalogue has checked them. It may be given more than once. The first `--baseline` also checks rule `short-technical-statement` on each `technical-statement` added or edited since that commit.
 - `--cards` first checks the format (sections 2 and 3) and prints no card where that fails. It reports nothing else, and prints, from the files themselves, each governed change since the first `--baseline`, or everything as new where none is given: its group, every line of old and new text that differs, with its line numbers where a file or a value of several lines changed, the unchanged value where neither it nor the technical statement differs, and one **approval line** (`Approved`, the record ID, the file or `catalogue-update`, and a code computed from the whole old and new text). With `--approved <file>` it refuses each change whose approval line is not in that file. One changed character gives another code.
 - `--dataset <prefix> <records file> <attributes file>` checks another read dataset's format against sections 2 and 3: columns, record IDs and row grouping.
 
