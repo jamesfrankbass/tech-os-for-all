@@ -12735,6 +12735,7 @@ unit-000705,dependency,unit-000704
 unit-000705,dependency,unit-000703
 unit-000705,dependency,unit-000316
 unit-000705,dependency,unit-000350
+unit-000705,member-of,unit-001382
 unit-000724,unit-of-governance-type,definition
 unit-000724,value,A message telling an owner that the registration of one of their domain names ends soon.
 unit-000724,technical-statement,"Sent at the time `domain-name-host-proposal` states and the `owner` approved, by its check, a `scheduled-task` that reads the end date of the `domain-name` in the public registration, or `renewal-date` where that is not public, and fails where it cannot read that date for each name it covers, or cannot send. A test alert is one sent, whatever the end date, to show each end date read and that the message reaches the `owner`: first by the agent, and by the check once that is set up. The `owner` can say where one that `domain-name-host-report` names did not come."
