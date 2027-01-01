@@ -17383,6 +17383,7 @@ unit-001019,governed-by,unit-000001
 unit-001019,permission,unit-000049
 unit-001019,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001019,dependency,unit-001017
+unit-001019,member-of,unit-001149
 unit-001019,value-type,text
 unit-001019,cardinality,exactly-one
 unit-001021,unit-of-governance-type,definition
