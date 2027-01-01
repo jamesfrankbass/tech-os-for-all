@@ -22242,6 +22242,20 @@ unit-001409,performer,agent
 unit-001409,dependency,unit-001393
 unit-001409,dependency,unit-001394
 unit-001409,dependency,unit-000302
+unit-001410,unit-of-governance-type,process-step
+unit-001410,value,"Check each finding against its evidence. Repair what it shows, or say why not."
+unit-001410,technical-statement,"The agent MUST first open the evidence each finding names; one whose evidence cannot be opened stays open, marked unchecked. It MUST repair each finding that holds, in the plan itself where it may, else as full text. It MUST NOT change what the person's own words fix, nor change or add price, scope or contract terms: that finding stays open. A part whose writer nothing shows counts as theirs. An addition that leaves their words true is a repair. A repair is not tested again, except as rule `run-brief-when-due` states. Where a repair is an `open-choice`, rule `vote-before-asking` holds."
+unit-001410,governed-by,unit-000001
+unit-001410,permission,unit-000049
+unit-001410,name-evidence,unit-000072: An imperative verb names the action.
+unit-001410,needs,unit-001399
+unit-001410,produces,unit-001400
+unit-001410,member-of,unit-001392
+unit-001410,status,active
+unit-001410,performer,agent
+unit-001410,dependency,unit-001427
+unit-001410,dependency,unit-001395
+unit-001410,dependency,unit-001421
 unit-001411,unit-of-governance-type,process-step
 unit-001411,value,Count the votes on each open choice. Act on what is settled.
 unit-001411,technical-statement,"A choice is settled where at least `vote-margin` voters give the same answer and none says the person must be asked. A vote for an option that names no words, `record` or checked fact it rests on, or rests on words about another subject, counts as not given. Where a choice is not settled, can be undone and is not the person's alone, the agent MUST take the answer easiest to undo, then the one closest to the person's words, then the one it recommended, and go on. Else it waits for the person. `vote-result` holds what its record states."
