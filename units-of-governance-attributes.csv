@@ -10981,6 +10981,7 @@ unit-000563,dependency,unit-000568
 unit-000563,dependency,unit-000569
 unit-000563,dependency,unit-000570
 unit-000563,dependency,unit-000571
+unit-000563,member-of,unit-001380
 unit-000564,unit-of-governance-type,rule
 unit-000564,value,"Each read dataset the dataset register covers must be declared in it before a table, task, store, view, mirror or program is built for it."
 unit-000564,technical-statement,"A `read-dataset` that the `dataset-register` covers MUST have a `record` in that register on the `main-branch` that declares it and is not `retired`, before a table, `scheduled-task`, mirror, program, `dataset-store` or `dataset-view` is made for it. One made before its repository held this rule MUST be declared before any of these is next made or altered for it; adding or refreshing its records does not count."
