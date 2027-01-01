@@ -21799,6 +21799,27 @@ unit-001390,dependency,unit-000004
 unit-001390,dependency,unit-000047
 unit-001390,dependency,unit-000050
 unit-001390,dependency,unit-000349
+unit-001391,unit-of-governance-type,rule
+unit-001391,value,"Each AI agent declared for use only must be unable to reach more than a user may, beyond its own sessions."
+unit-001391,technical-statement,"Binds each `ai-agent` whose `record` holds `use-only` yes. Its `host-account`, its account at each service holding data of the `tech-estate` and its `assigned-repository` MUST be shared with no agent without `use-only` yes. Those accounts MUST administer no `estate-asset` but the agent itself, and MUST open only that repository and what the `owner` opened to a `repository-user`. It MUST run where it can read no other account's files or sign-in. Before its first use, the `repository-host` MUST show that its account opens no private `repository` of the `tech-estate` beyond these, and the agent MUST try another and be refused."
+unit-001391,governed-by,unit-000001
+unit-001391,permission,unit-000049
+unit-001391,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001391,rationale,"An agent told not to look can still be misled into looking, and a test through it proves nothing where it sees what its owner sees (leak)."
+unit-001391,rule-execution,unit-001368
+unit-001391,scope,wherever-adopted
+unit-001391,member-of,unit-000110
+unit-001391,dependency,unit-000050
+unit-001391,dependency,unit-000002
+unit-001391,dependency,unit-001390
+unit-001391,dependency,unit-000146
+unit-001391,dependency,unit-000315
+unit-001391,dependency,unit-001389
+unit-001391,dependency,unit-000316
+unit-001391,dependency,unit-000047
+unit-001391,dependency,unit-001170
+unit-001391,dependency,unit-000144
+unit-001391,dependency,unit-000145
 unit-001434,unit-of-governance-type,rule
 unit-001434,value,Each AI agent must share no repository login with an agent assigned to another session repository.
 unit-001434,technical-statement,Two agents whose `assigned-repository` differs MUST NOT use the same `host-account`. An agent at work before this rule MAY keep a shared `host-account` until the estate's repositories are next confirmed.
