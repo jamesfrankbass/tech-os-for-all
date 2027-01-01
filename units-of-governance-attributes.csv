@@ -21783,3 +21783,15 @@ unit-001390,dependency,unit-000004
 unit-001390,dependency,unit-000047
 unit-001390,dependency,unit-000050
 unit-001390,dependency,unit-000349
+unit-001434,unit-of-governance-type,rule
+unit-001434,value,Each AI agent must share no repository login with an agent assigned to another session repository.
+unit-001434,technical-statement,Two agents whose `assigned-repository` differs MUST NOT use the same `host-account`. An agent at work before this rule MAY keep a shared `host-account` until the estate's repositories are next confirmed.
+unit-001434,governed-by,unit-000001
+unit-001434,permission,unit-000049
+unit-001434,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001434,rationale,"A repository host lets in a login, not an agent. Two agents behind one login can each open whatever the other may, so one person's sessions reach another (leak)."
+unit-001434,rule-execution,unit-001368
+unit-001434,scope,wherever-adopted
+unit-001434,member-of,unit-000110
+unit-001434,dependency,unit-001389
+unit-001434,dependency,unit-000146
