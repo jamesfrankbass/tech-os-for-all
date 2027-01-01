@@ -14451,6 +14451,7 @@ unit-000832,governed-by,unit-000001
 unit-000832,permission,unit-000049
 unit-000832,name-evidence,unit-000069: Appropriateness: organisation is the everyday word for people acting together under one name.
 unit-000832,dependency,unit-000047
+unit-000832,member-of,unit-001149
 unit-000833,unit-of-governance-type,definition
 unit-000833,value,The attribute on an organisation's record holding the name the organisation gives itself.
 unit-000833,technical-statement,"Key `organisation-name`. Value: the name the `organisation` gives itself, without its legal ending, its town or a date."
