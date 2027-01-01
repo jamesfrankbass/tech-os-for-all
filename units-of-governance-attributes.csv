@@ -555,7 +555,7 @@ unit-000056,dependency,unit-000051
 unit-000056,member-of,unit-000111
 unit-000057,unit-of-governance-type,definition
 unit-000057,value,"A set of candidate commits on one branch, decided commit by commit and merged once."
-unit-000057,technical-statement,One pull request whose commits each receive one decision; it merges by one merge commit. A review round MAY cover several requests; the first commit made for a request is then the round's first commit for that request.
+unit-000057,technical-statement,"One pull request whose commits each receive one decision; it merges by one merge commit. A review round MAY cover several requests; the first commit made for a request is then the round's first commit for that request. A commit or draft is shared once anyone but the owner and the owner's agents can read it, or a pull request holds it."
 unit-000057,governed-by,unit-000001
 unit-000057,permission,unit-000049
 unit-000057,name-evidence,unit-000069: Appropriateness: review round is the plain term for one cycle of review.
@@ -734,8 +734,8 @@ unit-000079,permission,unit-000049
 unit-000079,name-evidence,"unit-000079: Named by the source's own identifier, CC0-1.0."
 unit-000079,member-of,unit-000114
 unit-000080,unit-of-governance-type,rule
-unit-000080,value,Each record ID must be reserved on the record's sub-issue when drafting starts.
-unit-000080,technical-statement,"When drafting starts, and before its first commit, each record MUST take the next number unused on main and on every open sub-issue, among the numbers rule `number-own-record-apart` allows its repository, recorded on its sub-issue. IDs then follow FOUNDATION.md section 3."
+unit-000080,value,Each record ID must be reserved on the record's sub-issue before its draft is shared.
+unit-000080,technical-statement,"Before its first commit is shared or its text is shown for approval, each record MUST take the next number unused on main and on every open sub-issue, among the numbers rule `number-own-record-apart` allows its repository. That number MUST be recorded on its sub-issue before that commit is shared or, outside a grill with the `owner`, that text is shown; for what such a grill proposes, once its result is authorised. IDs then follow FOUNDATION.md section 3."
 unit-000080,governed-by,unit-000001
 unit-000080,permission,unit-000049
 unit-000080,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -746,6 +746,7 @@ unit-000080,dependency,unit-000055
 unit-000080,dependency,unit-000327
 unit-000080,member-of,unit-000109
 unit-000080,scope,wherever-adopted
+unit-000080,dependency,unit-000057
 unit-000081,unit-of-governance-type,rule
 unit-000081,value,"Each commit must add, edit, retire or replace one record."
 unit-000081,technical-statement,"The record_ids whose rows change in a commit MUST be one record, plus rows repointing references to it or, where it is a key definition replacing one `allowed-value`, the rows of that key restated from the old value to the new; retiring a record and adding its replacement count as one change."
@@ -824,8 +825,8 @@ unit-000086,member-of,unit-000111
 unit-000086,preferred-term,independent AI agent assessment
 unit-000086,scope,wherever-adopted
 unit-000087,unit-of-governance-type,rule
-unit-000087,value,"Each request must have one issue before work starts, and each record drafted for it must have its own sub-issue."
-unit-000087,technical-statement,"Each request MUST have one issue created before its first commit, and its pull request MUST link that issue. An agent told of a request in a session MUST open its issue in that session, before it drafts or proposes anything for it. Where others can read that issue, rule `ask-before-irreversible-action` holds: the agent shows its text and asks first. Each drafted record MUST have one sub-issue, including rejected and deferred records."
+unit-000087,value,"Each request must have one issue before its work is shared, and each record drafted for it must have its own sub-issue."
+unit-000087,technical-statement,"Each request MUST have one issue created before its first commit is shared, and its pull request MUST link that issue. An agent told of a request in a session MUST open its issue in that session, before it shares or proposes anything for it; a draft not yet shared MAY come first, and what a grill proposes to the `owner` needs none until its result is authorised. Where others can read that issue, rule `ask-before-irreversible-action` holds: the agent shows its text and asks first. Once it exists, each drafted record MUST have one sub-issue, rejected and deferred records included."
 unit-000087,governed-by,unit-000001
 unit-000087,permission,unit-000049
 unit-000087,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -838,6 +839,7 @@ unit-000087,dependency,unit-000055
 unit-000087,dependency,unit-000588
 unit-000087,member-of,unit-000111
 unit-000087,scope,wherever-adopted
+unit-000087,dependency,unit-000057
 unit-000088,unit-of-governance-type,rule
 unit-000088,value,Each change to the main branch must arrive as a merge commit from a pull request that links its issue.
 unit-000088,technical-statement,The main branch MUST change only by merge commits of pull requests that link an issue.
@@ -2780,7 +2782,7 @@ unit-000214,member-of,unit-000209
 unit-000214,preferred-term,request queue
 unit-000215,unit-of-governance-type,governance-process
 unit-000215,value,Handle each request from capture to completion.
-unit-000215,technical-statement,"Covers each `request`, as rule `one-issue-per-request` states. `triage-request` has cause to run only where the `request` has no `triage` yet. `prepare-proposed-change` and `close-request` have cause to run once the `request` has its turn in the `request-queue`, alone or in a `closing-batch`, or the `owner` says to start it now; until then the run waits, and `request-report` says so. A declined `request` ends the run. Applies each rule that names this record in `rule-execution`."
+unit-000215,technical-statement,"Covers each `request`, as rule `one-issue-per-request` states. `triage-request` has cause to run only where the `request` has no `triage` yet. `prepare-proposed-change` and `close-request` have cause to run once the `request` has its turn in the `request-queue`, alone or in a `closing-batch`, or the `owner` says to start it now; until then the run waits, but for a draft not yet shared, and `request-report` says so. A declined `request` ends the run. Applies each rule that names this record in `rule-execution`."
 unit-000215,governed-by,unit-000001
 unit-000215,permission,unit-000049
 unit-000215,name-evidence,unit-000069: Appropriateness: handle is the everyday term for dealing with an item from receipt to closure.
@@ -2793,14 +2795,15 @@ unit-000215,dependency,unit-000047
 unit-000215,member-of,unit-000115
 unit-000215,member-of,unit-000209
 unit-000215,status,active
+unit-000215,dependency,unit-000057
 unit-000217,unit-of-governance-type,rule
-unit-000217,value,Each request must have the owner's triage before work on it starts.
-unit-000217,technical-statement,"A commit for a request MUST NOT be made while its `request-status` is new or declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
+unit-000217,value,"Each request must have the owner's triage before work on it, beyond a draft not yet shared, starts."
+unit-000217,technical-statement,"A commit for a request MUST NOT be shared while its `request-status` is new, nor made while it is declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
 unit-000217,governed-by,unit-000001
 unit-000217,permission,unit-000049
 unit-000217,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000217,scope,wherever-adopted
-unit-000217,rationale,Work started on a request the owner has not accepted spends effort the owner may not want spent.
+unit-000217,rationale,"Work shared on a request the owner has not accepted takes attention, and others may rely on it before the owner has decided."
 unit-000217,rule-execution,unit-000215
 unit-000217,dependency,unit-000210
 unit-000217,dependency,unit-000213
@@ -2808,9 +2811,10 @@ unit-000217,dependency,unit-000211
 unit-000217,dependency,unit-000212
 unit-000217,dependency,unit-000051
 unit-000217,member-of,unit-000209
+unit-000217,dependency,unit-000057
 unit-000218,unit-of-governance-type,rule
 unit-000218,value,"Each review round must take the first request in the request queue, or the request the owner names."
-unit-000218,technical-statement,"When a review round's first commit is made, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
+unit-000218,technical-statement,"When a review round's first commit is shared, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
 unit-000218,governed-by,unit-000001
 unit-000218,permission,unit-000049
 unit-000218,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -2823,7 +2827,7 @@ unit-000218,dependency,unit-000051
 unit-000218,member-of,unit-000209
 unit-000219,unit-of-governance-type,rule
 unit-000219,value,"Each repository must have at most one review round open at a time, unless the owner names a request to start now."
-unit-000219,technical-statement,"A review round MUST NOT start while another is open, unless the owner has named its request to start now. A review round is open from its first commit until its pull request is merged or closed. When the owner names a request to start while a round is open, the agent MUST say which open round will then need rebuilding on the latest main branch. When the open round waits on the owner, the agent MUST say so and offer the next request in the same message."
+unit-000219,technical-statement,"A review round MUST NOT start while another is open, unless the owner has named its request to start now. A review round is open from when its first commit is shared until its pull request is merged or closed. When the owner names a request to start while a round is open, the agent MUST say which open round will then need rebuilding on the latest main branch. When the open round waits on the owner, the agent MUST say so and offer the next request in the same message."
 unit-000219,governed-by,unit-000001
 unit-000219,permission,unit-000049
 unit-000219,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -2849,7 +2853,7 @@ unit-000220,dependency,unit-000211
 unit-000220,member-of,unit-000209
 unit-000221,unit-of-governance-type,rule
 unit-000221,value,Each request must show its present status on its issue.
-unit-000221,technical-statement,"The agent MUST set `request-status` accepted when the owner triages the request; in-progress when its review round's first commit is made; waiting when it cannot proceed and no review round for it is open; and accepted again when what it waited for arrives, its pull request closes without merging, or its commits leave its pull request. The agent MUST close the request as done when its work is complete, which for a change is when its last pull request merges, and as declined when the owner declines it, and MUST then remove its request and priority labels."
+unit-000221,technical-statement,"The agent MUST set `request-status` accepted when the owner triages the request; in-progress when its review round's first commit is shared; waiting when it cannot proceed and no review round for it is open; and accepted again when what it waited for arrives, its pull request closes without merging, or its commits leave its pull request. The agent MUST close the request as done when its work is complete, which for a change is when its last pull request merges, and as declined when the owner declines it, and MUST then remove its request and priority labels."
 unit-000221,governed-by,unit-000001
 unit-000221,permission,unit-000049
 unit-000221,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -2862,6 +2866,7 @@ unit-000221,dependency,unit-000212
 unit-000221,dependency,unit-000213
 unit-000221,dependency,unit-000056
 unit-000221,member-of,unit-000209
+unit-000221,dependency,unit-000057
 unit-000249,unit-of-governance-type,definition
 unit-000249,value,The attribute on a process step naming a record that defines something the step needs before it runs.
 unit-000249,technical-statement,"Key `needs`. Value: the record ID of a parameter, or of the definition of a thing that has to exist first. FOUNDATION.md section 5 says what it MUST NOT name. Allowed only on a process-step. Rule `supply-every-step-input` says where each comes from. Part of the graph that MUST stay acyclic."
@@ -4150,8 +4155,8 @@ unit-000310,dependency,unit-000302
 unit-000310,dependency,unit-000305
 unit-000310,member-of,unit-000572
 unit-000311,unit-of-governance-type,definition
-unit-000311,value,"A session in which the agent interviews the person relentlessly on a plan or idea, down every decision tree, until both agree the outcome."
-unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree is left unanswered, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise."
+unit-000311,value,"A session in which the agent interviews the person relentlessly on a plan or idea, within the stops left, until both agree the outcome."
+unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree, or no stop but final approval, is left, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise. The goal of the session is that outcome in writing; making what it describes is a later run, unless the person told the agent to build it."
 unit-000311,governed-by,unit-000001
 unit-000311,permission,unit-000049
 unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
@@ -11055,7 +11060,7 @@ unit-000576,value-type,text
 unit-000576,cardinality,exactly-one
 unit-000578,unit-of-governance-type,parameter
 unit-000578,value,"A text naming a session's goal, what is done, what is open and the next action, set by the step that pursues the goal."
-unit-000578,technical-statement,"Where the agent can write a file, it MUST be kept in one, outside the `session-context` and not in a public place; where it cannot, it MUST be given in full in the `response` that offers to continue. The step that produces it leaves it up to date. It holds `opening-message`, `session-type`, `session-intent`, `session-goal`, each correction and decision the person made with its date and what it changes in the `tech-estate`, drafted or open, each task toward the goal, done, open or waiting and on whom, each approach rejected with its reason, each idea set aside, and one next action."
+unit-000578,technical-statement,"Where the agent can write a file, it MUST be kept in one, outside the `session-context` and not in a public place; where it cannot, it MUST be given in full in the `response` that offers to continue. It holds `opening-message`, `session-type`, `session-intent`, `session-goal`, each correction and decision the person made with its date and what it changes in the `tech-estate`, drafted or open, each task toward the goal, done, open or waiting and on whom, each approach rejected with its reason, each idea set aside, whatever a rule has it hold, and one next action."
 unit-000578,governed-by,unit-000001
 unit-000578,permission,unit-000049
 unit-000578,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -11166,8 +11171,8 @@ unit-000584,session-hook,opening
 unit-000584,dependency,unit-000816
 unit-000584,dependency,unit-000002
 unit-000589,unit-of-governance-type,rule
-unit-000589,value,"Each response in a goal session or grill session must show its progress: share of tasks done, goal, step reached and what it waits for."
-unit-000589,technical-statement,"The progress part of each `response` in a `goal-session` or `grill-session` MUST hold: the share of tasks in `session-state` done, in per cent, or that none is set yet; the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process doing the work, each as its number among the call activities with cause to run, in `predecessor` order, their count, and what the step does in plain words; then working, waiting on you with what for, or done."
+unit-000589,value,"Each response in a goal or grill session must show its progress: tasks done, goal, step reached, stops left and what it waits for."
+unit-000589,technical-statement,"The progress part of each `response` in a `goal-session` or `grill-session` MUST hold: the per cent of tasks in `session-state` done, or that none is set; the session type in one or two plain words; `session-goal` in at most 12 words, unless the response states it in full; the step reached in `conduct-session` and, within it, in the process doing the work, each as its number and count among call activities with cause to run, in `predecessor` order, and what it does; the stops left, as rule `limit-person-stops` counts them; then working, waiting on you with what for, or done."
 unit-000589,governed-by,unit-000001
 unit-000589,permission,unit-000049
 unit-000589,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -11183,6 +11188,7 @@ unit-000589,dependency,unit-000578
 unit-000589,member-of,unit-000572
 unit-000589,scope,wherever-adopted
 unit-000589,session-hook,pre-response
+unit-000589,dependency,unit-001423
 unit-000585,unit-of-governance-type,rule
 unit-000585,value,Each goal session must state its goal before its first change and start work without waiting for a reply.
 unit-000585,technical-statement,"In a `goal-session` the agent MUST give the person `session-goal` before its first action that changes anything, and MUST go on working without waiting for a reply. Where the agent's program shows the person nothing until the work ends, the first `response` MUST state `session-goal` in full, directly after the parts rule `order-response-parts` requires. The person MAY correct the goal at any time; the work then follows the corrected goal."
@@ -11357,7 +11363,7 @@ unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000604,dependency,unit-000032
 unit-000608,unit-of-governance-type,parameter
 unit-000608,value,"A choice naming what the person decides on a grill draft, set by the person."
-unit-000608,technical-statement,"authorise: the result stands as written. change: the reply says what to change. Within the step that asks, the agent MUST correct the draft and ask again, until the answer is authorise or stop. stop: the grill ends and nothing is authorised."
+unit-000608,technical-statement,"authorise: the result stands as written, with each item it lists as proposed; one the person does not mention is recorded as not reviewed. One that conflicts with an answer they gave replaces it only where their reply, or the suggested answer it accepts, names it; any other adds to it. This yes covers recording the result as shown, its `issue` included, and no other action rule `ask-before-irreversible-action` covers. change: the reply says what to change. Within the step that asks, the agent MUST correct the draft and ask again, until authorise or stop. stop: the grill ends, nothing authorised."
 unit-000608,governed-by,unit-000001
 unit-000608,permission,unit-000049
 unit-000608,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -11404,7 +11410,7 @@ unit-000597,status,active
 unit-000597,performer,agent
 unit-000598,unit-of-governance-type,process-step
 unit-000598,value,Say whether the goal is reached. Say what is missing where it is not.
-unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check, and each part `session-intent` holds, is met. Where the work's process ended with the person's approval of its output, nothing was done after and that output meets every check and `session-intent`, that approval is this answer. The agent MUST NOT ask then, nor where `goal-confirmation` stays unset as its record states. A check awaiting someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
+unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check, and each part `session-intent` holds, is met. Where the work's process ended with the person's approval of its output, shown with anything it does not meet, and nothing was done after but what it covered, that approval is this answer. The agent MUST NOT ask then, nor where `goal-confirmation` stays unset as its record states. A check awaiting someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
 unit-000598,governed-by,unit-000001
 unit-000598,permission,unit-000049
 unit-000598,name-evidence,unit-000072: An imperative verb names the action.
@@ -11416,7 +11422,7 @@ unit-000598,status,active
 unit-000598,performer,person
 unit-000598,manual-reason,Only the person can say that what they wanted now exists. This safeguard stops an agent closing work that it alone judged finished.
 unit-000606,unit-of-governance-type,parameter
-unit-000606,value,"A text naming each decision of a grill in the words the person agreed, set by the person."
+unit-000606,value,"A text naming each decision of a grill in words the person agreed, or else marked as proposed, set by the person."
 unit-000606,technical-statement,"Numbered, in the order agreed. Words the agent added that the person has not agreed MUST be marked as proposed."
 unit-000606,governed-by,unit-000001
 unit-000606,permission,unit-000049
@@ -11426,7 +11432,7 @@ unit-000606,value-type,text
 unit-000606,cardinality,exactly-one
 unit-000607,unit-of-governance-type,parameter
 unit-000607,value,"A text naming the wording drafted from a grill's decisions, each finding on it and the test of its new names, set by the step that drafts it."
-unit-000607,technical-statement,"The findings MUST follow the wording, each marked fixed or open. `universal-term-test` MUST follow the findings; each name it proposes to replace, or tested against no industry, is an open finding."
+unit-000607,technical-statement,"The findings MUST follow the wording, each marked fixed or open. `universal-term-test` MUST follow the findings; each name it proposes to replace, or tested against no industry, is an open finding. So is a `root-cause` still proposed, and each decision it needs that the wording lacks. These and each proposed decision MUST be numbered after that test. A question the person left unanswered is no finding: it MUST be listed with a proposed value or, where none fits, as not set. Where the result is to be a `request`, its proposed `triage` MUST stand last, one reply settling both."
 unit-000607,governed-by,unit-000001
 unit-000607,permission,unit-000049
 unit-000607,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -11434,8 +11440,11 @@ unit-000607,dependency,unit-001213
 unit-000607,member-of,unit-000604
 unit-000607,value-type,text
 unit-000607,cardinality,exactly-one
+unit-000607,dependency,unit-001204
+unit-000607,dependency,unit-000210
+unit-000607,dependency,unit-000213
 unit-000609,unit-of-governance-type,definition
-unit-000609,value,"A plan or record as agreed in a grill, with its why answers and agreed root cause, the decisions behind it and the person's authorisation."
+unit-000609,value,"A plan or record as agreed in a grill, with its why answers and root cause, the decisions behind it and the person's authorisation."
 unit-000609,technical-statement,The output of `conduct-grill-session`. Rule `deliver-output-every-run` says how it is given when a value is missing.
 unit-000609,governed-by,unit-000001
 unit-000609,permission,unit-000049
@@ -11582,7 +11591,7 @@ unit-000611,status,active
 unit-000611,performer,agent
 unit-000612,unit-of-governance-type,process-step
 unit-000612,value,Answer the questions put to you. Say enough when you want to stop.
-unit-000612,technical-statement,"Each `response` MUST ask together every question whose answer rests on no open answer: those of `grill-plan` that `root-cause` keeps, those it opens, and each an answer opens. Each has: the question; what it decides; two answers played out on cases from the records; the options with the agent's recommendation and, where the answer becomes text, the exact sentence. The agent MUST write each agreed decision to `grill-decision` before asking again, and MUST change an earlier decision only by putting it back for agreement. Drafting follows when no question is open or, on enough, from the decisions so far."
+unit-000612,technical-statement,"With `root-cause` taken as agreed, the `response` that puts it MUST ask each `grill-plan` question that rests on no open answer, and each an offered answer would open, marked with it. Any other MAY be an `open-choice`. Each has: what it decides; two answers played out on cases from the records; options, the recommended one, any exact sentence. The agent MUST write each decision to `grill-decision`, one put to vote as proposed, and change an agreed one only by asking. Drafting follows when no question is open, only final approval remains, or on enough; it names what stays open."
 unit-000612,governed-by,unit-000001
 unit-000612,permission,unit-000049
 unit-000612,name-evidence,unit-000072: An imperative verb names the action.
@@ -11594,13 +11603,14 @@ unit-000612,member-of,unit-000604
 unit-000612,status,active
 unit-000612,performer,person
 unit-000612,manual-reason,Only the person can agree the wording that will bind them. This safeguard stops a result holding text that nobody approved.
+unit-000612,dependency,unit-001395
 unit-000613,unit-of-governance-type,process-step
-unit-000613,value,"Write the result from the agreed wording only. Have two fresh agents read it, where they can be started."
-unit-000613,technical-statement,"`grill-draft` holds what its record states. One `ai-agent` that starts with a fresh context MUST look for contradictions inside the wording; another MUST compare it with `opening-message`, `why-answer`, `root-cause` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. It MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
+unit-000613,value,"Write the result from the grill decisions. List apart each one only proposed. Have two fresh agents read it, where they can be started."
+unit-000613,technical-statement,"`grill-draft` holds what its record states. One `fresh-agent` MUST look for contradictions inside the wording; another MUST compare it with `opening-message`, `why-answer`, `root-cause` and `grill-decision`. Where the agent cannot start another, it MUST read the wording again itself and mark the findings as not independent. Each decision that `root-cause` needs and the wording lacks MUST join those `grill-draft` lists as proposed; the wording itself MUST carry no such mark. The agent MUST fix each finding that leaves agreed wording unchanged; one that would change it MUST stay open."
 unit-000613,governed-by,unit-000001
 unit-000613,permission,unit-000049
 unit-000613,name-evidence,unit-000072: An imperative verb names the action.
-unit-000613,dependency,unit-000050
+unit-000613,dependency,unit-001393
 unit-000613,needs,unit-000575
 unit-000613,needs,unit-000606
 unit-000613,needs,unit-001203
@@ -11612,7 +11622,7 @@ unit-000613,status,active
 unit-000613,performer,agent
 unit-000614,unit-of-governance-type,process-step
 unit-000614,value,"Authorise the result, ask for changes, or stop."
-unit-000614,technical-statement,"The agent MUST show what the result decides, what it changes, each open finding and what was set aside, with authorise as the suggested answer only where no finding is open. On authorise the result MUST be recorded by the repository's own route for a record of its kind; where it changes a record of the `catalogue`, that is a `request`."
+unit-000614,technical-statement,"The agent MUST show what the result decides, changes and sets aside, and open findings. It MUST suggest authorise with the number of each proposal that closes a finding; where one stays open, change. On authorise the result MUST be recorded by the route of the `repository` it is for, or, while unknown, only with `session-state`; a change to a `catalogue` record is a `request`. Unless a rule requires it approved first or it is not yet built, a changed `record` or file MUST be prepared whole, checked, worded as `grill-draft`, then shown: authorising and merging are one decision."
 unit-000614,governed-by,unit-000001
 unit-000614,permission,unit-000049
 unit-000614,name-evidence,unit-000072: An imperative verb names the action.
@@ -11625,6 +11635,9 @@ unit-000614,member-of,unit-000604
 unit-000614,status,active
 unit-000614,performer,person
 unit-000614,manual-reason,Only the person can make the result binding. This safeguard stops an agent publishing a decision in the person's name.
+unit-000614,dependency,unit-000002
+unit-000614,dependency,unit-000145
+unit-000614,dependency,unit-000578
 unit-000630,unit-of-governance-type,process-step
 unit-000630,value,Size the build. Search for what already does the job.
 unit-000630,technical-statement,"`build-size` holds the size as its record states, and the agent MUST say the size and why in its next `response`. It MUST search the records of the `repository` it works in and of its `catalogue` before it sizes, and MUST prefer using what exists, then extending it, then building new. It MUST name where each fact the build uses is kept, so that the build gives none a second home."
@@ -13515,7 +13528,7 @@ unit-001161,member-of,unit-000572
 unit-001161,preferred-term,process brief
 unit-001156,unit-of-governance-type,parameter
 unit-001156,value,"A choice naming where a briefed process will be authorised, set by the step that settles it."
-unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process, new or found, is to be authorised in the `repository` and in the `catalogue`. The value MUST be both where the owner said so and may write to a `catalogue` other than the `repository`, and only there. existing: otherwise, where the owner confirmed a process found, which is used, or changed where it is authorised. repository: otherwise, a new one is built for the `repository` alone."
+unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process, new or found, is to be authorised in the `repository` and, a new one once it has worked, in the `catalogue`. The value MUST be both where the owner said so and may write to a `catalogue` other than the `repository`, and only there. existing: otherwise, where the owner confirmed a process found, which is used, or changed where it is authorised. repository: otherwise, a new one is built for the `repository` alone."
 unit-001156,governed-by,unit-000001
 unit-001156,permission,unit-000049
 unit-001156,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -13533,7 +13546,7 @@ unit-001156,allowed-value,repository
 unit-001156,allowed-value,both
 unit-001157,unit-of-governance-type,process-step
 unit-001157,value,Find out whether a briefed process exists already. Ask an owner who may write to the catalogue whether one it lacks is for it too.
-unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes doing nearly that work. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, if unclear; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination` as that record states."
+unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes nearly like it. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, unless the host shows it, suggesting no; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination`."
 unit-001157,governed-by,unit-000001
 unit-001157,permission,unit-000049
 unit-001157,name-evidence,unit-000072: An imperative verb names the action.
@@ -13661,7 +13674,7 @@ unit-000768,member-of,unit-000209
 unit-000768,value-type,text
 unit-000768,cardinality,exactly-one
 unit-000769,unit-of-governance-type,process-step
-unit-000769,value,Open one issue that records the ask in the person's own words. Do it before anything is drafted.
+unit-000769,value,Open one issue that records the ask in the person's own words. Do it before anything drafted for it is shared.
 unit-000769,technical-statement,"Where an open `issue` already records the ask, the agent MUST take it and open none. Else it MUST open one, holding the person's exact words, why, and what shows the `request` is complete, and MUST leave out each secret and private detail. An ask for separate outcomes MUST become one `issue` for each. Where others can read the repository, rule `ask-before-irreversible-action` holds. Where the `owner`'s words tell the agent to go ahead, they are its `triage`, as rule `triage-before-work` states, and the agent MUST record it and quote them on the `issue`."
 unit-000769,governed-by,unit-000001
 unit-000769,permission,unit-000049
@@ -13678,6 +13691,7 @@ unit-000769,produces,unit-000768
 unit-000769,prerequisite,unit-000170
 unit-000769,status,active
 unit-000769,performer,agent
+unit-000769,dependency,unit-000057
 unit-000770,unit-of-governance-type,definition
 unit-000770,value,"A statement of which issue records an ask, how the owner triaged it, how the change was checked, and whether it was closed."
 unit-000770,technical-statement,The output of `handle-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
@@ -13739,10 +13753,10 @@ unit-000775,predecessor,unit-000793
 unit-000775,member-of,unit-000209
 unit-000775,runs,unit-000226
 unit-000775,part-of,unit-000215
-unit-000775,wait-reason,"unit-000774: Only a request the owner accepted is drafted. Asked together, the owner would decide on changes for requests not yet accepted."
+unit-000775,wait-reason,"unit-000774: Only work on a request the owner accepted is shared. Asked together, the owner would decide on changes for requests not yet accepted."
 unit-000776,unit-of-governance-type,rule
 unit-000776,value,"Each open question must be asked once, and after that only be named in one line."
-unit-000776,technical-statement,"A question to the person is open until that person answers or the agent withdraws it. In a `session` it MUST be asked in full once. While open, a later `response` MUST NOT restate it, or name it unless the work stops for it or ends; then one line MUST name all, saying what each is about. It MUST be asked in full again only where the person asks, `answer-grill-question` requires it, or it blocks something new, which the agent MUST name. Where a question changes, the `response` MUST say what changed, and give in full any action `ask-before-irreversible-action` covers."
+unit-000776,technical-statement,"A question to the person is open until that person answers or the agent withdraws it. In a `session` it MUST be asked in full once. While open, a later `response` MUST NOT restate it, or name it unless the work stops for it or ends; then one line MUST name all, saying what each is about. It MUST be asked in full again only where the person asks or it blocks something new, which the agent MUST name. Where a question changes, the `response` MUST say what changed, and give in full any action `ask-before-irreversible-action` covers."
 unit-000776,governed-by,unit-000001
 unit-000776,permission,unit-000049
 unit-000776,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13751,7 +13765,6 @@ unit-000776,rule-execution,unit-000313
 unit-000776,dependency,unit-000303
 unit-000776,dependency,unit-000302
 unit-000776,dependency,unit-000588
-unit-000776,dependency,unit-000612
 unit-000776,member-of,unit-000295
 unit-000776,scope,wherever-adopted
 unit-000776,session-hook,pre-response
@@ -13890,7 +13903,7 @@ unit-000786,status,active
 unit-000786,performer,agent
 unit-000787,unit-of-governance-type,process-step
 unit-000787,value,"Start two fresh assessors on the change. Repair each blocking finding, then start two new ones. Stop when neither finds one."
-unit-000787,technical-statement,"Each `assessor` MUST get `assessment-brief`, filled, and its own copy of the repository. A repair MUST be checked as `draft-proposed-change` requires. The branch MUST stay unchanged after the last two assessments. Each finding left unrepaired MUST be shown on its record's `decision-card` or become its own `request`. Where a repair needs the owner's choice, or no fresh `assessor` can be started, the step ends there: `change-check-report` puts that to the `owner`, and the change is not ready to merge."
+unit-000787,technical-statement,"Each `agent-brief` due before the last assessment MUST be run first. Each `assessor` MUST get `assessment-brief`, filled, and its own copy of the repository. A repair MUST be checked as `draft-proposed-change` requires. The branch MUST stay unchanged after the last two assessments. Each finding left unrepaired MUST be shown on its record's `decision-card` or become its own `request`. Where a repair needs the owner's choice, or no fresh `assessor` can be started, the step ends there: `change-check-report` puts that to the `owner`, and the change is not ready to merge."
 unit-000787,governed-by,unit-000001
 unit-000787,permission,unit-000049
 unit-000787,name-evidence,unit-000072: An imperative verb names the action.
@@ -13905,6 +13918,7 @@ unit-000787,produces,unit-000785
 unit-000787,prerequisite,unit-000786
 unit-000787,status,active
 unit-000787,performer,agent
+unit-000787,dependency,unit-001394
 unit-000788,unit-of-governance-type,definition
 unit-000788,value,"A statement of where a proposed change stands, how it was assessed, and what is left for the owner."
 unit-000788,technical-statement,"Rule `deliver-output-every-run` says how it is given when a value is missing. The report MUST call the change ready to merge only where an assessment from each stance names the branch's latest commit, and every assessment that names that commit has no blocking finding and says the validator passed; it MUST then ask for the owner's decision. Otherwise the report MUST give each choice, or reason, that an `assessment-entry` holds."
@@ -14031,7 +14045,7 @@ unit-001162,dependency,unit-001155
 unit-001162,member-of,unit-000143
 unit-001162,scope,wherever-adopted
 unit-000798,unit-of-governance-type,rule
-unit-000798,value,"Each new parameter must be stress-tested, then approved by the owner, before it is made."
+unit-000798,value,"Each new parameter must be tested, then approved by the owner, before it is made."
 unit-000798,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value`, in the `catalogue` or a `read-dataset`, new or replacing another. The agent MUST test it against rules `declare-once`, `isolate-independent-decisions`, `follow-naming-conventions` and `name-term-universally`, for a clashing name, and on real or sample records, and repair what fails. It MUST then show the `owner` a table giving each name, meaning and allowed values, word for word, how many a record may hold, each industry where the name fails with its term, and test result, marking each replacement, grouped as rule `approve-by-group` states. Creation MUST NOT precede that approval."
 unit-000798,governed-by,unit-000001
 unit-000798,permission,unit-000049
@@ -14083,8 +14097,8 @@ unit-000800,dependency,unit-000589
 unit-000800,dependency,unit-000592
 unit-000800,dependency,unit-000776
 unit-000801,unit-of-governance-type,rule
-unit-000801,value,Each decision put to the owner must first be understood by a fresh AI agent that sees only what the owner will see.
-unit-000801,technical-statement,"A fresh `ai-agent` is one started for this test, which has read nothing of the `session`. It MUST be given only the question, the context, the recommendation and each page the decision carries, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. One agent MAY test several decisions together."
+unit-000801,value,"Each decision put to the owner must first be understood by a fresh agent, where one can start, given only what the owner will see."
+unit-000801,technical-statement,"One `fresh-agent` MUST be given only the question, the context, the recommendation and each page the decision carries, as the `owner` will see them. The decision MUST NOT be shown to the owner until that agent can say what a yes leads to and what a no leads to, and finds nothing missing that it needs to decide. What it finds missing MUST be added, then tested again. Where none can be started, the agent MUST check it itself and say so. One agent MAY test several decisions together."
 unit-000801,governed-by,unit-000001
 unit-000801,permission,unit-000049
 unit-000801,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14093,9 +14107,8 @@ unit-000801,rule-execution,unit-000313
 unit-000801,session-hook,pre-response
 unit-000801,member-of,unit-000111
 unit-000801,scope,wherever-adopted
-unit-000801,dependency,unit-000050
 unit-000801,dependency,unit-000047
-unit-000801,dependency,unit-000302
+unit-000801,dependency,unit-001393
 unit-000802,unit-of-governance-type,rule
 unit-000802,value,Each goal session or grill session must have a title of two to five words that the person agreed.
 unit-000802,technical-statement,"The title names the outcome in two to five words. Where none is agreed, the first `response` of a `goal-session` or `grill-session` MUST propose one, and a reply that leaves it unchanged agrees it. A name the person gave the `session` is agreed: the agent MUST read the name the `session` has now before it sets one. An agreed title MUST change only with the person's yes."
@@ -14456,7 +14469,7 @@ unit-000823,dependency,unit-000302
 unit-000823,dependency,unit-000303
 unit-000824,unit-of-governance-type,definition
 unit-000824,value,A statement of whether an agent's program opens and checks each session as the records say.
-unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers, and a copy in the agent's `session-repository`, once there is one. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. Otherwise it MUST say what is still to do and by whom."
+unit-000824,technical-statement,"The output of `confirm-session-setup`, which the agent MUST keep beside the settings it covers, and a copy in the agent's `session-repository`, once there is one. The setup is confirmed only when `session-setup-state` is CONFIRMED or FIXED. It MUST name each part that works and each left out, with why, and how all of it is undone. It MUST also name what rule `log-agent-run` requires there. Where it is not confirmed, it MUST say what is still to do and by whom."
 unit-000824,governed-by,unit-000001
 unit-000824,permission,unit-000049
 unit-000824,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -19298,7 +19311,7 @@ unit-001170,dependency,unit-001390
 unit-001170,dependency,unit-001389
 unit-001171,unit-of-governance-type,rule
 unit-001171,value,"Each record an owner's change adds must be drafted in words suiting any repository, and in the catalogue first where that owner may write there."
-unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process` and each record it uses are written as rule `share-proven-process` states."
+unit-001171,technical-statement,"Binds each `session` for an `owner`. Each `unit-of-governance` a change adds MUST be drafted in words suiting any `repository`: in the `catalogue` first where the `owner` may write there; otherwise in the `repository` as an `own-record`, offering a `request` to the `catalogue`. A program, dataset or page it adds is drafted in the `repository`, its records as above. It MAY be for the `repository` alone only where `process-destination` is repository or no other `repository` could use it. A `governance-process`, each record it uses and each added for a `process-brief` are written as rule `share-proven-process` states."
 unit-001171,governed-by,unit-000001
 unit-001171,permission,unit-000049
 unit-001171,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19318,6 +19331,7 @@ unit-001171,dependency,unit-000210
 unit-001171,dependency,unit-000012
 unit-001171,dependency,unit-000762
 unit-001171,dependency,unit-000008
+unit-001171,dependency,unit-001161
 unit-001172,unit-of-governance-type,rule
 unit-001172,value,"Each ask by a repository user to change the repository must go to its owner as a request, and change nothing itself."
 unit-001172,technical-statement,"When a `session` opens, the agent MUST establish whether the person is a `repository-user`, by the account the person is signed in with or, where unreadable, the `owner`'s recorded word, never by the agent's own access; with an agent holding `use-only` yes, as `repository-user` states. A `repository-user` MUST be given what their permissions allow, adding data included. Their ask to change the `repository` MUST be recorded as a `request` naming the account that asked, or else given to them as a text to send. The agent MUST say so, and MUST NOT build it before the `owner` accepts it."
@@ -19338,7 +19352,7 @@ unit-001172,dependency,unit-000145
 unit-001172,dependency,unit-001390
 unit-001173,unit-of-governance-type,rule
 unit-001173,value,"Each decision or correction an owner sends as owner that would alter a record, register, dataset, program or instruction file must be treated as change."
-unit-001173,technical-statement,"Binds each message from the `owner`, unless as a `repository-user`. A decision or correction that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow it; until then, and where the person ends the work, it stays open. The agent MUST put each one that may be drafted to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
+unit-001173,technical-statement,"Binds each message from the `owner`, unless as a `repository-user`. A decision or correction that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow sharing it; until then, and where the person ends the work, it stays open. The agent MUST put each one that may be shared to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
 unit-001173,governed-by,unit-000001
 unit-001173,permission,unit-000049
 unit-001173,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19772,7 +19786,7 @@ unit-001203,value-type,text
 unit-001203,cardinality,exactly-one
 unit-001204,unit-of-governance-type,parameter
 unit-001204,value,"A text naming the deepest reason why the subject of a grill is wanted, set by the person."
-unit-001204,technical-statement,"One sentence, agreed by the person after the why questions. Words the agent proposed MUST be marked as proposed until the person agrees them. `session-intent` quotes the person; this is the sentence both agree the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
+unit-001204,technical-statement,"One sentence, put to the person for agreement with the why answers. Words the agent proposed MUST be marked as proposed until the person agrees them. Where the person agrees it and adds to it, that is a correction: the agent MUST restate it as one sentence that holds what they added, in their words. `session-intent` quotes the person; this is the sentence the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
 unit-001204,governed-by,unit-000001
 unit-001204,permission,unit-000049
 unit-001204,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -19783,7 +19797,7 @@ unit-001204,value-type,text
 unit-001204,cardinality,exactly-one
 unit-001205,unit-of-governance-type,parameter
 unit-001205,value,"A text naming the fewest why answers given before the agent may put a root cause for agreement unasked, set by the owner."
-unit-001205,technical-statement,"A whole number of at least 1, written in digits. Suggested value, which holds where none was set: 3. `session-intent`, quoted as answer 1, counts as one. Where the person says enough, the root cause is put sooner."
+unit-001205,technical-statement,"A whole number of at least 1, written in digits. Suggested value, which holds where none was set: 3. `session-intent`, quoted as answer 1, counts as one. Where a why stays open, the root cause is put sooner."
 unit-001205,governed-by,unit-000001
 unit-001205,permission,unit-000049
 unit-001205,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -19803,8 +19817,8 @@ unit-001206,member-of,unit-000604
 unit-001206,value-type,text
 unit-001206,cardinality,exactly-one
 unit-001207,unit-of-governance-type,process-step
-unit-001207,value,"Answer each why question put to you, or say enough. Agree the root cause in one sentence."
-unit-001207,technical-statement,"Where `session-intent` quotes a reason, the first `response` MUST quote it as answer 1, to why the subject is wanted, and ask why that matters; otherwise it MUST ask why the person wants the subject of `opening-message`. It MUST quote the cause `grill-plan` gives and say the person may say enough. Each later `response` MUST ask one why, of the last answer. `why-answer` records each. The agent MUST put `root-cause`, to agree or correct, once `most-why-count` answers are given, on enough, or once `least-why-count` are given and a further why would repeat an answer. A correction opens no further why."
+unit-001207,value,Agree or correct the reasons and the root cause proposed from your own words. Answer each why they leave open.
+unit-001207,technical-statement,"The agent MUST ask why the person wants the subject, then why each answer matters, at least `least-why-count`, unless one stays open, and at most `most-why-count` times, and answer each itself from the person's own words, quoted, `session-intent` first. A why those words leave open MUST be asked, never answered for them. All of it MUST be put in one `response`, with `root-cause` as proposed, the cause `grill-plan` gives where it differs, and each question `answer-grill-question` asks with it. `why-answer` records each. Where a why stays open, no later one is asked and `root-cause` is put as a guess."
 unit-001207,governed-by,unit-000001
 unit-001207,permission,unit-000049
 unit-001207,name-evidence,unit-000072: An imperative verb names the action.
@@ -19819,7 +19833,8 @@ unit-001207,produces,unit-001204
 unit-001207,member-of,unit-000604
 unit-001207,status,active
 unit-001207,performer,person
-unit-001207,manual-reason,Only the person knows why they want the subject. This safeguard stops a result resting on a reason the agent supplied.
+unit-001207,manual-reason,Only the person knows why they want the subject. This safeguard stops a reason the agent supplied from being recorded as the person's.
+unit-001207,dependency,unit-000612
 unit-001208,unit-of-governance-type,call-activity
 unit-001208,value,Run `answer-why-question`.
 unit-001208,technical-statement,Call activity in `conduct-grill-session`.
@@ -19952,6 +19967,8 @@ unit-001217,scope,wherever-adopted
 unit-001217,dependency,unit-001204
 unit-001217,dependency,unit-000605
 unit-001217,dependency,unit-000273
+unit-001217,status,retired
+unit-001217,replaced-by,unit-001432
 unit-001349,unit-of-governance-type,definition
 unit-001349,value,"An extension an AI agent's program loads each session, to give it its rules again at each message and each other moment they name."
 unit-001349,technical-statement,"Loaded by an `ai-agent`'s program for each `session`. At opening, each person-message moment and after `session-context` was shortened it reads again and gives the agent the steps and every rule `opening-text` holds; at each other `session-hook` moment, that moment's rules. It reads from where `opening-text` says, with the person's access only: a `repository-user` reads only what that access opens. Failing that, it gives the dated last copy made with that access or given at setup; else the session goes on, and the agent MUST say so once, in one line. Its `owner` owns the `repository` it was set up for."
@@ -22055,3 +22072,466 @@ unit-001435,dependency,unit-000050
 unit-001435,dependency,unit-000316
 unit-001435,dependency,unit-000002
 unit-001435,dependency,unit-000359
+unit-001392,unit-of-governance-type,collection
+unit-001392,value,"A collection of the records about testing plans, settling choices and finishing work with few stops for the person."
+unit-001392,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-001392,governed-by,unit-000001
+unit-001392,permission,unit-000049
+unit-001392,name-evidence,unit-000069: Transparency: names the topic by the work its records describe.
+unit-001393,unit-of-governance-type,definition
+unit-001393,value,"An AI agent started for one task, which has read nothing of the session that started it."
+unit-001393,technical-statement,An `ai-agent` whose context at its start holds only what its starter gives it and what its program adds by itself. It has not seen the starter's reasoning or the answer the starter expects. An agent that gets a copy of the `session-context` is not one.
+unit-001393,governed-by,unit-000001
+unit-001393,permission,unit-000049
+unit-001393,name-evidence,unit-000069: Transparency: fresh is the everyday word for not yet influenced.
+unit-001393,member-of,unit-001392
+unit-001393,dependency,unit-000050
+unit-001393,dependency,unit-000574
+unit-001394,unit-of-governance-type,definition
+unit-001394,value,"A fixed text that fills in, for one kind of work, a process that fresh agents carry out."
+unit-001394,technical-statement,"It names: the process it fills in; when it MUST run; what each `fresh-agent` reads; the viewpoint of each, and so their number, which for a vote is `voter-count`; the answers each may give; and what counts as a pass. Its `value` opens with the words: The agent brief that. It adds no step to that process and loosens no rule. One that holds private prices, clients or terms MUST be kept in the private `repository` that uses it. It is not the `process-brief` an owner gives."
+unit-001394,governed-by,unit-000001
+unit-001394,permission,unit-000049
+unit-001394,name-evidence,"unit-000069: Consistency: follows assessment-brief, the text that starts an assessor."
+unit-001394,member-of,unit-001392
+unit-001394,dependency,unit-001393
+unit-001394,dependency,unit-001396
+unit-001394,dependency,unit-000019
+unit-001394,dependency,unit-000145
+unit-001394,dependency,unit-001161
+unit-001395,unit-of-governance-type,definition
+unit-001395,value,"A choice the work needs made, where more than one answer would do and no record or earlier word of the person settles it."
+unit-001395,technical-statement,"A fact that only the person knows is not one: it is asked. A choice that a `record`, or the person's own words in `session-state`, already settles is not one: it is followed."
+unit-001395,governed-by,unit-000001
+unit-001395,permission,unit-000049
+unit-001395,name-evidence,unit-000069: Transparency: names the choice by its being unsettled.
+unit-001395,member-of,unit-001392
+unit-001395,dependency,unit-000002
+unit-001395,dependency,unit-000578
+unit-001396,unit-of-governance-type,parameter
+unit-001396,value,"A text naming how many fresh agents vote on each open choice, set by the owner."
+unit-001396,technical-statement,"An odd whole number of at least 3, written in digits. Suggested value, which holds where none was set: 5."
+unit-001396,governed-by,unit-000001
+unit-001396,permission,unit-000049
+unit-001396,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001396,member-of,unit-001392
+unit-001396,value-type,text
+unit-001396,cardinality,exactly-one
+unit-001397,unit-of-governance-type,parameter
+unit-001397,value,"A text naming how many voters must give the same answer to settle an open choice, set by the owner."
+unit-001397,technical-statement,"A whole number, written in digits, more than half of `voter-count` and not above it. Suggested value, which holds where none was set: the whole of `voter-count`."
+unit-001397,governed-by,unit-000001
+unit-001397,permission,unit-000049
+unit-001397,name-evidence,unit-000069: Appropriateness: margin is the word the request uses for how many voters must agree.
+unit-001397,member-of,unit-001392
+unit-001397,value-type,text
+unit-001397,cardinality,exactly-one
+unit-001397,dependency,unit-001396
+unit-001398,unit-of-governance-type,parameter
+unit-001398,value,"A text naming everything each fresh agent of one run is given, set by the step that writes it."
+unit-001398,technical-statement,"For each agent: its viewpoint or role, the question, the answers it may give, and each source it reads, by where it is held. Sources MUST be the originals, never the writer's summary of them. It MUST NOT say which answer is recommended or hoped for. For a vote it MUST hold, for each answer, what speaks against it as well as for it."
+unit-001398,governed-by,unit-000001
+unit-001398,permission,unit-000049
+unit-001398,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001398,member-of,unit-001392
+unit-001398,value-type,text
+unit-001398,cardinality,exactly-one
+unit-001399,unit-of-governance-type,parameter
+unit-001399,value,"A text naming what each fresh agent of one run answered, set by the step that starts it."
+unit-001399,technical-statement,"Each agent's answer, word for word, under its viewpoint or role. An agent that gave none MUST be named as having given none; an answer the starting agent wrote itself MUST be marked not independent."
+unit-001399,governed-by,unit-000001
+unit-001399,permission,unit-000049
+unit-001399,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001399,member-of,unit-001392
+unit-001399,value-type,text
+unit-001399,cardinality,exactly-one
+unit-001400,unit-of-governance-type,parameter
+unit-001400,value,"A text naming what was done about each finding, set by the step that treats it."
+unit-001400,technical-statement,"One line for each finding: repaired, with the change; kept as it is, with the reason; or open, with the exact change proposed, blank where it needs a value nobody gave, and whom it waits for. The findings that would do most harm come first."
+unit-001400,governed-by,unit-000001
+unit-001400,permission,unit-000049
+unit-001400,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001400,member-of,unit-001392
+unit-001400,value-type,text
+unit-001400,cardinality,exactly-one
+unit-001401,unit-of-governance-type,parameter
+unit-001401,value,"A text naming how each open choice came out of a vote, set by the step that counts it."
+unit-001401,technical-statement,"For each `open-choice`: the count for each answer, or that nobody voted; settled, with the answer, or not settled; and where not settled, the answer taken meanwhile or that it waits for the person. One left out of the vote is listed as small, with the answer taken, or as the person's."
+unit-001401,governed-by,unit-000001
+unit-001401,permission,unit-000049
+unit-001401,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001401,member-of,unit-001392
+unit-001401,value-type,text
+unit-001401,cardinality,exactly-one
+unit-001401,dependency,unit-001395
+unit-001402,unit-of-governance-type,definition
+unit-001402,value,"A statement of where a plan fails, what it overlooked and what it contradicts, with what was done about each."
+unit-001402,technical-statement,The output of `stress-test`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-001402,governed-by,unit-000001
+unit-001402,permission,unit-000049
+unit-001402,name-evidence,unit-000069: Transparency: names the statement by the test it reports.
+unit-001402,contains,unit-001398
+unit-001402,contains,unit-001399
+unit-001402,contains,unit-001400
+unit-001402,member-of,unit-001392
+unit-001402,dependency,unit-000273
+unit-001403,unit-of-governance-type,definition
+unit-001403,value,"A statement of how the other party would attack a plan, with what was done about each attack."
+unit-001403,technical-statement,The output of `red-team`. Rule `deliver-output-every-run` says how it is given when a value is missing.
+unit-001403,governed-by,unit-000001
+unit-001403,permission,unit-000049
+unit-001403,name-evidence,unit-000069: Transparency: names the statement by the test it reports.
+unit-001403,contains,unit-001398
+unit-001403,contains,unit-001399
+unit-001403,contains,unit-001400
+unit-001403,member-of,unit-001392
+unit-001403,dependency,unit-000273
+unit-001404,unit-of-governance-type,definition
+unit-001404,value,"A statement of how fresh agents, standing in for a person, voted on open choices."
+unit-001404,technical-statement,"The output of `hold-agent-vote`. It is never the person's yes, and MUST NOT be recorded as one. Rule `deliver-output-every-run` says how it is given when a value is missing."
+unit-001404,governed-by,unit-000001
+unit-001404,permission,unit-000049
+unit-001404,name-evidence,unit-000069: Transparency: names the vote by who casts it.
+unit-001404,contains,unit-001398
+unit-001404,contains,unit-001399
+unit-001404,contains,unit-001401
+unit-001404,member-of,unit-001392
+unit-001404,dependency,unit-000273
+unit-001405,unit-of-governance-type,governance-process
+unit-001405,value,Have fresh agents find where a plan fails before it is used.
+unit-001405,technical-statement,"Each `fresh-agent` MUST get the plan and only the context it must hold in: without an `agent-brief`, the rules, laws and terms of service that bind it and each document it names, each one it cannot open, or is not sure it found, named as unchecked. It MUST report where it would fail, what it overlooked, and which rule, record or earlier decision it contradicts, each with its evidence. Where no `agent-brief` sets another number, two agents MUST run: one looks for failures and gaps, one for contradictions. It MUST ask the person nothing."
+unit-001405,governed-by,unit-000001
+unit-001405,permission,unit-000049
+unit-001405,name-evidence,unit-000069: Appropriateness: the established term for testing something under load until it fails.
+unit-001405,output,unit-001402
+unit-001405,member-of,unit-001392
+unit-001405,status,active
+unit-001405,dependency,unit-001393
+unit-001405,dependency,unit-001394
+unit-001406,unit-of-governance-type,governance-process
+unit-001406,value,Have fresh agents attack a plan as the other party would.
+unit-001406,technical-statement,"Each `fresh-agent` MUST play one named party, usually the one who receives the plan, and MUST argue from that side only: what it would refuse, doubt, exploit or bargain down, each with the words that let it. Where no `agent-brief` sets another number, one agent MUST run for each party. Where the other party is not known, `stress-test` runs instead. It MUST ask the person nothing."
+unit-001406,governed-by,unit-000001
+unit-001406,permission,unit-000049
+unit-001406,name-evidence,unit-000069: Appropriateness: the established verb for attacking a plan as an opponent would.
+unit-001406,output,unit-001403
+unit-001406,member-of,unit-001392
+unit-001406,status,active
+unit-001406,dependency,unit-001393
+unit-001406,dependency,unit-001394
+unit-001406,dependency,unit-001405
+unit-001407,unit-of-governance-type,governance-process
+unit-001407,value,Have fresh agents settle open choices in the person's place.
+unit-001407,technical-statement,"Holds one vote on every `open-choice` due; small ones, and those the person must decide, except to propose one, are left out; with none left, no agent starts. `voter-count` agents MUST vote, each from one viewpoint: the person's words; cost and time; risk and what can be undone; rules and earlier decisions; the sceptic. Fewer voters take the first; more start again. An `agent-brief` MAY name other viewpoints, never another number. Each MUST answer an option given or that the person must be asked, and name the words, `record` or checked fact it rests on. It asks the person nothing."
+unit-001407,governed-by,unit-000001
+unit-001407,permission,unit-000049
+unit-001407,name-evidence,unit-000069: Appropriateness: hold is the everyday verb for carrying out a vote.
+unit-001407,output,unit-001404
+unit-001407,member-of,unit-001392
+unit-001407,member-of,unit-000115
+unit-001407,status,active
+unit-001407,dependency,unit-001395
+unit-001407,dependency,unit-001396
+unit-001407,dependency,unit-001394
+unit-001407,dependency,unit-000002
+unit-001408,unit-of-governance-type,process-step
+unit-001408,value,"Write what each fresh agent gets. Use the brief for this kind of work, where there is one."
+unit-001408,technical-statement,"The agent MUST use the `agent-brief` for the work where one exists, and the process's own numbers and viewpoints where none does. Where the run is a vote, its sources MUST include the person's earlier decisions on the subject. `agent-assignment` holds what its record states."
+unit-001408,governed-by,unit-000001
+unit-001408,permission,unit-000049
+unit-001408,name-evidence,unit-000072: An imperative verb names the action.
+unit-001408,produces,unit-001398
+unit-001408,member-of,unit-001392
+unit-001408,status,active
+unit-001408,performer,agent
+unit-001408,dependency,unit-001394
+unit-001409,unit-of-governance-type,process-step
+unit-001409,value,Start each fresh agent with its own assignment only. Keep what each one answers.
+unit-001409,technical-statement,"Each `fresh-agent` MUST get its own part of `agent-assignment` and nothing else, and MUST NOT see another's answer. All MUST be started together where possible. Each one's label MUST open with the name of the process, then of the `agent-brief` where one is used, then a colon, so that a program can log the run. A separate `session` in the person's account MUST have their earlier yes. Where none can be started, the agent MUST write each part itself; then no vote settles anything and no `agent-brief` is passed. `agent-finding` holds what its record states."
+unit-001409,governed-by,unit-000001
+unit-001409,permission,unit-000049
+unit-001409,name-evidence,unit-000072: An imperative verb names the action.
+unit-001409,needs,unit-001398
+unit-001409,produces,unit-001399
+unit-001409,member-of,unit-001392
+unit-001409,status,active
+unit-001409,performer,agent
+unit-001409,dependency,unit-001393
+unit-001409,dependency,unit-001394
+unit-001409,dependency,unit-000302
+unit-001410,unit-of-governance-type,process-step
+unit-001410,value,"Check each finding against its evidence. Repair what it shows, or say why not."
+unit-001410,technical-statement,"The agent MUST first open the evidence each finding names; one whose evidence cannot be opened stays open, marked unchecked. It MUST repair each finding that holds, in the plan itself where it may, else as full text. It MUST NOT change what the person's own words fix, nor change or add price, scope or contract terms: that finding stays open. A part whose writer nothing shows counts as theirs. An addition that leaves their words true is a repair. A repair is not tested again, except as rule `run-brief-when-due` states. Where a repair is an `open-choice`, rule `vote-before-asking` holds."
+unit-001410,governed-by,unit-000001
+unit-001410,permission,unit-000049
+unit-001410,name-evidence,unit-000072: An imperative verb names the action.
+unit-001410,needs,unit-001399
+unit-001410,produces,unit-001400
+unit-001410,member-of,unit-001392
+unit-001410,status,active
+unit-001410,performer,agent
+unit-001410,dependency,unit-001427
+unit-001410,dependency,unit-001395
+unit-001410,dependency,unit-001421
+unit-001411,unit-of-governance-type,process-step
+unit-001411,value,Count the votes on each open choice. Act on what is settled.
+unit-001411,technical-statement,"A choice is settled where at least `vote-margin` voters give the same answer and none says the person must be asked. A vote for an option that names no words, `record` or checked fact it rests on, or rests on words about another subject, counts as not given. Where a choice is not settled, can be undone and is not the person's alone, the agent MUST take the answer easiest to undo, then the one closest to the person's words, then the one it recommended, and go on. Else it waits for the person. `vote-result` holds what its record states."
+unit-001411,governed-by,unit-000001
+unit-001411,permission,unit-000049
+unit-001411,name-evidence,unit-000072: An imperative verb names the action.
+unit-001411,needs,unit-001399
+unit-001411,produces,unit-001401
+unit-001411,member-of,unit-001392
+unit-001411,status,active
+unit-001411,performer,agent
+unit-001411,dependency,unit-001397
+unit-001411,dependency,unit-000002
+unit-001412,unit-of-governance-type,call-activity
+unit-001412,value,Run `write-agent-assignment`.
+unit-001412,technical-statement,Call activity in `stress-test`.
+unit-001412,governed-by,unit-000001
+unit-001412,permission,unit-000049
+unit-001412,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001412,runs,unit-001408
+unit-001412,part-of,unit-001405
+unit-001412,member-of,unit-001392
+unit-001413,unit-of-governance-type,call-activity
+unit-001413,value,Run `start-fresh-agent`.
+unit-001413,technical-statement,Call activity in `stress-test`.
+unit-001413,governed-by,unit-000001
+unit-001413,permission,unit-000049
+unit-001413,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001413,runs,unit-001409
+unit-001413,part-of,unit-001405
+unit-001413,predecessor,unit-001412
+unit-001413,member-of,unit-001392
+unit-001414,unit-of-governance-type,call-activity
+unit-001414,value,Run `treat-agent-finding`.
+unit-001414,technical-statement,Call activity in `stress-test`.
+unit-001414,governed-by,unit-000001
+unit-001414,permission,unit-000049
+unit-001414,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001414,runs,unit-001410
+unit-001414,part-of,unit-001405
+unit-001414,predecessor,unit-001413
+unit-001414,member-of,unit-001392
+unit-001415,unit-of-governance-type,call-activity
+unit-001415,value,Run `write-agent-assignment`.
+unit-001415,technical-statement,Call activity in `red-team`.
+unit-001415,governed-by,unit-000001
+unit-001415,permission,unit-000049
+unit-001415,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001415,runs,unit-001408
+unit-001415,part-of,unit-001406
+unit-001415,member-of,unit-001392
+unit-001416,unit-of-governance-type,call-activity
+unit-001416,value,Run `start-fresh-agent`.
+unit-001416,technical-statement,Call activity in `red-team`.
+unit-001416,governed-by,unit-000001
+unit-001416,permission,unit-000049
+unit-001416,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001416,runs,unit-001409
+unit-001416,part-of,unit-001406
+unit-001416,predecessor,unit-001415
+unit-001416,member-of,unit-001392
+unit-001417,unit-of-governance-type,call-activity
+unit-001417,value,Run `treat-agent-finding`.
+unit-001417,technical-statement,Call activity in `red-team`.
+unit-001417,governed-by,unit-000001
+unit-001417,permission,unit-000049
+unit-001417,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001417,runs,unit-001410
+unit-001417,part-of,unit-001406
+unit-001417,predecessor,unit-001416
+unit-001417,member-of,unit-001392
+unit-001418,unit-of-governance-type,call-activity
+unit-001418,value,Run `write-agent-assignment`.
+unit-001418,technical-statement,Call activity in `hold-agent-vote`.
+unit-001418,governed-by,unit-000001
+unit-001418,permission,unit-000049
+unit-001418,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001418,runs,unit-001408
+unit-001418,part-of,unit-001407
+unit-001418,member-of,unit-001392
+unit-001419,unit-of-governance-type,call-activity
+unit-001419,value,Run `start-fresh-agent`.
+unit-001419,technical-statement,Call activity in `hold-agent-vote`.
+unit-001419,governed-by,unit-000001
+unit-001419,permission,unit-000049
+unit-001419,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001419,runs,unit-001409
+unit-001419,part-of,unit-001407
+unit-001419,predecessor,unit-001418
+unit-001419,member-of,unit-001392
+unit-001420,unit-of-governance-type,call-activity
+unit-001420,value,Run `count-agent-vote`.
+unit-001420,technical-statement,Call activity in `hold-agent-vote`.
+unit-001420,governed-by,unit-000001
+unit-001420,permission,unit-000049
+unit-001420,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001420,runs,unit-001411
+unit-001420,part-of,unit-001407
+unit-001420,predecessor,unit-001419
+unit-001420,member-of,unit-001392
+unit-001421,unit-of-governance-type,rule
+unit-001421,value,"Each open choice must go to an agent vote before the person is asked, unless it is theirs alone or a grill asks it."
+unit-001421,technical-statement,"Before a `response` that would put any `open-choice` to the person, the agent MUST run `hold-agent-vote` once for all then due, and act on `vote-result`. Rule `reserve-person-decision` names those no vote settles; a vote MAY still propose one. Any other choice undone in minutes and reaching nobody but the person is small and gets no vote: the agent MUST make it and note it in `session-state`, where that is kept. A question `answer-grill-question` asks at once gets no vote either."
+unit-001421,governed-by,unit-000001
+unit-001421,permission,unit-000049
+unit-001421,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001421,rationale,"A person asked for answers their earlier words already give loses time on each stop, and stops reading what is asked (cost, delay)."
+unit-001421,scope,wherever-adopted
+unit-001421,rule-execution,unit-000313
+unit-001421,session-hook,pre-response
+unit-001421,member-of,unit-001392
+unit-001421,dependency,unit-000303
+unit-001421,dependency,unit-001395
+unit-001421,dependency,unit-001407
+unit-001421,dependency,unit-001401
+unit-001421,dependency,unit-001422
+unit-001421,dependency,unit-000578
+unit-001421,dependency,unit-000612
+unit-001422,unit-of-governance-type,rule
+unit-001422,value,"Each decision on a goal, a merge, exact wording, an owner's value or an irreversible action must be the person's, never a vote's."
+unit-001422,technical-statement,"An `agent-vote` MUST NOT settle: `session-goal`; a merge; exact wording; a fact only the person knows; a `parameter` or its value set by the `owner`; what another rule or step has the person answer; an action `ask-before-irreversible-action` covers; a finding an `assessor` marked blocking; `voter-count`, `vote-margin` or an `agent-brief`. A vote MAY only say whether such an item is ready to be shown, or propose its text, which the person decides at final approval. Where one voter says an item belongs here, no vote settles it: where right, it waits for the person; else `count-agent-vote` says what is done."
+unit-001422,governed-by,unit-000001
+unit-001422,permission,unit-000049
+unit-001422,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001422,rationale,"Agents of one kind make the same mistake together, so a full count can still be wrong; what cannot be undone, or binds the person, would then stand unseen (loss, error)."
+unit-001422,scope,wherever-adopted
+unit-001422,rule-execution,unit-001407
+unit-001422,session-hook,pre-action
+unit-001422,session-hook,pre-response
+unit-001422,member-of,unit-001392
+unit-001422,dependency,unit-001404
+unit-001422,dependency,unit-000576
+unit-001422,dependency,unit-000014
+unit-001422,dependency,unit-000047
+unit-001422,dependency,unit-000588
+unit-001422,dependency,unit-000292
+unit-001422,dependency,unit-001396
+unit-001422,dependency,unit-001397
+unit-001422,dependency,unit-001394
+unit-001422,dependency,unit-001411
+unit-001423,unit-of-governance-type,rule
+unit-001423,value,"Each goal or grill must stop for the person at most twice, unless something only they can give or do could not be asked first."
+unit-001423,technical-statement,"Binds each run of `conduct-session` in a `goal-session` or `grill-session`. The first stop asks for every input any step needs, earlier steps' questions joining it; the second, final approval of the finished work. Rule `ask-everything-due` says what a stop is; a reply to the person's question, or a correction they asked for, is none. A further one MUST be only for what rule `reserve-person-decision` names or only the person can give or do, that could not be asked first. `session-state` MUST then hold why. A program MUST count them where possible. A `session-goal` MUST NOT be split to gain stops."
+unit-001423,governed-by,unit-000001
+unit-001423,permission,unit-000049
+unit-001423,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001423,rationale,"Each stop costs the person a wait, a switch of attention and a reply; many of them turn one sitting into days (delay)."
+unit-001423,scope,wherever-adopted
+unit-001423,rule-execution,unit-000313
+unit-001423,session-hook,person-message
+unit-001423,session-hook,pre-response
+unit-001423,member-of,unit-001392
+unit-001423,dependency,unit-000310
+unit-001423,dependency,unit-000311
+unit-001423,dependency,unit-000797
+unit-001423,dependency,unit-001422
+unit-001423,dependency,unit-000578
+unit-001423,dependency,unit-000576
+unit-001424,unit-of-governance-type,rule
+unit-001424,value,Each response in a goal or grill must wait until the agent has settled how the person can answer just once more.
+unit-001424,technical-statement,"Binds as rule `limit-person-stops` does, except where rule `obey-stop-at-once` holds. Before each `response`, the agent MUST settle what it would take for the person to answer only once more, at final approval, and whether it can deliver that itself. Where it cannot, it MUST start a more capable agent for that part, or name at that stop what is missing. Final approval MUST ask with it each yes the work after it needs, such as one to send, publish or update. The agent MUST NOT print this question."
+unit-001424,governed-by,unit-000001
+unit-001424,permission,unit-000049
+unit-001424,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001424,rationale,"An agent that does not look ahead finds each question only when it reaches it, and stops the person for each (delay)."
+unit-001424,scope,wherever-adopted
+unit-001424,rule-execution,unit-000313
+unit-001424,session-hook,person-message
+unit-001424,session-hook,pre-response
+unit-001424,member-of,unit-001392
+unit-001424,dependency,unit-001423
+unit-001424,dependency,unit-000587
+unit-001424,dependency,unit-000303
+unit-001425,unit-of-governance-type,rule
+unit-001425,value,"Each response that ends the agent's work must give the final output, ready to use, unless a rule allows or requires stopping first."
+unit-001425,technical-statement,"Before each `response` that ends its work, except where rule `obey-stop-at-once` holds, the agent MUST settle whether it gives the final output, never a summary of it. Where not, it MUST go on working, unless rule `limit-person-stops` allows the stop, outside its runs only the person can give what is missing, or another rule or step bars going on. The agent MUST NOT print this question."
+unit-001425,governed-by,unit-000001
+unit-001425,permission,unit-000049
+unit-001425,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001425,rationale,"A summary shown where the finished work was due has the person decide twice (rework, delay)."
+unit-001425,scope,wherever-adopted
+unit-001425,rule-execution,unit-000313
+unit-001425,session-hook,pre-response
+unit-001425,member-of,unit-001392
+unit-001425,dependency,unit-000303
+unit-001425,dependency,unit-000587
+unit-001425,dependency,unit-001423
+unit-001426,unit-of-governance-type,rule
+unit-001426,value,"Each final approval must show the choices settled by vote and those left unsettled, so that the person can overturn any."
+unit-001426,technical-statement,"The `response` or page that asks for final approval MUST show, after what rule `order-response-parts` puts first, each choice a vote left unsettled, with the answer taken meanwhile, then at most three settled ones: those that decide most, each with what is done again if the person overturns it. The full list MUST follow or be linked. A choice the person does not mention MUST be recorded as not reviewed, never as agreed, and stands, unless rule `reserve-person-decision` names it outside the text approved. Each one overturned MUST be recorded, and holds as the person's own words on that subject."
+unit-001426,governed-by,unit-000001
+unit-001426,permission,unit-000049
+unit-001426,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001426,rationale,"A person who never learns what was decided in their place cannot correct it, and silence then looks like agreement (error)."
+unit-001426,scope,wherever-adopted
+unit-001426,rule-execution,unit-000313
+unit-001426,session-hook,pre-response
+unit-001426,member-of,unit-001392
+unit-001426,dependency,unit-000303
+unit-001426,dependency,unit-000800
+unit-001426,dependency,unit-001422
+unit-001427,unit-of-governance-type,rule
+unit-001427,value,"Each agent brief must be run at the moment it names, before the agent goes on."
+unit-001427,technical-statement,"Where work reaches the moment named by an `agent-brief` the `repository` where the agent works holds, adopted or own, the agent MUST run the process it fills in and treat each finding before it goes on. Where `session-state` is kept, it MUST note each `agent-brief` and its moment. Where the brief is not passed, the agent MUST repair and, where fresh agents can be started, run it once more, then show what is missing. The person MUST be shown the repaired result, what was found in at most three lines, output linked, and in full each finding they must decide."
+unit-001427,governed-by,unit-000001
+unit-001427,permission,unit-000049
+unit-001427,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001427,rationale,"A test that waits to be asked for is forgotten when it matters most, just before something leaves the person's hands (loss)."
+unit-001427,scope,wherever-adopted
+unit-001427,rule-execution,unit-000313
+unit-001427,session-hook,opening
+unit-001427,session-hook,pre-action
+unit-001427,session-hook,pre-response
+unit-001427,member-of,unit-001392
+unit-001427,dependency,unit-001394
+unit-001427,dependency,unit-000145
+unit-001427,dependency,unit-000578
+unit-001428,unit-of-governance-type,rule
+unit-001428,value,"Each run of a process by fresh agents must be logged by a program, where one can, with its message and as its own record."
+unit-001428,technical-statement,"A program MUST read from the agent program's own files which processes ran. Where a dataset of a session's messages is kept, the message's record MUST name them. A record for each run MUST hold: the process, `agent-brief`, `session`, message, number of agents, model, tokens, time and how many answered. The agent MUST add: findings repaired and left open; choices settled, left open or overturned; whether the `agent-brief` passed. Where no program can, the agent MUST note each in `session-state`, or else the `response`, as its own word. `session-setup-report`, if any, MUST name where both are kept."
+unit-001428,governed-by,unit-000001
+unit-001428,permission,unit-000049
+unit-001428,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001428,rationale,Nobody can tell whether the runs are worth what they cost where only the agent says they happened (cost).
+unit-001428,scope,wherever-adopted
+unit-001428,rule-execution,unit-000313
+unit-001428,session-hook,pre-response
+unit-001428,member-of,unit-001392
+unit-001428,dependency,unit-001394
+unit-001428,dependency,unit-000302
+unit-001428,dependency,unit-000578
+unit-001428,dependency,unit-000303
+unit-001428,dependency,unit-000824
+unit-001432,unit-of-governance-type,rule
+unit-001432,value,"Each grill must put its root cause for agreement ahead of the first question of its plan, in the same message."
+unit-001432,technical-statement,"`root-cause`, as proposed or as a guess, MUST come before the `grill-plan` questions resting on it, in one `response`. Where the person corrects it, the agent MUST withdraw each question it leaves without purpose, and treat each it opens as rule `vote-before-asking` states. An answer it would change stands, final approval showing the new proposal. Where the reply neither agrees nor rejects it, it stays proposed, in line with the reply, the answers count, and final approval shows it as unsettled. Where the person rejects it and gives no other, no answer counts, nothing is drafted, and rule `deliver-output-every-run` holds."
+unit-001432,governed-by,unit-000001
+unit-001432,permission,unit-000049
+unit-001432,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001432,rationale,"A grill that settles details before its reason is stated builds the wrong thing; one that asks for the reason in its own rounds stops the person again and again (cost, delay)."
+unit-001432,scope,wherever-adopted
+unit-001432,rule-execution,unit-000610
+unit-001432,session-hook,pre-response
+unit-001432,member-of,unit-000604
+unit-001432,dependency,unit-001204
+unit-001432,dependency,unit-000605
+unit-001432,dependency,unit-000303
+unit-001432,dependency,unit-001421
+unit-001432,dependency,unit-000273
+unit-001436,unit-of-governance-type,rule
+unit-001436,value,"Each lesson a session shows must be kept in its written state, with a record proposed at final approval to prevent a repeat."
+unit-001436,technical-statement,"Where `session-state` is kept and a stop other than final approval, or the work so far, shows a lesson, `session-state` MUST hold it, and final approval MUST propose the `record` that would keep it from happening again. A lesson is a fault in how the session was run that another session could repeat; a finding on the work that the session itself closes is none. The proposal MUST stand apart from what the person is asked to approve, and only a yes that names it accepts it."
+unit-001436,governed-by,unit-000001
+unit-001436,permission,unit-000049
+unit-001436,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001436,rationale,"A lesson nobody writes down is paid for again in a later session (rework, delay)."
+unit-001436,scope,wherever-adopted
+unit-001436,rule-execution,unit-000313
+unit-001436,session-hook,pre-response
+unit-001436,member-of,unit-001392
+unit-001436,dependency,unit-000578
+unit-001436,dependency,unit-000002

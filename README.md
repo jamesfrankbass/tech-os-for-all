@@ -16,7 +16,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session` and `review-tech-estate` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session`, `review-tech-estate`, `stress-test`, `red-team` and `hold-agent-vote` are the working processes. The other processes are **placeholders** until their steps are added and they have been run.
 
 ## Confirm your repository is set up
 
@@ -81,10 +81,20 @@ For a goal, your agent tells you the goal before it changes anything and starts 
 
 Say "grill me" to have a plan or idea tested by question until its wording is agreed (`conduct-grill-session`). Ask for something to be built or fixed and the build goes through fixed steps, with proof run by an agent that did not build it where one can be started, and marked not independent where not (`conduct-build-session`). Their records are in the collections `agent-session`, `grill-work` and `build-work`. A record that an owner's change adds is drafted in words that suit any repository, and in the catalogue first where that owner may write there, unless it is for one repository alone.
 
+### Let agents test and decide before you do
+
+Your agent stops for you at most twice in a goal or a grill: once for everything it needs, once for your final approval of the finished work. It stops again only for something that only you can give, do or decide and that it could not have asked first, and it notes why. To get there it uses fresh agents, which have seen nothing of the session.
+
+- **`stress-test`** finds where a plan fails, what it overlooked and what it contradicts.
+- **`red-team`** attacks a plan as the other party would.
+- **`hold-agent-vote`** settles the open choices that would otherwise stop you. You set how many agents vote and how many must agree: five of five, unless you say otherwise. One voter who says you must be asked is enough to leave a choice open. Where a choice stays open, can be undone and is not yours alone, your agent takes the answer easiest to undo and shows you at the end; otherwise it waits for you.
+
+No vote decides a goal, a merge, exact wording, a value you set, or anything that cannot be undone, spends money or reaches another person. Your final approval shows what was settled by vote and what the vote left unsettled, and you can overturn any of it. Where your agent's program allows it, a program logs each run with what it cost. In a grill, your agent proposes the reason from your own words and asks every question it can foresee in the same message. Where no rule needs your approval earlier and nothing is still to be built, what you approve at its end is the finished change, never a summary of it. The records are in the collections `decision-testing` and `grill-work`.
+
 ## Changing this repository
 
 Everything here changes by one route, for people and agents alike. An ask to propose or draft a record takes it too, however small.
-1. **Ask.** Open an issue that says what you want and why, or tell your agent. An agent opens the issue before it drafts or proposes anything. It holds no secrets or private details, and where others can read it, the agent shows you its text and asks first.
+1. **Ask.** Open an issue that says what you want and why, or tell your agent. An agent opens the issue before it shares or proposes anything for it; a draft only you and your agents can read may come first, and what a grill proposes to you gets its issue once you authorise it. It holds no secrets or private details, and where others can read it, the agent shows you its text and asks first.
 2. **Triage.** The owner accepts the request with a priority of now, next or later, or declines it. Process `triage-request` does this.
 3. **Draft and review.** Requests are worked highest priority first, one at a time or several in one closing batch, unless the owner says to start one now. Each record drafted has its own sub-issue. Process `prepare-proposed-change`, in the collection `approval`, drafts the change, then has two fresh agents check it against every rule and repairs what they find, until neither finds anything that must stop it.
 4. **Decide and merge.** Every change is a reviewed pull request, decided by the owner, who is shown the exact old and new text. The check refuses text that differs from what the pull request's approval lines state. Process `close-request` merges it and closes the request.
