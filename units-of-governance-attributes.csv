@@ -21485,3 +21485,13 @@ unit-001366,dependency,unit-000050
 unit-001366,dependency,unit-001355
 unit-001366,dependency,unit-000144
 unit-001366,dependency,unit-000302
+unit-001367,unit-of-governance-type,definition
+unit-001367,value,"A statement of whether each repository a tech estate needs is made, private and proved to be written by its agents."
+unit-001367,technical-statement,"The output of `confirm-estate-repository`. The repositories are confirmed when `repository-proof-state` is CONFIRMED and each of `repository-access-state` and `register-state` is CONFIRMED or FIXED, or its step had no cause to run. A WAITING state means the report is unfinished; once the awaited event has happened, the agent MUST run the process again from the step that waits, and MUST NOT ask the `owner` anything again."
+unit-001367,governed-by,unit-000001
+unit-001367,permission,unit-000049
+unit-001367,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001367,contains,unit-001364
+unit-001367,contains,unit-000421
+unit-001367,contains,unit-001366
+unit-001367,dependency,unit-000047
