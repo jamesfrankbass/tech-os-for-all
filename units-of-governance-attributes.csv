@@ -15500,6 +15500,7 @@ unit-000871,dependency,unit-000872
 unit-000871,dependency,unit-000436
 unit-000871,dependency,unit-000359
 unit-000871,dependency,unit-000864
+unit-000871,member-of,unit-001379
 unit-000871,needs,unit-000867
 unit-000871,produces,unit-000870
 unit-000871,status,active
