@@ -16930,6 +16930,7 @@ unit-000980,dependency,unit-000969
 unit-000980,dependency,unit-000967
 unit-000980,dependency,unit-000302
 unit-000980,rule-execution,unit-000974
+unit-000980,member-of,unit-001380
 unit-000980,scope,wherever-adopted
 unit-000981,unit-of-governance-type,process-step
 unit-000981,value,"Read the owner's words, the registers and the options there are. Propose one entry option and everything it needs. Make nothing."
