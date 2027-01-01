@@ -18815,6 +18815,7 @@ unit-001127,governed-by,unit-000001
 unit-001127,permission,unit-000049
 unit-001127,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-001127,dependency,unit-000054
+unit-001127,member-of,unit-001380
 unit-001127,value-type,text
 unit-001127,cardinality,exactly-one
 unit-001128,unit-of-governance-type,parameter
