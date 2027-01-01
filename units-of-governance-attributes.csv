@@ -22128,3 +22128,12 @@ unit-001399,name-evidence,unit-000069: Transparency: names the value by what it 
 unit-001399,member-of,unit-001392
 unit-001399,value-type,text
 unit-001399,cardinality,exactly-one
+unit-001400,unit-of-governance-type,parameter
+unit-001400,value,"A text naming what was done about each finding, set by the step that treats it."
+unit-001400,technical-statement,"One line for each finding: repaired, with the change; kept as it is, with the reason; or open, with the exact change proposed, blank where it needs a value nobody gave, and whom it waits for. The findings that would do most harm come first."
+unit-001400,governed-by,unit-000001
+unit-001400,permission,unit-000049
+unit-001400,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001400,member-of,unit-001392
+unit-001400,value-type,text
+unit-001400,cardinality,exactly-one
