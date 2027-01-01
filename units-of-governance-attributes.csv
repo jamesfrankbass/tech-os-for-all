@@ -15692,6 +15692,7 @@ unit-000873,dependency,unit-000422
 unit-000873,dependency,unit-000859
 unit-000873,contains,unit-000421
 unit-000873,contains,unit-000869
+unit-000873,member-of,unit-001379
 unit-000874,unit-of-governance-type,call-activity
 unit-000874,value,Run `connect-agent-account`.
 unit-000874,technical-statement,Call activity in `confirm-secret-store`.
