@@ -9602,6 +9602,7 @@ unit-000511,dependency,unit-000507
 unit-000511,dependency,unit-000508
 unit-000511,dependency,unit-000509
 unit-000511,dependency,unit-000510
+unit-000511,member-of,unit-001378
 unit-000541,unit-of-governance-type,definition
 unit-000541,value,The attribute on a service call's record in the call log stating when the call was last made.
 unit-000541,technical-statement,"Key `use-time`. Value: the time at which the latest use of the `service-call` ended, in Coordinated Universal Time, written as 2026-01-31T02:30:00Z. A use is current where the call's `record` in the `tool-register` on the `main-branch` was then as it is now."
