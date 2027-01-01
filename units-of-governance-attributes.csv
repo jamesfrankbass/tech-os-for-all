@@ -5970,6 +5970,7 @@ unit-000379,contains,unit-000973
 unit-000379,contains,unit-001077
 unit-000379,contains,unit-001367
 unit-000379,contains,unit-000824
+unit-000379,member-of,unit-001149
 unit-000380,unit-of-governance-type,governance-process
 unit-000380,value,Confirm each person with access is declared and each asset is protected.
 unit-000380,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `person-register` and the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
