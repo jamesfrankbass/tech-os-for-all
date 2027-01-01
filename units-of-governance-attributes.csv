@@ -22322,6 +22322,24 @@ unit-001420,runs,unit-001411
 unit-001420,part-of,unit-001407
 unit-001420,predecessor,unit-001419
 unit-001420,member-of,unit-001392
+unit-001421,unit-of-governance-type,rule
+unit-001421,value,"Each open choice must go to an agent vote before the person is asked, unless it is theirs alone or a grill asks it."
+unit-001421,technical-statement,"Before a `response` that would put any `open-choice` to the person, the agent MUST run `hold-agent-vote` once for all then due, and act on `vote-result`. Rule `reserve-person-decision` names those no vote settles; a vote MAY still propose one. Any other choice undone in minutes and reaching nobody but the person is small and gets no vote: the agent MUST make it and note it in `session-state`, where that is kept. A question `answer-grill-question` asks at once gets no vote either."
+unit-001421,governed-by,unit-000001
+unit-001421,permission,unit-000049
+unit-001421,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001421,rationale,"A person asked for answers their earlier words already give loses time on each stop, and stops reading what is asked (cost, delay)."
+unit-001421,scope,wherever-adopted
+unit-001421,rule-execution,unit-000313
+unit-001421,session-hook,pre-response
+unit-001421,member-of,unit-001392
+unit-001421,dependency,unit-000303
+unit-001421,dependency,unit-001395
+unit-001421,dependency,unit-001407
+unit-001421,dependency,unit-001401
+unit-001421,dependency,unit-001422
+unit-001421,dependency,unit-000578
+unit-001421,dependency,unit-000612
 unit-001422,unit-of-governance-type,rule
 unit-001422,value,"Each decision on a goal, a merge, exact wording, an owner's value or an irreversible action must be the person's, never a vote's."
 unit-001422,technical-statement,"An `agent-vote` MUST NOT settle: `session-goal`; a merge; exact wording; a fact only the person knows; a `parameter` or its value set by the `owner`; what another rule or step has the person answer; an action `ask-before-irreversible-action` covers; a finding an `assessor` marked blocking; `voter-count`, `vote-margin` or an `agent-brief`. A vote MAY only say whether such an item is ready to be shown, or propose its text, which the person decides at final approval. Where one voter says an item belongs here, no vote settles it: where right, it waits for the person; else `count-agent-vote` says what is done."
