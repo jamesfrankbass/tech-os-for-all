@@ -2880,8 +2880,8 @@ unit-000217,dependency,unit-000302
 unit-000217,dependency,unit-001449
 unit-000217,explanation,"This rule says that work on something you asked for is not shared with others until you have accepted it. Telling the agent to go ahead, or settling the details together, already counts as accepting it, and your words are written down as the proof."
 unit-000218,unit-of-governance-type,rule
-unit-000218,value,"Each review round must take the first request in the request queue, or the request the owner names."
-unit-000218,technical-statement,"When a review round's first commit is shared, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
+unit-000218,value,"Each review round must take the first accepted request in the request queue, or the request the owner names."
+unit-000218,technical-statement,"When a review round's first commit is shared, its request MUST be the first in the `request-queue` whose `request-status` is accepted, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. The owner's instruction to proceed with a request, or their settling its work in a `session`, names it to start now, unless it is `parked-work`. Setting `request-priority` to now does not."
 unit-000218,governed-by,unit-000001
 unit-000218,permission,unit-000049
 unit-000218,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -2891,7 +2891,11 @@ unit-000218,rule-execution,unit-000215
 unit-000218,dependency,unit-000214
 unit-000218,dependency,unit-000057
 unit-000218,dependency,unit-000051
+unit-000218,dependency,unit-000211
+unit-000218,dependency,unit-000302
+unit-000218,dependency,unit-001449
 unit-000218,member-of,unit-000209
+unit-000218,explanation,"This rule says what gets worked on next: the first thing in line, or the one you name. Settling the details of something with the agent names it to start now, unless you asked to keep it for later."
 unit-000219,unit-of-governance-type,rule
 unit-000219,value,"Each repository must have at most one review round open at a time, unless the owner names a request to start now."
 unit-000219,technical-statement,"A review round MUST NOT start while another is open, unless the owner has named its request to start now. A review round is open from when its first commit is shared until its pull request is merged or closed. When the owner names a request to start while a round is open, the agent MUST say which open round will then need rebuilding on the latest main branch. When the open round waits on the owner, the agent MUST say so and offer the next request in the same message."
