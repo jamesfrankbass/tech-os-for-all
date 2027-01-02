@@ -22795,7 +22795,7 @@ unit-001386,member-of,unit-000209
 unit-001386,preferred-term,settled work
 unit-001387,unit-of-governance-type,rule
 unit-001387,value,"Each request must hold or link the work already settled for it, word for word and whole apart from what may not be shown there."
-unit-001387,technical-statement,"The `issue` of a `request`, its comments included, MUST hold its `settled-work` whole and word for word, or link an existing `commit` on a kept branch that does, which counts as part of the `request` and which whoever drafts, assesses or decides on the change can read. Each secret, private detail and whatever another active `record` bars there, and nothing else, MUST be left out of both, and the `issue` MUST say what kind was left out. A summary MAY stand beside the work, never in its place. Work settled or found later MUST be added before drafting next starts."
+unit-001387,technical-statement,"The `issue` of a `request`, its comments included, MUST hold its `settled-work` whole and word for word, or, once rule `triage-before-work` allows sharing it, link an existing `commit` on a kept branch that does, which whoever drafts, assesses or decides on the change can read. Each secret, private detail and whatever another active `record` bars there, and nothing else, MUST be left out of both, and the `issue` MUST say what kind was left out. A summary MAY stand beside the work, never in its place. Any `settled-work` agreed, authorised or found later MUST be added before drafting next starts."
 unit-001387,governed-by,unit-000001
 unit-001387,permission,unit-000049
 unit-001387,name-evidence,unit-000071: Names the rule by the constraint it states.
