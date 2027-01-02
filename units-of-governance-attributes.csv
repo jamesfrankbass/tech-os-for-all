@@ -13759,13 +13759,14 @@ unit-000763,member-of,unit-000142
 unit-000763,explanation,"The account on the host that you, as owner, act and speak through, and that your agent is connected to. It may look after the repository. In the log of your answers, only a yes entered through this account counts."
 unit-001161,unit-of-governance-type,definition
 unit-001161,value,An owner's statement that they want work to recur or be done the same way each time.
-unit-001161,technical-statement,"Any words count, also where they call it a script, a job or a schedule. It covers a `governance-process` the `owner` already has and wants in the `catalogue`. One message MAY hold several, one for each process. A process is briefed where the owner gives one for it."
+unit-001161,technical-statement,"Any words count, also where they ask how a kind of work should be done from now on, or call it a script, a job or a schedule. It covers a `governance-process` the `owner` already has and wants in the `catalogue`. What a `rule` alone settles, with no steps to run, is none. One message MAY hold several, one for each process. A process is briefed where the owner gives one for it."
 unit-001161,governed-by,unit-000001
 unit-001161,permission,unit-000049
 unit-001161,name-evidence,"unit-000069: Transparency: names the statement by what it holds, the briefing of a process."
 unit-001161,dependency,unit-000012
 unit-001161,dependency,unit-000047
 unit-001161,dependency,unit-000205
+unit-001161,dependency,unit-000010
 unit-001161,member-of,unit-000572
 unit-001161,preferred-term,process brief
 unit-001161,explanation,You saying that you want something done the same way each time. It is the signal to build a process and not just do the job once.
