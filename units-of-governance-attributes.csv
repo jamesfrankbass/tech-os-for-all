@@ -25614,3 +25614,17 @@ unit-001635,status,active
 unit-001635,performer,agent
 unit-001635,member-of,unit-001562
 unit-001635,explanation,"Many attacks are only a message that looks real. This points them out, and says how to make sure. It only looks and changes nothing."
+unit-001636,unit-of-governance-type,governance-process
+unit-001636,value,Check whether someone is trying to trick a person.
+unit-001636,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each new message, where a program can start it. Suggested `security-check-interval`: 1. It starts from `cis-controls`."
+unit-001636,governed-by,unit-000001
+unit-001636,permission,unit-000049
+unit-001636,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
+unit-001636,dependency,unit-001579
+unit-001636,dependency,unit-001575
+unit-001636,dependency,unit-001563
+unit-001636,output,unit-001634
+unit-001636,status,placeholder
+unit-001636,member-of,unit-000115
+unit-001636,member-of,unit-001562
+unit-001636,explanation,"Check whether someone is trying to trick a person. It runs as often as you choose, and tells you what it finds and what it could not check."
