@@ -23187,3 +23187,14 @@ unit-001449,dependency,unit-000212
 unit-001449,dependency,unit-000211
 unit-001449,member-of,unit-000209
 unit-001449,explanation,"Work you have agreed but asked, in your own words, to keep for later. Everything you settled is kept whole, never cut down to a short note, so it can start again exactly where you left it."
+unit-001450,unit-of-governance-type,definition
+unit-001450,value,A program that stops an agent calling a session's work done while a piece agreed there is still open.
+unit-001450,technical-statement,"It reads the agreed pieces that `session-state` lists. Where a `response` gives the work as done while a piece is open, it sends that response back, naming the piece. How often, what it then lets through and what it proves are as `response-check` states."
+unit-001450,governed-by,unit-000001
+unit-001450,permission,unit-000049
+unit-001450,name-evidence,unit-000069: Transparency: names the program by what it checks.
+unit-001450,dependency,unit-000578
+unit-001450,dependency,unit-000303
+unit-001450,dependency,unit-000817
+unit-001450,member-of,unit-000572
+unit-001450,explanation,"A small program that catches your agent when it says ""done"" while something you agreed is still open. It sends the answer back and names what is missing. It reads only the list the agent keeps."
