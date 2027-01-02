@@ -26124,3 +26124,20 @@ unit-001675,rule-execution,unit-001647
 unit-001675,scope,wherever-adopted
 unit-001675,member-of,unit-001562
 unit-001675,explanation,"After a break-in you are told at once whose data may be out, and that you may have to tell them."
+unit-001676,unit-of-governance-type,rule
+unit-001676,value,Each scheduled security check must be missed by someone when it does not run.
+unit-001676,technical-statement,"Binds a `security-check` or audit that a `scheduled-task` runs. At its end it MUST send a sign of life, holding no finding, to a place that nothing in the `tech-estate` being checked can alter. Where none comes within `security-silence-limit` of the time it was due, that place MUST tell the `owner`. Until such a place is set up, each report of such a run MUST say so as a `security-finding`."
+unit-001676,governed-by,unit-000001
+unit-001676,permission,unit-000049
+unit-001676,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001676,dependency,unit-001579
+unit-001676,dependency,unit-000437
+unit-001676,dependency,unit-000315
+unit-001676,dependency,unit-001581
+unit-001676,dependency,unit-000047
+unit-001676,dependency,unit-001574
+unit-001676,rationale,"An intruder first silences the alarm, and silence looks like safety (leak)."
+unit-001676,rule-execution,unit-001647
+unit-001676,scope,wherever-adopted
+unit-001676,member-of,unit-001562
+unit-001676,explanation,"Once a place outside your estate is set up, it tells you when a check stops running. Until then each report says that it is missing."
