@@ -20179,7 +20179,7 @@ unit-001203,value-type,text
 unit-001203,cardinality,exactly-one
 unit-001203,explanation,"Your answers to the questions about why you want something, asked when an idea is being questioned or before something is built. Each question is numbered and kept as asked, and your answer is kept in your own words, exactly. They lead to the one deepest reason behind the work."
 unit-001204,unit-of-governance-type,parameter
-unit-001204,value,"A text naming the deepest reason why the subject of a grill is wanted, set by the person."
+unit-001204,value,"A text naming the deepest reason why the subject of a grill or a build is wanted, set by the person."
 unit-001204,technical-statement,"One sentence, put to the person for agreement with the why answers. Words the agent proposed MUST be marked as proposed until the person agrees them. Where the person agrees it and adds to it, that is a correction: the agent MUST restate it as one sentence that holds what they added, in their words; that sentence then counts as agreed. `session-intent` quotes the person; this is the sentence the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
 unit-001204,governed-by,unit-000001
 unit-001204,permission,unit-000049
