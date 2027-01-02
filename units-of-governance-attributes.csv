@@ -22048,7 +22048,7 @@ unit-001348,runs,unit-000170
 unit-001348,part-of,unit-001333
 unit-001355,unit-of-governance-type,definition
 unit-001355,value,A private repository that holds the sessions one person has with the AI agents assigned to it.
-unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person with each `ai-agent` assigned to it, on whichever program or machine the `session` ran, the list of those sessions, a copy of each report on the session setup of those agents, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
+unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person with each `ai-agent` assigned to it, on whichever program or machine the `session` ran, the list of those sessions, a copy of each report on the session setup of those agents, a copy of the `ai-agent-environment-register`, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
 unit-001355,governed-by,unit-000001
 unit-001355,permission,unit-000049
 unit-001355,name-evidence,unit-000069: Transparency: names the repository by what it holds.
@@ -22063,6 +22063,7 @@ unit-001355,dependency,unit-000316
 unit-001355,dependency,unit-000205
 unit-001355,dependency,unit-000210
 unit-001355,dependency,unit-000056
+unit-001355,explanation,"A private place that keeps the notes of every session you have had with your AI agents, wherever each one ran. It also holds a copy of the list of places they work in. An agent can open this list there at the start of each session, and see what it may open."
 unit-001356,unit-of-governance-type,definition
 unit-001356,value,A private repository that holds the indexes of what an owner had before their estate was set up.
 unit-001356,technical-statement,"A `repository` whose `repository-visibility` is private, used as the `dataset-store` of each `reference-index` of one `tech-estate`. It is an `estate-asset` of its own, apart from the repository that holds the `estate-register`. What it may hold of a `reference-item` is as `keep-reference-apart` states. An `owner` with nothing from before needs none."
