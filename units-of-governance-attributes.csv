@@ -14992,7 +14992,7 @@ unit-000843,status,active
 unit-000843,performer,agent
 unit-000844,unit-of-governance-type,process-step
 unit-000844,value,"Confirm the list with one word, or correct it in your own words in one reply. Say whose the tech estate is."
-unit-000844,technical-statement,"The agent MUST show `organisation-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires. The reply sets one `register-entry` for each `organisation` it confirms, corrects, adds or retires; one for each person who supplies an asset and is not yet declared, with `person-role` and `duty`; and one for each `estate-asset` whose `provider` value then changes. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask the owner for one. It MUST NOT ask again for a detail the reply leaves out; `organisation-gap-listing` names it."
+unit-000844,technical-statement,"The agent MUST show `organisation-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires. The reply sets one `register-entry` for each `organisation` it confirms, corrects, adds or retires; one for each person who supplies an asset and is not yet declared, with `person-role`, `duty` and any known `person-contact`; and one for each `estate-asset` whose `provider` value then changes. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask the owner for one. It MUST NOT ask again for a detail the reply leaves out; `organisation-gap-listing` names it."
 unit-000844,governed-by,unit-000001
 unit-000844,permission,unit-000049
 unit-000844,name-evidence,unit-000072: An imperative verb names the action.
@@ -15010,6 +15010,8 @@ unit-000844,produces,unit-000420
 unit-000844,status,active
 unit-000844,performer,person
 unit-000844,manual-reason,Only the owner knows whose the estate is and whom they deal with. This safeguard stops an agent declaring an organisation its owner does not know.
+unit-000844,dependency,unit-001475
+unit-000844,explanation,"The step where you check the list of whose setup this is and who supplies each part. You confirm it with one word, or correct it in your own words. Your agent then writes the details down for you. Only you know whom you deal with, so an agent may not decide this alone."
 unit-000845,unit-of-governance-type,process-step
 unit-000845,value,List each organisation that is not declared once and each provider with no declared record.
 unit-000845,technical-statement,"Reads the `organisation-register`, the `estate-register` and the `person-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `organisation-gap-listing` states. It runs whether or not `record-register-entry` had cause to run."
