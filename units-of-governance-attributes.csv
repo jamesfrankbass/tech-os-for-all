@@ -14,9 +14,6 @@ unit-000002,permission,unit-000049
 unit-000002,name-evidence,unit-000074: Record is the specification's term for one line of a delimited table.
 unit-000002,member-of,unit-000106
 unit-000002,explanation,"One entry in a list: one rule, one step, one word and its meaning. Each has a permanent number, and its facts hang under it. Everything in the rulebook is a record."
-unit-000002,example-in-use,"home: ""Car licence: renew in May"" is one record."
-unit-000002,example-in-use,"music: ""Final mix: two people listen before it goes out"" is one record."
-unit-000002,example-in-use,"medical: ""Vaccine fridge: read the temperature twice a day"" is one record."
 unit-000003,unit-of-governance-type,definition
 unit-000003,value,"The permanent identifier of a record, used as its only reference."
 unit-000003,technical-statement,Format and permanence are set by FOUNDATION.md section 3.
@@ -27,9 +24,6 @@ unit-000003,dependency,unit-000002
 unit-000003,member-of,unit-000106
 unit-000003,preferred-term,record ID
 unit-000003,explanation,"A record's permanent number. The wording of a record may change, but its number never does and is never given to another, so everything that points to a record keeps pointing to the right one."
-unit-000003,example-in-use,home: The screen-time rule changes from one hour to two. Its number stays the same.
-unit-000003,example-in-use,"music: The rule on song credits is worded anew. Its number stays the same, so old contracts still point to it."
-unit-000003,example-in-use,"medical: A printed form refers to a rule by number, and it is still right years later."
 unit-000004,unit-of-governance-type,definition
 unit-000004,value,"A named fact about a record, held under a declared key."
 unit-000004,technical-statement,"A key and its values for one record: a records-table column for a column key, otherwise a row (record_id, attribute, value) in the attributes table. Placement is set by FOUNDATION.md section 2."
@@ -39,9 +33,6 @@ unit-000004,name-evidence,unit-000075: Attribute is the established term for a n
 unit-000004,dependency,unit-000002
 unit-000004,member-of,unit-000106
 unit-000004,explanation,"One fact about a record, kept under a fixed name. A step has a fact called ""performer"" that says who does it. The fixed names let a program read the rulebook, and draw it."
-unit-000004,example-in-use,"home: The record ""car licence"" has a fact ""due in: May""."
-unit-000004,example-in-use,"music: The record ""approve the final mix"" has a fact that says who does it: the producer."
-unit-000004,example-in-use,medical: Each rule has a fact that says why it exists.
 unit-000005,unit-of-governance-type,definition
 unit-000005,value,"A related set of data tables, in whatever format its source provides."
 unit-000005,technical-statement,Any set of data tables. A read dataset MUST follow FOUNDATION.md section 2; other datasets keep their source's format.
@@ -52,9 +43,6 @@ unit-000005,dependency,unit-000002
 unit-000005,dependency,unit-000004
 unit-000005,member-of,unit-000106
 unit-000005,explanation,"A set of lists that belong together. The rulebook is one: a list of records, and a list of facts about them."
-unit-000005,example-in-use,"home: School dates, with who goes and who drives."
-unit-000005,example-in-use,"music: Songs, with who wrote each one and how the money is shared."
-unit-000005,example-in-use,"medical: The stock list, with suppliers and best-before dates."
 unit-000006,unit-of-governance-type,definition
 unit-000006,value,"A dataset that is read or processed, holding only the records selected from its source in the two-table format."
 unit-000006,technical-statement,Defined by FOUNDATION.md section 2.
@@ -84,9 +72,6 @@ unit-000008,member-of,unit-000106
 unit-000008,preferred-term,unit of governance
 unit-000008,alternative-term,u-g
 unit-000008,explanation,"One building block of the rulebook: a word, a rule, a step, a process, a setting or a group. Each says one thing, so each can be approved, changed or drawn by itself."
-unit-000008,example-in-use,"home: ""No phones at table"" is one block."
-unit-000008,example-in-use,"music: ""Every writer is named before a song goes out"" is one block."
-unit-000008,example-in-use,"medical: ""Two people check each vaccine delivery"" is one block."
 unit-000009,unit-of-governance-type,definition
 unit-000009,value,A unit that explains one concept in plain language by naming its broader class and what sets it apart.
 unit-000009,technical-statement,A unit whose `unit-of-governance-type` is definition.
@@ -104,9 +89,6 @@ unit-000010,name-evidence,unit-000071: Rule is the guidelines' term for a testab
 unit-000010,dependency,unit-000008
 unit-000010,member-of,unit-000107
 unit-000010,explanation,"One thing that must, or must not, happen. Each rule has a reason, so that people know why it is there, and can tell when it no longer fits."
-unit-000010,example-in-use,"home: ""The pool gate must be shut."" Why: small children."
-unit-000010,example-in-use,"music: ""No song goes out without written credits."" Why: arguments about money come years later."
-unit-000010,example-in-use,"medical: ""Read a patient's name back to them."" Why: two patients can share a name."
 unit-000011,unit-of-governance-type,definition
 unit-000011,value,"A unit giving one action in plain instructions, carried out by its script, by an agent or by a person."
 unit-000011,technical-statement,A unit whose `unit-of-governance-type` is process-step. `needs` names what it needs and `produces` names what it produces.
@@ -117,9 +99,6 @@ unit-000011,dependency,unit-000008
 unit-000011,member-of,unit-000107
 unit-000011,preferred-term,process step
 unit-000011,explanation,"One action, written so plainly that whoever does it cannot misread it. It is done by a person, an agent or a script, and it hands something over to the next."
-unit-000011,example-in-use,"home: ""Photograph the meter."""
-unit-000011,example-in-use,"music: ""Write down the name of everyone who played on the recording."""
-unit-000011,example-in-use,"medical: ""Write the fridge temperature on the chart."""
 unit-000012,unit-of-governance-type,definition
 unit-000012,value,"A unit naming one piece of work that, once designed, has one output and the ordered steps that produce it."
 unit-000012,technical-statement,"A unit whose `unit-of-governance-type` is governance-process. `output` names the definition of its output, and that definition's `contains` names each value the output holds. Its steps are the call activities whose `part-of` names it, ordered by `predecessor` (FOUNDATION.md section 5). Its inputs are not listed on it: they are the records its steps name in `needs` that a process step whose `performer` is person produces."
@@ -130,9 +109,6 @@ unit-000012,dependency,unit-000008
 unit-000012,member-of,unit-000107
 unit-000012,preferred-term,governance process
 unit-000012,explanation,"A piece of work with a fixed order of steps and one result at the end. It makes work repeatable, whoever does it."
-unit-000012,example-in-use,"home: ""Renew the car licence"": four steps, and a new disc at the end."
-unit-000012,example-in-use,"music: ""Release a song"": the same steps each time, and the song on every service at the end."
-unit-000012,example-in-use,"medical: ""Take on a new patient"": the same steps at each desk."
 unit-000013,unit-of-governance-type,definition
 unit-000013,value,"A step in a governance process that runs one existing process step or governance process, with its own place in that process."
 unit-000013,technical-statement,"A unit whose `unit-of-governance-type` is call-activity. `part-of` names its process, `runs` its target and `predecessor` the call activities directly before it (FOUNDATION.md section 5)."
@@ -212,9 +188,6 @@ unit-000019,value-type,text
 unit-000019,cardinality,exactly-one
 unit-000019,required,yes
 unit-000019,explanation,"What a record says, in words any adult can follow. If you read only one line of a record, read this one."
-unit-000019,example-in-use,"home: ""Whoever finishes the milk buys the milk."""
-unit-000019,example-in-use,"music: ""Nobody leaves the studio before the day's recording is copied."""
-unit-000019,example-in-use,"medical: ""Every patient is greeted within a minute."""
 unit-000020,unit-of-governance-type,definition
 unit-000020,value,"The exact, testable version of a record's value, written for agents and validators."
 unit-000020,technical-statement,Key `technical-statement`. Value: structured English using RFC 2119 keywords and exact key names; it MUST NOT contradict `value`.
@@ -228,9 +201,6 @@ unit-000020,value-type,text
 unit-000020,cardinality,exactly-one
 unit-000020,required,yes
 unit-000020,explanation,"The strict version of what a record says, written so that a program can test it. The plain version sits beside it for people."
-unit-000020,example-in-use,"home: Plain: ""Lock up at night."" Strict: ""All three doors MUST be locked by 22:00."""
-unit-000020,example-in-use,"music: Plain: ""Get to the venue early."" Strict: ""MUST arrive at least three hours before doors open."""
-unit-000020,example-in-use,"medical: Plain: ""Keep vaccines cold."" Strict: ""between 2 and 8 degrees, read twice a day""."
 unit-000021,unit-of-governance-type,definition
 unit-000021,value,The attribute naming the one domain whose owner and approval policy govern a record.
 unit-000021,technical-statement,Key `governed-by`. Value: the record ID of a domain. On a domain it names the broader domain; the founding domain names itself (FOUNDATION.md section 7).
@@ -467,9 +437,6 @@ unit-000041,member-of,unit-000108
 unit-000041,value-type,reference
 unit-000041,cardinality,any
 unit-000041,explanation,"A note on a step that names another step which must be finished first. It keeps work in a safe order, even across processes."
-unit-000041,example-in-use,home: Buy the paint before you book the painter.
-unit-000041,example-in-use,music: Agree the credits before you release the song.
-unit-000041,example-in-use,medical: Check the allergy list before you prepare the injection.
 unit-000042,unit-of-governance-type,definition
 unit-000042,value,The attribute on a process step holding the code that performs its action.
 unit-000042,technical-statement,Key `script`. Value: the step's code.
@@ -481,9 +448,6 @@ unit-000042,member-of,unit-000108
 unit-000042,value-type,script
 unit-000042,cardinality,at-most-one
 unit-000042,explanation,"The exact program that does a step. A script does the same thing each time and does not get tired, so a step that can be a script is one."
-unit-000042,example-in-use,home: It compares this month's electricity bill with last year's.
-unit-000042,example-in-use,music: It adds up how often each song was played last month.
-unit-000042,example-in-use,medical: It counts the vaccines that go out of date this month.
 unit-000043,unit-of-governance-type,definition
 unit-000043,value,"The attribute on a process step naming who carries it out: its script, an agent or a person."
 unit-000043,technical-statement,"Key `performer`. Value: script, agent or person. No value means script. A step MUST have the value agent only where its work needs judgement that no script can give. Its `technical-statement` then MUST say what the agent does and what each record it produces holds."
@@ -521,9 +485,6 @@ unit-000046,permission,unit-000049
 unit-000046,name-evidence,unit-000069: Appropriateness: role is the established access-control term.
 unit-000046,member-of,unit-000110
 unit-000046,explanation,"A named job, such as owner, that carries certain permissions. Permissions belong to the job and not to the person, so when someone leaves, you change one line."
-unit-000046,example-in-use,"home: ""Owner"" is held by both parents."
-unit-000046,example-in-use,"music: ""Tour manager"" means the same on every tour, whoever does the job."
-unit-000046,example-in-use,"medical: ""Practice owner"" passes from one doctor to another. The rules stay as they are."
 unit-000047,unit-of-governance-type,definition
 unit-000047,value,The role that decides on every change to a repository's records.
 unit-000047,technical-statement,The role that approves changes.
@@ -533,9 +494,6 @@ unit-000047,name-evidence,unit-000069: Appropriateness: owner is the everyday te
 unit-000047,dependency,unit-000046
 unit-000047,member-of,unit-000110
 unit-000047,explanation,"The one who decides. Nothing in the rulebook changes without the owner's yes. An agent can suggest, check and prepare, but never take this role."
-unit-000047,example-in-use,home: The parents decide. The agent suggests.
-unit-000047,example-in-use,music: The label owner decides. The producers and the agent suggest.
-unit-000047,example-in-use,medical: The practice owner says yes or no to each rule.
 unit-000048,unit-of-governance-type,definition
 unit-000048,value,The role that commits and merges approved changes on the owner's behalf.
 unit-000048,technical-statement,Pushes commits and merges approved pull requests; does not approve.
@@ -563,9 +521,6 @@ unit-000050,name-evidence,unit-000069: Appropriateness: AI agent is the establis
 unit-000050,member-of,unit-000110
 unit-000050,preferred-term,AI agent
 unit-000050,explanation,"Software that does work for you by reading instructions, thinking them through and using tools, such as a calendar or a search. You talk to it in ordinary words."
-unit-000050,example-in-use,home: The family asks it to find the cheapest car insurance that still covers the teenager.
-unit-000050,example-in-use,music: It compares three venues for the same night and lays the costs side by side.
-unit-000050,example-in-use,medical: It drafts a referral letter for the doctor to check and sign.
 unit-000051,unit-of-governance-type,definition
 unit-000051,value,"A recorded set of changes to repository files, with its author, time and parent."
 unit-000051,technical-statement,A version-control commit.
@@ -574,9 +529,6 @@ unit-000051,permission,unit-000049
 unit-000051,name-evidence,unit-000076: Commit is the manual's term.
 unit-000051,member-of,unit-000111
 unit-000051,explanation,"One saved set of changes, with who made it, when, and what came before. Because each one is kept, you can always see how a rule came to read as it does, and go back."
-unit-000051,example-in-use,"home: On 3 March a parent changed ""bedtime 20:00"" to ""20:30"". Both versions are kept."
-unit-000051,example-in-use,"music: On 3 March the release day changed from Friday to Thursday. Both versions are kept, with who changed it."
-unit-000051,example-in-use,"medical: The record shows which day the rule on repeat prescriptions changed, and by whom."
 unit-000052,unit-of-governance-type,definition
 unit-000052,value,A fingerprint of a commit's changes that stays the same when the commit is rebuilt unchanged.
 unit-000052,technical-statement,The patch ID the version-control system computes from a commit's diff. Decisions are recorded against it.
@@ -595,9 +547,6 @@ unit-000053,name-evidence,unit-000076: Merge commit is the manual's term.
 unit-000053,dependency,unit-000051
 unit-000053,member-of,unit-000111
 unit-000053,explanation,"The point where a side copy joins the approved version, with every small change kept in view. It is made only after you have approved."
-unit-000053,example-in-use,"home: The new bedtime rule becomes the real one, and how it was worded before stays visible."
-unit-000053,example-in-use,"music: The new rule on credits becomes the real one, and how it was worded before stays visible."
-unit-000053,example-in-use,medical: The history shows every step by which the prescription rule came to its new wording.
 unit-000054,unit-of-governance-type,definition
 unit-000054,value,"A tracked request in the repository host, with its discussion and outcome."
 unit-000054,technical-statement,An issue on the repository host.
@@ -606,9 +555,6 @@ unit-000054,permission,unit-000049
 unit-000054,name-evidence,unit-000077: Issue is the host's term.
 unit-000054,member-of,unit-000111
 unit-000054,explanation,"One tracked request, with everything said about it and how it ended. It lives on the repository host, so nothing depends on someone's memory."
-unit-000054,example-in-use,"home: ""The geyser rule is unclear"" is one item, open until it is settled."
-unit-000054,example-in-use,"music: ""Add a rule on who owns a guest singer's part"" is one item, open until it is settled."
-unit-000054,example-in-use,"medical: A nurse's suggestion about the vaccine fridge has its own item, with the answer beside it."
 unit-000055,unit-of-governance-type,definition
 unit-000055,value,"An issue nested under another, tracking one part of its request."
 unit-000055,technical-statement,An issue linked to a parent issue as its sub-issue.
@@ -618,9 +564,6 @@ unit-000055,name-evidence,unit-000077: Sub-issue is the host's term.
 unit-000055,dependency,unit-000054
 unit-000055,member-of,unit-000111
 unit-000055,explanation,"A smaller item under a larger one. It lets a big request be followed in parts, each finished on its own."
-unit-000055,example-in-use,"home: Under ""plan the move"": boxes, schools, new address."
-unit-000055,example-in-use,"music: Under ""release the album"": final mixes, cover picture, credits, release day."
-unit-000055,example-in-use,"medical: Under ""new booking system"": train staff, move the diary, tell the patients."
 unit-000056,unit-of-governance-type,definition
 unit-000056,value,A proposed set of commits presented for review before joining the main branch.
 unit-000056,technical-statement,A pull request on the repository host whose base is the main branch.
@@ -630,9 +573,6 @@ unit-000056,name-evidence,unit-000077: Pull request is the host's term.
 unit-000056,dependency,unit-000051
 unit-000056,member-of,unit-000111
 unit-000056,explanation,"A change put forward for approval, before it joins the approved version. You see what is new and what it replaces. It is where you say yes or no."
-unit-000056,example-in-use,"home: ""Change bin day to Thursday"" waits for a parent's yes."
-unit-000056,example-in-use,"music: ""Release on Thursdays, not Fridays"" waits for the owner's yes."
-unit-000056,example-in-use,medical: A new rule on repeat prescriptions waits until the owner has read it.
 unit-000057,unit-of-governance-type,definition
 unit-000057,value,"A set of candidate commits on one branch, decided commit by commit and merged once."
 unit-000057,technical-statement,"One pull request whose commits each receive one decision; it merges by one merge commit. A review round MAY cover several requests; the first commit made for a request is then the round's first commit for that request. A commit or draft is shared once anyone but the owner and the owner's agents can read it, or a pull request holds it."
@@ -644,9 +584,6 @@ unit-000057,dependency,unit-000056
 unit-000057,member-of,unit-000111
 unit-000057,alternative-term,batch
 unit-000057,explanation,"One sitting in which you decide on several changes, one at a time. They then join the approved version together."
-unit-000057,example-in-use,home: On Sunday evening the parents decide five small changes in ten minutes.
-unit-000057,example-in-use,"music: The label owner decides on six small changes in one sitting, before the next tour."
-unit-000057,example-in-use,medical: The owner clears the month's changes in one sitting.
 unit-000058,unit-of-governance-type,definition
 unit-000058,value,"The merge that first adds the foundation file to a repository's main branch, establishing all its records together."
 unit-000058,technical-statement,Defined by FOUNDATION.md section 8; its checks are set by rule `founding-merge-checks`.
@@ -656,9 +593,6 @@ unit-000058,name-evidence,unit-000076: Merge is the manual's term; founding stat
 unit-000058,dependency,unit-000053
 unit-000058,member-of,unit-000111
 unit-000058,explanation,"The first time the foundation joins your repository, with all its records together. It happens once. Everything after it is a change to something that exists."
-unit-000058,example-in-use,home: The day the family's rulebook begins.
-unit-000058,example-in-use,music: The day the label's rulebook begins.
-unit-000058,example-in-use,medical: The day the practice's rulebook begins.
 unit-000059,unit-of-governance-type,definition
 unit-000059,value,The main-branch commit that a change is checked and assessed against.
 unit-000059,technical-statement,"For a pull request, the tip of main; for a push to main, the previous main commit (FOUNDATION.md section 9)."
@@ -668,9 +602,6 @@ unit-000059,name-evidence,unit-000069: Appropriateness: baseline is the establis
 unit-000059,dependency,unit-000051
 unit-000059,member-of,unit-000111
 unit-000059,explanation,"The approved version a change is compared with: for a proposed change, the newest one. Without it, ""what is different?"" has no answer."
-unit-000059,example-in-use,home: The new chore list is compared with the one on the fridge today.
-unit-000059,example-in-use,"music: The new tour plan is laid beside the approved one, and two cities differ."
-unit-000059,example-in-use,medical: A changed rule is read next to last month's approved wording.
 unit-000060,unit-of-governance-type,definition
 unit-000060,value,"A card presenting one change, its assessments and the records relying on it, on which the owner records one decision."
 unit-000060,technical-statement,"One card per change in a review round or founding merge, even across several commits. It MUST open with one sentence, then show every line that differs, marked current (minus) or proposed (plus) and coloured as `ratification-colour` states: for a governed change (FOUNDATION.md section 9), as `validate.py --cards` prints against the `baseline`, if any, with its approval line. It MUST count old and new words, as rule `short-technical-statement` counts, of each changed `value` and `technical-statement`, marking growth; then assessments and dependants, and take approve, reject or defer. A summary MUST NOT replace the text. A verified adoption is one change."
@@ -684,9 +615,6 @@ unit-000060,dependency,unit-000059
 unit-000060,dependency,unit-000293
 unit-000060,member-of,unit-000111
 unit-000060,explanation,"One card on which you decide one change. It shows what is now, what it would become, what the reviewers said, and what else depends on it."
-unit-000060,example-in-use,home: Now: bins on Tuesday. Proposed: bins on Thursday. Yes or no?
-unit-000060,example-in-use,music: Now: two people approve a mix. Proposed: three. Yes or no?
-unit-000060,example-in-use,medical: The card shows that three other rules rely on the one being changed.
 unit-000061,unit-of-governance-type,definition
 unit-000061,value,"A writing template for definitions: one sentence of at most 25 words naming a broader class, then what sets the concept apart."
 unit-000061,technical-statement,A definition value is one sentence of at most 25 words and states no obligation.
@@ -1477,9 +1405,6 @@ unit-000143,governed-by,unit-000001
 unit-000143,permission,unit-000049
 unit-000143,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000143,explanation,"The group of rules about how any process must be built. It is used whenever a new process is written, so that all of them work and read the same way."
-unit-000143,example-in-use,"home: The family's ""plan a holiday"" process is built like its ""pay the bills"" process."
-unit-000143,example-in-use,"music: The ""release a song"" process is built like the ""book a show"" process, so the team can follow either."
-unit-000143,example-in-use,medical: A new process for stock looks familiar on the first day.
 unit-000144,unit-of-governance-type,definition
 unit-000144,value,A service that stores repositories and controls who may read and change them.
 unit-000144,technical-statement,"The service that holds the repository with its issues, pull requests, workflows and settings."
@@ -1489,9 +1414,6 @@ unit-000144,name-evidence,unit-000069: Appropriateness: host is the established 
 unit-000144,member-of,unit-000142
 unit-000144,preferred-term,repository host
 unit-000144,explanation,"The website where your repository is stored, and which decides who may read and change it. You reach it through an account of your own. The setup happens there."
-unit-000144,example-in-use,home: Each parent opens an account of their own. Both may look after the family's repository.
-unit-000144,example-in-use,"music: The label's account belongs to the label, not to the band's manager."
-unit-000144,example-in-use,"medical: The practice's account belongs to the practice, not to a doctor."
 unit-000145,unit-of-governance-type,definition
 unit-000145,value,A store of files together with the full history of every change to them.
 unit-000145,technical-statement,A version-controlled store. On a repository host it is identified by its owning host account and its name.
@@ -1501,9 +1423,6 @@ unit-000145,name-evidence,unit-000076: Repository is the manual's term.
 unit-000145,dependency,unit-000144
 unit-000145,member-of,unit-000142
 unit-000145,explanation,"The place your rulebook lives in: a store of files that remembers every change ever made. It belongs to you, on the host you chose."
-unit-000145,example-in-use,home: One private place for how the family runs.
-unit-000145,example-in-use,"music: One place for the label's rules, instead of five long message threads."
-unit-000145,example-in-use,"medical: One place for the practice's rules, with the full history of each."
 unit-000146,unit-of-governance-type,definition
 unit-000146,value,An identity on a repository host that owns repositories or is granted access to them.
 unit-000146,technical-statement,"Identified by its login, which the repository host compares without regard to upper and lower case."
@@ -1514,9 +1433,6 @@ unit-000146,dependency,unit-000144
 unit-000146,member-of,unit-000142
 unit-000146,preferred-term,host account
 unit-000146,explanation,"Your identity on the repository host. What may be read or changed is always given to an account, so it matters which one you use."
-unit-000146,example-in-use,"home: Each parent has an account of their own, apart from their work account."
-unit-000146,example-in-use,"music: The label has one account of its own, apart from any artist's."
-unit-000146,example-in-use,medical: The practice's account outlives any one manager.
 unit-000147,unit-of-governance-type,definition
 unit-000147,value,A grant that lets an AI agent act on a repository host as one host account.
 unit-000147,technical-statement,The authorisation through which an agent's calls reach the repository host. Every call made through it is attributed to one host account and limited to the access that account granted.
@@ -1528,9 +1444,6 @@ unit-000147,dependency,unit-000146
 unit-000147,member-of,unit-000142
 unit-000147,preferred-term,agent connection
 unit-000147,explanation,"The permission you gave your agent to act through your account on the host. Every check uses it. Take it back, and the agent can no longer reach anything there."
-unit-000147,example-in-use,home: It is in place once the parent presses Allow.
-unit-000147,example-in-use,music: It covers the label's rulebook and nothing else. The owner can withdraw it in a minute.
-unit-000147,example-in-use,medical: It covers the practice's rulebook and no other files.
 unit-000148,unit-of-governance-type,definition
 unit-000148,value,The line of commits in a repository that holds its approved state.
 unit-000148,technical-statement,"The branch named main, which FOUNDATION.md and the validation workflow name. Step `confirm-foundation-file` confirms it is the repository's default branch."
@@ -1542,9 +1455,6 @@ unit-000148,dependency,unit-000051
 unit-000148,member-of,unit-000142
 unit-000148,preferred-term,main branch
 unit-000148,explanation,The approved version of your rulebook. This is what everyone follows. Drafts live elsewhere until you have said yes.
-unit-000148,example-in-use,"home: What is on the fridge, not what is being discussed."
-unit-000148,example-in-use,"music: The version the whole label works to, not the one still being argued about."
-unit-000148,example-in-use,medical: The version staff are trained on.
 unit-000149,unit-of-governance-type,definition
 unit-000149,value,An automated job on the repository host that runs the validator on every proposed and merged change.
 unit-000149,technical-statement,The workflow that runs `validate.py` for each pull request into the main branch and each push to it (FOUNDATION.md section 9).
@@ -1556,9 +1466,6 @@ unit-000149,dependency,unit-000148
 unit-000149,member-of,unit-000142
 unit-000149,preferred-term,validation workflow
 unit-000149,explanation,"The automatic job that checks the rulebook each time something is proposed or approved. It runs on the host, so it does not matter whose computer is on."
-unit-000149,example-in-use,home: A change made from a phone on holiday is checked all the same.
-unit-000149,example-in-use,music: A change proposed from the tour bus is checked just as one from the studio is.
-unit-000149,example-in-use,"medical: Each proposal is checked without anyone asking, day or night."
 unit-000150,unit-of-governance-type,definition
 unit-000150,value,A named automated check that a pull request has to pass before it can merge.
 unit-000150,technical-statement,The repository host refuses a merge until the check reports success for the pull request's latest commit.
@@ -1569,9 +1476,6 @@ unit-000150,dependency,unit-000056
 unit-000150,member-of,unit-000142
 unit-000150,preferred-term,required check
 unit-000150,explanation,An automatic test that a change must pass before it can be approved into the real version. It catches mistakes that tired eyes miss.
-unit-000150,example-in-use,home: It notices that a new rule uses a word the rulebook does not explain.
-unit-000150,example-in-use,"music: It stops a rule that points to a step which no longer exists, such as posting out compact discs."
-unit-000150,example-in-use,medical: It stops a rule that points to a step which no longer exists.
 unit-000151,unit-of-governance-type,definition
 unit-000151,value,A set of limits that the repository host enforces on how a branch may be changed.
 unit-000151,technical-statement,"Host-enforced limits bound to a branch, including which required check a pull request into it has to pass."
@@ -1583,9 +1487,6 @@ unit-000151,dependency,unit-000150
 unit-000151,member-of,unit-000142
 unit-000151,preferred-term,branch protection
 unit-000151,explanation,"The lock on the approved version. The host itself refuses a direct change, whoever tries it, so that the way in is always a proposed change."
-unit-000151,example-in-use,home: A teenager cannot quietly change the curfew.
-unit-000151,example-in-use,music: Not even the producer can quietly change how the money is shared.
-unit-000151,example-in-use,"medical: Even the practice manager has to propose a change, and it has to pass the check."
 unit-000152,unit-of-governance-type,definition
 unit-000152,value,"One action, decision or answer that a person gives while a governance process runs."
 unit-000152,technical-statement,"Counted per person and per occurrence. It covers every `process-step` whose `performer` is person, and every question, approval or setting change that a process asks of a person outside such a step."
@@ -1628,9 +1529,6 @@ unit-000156,member-of,unit-000142
 unit-000156,value-type,text
 unit-000156,cardinality,exactly-one
 unit-000156,explanation,The name of the place to set up or check. You choose it. It stops an agent working in the wrong place.
-unit-000156,example-in-use,home: our-family/family-rules
-unit-000156,example-in-use,music: our-label/label-rules
-unit-000156,example-in-use,medical: our-practice/practice-rules
 unit-000158,unit-of-governance-type,parameter
 unit-000158,value,"A text naming one host account permitted to amend the foundation file, set by the owner."
 unit-000158,technical-statement,"One login per value, written exactly as the repository host shows it. FOUNDATION.md section 8 says who may amend while none is named. Suggested value: the list already set on the repository where the agent can read it; otherwise the login of the `administering-account`, alone."
@@ -1644,9 +1542,6 @@ unit-000158,member-of,unit-000142
 unit-000158,value-type,text
 unit-000158,cardinality,one-or-more
 unit-000158,explanation,"The account that may change the foundation, the page every rule rests on. You name it during setup. Fewer is safer."
-unit-000158,example-in-use,home: Two accounts: one for each parent.
-unit-000158,example-in-use,"music: Only the label owner's account, and no artist's or manager's."
-unit-000158,example-in-use,medical: Only the practice owner's.
 unit-000159,unit-of-governance-type,parameter
 unit-000159,value,"A text naming the check that each pull request has to pass, set by the owner."
 unit-000159,technical-statement,"The name under which the validation workflow reports its result. Letters, digits, spaces, dots, slashes, hyphens and underscores only. Suggested value: the name of the check that passed on the main branch's latest commit where the agent can read it; otherwise validate."
@@ -1659,9 +1554,6 @@ unit-000159,member-of,unit-000142
 unit-000159,value-type,text
 unit-000159,cardinality,exactly-one
 unit-000159,explanation,The exact name of the automatic check that every change must pass. Your agent suggests it. You confirm it once.
-unit-000159,example-in-use,"home: The suggested name is right, so the parent just says yes."
-unit-000159,example-in-use,"music: The suggested name is right, so the label owner just says yes."
-unit-000159,example-in-use,medical: The practice keeps the suggested name.
 unit-000160,unit-of-governance-type,parameter
 unit-000160,value,"A text naming one action that only the owner can take, set by the step whose result line holds it."
 unit-000160,technical-statement,"The text after ACTION in a step's result line. It names the setting or decision, where it is found and what to do. The agent cannot check an action whose text ends with the words ""so tell it when this is done."" A step MUST end an action's text with them only where it cannot read what the action names and the text is the same in every run."
@@ -1674,9 +1566,6 @@ unit-000160,member-of,unit-000142
 unit-000160,value-type,text
 unit-000160,cardinality,any
 unit-000160,explanation,"One thing only you can do, written with what to do and where. Afterwards the agent checks it itself where it can. Where it cannot, it goes by your word."
-unit-000160,example-in-use,"home: ""Open Settings, then Security, and switch on two-step sign-in."""
-unit-000160,example-in-use,"music: ""Sign in to the streaming service, open Team, and remove last year's manager."""
-unit-000160,example-in-use,"medical: Open Billing at the booking service, and approve the payment for the second account."
 unit-000161,unit-of-governance-type,governance-process
 unit-000161,value,Review a governance process against the process design rules.
 unit-000161,technical-statement,"Placeholder. Applies each rule that names this record in `rule-execution`; its steps are added in a later review round. One process serves several rules because a rule and its own `apply-` process each need the other to exist first, so they cannot be added one record per commit."
@@ -1700,9 +1589,6 @@ unit-000162,output,unit-000266
 unit-000162,member-of,unit-000142
 unit-000162,status,active
 unit-000162,explanation,"A full safety check of the place your rulebook lives in. Scripts check it part by part, put right what they may, and list for you the few things only you can do. It runs at the end of adoption, and again whenever you want to be sure nothing has come undone."
-unit-000162,example-in-use,"home: A parent asks, ""Is our rulebook still safe?"" The answer comes back part by part, with one thing left for the parent to click."
-unit-000162,example-in-use,"music: Before a tour starts, the check shows that the approved rules are locked: a change gets in only as a proposal that passed the automatic check."
-unit-000162,example-in-use,"medical: Before staff rely on the rulebook, the check shows that the approved rules are locked, so nobody can change one directly by mistake."
 unit-000163,unit-of-governance-type,rule
 unit-000163,value,Each governance process must produce its output with the fewest human steps that the owner's chosen safeguards allow.
 unit-000163,technical-statement,"For each governance process, the count of human steps MUST be the lowest that still produces the output and keeps every safeguard the owner chose. A step that a script or agent can perform MUST NOT be given to a person unless a safeguard requires it. The safeguards the owner chose are those named in `manual-reason` values the owner approved."
@@ -1813,9 +1699,6 @@ unit-000170,status,active
 unit-000170,performer,person
 unit-000170,manual-reason,Only the holder of a host account can grant access to it. This safeguard stops an agent giving itself access.
 unit-000170,explanation,"You let your agent act on the repository host through your account. It cannot build or check anything there until you do. You do this in the host's own connection screen, at the same time as you answer the first questions, and you can take it back at any time."
-unit-000170,example-in-use,"home: A parent opens the connection screen, signs in with their own account and presses Allow."
-unit-000170,example-in-use,"music: The label owner connects their own account, which may administer the label's repository, and not the account of a band member."
-unit-000170,example-in-use,"medical: The practice owner connects their own account, which may administer the practice's repository, and not a receptionist's."
 unit-000171,unit-of-governance-type,process-step
 unit-000171,value,Confirm or correct the three suggested setup values in one reply.
 unit-000171,technical-statement,"The agent MUST show its suggested value for `repository-name`, `amendment-author` and `required-check-name` in its first message. The owner confirms or corrects all three in one reply."
@@ -1830,9 +1713,6 @@ unit-000171,status,active
 unit-000171,performer,person
 unit-000171,manual-reason,"Only the owner can say that the suggested repository, accounts and check are the ones they intend. This safeguard stops an agent choosing its own target."
 unit-000171,explanation,"Your agent suggests three values: the name of the repository, whose account may change the foundation file, and the name of the check every change must pass. You confirm or correct all three in one reply. Only you can do this, so that an agent never picks its own target."
-unit-000171,example-in-use,"home: The agent suggests ""home-rules"". The parent replies, ""Yes, but call it family-rules."""
-unit-000171,example-in-use,"music: The agent suggests ""music-rules"". The owner replies, ""Yes, but call it label-rules."""
-unit-000171,example-in-use,"medical: The owner confirms ""practice-rules"" and names their own account as the only one that may change the foundation."
 unit-000172,unit-of-governance-type,process-step
 unit-000172,value,Confirm the account the agent acts as may administer the repository.
 unit-000172,technical-statement,"Reads the connected account and the repository; writes nothing. The result MUST be ACTION when no account is connected, when the repository cannot be read, when it now belongs to another account than `repository-name` gives, or when the connected account may not administer it."
@@ -1880,9 +1760,6 @@ fi
 echo ""CONFIRMED: your agent acts as $login, which may change and administer $INPUT_REPOSITORY_NAME.""
 "
 unit-000172,explanation,"A script checks that the account your agent uses is really allowed to look after the repository. It runs first, because every other check depends on it. If the access is too weak, it stops and tells you exactly what to change."
-unit-000172,example-in-use,home: The agent was connected to a teenager's account by mistake. The check names that account and asks for one that may look after the repository.
-unit-000172,example-in-use,music: The agent was connected to the drummer's account by mistake. The check names that account and asks for one that may look after the repository.
-unit-000172,example-in-use,"medical: The account can read but not administer, so the script says so now and not halfway through the setup."
 unit-000173,unit-of-governance-type,process-step
 unit-000173,value,Confirm main is the default branch. Confirm it holds the foundation file and the validator.
 unit-000173,technical-statement,"Reads the default branch's name, and FOUNDATION.md and validate.py on the main branch; writes nothing. The result MUST be ACTION when the default branch is not main, when either file is absent because the founding merge has not happened, or when the agent may not read the files."
@@ -1934,9 +1811,6 @@ fi
 echo ""CONFIRMED: main is the default branch and holds the foundation file and the validator.""
 "
 unit-000173,explanation,"A script checks that your repository's main version holds two things: the foundation file, which says how the rulebook works, and the validator, the program that checks every change against it. Without them there is nothing to hold a change to. It runs right after the connection check."
-unit-000173,example-in-use,"home: It finds both files, so the family's rulebook has its ground rules and the program that checks it."
-unit-000173,example-in-use,"music: It finds both files, so the label's rulebook has its ground rules and the program that checks it."
-unit-000173,example-in-use,"medical: The foundation file is missing, because the adoption was never finished. The script says so and stops."
 unit-000174,unit-of-governance-type,process-step
 unit-000174,value,Confirm workflows can only read the repository. Confirm they cannot create or approve pull requests.
 unit-000174,technical-statement,"Required state: the default workflow permission MUST be read, and workflows MUST NOT be able to approve pull request reviews. The script writes that state when it differs."
@@ -1982,9 +1856,6 @@ if [ ""$out"" = ""$want"" ]; then echo ""FIXED: workflows are now read-only and 
 echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
 unit-000174,explanation,"A script makes sure that the automated jobs in your repository can only read it. They must never change it or approve a change themselves. It runs during the safety check, because a job with too much power could go round your approval without anyone noticing."
-unit-000174,example-in-use,"home: The automatic check may read the family's rules, but it can never edit one."
-unit-000174,example-in-use,"music: The automatic jobs may read the label's rules, but can never edit one."
-unit-000174,example-in-use,medical: A new setting had let automated jobs approve changes. The script turns it back off.
 unit-000175,unit-of-governance-type,process-step
 unit-000175,value,Confirm that only the accounts the owner named may amend the foundation file.
 unit-000175,technical-statement,"Required state: the repository variable AMENDMENT_AUTHORS MUST equal the `amendment-author` values joined by commas, with no spaces, each login spelt as the repository host spells it; or MAY be absent when the only value is the login that owns the repository, since the validation workflow then admits that login alone. The result MUST be ACTION when a value is not the login of an account a person signs in with. Where the state differs, the script MUST write it, and its result line MUST state the list it replaced."
@@ -2057,9 +1928,6 @@ if [ ""$out"" = ""$INPUT_AMENDMENT_AUTHOR"" ]; then echo ""FIXED: only $INPUT_AM
 echo ""$manual Your agent could not change it ($refusal).""; exit 1
 "
 unit-000175,explanation,"A script checks that only the accounts you named may change the foundation file, the page every other rule rests on. It runs in the safety check, and again whenever you check the setup, so that no one is quietly added."
-unit-000175,example-in-use,"home: Only the two parents' accounts are on the list, as they asked."
-unit-000175,example-in-use,"music: A former manager is still on the list, though the owner did not name them. The script corrects the list and says what it replaced."
-unit-000175,example-in-use,medical: A former manager's account is still listed. The script takes it off and says what the list was before.
 unit-000176,unit-of-governance-type,process-step
 unit-000176,value,Confirm the validation workflow is allowed to run on pull requests.
 unit-000176,technical-statement,"Reads the latest run of `.github/workflows/validate.yml` started by a pull request; writes nothing. The result MUST be CONFIRMED when that run started running, ACTION when the repository host blocked or skipped it before it started or holds it for approval, and WAITING when none has started or the latest was cancelled."
@@ -2105,9 +1973,6 @@ case ""$out"" in
 esac
 "
 unit-000176,explanation,"A script looks at the newest proposed change and sees whether the automatic check was allowed to start on it. A check that never starts protects nothing. It runs during the safety check. Until a first change has been proposed, it can only say WAITING."
-unit-000176,example-in-use,home: The host had blocked the automatic check on the family's first proposed change. The script sees this and says where to allow it.
-unit-000176,example-in-use,music: The host had blocked the automatic check on the label's first proposed change. The script sees this and says where to allow it.
-unit-000176,example-in-use,"medical: Each time a rule is proposed, the automatic check starts on its own. Nobody has to remember it."
 unit-000177,unit-of-governance-type,process-step
 unit-000177,value,Confirm the required check passed on the main branch's latest commit.
 unit-000177,technical-statement,"Reads the checks named `required-check-name` on the main branch's latest commit; writes nothing. The result MUST be CONFIRMED only when at least one exists and every one concluded success. Where the repository host did not run the check because the account that owns the repository is locked, the result MUST name that account's billing settings as the place to act."
@@ -2162,9 +2027,6 @@ case ""$out"" in
 esac
 "
 unit-000177,explanation,"A script looks at the newest version of your rulebook and checks that it passed the required check. If the version you already have is broken, every later change would build on a fault. It runs once the foundation is in place."
-unit-000177,example-in-use,"home: The newest version passed, so the family starts from a sound copy."
-unit-000177,example-in-use,"music: The last check failed on one rule about song credits. The script says it failed; the agent reads why, and the owner decides the repair."
-unit-000177,example-in-use,"medical: The last check failed on one record. The script says it failed; the agent reads why, and the owner decides the repair."
 unit-000178,unit-of-governance-type,process-step
 unit-000178,value,Confirm the main branch is protected as its rule requires. Protect it if it is not.
 unit-000178,technical-statement,"Required state: rule `protect-main-branch`, read from the limits in force on the main branch, counting only active rule sets whose bypass list is empty, with merge commit as the only merge method and the check named in `required-check-name`. When that state is not met, the script MUST first read that the check passed, as rule `prove-check-before-requiring` requires, and then creates one rule set named main-branch-protection. It MUST NOT change or remove any existing rule set. The result MUST be ACTION where the host refuses protection because of the plan of the account that owns the repository."
@@ -2253,9 +2115,6 @@ plan ""$refusal""
 echo ""$manual Your agent could not do it ($refusal).""; exit 1
 "
 unit-000178,explanation,"A script locks the approved version of your rulebook so that nothing reaches it without the required check. If the lock is missing, it puts it on. It runs late in the safety check, because the lock needs a check that already passes."
-unit-000178,example-in-use,"home: A family rule changed directly by mistake, even by the agent at midnight, is refused."
-unit-000178,example-in-use,"music: A producer tries to edit a rule directly the night before a release. The host refuses, and asks for a proposed change."
-unit-000178,example-in-use,medical: The lock was missing. The script puts it on and reports FIXED.
 unit-000179,unit-of-governance-type,process-step
 unit-000179,value,"Do each action your agent lists, exactly as written. Tell your agent when all are done."
 unit-000179,technical-statement,"Runs only when a state the run produced holds an `owner-action` that no entry of the `owner-answer-log` covers. An action the agent cannot check counts as covered only where `owner-answer-state` is CONFIRMED, or names the states whose actions no entry covers and its state is not among them. Where a state was not produced, it uses the text rule `deliver-output-every-run` gives in its place. The agent MUST give every such `owner-action` in a single message. After the owner's answer the agent MUST run the steps that follow, then the process again."
@@ -2279,9 +2138,6 @@ unit-000179,status,active
 unit-000179,performer,person
 unit-000179,manual-reason,"The repository host lets only the owner change these settings, or offers no way to change them by script."
 unit-000179,explanation,"You do the few things only you can do, each written out with exactly where to click. Then you tell your agent they are done. It comes near the end, in one list, so that you are interrupted once and not ten times."
-unit-000179,example-in-use,"home: The list holds one line: make sure the lock on the rulebook exempts nobody. The parent does it and replies, ""Done."""
-unit-000179,example-in-use,music: The list holds one line: make sure the lock on the rulebook exempts nobody. The owner does it between two sound checks.
-unit-000179,example-in-use,medical: The owner works through two lines between patients and answers once for both.
 unit-000180,unit-of-governance-type,call-activity
 unit-000180,value,Run `connect-agent-account`.
 unit-000180,technical-statement,Call activity in `confirm-repository-setup`.
@@ -2396,9 +2252,6 @@ unit-000190,dependency,unit-000160
 unit-000190,member-of,unit-000143
 unit-000190,scope,wherever-adopted
 unit-000190,explanation,"Each script ends with one line that begins with one of five words: CONFIRMED, FIXED, WAITING, ACTION or INVALID. One glance tells you whether all is well, and whether you are needed. It holds for every script step."
-unit-000190,example-in-use,"home: ""ACTION: switch on two-step sign-in."" So that is the one thing to do."
-unit-000190,example-in-use,"music: ""WAITING: the check is still running."" Nothing to do yet, so rehearsal goes on."
-unit-000190,example-in-use,"medical: ""FIXED: the lock was missing and is now on."""
 unit-000191,unit-of-governance-type,rule
 unit-000191,value,"Each script must read each parameter from the environment variable named after it, with a fixed prefix."
 unit-000191,technical-statement,"A `script` MUST read a `parameter` from the environment variable whose name is INPUT_ followed by the parameter's `variable` in upper case, with each hyphen replaced by an underscore. Values of a parameter that has several MUST be joined by commas, with no spaces, and MUST NOT themselves contain a comma."
@@ -2421,9 +2274,6 @@ unit-000205,dependency,unit-000005
 unit-000205,dependency,unit-000149
 unit-000205,member-of,unit-000142
 unit-000205,explanation,"A rulebook that others may copy and make their own. You start from one, so that you do not start from nothing."
-unit-000205,example-in-use,home: A ready set of ways of working that the family can take over.
-unit-000205,example-in-use,"music: Shared rules about approvals and records, to which the label adds its own about songs and shows."
-unit-000205,example-in-use,"medical: Shared rules about approvals and records, to which the practice adds its own."
 unit-000192,unit-of-governance-type,definition
 unit-000192,value,"The act by which a repository takes a catalogue's records as its own, under its own record prefix."
 unit-000192,technical-statement,"Adoption of a whole catalogue: a founding merge whose foundation file, validator, tables and validation workflow are the catalogue's at one commit of its main branch, changed only in the record prefix of the two tables and in the validation workflow's flags. The adopting repository's README file and licence are its owner's own. FOUNDATION.md section 1 states what adoption binds."
@@ -2435,9 +2285,6 @@ unit-000192,dependency,unit-000058
 unit-000192,dependency,unit-000003
 unit-000192,member-of,unit-000142
 unit-000192,explanation,The act of taking a shared rulebook as your own. You get a copy with your own short word in front of each record number. Later changes to the original do not touch yours unless you take them.
-unit-000192,example-in-use,home: The family starts from a shared set and then adds its own rules.
-unit-000192,example-in-use,"music: The label takes the shared rules as its own, and then adds one about guest musicians."
-unit-000192,example-in-use,"medical: The practice takes the rules, and they are now the practice's."
 unit-000193,unit-of-governance-type,parameter
 unit-000193,value,"A text naming the prefix of the new repository's record IDs, set by the owner."
 unit-000193,technical-statement,"Lower-case letters only, at most twelve. It MUST differ from the adopted catalogue's prefix. Suggested value: a short form of the repository's name."
@@ -2450,9 +2297,6 @@ unit-000193,member-of,unit-000142
 unit-000193,value-type,text
 unit-000193,cardinality,exactly-one
 unit-000193,explanation,The short word in front of each of your record numbers. It shows at once which rulebook a number comes from.
-unit-000193,example-in-use,"home: home, as in home-000012."
-unit-000193,example-in-use,"music: label, as in label-000012."
-unit-000193,example-in-use,"medical: practice, as in practice-000012."
 unit-000194,unit-of-governance-type,parameter
 unit-000194,value,"A choice naming who may read the repository, set by the owner."
 unit-000194,technical-statement,public: anyone may read it. private: only accounts the owner invites may read it. Suggested value: private.
@@ -2466,9 +2310,6 @@ unit-000194,cardinality,exactly-one
 unit-000194,allowed-value,public
 unit-000194,allowed-value,private
 unit-000194,explanation,"Who may read your repository: everyone, or only the people you invite. You choose before it is created. Private is suggested."
-unit-000194,example-in-use,home: Private. The family's affairs are nobody else's.
-unit-000194,example-in-use,music: Private. What each artist is paid is mentioned.
-unit-000194,example-in-use,"medical: Private, because the rules describe how patient papers move."
 unit-000195,unit-of-governance-type,parameter
 unit-000195,value,"A text naming the repository whose catalogue is adopted, set by the owner."
 unit-000195,technical-statement,"The catalogue repository's full name on the repository host, written as `repository-name` is. It MUST differ from `repository-name`. Adopting a catalogue runs its validator on the machine the agent runs on, so a catalogue other than the suggested one deserves a second look. Suggested value: the repository this process is read from."
@@ -2482,9 +2323,6 @@ unit-000195,member-of,unit-000142
 unit-000195,value-type,text
 unit-000195,cardinality,exactly-one
 unit-000195,explanation,"The address of the shared rulebook you copy from. It is suggested for you. Check it, because you are trusting its author."
-unit-000195,example-in-use,home: The parent keeps the one suggested.
-unit-000195,example-in-use,music: The owner asks who keeps the shared rulebook up to date before saying yes.
-unit-000195,example-in-use,medical: The owner asks who keeps it up to date before saying yes.
 unit-000196,unit-of-governance-type,parameter
 unit-000196,value,"A text naming the catalogue commit that is adopted or taken, set by the owner."
 unit-000196,technical-statement,"The full identifier of one commit on the main branch of the catalogue: of `catalogue-repository` in an adoption; in a `catalogue-update`, of the catalogue the repository adopted, where it is or follows the commit the repository holds. Suggested value: the latest."
@@ -2499,9 +2337,6 @@ unit-000196,member-of,unit-000142
 unit-000196,value-type,text
 unit-000196,cardinality,exactly-one
 unit-000196,explanation,"The exact version of the shared rulebook that you take. Fixing it means that what you approved is what you get, even if the original changes tomorrow."
-unit-000196,example-in-use,"home: The newest version is suggested, and the parent accepts it."
-unit-000196,example-in-use,"music: The label writes down which version it took, so that everyone is talking about the same rules."
-unit-000196,example-in-use,"medical: The practice writes down which version it took, in case someone asks."
 unit-000206,unit-of-governance-type,parameter
 unit-000206,value,"A yes or no naming whether the owner approves the adoption, set by the owner."
 unit-000206,technical-statement,"yes: the owner approves adopting `catalogue-repository` at `catalogue-commit` unchanged, on condition that the adopting script shows the copy equal. This is the one decision that rule `founding-merge-checks` requires for a verified adoption. Any other value stops the adoption."
@@ -2516,9 +2351,6 @@ unit-000206,member-of,unit-000142
 unit-000206,value-type,yes-no
 unit-000206,cardinality,exactly-one
 unit-000206,explanation,Your yes to copying the shared rulebook into your own place. Nothing is copied before it.
-unit-000206,example-in-use,"home: ""Yes, go ahead."""
-unit-000206,example-in-use,"music: ""Yes, go ahead. We will use it from the next album."""
-unit-000206,example-in-use,"medical: The owner first asks what will be copied, and then says yes."
 unit-000197,unit-of-governance-type,governance-process
 unit-000197,value,Adopt a catalogue into a new repository.
 unit-000197,technical-statement,"Covers a new repository. For this process the agent connection MUST also allow creating a repository, writing workflow files, opening issues, opening and merging pull requests, and deleting a branch, and the first message says so. The suggested `repository-name` is a new, unused name. The first run ends with WAITING results while the new repository's first check runs and until a first pull request has run it. When `confirm-catalogue-adoption` gives ACTION and FOUNDATION.md is not on the main branch, the confirming steps after it report that the founding merge has not happened."
@@ -2532,9 +2364,6 @@ unit-000197,output,unit-000267
 unit-000197,member-of,unit-000142
 unit-000197,status,active
 unit-000197,explanation,"The whole journey from having nothing to having your own rulebook. You connect your agent, answer two short sets of questions and do the few things only you can do; your agent runs scripts for the rest. You do it once for each new repository. Without it, every rule would have to be written again from a blank page."
-unit-000197,example-in-use,"home: The family wants one agreed place for how bills, the car and school papers are handled. After one short conversation the place exists and already holds the shared rules."
-unit-000197,example-in-use,music: A small label wants one agreed way to release a song. After one conversation the place for it exists and already holds the shared rules.
-unit-000197,example-in-use,"medical: The practice starts its own rulebook for patient paperwork. By the end of the conversation it exists, is private, and belongs to the practice."
 unit-000198,unit-of-governance-type,process-step
 unit-000198,value,"Confirm or correct the suggested values for the new repository in one reply. Say in the same reply whether you approve adopting the catalogue unchanged, so that its rules bind your repository."
 unit-000198,technical-statement,"The agent MUST show its suggested value for `record-prefix`, `repository-visibility`, `catalogue-repository` and `catalogue-commit`. It MUST say how many rules the catalogue holds and that those whose scope is wherever-adopted will bind the repository. Where `repository-visibility` is private, it MUST say whether the host's plan for that account protects a private repository's main branch, and the price of a plan that does. The owner's answer sets `adoption-approval`."
@@ -2552,9 +2381,6 @@ unit-000198,status,active
 unit-000198,performer,person
 unit-000198,manual-reason,"Only the owner can choose the repository's prefix and who may read it, and only the owner decides what it adopts. This safeguard stops an agent adopting a catalogue its owner has not approved."
 unit-000198,explanation,"One reply that settles five choices for the new rulebook: the prefix on its record numbers, who may read it, which shared rulebook it copies, which exact version, and whether you say yes to the adoption. It happens before anything is created, in the same conversation."
-unit-000198,example-in-use,"home: The parent keeps it private, accepts the suggested version and says yes, all in one line."
-unit-000198,example-in-use,"music: The owner keeps it private, because the rules mention how artists are paid, and approves the adoption."
-unit-000198,example-in-use,"medical: The owner chooses private, because the rules describe how patient papers move, and approves the adoption."
 unit-000199,unit-of-governance-type,process-step
 unit-000199,value,Confirm the repository exists with the chosen visibility. Create it if it does not exist.
 unit-000199,technical-statement,"The result MUST be ACTION when the repository can be neither read nor created, when it now belongs to another account than `repository-name` gives, when the connected account may not administer it, or when it exists with another visibility or with a default branch not named main. When the repository is not found or reading it is refused, the step MUST try to create it with one first file on a first branch named main. It MUST NOT change a repository that already exists."
@@ -2637,9 +2463,6 @@ if [ $created = yes ]; then echo ""FIXED: repository $INPUT_REPOSITORY_NAME now 
 echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 "
 unit-000199,explanation,"A script looks for your repository on the host and creates it if it is not there. It also checks that it is as private or as public as you chose. It runs as soon as you have given your answers, because every later step needs a place to work in."
-unit-000199,example-in-use,"home: ""family-rules"" does not exist yet, so the script creates it, private, a few seconds after the parent's reply."
-unit-000199,example-in-use,"music: ""label-rules"" does not exist yet, so the script creates it, private, a few seconds after the owner's reply."
-unit-000199,example-in-use,"medical: The repository exists, but anyone can read it. The script says so before one rule goes in."
 unit-000200,unit-of-governance-type,process-step
 unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
 unit-000200,technical-statement,"Before copying, it MUST show the connected account may administer the repository, which has not moved; `adoption-approval` is yes; `catalogue-commit` is on `catalogue-repository`'s main; the repository holds only its first file; the catalogue holds only files `file-allowlist` names; and the copy equals the catalogue's files, except prefix and workflow flags, and passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto main's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
@@ -2900,9 +2723,6 @@ tidy
 echo ""FIXED: repository $INPUT_REPOSITORY_NAME now holds the catalogue from $INPUT_CATALOGUE_REPOSITORY under prefix $INPUT_RECORD_PREFIX ($result).$(gone)""
 "
 unit-000200,explanation,"A script copies the shared rulebook into your repository, under your own record prefix, and then checks that it arrived. It runs once you have approved the adoption. From here the rules are yours: a later change to the shared rulebook reaches you only when you take it."
-unit-000200,example-in-use,"home: The shared rules land in ""family-rules"". The family can now add its own, such as who renews the car licence."
-unit-000200,example-in-use,"music: The shared rules land in ""label-rules"". The label can now add its own, such as who signs off a final mix."
-unit-000200,example-in-use,"medical: The practice receives the shared rules in one go, instead of typing out every record by hand."
 unit-000207,unit-of-governance-type,call-activity
 unit-000207,value,Run `connect-agent-account`.
 unit-000207,technical-statement,Call activity in `adopt-catalogue`.
@@ -2979,9 +2799,6 @@ unit-000210,dependency,unit-000055
 unit-000210,dependency,unit-000002
 unit-000210,member-of,unit-000209
 unit-000210,explanation,"Something you ask to have added, changed or removed, kept as one item until it is dealt with. That way no wish gets lost."
-unit-000210,example-in-use,"home: ""Can we add a rule about the swimming pool?"""
-unit-000210,example-in-use,"music: ""Can we add a rule about filming at shows?"""
-unit-000210,example-in-use,"medical: ""Please make the rule on late patients kinder."""
 unit-000211,unit-of-governance-type,definition
 unit-000211,value,"The stage a request has reached: new, accepted, in progress, waiting, done or declined."
 unit-000211,technical-statement,"new: the issue is open and carries no request label. accepted, in-progress and waiting: the issue is open and carries the label made of the word request, a colon, a space and that value. done and declined: the issue is closed, and its closing reason tells one from the other. A closed issue's state wins over any label it still carries."
@@ -2992,9 +2809,6 @@ unit-000211,dependency,unit-000210
 unit-000211,member-of,unit-000209
 unit-000211,preferred-term,request status
 unit-000211,explanation,"Where a request has got to: new, accepted, in progress, waiting, done or declined. You never have to ask."
-unit-000211,example-in-use,"home: ""Pool rule: waiting for a parent."""
-unit-000211,example-in-use,"music: ""Filming at shows: waiting for the owner."""
-unit-000211,example-in-use,"medical: ""Late-patient rule: in progress."""
 unit-000212,unit-of-governance-type,definition
 unit-000212,value,"The owner's ranking of an accepted request: now, next or later."
 unit-000212,technical-statement,"Shown on the request's issue by the label made of the word priority, a colon, a space and the value. The owner MAY change it at any time. A request that is new, done or declined has none."
@@ -3007,9 +2821,6 @@ unit-000212,dependency,unit-000047
 unit-000212,member-of,unit-000209
 unit-000212,preferred-term,request priority
 unit-000212,explanation,"Your ranking of a request: now, next or later. The agent works down that order, and only you set it."
-unit-000212,example-in-use,home: Pool gate: now. Holiday plan: next. New bin: later.
-unit-000212,example-in-use,music: Song credits: now. Tour plan: next. New website pictures: later.
-unit-000212,example-in-use,medical: Anything about patient safety is now.
 unit-000213,unit-of-governance-type,definition
 unit-000213,value,"The owner's decision on a new request: accept it with a priority, or decline it."
 unit-000213,technical-statement,"Its result is `request-status` accepted with a `request-priority`, or `request-status` declined."
@@ -3033,9 +2844,6 @@ unit-000214,dependency,unit-000212
 unit-000214,member-of,unit-000209
 unit-000214,preferred-term,request queue
 unit-000214,explanation,"Everything you have accepted, in the order it will be done. One glance shows what comes next."
-unit-000214,example-in-use,"home: Pool gate, then holiday plan, then bins."
-unit-000214,example-in-use,"music: Song credits, then the tour plan, then the website pictures."
-unit-000214,example-in-use,"medical: Three items, and the first is the prescription rule."
 unit-000215,unit-of-governance-type,governance-process
 unit-000215,value,Handle each request from capture to completion.
 unit-000215,technical-statement,"Covers each `request`, as rule `one-issue-per-request` states. `triage-request` has cause to run only where the `request` has no `triage` yet. `prepare-proposed-change` and `close-request` have cause to run once the `request` has its turn in the `request-queue`, alone or in a `closing-batch`, or the `owner` says to start it now; until then the run waits, but for a draft not yet shared, and `request-report` says so. A declined `request` ends the run. Applies each rule that names this record in `rule-execution`."
@@ -3186,9 +2994,6 @@ unit-000258,member-of,unit-000142
 unit-000258,value-type,text
 unit-000258,cardinality,exactly-one
 unit-000258,explanation,"The answer to: may the agent's account really look after this repository? The first check writes it, and the rest wait for it."
-unit-000258,example-in-use,"home: Yes, it may."
-unit-000258,example-in-use,"music: No. It can read the label's rulebook, but not look after it."
-unit-000258,example-in-use,medical: No. It can read but not administer.
 unit-000259,unit-of-governance-type,parameter
 unit-000259,value,"A text naming whether the main branch is the default branch and holds the foundation file and the validator, set by the step that confirms it."
 unit-000259,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3200,9 +3005,6 @@ unit-000259,member-of,unit-000142
 unit-000259,value-type,text
 unit-000259,cardinality,exactly-one
 unit-000259,explanation,"The answer to one question: are the foundation and the program that checks the rulebook both there, in the approved version? A script finds it out, by comparing them with the approved ones, each time the safety check runs. If either is missing or changed, the rest of the rulebook can no longer be trusted."
-unit-000259,example-in-use,home: Both are there.
-unit-000259,example-in-use,music: Both are there.
-unit-000259,example-in-use,medical: The foundation is missing.
 unit-000260,unit-of-governance-type,parameter
 unit-000260,value,"A text naming whether workflows can only read the repository and cannot create or approve pull requests, set by the step that confirms it."
 unit-000260,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3214,9 +3016,6 @@ unit-000260,member-of,unit-000142
 unit-000260,value-type,text
 unit-000260,cardinality,exactly-one
 unit-000260,explanation,"The answer to: can the automatic jobs only look, and not change or approve?"
-unit-000260,example-in-use,home: They can only look.
-unit-000260,example-in-use,music: They can only look.
-unit-000260,example-in-use,medical: They could approve. That has been switched off.
 unit-000261,unit-of-governance-type,parameter
 unit-000261,value,"A text naming whether only the accounts the owner named may amend the foundation file, set by the step that confirms it."
 unit-000261,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3228,9 +3027,6 @@ unit-000261,member-of,unit-000142
 unit-000261,value-type,text
 unit-000261,cardinality,exactly-one
 unit-000261,explanation,The answer to: can only the people you named change the foundation? It shows at once if someone extra is on the list.
-unit-000261,example-in-use,"home: Yes: the two parents, and nobody else."
-unit-000261,example-in-use,"music: Yes: the label owner, and nobody else."
-unit-000261,example-in-use,"medical: Yes, now. A former manager was still on it and has been taken off."
 unit-000262,unit-of-governance-type,parameter
 unit-000262,value,"A text naming whether the validation workflow may run on pull requests, set by the step that confirms it."
 unit-000262,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3242,9 +3038,6 @@ unit-000262,member-of,unit-000142
 unit-000262,value-type,text
 unit-000262,cardinality,exactly-one
 unit-000262,explanation,"The answer to one question: does the automatic check start by itself for each proposed change? A script reads it from the settings on the host each time the safety check runs. If the answer is no, a faulty change could get in without anyone noticing."
-unit-000262,example-in-use,home: It was switched off. Here is where to switch it on.
-unit-000262,example-in-use,music: It was switched off. Here is where to switch it on.
-unit-000262,example-in-use,medical: It starts by itself.
 unit-000263,unit-of-governance-type,parameter
 unit-000263,value,"A text naming whether the required check passed on the main branch's latest commit, set by the step that confirms it."
 unit-000263,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3256,9 +3049,6 @@ unit-000263,member-of,unit-000142
 unit-000263,value-type,text
 unit-000263,cardinality,exactly-one
 unit-000263,explanation,"The answer to: did the newest approved version pass its check? Until it did, the lock is not put on."
-unit-000263,example-in-use,home: Passed.
-unit-000263,example-in-use,music: Failed. The agent reads why: the rule about credits.
-unit-000263,example-in-use,medical: Failed. The agent reads why: one record.
 unit-000264,unit-of-governance-type,parameter
 unit-000264,value,"A text naming whether the main branch is protected as its rule requires, set by the step that confirms it."
 unit-000264,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3270,9 +3060,6 @@ unit-000264,member-of,unit-000142
 unit-000264,value-type,text
 unit-000264,cardinality,exactly-one
 unit-000264,explanation,"The answer to: is the approved version locked? It says that it was, that it is now, or what still stands in the way."
-unit-000264,example-in-use,home: Locked.
-unit-000264,example-in-use,music: It was open. It is now locked.
-unit-000264,example-in-use,medical: It was open. It is now locked.
 unit-000265,unit-of-governance-type,parameter
 unit-000265,value,"A yes or no naming whether the owner says every listed action is done, set by the owner."
 unit-000265,technical-statement,"yes: the owner says every `owner-action` the run listed is done. It is the owner's word, not a reading: the next run reads again whatever the agent can read. A yes covers each listed action the agent cannot check, in later runs too, while an entry of the `owner-answer-log` covers it. It has no value where the run asked the owner about no action."
@@ -3286,9 +3073,6 @@ unit-000265,member-of,unit-000142
 unit-000265,value-type,yes-no
 unit-000265,cardinality,at-most-one
 unit-000265,explanation,"Your yes or no to one question: is everything on the list done? After a yes, it is written in the log where needed, and the checks run once more."
-unit-000265,example-in-use,"home: ""Done."""
-unit-000265,example-in-use,music: Not yet. The second line is for after the show.
-unit-000265,example-in-use,"medical: ""Not yet. The second line is for tomorrow."""
 unit-000271,unit-of-governance-type,parameter
 unit-000271,value,"A text naming whether the repository exists with the chosen visibility, set by the step that confirms it."
 unit-000271,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -3300,9 +3084,6 @@ unit-000271,member-of,unit-000142
 unit-000271,value-type,text
 unit-000271,cardinality,exactly-one
 unit-000271,explanation,"The answer to: is the repository there, and as private as you chose? All later steps build on it."
-unit-000271,example-in-use,"home: It was not there. It has been made, private."
-unit-000271,example-in-use,"music: It was not there. It has been made, private."
-unit-000271,example-in-use,"medical: It is there, but anyone could read it."
 unit-000272,unit-of-governance-type,parameter
 unit-000272,value,"A text naming whether the main branch holds the foundation file through an adoption, set by the step that confirms it."
 unit-000272,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when the main branch holds the foundation file and records under `record-prefix`, and no merged founding branch of this adoption remains."
@@ -3315,9 +3096,6 @@ unit-000272,member-of,unit-000142
 unit-000272,value-type,text
 unit-000272,cardinality,exactly-one
 unit-000272,explanation,"The answer to: did the shared rulebook arrive in your repository? If it did not, the safety check after it says so too."
-unit-000272,example-in-use,home: Arrived.
-unit-000272,example-in-use,"music: Arrived, with the label's own prefix."
-unit-000272,example-in-use,"medical: Arrived, with the practice's own prefix."
 unit-000266,unit-of-governance-type,definition
 unit-000266,value,A statement of whether each part of a repository's setup is as required.
 unit-000266,technical-statement,"The setup is confirmed when every state it holds is CONFIRMED or FIXED. Two exceptions: an ACTION the agent cannot check, while `owner-answer-state` is CONFIRMED; and `owner-answer-entry-state`, where its step had no cause to run. A WAITING state means the report is unfinished; the agent runs `confirm-repository-setup` again once the awaited event has happened."
@@ -3338,9 +3116,6 @@ unit-000266,contains,unit-000343
 unit-000266,contains,unit-000346
 unit-000266,member-of,unit-000142
 unit-000266,explanation,"The result of the safety check: each part with its answer, on one page. You read it to know that your rulebook is safe, or what is still open."
-unit-000266,example-in-use,home: Nine parts are fine. One is waiting for a parent.
-unit-000266,example-in-use,music: Nine parts are fine. One waits for the label owner.
-unit-000266,example-in-use,"medical: Everything is confirmed, two of them repaired on the way."
 unit-000267,unit-of-governance-type,definition
 unit-000267,value,"A statement of whether a repository exists, has adopted the catalogue and is set up."
 unit-000267,technical-statement,The adoption is complete when both states it holds are CONFIRMED or FIXED and its `setup-report` shows the setup confirmed.
@@ -3355,9 +3130,6 @@ unit-000267,contains,unit-000272
 unit-000267,contains,unit-000266
 unit-000267,member-of,unit-000142
 unit-000267,explanation,"The result of the whole journey: your repository exists, holds the shared rulebook and is safely set up. When it says so on all three, you are ready to begin."
-unit-000267,example-in-use,"home: ""Exists. Adopted. Set up."" The family can write its first own rule."
-unit-000267,example-in-use,"music: ""Exists. Adopted. Set up."" The label can write its first own rule, about song credits."
-unit-000267,example-in-use,"medical: ""Exists. Adopted. One action left for the owner."""
 unit-000252,unit-of-governance-type,rule
 unit-000252,value,Each governance process must name its one output before it has steps.
 unit-000252,technical-statement,"FOUNDATION.md section 6 requires `output` on a governance process that is active or has steps. The record `output` names MUST hold at least one `contains`. The validator checks both at every commit, so a process's output is recorded before its first call activity."
@@ -3493,9 +3265,6 @@ unit-000223,dependency,unit-000214
 unit-000223,member-of,unit-000209
 unit-000223,preferred-term,closing batch
 unit-000223,explanation,"Several finished requests put before you together, so that you decide in one sitting and are not called ten times."
-unit-000223,example-in-use,home: Four small changes after Sunday lunch.
-unit-000223,example-in-use,"music: Five finished changes, put before the owner on the day after the last show."
-unit-000223,example-in-use,"medical: The month's finished items, before the staff meeting."
 unit-000238,unit-of-governance-type,parameter
 unit-000238,value,"A text naming the requests that await triage, set by the step that lists them."
 unit-000238,technical-statement,Holds the result line rule `report-step-result` gives.
@@ -4249,9 +4018,6 @@ unit-000292,name-evidence,unit-000069: Transparency: assessor is the plain term 
 unit-000292,dependency,unit-000050
 unit-000292,member-of,unit-000111
 unit-000292,explanation,"An agent that did not write a change and is asked to judge it from one point of view. It looks before you do, so that the change you see has already been questioned."
-unit-000292,example-in-use,home: One checks whether the new pocket-money rule contradicts an old one.
-unit-000292,example-in-use,"music: One asks only, ""Would a guest musician know from this how they are paid?"""
-unit-000292,example-in-use,medical: One reads a new rule purely from the side of patient privacy.
 unit-000288,unit-of-governance-type,definition
 unit-000288,value,"The fixed text that starts each agent assessing a change, with blanks for the change, request, baseline, stance and the checks to re-run."
 unit-000288,technical-statement,"<change> names branch and head commit; <replay> is FOUNDATION.md section 9's check per commit; <stance> is ""checking compliance"" or ""arguing for rejection"". A founding merge has <request> and <baseline> ""none"", <stance> ""checking compliance"". Text: ""Assess <change> for request <request> as <stance>, against baseline <baseline>. Read only the request, its linked `settled-work`, and the repository at the baseline and each commit of the change. Judge by the rules `effective-next-round` applies (for a founding merge, its own). Run <replay>. Check each changed attribute value against those rules, and each `technical-statement` against its record's `script`. Change and post nothing. Report as `assessor` defines."""
@@ -4265,9 +4031,6 @@ unit-000288,dependency,unit-000020
 unit-000288,dependency,unit-000292
 unit-000288,member-of,unit-000111
 unit-000288,explanation,"The fixed letter of instruction each independent reviewer receives. Only the blanks differ: which change, which request, what it is compared with, and whether to check that it keeps the rules or to argue against it. So their answers can be compared."
-unit-000288,example-in-use,home: Two reviewers get the same letter. One checks that the new chore rule keeps to the rulebook; the other argues against it.
-unit-000288,example-in-use,music: Two reviewers get the same letter. One checks that the new credits rule keeps to the rulebook; the other argues against it.
-unit-000288,example-in-use,medical: Two reviewers get the same letter. One checks that the rule on late patients keeps to the rulebook; the other argues against it.
 unit-000289,unit-of-governance-type,rule
 unit-000289,value,"Each change must be checked for compliance by the agent that drafted it, and fixed, before its assessors start."
 unit-000289,technical-statement,"Before starting the assessments that rule `independent-ai-agent-assessment` requires, the drafting agent MUST check the change for what `assessment-brief` lists to check, MUST fix each finding it would mark blocking as `assessor` defines, and MUST record on the change's sub-issue that it did so. This check is not one of those assessments."
@@ -4313,9 +4076,6 @@ unit-000293,name-evidence,unit-000069: Transparency: names the scheme by what it
 unit-000293,dependency,unit-000059
 unit-000293,member-of,unit-000111
 unit-000293,explanation,"The colours on an approval card: green for what is in force now, red for what is proposed. You see at a glance what would change."
-unit-000293,example-in-use,"home: ""Bedtime 20:00"" in green. ""Bedtime 20:30"" in red."
-unit-000293,example-in-use,"music: ""Release on Friday"" in green. ""Release on Thursday"" in red."
-unit-000293,example-in-use,medical: Only the one changed line of the prescription rule is red.
 unit-000294,unit-of-governance-type,rule
 unit-000294,value,Each process step producing a parameter must have a performer matching who that parameter's value says sets it.
 unit-000294,technical-statement,"A process step that names in `produces` a parameter whose `value` says the owner sets it MUST have `performer` person; where the value says a step sets it, the step MUST NOT."
@@ -4424,9 +4184,6 @@ unit-000302,name-evidence,unit-000069: Appropriateness: session is the everyday 
 unit-000302,dependency,unit-000050
 unit-000302,member-of,unit-000572
 unit-000302,explanation,"One conversation between you and your agent, from your first message to the end. The agent remembers what was said in it, and the setup takes place in one."
-unit-000302,example-in-use,home: Setting up the family's rulebook is one conversation on a Sunday.
-unit-000302,example-in-use,music: The owner sets up the label's rulebook in one conversation on the train to a show.
-unit-000302,example-in-use,medical: The owner starts in the morning and comes back to the same conversation after surgery hours.
 unit-000303,unit-of-governance-type,definition
 unit-000303,value,A message an AI agent writes to a person.
 unit-000303,technical-statement,"Includes one sent outside a `session`, such as a comment on an `issue`."
@@ -4438,9 +4195,6 @@ unit-000303,dependency,unit-000302
 unit-000303,dependency,unit-000054
 unit-000303,member-of,unit-000295
 unit-000303,explanation,"One message from the agent to you. The rulebook says what each one must tell you, so that you always know where things stand."
-unit-000303,example-in-use,"home: ""Done. One thing needs you: press Allow."""
-unit-000303,example-in-use,"music: ""The venue list is ready. Please confirm line four."""
-unit-000303,example-in-use,"medical: ""Two of three checks are finished. Nothing is needed from you."""
 unit-000304,unit-of-governance-type,definition
 unit-000304,value,The attribute on a rule or process step naming each moment at which it applies while an agent works.
 unit-000304,technical-statement,"Key `session-hook`. Allowed only on a rule or process-step. opening: when the `session` opens, before the agent acts. person-message: on each message from the person. pre-action: before each action the agent takes, such as running a command or changing a file. pre-response: before each `response` is sent, in a `session` or not. closing: when the `session` closes. A rule that holds none applies at every moment."
@@ -4601,9 +4355,6 @@ unit-000318,member-of,unit-001149
 unit-000318,status,placeholder
 unit-000318,dependency,unit-000822
 unit-000318,explanation,"Checks that everything you use to work with agents is set up: accounts, servers, secrets, data and pages. You make your choices in one list and do most of your part from one more. Then each part you want is set up and checked in order. It follows the adoption."
-unit-000318,example-in-use,"home: The family decides it wants a shared calendar and a photo backup, and skips everything else."
-unit-000318,example-in-use,"music: The label sets up its song list, its store of recordings and its backups, and skips the rest for now."
-unit-000318,example-in-use,"medical: The practice sets up its data, its access list and its backups, with a clear record of who can reach what."
 unit-000319,unit-of-governance-type,rule
 unit-000319,value,Each estate asset must be held in an account that its owner controls and can recover.
 unit-000319,technical-statement,"The account that holds an `estate-asset` MUST be one in which the `owner` of its `tech-estate` holds the highest level of access the provider gives a customer, and in which no other person or `ai-agent` holds access the owner did not grant. The owner MUST hold a second way into that account that does not depend on the first."
@@ -4718,9 +4469,6 @@ unit-000326,dependency,unit-000148
 unit-000326,dependency,unit-000058
 unit-000326,member-of,unit-000142
 unit-000326,explanation,Taking a newer version of the shared rulebook into yours. You choose when. Your own additions stay.
-unit-000326,example-in-use,"home: The family takes the new version in the holidays, when there is time to read it."
-unit-000326,example-in-use,"music: The label takes the new version after the tour, when there is time to read it."
-unit-000326,example-in-use,"medical: The owner first sees what is new, and then says yes."
 unit-000327,unit-of-governance-type,rule
 unit-000327,value,Each record that an adopting repository adds itself must be numbered from 500001.
 unit-000327,technical-statement,"A record's number is the six digits of its `record-id`. Each `record` of a `catalogue` MUST take a number up to 500000. In a repository whose dataset came by `adoption`, each record the repository adds itself MUST take a number from 500001 up. A record added under a lower number before the repository held this rule keeps it, as FOUNDATION.md section 3 requires; that repository takes no `catalogue-update`, and its owner adopts the catalogue afresh. The rule does not cover a repository whose dataset came by `adoption` and is itself a `catalogue`."
@@ -5271,9 +5019,6 @@ unit-000341,dependency,unit-000054
 unit-000341,dependency,unit-000763
 unit-000341,member-of,unit-000142
 unit-000341,explanation,"The list of what you have confirmed yourself, where no script can look. It saves you from being asked twice, and shows who said yes and when."
-unit-000341,example-in-use,"home: ""Two-step sign-in is on. Confirmed 4 May."""
-unit-000341,example-in-use,"music: An accountant asks who confirmed the payment setting, and the answer is one line."
-unit-000341,example-in-use,"medical: An auditor asks, and the answer is one line."
 unit-000342,unit-of-governance-type,rule
 unit-000342,value,Each yes the owner gives on an action the agent cannot check must be entered in the owner answer log in the same run.
 unit-000342,technical-statement,"Where `owner-action-answer` is yes, the run MUST enter in the `owner-answer-log` every `owner-action` it listed that the agent cannot check, before the process runs again. A run MUST NOT ask the owner about an `owner-action` that an entry covers."
@@ -5298,9 +5043,6 @@ unit-000343,member-of,unit-000142
 unit-000343,value-type,text
 unit-000343,cardinality,exactly-one
 unit-000343,explanation,"The answer to: has the owner confirmed everything no script can see? If not, it names what is open."
-unit-000343,example-in-use,home: One is open: whether the lock exempts nobody.
-unit-000343,example-in-use,music: One is open: whether the lock exempts nobody.
-unit-000343,example-in-use,"medical: Two are open, and both are on the list."
 unit-000344,unit-of-governance-type,process-step
 unit-000344,value,Confirm the owner answer log covers each listed action the agent cannot check.
 unit-000344,technical-statement,"Reads each state it names in `needs` and the `owner-answer-log`; writes nothing. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. Where the run listed an `owner-action` the agent cannot check and the connected account may not administer the repository, the result MUST be ACTION and name each state that listed one. Its result MUST be as `owner-answer-state` states."
@@ -5400,9 +5142,6 @@ if [ $missing -eq 0 ]; then echo ""CONFIRMED: the owner answer log holds your ye
 echo ""ACTION: tell your agent when each listed action it cannot check is done; the owner answer log holds no yes for $missing of $count, from ${from#, }.""; exit 1
 "
 unit-000344,explanation,"Some settings cannot be seen by any script. This one reads the log of what you have already confirmed, and checks that each of those settings is covered by a yes from you. It runs last among the checks, so that you are asked only about what is still open."
-unit-000344,example-in-use,"home: The parent confirmed two settings last month. They are in the log, so they are not asked again."
-unit-000344,example-in-use,"music: Two settings were confirmed before the last album. They are in the log, so the owner is not asked again."
-unit-000344,example-in-use,"medical: One setting is new and has no yes yet, so it goes on the owner's list."
 unit-000345,unit-of-governance-type,call-activity
 unit-000345,value,Run `confirm-owner-answer`.
 unit-000345,technical-statement,Call activity in `confirm-repository-setup`.
@@ -5428,9 +5167,6 @@ unit-000346,member-of,unit-000142
 unit-000346,value-type,text
 unit-000346,cardinality,at-most-one
 unit-000346,explanation,"The answer to: was your yes written into the log? Once it is, you are not asked about the same action again, unless the entry is removed."
-unit-000346,example-in-use,"home: Written, with today's date."
-unit-000346,example-in-use,"music: Written, with the date of the owner's yes."
-unit-000346,example-in-use,"medical: Written, for both actions."
 unit-000347,unit-of-governance-type,process-step
 unit-000347,value,"Enter the owner's yes in the owner answer log, with each action it covers."
 unit-000347,technical-statement,"Runs only when this run's `owner-action-answer` is yes. In one comment, it MUST enter every `owner-action` the run listed that the agent cannot check and that no entry covers, and nothing else. It MUST create the `owner-answer-log` where the `administering-account` has none, and close its issue where it is open. Where a state was not produced, the agent MUST give in its place the text rule `deliver-output-every-run` gives. It MUST enter the yes only where the connected account may administer the repository. Its result MUST be as `owner-answer-entry-state` states."
@@ -5559,9 +5295,6 @@ if [ $missing -eq 0 ]; then echo ""FIXED: entered your yes of $today for $entere
 echo ""ACTION: allow your agent to comment on issue #$log of repository $INPUT_REPOSITORY_NAME ($refusal).""; exit 1
 "
 unit-000347,explanation,"A script writes your yes into your repository's log, with the exact actions it covers. That way the next check knows what you confirmed, and nobody has to rely on memory. It runs straight after you say you are done."
-unit-000347,example-in-use,"home: ""The lock exempts nobody"" is now on record, with the date the parent said so."
-unit-000347,example-in-use,"music: ""The lock exempts nobody"" is now on record, with the date the label owner said so."
-unit-000347,example-in-use,"medical: When an auditor asks who confirmed the setting, the answer is one line in the log."
 unit-000348,unit-of-governance-type,call-activity
 unit-000348,value,Run `enter-owner-answer`.
 unit-000348,technical-statement,Call activity in `confirm-repository-setup`.
@@ -5835,9 +5568,6 @@ unit-000369,member-of,unit-000115
 unit-000369,member-of,unit-001149
 unit-000369,status,active
 unit-000369,explanation,"Checks that everything you own or rent for your digital work is written down in one register: each account, server, domain name and service. You cannot protect, pay for or hand over what nobody remembers. It comes early, because the steps after it read this list."
-unit-000369,example-in-use,home: The family finds it is still paying for two photo services.
-unit-000369,example-in-use,music: The label finds that it pays two services to send its songs to the streaming sites.
-unit-000369,example-in-use,"medical: The booking system was missing from the list, and so nobody had been backing it up."
 unit-000375,unit-of-governance-type,rule
 unit-000375,value,Each register must be kept only in a private repository.
 unit-000375,technical-statement,"A `register` MUST be held only in a `repository` whose `repository-visibility` is private. A `script` that reads or writes a register MUST give an ACTION result, and write nothing, where the repository is not private. A copy of a register, or of a value from it, MUST NOT be placed where anyone its `owner` has not chosen to show it to may read it."
@@ -6355,9 +6085,6 @@ unit-000380,dependency,unit-000369
 unit-000380,output,unit-000430
 unit-000380,status,placeholder
 unit-000380,explanation,"Checks that each person who can get into something is written down, and that each thing is protected at sign-in. It shows who would keep access after leaving. It uses the estate register and a list of people."
-unit-000380,example-in-use,home: An old babysitter still has the door camera's sign-in. Now the family knows.
-unit-000380,example-in-use,music: A guest singer from last year can still open the unreleased songs. Now the label knows.
-unit-000380,example-in-use,"medical: A doctor left in June, and the check shows two sign-ins to close."
 unit-000381,unit-of-governance-type,governance-process
 unit-000381,value,Confirm each AI agent is declared with what it may reach.
 unit-000381,technical-statement,"Placeholder until it has run once in an adopting repository. Covers each `ai-agent` of one `tech-estate`, whichever `register` names it, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`. Removing an agent is a further run."
@@ -6377,9 +6104,6 @@ unit-000381,dependency,unit-000376
 unit-000381,dependency,unit-000460
 unit-000381,status,placeholder
 unit-000381,explanation,"Checks that each AI agent you use is written down, together with what it may reach. An agent nobody listed is a door nobody watches. It runs after the register."
-unit-000381,example-in-use,home: One agent may see the calendar. It may not see the bank.
-unit-000381,example-in-use,music: The agent that plans the tour cannot open the artists' contracts.
-unit-000381,example-in-use,medical: The agent that drafts letters cannot open patient files.
 unit-000382,unit-of-governance-type,governance-process
 unit-000382,value,Confirm each secret is held only in the declared secret store.
 unit-000382,technical-statement,"Placeholder until it has run once in an adopting repository. Covers the `secret-register` and each `secret-store` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`. Replacing or cancelling a secret, and creating a `server` again, are each a further run; a server made again holds no secret until each is sealed for it anew."
@@ -6399,9 +6123,6 @@ unit-000382,dependency,unit-000375
 unit-000382,dependency,unit-000460
 unit-000382,status,placeholder
 unit-000382,explanation,Checks that each key your jobs and agents use is kept only in the safe place on your server. A key left in a message or a note can be used by whoever finds it. It runs once your server is ready. Your own passwords are not kept there.
-unit-000382,example-in-use,"home: The key the nightly photo backup uses sits in the server's safe place, not on a note on the fridge."
-unit-000382,example-in-use,"music: The key to the streaming service sits in the store, not in the band's group chat."
-unit-000382,example-in-use,"medical: The key to the laboratory service is in the store, not in an email from last year."
 unit-000383,unit-of-governance-type,governance-process
 unit-000383,value,Confirm the owner chose a design system and approved its sample page.
 unit-000383,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `design-system` of one `tech-estate`, whose `design-register` is kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. A page made afterwards is confirmed by step `confirm-page-design` alone, as rule `build-page-from-system` requires. Changing a `design-value` is a further run."
@@ -6417,9 +6138,6 @@ unit-000383,dependency,unit-000369
 unit-000383,output,unit-000485
 unit-000383,status,placeholder
 unit-000383,explanation,"Checks that you have chosen how your pages look, and have approved a sample: colours, lettering and spacing. Every page then looks like yours without being designed again. It comes before the first page."
-unit-000383,example-in-use,"home: Large letters and dark text, so that Grandmother can read the family page."
-unit-000383,example-in-use,"music: The website, the posters and the press page all use the same letters and colours, chosen once."
-unit-000383,example-in-use,"medical: The staff pages use the practice's own colours, chosen once."
 unit-000384,unit-of-governance-type,governance-process
 unit-000384,value,Confirm a dataset view or combined view is as its owner approved.
 unit-000384,technical-statement,"Placeholder until it has run once in an adopting repository. Covers adding, changing or closing one `dataset-view` or `combined-view`; a new dataset's first views are made by `confirm-dataset`. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `keep-dataset-in-store`, `declare-every-dataset`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `build-dataset-as-approved` and `build-page-from-system`. Its steps hold one stop for the owner, beside making the agent connection; a run again after WAITING asks nothing."
@@ -6445,9 +6163,6 @@ unit-000384,dependency,unit-000965
 unit-000384,output,unit-000692
 unit-000384,status,placeholder
 unit-000384,explanation,"Checks that a page showing your data shows what you approved, and nothing more. It runs when you add, change or close a view. The first views of a new set of data are made together with that set."
-unit-000384,example-in-use,"home: The family page shows what is due this week, and not the bank balance."
-unit-000384,example-in-use,music: An artist sees the numbers for their own songs. The label sees them all.
-unit-000384,example-in-use,"medical: Reception sees times and rooms, but no medical notes."
 unit-000385,unit-of-governance-type,governance-process
 unit-000385,value,Confirm each unattended task runs on a declared server its owner controls.
 unit-000385,technical-statement,"Covers each `server` of one `tech-estate` and its `task-register`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`. Creating a server again, and adding, changing or retiring a `scheduled-task`, are each a further run."
@@ -6462,9 +6177,6 @@ unit-000385,dependency,unit-000369
 unit-000385,output,unit-000450
 unit-000385,status,active
 unit-000385,explanation,Checks that every job that runs without a person does so on a server you control and have written down. A job on someone's laptop stops when the laptop closes. It runs once the register is in place.
-unit-000385,example-in-use,"home: The nightly photo backup runs on the family's small server, not on Dad's laptop."
-unit-000385,example-in-use,"music: Streaming numbers are fetched every morning, also when everybody is on tour."
-unit-000385,example-in-use,"medical: The appointment reminders go out at seven, whoever is on leave."
 unit-000386,unit-of-governance-type,governance-process
 unit-000386,value,Confirm each call to an outside service is declared and works.
 unit-000386,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `tool-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`. Adding, changing or retiring a call is a further run."
@@ -6482,9 +6194,6 @@ unit-000386,dependency,unit-000376
 unit-000386,output,unit-000522
 unit-000386,status,placeholder
 unit-000386,explanation,"Checks that each connection to an outside service is written down and tested. When something stops, you can see which connection broke. It runs before any data is fetched."
-unit-000386,example-in-use,"home: The calendar connection is listed, with the date it last worked."
-unit-000386,example-in-use,music: The link to the ticket seller stops working. The failed test names it before tickets go on sale.
-unit-000386,example-in-use,medical: The list shows exactly which outside services receive anything from the practice.
 unit-000387,unit-of-governance-type,governance-process
 unit-000387,value,"Confirm a dataset store is declared, works and can be left safely."
 unit-000387,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `dataset-store` of one `tech-estate`, in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `declare-every-call`. Its steps hold two stops for the owner, beside making the agent connection and what `seal-secret` asks; a run again after WAITING asks only what `seal-secret` asks. Replacing a declared store is a further run."
@@ -6504,9 +6213,6 @@ unit-000387,dependency,unit-000525
 unit-000387,output,unit-000675
 unit-000387,status,placeholder
 unit-000387,explanation,"Checks that there is a proper, written-down place for your data, and that you could leave it and take your data with you. It is settled before the first data goes in."
-unit-000387,example-in-use,home: The family's records sit in a file any program can open.
-unit-000387,example-in-use,music: The list of songs and who wrote them can move to another provider without losing a line.
-unit-000387,example-in-use,medical: The store is in the country the practice's rules ask for.
 unit-000388,unit-of-governance-type,governance-process
 unit-000388,value,"Confirm a dataset is declared, built as approved and kept fresh."
 unit-000388,technical-statement,"Placeholder until a run in an adopting repository takes at most two stops for the owner. Covers one `read-dataset` of the `dataset-register`; changing a declared one, or dropping a field from its `mirror`, is another run. Where no `dataset-store` meets rule `keep-dataset-in-store`, `confirm-dataset-store` runs first. Where and when it may run, and what the agent connection must allow, are as `confirm-estate-register` states. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `view-holds-no-data`, `declare-every-asset`, `declare-every-person`, `declare-every-task` and `declare-every-call`. A run again after WAITING asks nothing. Afterwards `confirm-field-register` declares each `reply-field`."
@@ -6532,9 +6238,6 @@ unit-000388,dependency,unit-000444
 unit-000388,output,unit-000653
 unit-000388,status,placeholder
 unit-000388,explanation,"Checks that one set of data is written down, built the way you approved and kept up to date. Old data that looks fresh is worse than none. It covers one set at a time, and runs again when you change that set."
-unit-000388,example-in-use,home: The list of school dates shows the day it was last brought up to date.
-unit-000388,example-in-use,music: The streaming numbers stopped arriving on Friday. The check says so before the royalties are worked out.
-unit-000388,example-in-use,medical: The stock list stopped updating on Friday. The check says so before Monday's order.
 unit-000389,unit-of-governance-type,governance-process
 unit-000389,value,Confirm each file the owner keeps is in a declared file store.
 unit-000389,technical-statement,"Placeholder until it has run in an adopting repository. Covers one `file-store` of one `tech-estate`. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `control-every-asset`, `name-asset-successor`, `leave-without-loss`, `open-to-every-agent`, `least-privilege-secret`, `one-asset-per-purpose`, `no-delete-by-task`, `log-every-call`, `limit-first-use`, `unattended-work-on-server`, `standing-approval-for-task`, `ask-before-irreversible-action` and `protect-every-sign-in`. It MUST hold at most two stops for the owner, beside the agent connection and what `seal-secret` asks. A further run leaves out steps before the one `file-store-report` names, `connect-agent-account` apart, and MUST NOT undo a register value changed since the approval."
@@ -6566,9 +6269,6 @@ unit-000389,dependency,unit-000170
 unit-000389,output,unit-000753
 unit-000389,status,placeholder
 unit-000389,explanation,"Checks that each file you keep is in a file store you have written down, and not scattered over laptops. You can then find it, back it up and share it."
-unit-000389,example-in-use,home: The birth certificates are in one folder both parents can open.
-unit-000389,example-in-use,"music: The final mix is in one place, so that nobody sends out an old version."
-unit-000389,example-in-use,medical: Signed consent forms are in one store with limited access.
 unit-000390,unit-of-governance-type,governance-process
 unit-000390,value,Confirm each domain name is registered in an account its owner controls.
 unit-000390,technical-statement,"Placeholder until it has run in an adopting repository. Covers where each `domain-name` of one `tech-estate` is registered and its `name-record` kept, not where it points, which `confirm-domain-name` covers. Where, when and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-task`, `declare-every-call`, `control-every-asset`, `least-privilege-secret`, `log-every-call`, `limit-first-use` and `protect-every-sign-in`. A run MUST hold at most two stops for the owner, beside the agent connection and what `seal-secret` asks. A further run leaves out each step, `connect-agent-account` apart, before the one `domain-name-host-report` names."
@@ -6597,9 +6297,6 @@ unit-000390,dependency,unit-000170
 unit-000390,output,unit-000711
 unit-000390,status,placeholder
 unit-000390,explanation,"Checks that each web address you own is registered in an account you control. If it is in a helper's account, it can leave with them."
-unit-000390,example-in-use,"home: The family's web address is in a parent's account, not that of a cousin who set it up."
-unit-000390,example-in-use,music: The band's web address turns out to belong to a former manager. It is moved to the label's account.
-unit-000390,example-in-use,"medical: The practice finds its address registered to a web designer, and has it moved."
 unit-000391,unit-of-governance-type,governance-process
 unit-000391,value,Confirm a domain name declares its purpose and where it points.
 unit-000391,technical-statement,"Placeholder until it has run in an adopting repository. Covers where one `domain-name` points, so that putting back what fails touches no other; not where it is registered, which `confirm-domain-name-host` covers and MUST have confirmed first. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-call`, `limit-first-use`, `log-every-call` and `least-privilege-secret`. A run MUST hold at most one stop for the owner, beside the agent connection. A further run leaves out each step, `connect-agent-account` apart, before the one `domain-name-report` names."
@@ -6623,9 +6320,6 @@ unit-000391,dependency,unit-000170
 unit-000391,output,unit-000730
 unit-000391,status,placeholder
 unit-000391,explanation,Checks that each web address says what it is for and where it leads. An address nobody can explain is either a cost or a risk.
-unit-000391,example-in-use,home: The address leads to the family page. The old one is allowed to lapse.
-unit-000391,example-in-use,music: The address on the posters still leads to last year's tour. Now it is corrected.
-unit-000391,example-in-use,medical: The booking address still points to last year's system. Now it is corrected.
 unit-000392,unit-of-governance-type,governance-process
 unit-000392,value,Confirm where pages are served from and who approves them.
 unit-000392,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `page-host` of one `tech-estate`; publishing a page is a process of its own. Where, when and with what agent connection it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `justify-by-tech-risk`, `declare-every-asset`, `declare-every-person`, `declare-every-call`, `control-every-asset`, `leave-without-loss`, `limit-first-use`, `log-every-call`, `least-privilege-secret` and `ask-before-irreversible-action`. A run MUST hold at most two stops for the owner, beside the agent connection and what `seal-secret` asks. A further run leaves out each step, `connect-agent-account` apart, before the one `page-host-report` names."
@@ -6651,9 +6345,6 @@ unit-000392,dependency,unit-000588
 unit-000392,dependency,unit-000170
 unit-000392,status,placeholder
 unit-000392,explanation,"Checks where your web pages are kept, and who has to approve them before they appear. It runs before the first page is published."
-unit-000392,example-in-use,home: A page goes live only when a parent has said yes.
-unit-000392,example-in-use,music: A page about a new song goes live only when the label owner has said yes.
-unit-000392,example-in-use,medical: The practice manager approves each page that patients can see.
 unit-000393,unit-of-governance-type,governance-process
 unit-000393,value,"Publish one page built from the design system, after its owner approves."
 unit-000393,technical-statement,"Placeholder until it has run once in an adopting repository. Covers one `published-page` of one `tech-estate`: a new one, a change to one, or one to move to the `page-host`. It has cause to run only when the `owner` names a page to publish. Where and with what agent connection it runs: as `confirm-estate-register` states. Its steps meet `approve-page-first`, `keep-page-restorable`, `build-page-from-system`, `register-checks`, `keep-register-private`, `no-secret-in-register`, `declare-every-asset`, `declare-every-person`, `declare-every-call`, `log-every-call`, `least-privilege-secret` and `ask-before-irreversible-action`. A run MUST hold at most one stop for the owner, beside the agent connection. A further run leaves out each step, `connect-agent-account` apart, before the one `page-report` names."
@@ -6684,9 +6375,6 @@ unit-000393,dependency,unit-000588
 unit-000393,dependency,unit-000170
 unit-000393,status,placeholder
 unit-000393,explanation,"Puts one page online, built in your own style, after you have seen and approved it. It is the moment your work becomes something other people can look at."
-unit-000393,example-in-use,home: The holiday plan becomes a page the grandparents can open.
-unit-000393,example-in-use,music: The tour dates become a page that fans can open.
-unit-000393,example-in-use,medical: The new opening hours go live after the owner approves the page.
 unit-000394,unit-of-governance-type,call-activity
 unit-000394,value,Run `confirm-repository-setup`.
 unit-000394,technical-statement,Call activity in `confirm-tech-estate`.
@@ -11080,9 +10768,6 @@ unit-000524,dependency,unit-000386
 unit-000524,output,unit-000523
 unit-000524,status,placeholder
 unit-000524,explanation,"Checks that every piece of information a connection brings in is written down, with your decision to keep it or leave it. You keep only what you need. It runs after the connections are listed."
-unit-000524,example-in-use,"home: From the bank feed, the family keeps the date and the amount, and leaves the rest."
-unit-000524,example-in-use,"music: From the ticket seller, the label keeps the city, the date and the number sold, and no buyer's address."
-unit-000524,example-in-use,"medical: Dates of birth are left out of the reminder list, because reminders do not need them."
 unit-000527,unit-of-governance-type,rule
 unit-000527,value,"Each field a read call returns must be declared from a real reply, not from documentation alone."
 unit-000527,technical-statement,"Each `reply-field` that the `call-log` holds as a `seen-field` of a `service-call` whose `call-kind` is read MUST have a `record` in the `field-register`, holding `mirrored` as the `owner` gave it. A record MUST NOT be written for a field that only the documentation names. `field-state` states whether this holds. The rule binds an `owner` once their `field-register` holds a `record`."
@@ -11534,9 +11219,6 @@ unit-000574,dependency,unit-000303
 unit-000574,dependency,unit-000050
 unit-000574,member-of,unit-000572
 unit-000574,explanation,"Everything the agent has in mind in this conversation. It has a limit, like a desk. When it is full, older papers are put away in short form."
-unit-000574,example-in-use,"home: After a long afternoon, the agent works from a summary of the morning."
-unit-000574,example-in-use,music: A long contract pasted in takes up room that the plan for the tour could have used.
-unit-000574,example-in-use,medical: A long supplier contract pasted in takes up room the rules could have used.
 unit-000575,unit-of-governance-type,parameter
 unit-000575,value,"A text naming what the person asks for in the message that opens a run, set by the person."
 unit-000575,technical-statement,"The person's own words, kept exactly."
@@ -14047,9 +13729,6 @@ unit-000763,dependency,unit-000145
 unit-000763,dependency,unit-000832
 unit-000763,member-of,unit-000142
 unit-000763,explanation,"The account on the host that you, as owner, act and speak through, and that your agent is connected to. It may look after the repository. In the log of your answers, only a yes entered through this account counts."
-unit-000763,example-in-use,"home: A parent's own account. If both parents look after the rulebook, each uses their own."
-unit-000763,example-in-use,"music: The label owner's account, not the studio's shared one."
-unit-000763,example-in-use,"medical: The practice owner's own account, which may look after the practice's repository."
 unit-001161,unit-of-governance-type,definition
 unit-001161,value,An owner's statement that they want work to recur or be done the same way each time.
 unit-001161,technical-statement,"Any words count, also where they call it a script, a job or a schedule. It covers a `governance-process` the `owner` already has and wants in the `catalogue`. One message MAY hold several, one for each process. A process is briefed where the owner gives one for it."
@@ -14062,9 +13741,6 @@ unit-001161,dependency,unit-000205
 unit-001161,member-of,unit-000572
 unit-001161,preferred-term,process brief
 unit-001161,explanation,You saying that you want something done the same way each time. It is the signal to build a process and not just do the job once.
-unit-001161,example-in-use,"home: ""Every January I go mad over school forms. Make this a routine."""
-unit-001161,example-in-use,"music: ""Every release ends in a panic over the cover picture. Make this a routine."""
-unit-001161,example-in-use,"medical: ""I want each new nurse introduced in the same way."""
 unit-001156,unit-of-governance-type,parameter
 unit-001156,value,"A choice naming where a briefed process will be authorised, set by the step that settles it."
 unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process, new or found, is to be authorised in the `repository` and, a new one once it has worked, in the `catalogue`. The value MUST be both where the owner said so and may write to a `catalogue` other than the `repository`, and only there. existing: otherwise, where the owner confirmed a process found, which is used, or changed where it is authorised. repository: otherwise, a new one is built for the `repository` alone."
@@ -14411,9 +14087,6 @@ unit-000784,member-of,unit-000111
 unit-000784,value-type,text
 unit-000784,cardinality,exactly-one
 unit-000784,explanation,The name of the side copy where a proposed change waits. The approved version stays untouched until you say yes.
-unit-000784,example-in-use,home: The new holiday rule waits on a side copy while the parents think about it.
-unit-000784,example-in-use,music: The new rule on song credits waits on a side copy while the band thinks about it.
-unit-000784,example-in-use,medical: Staff keep using today's rule while the new one is discussed.
 unit-000785,unit-of-governance-type,parameter
 unit-000785,value,"A text naming one assessment of a proposed change and its verdict, set by the step that has it assessed."
 unit-000785,technical-statement,"Holds the head commit assessed, whether the validator passed on it, the stance and verdict `assessor` defines, the number of blocking findings, and what rule `independent-ai-agent-assessment` requires each assessment to name. One value for each assessment started in any round, finished or not; one that could not start says why. It MUST also hold each choice a repair needs from the `owner`."
@@ -14426,9 +14099,6 @@ unit-000785,member-of,unit-000111
 unit-000785,value-type,text
 unit-000785,cardinality,any
 unit-000785,explanation,One line that says how an independent check of a change turned out. The lines are shown to you together with the change.
-unit-000785,example-in-use,"home: ""Clear: does not clash with any other family rule."""
-unit-000785,example-in-use,"music: ""Problem: the new payment rule leaves out guest musicians."""
-unit-000785,example-in-use,"medical: ""Problem: the new rule leaves out locum doctors."""
 unit-000786,unit-of-governance-type,process-step
 unit-000786,value,"Draft the change on one branch, one commit for each record. Run the validator on every commit. Check the draft yourself, and repair it."
 unit-000786,technical-statement,"The branch starts at the main branch's latest commit and covers the requests of one review round. Commits enter the `closing-batch` only once their request is final, as that record states. For a drafted change, `change-branch` is its existing branch. It MUST reserve each new record's ID, check each commit as FOUNDATION.md section 9 states, and the draft as `check-own-draft` requires. Each `script` added or changed MUST be run with usable, wrong and repeated input. Each `governance-process` added or changed MUST be thought through as a new adopter, an `owner` alone, an `owner` with helpers, and one who has everything."
@@ -14477,9 +14147,6 @@ unit-000788,contains,unit-000784
 unit-000788,contains,unit-000785
 unit-000788,member-of,unit-000111
 unit-000788,explanation,"One summary of a proposed change: where it stands, who looked at it, and what is left for you. It is what you read before you decide."
-unit-000788,example-in-use,"home: ""Two checks clear. Waiting for your yes."""
-unit-000788,example-in-use,"music: ""One reviewer found that guest singers were left out. It has been repaired. Ready for you."""
-unit-000788,example-in-use,"medical: ""One reviewer found a gap. It has been repaired. Ready for you."""
 unit-000792,unit-of-governance-type,governance-process
 unit-000792,value,Draft a change and check it against every rule that binds it.
 unit-000792,technical-statement,"Covers the commits of one branch. The change MUST be checked against every active `rule` that binds it, whichever process that rule names. A change to a `governance-process`, or to a step or call activity of one, MUST be checked against each rule in the collection `process-design`. It decides and merges nothing: `close-request` does. A founding merge is checked as rule `founding-merge-checks` states instead."
@@ -15048,9 +14715,6 @@ unit-000825,dependency,unit-000525
 unit-000825,dependency,unit-001349
 unit-000825,dependency,unit-000302
 unit-000825,explanation,"Checks that each conversation with your agent opens with your rules loaded, and not from scratch. Without it, you would explain yourself again every morning. It belongs on the machine your agent works from."
-unit-000825,example-in-use,"home: The agent knows on Monday that the family said ""never book on a Sunday""."
-unit-000825,example-in-use,music: Every new conversation starts with the label's rule that no song goes out without written credits.
-unit-000825,example-in-use,medical: Each new conversation starts with the practice's privacy rules already read.
 unit-000826,unit-of-governance-type,call-activity
 unit-000826,value,Run `propose-session-setup`.
 unit-000826,technical-statement,Call activity in `confirm-session-setup`.
@@ -15086,9 +14750,6 @@ unit-000832,name-evidence,unit-000069: Appropriateness: organisation is the ever
 unit-000832,dependency,unit-000047
 unit-000832,member-of,unit-001149
 unit-000832,explanation,"A company, public body or group that people act for under one name. It is written down once, so that everything about it can point to one entry."
-unit-000832,example-in-use,"home: The school is one organisation, with one entry."
-unit-000832,example-in-use,"music: The ticket seller is one organisation, even if four people there write to you."
-unit-000832,example-in-use,"medical: The laboratory is one, even if three people there write to you."
 unit-000833,unit-of-governance-type,definition
 unit-000833,value,The attribute on an organisation's record holding the name the organisation gives itself.
 unit-000833,technical-statement,"Key `organisation-name`. Value: the name the `organisation` gives itself, without its legal ending, its town or a date."
@@ -15406,9 +15067,6 @@ unit-000831,dependency,unit-000369
 unit-000831,output,unit-000846
 unit-000831,status,placeholder
 unit-000831,explanation,"Checks that each company or group you deal with is written down once, under one name. It saves the same supplier appearing three ways in three places. It runs after the estate register, because that list names them."
-unit-000831,example-in-use,"home: The electricity company is listed once, not under two spellings."
-unit-000831,example-in-use,"music: The streaming service is listed once, and every payment from it points to that entry."
-unit-000831,example-in-use,medical: Each laboratory the practice uses has one entry that everything else points to.
 unit-000830,unit-of-governance-type,rule
 unit-000830,value,Each organisation that owns the tech estate or supplies an asset must be declared once.
 unit-000830,technical-statement,"Each `organisation` that owns the `tech-estate` or supplies an `estate-asset` MUST be declared, as `organisation-register` states, by exactly one `record` there that is not `retired`. Each `provider` value of a record in the `estate-register` that is not retired MUST be the `variable` of a declared organisation, or of a declared person in the `person-register`. Each `parent-organisation` value other than none MUST name a declared organisation."
@@ -17540,9 +17198,6 @@ unit-000974,dependency,unit-000969
 unit-000974,output,unit-000973
 unit-000974,status,placeholder
 unit-000974,explanation,"Checks one way of putting information in, such as a form or a voice note: that it works as you approved and that what you enter lands in the right place. It runs when you add, change or close such a way."
-unit-000974,example-in-use,"home: Say ""milk"" to the phone, and it is on the shopping list."
-unit-000974,example-in-use,"music: After a show, the tour manager chooses ""shirts sold"" on a phone, types 42, and the stock list changes."
-unit-000974,example-in-use,"medical: A nurse reports low stock by choosing it on a form, and the order list changes."
 unit-000975,unit-of-governance-type,rule
 unit-000975,value,Each entry must stay on the device that made it until the receiving program confirms it is saved.
 unit-000975,technical-statement,"An `entry` MUST stay on the device, with its files, until the receiving program confirms that it holds all of it. One that could not be sent MUST be sent again without the person acting. The device MUST show the person which entries are on their way, saved or waiting for them, and MUST NOT show one as saved before that confirmation."
@@ -17944,9 +17599,6 @@ unit-001006,dependency,unit-000963
 unit-001006,output,unit-001005
 unit-001006,status,placeholder
 unit-001006,explanation,"Checks that new records are sorted into the groups you agreed, by themselves, as they arrive. It saves sorting by hand, and it is tested on real records first."
-unit-001006,example-in-use,"home: New receipts are filed under food, car or school."
-unit-001006,example-in-use,"music: Incoming messages are sorted into bookings, demos and invoices, so that no booking waits for a week."
-unit-001006,example-in-use,"medical: Incoming letters are marked as results, bills or referrals, so results are read first."
 unit-001007,unit-of-governance-type,rule
 unit-001007,value,"Each classifier must sort every new record by itself, unless its owner has said that it must not."
 unit-001007,technical-statement,"Covers each `dataset-classifier` whose values a program, service or `ai-agent` works out, not one whose values the `source` or the `owner` gives. Each `record` that enters what the classifier sorts, the whole `read-dataset` unless `dataset-classifier-approval` names less, MUST be sorted with no person acting, within the approved wait, or a day where none is. A record whose sorting failed still waits, and MUST be tried again within the approved cost. The agent MUST take every classifier as automatic, MUST NOT ask whether it is, and MUST leave one out only where the owner has said so of that classifier."
@@ -18282,9 +17934,6 @@ unit-001025,member-of,unit-000115
 unit-001025,member-of,unit-001149
 unit-001025,status,active
 unit-001025,explanation,"Looks again at everything on your register and checks that it is still as written. Things drift: cards expire, people leave, services close. It runs at the interval you choose."
-unit-001025,example-in-use,"home: Every three months the family sees what changed, in one short list."
-unit-001025,example-in-use,music: The review finds that the contract with the ticket seller ends before the summer tour.
-unit-001025,example-in-use,medical: The review finds a sign-in that has not been used for a year.
 unit-001026,unit-of-governance-type,rule
 unit-001026,value,Each estate asset must be confirmed again at a declared interval.
 unit-001026,technical-statement,"For each `estate-asset` that the `estate-register` holds and that is not `retired`, the latest finished `estate-review-report` MUST be no older than `review-interval` days and MUST say whether the asset is as declared, different or not seen. An asset the agent cannot see meets this rule only where that report names it as not seen, with why. An asset declared after that report is covered from the next one."
@@ -19012,9 +18661,6 @@ unit-001078,member-of,unit-000115
 unit-001078,member-of,unit-001149
 unit-001078,status,placeholder
 unit-001078,explanation,"Checks that everything important has a backup, and that the backup really gives the data back. A backup nobody has tried is a hope. It runs near the end, when there is something to protect."
-unit-001078,example-in-use,"home: The family restores one photo, to be sure that it works."
-unit-001078,example-in-use,"music: The label brings back one song from last month's copy, with all its tracks, to be sure that it works."
-unit-001078,example-in-use,"medical: The practice brings back last Tuesday's diary as a test, and it is complete."
 unit-001079,unit-of-governance-type,rule
 unit-001079,value,"Each estate asset holding what cannot be made again must have a backup proven by restoring it, unless its owner chose none."
 unit-001079,technical-statement,"For each unretired `estate-asset`, the latest finished `estate-backup-report` MUST be no older than `backup-interval` days, and MUST name an `asset-backup` whose data came back whole, or why none: all it holds can be made again, or the `owner` chose none. An asset declared since is covered from the next one. Each backup MUST be encrypted before it leaves the asset, and a person MUST hold its key outside everything it restores. What takes a backup MUST NOT be able to change or delete an earlier one. A store proved on test data by its own process still needs this."
@@ -19491,9 +19137,6 @@ unit-001117,dependency,unit-001050
 unit-001117,output,unit-001116
 unit-001117,status,placeholder
 unit-001117,explanation,"Checks that the messages on a phone are copied to a place their owner can read, in case the phone is lost. It is set up with the person whose phone it is."
-unit-001117,example-in-use,home: Dad's phone falls into the pool. The family's messages do not go with it.
-unit-001117,example-in-use,music: A phone is left in a taxi after a show. The messages with next week's venues are safe in the copy.
-unit-001117,example-in-use,"medical: The practice's own phone is copied, so a patient's message is not lost with the handset."
 unit-001118,unit-of-governance-type,call-activity
 unit-001118,value,Run `connect-agent-account`.
 unit-001118,technical-statement,Call activity in `confirm-phone-copy`.
@@ -19756,9 +19399,6 @@ unit-001141,member-of,unit-001149
 unit-001141,status,active
 unit-001141,performer,agent
 unit-001141,explanation,"Your agent writes one list of everything you need to choose, with a recommended answer and a reason beside each. It does this before asking you anything, so that you see the whole picture at once and not one question at a time."
-unit-001141,example-in-use,"home: The list has nine lines. The first says, ""Keep files where they already are. Why: nobody has to learn anything new."""
-unit-001141,example-in-use,"music: The first line says, ""Keep recordings where they already are. Why: moving them in the middle of an album is risky."""
-unit-001141,example-in-use,"medical: The agent recommends a data store inside the country, and says why that matters for patient records."
 unit-001142,unit-of-governance-type,process-step
 unit-001142,value,"Read the list. Say yes to all of it, or name each line you want otherwise."
 unit-001142,technical-statement,"The first of two stops, left out where the list holds nothing to answer. The agent MUST show `estate-choice-list` whole, in one message, below the latest `tech-estate-report` if any. One yes MUST be enough. Answering a question back is no new stop. Where a reply changes a line, the agent MUST show everything that alters, the price included; the last reply after that is the answer. The reply sets `estate-choice-reply`. It is the yes of `ask-before-irreversible-action` only where a line showed exactly what will be done, its price included. Without an answer, nothing that depends on it is done."
@@ -19775,9 +19415,6 @@ unit-001142,status,active
 unit-001142,performer,person
 unit-001142,manual-reason,"Only the owner can decide what they rely on, what it may cost and which risks they accept."
 unit-001142,explanation,"You read the list, and either say yes to all of it or name the lines you want different. If your change alters anything else, such as a price, you see that first and answer again. Nothing is bought or switched on before you have answered."
-unit-001142,example-in-use,"home: ""Yes to all, but no backup of the old laptop."""
-unit-001142,example-in-use,"music: ""Yes to all, but the demo recordings stay private."""
-unit-001142,example-in-use,medical: The owner changes one line: the page for staff stays private.
 unit-001143,unit-of-governance-type,process-step
 unit-001143,value,"List everything only the owner can do, by provider, each with its link and what to send back."
 unit-001143,technical-statement,"The agent MUST find each act a person's step in a process `confirm-tech-estate` runs asks for: from `estate-choice-reply`, from each ACTION in the last `tech-estate-report` that no `owner-answer-log` entry covers, and what it can check now without a change. It MUST leave out each act it can do itself. It MUST first make what an act needs, such as text to paste, where the step that makes it may already run, and nothing beyond that; else the act waits. It MUST check the provider's present screens, products and prices. With nothing left to the `owner`, the list says so."
@@ -19793,9 +19430,6 @@ unit-001143,produces,unit-001139
 unit-001143,status,active
 unit-001143,performer,agent
 unit-001143,explanation,"Your agent turns your choices into one list of things only you can do, such as opening an account or approving a payment. They are grouped by provider, with the link and what to send back, so that you visit each website once."
-unit-001143,example-in-use,"home: Three lines, one website: open it, press Allow, send back the account's name."
-unit-001143,example-in-use,"music: Three lines, one website: open it, press Allow, send back the name of the label's account."
-unit-001143,example-in-use,"medical: Both steps for the same provider sit together, so the owner signs in once."
 unit-001144,unit-of-governance-type,process-step
 unit-001144,value,"Do what the list names, one provider at a time. Send what each line asks for in one reply."
 unit-001144,technical-statement,"The second and last stop, left out where the list holds no act. The agent MUST show `owner-action-list` whole, below `tech-estate-report`, then guide each act as rule `guide-each-screen` requires. Where an act fails, it MUST say at once whether anything was made or charged. An act that cannot be finished MUST be set aside for a further run and MUST NOT hold up the others. A secret MUST go straight to the place its process names, never into a message. The reply sets `owner-action-reply`."
@@ -19811,9 +19445,6 @@ unit-001144,status,active
 unit-001144,performer,person
 unit-001144,manual-reason,"Only the owner can sign in to their own accounts, accept a provider's terms and pay."
 unit-001144,explanation,"You work down the list, one provider at a time, and send back what each line asks for in one reply. Never send a password or key: it goes straight to the place the line names. The agent then goes on, and asks again only for a few things, such as your yes to the session setup."
-unit-001144,example-in-use,home: A parent does it over one cup of coffee.
-unit-001144,example-in-use,music: The owner does two of the three lines before rehearsal. Only the parts that need the third wait.
-unit-001144,example-in-use,"medical: The owner does two of the three lines today. The parts that need the third wait, and the rest carry on."
 unit-001145,unit-of-governance-type,call-activity
 unit-001145,value,Run `draft-estate-choice-list`.
 unit-001145,technical-statement,Call activity in `confirm-tech-estate`.
@@ -22564,9 +22195,6 @@ unit-001368,dependency,unit-000539
 unit-001368,dependency,unit-000047
 unit-001368,dependency,unit-000160
 unit-001368,explanation,"Checks that each repository your setup needs exists and is ready, before any work starts in it. Work put in the wrong place is hard to move later. It runs after the registers."
-unit-001368,example-in-use,"home: There is one private place for the family's records, and it is ready."
-unit-001368,example-in-use,"music: The website and the payment rules are kept in separate repositories, because only one of them is public."
-unit-001368,example-in-use,"medical: The practice's private registers and its public web pages are kept in separate repositories, and no patient's details are in either."
 unit-001369,unit-of-governance-type,call-activity
 unit-001369,value,Run `connect-agent-account`.
 unit-001369,technical-statement,Call activity in `confirm-estate-repository`.
@@ -22830,9 +22458,6 @@ unit-001393,member-of,unit-001392
 unit-001393,dependency,unit-000050
 unit-001393,dependency,unit-000574
 unit-001393,explanation,"An agent started for one task that knows nothing of your conversation. It sees only what is on the paper, and so it notices what you and your usual agent take for granted."
-unit-001393,example-in-use,"home: It asks, ""Who is 'she' in this rule?"""
-unit-001393,example-in-use,"music: It reads the show-day checklist as a stand-in sound engineer would, and finds the missing door code."
-unit-001393,example-in-use,medical: It reads a new instruction the way a locum would on the first day.
 unit-001394,unit-of-governance-type,definition
 unit-001394,value,"A fixed text that fills in, for one kind of work, a process that fresh agents carry out."
 unit-001394,technical-statement,"It names: the process it fills in; when it MUST run; what each `fresh-agent` reads; the viewpoint of each, and so their number, which for a vote is `voter-count`; the answers each may give; and what counts as a pass. Its `value` opens with the words: The agent brief that. It adds no step to that process and loosens no rule. One that holds private prices, clients or terms MUST be kept in the private `repository` that uses it. It is not the `process-brief` an owner gives."
@@ -22846,9 +22471,6 @@ unit-001394,dependency,unit-000019
 unit-001394,dependency,unit-000145
 unit-001394,dependency,unit-001161
 unit-001394,explanation,A fixed set of instructions for handing one kind of work to fresh agents. It makes sure the tenth one is told just what the first was.
-unit-001394,example-in-use,home: The same words each time a wording is tested.
-unit-001394,example-in-use,music: Every reviewer of a contract reminder gets the same page of instructions.
-unit-001394,example-in-use,medical: Each reader of a new rule gets the same page of instructions.
 unit-001395,unit-of-governance-type,definition
 unit-001395,value,"A choice the work needs made, where more than one answer would do and no record or earlier word of the person settles it."
 unit-001395,technical-statement,"A fact that only the person knows is not one: it is asked. A choice that a `record`, or the person's own words in `session-state`, already settles is not one: it is followed."
@@ -22868,9 +22490,6 @@ unit-001396,member-of,unit-001392
 unit-001396,value-type,text
 unit-001396,cardinality,exactly-one
 unit-001396,explanation,"How many independent agents vote when something has more than one good answer. You choose an odd number, at least three; where you set none, it is five. More votes cost more time and give a steadier answer."
-unit-001396,example-in-use,home: Three agents vote on which of two wordings is clearer.
-unit-001396,example-in-use,music: Three agents vote on which of two wordings of a contract reminder is clearer.
-unit-001396,example-in-use,medical: Five agents vote on which of two wordings of a patient letter is clearer.
 unit-001397,unit-of-governance-type,parameter
 unit-001397,value,"A text naming how many voters must give the same answer to settle an open choice, set by the owner."
 unit-001397,technical-statement,"A whole number, written in digits, more than half of `voter-count` and not above it. Suggested value, which holds where none was set: the whole of `voter-count`."
@@ -23385,9 +23004,6 @@ unit-001461,member-of,unit-000112
 unit-001461,value-type,text
 unit-001461,cardinality,at-most-one
 unit-001461,explanation,"A short paragraph in everyday words that tells you what one part of the rulebook is. It also says why it is there, how it works, and when and where it is used. It is written by hand, kept with that part, and shown beside its picture, to help you follow the strict wording, which alone counts."
-unit-001461,example-in-use,"home: You open ""Delete old photos"" and read in four lines what it does, when it runs and why."
-unit-001461,example-in-use,"music: A studio owner opens ""Name each recording"" and understands it before reading the strict wording."
-unit-001461,example-in-use,"medical: A new receptionist reads one paragraph about ""Confirm each appointment"" and knows what it is for."
 unit-001462,unit-of-governance-type,definition
 unit-001462,value,"The attribute giving one short, made-up case of a unit in use in one industry."
 unit-001462,technical-statement,"Key `example-in-use`. Value: the name of an `industry`, ': ' and one made-up case of the unit in use there, in at most 30 words. A unit holds at most one for each industry. It MUST NOT name a real person or organisation, or state a requirement the record lacks. Held only on a unit the `repository` writes itself. `industry-term` gives the word an industry uses for a name; this shows the unit at work."
@@ -23402,9 +23018,7 @@ unit-001462,member-of,unit-000112
 unit-001462,value-type,text
 unit-001462,cardinality,any
 unit-001462,explanation,"A made-up case, one or two sentences long, that shows one part of the rulebook at work in one kind of life or work. A part holds at most one for each industry. You meet it under the plain explanation, and it changes when you switch industry, so you can picture the part in your own world."
-unit-001462,example-in-use,"home: Under ""Ask before deleting"" it says: the agent asks Sam before it removes last year's holiday photos."
-unit-001462,example-in-use,"music: Under ""Ask before deleting"" it says: the agent asks the producer before it removes an unused vocal take."
-unit-001462,example-in-use,"medical: Under ""Ask before deleting"" it says: the agent asks the practice manager before it removes an old rota."
+unit-001462,status,retired
 unit-001463,unit-of-governance-type,definition
 unit-001463,value,The attribute naming the drawing the owner chose for a unit in place of the one a program picks.
 unit-001463,technical-statement,"Key `chosen-illustration`. The name of one drawing in the set kept with the program that makes the pictures. It replaces the large drawing; the corner then stays empty. Held only where the `owner` chose another drawing than the one that program picks by the unit's type and name. Where the set lacks it, the program's pick stands."
@@ -23417,9 +23031,6 @@ unit-001463,member-of,unit-001382
 unit-001463,value-type,slug
 unit-001463,cardinality,at-most-one
 unit-001463,explanation,"The name of the drawing you picked for one part of the rulebook, because the one the program picked did not suit it. It must be in the program's set; otherwise the program's pick stays. Your drawing is shown large on every page, and the small corner drawing disappears."
-unit-001463,example-in-use,"home: The program draws a page for ""Weekly shop"". You would rather see a basket, so the basket is recorded."
-unit-001463,example-in-use,"music: The program draws a clock for ""Session length"". The studio owner prefers a microphone, so that is recorded."
-unit-001463,example-in-use,"medical: The program draws a list for ""Ward round"". The doctor prefers a bed, so that is recorded."
 unit-001464,unit-of-governance-type,parameter
 unit-001464,value,"A text naming one industry the readers of a repository come from, set by the owner."
 unit-001464,technical-statement,"The name of an `industry`, in lower case, one value for each. It sets the industries of each `example-in-use` the `repository` writes itself. Suggested value: home, music and medical."
@@ -23433,9 +23044,7 @@ unit-001464,member-of,unit-000112
 unit-001464,value-type,text
 unit-001464,cardinality,one-or-more
 unit-001464,explanation,"The kinds of life or work your readers come from, such as home, music or medical. You set them for your whole rulebook and can add more later. Each one means every part you write needs one example from that world. Readers then choose the one they know best and can change it at any time."
-unit-001464,example-in-use,"home: A family keeps only ""home"", so each of its own rules gets one example from family life."
-unit-001464,example-in-use,"music: A record label sets ""music"", so each of its own rules gets one example from releasing songs."
-unit-001464,example-in-use,"medical: A clinic sets ""medical"" and ""home"", so its staff and its patients each find an example they know."
+unit-001464,status,retired
 unit-001465,unit-of-governance-type,definition
 unit-001465,value,"One of the five features of a unit's picture, each of which always means the same."
 unit-001465,technical-statement,"Outline: the unit's type. Large drawing: what the unit is about. Small drawing in the corner: the one detail its name adds; none where `chosen-illustration` is held. Colour, for a `process-step`: its `performer`, amber for a person, teal for an agent, grey for a script; none where a `placeholder` holds none. Edge: dashed where `status` is placeholder, otherwise solid."
@@ -23449,9 +23058,6 @@ unit-001465,dependency,unit-000044
 unit-001465,dependency,unit-000030
 unit-001465,member-of,unit-001382
 unit-001465,explanation,"One of five things to look at in a picture of a part. The outline shows its kind, the large drawing its subject, the small corner drawing one detail from its name. Colour shows who does a step. A dashed edge means it cannot be used yet. Each always means the same, so you can read pictures at a glance."
-unit-001465,example-in-use,"home: An amber shape on ""Pay the school fees"" tells you at a glance that this step is yours."
-unit-001465,example-in-use,"music: A dashed edge on ""Master the album"" tells the producer that this step is only planned and cannot be used yet."
-unit-001465,example-in-use,"medical: A teal shape on ""Draft the referral letter"" tells the doctor that the agent does this step."
 unit-001466,unit-of-governance-type,rule
 unit-001466,value,Each unit a repository writes must hold an explanation that matches what its record now says.
 unit-001466,technical-statement,"Binds each `unit-of-governance` of a `catalogue` and each `own-record`, except a `call-activity` and a retired one. A change that adds one, or after which its `explanation` no longer matches the record, MUST bring it into step in the same change. A unit that had none when its `repository` took this rule MAY wait until its `value` or `technical-statement` next changes."
@@ -23471,9 +23077,6 @@ unit-001466,dependency,unit-000020
 unit-001466,member-of,unit-000112
 unit-001466,scope,wherever-adopted
 unit-001466,explanation,"This rule says that every part of a rulebook you write yourself needs a plain explanation that is still true, except retired parts and steps that only run another part. When a change makes an explanation wrong, it is put right in that change. Older parts that never had one can wait until their strict wording changes."
-unit-001466,example-in-use,home: You change bin day from Monday to Thursday. The plain explanation is changed to Thursday at the same time.
-unit-001466,example-in-use,music: A label now wants two listeners for each mix. The explanation that said one is corrected with it.
-unit-001466,example-in-use,"medical: A clinic moves reminders from one day to two days ahead, and the explanation changes with them."
 unit-001467,unit-of-governance-type,rule
 unit-001467,value,Each unit a repository writes must hold one example for each industry it names.
 unit-001467,technical-statement,"Binds each `unit-of-governance` of a `catalogue` and each `own-record`, except a `call-activity` and a retired one. It MUST hold one `example-in-use` for each `reader-industry`. A change after which one no longer matches the record MUST bring it into step in the same change. Where a unit had none when its `repository` took this rule, or the `owner` adds an industry, each missing one MAY wait until the unit's `value` or `technical-statement` next changes."
@@ -23495,9 +23098,7 @@ unit-001467,dependency,unit-000020
 unit-001467,member-of,unit-000112
 unit-001467,scope,wherever-adopted
 unit-001467,explanation,"This rule says that every part you write yourself needs one example for each industry you chose, except retired parts and steps that only run another part. When a change makes an example wrong, it is put right in that change. Older parts, and industries you add later, can wait until the strict wording changes."
-unit-001467,example-in-use,"home: You add a rule about spare keys, and with it a short example of a neighbour holding yours."
-unit-001467,example-in-use,"music: A studio adds a rule about backups, and with it a short example of a lost guitar take."
-unit-001467,example-in-use,"medical: A clinic adds a rule about cold storage, and with it a short example of a vaccine delivery."
+unit-001467,status,retired
 unit-001468,unit-of-governance-type,rule
 unit-001468,value,Each unit's picture must be made by a program from the records as they now stand.
 unit-001468,technical-statement,"Binds each page that shows a `unit-of-governance` as a picture. The same type and name MUST always give the same large drawing, unless `chosen-illustration` is held. The picture MUST NOT be drawn by hand or kept in a record."
@@ -23511,9 +23112,6 @@ unit-001468,dependency,unit-001463
 unit-001468,member-of,unit-001382
 unit-001468,scope,wherever-adopted
 unit-001468,explanation,"This rule says that a program draws each picture from what the rulebook says at that moment. Nobody draws one by hand, and none is kept in the rulebook. That way a picture cannot fall behind the part it shows. It applies on every page that shows parts of a rulebook as pictures."
-unit-001468,example-in-use,"home: You rename ""Sort the photos"" to ""Sort the money"". Next time you open the page, the photo in its picture has become money."
-unit-001468,example-in-use,"music: A step moves from the engineer to the agent, and its colour changes without anyone redrawing it."
-unit-001468,example-in-use,"medical: A planned step at the clinic starts to work, and its dashed edge becomes solid by itself."
 unit-001469,unit-of-governance-type,rule
 unit-001469,value,Each page that explains a unit must say what has to be in place first.
 unit-001469,technical-statement,"Binds each page that shows the `explanation` of a `unit-of-governance`. A program MUST make the text from the records as they now stand: 'In order for this to function, the following needs to be in place', then each `needs` and `prerequisite` by name; then 'It relies on' and each other `dependency` by name. Where the unit holds neither of the first two, each `dependency` MUST follow the first words instead. With none of the three, it MUST say that the record names nothing."
@@ -23530,9 +23128,6 @@ unit-001469,dependency,unit-000026
 unit-001469,member-of,unit-001382
 unit-001469,scope,wherever-adopted
 unit-001469,explanation,"This rule says that a page explaining a part must also tell you what has to be in place before that part can work. A program writes the sentence from the links in the rulebook, so it stays true when those links change. If the rulebook names nothing, the page says so."
-unit-001469,example-in-use,"home: Before ""Pay the school fees"", the page says that the invoice and the bank account must be in place."
-unit-001469,example-in-use,"music: Before ""Release the single"", the page says that the finished master and the cover picture must be in place."
-unit-001469,example-in-use,"medical: Before ""Send the results"", the page says that the signed report must be in place."
 unit-001470,unit-of-governance-type,rule
 unit-001470,value,Each page that explains a step or process must draw what it takes in and gives out.
 unit-001470,technical-statement,"Binds each page that shows the `explanation` of a `process-step` or `governance-process`. A program MUST draw, from the records as they now stand, what goes in and what comes out, and MUST name each in words beside its drawing. For a step these are each `needs` and each `produces`. For a process they are each `needs` of its steps, and of the processes it runs, that none of them produces, and its `output`. Where there is none, the page MUST say so."
@@ -23550,9 +23145,6 @@ unit-001470,dependency,unit-000256
 unit-001470,member-of,unit-001382
 unit-001470,scope,wherever-adopted
 unit-001470,explanation,"This rule says that a page explaining a step or a process must draw what goes into it and what comes out. Each drawing carries its name in words, and where there is nothing the page says so. You see at a glance what you need to have ready, and what you will get."
-unit-001470,example-in-use,"home: ""Plan the weekly meals"" shows the family's diary going in and a shopping list coming out."
-unit-001470,example-in-use,"music: ""Mix the song"" shows the recorded tracks going in and one finished mix coming out."
-unit-001470,example-in-use,"medical: ""Book the patient"" shows a referral letter going in and an appointment time coming out."
 unit-001471,unit-of-governance-type,rule
 unit-001471,value,Each picture sign must mean the same on every page that shows a unit's picture.
 unit-001471,technical-statement,"Binds each page that shows a `unit-of-governance` as a picture. Each `picture-sign` that applies MUST be there and MUST mean only what its definition says. Anything else in the picture MUST NOT carry a meaning. The page MUST say what each sign means, and in words who does a step and whether a unit is a `placeholder` or retired."
@@ -23567,9 +23159,6 @@ unit-001471,dependency,unit-000044
 unit-001471,member-of,unit-001382
 unit-001471,scope,wherever-adopted
 unit-001471,explanation,"This rule says that the five signs in a picture mean the same wherever you see them, and that nothing else in a picture carries a hidden meaning. The page also explains each sign, and says the most important ones in words. So you learn the pictures once, and someone who cannot see the colours misses nothing."
-unit-001471,example-in-use,"home: Amber means ""yours"" on the chores page, and still means ""yours"" on the page about money."
-unit-001471,example-in-use,"music: A dashed edge means ""planned, cannot be used yet"" on a touring step, and the same on a recording step."
-unit-001471,example-in-use,"medical: A nurse who cannot tell amber from teal reads ""You do this"" beside the picture."
 unit-001472,unit-of-governance-type,rule
 unit-001472,value,Each page that shows industry examples must let the reader change the industry at any time.
 unit-001472,technical-statement,"Binds each page that shows an `example-in-use`. The switch MUST offer every industry the page holds examples of, MUST stay in view while the reader moves through the page, MUST show which is chosen, and MUST change every example at once without losing the reader's place. Where a unit has no example for it, the page MUST say so. The switch asks for no answer, so `ask-in-three-panes` does not bind it."
@@ -23583,6 +23172,4 @@ unit-001472,dependency,unit-000475
 unit-001472,member-of,unit-001382
 unit-001472,scope,wherever-adopted
 unit-001472,explanation,"This rule says that a page with examples must always let you change which industry they come from. The switch stays in view as you move down the page and shows which one is on. Choosing another changes every example at once and keeps your place. Where an example is missing, the page says so."
-unit-001472,example-in-use,"home: Halfway down the page you press ""Home"", and each example turns into one from family life."
-unit-001472,example-in-use,"music: A drummer opens a page set to medical, presses ""Music"", and goes on reading from the same line."
-unit-001472,example-in-use,"medical: A nurse presses ""Medical"" and finds one part without an example. The page says that none is written yet."
+unit-001472,status,retired
