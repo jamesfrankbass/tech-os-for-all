@@ -23290,3 +23290,13 @@ unit-001455,member-of,unit-000604
 unit-001455,status,active
 unit-001455,performer,agent
 unit-001455,explanation,"The agent makes everything you agreed while being questioned, in full, and checks it, before asking for your final yes. Nothing is put in place yet. If one part cannot be finished, the others still are."
+unit-001456,unit-of-governance-type,call-activity
+unit-001456,value,Run `make-grill-result`.
+unit-001456,technical-statement,Call activity in `conduct-grill-session`.
+unit-001456,governed-by,unit-000001
+unit-001456,permission,unit-000049
+unit-001456,name-evidence,unit-000078: A call activity is named for the task it calls; a noun keeps it from being a synonym of the step it runs.
+unit-001456,member-of,unit-000604
+unit-001456,runs,unit-001455
+unit-001456,part-of,unit-000610
+unit-001456,predecessor,unit-000618
