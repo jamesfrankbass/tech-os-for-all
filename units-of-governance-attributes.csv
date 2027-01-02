@@ -23237,3 +23237,27 @@ unit-001452,dependency,unit-001449
 unit-001452,member-of,unit-000111
 unit-001452,scope,wherever-adopted
 unit-001452,explanation,"This rule says that one no does not hold up the rest. What you approve goes in at once. What you turn down, put off or want changed is taken out first, with anything that cannot stand without it."
+unit-001453,unit-of-governance-type,rule
+unit-001453,value,Each new process an owner settles for a catalogue whose changes they decide must merge there whole before its first real use.
+unit-001453,technical-statement,"Applies where the `owner`, who decides the `catalogue`'s changes, settled a `governance-process` that it lacks. In that `session`, the agent MUST write it there whole, every agreed step in order and every `parameter`, first as a `placeholder`, made active by a last `commit`, before the last assessments, once a `fresh-agent` has carried it out as a trial with no guess left (`try-process-before-use`). The final approval and the `pull-request` MUST say no real run happened yet. A fault the first real run shows MUST at once become a `request` proposed to go first (`undo-by-new-change`). Every other rule MUST still be met."
+unit-001453,governed-by,unit-000001
+unit-001453,permission,unit-000049
+unit-001453,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001453,rationale,"A process kept back until it has worked reaches nobody, and nobody learns what it does in use. It can always be adjusted once it is there (delay)."
+unit-001453,rule-execution,unit-000313
+unit-001453,session-hook,pre-response
+unit-001453,dependency,unit-000047
+unit-001453,dependency,unit-000205
+unit-001453,dependency,unit-000012
+unit-001453,dependency,unit-000302
+unit-001453,dependency,unit-000014
+unit-001453,dependency,unit-000044
+unit-001453,dependency,unit-000051
+unit-001453,dependency,unit-001393
+unit-001453,dependency,unit-001201
+unit-001453,dependency,unit-000056
+unit-001453,dependency,unit-000210
+unit-001453,dependency,unit-001092
+unit-001453,member-of,unit-000572
+unit-001453,scope,wherever-adopted
+unit-001453,explanation,"This rule says that new steps you settle for a shared rulebook go in right away, before their first real use. A fresh agent tries them on a made-up case first. You are told that no real use has happened yet, and faults that real use shows are put right fast."
