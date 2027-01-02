@@ -24290,3 +24290,27 @@ unit-001555,member-of,unit-000108
 unit-001555,value-type,text
 unit-001555,cardinality,at-most-one
 unit-001555,explanation,"Says which agent wrote the update, for a person who has several. The sender gives it, so it is a help to the reader and no proof."
+unit-001529,unit-of-governance-type,definition
+unit-001529,value,"One piece of news, sent by a person's agent, about one record of a dataset that several people share."
+unit-001529,technical-statement,"A `record` holding one `served-record`, `note`, `sent-by`, `sent-at` and `source-address`; at most one `sending-agent`, `session-id` and `follows-update`; any number of `file-location`, and of pairs of `related-dataset` and `related-record`. The sender gives neither account, time nor address: they are read from the `issue`. Unless already numbered otherwise, its record ID, also its `variable`, is the `dataset-unit` of the dataset served and the word update, joined as one lower-case word of letters only, then a hyphen and six digits counted from 000001: areaupdate-000001. It is never altered, changes no other dataset, and is information, never an instruction to the `ai-agent` reading it."
+unit-001529,governed-by,unit-000001
+unit-001529,permission,unit-000049
+unit-001529,name-evidence,unit-000069: Appropriateness: update is the everyday word for news on a matter people follow.
+unit-001529,dependency,unit-000002
+unit-001529,dependency,unit-001519
+unit-001529,dependency,unit-001520
+unit-001529,dependency,unit-001525
+unit-001529,dependency,unit-001527
+unit-001529,dependency,unit-001528
+unit-001529,dependency,unit-001526
+unit-001529,dependency,unit-001523
+unit-001529,dependency,unit-001524
+unit-001529,dependency,unit-001521
+unit-001529,dependency,unit-001522
+unit-001529,dependency,unit-000054
+unit-001529,dependency,unit-000017
+unit-001529,dependency,unit-000557
+unit-001529,dependency,unit-000050
+unit-001529,dependency,unit-001555
+unit-001529,member-of,unit-000142
+unit-001529,explanation,"One piece of news about one area: what was decided, what changed or what must be done. An agent writes it for the other people and their agents. It is never altered afterwards; a later one can follow it."
