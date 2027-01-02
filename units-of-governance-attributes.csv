@@ -11544,7 +11544,7 @@ unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000604,dependency,unit-000032
 unit-000608,unit-of-governance-type,parameter
 unit-000608,value,"A choice naming what the person decides on a grill draft, set by the person."
-unit-000608,technical-statement,"authorise: the result stands as written, with each item it lists as proposed; one the person does not mention is recorded as not reviewed. One that conflicts with an answer they gave replaces it only where their reply, or the suggested answer it accepts, names it; any other adds to it. This yes covers recording the result as shown, its `issue` included, and no other action rule `ask-before-irreversible-action` covers. change: the reply says what to change. Within the step that asks, the agent MUST correct the draft and ask again, until authorise or stop. stop: the grill ends, nothing authorised."
+unit-000608,technical-statement,"authorise: the result stands as shown, proposed items included; one unmentioned merges too, marked not reviewed, unless `limit-group-approval`, `keep-session-lesson` or a finding bars it. Each item rejected, deferred or altered without its new text leaves. One conflicting with their answer replaces it only where named. This yes covers merging the rest, each part's `issue`, left-out items' included, and, where shown, putting it in use and updating the owner's `repository`, and no other action `ask-before-irreversible-action` covers. change: it faults the whole, or alters items without approving the rest; the agent MUST correct and ask again. stop: the grill ends unauthorised."
 unit-000608,governed-by,unit-000001
 unit-000608,permission,unit-000049
 unit-000608,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -11554,6 +11554,8 @@ unit-000608,cardinality,exactly-one
 unit-000608,allowed-value,authorise
 unit-000608,allowed-value,change
 unit-000608,allowed-value,stop
+unit-000608,dependency,unit-000145
+unit-000608,explanation,"Your last answer on what was made from a questioning session. Yes puts it in place, leaving out each part you turned down. You can also ask for a change or stop. What you do not mention is included and marked as not reviewed, except the few things that need you to name them."
 unit-000620,unit-of-governance-type,collection
 unit-000620,value,A collection of the records about building something that keeps working.
 unit-000620,technical-statement,Collection. Members are the records whose `member-of` names this record.
