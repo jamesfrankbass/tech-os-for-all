@@ -24014,3 +24014,12 @@ unit-001508,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001508,runs,unit-001497
 unit-001508,part-of,unit-001504
 unit-001508,predecessor,unit-001507
+unit-001509,unit-of-governance-type,call-activity
+unit-001509,value,Run `settle-agent-environment`.
+unit-001509,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001509,governed-by,unit-000001
+unit-001509,permission,unit-000049
+unit-001509,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001509,runs,unit-001498
+unit-001509,part-of,unit-001504
+unit-001509,predecessor,unit-001508
