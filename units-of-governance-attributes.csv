@@ -24227,3 +24227,17 @@ unit-001524,member-of,unit-000108
 unit-001524,value-type,text
 unit-001524,cardinality,any
 unit-001524,explanation,"Gives the address of a file that belongs with the update. The file stays in the shared folder, where the same people can open it."
+unit-001525,unit-of-governance-type,definition
+unit-001525,value,The attribute on a collaborative update naming the account that sent it.
+unit-001525,technical-statement,"Key `sent-by`. Value: the login of the `host-account` that opened the `issue` the update came in, as the `repository-host` gives it, never as the sender states it."
+unit-001525,governed-by,unit-000001
+unit-001525,permission,unit-000049
+unit-001525,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001525,dependency,unit-000146
+unit-001525,dependency,unit-000054
+unit-001525,dependency,unit-000144
+unit-001525,dependency,unit-000004
+unit-001525,member-of,unit-000108
+unit-001525,value-type,text
+unit-001525,cardinality,at-most-one
+unit-001525,explanation,"Shows whose account sent the update. The host fills it in, so nobody can send news in another person's name."
