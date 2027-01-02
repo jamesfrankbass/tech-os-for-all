@@ -23814,3 +23814,22 @@ unit-001496,produces,unit-001490
 unit-001496,status,active
 unit-001496,performer,agent
 unit-001496,explanation,"The first look. The agent finds each place it works in, on every machine it can reach and in the cloud, and notes what was opened there. It changes nothing and shows no secret. Where it cannot look, it says so and says what would help."
+unit-001498,unit-of-governance-type,process-step
+unit-001498,value,"Confirm every line with one word, or correct any line. Name each environment that is to be deleted."
+unit-001498,technical-statement,"The agent MUST show `environment-comparison` whole, as rule `approve-by-group` states, and each deletion apart, as `approve-irreversible-item-alone` states. A line that proposes what its `record` already states, but for a new `environment-finding-date`, MUST ask for that date alone. A yes to all agrees it, unless it is a `doubtful-item`. An agreed deletion not yet done MUST be asked again. The agent MUST say that the reply is the approval rule `register-checks` requires, also for the finding update after a failed test. An unread environment waits for a further run and MUST NOT hold up the others. The reply sets `environment-decision`."
+unit-001498,governed-by,unit-000001
+unit-001498,permission,unit-000049
+unit-001498,name-evidence,unit-000072: An imperative verb names the action.
+unit-001498,dependency,unit-000782
+unit-001498,dependency,unit-000783
+unit-001498,dependency,unit-000002
+unit-001498,dependency,unit-001489
+unit-001498,dependency,unit-000780
+unit-001498,dependency,unit-000423
+unit-001498,member-of,unit-001378
+unit-001498,needs,unit-001491
+unit-001498,produces,unit-001492
+unit-001498,status,active
+unit-001498,performer,person
+unit-001498,manual-reason,Only the owner decides what each environment is for and which is deleted. This safeguard stops an agent widening its own access.
+unit-001498,explanation,"You see every line the agent proposes and answer once. One word agrees all the plain lines, and you can correct any of them. Deletions are shown apart, and each needs to be named. Nothing is changed before you have answered."
