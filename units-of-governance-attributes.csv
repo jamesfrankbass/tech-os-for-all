@@ -24585,3 +24585,28 @@ unit-001542,contains,unit-001536
 unit-001542,contains,unit-001537
 unit-001542,member-of,unit-000142
 unit-001542,explanation,"Four results in one place: your lists are right, the key is held safely, everything is built, and a real update arrived. When all four are good, the shared repository is ready to use."
+unit-001543,unit-of-governance-type,governance-process
+unit-001543,value,Confirm one repository where several people's agents share updates is ready.
+unit-001543,technical-statement,"Placeholder until it has run once in an adopting repository and met `try-process-before-use`. Covers one `collaborative-updates-repository`, its updates being notes only. It runs when an `owner` asks for one, after `confirm-estate-register` and, for the store of the areas, `confirm-dataset-store` once active, on a `tech-estate` with a `server`. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen`, `test-as-user` and `least-privilege-secret`. It MUST hold at most two stops for the owner, beside the agent connection: approving, and sealing the key. Adding a person, an area or a setting is a further run, as rule `resume-from-approval` states."
+unit-001543,governed-by,unit-000001
+unit-001543,permission,unit-000049
+unit-001543,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-001543,dependency,unit-001530
+unit-001543,dependency,unit-000047
+unit-001543,dependency,unit-000369
+unit-001543,dependency,unit-000315
+unit-001543,dependency,unit-000436
+unit-001543,dependency,unit-000029
+unit-001543,dependency,unit-000423
+unit-001543,dependency,unit-000375
+unit-001543,dependency,unit-000376
+unit-001543,dependency,unit-000460
+unit-001543,dependency,unit-000539
+unit-001543,dependency,unit-001109
+unit-001543,dependency,unit-000387
+unit-001543,dependency,unit-001177
+unit-001543,dependency,unit-001201
+unit-001543,output,unit-001542
+unit-001543,status,placeholder
+unit-001543,member-of,unit-000142
+unit-001543,explanation,"Sets up a private place where the agents of several people leave each other news, for example in a club or a team. You agree one table, open an account and store a key; your agent builds and tests the rest. It can start with only you, and others can join later."
