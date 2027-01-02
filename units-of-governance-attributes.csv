@@ -24631,3 +24631,17 @@ unit-001544,rule-execution,unit-001543
 unit-001544,member-of,unit-000142
 unit-001544,scope,wherever-adopted
 unit-001544,explanation,"Nobody changes the recorded updates by hand, not even an agent. Everyone sends a message and one program records it. That way two agents never overwrite each other, and nobody can change another person's words. The explaining page changes only by a proposal others can see."
+unit-001545,unit-of-governance-type,rule
+unit-001545,value,"Each collaborative updates repository's readme must state when agents read and send, and what they never send."
+unit-001545,technical-statement,"`collaborative-updates-readme` MUST state that an agent reads the updates when its `session` is about an area; sends when something there is decided, changes or must be done; sends without asking only where its person agreed beforehand to that kind of update, then tells them; asks first where the area is unclear or the matter is personal, which needs the yes of the person concerned or of whoever may decide for them; never sends what `note` bars; sends two things to do as two updates; and sends what fits two areas to the one where it must be done."
+unit-001545,governed-by,unit-000001
+unit-001545,permission,unit-000049
+unit-001545,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001545,dependency,unit-001533
+unit-001545,dependency,unit-000302
+unit-001545,dependency,unit-001520
+unit-001545,rationale,"An agent not told when to send leaves the others uninformed, and one not told what to leave out shows a private matter to everyone with access (error, leak)."
+unit-001545,rule-execution,unit-001543
+unit-001545,member-of,unit-000142
+unit-001545,scope,wherever-adopted
+unit-001545,explanation,"The explaining page must tell every agent when to read, when to send, and what to keep out. Personal matters go in only with the yes of the person concerned. Without this, news is missed or something private is shown to everyone."
