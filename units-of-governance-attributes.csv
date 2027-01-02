@@ -23273,3 +23273,20 @@ unit-001454,member-of,unit-000604
 unit-001454,value-type,text
 unit-001454,cardinality,exactly-one
 unit-001454,explanation,"The list of everything that was made after a questioning session, in full, with what the checks showed. It tells you what was repaired and what is still left. It is what you look at before your final yes."
+unit-001455,unit-of-governance-type,process-step
+unit-001455,value,"Make everything the grill agreed, whole and checked, ready for one final approval."
+unit-001455,technical-statement,"The agent MUST make each change and build that `grill-draft` holds, worded as there, unless the person's words park or drop it. A changed `record` or file is made by `prepare-proposed-change` or, outside any `repository`, drafted; a thing `build-session` names, by `conduct-build-session`. Each proposed item MUST be in commits holding nothing else. Each goes as far as it can without the person's yes. What the grill agreed is approved there and MUST NOT be asked again. Nothing is merged or used, so nothing counts as created. Where one cannot finish, the rest MUST. `made-result` holds what its record states."
+unit-001455,governed-by,unit-000001
+unit-001455,permission,unit-000049
+unit-001455,name-evidence,unit-000072: An imperative verb names the action.
+unit-001455,dependency,unit-000002
+unit-001455,dependency,unit-000792
+unit-001455,dependency,unit-000145
+unit-001455,dependency,unit-000582
+unit-001455,dependency,unit-000629
+unit-001455,needs,unit-000607
+unit-001455,produces,unit-001454
+unit-001455,member-of,unit-000604
+unit-001455,status,active
+unit-001455,performer,agent
+unit-001455,explanation,"The agent makes everything you agreed while being questioned, in full, and checks it, before asking for your final yes. Nothing is put in place yet. If one part cannot be finished, the others still are."
