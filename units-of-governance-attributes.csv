@@ -25716,3 +25716,29 @@ unit-001643,status,active
 unit-001643,performer,agent
 unit-001643,member-of,unit-001562
 unit-001643,explanation,"Every process, script, program and setting of your own is read in full and gets its answers: does it work, and is it still the right way. Of a mailbox only the settings are read, never the messages. That it was fine last time does not count."
+unit-001644,unit-of-governance-type,process-step
+unit-001644,value,Look up again the evidence of each serious finding and a sample of the rest. Remove every planted fault.
+unit-001644,technical-statement,"A `fresh-agent` MUST look up again the evidence of each red and orange finding and, picked at random, one in ten of the yellow and blue, rounded up, and judge it without seeing the first judgement. Where the two differ, the higher `security-level` stands until another `fresh-agent` settles it in the same run. The agent that runs the audit MUST then compare the findings with the planted faults, have each removed, show it gone, join alike findings, and look for small ones that together make a way in. A red or orange finding never waits for this step."
+unit-001644,governed-by,unit-000001
+unit-001644,permission,unit-000049
+unit-001644,name-evidence,unit-000072: An imperative verb names the action.
+unit-001644,dependency,unit-001393
+unit-001644,dependency,unit-001572
+unit-001644,needs,unit-001578
+unit-001644,needs,unit-001582
+unit-001644,needs,unit-001583
+unit-001644,needs,unit-001588
+unit-001644,needs,unit-001593
+unit-001644,needs,unit-001598
+unit-001644,needs,unit-001603
+unit-001644,needs,unit-001608
+unit-001644,needs,unit-001613
+unit-001644,needs,unit-001618
+unit-001644,needs,unit-001623
+unit-001644,needs,unit-001628
+unit-001644,needs,unit-001633
+unit-001644,produces,unit-001638
+unit-001644,status,active
+unit-001644,performer,agent
+unit-001644,member-of,unit-001562
+unit-001644,explanation,The serious findings are checked a second time by someone who did not see the first answer. The test faults are taken away again. The share checked follows no published standard.
