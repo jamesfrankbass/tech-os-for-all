@@ -24450,3 +24450,20 @@ unit-001535,member-of,unit-000142
 unit-001535,value-type,text
 unit-001535,cardinality,exactly-one
 unit-001535,explanation,"The table as you agreed it, kept in your own private repository. Everything is built and checked against it. When a person joins later, your agent reads it and asks only what is new."
+unit-001536,unit-of-governance-type,parameter
+unit-001536,value,"A text naming whether a collaborative updates repository was built as approved, set by the step that builds it."
+unit-001536,technical-statement,"The `report-step-result` line, recorded beside `collaborative-updates-approval`. It MUST be CONFIRMED or FIXED only when `collaborative-updates-readme`, the dataset of areas, its copies, `collaborative-updates-program` and, where approved, the shared folder exist as `collaborative-updates-approval` states, the `repository-visibility` is private, nobody but the people approved can open the repository or folder, no file or access listed for removal is left, and nothing else was made. A task declared before its program is merged is no fault. It MUST be WAITING where only a backup, a service's answer or a `pull-request` merge is awaited, otherwise ACTION, naming each fault and what the `owner` does."
+unit-001536,governed-by,unit-000001
+unit-001536,permission,unit-000049
+unit-001536,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001536,dependency,unit-000190
+unit-001536,dependency,unit-001533
+unit-001536,dependency,unit-001532
+unit-001536,dependency,unit-001535
+unit-001536,dependency,unit-000194
+unit-001536,dependency,unit-000056
+unit-001536,dependency,unit-000047
+unit-001536,member-of,unit-000142
+unit-001536,value-type,text
+unit-001536,cardinality,exactly-one
+unit-001536,explanation,"One line that says whether everything was made as you agreed. If something is missing, it names it and says what you can do."
