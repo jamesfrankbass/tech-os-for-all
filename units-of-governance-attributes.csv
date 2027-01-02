@@ -3552,16 +3552,18 @@ unit-000282,runs,unit-000230
 unit-000282,part-of,unit-000225
 unit-000282,predecessor,unit-000281
 unit-000242,unit-of-governance-type,parameter
-unit-000242,value,"A text naming the accepted requests in the order they will be worked, set by the step that lists them."
-unit-000242,technical-statement,Holds the result line rule `report-step-result` gives.
+unit-000242,value,"A text naming the accepted and in-progress requests in the order they will be worked, set by the step that lists them."
+unit-000242,technical-statement,"Holds the result line rule `report-step-result` gives, and each `request` the agent added because its issue is not open yet."
 unit-000242,governed-by,unit-000001
 unit-000242,permission,unit-000049
 unit-000242,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000242,dependency,unit-000190
 unit-000242,dependency,unit-000214
+unit-000242,dependency,unit-000210
 unit-000242,member-of,unit-000209
 unit-000242,value-type,text
 unit-000242,cardinality,exactly-one
+unit-000242,explanation,"The list of everything you have accepted, in the order it will be done. The agent makes it at the start of a round of work, and adds anything you settled that has no public note yet."
 unit-000243,unit-of-governance-type,parameter
 unit-000243,value,"A text naming a closing batch's pull request and one request's last commit in it, set by the step that drafts the batch."
 unit-000243,technical-statement,"Form: the pull request's number, a slash, the request's issue number, an at sign, and the 40-character ID of that request's last commit when the cards are presented or, where a card left or a commit message was rewritten since, its last commit then, each `patch-identity` still as its card showed. One value for each request in the batch, in the batch's order. It has no value where no request could be made final."
