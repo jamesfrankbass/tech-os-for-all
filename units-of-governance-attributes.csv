@@ -13783,8 +13783,8 @@ unit-001156,allowed-value,repository
 unit-001156,allowed-value,both
 unit-001156,explanation,"Where a new way of working will be approved: in the shared rulebook, in your own, or in both. If you may change the shared one, new steps go there first and then into yours, unless you say no or nobody else could use them."
 unit-001157,unit-of-governance-type,process-step
-unit-001157,value,Find out whether a briefed process exists already. Ask an owner who may write to the catalogue whether one it lacks is for it too.
-unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes nearly like it. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, unless the host shows it, suggesting no; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination`."
+unit-001157,value,"Find out whether a briefed process exists already. Say that one the catalogue lacks is built there first, where its owner may write there."
+unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes nearly like it. In one message it MUST say what it searched and found and, given that access, that one the `catalogue` lacks is built there first. It MUST ask, with suggested answers, what is open: that access, unless the host shows it, suggesting no; and whether one found is meant. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination`."
 unit-001157,governed-by,unit-000001
 unit-001157,permission,unit-000049
 unit-001157,name-evidence,unit-000072: An imperative verb names the action.
@@ -13797,6 +13797,7 @@ unit-001157,needs,unit-000575
 unit-001157,produces,unit-001156
 unit-001157,status,active
 unit-001157,performer,agent
+unit-001157,explanation,"Before new steps are written, the agent looks whether they exist already. It tells you what it found and where the new steps will be built, and asks only what it cannot find out itself."
 unit-001158,unit-of-governance-type,call-activity
 unit-001158,value,Run `settle-process-destination`.
 unit-001158,technical-statement,Call activity in `conduct-session`.
