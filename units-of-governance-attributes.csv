@@ -24394,3 +24394,18 @@ unit-001532,dependency,unit-000441
 unit-001532,dependency,unit-000439
 unit-001532,member-of,unit-000142
 unit-001532,explanation,"The program that reads each update sent, checks it, records it and answers the sender. It runs by itself at least every hour. Because one program does all the writing, nothing is lost, doubled or overwritten."
+unit-001533,unit-of-governance-type,definition
+unit-001533,value,The file of a collaborative updates repository that tells each agent how to read and send updates.
+unit-001533,technical-statement,"This list is its template; whoever builds the repository fills each part from the settings. Its parts: what the `collaborative-updates-repository` is for, and that everyone with access sees all; `collaborative-updates-settings`; when an agent reads and sends; how to read the tables; how to send, with the exact text of an `issue`; each attribute of a `collaborative-update`, with its meaning and how many; the names of the datasets an update may cite; what `collaborative-updates-program` answers; and how a person is added. It changes only by a `pull-request`, its settings only where the `owner` approved the change."
+unit-001533,governed-by,unit-000001
+unit-001533,permission,unit-000049
+unit-001533,name-evidence,unit-000077: Readme is the host's term for the file that explains a repository.
+unit-001533,dependency,unit-001530
+unit-001533,dependency,unit-001531
+unit-001533,dependency,unit-000054
+unit-001533,dependency,unit-001529
+unit-001533,dependency,unit-001532
+unit-001533,dependency,unit-000047
+unit-001533,dependency,unit-000056
+unit-001533,member-of,unit-000142
+unit-001533,explanation,"The page an agent reads first in the shared repository. It says what the place is for, when to read and send, and exactly how. An agent that has never been there can take part after reading it."
