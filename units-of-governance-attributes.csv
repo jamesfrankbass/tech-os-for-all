@@ -24505,3 +24505,23 @@ unit-001538,produces,unit-001534
 unit-001538,status,active
 unit-001538,performer,agent
 unit-001538,explanation,"Your agent first checks whether you already have a place that does this. If not, it works out the areas, names, people and folder from what it can read, and puts them in one table for you."
+unit-001539,unit-of-governance-type,process-step
+unit-001539,value,Correct or approve the table. Open the account and the private repository it names.
+unit-001539,technical-statement,"The agent MUST show `collaborative-updates-checklist` whole, in one message, saying what a yes approves: each `register-entry`, everything to be built or removed, each invitation, each `agent-instruction-file` line. Where a reply changes a value, it MUST show again every name made from it. In that stop, it MUST guide each `owner-action` by `guide-each-screen`: an organisation as `host-account`, its members without access by default; the private `repository`, created with a readme; and letting `agent-connection` reach it. What stands MUST NOT be asked for. The last reply sets `collaborative-updates-approval`. Where nothing differs from the last approval, this step has no cause to run."
+unit-001539,governed-by,unit-000001
+unit-001539,permission,unit-000049
+unit-001539,name-evidence,unit-000072: An imperative verb names the action.
+unit-001539,dependency,unit-000573
+unit-001539,dependency,unit-000160
+unit-001539,dependency,unit-000460
+unit-001539,dependency,unit-000146
+unit-001539,dependency,unit-000145
+unit-001539,dependency,unit-000147
+unit-001539,member-of,unit-000142
+unit-001539,needs,unit-001534
+unit-001539,produces,unit-001535
+unit-001539,produces,unit-000420
+unit-001539,status,active
+unit-001539,performer,person
+unit-001539,manual-reason,"Only the owner can say who may see what, and only a person may open an account at the host. This safeguard stops an agent sharing private matters by its own choice."
+unit-001539,explanation,"You read the table once and change or agree it. In the same sitting you open the account and the private repository, one screen at a time. An agent may not open accounts, and who sees your news is yours to decide."
