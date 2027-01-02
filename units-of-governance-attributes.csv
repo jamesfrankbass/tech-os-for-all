@@ -22288,7 +22288,7 @@ unit-001367,dependency,unit-000047
 unit-001367,member-of,unit-001149
 unit-001368,unit-of-governance-type,governance-process
 unit-001368,value,Confirm each repository an estate needs is ready before work starts.
-unit-001368,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `repository` that holds the `estate-register`, the `reference-repository` and each `session-repository` of one `tech-estate`; `adopt-catalogue` makes the first. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `least-privilege-secret`. It MUST hold at most one stop for the `owner`, beside the agent connection, each `owner-action` and each message to paste. A person or agent added later is a further run."
+unit-001368,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `governance-repository`, the `reference-repository` and each `session-repository` of one `tech-estate`; `adopt-catalogue` makes the first. A `collaborative-updates-repository` is confirmed by `confirm-collaborative-updates-repository`, a run of its own. Where, when and how it runs: as `confirm-estate-register` states. It applies each rule whose `rule-execution` names it; its steps meet `register-checks`, `keep-register-private`, `no-secret-in-register`, `guide-each-screen` and `least-privilege-secret`. It MUST hold at most one stop for the `owner`, beside the agent connection, each `owner-action` and each message to paste. A person or agent added later is a further run."
 unit-001368,governed-by,unit-000001
 unit-001368,permission,unit-000049
 unit-001368,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
@@ -22310,6 +22310,9 @@ unit-001368,dependency,unit-000460
 unit-001368,dependency,unit-000539
 unit-001368,dependency,unit-000047
 unit-001368,dependency,unit-000160
+unit-001368,dependency,unit-001557
+unit-001368,dependency,unit-001530
+unit-001368,dependency,unit-001543
 unit-001368,explanation,"Checks that each repository your setup needs exists and is ready, before any work starts in it. Work put in the wrong place is hard to move later. It runs after the registers."
 unit-001369,unit-of-governance-type,call-activity
 unit-001369,value,Run `connect-agent-account`.
