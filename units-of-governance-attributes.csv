@@ -23849,3 +23849,22 @@ unit-001499,produces,unit-001493
 unit-001499,status,active
 unit-001499,performer,agent
 unit-001499,explanation,"The agent makes the changes you agreed, and only those. It looks at each place again first, and leaves it alone if something has changed since. A place where work may still be going on is not deleted. What only you can do goes on a list for you."
+unit-001500,unit-of-governance-type,process-step
+unit-001500,value,"Do each act the list names, one screen at a time. Say what each screen then shows."
+unit-001500,technical-statement,"Where `environment-change-list` leaves the `owner` nothing, the agent MUST ask nothing. Otherwise it MUST guide each act by rule `guide-each-screen`, and have the owner check the name before deletion. A secret MUST go straight into the provider's field. The agent MUST then read each environment back and give one `register-entry` for each decided on, a new `record` alone included, none for one not yet made or deleted unrecorded: as decided, its `environment-finding` correct where each change, each opened repository's account, and all else readable, reads so, delete where an agreed deletion is not done, otherwise update; once deleted, status=retired alone."
+unit-001500,governed-by,unit-000001
+unit-001500,permission,unit-000049
+unit-001500,name-evidence,unit-000072: An imperative verb names the action.
+unit-001500,dependency,unit-000047
+unit-001500,dependency,unit-000460
+unit-001500,dependency,unit-000002
+unit-001500,dependency,unit-001488
+unit-001500,member-of,unit-001378
+unit-001500,needs,unit-001492
+unit-001500,needs,unit-001493
+unit-001500,produces,unit-001494
+unit-001500,produces,unit-000420
+unit-001500,status,active
+unit-001500,performer,person
+unit-001500,manual-reason,Only the owner can sign in to their own accounts and change a setting that the provider lets no agent change.
+unit-001500,explanation,"You do the few things only you can do, one screen at a time, and say what you see. The agent guides you and then checks each place itself. Before you delete anything, you check its name. If nothing is left for you, you are asked nothing."
