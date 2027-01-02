@@ -25701,3 +25701,18 @@ unit-001642,status,active
 unit-001642,performer,agent
 unit-001642,member-of,unit-001562
 unit-001642,explanation,"A separate helper hides harmless test faults. A check that misses its own is not trusted, because it would miss a real one as well."
+unit-001643,unit-of-governance-type,process-step
+unit-001643,value,Judge every element by today's guidance. Say whether it works and whether it is still right.
+unit-001643,technical-statement,"Each `script`, process, program and setting MUST be read whole, starting with the security audit itself, and followed to what it runs. What others made is judged as one: origin, version, known weaknesses and what confines it; where it handles secrets or outside text, read too. Of a mailbox or data store, only its settings and who has access are read. The agent MAY share them out among several agents, each a `fresh-agent`. It MUST judge each by every requirement that covers it, and give both answers with evidence. That something exists, runs or passed before is no evidence."
+unit-001643,governed-by,unit-000001
+unit-001643,permission,unit-000049
+unit-001643,name-evidence,unit-000072: An imperative verb names the action.
+unit-001643,dependency,unit-000042
+unit-001643,dependency,unit-001393
+unit-001643,needs,unit-001577
+unit-001643,needs,unit-001576
+unit-001643,produces,unit-001582
+unit-001643,status,active
+unit-001643,performer,agent
+unit-001643,member-of,unit-001562
+unit-001643,explanation,"Every process, script, program and setting of your own is read in full and gets its answers: does it work, and is it still the right way. Of a mailbox only the settings are read, never the messages. That it was fine last time does not count."
