@@ -4242,8 +4242,8 @@ unit-000316,dependency,unit-000315
 unit-000316,dependency,unit-000050
 unit-000316,member-of,unit-001149
 unit-000317,unit-of-governance-type,definition
-unit-000317,value,"The chance that an estate asset fails, is lost, leaks, costs more than needed or planned, or cannot be left."
-unit-000317,technical-statement,"It has five kinds. Outage: the `estate-asset` does not work when it is needed. Loss: its data, or every way into it, is gone and cannot be restored. Leak: someone its `owner` did not allow reads or uses it. Cost: it costs its owner more than the owner needs or agreed to pay, as when its fee rises or it is paid for unused or twice. Lock-in: it cannot be replaced without loss of data or of work done with it."
+unit-000317,value,"The chance that an estate asset fails, is lost, leaks, costs more than needed or planned, or binds its owner to one provider."
+unit-000317,technical-statement,"It has five kinds. Outage: the `estate-asset` does not work when it is needed. Loss: its data, or every way into it, is gone and cannot be restored. Leak: someone its `owner` did not allow reads or uses it. Cost: it costs its owner more than the owner needs or agreed to pay, as when its fee rises or it is paid for unused or twice. Lock-in: replacing it, or its provider, would lose data or work done with it, or take so much money or time that the provider can dictate terms."
 unit-000317,governed-by,unit-000001
 unit-000317,permission,unit-000049
 unit-000317,name-evidence,unit-000069: Appropriateness: tech risk is the everyday term for the harm technology can do to the work that relies on it.
@@ -4306,16 +4306,17 @@ unit-000320,dependency,unit-000375
 unit-000320,member-of,unit-001149
 unit-000320,scope,wherever-adopted
 unit-000321,unit-of-governance-type,rule
-unit-000321,value,Each estate asset must be replaceable at another provider without loss of the owner's data.
-unit-000321,technical-statement,"For each `estate-asset`, its `owner` MUST be able to take out all data the owner put into it or made with it, in a format that another provider's software reads."
+unit-000321,value,Each estate asset must be replaceable at another provider without loss of the owner's data or way of working.
+unit-000321,technical-statement,"For each `estate-asset`, an `ai-agent` included, its `owner` MUST be able to take out all data the owner put into it or made with it, in a format that another provider's software reads. Where another party supplies the asset, the owner MUST also keep, outside that party's services, each instruction, setting and program, secrets apart, made by or for the owner that the work done with the asset needs, or a description from which it can be made again elsewhere."
 unit-000321,governed-by,unit-000001
 unit-000321,permission,unit-000049
 unit-000321,name-evidence,unit-000071: Names the rule by the constraint it states.
-unit-000321,rationale,"An estate asset that holds data in a form only its provider reads cannot be left (lock-in), so its owner must accept every price rise (cost) and loses the data if the provider closes (loss)."
+unit-000321,rationale,"An estate asset that holds data in a form only its provider reads, or the only copy of how its owner works with it, cannot be left (lock-in), so its owner must accept every price rise (cost) and loses what it holds if the provider closes (loss)."
 unit-000321,rule-execution,unit-000318
 unit-000321,dependency,unit-000316
 unit-000321,dependency,unit-000047
 unit-000321,dependency,unit-000317
+unit-000321,dependency,unit-000050
 unit-000321,member-of,unit-001149
 unit-000321,scope,wherever-adopted
 unit-000322,unit-of-governance-type,rule
