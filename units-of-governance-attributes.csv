@@ -22839,3 +22839,13 @@ unit-001444,dependency,unit-000317
 unit-001444,dependency,unit-000047
 unit-001444,dependency,unit-000152
 unit-001444,member-of,unit-001149
+unit-001445,unit-of-governance-type,definition
+unit-001445,value,"The quality of a feature or function that would continue to run after its owner has died, with nobody acting in the owner's place."
+unit-001445,technical-statement,"It shows that a `tech-risk` resting on user input is an `eliminated-tech-risk`. Running means doing its work, not only starting. The test asks what would stop it if its `owner`, and anyone acting for the owner, did nothing more: a user input left undone, or a payment, password, key, outside service or storage limit that ends or runs out with nothing automatic to replace it. A start by a schedule is not user input. Passing requires that each such cause was looked for and none found; one left unchecked means not passed. The result holds only on the day tested."
+unit-001445,governed-by,unit-000001
+unit-001445,permission,unit-000049
+unit-001445,name-evidence,unit-000069: Appropriateness: set and forget is the everyday term for a thing that needs no attention once it is set up.
+unit-001445,dependency,unit-000317
+unit-001445,dependency,unit-001444
+unit-001445,dependency,unit-000047
+unit-001445,member-of,unit-001149
