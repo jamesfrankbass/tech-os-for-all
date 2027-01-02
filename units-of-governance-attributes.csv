@@ -25489,3 +25489,15 @@ unit-001624,dependency,unit-001580
 unit-001624,contains,unit-001623
 unit-001624,member-of,unit-001562
 unit-001624,explanation,The result of looking for signs that someone is already in.
+unit-001625,unit-of-governance-type,process-step
+unit-001625,value,Read the sign-in and activity records. Name each entry that no record explains.
+unit-001625,technical-statement,"It MUST cover sign-ins, new accounts and keys, changed rules such as mail forwarding, new tasks and programs, and gaps in the records themselves, since the last run or, on the first, as far back as they go. A sign closes only when explained or recovered. A missing or short record is not checked. Entries fitting the usual address and hours of a person are listed once, to confirm. It MUST save the evidence whole, for the `owner` alone to read, before anything changes it. An agent under suspicion MUST NOT do this step."
+unit-001625,governed-by,unit-000001
+unit-001625,permission,unit-000049
+unit-001625,name-evidence,unit-000072: An imperative verb names the action.
+unit-001625,dependency,unit-000047
+unit-001625,produces,unit-001623
+unit-001625,status,active
+unit-001625,performer,agent
+unit-001625,member-of,unit-001562
+unit-001625,explanation,"Intruders often stay quiet for weeks. This reads the records of who came in and names what does not fit. It changes nothing, and only saves the evidence."
