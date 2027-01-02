@@ -25391,7 +25391,7 @@ unit-001615,member-of,unit-001562
 unit-001615,explanation,Your automatic tasks run with your keys. This checks that nobody else can change what they do. It only looks and changes nothing.
 unit-001616,unit-of-governance-type,governance-process
 unit-001616,value,Check whether an automation or outside code could be taken over.
-unit-001616,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each changed automation. Suggested `security-check-interval`: 7. It starts from `cis-controls`."
+unit-001616,technical-statement,"A `security-check`. Alone, it also has cause to run on each changed automation. Suggested `security-check-interval`: 7. It starts from `cis-controls`."
 unit-001616,governed-by,unit-000001
 unit-001616,permission,unit-000049
 unit-001616,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
@@ -25399,7 +25399,7 @@ unit-001616,dependency,unit-001579
 unit-001616,dependency,unit-001575
 unit-001616,dependency,unit-001563
 unit-001616,output,unit-001614
-unit-001616,status,placeholder
+unit-001616,status,active
 unit-001616,member-of,unit-000115
 unit-001616,member-of,unit-001562
 unit-001616,explanation,"Check whether an automation or outside code could be taken over. It runs as often as you choose, and tells you what it finds and what it could not check."
