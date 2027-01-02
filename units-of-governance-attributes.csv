@@ -25402,3 +25402,11 @@ unit-001616,status,placeholder
 unit-001616,member-of,unit-000115
 unit-001616,member-of,unit-001562
 unit-001616,explanation,"Check whether an automation or outside code could be taken over. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001617,unit-of-governance-type,call-activity
+unit-001617,value,Run `find-hijack-risk`.
+unit-001617,technical-statement,Call activity in `check-hijack-risk`.
+unit-001617,governed-by,unit-000001
+unit-001617,permission,unit-000049
+unit-001617,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001617,runs,unit-001615
+unit-001617,part-of,unit-001616
