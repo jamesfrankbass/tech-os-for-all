@@ -19692,7 +19692,7 @@ unit-001172,dependency,unit-000145
 unit-001172,dependency,unit-001390
 unit-001173,unit-of-governance-type,rule
 unit-001173,value,"Each decision or correction an owner sends as owner that would alter a record, register, dataset, program or instruction file must be treated as change."
-unit-001173,technical-statement,"Binds each message from the `owner`, unless as a `repository-user`. A decision or correction that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow sharing it; until then, and where the person ends the work, it stays open. The agent MUST put each one that may be shared to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
+unit-001173,technical-statement,"Binds each message from the `owner`, unless as a `repository-user`. A decision or correction that would alter a `unit-of-governance`, `register`, dataset, program or `agent-instruction-file` is a change, and `session-state` holds it; a question, a stop, an approval of a drafted change, and use as `repository-user` states, are none. Its exact text MUST be drafted in that `session` and shared once rules `one-issue-per-request`, `triage-before-work`, `work-in-queue-order` and `settle-destination-before-work` allow it; where the person ends the work, it stays open. The agent MUST put each one that may be shared to the `owner` before step `confirm-session-goal`; after a yes there, none is put."
 unit-001173,governed-by,unit-000001
 unit-001173,permission,unit-000049
 unit-001173,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19714,6 +19714,8 @@ unit-001173,dependency,unit-000087
 unit-001173,dependency,unit-000217
 unit-001173,dependency,unit-000218
 unit-001173,dependency,unit-001160
+unit-001173,dependency,unit-000302
+unit-001173,explanation,"This rule says that when you decide or correct something that alters a rule, a list or a tool, the agent treats it as real work and writes the new text in that same conversation. You do not have to ask for it separately. Questions do not count."
 unit-001176,unit-of-governance-type,rule
 unit-001176,value,Each session that changes a repository must have a fresh agent check what it will touch against every binding rule before its first draft.
 unit-001176,technical-statement,"Before the first draft, an `ai-agent` with fresh context MUST check each record, dataset and program a `session` changing a `repository` will touch against every `rule` binding it and each `request` and `session-state` on that subject. Each fault within `session-goal` MUST be repaired before that draft. One in a binding `rule` MUST be repaired first, as its own `request`, once `triage-before-work` and `work-in-queue-order` allow. Where the `owner` declines, or it is an `adopted-record` (repaired through its `catalogue`), the draft proceeds, naming it. `hold-session-goal` governs the others. Where no fresh agent can start, the agent MUST check itself and say so."
