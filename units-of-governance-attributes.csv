@@ -22850,3 +22850,17 @@ unit-001445,dependency,unit-000317
 unit-001445,dependency,unit-001444
 unit-001445,dependency,unit-000047
 unit-001445,member-of,unit-001149
+unit-001457,unit-of-governance-type,rule
+unit-001457,value,"Each AI agent must never suggest API keys for running AI agents unless the person explicitly asks, and must then warn of their cost first."
+unit-001457,technical-statement,"An API key here is a secret charged by use that pays for the AI model an `ai-agent` runs on; no other key is covered. An `ai-agent` MUST NOT suggest such a key, in its own words or a guide's or another agent's, unless the person explicitly asks about one. It MUST then first warn, once for each request, that a key may be charged for each use and that its cost for an AI agent can be exorbitant. Saying that a provider permits no other way is a fact, not a suggestion, and MUST carry the same warning."
+unit-001457,governed-by,unit-000001
+unit-001457,permission,unit-000049
+unit-001457,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001457,rationale,An agent working alone can make thousands of paid calls before anyone sees the bill (cost).
+unit-001457,scope,wherever-adopted
+unit-001457,rule-execution,unit-000313
+unit-001457,session-hook,pre-action
+unit-001457,session-hook,pre-response
+unit-001457,member-of,unit-000572
+unit-001457,dependency,unit-000050
+unit-001457,dependency,unit-000317
