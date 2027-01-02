@@ -14380,7 +14380,7 @@ unit-000802,dependency,unit-000311
 unit-000802,dependency,unit-000302
 unit-000803,unit-of-governance-type,definition
 unit-000803,value,A folder that holds one session's written state and a copy of every file made or received in it.
-unit-000803,technical-statement,"One folder for one run of `conduct-session`, kept after the run closes. A `session` that continues the run uses the same folder. Its name is the date the run opened, then the title agreed under `agree-session-title`, in lower case with hyphens."
+unit-000803,technical-statement,"One folder for one run of `conduct-session`, kept after the run closes. A `session` that continues the run uses the same folder. Its name is the date the run opened, then the session's title, in lower case with hyphens. Until a title is agreed under `agree-session-title`, it is the one proposed; the folder MUST be renamed when the title changes."
 unit-000803,governed-by,unit-000001
 unit-000803,permission,unit-000049
 unit-000803,name-evidence,unit-000069: Transparency: names the folder by what it belongs to.
@@ -14388,6 +14388,7 @@ unit-000803,member-of,unit-000572
 unit-000803,dependency,unit-000313
 unit-000803,dependency,unit-000302
 unit-000803,dependency,unit-000802
+unit-000803,explanation,"One folder that keeps everything from one conversation with your agent: where things stand, and each file made or received. Another conversation that carries on the same work uses the same folder. It is named by date and title."
 unit-000804,unit-of-governance-type,rule
 unit-000804,value,Each goal session or grill session must keep its state and a copy of every file made or received in one folder.
 unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the `session-repository` its agent is assigned to, once `repository-proof-state` shows its test file, and until then in the `file-store` or, with none or an agent holding `use-only` yes, one place its program keeps; folders kept there MUST then move. It MUST NOT be public. It MUST hold `session-state` and a copy of each file, put there when made or received, or, where the host refuses its size, a note of its place. It MUST hold no secret (`no-secret-in-register`). Code, and any other file another `repository` holds, MUST NOT be copied."
