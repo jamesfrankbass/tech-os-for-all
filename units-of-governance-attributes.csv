@@ -25572,3 +25572,11 @@ unit-001631,status,placeholder
 unit-001631,member-of,unit-000115
 unit-001631,member-of,unit-001562
 unit-001631,explanation,"Check whether everything could be brought back after a loss. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001632,unit-of-governance-type,call-activity
+unit-001632,value,Run `find-recovery-gap`.
+unit-001632,technical-statement,Call activity in `check-recovery-gap`.
+unit-001632,governed-by,unit-000001
+unit-001632,permission,unit-000049
+unit-001632,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001632,runs,unit-001630
+unit-001632,part-of,unit-001631
