@@ -25994,3 +25994,20 @@ unit-001666,rule-execution,unit-001647
 unit-001666,scope,wherever-adopted
 unit-001666,member-of,unit-001562
 unit-001666,explanation,The list of your weak points is itself a secret. It stays in one place that only you and those you choose can open.
+unit-001667,unit-of-governance-type,rule
+unit-001667,value,"Each pause without asking must be in a proven breach, once the process for recovering an asset is active and rehearsed."
+unit-001667,technical-statement,"Where a red finding, no `planted-fault`, proves that a `scheduled-task` or `ai-agent` is misused, another agent MAY pause it without asking, and MUST at once tell the `owner` or `successor`. A risk is no misuse. Until the process for recovering an asset is active and the `owner` saw a pause rehearsed on a copy, it MUST ask. It MUST first save evidence, unless delay harms. It MUST ask before it cancels a key, closes public access, deletes, restores, spends, changes a password or contacts others. Logs go on. A suspect agent MUST NOT investigate itself. `nist-sp-800-61` is the standard."
+unit-001667,governed-by,unit-000001
+unit-001667,permission,unit-000049
+unit-001667,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001667,dependency,unit-001578
+unit-001667,dependency,unit-000437
+unit-001667,dependency,unit-000050
+unit-001667,dependency,unit-000047
+unit-001667,dependency,unit-000416
+unit-001667,dependency,unit-001565
+unit-001667,rationale,"Minutes count in a break-in, yet a hasty deletion or a false alarm can do more harm than the intruder (leak, loss)."
+unit-001667,rule-execution,unit-001647
+unit-001667,scope,wherever-adopted
+unit-001667,member-of,unit-001562
+unit-001667,explanation,"Once the recovery process is in use and you have seen a pause rehearsed on a copy, your agent may pause a task or another agent in a real break-in without asking. It tells you at once. Until then it asks. Everything that cannot be undone still waits for your yes."
