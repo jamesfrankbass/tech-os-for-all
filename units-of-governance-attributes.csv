@@ -25661,3 +25661,19 @@ unit-001639,value-type,text
 unit-001639,cardinality,exactly-one
 unit-001639,member-of,unit-001562
 unit-001639,explanation,"Your decision on each finding: repair it, call it a false alarm, or leave it until a day you name."
+unit-001640,unit-of-governance-type,process-step
+unit-001640,value,Read today's official guidance on security. Write down what it asks of this estate.
+unit-001640,technical-statement,"Two agents, each a `fresh-agent`, MUST work apart from the current editions of official sources, read that day, among them `cis-controls`, `nist-csf`, `iso-iec-27002` where its text is at hand, the makers of what the estate uses, the security and breach-notice rules of the `owner`'s country and industry, without legal advice, and recent attack reports. Each MUST ask whether these sources are still right, and see no earlier statement or method. What could not be read, or no record states, is not checked. The agent MUST join both, settle each difference at the source, and list each requirement with its source."
+unit-001640,governed-by,unit-000001
+unit-001640,permission,unit-000049
+unit-001640,name-evidence,unit-000072: An imperative verb names the action.
+unit-001640,dependency,unit-001393
+unit-001640,dependency,unit-001563
+unit-001640,dependency,unit-001564
+unit-001640,dependency,unit-001568
+unit-001640,dependency,unit-000047
+unit-001640,produces,unit-001577
+unit-001640,status,active
+unit-001640,performer,agent
+unit-001640,member-of,unit-001562
+unit-001640,explanation,"Your agent looks up what good protection means today, before it judges anything. Two helpers do it separately, so that one mistake does not pass unseen."
