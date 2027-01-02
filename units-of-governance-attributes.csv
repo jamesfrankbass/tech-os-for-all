@@ -23988,3 +23988,11 @@ unit-001505,contains,unit-001492
 unit-001505,contains,unit-001495
 unit-001505,contains,unit-000421
 unit-001505,explanation,"What you have in hand when the check is over. It says whether the places are confirmed, and gives the list, the comparison and your decisions in full. The next check reads it, so that you are not asked again what you have already decided, except for a deletion still to be done."
+unit-001506,unit-of-governance-type,call-activity
+unit-001506,value,Run `connect-agent-account`.
+unit-001506,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001506,governed-by,unit-000001
+unit-001506,permission,unit-000049
+unit-001506,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001506,runs,unit-000170
+unit-001506,part-of,unit-001504
