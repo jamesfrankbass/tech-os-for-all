@@ -22933,8 +22933,8 @@ unit-001432,dependency,unit-000303
 unit-001432,dependency,unit-001421
 unit-001432,dependency,unit-000273
 unit-001436,unit-of-governance-type,rule
-unit-001436,value,"Each lesson a session shows must be kept in its written state, with a record proposed at final approval to prevent a repeat."
-unit-001436,technical-statement,"Where `session-state` is kept and a stop other than final approval, or the work so far, shows a lesson, `session-state` MUST hold it, and final approval MUST propose the `record` that would keep it from happening again. A lesson is a fault in how the session was run that another session could repeat; a finding on the work that the session itself closes is none. The proposal MUST stand apart from what the person is asked to approve, and only a yes that names it accepts it."
+unit-001436,value,"Each lesson a session shows must be kept in its written state, with a finished record shown at final approval to prevent a repeat."
+unit-001436,technical-statement,"Where `session-state` is kept and a stop other than final approval, or the work so far, shows a lesson, `session-state` MUST hold it, and final approval MUST show the `record` that would prevent it, drafted whole and checked as the rest, with merge, park or drop as its answers. A lesson is a fault in how the session was run that another session could repeat; a finding on the work that the session itself closes is none. It MUST stand apart from the other items; only a yes naming it merges it, with the rest; unmentioned, it stays in `session-state`."
 unit-001436,governed-by,unit-000001
 unit-001436,permission,unit-000049
 unit-001436,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -22945,6 +22945,7 @@ unit-001436,session-hook,pre-response
 unit-001436,member-of,unit-001392
 unit-001436,dependency,unit-000578
 unit-001436,dependency,unit-000002
+unit-001436,explanation,"This rule says that when something goes wrong in how a conversation was run, the agent writes it down. At the end it shows you a finished rule that would stop it happening again. You choose: put it in place, keep it for later, or drop it."
 unit-001386,unit-of-governance-type,definition
 unit-001386,value,"The work already agreed or authorised for a request before its change is drafted, in its exact words and values."
 unit-001386,technical-statement,"What the person asking or the `owner` agreed for a `request` before its change is drafted, or drafted again: each wording, `parameter`, other value, decision with its reason and option refused, with each thing built and test result behind them. The latest agreement counts, and the `owner`'s comes first. A `grill-result` for that `request` whose `grill-authorisation` is authorise is such work, its items recorded as not reviewed included. Anything else neither of them agreed is not."
