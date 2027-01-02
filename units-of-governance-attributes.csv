@@ -22884,3 +22884,16 @@ unit-001441,scope,wherever-adopted
 unit-001441,session-hook,person-message
 unit-001441,session-hook,pre-action
 unit-001441,session-hook,pre-response
+unit-001442,unit-of-governance-type,rule
+unit-001442,value,Each goal check or build proof that rests on something the agent ran must quote the output lines that show it.
+unit-001442,technical-statement,"Applies to each line of `goal-evidence` and each measured or inferred result in `build-verification`. Where the agent ran something, that line or result MUST quote each line of output that shows the result, and no more, unchanged but for a secret or private detail, which MUST be replaced by a mark. Where no output shows it, the agent MUST say so and what it saw."
+unit-001442,governed-by,unit-000001
+unit-001442,permission,unit-000049
+unit-001442,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001442,rationale,"A result given without the output it rests on has to be taken on trust, and a wrong one is found late (cost)."
+unit-001442,rule-execution,unit-000313
+unit-001442,dependency,unit-000577
+unit-001442,dependency,unit-000625
+unit-001442,member-of,unit-000295
+unit-001442,scope,wherever-adopted
+unit-001442,session-hook,pre-response
