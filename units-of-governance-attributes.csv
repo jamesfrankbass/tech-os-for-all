@@ -22979,3 +22979,18 @@ unit-001446,dependency,unit-000668
 unit-001446,dependency,unit-000690
 unit-001446,dependency,unit-000354
 unit-001446,scope,wherever-adopted
+unit-001447,unit-of-governance-type,rule
+unit-001447,value,"Each combined view must name every dataset of its group it shows nothing from, and why, or count those the reader may not see."
+unit-001447,technical-statement,"Each time it is opened, a `combined-view` MUST name each member it shows no `record` of or could not read whole, with the reason: it has none yet, the reader's choice selects none, it has no `dataset-view`, or what could not be read. A member not built yet counts as having none yet and MUST NOT stop the view being made. Of members withheld from this reader it MUST say only how many. Where it cannot read which datasets are its members, it MUST say so and MUST NOT look complete. An answer to an `ai-agent` MUST hold the same."
+unit-001447,governed-by,unit-000001
+unit-001447,permission,unit-000049
+unit-001447,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001447,rationale,Whoever reads a list with a silent gap takes it for complete (loss).
+unit-001447,rule-execution,unit-000384
+unit-001447,member-of,unit-001380
+unit-001447,dependency,unit-000965
+unit-001447,dependency,unit-000002
+unit-001447,dependency,unit-000688
+unit-001447,dependency,unit-000050
+unit-001447,dependency,unit-001458
+unit-001447,scope,wherever-adopted
