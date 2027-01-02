@@ -25206,3 +25206,15 @@ unit-001599,dependency,unit-001580
 unit-001599,contains,unit-001598
 unit-001599,member-of,unit-001562
 unit-001599,explanation,The result of looking for known weaknesses in what the estate runs.
+unit-001600,unit-of-governance-type,process-step
+unit-001600,value,Compare each program and device with the published lists of known weaknesses. Look for earlier use of each that attackers are known to use.
+unit-001600,technical-statement,"It MUST compare the version that runs, and each installed but unused, and cover programs, parts taken from others, and devices. A weakness on `cisa-kev` is one in use; for it the agent MUST look for an earlier break-in. Software its maker no longer repairs, and a repair waiting for a restart, are findings."
+unit-001600,governed-by,unit-000001
+unit-001600,permission,unit-000049
+unit-001600,name-evidence,unit-000072: An imperative verb names the action.
+unit-001600,dependency,unit-001570
+unit-001600,produces,unit-001598
+unit-001600,status,active
+unit-001600,performer,agent
+unit-001600,member-of,unit-001562
+unit-001600,explanation,"Old programs have weaknesses that attackers know about. This finds them, and looks for signs that one was already used. It only looks and changes nothing."
