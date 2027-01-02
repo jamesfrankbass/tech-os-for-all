@@ -20140,7 +20140,7 @@ unit-001203,value-type,text
 unit-001203,cardinality,exactly-one
 unit-001204,unit-of-governance-type,parameter
 unit-001204,value,"A text naming the deepest reason why the subject of a grill is wanted, set by the person."
-unit-001204,technical-statement,"One sentence, put to the person for agreement with the why answers. Words the agent proposed MUST be marked as proposed until the person agrees them. Where the person agrees it and adds to it, that is a correction: the agent MUST restate it as one sentence that holds what they added, in their words. `session-intent` quotes the person; this is the sentence the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
+unit-001204,technical-statement,"One sentence, put to the person for agreement with the why answers. Words the agent proposed MUST be marked as proposed until the person agrees them. Where the person agrees it and adds to it, that is a correction: the agent MUST restate it as one sentence that holds what they added, in their words; that sentence then counts as agreed. `session-intent` quotes the person; this is the sentence the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
 unit-001204,governed-by,unit-000001
 unit-001204,permission,unit-000049
 unit-001204,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -20149,6 +20149,7 @@ unit-001204,dependency,unit-000605
 unit-001204,member-of,unit-000604
 unit-001204,value-type,text
 unit-001204,cardinality,exactly-one
+unit-001204,explanation,"One sentence that says the deepest reason why you want something. The agent suggests it, and you agree or correct it. It keeps the work aimed at the real problem and not only at what you noticed first."
 unit-001205,unit-of-governance-type,parameter
 unit-001205,value,"A text naming the fewest why answers given before the agent may put a root cause for agreement unasked, set by the owner."
 unit-001205,technical-statement,"A whole number of at least 1, written in digits. Suggested value, which holds where none was set: 3. `session-intent`, quoted as answer 1, counts as one. Where a why stays open, the root cause is put sooner."
