@@ -24091,3 +24091,24 @@ unit-001515,dependency,unit-000210
 unit-001515,dependency,unit-000047
 unit-001515,dependency,unit-000002
 unit-001515,dependency,unit-000056
+unit-001516,unit-of-governance-type,rule
+unit-001516,value,Each AI agent environment must stay until the owner has said that the environments to be kept are correct.
+unit-001516,technical-statement,"Binds each removal of an `ai-agent-environment`, used or not: its deletion, and its `record` becoming `retired`. A yes to one (`approve-irreversible-item-alone`) counts only where the same reply says that every environment not itself proposed for deletion is correct. The agent MUST ask for both together, and only once its own check gives each of those the `environment-finding` correct, with no `test-environment-access` open or failed. Until then it MUST show each deletion as not yet to be decided; the environment counts as kept, and MAY keep its secrets despite `confine-environment-access`. An unread one holds up every deletion, despite `settle-agent-environment`."
+unit-001516,governed-by,unit-000001
+unit-001516,permission,unit-000049
+unit-001516,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001516,dependency,unit-001480
+unit-001516,dependency,unit-000002
+unit-001516,dependency,unit-000045
+unit-001516,dependency,unit-000047
+unit-001516,dependency,unit-001501
+unit-001516,dependency,unit-001502
+unit-001516,dependency,unit-001488
+unit-001516,dependency,unit-001498
+unit-001516,dependency,unit-000783
+unit-001516,dependency,unit-000317
+unit-001516,member-of,unit-001378
+unit-001516,rationale,"An old environment removed before the new ones are proven leaves work with no place to run, and too many changes at once confuse the person, who may then remove the wrong one (outage, loss)."
+unit-001516,rule-execution,unit-001504
+unit-001516,scope,wherever-adopted
+unit-001516,explanation,"Old places stay until you have said that every place you keep works and is right, so that work always has somewhere to run. Until then an old one is only listed as waiting, and may keep its secrets. You say both at once: that the places you keep are right, and yes to each old one by name."
