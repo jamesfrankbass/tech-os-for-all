@@ -25881,3 +25881,12 @@ unit-001656,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001656,runs,unit-001606
 unit-001656,part-of,unit-001647
 unit-001656,predecessor,unit-001650
+unit-001657,unit-of-governance-type,call-activity
+unit-001657,value,Run `check-unsafe-setting`.
+unit-001657,technical-statement,Call activity in `audit-estate-security`.
+unit-001657,governed-by,unit-000001
+unit-001657,permission,unit-000049
+unit-001657,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001657,runs,unit-001611
+unit-001657,part-of,unit-001647
+unit-001657,predecessor,unit-001650
