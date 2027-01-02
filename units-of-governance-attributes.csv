@@ -23795,3 +23795,22 @@ unit-001495,member-of,unit-001378
 unit-001495,value-type,text
 unit-001495,cardinality,exactly-one
 unit-001495,explanation,"The last word on the check: confirmed, waiting or action. Confirmed means every place is as you decided and each changed one passed its test. Waiting means only a test is still to come. Action means something is wrong or not done, and it names what."
+unit-001496,unit-of-governance-type,process-step
+unit-001496,value,"List each environment of the AI agent, with what it opens. Name each place you could not read."
+unit-001496,technical-statement,"The agent MUST read the provider's cloud setups, the folders in which its program holds a `session` on each reachable machine, and its records in the `ai-agent-environment-register` on the `main-branch`. Folders for single sessions with one `purpose` count as one, their lowest common folder; any in the temporary folder MUST be left out. What one opens MUST be read from settings that limit it, else from what its sessions within `review-interval` opened, never by trying a `repository`. It MUST read any picture the `owner` sent of a place only they see. It MUST NOT show a secret or change anything."
+unit-001496,governed-by,unit-000001
+unit-001496,permission,unit-000049
+unit-001496,name-evidence,unit-000072: An imperative verb names the action.
+unit-001496,dependency,unit-000302
+unit-001496,dependency,unit-001481
+unit-001496,dependency,unit-000148
+unit-001496,dependency,unit-000350
+unit-001496,dependency,unit-001019
+unit-001496,dependency,unit-000145
+unit-001496,dependency,unit-000047
+unit-001496,member-of,unit-001378
+unit-001496,needs,unit-000147
+unit-001496,produces,unit-001490
+unit-001496,status,active
+unit-001496,performer,agent
+unit-001496,explanation,"The first look. The agent finds each place it works in, on every machine it can reach and in the cloud, and notes what was opened there. It changes nothing and shows no secret. Where it cannot look, it says so and says what would help."
