@@ -25854,3 +25854,12 @@ unit-001653,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001653,runs,unit-001591
 unit-001653,part-of,unit-001647
 unit-001653,predecessor,unit-001650
+unit-001654,unit-of-governance-type,call-activity
+unit-001654,value,Run `check-excess-access`.
+unit-001654,technical-statement,Call activity in `audit-estate-security`.
+unit-001654,governed-by,unit-000001
+unit-001654,permission,unit-000049
+unit-001654,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001654,runs,unit-001596
+unit-001654,part-of,unit-001647
+unit-001654,predecessor,unit-001650
