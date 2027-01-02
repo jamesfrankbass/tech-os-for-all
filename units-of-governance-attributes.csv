@@ -22962,3 +22962,20 @@ unit-001459,dependency,unit-000047
 unit-001459,dependency,unit-000050
 unit-001459,dependency,unit-000690
 unit-001459,scope,wherever-adopted
+unit-001446,unit-of-governance-type,rule
+unit-001446,value,Each dataset that joins a view group must stay readable only by those who could already read it.
+unit-001446,technical-statement,"A `view-group` lets nobody read anything. A `combined-view` MUST show each person or `ai-agent` who is not the `owner` only what a latest approval, naming that reader beside that dataset, lets them read: a `dataset-approval` or `dataset-view-approval`. A reader and a member merely in one approval is not enough. Every other member, and each value worked out from it, MUST be withheld from that reader until the owner allows it, asked apart. Where the view cannot tell its readers apart, it MUST show only what all of them may read. Joining MUST NOT add an `access-holder`."
+unit-001446,governed-by,unit-000001
+unit-001446,permission,unit-000049
+unit-001446,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001446,rationale,"An agent let into one view would read each dataset that joins later, and nobody would have decided that (leak)."
+unit-001446,rule-execution,unit-000384
+unit-001446,member-of,unit-001380
+unit-001446,dependency,unit-001458
+unit-001446,dependency,unit-000965
+unit-001446,dependency,unit-000047
+unit-001446,dependency,unit-000050
+unit-001446,dependency,unit-000668
+unit-001446,dependency,unit-000690
+unit-001446,dependency,unit-000354
+unit-001446,scope,wherever-adopted
