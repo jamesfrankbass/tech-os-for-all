@@ -23782,3 +23782,16 @@ unit-001494,member-of,unit-001378
 unit-001494,value-type,text
 unit-001494,cardinality,exactly-one
 unit-001494,explanation,"What you did on each screen and what you saw afterwards. You give it while the agent guides you, one screen at a time. The agent then knows what is done and what is still open. Never put a password or key in it."
+unit-001495,unit-of-governance-type,parameter
+unit-001495,value,"A text naming whether each AI agent environment opens only what it may, set by the step that tests it."
+unit-001495,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when no environment is unread and undecided, each one kept was read again and is as decided, each changed one passed its test, and each deletion agreed is done; WAITING, naming each changed environment not yet tested, where nothing else is open; ACTION, naming each environment and what is wrong, unread, not done or not decided, otherwise. It MUST name each secret not read, and each `session`, timed task and place the last part of `environment-list` names; none of these alone stops CONFIRMED."
+unit-001495,governed-by,unit-000001
+unit-001495,permission,unit-000049
+unit-001495,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001495,dependency,unit-000190
+unit-001495,dependency,unit-000302
+unit-001495,dependency,unit-001490
+unit-001495,member-of,unit-001378
+unit-001495,value-type,text
+unit-001495,cardinality,exactly-one
+unit-001495,explanation,"The last word on the check: confirmed, waiting or action. Confirmed means every place is as you decided and each changed one passed its test. Waiting means only a test is still to come. Action means something is wrong or not done, and it names what."
