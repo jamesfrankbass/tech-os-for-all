@@ -26141,3 +26141,18 @@ unit-001676,rule-execution,unit-001647
 unit-001676,scope,wherever-adopted
 unit-001676,member-of,unit-001562
 unit-001676,explanation,"Once a place outside your estate is set up, it tells you when a check stops running. Until then each report says that it is missing."
+unit-001677,unit-of-governance-type,rule
+unit-001677,value,Each new or changed record on a subject that a recognised published standard covers must name that standard.
+unit-001677,technical-statement,"Binds a `record` added, or whose text is changed, after this rule took effect. The agent MUST search for a standard in force that an official body publishes for the subject. Where one fits, its definition MUST be in collection `terminology-sources`, and the record MUST name it in `dependency`, and the `request` its section. Where the record departs from it, the `request` MUST say how and why. Where none is found, the request MUST say so. A standard is a starting point; it MUST NOT be taken as proof that the record is right."
+unit-001677,governed-by,unit-000001
+unit-001677,permission,unit-000049
+unit-001677,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001677,dependency,unit-000002
+unit-001677,dependency,unit-000114
+unit-001677,dependency,unit-000026
+unit-001677,dependency,unit-000210
+unit-001677,rationale,"Rules made up where a tested standard exists miss what others learned, and nobody can compare them (leak)."
+unit-001677,rule-execution,unit-000792
+unit-001677,scope,wherever-adopted
+unit-001677,member-of,unit-000620
+unit-001677,explanation,"Where the world already has an accepted standard for something, your rules say which one they follow. You can then see where yours differ, and why."
