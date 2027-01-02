@@ -23671,3 +23671,16 @@ unit-001488,allowed-value,correct
 unit-001488,allowed-value,update
 unit-001488,allowed-value,delete
 unit-001488,explanation,"The result of the last check of a place, in one word. Correct means it is as it should be. Update means something must change. Delete means it is to go. It is set again at each check, and shows you where something is left to do."
+unit-001489,unit-of-governance-type,definition
+unit-001489,value,The attribute on an AI agent environment's record stating the day of its last check.
+unit-001489,technical-statement,"Key `environment-finding-date`. Value: the day on which `environment-finding` was settled, as four-digit year, two-digit month and two-digit day joined by hyphens."
+unit-001489,governed-by,unit-000001
+unit-001489,permission,unit-000049
+unit-001489,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the date of a finding."
+unit-001489,dependency,unit-000004
+unit-001489,dependency,unit-001488
+unit-001489,dependency,unit-001480
+unit-001489,member-of,unit-000108
+unit-001489,value-type,text
+unit-001489,cardinality,exactly-one
+unit-001489,explanation,"The day on which a place was last checked. It is written at each check, also where nothing had changed. It tells you how old the result is, and so how far you can rely on it."
