@@ -24989,3 +24989,13 @@ unit-001580,dependency,unit-000145
 unit-001580,dependency,unit-000047
 unit-001580,member-of,unit-001562
 unit-001580,explanation,"The result of one check, with the most urgent things first. It never says that all is safe, only what was looked at and what was found."
+unit-001581,unit-of-governance-type,parameter
+unit-001581,value,"A text naming how many hours a security check may be overdue before its owner is told, set by the owner."
+unit-001581,technical-statement,"A whole number of hours, in digits. Suggested value, which holds where none was set: 2, so that a daily check is missed 26 hours after its last run. Each whole audit MUST judge whether it still fits."
+unit-001581,governed-by,unit-000001
+unit-001581,permission,unit-000049
+unit-001581,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001581,value-type,text
+unit-001581,cardinality,exactly-one
+unit-001581,member-of,unit-001562
+unit-001581,explanation,How long a check may stay silent before you hear that it did not run. The suggested time follows no published standard.
