@@ -25297,3 +25297,15 @@ unit-001607,permission,unit-000049
 unit-001607,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001607,runs,unit-001605
 unit-001607,part-of,unit-001606
+unit-001608,unit-of-governance-type,parameter
+unit-001608,value,"A text naming each safety setting that is off or outdated, set by the step that looks for it."
+unit-001608,technical-statement,"One `security-finding` for each, or none found, with all that a `security-check-report` holds."
+unit-001608,governed-by,unit-000001
+unit-001608,permission,unit-000049
+unit-001608,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001608,dependency,unit-001574
+unit-001608,dependency,unit-001580
+unit-001608,value-type,text
+unit-001608,cardinality,exactly-one
+unit-001608,member-of,unit-001562
+unit-001608,explanation,"What this check found, and how much it was able to look at."
