@@ -26072,3 +26072,15 @@ unit-001671,rule-execution,unit-001647
 unit-001671,scope,wherever-adopted
 unit-001671,member-of,unit-001562
 unit-001671,explanation,Every demand your audit makes can be followed back to who published it. A hidden test shows whether the reading was thorough.
+unit-001672,unit-of-governance-type,rule
+unit-001672,value,Each security audit must prove with planted tests that it would notice a real threat.
+unit-001672,technical-statement,"Beside one `planted-fault` for each check, the agent that plants MUST plant: one unregistered element for each register the estate keeps; for the whole audit, one clean item that looks like a fault; and one copy of a check that works but is outdated. None may run, be called, or enter a dataset except through its own program. They MUST differ from those of the last audit. The audit is incomplete where an element or the outdated check was missed; where the clean item was reported, its check is not checked."
+unit-001672,governed-by,unit-000001
+unit-001672,permission,unit-000049
+unit-001672,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001672,dependency,unit-001578
+unit-001672,rationale,An audit that finds nothing may be one that sees nothing (leak).
+unit-001672,rule-execution,unit-001647
+unit-001672,scope,wherever-adopted
+unit-001672,member-of,unit-001562
+unit-001672,explanation,"The audit is tested too. Hidden test items show whether it notices what is missing, what is old and what is harmless."

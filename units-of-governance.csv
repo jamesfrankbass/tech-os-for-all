@@ -1628,3 +1628,4 @@ unit-001668,audit-by-reading-only
 unit-001669,prove-each-protection
 unit-001670,report-unchecked-element
 unit-001671,trace-security-requirement
+unit-001672,test-security-audit
