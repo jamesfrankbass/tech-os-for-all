@@ -11439,7 +11439,7 @@ unit-000588,scope,wherever-adopted
 unit-000588,session-hook,pre-action
 unit-000590,unit-of-governance-type,rule
 unit-000590,value,Each session goal must stay as stated until the person changes it or accepts a change the agent proposed.
-unit-000590,technical-statement,"`session-goal` MUST change only where the person changes it or accepts a change the agent proposed. Every action in a `goal-session` or `grill-session` MUST serve it or be one that another rule requires. Any other idea, fault or task MUST be written in `session-state` as set aside and named once to the person. Where a message from the person states a different outcome, that is the new `session-goal`, restated with its checks, and the agent MUST say so in one line. The agent MAY ask which holds only where it cannot tell."
+unit-000590,technical-statement,"`session-goal` MUST change only where the person changes it or accepts a proposed change. Every action in a `goal-session` or `grill-session` MUST serve it or a rule. Any other idea, fault or task MUST be set aside in `session-state` and named once, at a stop already due, suggesting build, park or drop; until answered it gets no `issue`, unless a rule requires one. Urgent harm MUST be named at once. A different outcome the person states is the new `session-goal`, restated with its checks, and named in one line; the agent MAY ask only where unclear which holds."
 unit-000590,governed-by,unit-000001
 unit-000590,permission,unit-000049
 unit-000590,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -11449,10 +11449,12 @@ unit-000590,dependency,unit-000576
 unit-000590,dependency,unit-000310
 unit-000590,dependency,unit-000311
 unit-000590,dependency,unit-000578
+unit-000590,dependency,unit-000054
 unit-000590,member-of,unit-000572
 unit-000590,scope,wherever-adopted
 unit-000590,session-hook,person-message
 unit-000590,session-hook,pre-action
+unit-000590,explanation,"This rule keeps a conversation on the goal you agreed. If the agent has another idea or spots another fault, it writes it down and mentions it once, when it is speaking to you anyway. Only you can change the goal."
 unit-000591,unit-of-governance-type,rule
 unit-000591,value,Each goal session or grill session must keep a written state from which a new session could continue its work alone.
 unit-000591,technical-statement,"In a `goal-session` or `grill-session`, `session-state` MUST be written when work on `session-goal` starts, and brought up to date whenever a step ends, the person decides something, an approach is rejected or the next action changes. It MUST hold no secret, as rule `no-secret-in-register` defines one."
