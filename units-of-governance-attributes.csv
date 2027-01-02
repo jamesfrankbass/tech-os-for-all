@@ -23574,3 +23574,20 @@ unit-001482,allowed-value,governance
 unit-001482,allowed-value,reference
 unit-001482,allowed-value,operations
 unit-001482,explanation,"A word that says what sort of repositories a place may open: the shared rulebook, repositories that follow it, reference material, or everyday work. It is set once for each place. It lets you and the agent see at a glance whether a repository belongs there."
+unit-001483,unit-of-governance-type,definition
+unit-001483,value,The attribute on an AI agent environment's record naming which kind of machine its sessions run on.
+unit-001483,technical-statement,"Key `machine-kind`. Value: computer, a machine a person uses by hand; server, a `server` the owner holds; cloud, a machine the agent's provider starts for a `session`."
+unit-001483,governed-by,unit-000001
+unit-001483,permission,unit-000049
+unit-001483,name-evidence,"unit-000069: Appropriateness: kind is the everyday word for a class of item, and machine states what is classed."
+unit-001483,dependency,unit-000004
+unit-001483,dependency,unit-000436
+unit-001483,dependency,unit-000302
+unit-001483,dependency,unit-001480
+unit-001483,member-of,unit-000108
+unit-001483,value-type,enum
+unit-001483,cardinality,exactly-one
+unit-001483,allowed-value,computer
+unit-001483,allowed-value,server
+unit-001483,allowed-value,cloud
+unit-001483,explanation,"Says which sort of machine a place runs on: a computer somebody uses by hand, a server you hold, or the provider's cloud. It is kept with each place, because where a place runs decides what it can reach and how it is changed."
