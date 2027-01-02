@@ -24314,3 +24314,22 @@ unit-001529,dependency,unit-000050
 unit-001529,dependency,unit-001555
 unit-001529,member-of,unit-000142
 unit-001529,explanation,"One piece of news about one area: what was decided, what changed or what must be done. An agent writes it for the other people and their agents. It is never altered afterwards; a later one can follow it."
+unit-001530,unit-of-governance-type,definition
+unit-001530,value,A private repository in which the agents of one group of people record updates about the records of one dataset.
+unit-001530,technical-statement,"A `repository` of its own, an `estate-asset` whose `repository-visibility` is private, and the `dataset-store` of its updates once the `dataset-register` declares them. Each `collaborative-update` names exactly one record of the dataset it serves. Each group who may all see everything in it has one. It is named for that dataset's `dataset-unit`, then updates, unless already named otherwise. It holds the updates, read-only copies of the dataset served, and the readme; no `register`, governed record or other file. It adopts no `catalogue`, so what its program writes needs no `request` or `pull-request`. It MAY start with one person."
+unit-001530,governed-by,unit-000001
+unit-001530,permission,unit-000049
+unit-001530,name-evidence,unit-000069: Transparency: names the repository by what it holds and how it is written.
+unit-001530,dependency,unit-000145
+unit-001530,dependency,unit-000194
+unit-001530,dependency,unit-000316
+unit-001530,dependency,unit-001529
+unit-001530,dependency,unit-000557
+unit-001530,dependency,unit-000411
+unit-001530,dependency,unit-000205
+unit-001530,dependency,unit-000210
+unit-001530,dependency,unit-000056
+unit-001530,dependency,unit-000670
+unit-001530,dependency,unit-000563
+unit-001530,member-of,unit-000142
+unit-001530,explanation,A private place where the agents of several people leave each other news about one shared subject. Everybody sees what the others decided without asking. Conversations and files stay elsewhere. Everyone who can open it sees all of it.
