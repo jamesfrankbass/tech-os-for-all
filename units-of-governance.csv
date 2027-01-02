@@ -1614,3 +1614,4 @@ unit-001654,excess-access-check
 unit-001655,known-vulnerability-check
 unit-001656,public-exposure-check
 unit-001657,unsafe-setting-check
+unit-001658,hijack-risk-check

@@ -25890,3 +25890,12 @@ unit-001657,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001657,runs,unit-001611
 unit-001657,part-of,unit-001647
 unit-001657,predecessor,unit-001650
+unit-001658,unit-of-governance-type,call-activity
+unit-001658,value,Run `check-hijack-risk`.
+unit-001658,technical-statement,Call activity in `audit-estate-security`.
+unit-001658,governed-by,unit-000001
+unit-001658,permission,unit-000049
+unit-001658,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001658,runs,unit-001616
+unit-001658,part-of,unit-001647
+unit-001658,predecessor,unit-001650
