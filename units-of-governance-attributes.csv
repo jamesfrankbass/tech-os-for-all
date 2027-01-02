@@ -23538,3 +23538,16 @@ unit-001474,dependency,unit-000311
 unit-001474,dependency,unit-000582
 unit-001474,dependency,unit-001207
 unit-001474,explanation,"In a session where no idea is being questioned and nothing lasting is being built, the agent does not put its why questions to you unless you ask. This keeps a quick answer or a small task from being held up."
+unit-001480,unit-of-governance-type,definition
+unit-001480,value,"A place where an AI agent's sessions run: a folder on a computer, a folder on a server, or a cloud setup."
+unit-001480,technical-statement,"It is what a `session` starts in, with the folder, the repositories and the secrets open to it there. What a provider calls an environment, a project or a workspace is one where a `session` starts in it, its ID shown or not. An app, an account or a `repository` is none. It belongs to one `ai-agent`: a folder in which two agents work is one for each. Where its sessions do not show which agent ran them, it counts as that of the agent running the process, which MUST say so. Its `owner` declares it in one `record`."
+unit-001480,governed-by,unit-000001
+unit-001480,permission,unit-000049
+unit-001480,name-evidence,unit-000069: Appropriateness: environment is the usual computing word for the setup in which work runs.
+unit-001480,dependency,unit-000302
+unit-001480,dependency,unit-000145
+unit-001480,dependency,unit-000050
+unit-001480,dependency,unit-000047
+unit-001480,dependency,unit-000002
+unit-001480,member-of,unit-001378
+unit-001480,explanation,"The place where your AI agent works: a folder on your computer, a folder on a server, or a setup in the cloud. Each one opens certain repositories and secrets and no others. Keeping them apart stops work on one subject from touching another. You choose one each time you start a session."
