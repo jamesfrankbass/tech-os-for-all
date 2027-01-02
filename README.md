@@ -56,7 +56,7 @@ In a private repository that adopted this catalogue, ask your agent to "run `con
 
 ## Review what you rely on
 
-In a private repository that holds such a register, ask your agent to run the review. Your agent looks at each thing in the register where it is held, and changes nothing while it looks. It writes a private report of what is still as declared, what differs, what it could not see, the monthly cost, what falls due within 60 days, and which scheduled tasks failed. Where something needs your answer, it asks once, with everything in one message, and writes in the register only what you approve. A review is due every 30 days, or at the interval you set, up to 60. Nothing starts it by itself.
+In a private repository that holds such a register, ask your agent to "run `review-tech-estate`". Your agent looks at each thing in the register where it is held, and changes nothing while it looks. It writes a private report of what is still as declared, what differs, what it could not see, the monthly cost, what falls due within 60 days, which scheduled tasks failed or stopped, and which assets no recent backup report covers. Where something needs your answer, it asks once, with everything in one message, and writes in the register only what you approve. A review is due every 30 days, or at the interval you set, up to 60. Ask for it then, or at any time.
 
 ## Run work on a server you control
 

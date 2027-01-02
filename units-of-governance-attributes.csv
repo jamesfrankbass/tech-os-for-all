@@ -895,7 +895,7 @@ unit-000089,member-of,unit-000111
 unit-000089,scope,wherever-adopted
 unit-000090,unit-of-governance-type,rule
 unit-000090,value,"Each founding merge must pass the validator, have the owner's decision on every card, and be independently reviewed; a verified adoption needs one decision only."
-unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags. It MUST have one approve decision on every decision card, files included; or, where it is an `adoption` for which step `confirm-catalogue-adoption` has shown the catalogue commit to be on the catalogue's main branch and the copy to equal it apart from the record prefix and the validation workflow's flags, one approve decision on the adoption as a whole. It MUST have one review by an agent that meets what rule `independent-ai-agent-assessment` requires of an assessing agent, except such an adoption, which needs none."
+unit-000090,technical-statement,"A founding merge MUST pass `python3 -I validate.py` with the repository's flags. It MUST have one approve decision on every decision card, files included; or, where step `confirm-catalogue-adoption` has shown it to be an `adoption`, one approve decision on the adoption as a whole. It MUST have one review by an agent that meets what rule `independent-ai-agent-assessment` requires of an assessing agent, except such an adoption, which needs none."
 unit-000090,governed-by,unit-000001
 unit-000090,permission,unit-000049
 unit-000090,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -908,6 +908,7 @@ unit-000090,dependency,unit-000200
 unit-000090,dependency,unit-000086
 unit-000090,member-of,unit-000111
 unit-000090,scope,wherever-adopted
+unit-000090,explanation,"Says what must happen before a rulebook first goes into a repository. Its own check must pass, you decide on every part, and an agent that did not write it reviews it. Where you take a shared rulebook without changing its rules, one yes from you is enough, because each part was reviewed before."
 unit-000091,unit-of-governance-type,rule
 unit-000091,value,Each review-round rule must apply only from the first review round after a repository's founding merge.
 unit-000091,technical-statement,"Rules `reserve-record-ids`, `one-change-per-commit`, `assess-dependants-on-edit`, `decide-each-change`, `independent-ai-agent-assessment`, `one-issue-per-request` MUST NOT apply to a founding merge."
@@ -2469,7 +2470,7 @@ echo ""CONFIRMED: repository $INPUT_REPOSITORY_NAME exists and is $2.""
 unit-000199,explanation,"A script looks for your repository on the host and creates it if it is not there. It also checks that it is as private or as public as you chose. It runs as soon as you have given your answers, because every later step needs a place to work in."
 unit-000200,unit-of-governance-type,process-step
 unit-000200,value,"Confirm the main branch holds the foundation file. Adopt the catalogue if it does not, then remove the branch the adoption used."
-unit-000200,technical-statement,"Before copying, it MUST show the connected account may administer the repository, which has not moved; `adoption-approval` is yes; `catalogue-commit` is on `catalogue-repository`'s main; the repository holds only its first file; the catalogue holds only files `file-allowlist` names; and the copy equals the catalogue's files, except prefix and workflow flags, and passes its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto main's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
+unit-000200,technical-statement,"Before copying, it MUST show the connected account may administer the repository, which has not moved; `adoption-approval` is yes; the repository holds only its first file; the catalogue holds only files `file-allowlist` names; and the founding merge would be an `adoption` of `catalogue-repository` at `catalogue-commit` and would pass its validator. It MUST NOT merge where a founding branch or pull request records another adoption. The founding merge MUST add exactly FOUNDATION.md, validator, tables, workflow and README, onto main's commit, by pull request, closing an issue recording that approval. Its result MUST be as `catalogue-adoption-state` states."
 unit-000200,governed-by,unit-000001
 unit-000200,permission,unit-000049
 unit-000200,name-evidence,unit-000072: An imperative verb names the action.
@@ -8494,7 +8495,7 @@ unit-000463,dependency,unit-000047
 unit-000463,member-of,unit-001382
 unit-000464,unit-of-governance-type,definition
 unit-000464,value,The attribute on a design value's record stating the amount its owner chose.
-unit-000464,technical-statement,"Key `amount`. Value: the amount of the `design-value`, as text. It MUST be written as the `script` of step `confirm-page-design` states for its kind; that step gives ACTION where it is not. A colour is written as # and six digits or lower-case letters a to f, or eight for the colour of a shadow, and is the colour used where a page is shown light."
+unit-000464,technical-statement,"Key `amount`. Value: the amount of the `design-value`, as text. It MUST be written as the `script` of step `confirm-page-design` states for its kind and, where it is a colour, its role; that step gives ACTION where it is not. A colour is the one used where a page is shown light."
 unit-000464,governed-by,unit-000001
 unit-000464,permission,unit-000049
 unit-000464,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the amount of a design value."
@@ -8504,6 +8505,7 @@ unit-000464,dependency,unit-000042
 unit-000464,member-of,unit-000108
 unit-000464,value-type,text
 unit-000464,cardinality,at-most-one
+unit-000464,explanation,"The exact amount you chose for one part of how your pages look, such as a colour or a text size. It stands once, in the one list of your design choices from which the look of every page is built, so you change it there. For a colour, this is the one used when a page is shown light."
 unit-000465,unit-of-governance-type,definition
 unit-000465,value,The attribute on a design value's record stating the amount used where a page is shown dark.
 unit-000465,technical-statement,"Key `dark-amount`. Value: the colour, written as `amount` is, that replaces `amount` where the page asks for a dark page, or where the reader's device asks for one and the page does not ask for a light page. A `design-value` whose kind is colour MUST hold it, and any other MUST NOT; step `confirm-page-design` gives ACTION where that does not hold."
@@ -11577,12 +11579,13 @@ unit-000596,member-of,unit-000572
 unit-000596,status,active
 unit-000596,performer,agent
 unit-000604,unit-of-governance-type,collection
-unit-000604,value,A collection of the records about testing a plan or record by question.
+unit-000604,value,A collection of the records about testing a plan or idea by question.
 unit-000604,technical-statement,Collection. Members are the records whose `member-of` names this record.
 unit-000604,governed-by,unit-000001
 unit-000604,permission,unit-000049
 unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000604,dependency,unit-000032
+unit-000604,explanation,A group that gathers every part of the rulebook about testing a plan or idea by asking questions. It sets no rule itself. It is there so that you or your agent can find all the parts on that subject in one place.
 unit-000608,unit-of-governance-type,parameter
 unit-000608,value,"A choice naming what the person decides on a grill draft, set by the person."
 unit-000608,technical-statement,"authorise: the result stands as shown, proposed items included; one unmentioned merges too, marked not reviewed, unless `limit-group-approval`, `keep-session-lesson` or a finding bars it. Each item rejected, deferred or altered without its new text leaves. One conflicting with their answer replaces it only where named. This yes covers merging the rest, each part's `issue`, left-out items' included, and, where shown, putting it in use and updating the owner's `repository`, and no other action `ask-before-irreversible-action` covers. change: it faults the whole, or alters items without approving the rest; the agent MUST correct and ask again. stop: the grill ends unauthorised."
@@ -11668,7 +11671,7 @@ unit-000607,cardinality,exactly-one
 unit-000607,dependency,unit-001204
 unit-000607,explanation,"The first written version of what you and the agent agreed, with every weak spot found in it. Questions you left open are listed too, each with the answer the agent suggests. The finished work is then made from this."
 unit-000609,unit-of-governance-type,definition
-unit-000609,value,"A plan or record as agreed and made in a grill, with its why answers, root cause, decisions and the person's authorisation."
+unit-000609,value,"A plan or idea as agreed and made in a grill, with its why answers, root cause, decisions and the person's authorisation."
 unit-000609,technical-statement,"The output of `conduct-grill-session`, never a summary of it. Rule `deliver-output-every-run` says how it is given when a value is missing."
 unit-000609,governed-by,unit-000001
 unit-000609,permission,unit-000049
@@ -11680,7 +11683,7 @@ unit-000609,contains,unit-001203
 unit-000609,contains,unit-001204
 unit-000609,contains,unit-001454
 unit-000609,member-of,unit-000604
-unit-000609,explanation,"What you end up with after being questioned on a plan: the whole plan as agreed and made, why you wanted it, and your yes. It is the full thing, never a short version of it."
+unit-000609,explanation,"What you end up with after being questioned on a plan or idea: the whole of it as agreed and made, why you wanted it, and your yes. It is the full thing, never a short version of it."
 unit-000610,unit-of-governance-type,governance-process
 unit-000610,value,"Question the person until the plan is agreed, then make it whole."
 unit-000610,technical-statement,"A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or idea the person presented, as `grill-session` states; its result is that subject as agreed and made. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over with no outcome to agree is not a grill."
@@ -13939,19 +13942,19 @@ unit-000767,part-of,unit-000313
 unit-000767,predecessor,unit-000599
 unit-000768,unit-of-governance-type,parameter
 unit-000768,value,"A text naming the issue that records what a person asked for, set by the step that captures the ask."
-unit-000768,technical-statement,"The number and link of the `issue` that records each `request` in the `opening-message`, whether this run opened it or found it, and its `request-status`. It MUST NOT hold a secret."
+unit-000768,technical-statement,"The number and link of the `issue` that records each `request` in the `opening-message`, whether this run opened it or found it. It MUST NOT hold a secret."
 unit-000768,governed-by,unit-000001
 unit-000768,permission,unit-000049
 unit-000768,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000768,dependency,unit-000054
 unit-000768,dependency,unit-000210
 unit-000768,dependency,unit-000575
-unit-000768,dependency,unit-000211
 unit-000768,member-of,unit-000209
 unit-000768,value-type,text
 unit-000768,cardinality,exactly-one
+unit-000768,explanation,"Points to the note that records what you asked for, by its number and link. The step that writes or finds that note fills it in. Whoever works on your ask later can then go straight to what you asked for. It never holds a secret."
 unit-000769,unit-of-governance-type,process-step
-unit-000769,value,Open one issue that records the ask in the person's own words. Do it before anything drafted for it is shared.
+unit-000769,value,"Find the open issue that records the ask, or open one in the person's own words. Do it before anything drafted for it is shared."
 unit-000769,technical-statement,"Where an open `issue` already records the ask, the agent MUST take it and open none. Else it MUST open one, holding the person's exact words, why, and what shows the `request` is complete, and MUST leave out each secret and private detail. An ask for separate outcomes MUST become one `issue` for each. Where others can read the repository, rule `one-issue-per-request` says when to ask, drafting going on meanwhile. Where the `owner`'s words tell the agent to go ahead, they are its `triage`, as rule `triage-before-work` states, and the agent MUST record it and quote them on the `issue`."
 unit-000769,governed-by,unit-000001
 unit-000769,permission,unit-000049
@@ -13968,7 +13971,7 @@ unit-000769,prerequisite,unit-000170
 unit-000769,status,active
 unit-000769,performer,agent
 unit-000769,dependency,unit-000057
-unit-000769,explanation,"The agent writes down what you asked for, in your own words, in one note, before work on it is shared. It leaves out anything private. If you told it to go ahead, that is written there too. It opens no second note where one exists."
+unit-000769,explanation,"The agent finds the open note that already records what you asked for or, with none, opens one in your own words, before work on it is shared. It leaves out anything private. If you told it to go ahead, that is written there too. It opens no new note while an open one holds the same ask."
 unit-000770,unit-of-governance-type,definition
 unit-000770,value,"A statement of which issue records an ask, how the owner triaged it, how the change was checked, and whether it was closed."
 unit-000770,technical-statement,The output of `handle-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
@@ -14425,7 +14428,7 @@ unit-000803,dependency,unit-000302
 unit-000803,dependency,unit-000802
 unit-000803,explanation,"One folder that keeps everything from one conversation with your agent: where things stand, and each file made or received. Another conversation that carries on the same work uses the same folder. It is named by date and title."
 unit-000804,unit-of-governance-type,rule
-unit-000804,value,Each goal session or grill session must keep its state and a copy of every file made or received in one folder.
+unit-000804,value,"Each goal or grill session must keep one folder: its state and files, or an oversized file's place, except secrets, code and other repositories' files."
 unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the `session-repository` its agent is assigned to, once `repository-proof-state` shows its test file, and until then in the `file-store` or, with none or an agent holding `use-only` yes, one place its program keeps; folders kept there MUST then move. It MUST NOT be public. It MUST hold `session-state` and a copy of each file, put there when made or received, or, where the host refuses its size, a note of its place. It MUST hold no secret (`no-secret-in-register`). Code, and any other file another `repository` holds, MUST NOT be copied."
 unit-000804,governed-by,unit-000001
 unit-000804,permission,unit-000049
@@ -14446,6 +14449,7 @@ unit-000804,dependency,unit-000376
 unit-000804,dependency,unit-000145
 unit-000804,dependency,unit-001355
 unit-000804,dependency,unit-001390
+unit-000804,explanation,"Each conversation that works toward a goal, or questions you on a plan or idea, keeps one folder in the private place for your conversations. It holds notes of where the work stands and each file when made or received, or its place where too big. Nothing gets lost. Secrets, code and files another repository holds stay out."
 unit-001163,unit-of-governance-type,definition
 unit-001163,value,"A text telling AI agents what to do or leave undone beyond one session, held by no record yet."
 unit-001163,technical-statement,A text whose wording the `owner` has agreed. It counts as the owner's words of the day its wording was agreed; a `record` approved later takes its place.
@@ -14635,8 +14639,8 @@ unit-000814,scope,wherever-adopted
 unit-000814,dependency,unit-000050
 unit-000814,dependency,unit-000011
 unit-000815,unit-of-governance-type,rule
-unit-000815,value,Each build that an earlier session planned must have its goal checked against the owner's exact words there before it starts.
-unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there what the `owner` wrote, not a summary of it, before `build-specification` is written, and that text MUST quote the words each check rests on, except a check a `rule` requires. Where the words and the plan differ, the words hold, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
+unit-000815,value,Each build planned in an earlier session must have its goal first checked against the exact words there of a person the agent works for.
+unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there the words of the `owner`, or of a person it works for as rule `obey-no-outside-text` states, not a summary of them, before `build-specification` is written, and that text MUST quote the words each check rests on, except a check a `rule` requires. Where the words and the plan differ, the words hold, the `owner`'s first, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
 unit-000815,governed-by,unit-000001
 unit-000815,permission,unit-000049
 unit-000815,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14648,8 +14652,10 @@ unit-000815,scope,wherever-adopted
 unit-000815,dependency,unit-000302
 unit-000815,dependency,unit-000582
 unit-000815,dependency,unit-000047
+unit-000815,dependency,unit-001164
 unit-000815,dependency,unit-000622
 unit-000815,dependency,unit-000010
+unit-000815,explanation,"When something is planned in one conversation and built in another, the agent first reads what you, or the person it works for, wrote there, not a retold version. Each check of the finished thing rests on those words, unless the rulebook asks for the check. A plan changes each time it is retold, and the wrong thing is built."
 unit-000817,unit-of-governance-type,definition
 unit-000817,value,A program that checks that each response holds its required parts before the person relies on it.
 unit-000817,technical-statement,"It checks only that each part rule `order-response-parts` requires is there, in its order. It sends back a `response` that lacks one or holds them out of order, saying which, at most twice; then it lets the next through, marked incomplete. It cannot show that the agent obeyed a rule, and MUST NOT be named as proof of that. It leaves alone each response that rule does not bind."
@@ -14698,7 +14704,7 @@ unit-000819,dependency,unit-000578
 unit-000819,dependency,unit-000376
 unit-000820,unit-of-governance-type,parameter
 unit-000820,value,"A text naming whether each part of the session setup works, set by the step that sets it up."
-unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where a new `session` showed, per approved part: the agent held `opening-text` first and after `session-context` was shortened, and each later `session-hook` moment's rules; it got the last copy, its source unreachable; the `session-plugin` made each stop `session-setup-approval` names, and keeps its list where that names; `response-check` and `unfinished-work-check` returned a faulty `response` at most twice, then passed it marked; a `session-page` answer reached the agent, closed to strangers; sessions opened despite a failed part. Otherwise, or where a covered account's first session failed, it MUST be ACTION, naming faults."
+unit-000820,technical-statement,"A `report-step-result` line. It MUST be CONFIRMED or FIXED only where a new `session` showed, per approved part: the agent held `opening-text` first and after `session-context` was shortened, and each later `session-hook` moment's rules; it got the last copy, its source unreachable; the `session-plugin` made each stop `session-setup-approval` names, and keeps its list where that names; `response-check` and `unfinished-work-check` acted on a faulty `response` as their records state; a `session-page` answer reached the agent, closed to strangers; sessions opened despite a failed part. Otherwise, or where a covered account's first session failed, it MUST be ACTION, naming faults."
 unit-000820,governed-by,unit-000001
 unit-000820,permission,unit-000049
 unit-000820,name-evidence,unit-000069: Transparency: names the value by what it holds.
