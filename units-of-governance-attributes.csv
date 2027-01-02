@@ -25689,3 +25689,15 @@ unit-001641,status,active
 unit-001641,performer,agent
 unit-001641,member-of,unit-001562
 unit-001641,explanation,"Your agent looks at what is really there, then compares it with your records. What is on one list only is often the thing nobody was protecting."
+unit-001642,unit-of-governance-type,process-step
+unit-001642,value,Hide one harmless fault for each check to find. Tell no checking agent.
+unit-001642,technical-statement,"What an earlier run left MUST go first. A `fresh-agent` MUST plant each where real data enters, so that it passes each stage, and tell nobody where. Each MUST open nothing real, change no existing line or setting, set off nothing that sends, pays or changes, and be removable at once; a harmless line MAY be added. Where none is safe, the result says so. Agents that planted none MUST list elements and do checks. Asked about a red or orange finding, the planter MUST tell the agent that runs the audit at once whether that one is planted."
+unit-001642,governed-by,unit-000001
+unit-001642,permission,unit-000049
+unit-001642,name-evidence,unit-000072: An imperative verb names the action.
+unit-001642,dependency,unit-001393
+unit-001642,produces,unit-001578
+unit-001642,status,active
+unit-001642,performer,agent
+unit-001642,member-of,unit-001562
+unit-001642,explanation,"A separate helper hides harmless test faults. A check that misses its own is not trusted, because it would miss a real one as well."
