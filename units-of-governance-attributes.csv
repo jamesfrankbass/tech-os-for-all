@@ -22829,3 +22829,13 @@ unit-001388,dependency,unit-000060
 unit-001388,dependency,unit-000056
 unit-001388,member-of,unit-000111
 unit-001388,scope,wherever-adopted
+unit-001444,unit-of-governance-type,definition
+unit-001444,value,"A tech risk that is gone, most truly shown where the feature or function exists and operates on its own, fully automated, without user input."
+unit-001444,technical-statement,"A `tech-risk` is eliminated when nothing that could cause it remains; one only made smaller, or kept away by a person, is not. User input is anything the `owner`, or a person acting for the owner, must do for the feature or function, such as a `human-step`, or starting, supplying, paying for, renewing or repairing it. Running without that input eliminates only the risk that rested on it: what runs on its own can still lose or leak data, cost more than agreed, or be hard to replace."
+unit-001444,governed-by,unit-000001
+unit-001444,permission,unit-000049
+unit-001444,name-evidence,"unit-000069: Transparency: names a tech risk by its being removed, not reduced."
+unit-001444,dependency,unit-000317
+unit-001444,dependency,unit-000047
+unit-001444,dependency,unit-000152
+unit-001444,member-of,unit-001149
