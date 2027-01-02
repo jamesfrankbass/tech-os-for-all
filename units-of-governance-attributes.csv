@@ -24878,3 +24878,14 @@ unit-001571,dependency,unit-000437
 unit-001571,dependency,unit-000050
 unit-001571,member-of,unit-001562
 unit-001571,explanation,"Every single part of what you run, down to each script and setting. The audit itself is one of them, so that it is checked as well."
+unit-001572,unit-of-governance-type,definition
+unit-001572,value,"The urgency of a security finding, by who can reach it and what it opens."
+unit-001572,technical-statement,"The first that fits. Strangers: access never given, or overdue to end. Red: an `asset-incident`, save a secret proven dead and unused; a store strangers can read, content unseen. Orange: strangers, past at most a password, can read private things, alter or stop programs, spend, act as `owner`; forged mail; code fetched unencrypted; false requests for money or codes; a running `cisa-kev` weakness strangers reach. Yellow: one thing more must be given, broken or stolen; a present user's needless access; unknown protection; outdated protection or programs; the only copy at risk; needless openings. Else blue. Other unknowns count as met."
+unit-001572,governed-by,unit-000001
+unit-001572,permission,unit-000049
+unit-001572,name-evidence,unit-000069: Transparency: names the thing by what it is.
+unit-001572,dependency,unit-001050
+unit-001572,dependency,unit-000047
+unit-001572,dependency,unit-001570
+unit-001572,member-of,unit-001562
+unit-001572,explanation,"Each finding has a colour that says how urgent it is, from red, the worst, through orange and yellow to blue. What nobody could look at is white, which is no level and never means safe. The levels follow no published standard."
