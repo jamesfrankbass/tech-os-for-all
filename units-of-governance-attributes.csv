@@ -6636,7 +6636,7 @@ unit-000413,value-type,text
 unit-000413,cardinality,at-most-one
 unit-000414,unit-of-governance-type,definition
 unit-000414,value,The dataset in which an owner declares every person who can use or who supplies an estate asset of one tech estate.
-unit-000414,technical-statement,"The `register` that rule `declare-every-person` requires, with the prefix person. Each `record` describes one person, whom its `variable` names. A record declares its person only when it holds `person-role` and `duty`, and is then complete."
+unit-000414,technical-statement,"The `register` that rule `declare-every-person` requires, with the prefix person. Each `record` declares one person, whom its `variable` names, and holds none of their other contact details: those are looked up in the `contact` that `person-contact` names. A record declares its person only when it holds `person-role` and `duty`, and is complete when it also holds `person-contact`. It MAY hold `assigned-file-store`."
 unit-000414,governed-by,unit-000001
 unit-000414,permission,unit-000049
 unit-000414,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and person states what it lists."
@@ -6648,7 +6648,11 @@ unit-000414,dependency,unit-000413
 unit-000414,dependency,unit-000315
 unit-000414,dependency,unit-000316
 unit-000414,dependency,unit-000047
+unit-000414,dependency,unit-001475
+unit-000414,dependency,unit-001180
+unit-000414,dependency,unit-001438
 unit-000414,member-of,unit-001377
+unit-000414,explanation,"The list of everyone who can use, or who supplies, something in your setup. It says what role each has and what they do. It holds no phone numbers or addresses: it points to your contacts for those. It is used to check who can get in, and to close access when someone leaves."
 unit-000415,unit-of-governance-type,definition
 unit-000415,value,The attribute on an estate asset's record stating whether its account asks for a second proof at sign-in.
 unit-000415,technical-statement,"Key `two-step-sign-in`. Value: on where no one can sign in to the account that holds the `estate-asset` without a second proof beyond the password, such as a code from a device; off where a password alone is enough; none where the asset needs no sign-in."
@@ -7278,11 +7282,12 @@ unit-000424,runs,unit-000422
 unit-000424,part-of,unit-000369
 unit-000424,predecessor,unit-000372
 unit-000425,unit-of-governance-type,parameter
-unit-000425,value,"A text naming each estate asset whose access breaks a rule, set by the step that lists them."
-unit-000425,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register`, `person-register` and `sign-in-register` were read whole from the main branch, it MUST be ACTION when a `record` not `retired` breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`, does not declare its person as `person-register` states, or holds a sign-in without a declared person or asset, or with a weak, reused, written or filed password or no second proof, naming each record and what it lacks; an asset without `access-holder` included. A device with `owning-account` none needs no sign-in and is no gap. Otherwise CONFIRMED, as where no estate register stands."
+unit-000425,value,"A text naming each estate asset, sign-in and person whose record breaks a rule, set by the step that lists them."
+unit-000425,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register`, `person-register` and `sign-in-register` were read whole from the main branch, it MUST be ACTION when a `record` not `retired` breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`, does not declare its person as `person-register` states, lacks a `person-contact` where another holds one, shares one, or holds a sign-in without a declared person or asset, or with a weak, reused, written or filed password or no second proof, naming each record and what it lacks. A device with `owning-account` none needs no sign-in. Otherwise CONFIRMED, as where no estate register stands."
 unit-000425,governed-by,unit-000001
 unit-000425,permission,unit-000049
 unit-000425,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000425,dependency,unit-001475
 unit-000425,dependency,unit-000190
 unit-000425,dependency,unit-000359
 unit-000425,dependency,unit-000414
@@ -7295,9 +7300,10 @@ unit-000425,dependency,unit-000353
 unit-000425,member-of,unit-001377
 unit-000425,value-type,text
 unit-000425,cardinality,exactly-one
+unit-000425,explanation,"The result of a check on who can get into what. It names each thing, sign-in or person whose entry breaks a rule, and what is missing, so that you know what to put right. When nothing is missing, it says so. It is written each time the check runs."
 unit-000426,unit-of-governance-type,parameter
 unit-000426,value,"A text naming each person with access and who takes over each estate asset, set by the step that drafts it."
-unit-000426,technical-statement,"In everyday words, without key names. It opens with three questions, each with a suggested answer: who has access, what each person does, and who takes over when an `owner` cannot act. Then, by provider, each `estate-asset` whose `record` breaks `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks second proof, as held, suggested or not known. It MUST end with each `owner-action` the last `access-change-state` named, and each access to give or withdraw: person, asset, level and where an invitation goes. A last list alone names records: each `variable` suggested, with its source."
+unit-000426,technical-statement,"In everyday words, without key names. It opens with four questions and suggested answers: who has access, what each does, which `contact` each is, and who takes over when an `owner` cannot act. Then, by provider, each `estate-asset` whose `record` breaks `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks second proof, as held, suggested or not known. It MUST end with each `owner-action` the last `access-change-state` named, and each access to give or withdraw: person, asset, level and invitation address. A last list alone names records: each `variable` suggested, with its source."
 unit-000426,governed-by,unit-000001
 unit-000426,permission,unit-000049
 unit-000426,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -7308,6 +7314,8 @@ unit-000426,dependency,unit-000017
 unit-000426,member-of,unit-001377
 unit-000426,value-type,text
 unit-000426,cardinality,exactly-one
+unit-000426,dependency,unit-001180
+unit-000426,explanation,"The list your agent shows you to settle who can get into what. It asks who has access, what each person does, which of your contacts they are, and who takes over if you cannot act. It suggests the answers, so you mostly confirm. It is made each time your agent checks people's access."
 unit-000427,unit-of-governance-type,process-step
 unit-000427,value,List each person the person register holds and each other person who can use an estate asset. Fill in every detail you can work out.
 unit-000427,technical-statement,"The agent MUST read the `person-register` and the `estate-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other person who can use an `estate-asset` in what it can reach: whom the connected host account lets into its repositories, and what the owner said in the `session`. Where it cannot read who has access, `person-checklist` asks. It MUST name each new person under FOUNDATION.md section 4 rules 5, 6 and 8, and suggest each value it can. It MUST NOT write a secret, as `no-secret-in-register` defines."
@@ -7393,8 +7401,13 @@ for name, mine in signins:
     open_door = mine.get(""password-strength"", [""""])[0] not in ("""", ""none"") and not mine.get(""second-proof-kind"")
     if open_door and asset in kept and not kept[asset].get(""sign-in-provider"") and kept[asset].get(""two-step-sign-in"") != [""none""]: wrong.append(""it has no second proof"")
     if wrong: faults.append(""sign-in %s (%s)"" % (name, ""; "".join(wrong)))
-partial = [""%s (%s)"" % (name, "", "".join(key for key in (""person-role"", ""duty"") if not mine.get(key))) for name, mine in people if name not in declared]
-print(""%d|%d|%d|%s|%s"" % (len(assets), len(people), len(signins), "". "".join(faults) or ""none"", ""; "".join(partial) or ""none""))'
+linking = (""person-contact"",) if any(mine.get(""person-contact"") for name, mine in people) else ()
+partial = [""%s (%s)"" % (name, "", "".join(key for key in (""person-role"", ""duty"") + linking if not mine.get(key))) for name, mine in people if name not in declared or linking and not mine.get(""person-contact"")]
+linked = {}
+for name, mine in people:
+    for link in mine.get(""person-contact"", []): linked.setdefault(link, []).append(name)
+faults += [""people %s (one contact, %s; keep one record for each person)"" % ("" and "".join(names), link) for link, names in linked.items() if len(names) > 1]
+print(""%d|%d|%d|%s|%s|%s"" % (len(assets), len(people), len(signins), "". "".join(faults) or ""none"", ""; "".join(partial) or ""none"", ""names a contact record no other person names"" if linking else ""has no contact record named yet""))'
 registers=""estate-register person-register sign-in-register""
 repo='repos/{owner}/{repo}'
 ask() {
@@ -7434,14 +7447,14 @@ case "" $held "" in *"" estate-register ""*) ;; *) echo ""CONFIRMED: the main br
 [ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
 found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the registers of $name; their tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
 old=$IFS; IFS='|'; set -- $found; IFS=$old
-assets=$1; people=$2; signins=$3; faults=$4; partial=$5
-[ ""$partial"" = ""none"" ] || partial="" People not yet declared with a role and a duty: $partial.""
+assets=$1; people=$2; signins=$3; faults=$4; partial=$5; linked=$6
+[ ""$partial"" = ""none"" ] || partial="" People without a role, a duty or a link to their contact record: $partial.""
 [ ""$partial"" != ""none"" ] || partial=""""
 if [ ""$faults"" != ""none"" ] || [ -n ""$partial"" ]; then
   [ ""$faults"" = ""none"" ] && stop ""give your agent the missing details of these people.$partial""
-  stop ""settle each point for these estate assets and sign-ins, turning on two-step sign-in or changing a password yourself where it is needed, then give your agent the new details: $faults.$partial""
+  stop ""settle each point for these estate assets, sign-ins and people, turning on two-step sign-in or changing a password yourself where it is needed, then give your agent the new details: $faults.$partial""
 fi
-echo ""CONFIRMED: each of the $assets estate assets of $name names at least one access holder, each declared, has two-step sign-in on or needs no sign-in, and names a successor; each of its $signins sign-ins names a declared person and asset, and none has a weak, reused, written-down or filed password or lacks a second proof; each of its $people people is declared."""
+echo ""CONFIRMED: each of the $assets estate assets of $name names at least one access holder, each declared, has two-step sign-in on or needs no sign-in, and names a successor; each of its $signins sign-ins names a declared person and asset, and none has a weak, reused, written-down or filed password or lacks a second proof; each of its $people people is declared and $linked."""
 unit-000430,unit-of-governance-type,definition
 unit-000430,value,"A statement of whether each person's access is declared and holds at the provider, and each estate asset is protected and has a successor."
 unit-000430,technical-statement,"The output of `confirm-person-access`. Access is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, `access-gap-listing` is CONFIRMED and `access-change-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
@@ -14979,7 +14992,7 @@ unit-000843,status,active
 unit-000843,performer,agent
 unit-000844,unit-of-governance-type,process-step
 unit-000844,value,"Confirm the list with one word, or correct it in your own words in one reply. Say whose the tech estate is."
-unit-000844,technical-statement,"The agent MUST show `organisation-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires. The reply sets one `register-entry` for each `organisation` it confirms, corrects, adds or retires; one for each person who supplies an asset and is not yet declared, with `person-role` and `duty`; and one for each `estate-asset` whose `provider` value then changes. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask the owner for one. It MUST NOT ask again for a detail the reply leaves out; `organisation-gap-listing` names it."
+unit-000844,technical-statement,"The agent MUST show `organisation-checklist`, and MUST say that the reply is the one approval rule `register-checks` requires. The reply sets one `register-entry` for each `organisation` it confirms, corrects, adds or retires; one for each person who supplies an asset and is not yet declared, with `person-role`, `duty` and any known `person-contact`; and one for each `estate-asset` whose `provider` value then changes. The agent MUST write these entries itself, changing only what the form of `register-entry` forbids, and MUST NOT ask the owner for one. It MUST NOT ask again for a detail the reply leaves out; `organisation-gap-listing` names it."
 unit-000844,governed-by,unit-000001
 unit-000844,permission,unit-000049
 unit-000844,name-evidence,unit-000072: An imperative verb names the action.
@@ -14997,6 +15010,8 @@ unit-000844,produces,unit-000420
 unit-000844,status,active
 unit-000844,performer,person
 unit-000844,manual-reason,Only the owner knows whose the estate is and whom they deal with. This safeguard stops an agent declaring an organisation its owner does not know.
+unit-000844,dependency,unit-001475
+unit-000844,explanation,"The step where you check the list of whose setup this is and who supplies each part. You confirm it with one word, or correct it in your own words. Your agent then writes the details down for you. Only you know whom you deal with, so an agent may not decide this alone."
 unit-000845,unit-of-governance-type,process-step
 unit-000845,value,List each organisation that is not declared once and each provider with no declared record.
 unit-000845,technical-statement,"Reads the `organisation-register`, the `estate-register` and the `person-register` on the main branch of the repository whose working copy it runs in; writes nothing. Its result MUST be as `organisation-gap-listing` states. It runs whether or not `record-register-entry` had cause to run."
@@ -23371,3 +23386,81 @@ unit-001456,member-of,unit-000604
 unit-001456,runs,unit-001455
 unit-001456,part-of,unit-000610
 unit-001456,predecessor,unit-000618
+unit-001437,unit-of-governance-type,definition
+unit-001437,value,The time zone in which a contact's dates and times are read.
+unit-001437,technical-statement,"Key `time-zone`. Describes a `contact`. Value: a zone name of the tz database (RFC 6557), such as Europe/London."
+unit-001437,governed-by,unit-000001
+unit-001437,permission,unit-000049
+unit-001437,name-evidence,unit-000069: Appropriateness: time zone is the everyday term for the region whose clock is used.
+unit-001437,member-of,unit-000108
+unit-001437,value-type,text
+unit-001437,cardinality,at-most-one
+unit-001437,dependency,unit-000004
+unit-001437,dependency,unit-001180
+unit-001437,explanation,"The time zone a person lives by, kept with their contact details. It lets dates and times be read and shown as that person means them, such as nine in the morning in London. It is written once, as a place name from a worldwide list, and looked up whenever a time matters."
+unit-001438,unit-of-governance-type,definition
+unit-001438,value,The attribute on a person's record naming the file store that keeps that person's files where nothing else places them.
+unit-001438,technical-statement,"Key `assigned-file-store`. Value: the `variable` of the one `record`, not `retired`, that declares the person's file store and names the person in `access-holder`. A file of that person is kept there when no rule or purpose places it elsewhere."
+unit-001438,governed-by,unit-000001
+unit-001438,permission,unit-000049
+unit-001438,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the file store assigned to a person."
+unit-001438,member-of,unit-000108
+unit-001438,value-type,text
+unit-001438,cardinality,at-most-one
+unit-001438,dependency,unit-000004
+unit-001438,dependency,unit-000354
+unit-001438,dependency,unit-000002
+unit-001438,dependency,unit-000017
+unit-001438,dependency,unit-000045
+unit-001438,explanation,"Says which file store keeps one person's files. An agent looks here when nothing else says where a file belongs, so that it need not guess or ask. It is kept in the list of people with access, and points to a store that person can already use."
+unit-001475,unit-of-governance-type,definition
+unit-001475,value,The attribute on a person's record naming the one contact record that describes that person.
+unit-001475,technical-statement,"Key `person-contact`. Value: the `record-id` of the one `record`, not `retired`, that describes the person as a `contact` in the owner's `dataset` of contacts."
+unit-001475,governed-by,unit-000001
+unit-001475,permission,unit-000049
+unit-001475,name-evidence,"unit-000069: Transparency: names the attribute by what it points to, the contact that is this person."
+unit-001475,dependency,unit-000004
+unit-001475,member-of,unit-000108
+unit-001475,value-type,text
+unit-001475,cardinality,at-most-one
+unit-001475,dependency,unit-000003
+unit-001475,dependency,unit-000002
+unit-001475,dependency,unit-000045
+unit-001475,dependency,unit-001180
+unit-001475,dependency,unit-000005
+unit-001475,explanation,"The link from the list of people with access to the same person in your contacts. It holds only the number of that contact record. Addresses, phone numbers and time zones stay in your contacts, so a change made there counts everywhere. It is filled in when your agent goes through the list of people with you."
+unit-001476,unit-of-governance-type,rule
+unit-001476,value,"Each person must be described in one contact record only, and looked up there from everywhere else."
+unit-001476,technical-statement,"An `owner` MUST keep one `dataset` of contacts, and each person MUST have at most one `record` in it that is not `retired`. Only that record holds the person's contact details, each under a key that describes a `contact`; the name alone MAY also stand elsewhere. Any other record that declares the person, such as one of the `person-register`, MUST name that record in `person-contact` once it exists, and MUST NOT repeat any other contact detail. Two records of one `register`, neither `retired`, MUST NOT name the same `contact`."
+unit-001476,governed-by,unit-000001
+unit-001476,permission,unit-000049
+unit-001476,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001476,rationale,"A person kept in two places is corrected in one and left wrong in the other. The owner then writes to an old address, or leaves open the access of someone who has gone (leak)."
+unit-001476,rule-execution,unit-000380
+unit-001476,member-of,unit-001377
+unit-001476,scope,wherever-adopted
+unit-001476,dependency,unit-000047
+unit-001476,dependency,unit-000005
+unit-001476,dependency,unit-000002
+unit-001476,dependency,unit-000045
+unit-001476,dependency,unit-001180
+unit-001476,dependency,unit-000414
+unit-001476,dependency,unit-001475
+unit-001476,dependency,unit-000411
+unit-001476,explanation,"This rule says that you keep each person's details in one place, your contacts. Any other list that needs the person points there and copies nothing but the name. So a new phone number is changed once, and nobody is written to at an old address. It is checked when your agent goes through who has access."
+unit-001439,unit-of-governance-type,rule
+unit-001439,value,"Each thing built must work for any of 500 people, with no person's own values written into it unless it concerns that person alone."
+unit-001439,technical-statement,"Each thing an `ai-agent` builds MUST work for any of 500 people with no change to it, only new records, unless it concerns one person alone and says why. Unless the thing concerns that person alone, a person's own value, such as an account, folder, ID, `time-zone` or `ai-agent`, MUST NOT be written into it: that value MUST be declared on one `record` that describes or names that person, and read from there."
+unit-001439,governed-by,unit-000001
+unit-001439,permission,unit-000049
+unit-001439,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001439,rationale,"A thing built around one person's values must be built again for the next person, and the owner pays for each repair (cost)."
+unit-001439,rule-execution,unit-000313
+unit-001439,dependency,unit-000050
+unit-001439,dependency,unit-000002
+unit-001439,dependency,unit-001437
+unit-001439,member-of,unit-000620
+unit-001439,scope,wherever-adopted
+unit-001439,session-hook,person-message
+unit-001439,session-hook,pre-action
+unit-001439,explanation,"This rule says that whatever an agent builds must work for anyone, not only whoever asked. Details that belong to one person, such as their folder or time zone, are kept on a record and read from there. So the next person needs new records, not a new build. The agent is reminded at each message and action."
