@@ -11126,7 +11126,7 @@ unit-000575,value-type,text
 unit-000575,cardinality,exactly-one
 unit-000576,unit-of-governance-type,parameter
 unit-000576,value,"A text naming the outcome a session works to and the checks that show it is reached, set by the step that states it."
-unit-000576,technical-statement,"One sentence restating the outcome the person stated, as the finished state, not the work: what exists, what it changes and how the person receives it. Then numbered checks, each one that a person who did not do the work could carry out. It MUST rest on `opening-message`, or on the later message in which the person changed it, and add no aim of the agent's own."
+unit-000576,technical-statement,"One sentence restating the outcome the person stated, as the finished state, not the work: what exists, what it changes and how the person receives it. Then numbered checks, each one that a person who did not do the work could carry out. It MUST rest on `opening-message`, or on the later message in which the person changed it, and add no aim of the agent's own. An example the person gives illustrates the outcome: it MUST NOT be taken as the outcome itself, or as its limit."
 unit-000576,governed-by,unit-000001
 unit-000576,permission,unit-000049
 unit-000576,name-evidence,unit-000069: Transparency: names the value by what it holds.
