@@ -23173,3 +23173,17 @@ unit-001472,member-of,unit-001382
 unit-001472,scope,wherever-adopted
 unit-001472,explanation,"This rule says that a page with examples must always let you change which industry they come from. The switch stays in view as you move down the page and shows which one is on. Choosing another changes every example at once and keeps your place. Where an example is missing, the page says so."
 unit-001472,status,retired
+unit-001449,unit-of-governance-type,definition
+unit-001449,value,"Agreed work that its owner asked, in their own words, to keep for later."
+unit-001449,technical-statement,"It keeps each agreed text, value and thing built whole, in its `issue` or on a kept branch that the issue links, as rule `carry-settled-work` states; a summary alone is not parked work. The issue quotes the `owner`'s words that parked it. Its `triage` is accepted, with `request-priority` later; its `request-status` then becomes waiting, for the owner's word to start. It ends when the owner says to start or drop it; once started, the work goes on from those texts."
+unit-001449,governed-by,unit-000001
+unit-001449,permission,unit-000049
+unit-001449,name-evidence,unit-000069: Transparency: names the work by its state.
+unit-001449,dependency,unit-000054
+unit-001449,dependency,unit-001387
+unit-001449,dependency,unit-000047
+unit-001449,dependency,unit-000213
+unit-001449,dependency,unit-000212
+unit-001449,dependency,unit-000211
+unit-001449,member-of,unit-000209
+unit-001449,explanation,"Work you have agreed but asked, in your own words, to keep for later. Everything you settled is kept whole, never cut down to a short note, so it can start again exactly where you left it."
