@@ -6745,7 +6745,7 @@ unit-000419,member-of,unit-001377
 unit-000419,scope,wherever-adopted
 unit-000420,unit-of-governance-type,parameter
 unit-000420,value,"A text naming one item of a register and the details its owner confirmed for it, set by the owner."
-unit-000420,technical-statement,"Form: the `variable` of a `register`'s definition, a colon, the item's `variable`, then at least one detail. A detail is a vertical bar, a key that definition names, an equals sign and a value its key definition allows. The single detail status=retired instead makes the item's record `retired`. A value MUST NOT hold a comma, a vertical bar or a line break. Only a key whose `cardinality` is any MAY be given more than once. A key the entry does not give keeps the value held. One value for each item the owner confirmed, corrected, added or removed."
+unit-000420,technical-statement,"Form: the `variable` of a `register`'s definition, a colon, the item's `variable`, then at least one detail. A detail is a vertical bar, a key that definition names, an equals sign and a value its key definition allows. The single detail status=retired instead makes the item's record `retired`. A value MUST NOT hold a comma, a vertical bar or a line break. Only a key whose `cardinality` is any or one-or-more MAY be given more than once. A key the entry does not give keeps the value held. One value for each item the owner confirmed, corrected, added or removed."
 unit-000420,governed-by,unit-000001
 unit-000420,permission,unit-000049
 unit-000420,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -6757,6 +6757,7 @@ unit-000420,dependency,unit-000045
 unit-000420,member-of,unit-001149
 unit-000420,value-type,text
 unit-000420,cardinality,any
+unit-000420,explanation,"One line that tells the program what to write in one of your lists: which list, which item, and each detail you confirmed. A detail you leave out stays as it was. One special detail retires the item instead. The line is made after you have confirmed what it says."
 unit-000421,unit-of-governance-type,parameter
 unit-000421,value,"A text naming whether each register holds each item as its owner gave it, set by the step that records them."
 unit-000421,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when, for every `register-entry`, the `register` it names holds on the main branch one `record` with each value the entry gives, or a `retired` record where the entry retires it; each register named still holds every other record, and every value of each key an entry does not give for its record; and each passes the check rule `register-checks` names."
