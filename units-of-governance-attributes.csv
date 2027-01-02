@@ -7303,7 +7303,7 @@ unit-000425,cardinality,exactly-one
 unit-000425,explanation,"The result of a check on who can get into what. It names each thing, sign-in or person whose entry breaks a rule, and what is missing, so that you know what to put right. When nothing is missing, it says so. It is written each time the check runs."
 unit-000426,unit-of-governance-type,parameter
 unit-000426,value,"A text naming each person with access and who takes over each estate asset, set by the step that drafts it."
-unit-000426,technical-statement,"In everyday words, without key names. It opens with three questions, each with a suggested answer: who has access, what each person does, and who takes over when an `owner` cannot act. Then, by provider, each `estate-asset` whose `record` breaks `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks second proof, as held, suggested or not known. It MUST end with each `owner-action` the last `access-change-state` named, and each access to give or withdraw: person, asset, level and where an invitation goes. A last list alone names records: each `variable` suggested, with its source."
+unit-000426,technical-statement,"In everyday words, without key names. It opens with four questions and suggested answers: who has access, what each does, which `contact` each is, and who takes over when an `owner` cannot act. Then, by provider, each `estate-asset` whose `record` breaks `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks second proof, as held, suggested or not known. It MUST end with each `owner-action` the last `access-change-state` named, and each access to give or withdraw: person, asset, level and invitation address. A last list alone names records: each `variable` suggested, with its source."
 unit-000426,governed-by,unit-000001
 unit-000426,permission,unit-000049
 unit-000426,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -7314,6 +7314,8 @@ unit-000426,dependency,unit-000017
 unit-000426,member-of,unit-001377
 unit-000426,value-type,text
 unit-000426,cardinality,exactly-one
+unit-000426,dependency,unit-001180
+unit-000426,explanation,"The list your agent shows you to settle who can get into what. It asks who has access, what each person does, which of your contacts they are, and who takes over if you cannot act. It suggests the answers, so you mostly confirm. It is made each time your agent checks people's access."
 unit-000427,unit-of-governance-type,process-step
 unit-000427,value,List each person the person register holds and each other person who can use an estate asset. Fill in every detail you can work out.
 unit-000427,technical-statement,"The agent MUST read the `person-register` and the `estate-register` on the main branch of the repository whose working copy it runs in, and MUST look for each other person who can use an `estate-asset` in what it can reach: whom the connected host account lets into its repositories, and what the owner said in the `session`. Where it cannot read who has access, `person-checklist` asks. It MUST name each new person under FOUNDATION.md section 4 rules 5, 6 and 8, and suggest each value it can. It MUST NOT write a secret, as `no-secret-in-register` defines."
