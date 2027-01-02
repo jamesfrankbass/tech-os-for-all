@@ -24005,3 +24005,12 @@ unit-001507,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001507,runs,unit-001496
 unit-001507,part-of,unit-001504
 unit-001507,predecessor,unit-001506
+unit-001508,unit-of-governance-type,call-activity
+unit-001508,value,Run `compare-agent-environment`.
+unit-001508,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001508,governed-by,unit-000001
+unit-001508,permission,unit-000049
+unit-001508,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001508,runs,unit-001497
+unit-001508,part-of,unit-001504
+unit-001508,predecessor,unit-001507
