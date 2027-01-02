@@ -3575,7 +3575,7 @@ unit-000243,value-type,text
 unit-000243,cardinality,any
 unit-000245,unit-of-governance-type,parameter
 unit-000245,value,"A text naming one request of a closing batch and the owner's decision on its cards, set by the owner."
-unit-000245,technical-statement,"Form: the issue number of a request that `closing-batch-commit` names, a colon, then approved, rejected or deferred. Approved means the owner approved every card of that request, as rule `decide-each-change` requires. One rejected or deferred card makes the request rejected or deferred. One value for each request in the batch; a request with no value counts as not decided."
+unit-000245,technical-statement,"Form: the issue number of a request that `closing-batch-commit` names, a colon, then approved, rejected or deferred. Each card the owner rejects, defers or asks to alter without giving its new text first leaves the request, as rule `merge-approved-rest` states, and `closing-batch-commit` then names the last commit left. Approved means the owner approved every card left, as rule `decide-each-change` requires. One with none left leaves the batch unnamed. Where no card of the batch stays, no commit leaves: each request is rejected where every card was, else deferred. One value for each request; one with none counts as not decided."
 unit-000245,governed-by,unit-000001
 unit-000245,permission,unit-000049
 unit-000245,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -3584,6 +3584,7 @@ unit-000245,dependency,unit-000060
 unit-000245,member-of,unit-000209
 unit-000245,value-type,text
 unit-000245,cardinality,any
+unit-000245,explanation,"Your answer on one of several finished requests shown together: approved, rejected or put off. A part you turn down leaves, and the rest of that request can still go in."
 unit-000246,unit-of-governance-type,parameter
 unit-000246,value,"A text naming which requests of a closing batch were closed and which were not, set by the step that merges it."
 unit-000246,technical-statement,"Holds the result line rule `report-step-result` gives. After CONFIRMED or FIXED, each merged request no other open pull request names, and each open sub-issue of a merged request a merged commit names, MUST be closed, and every other request MUST carry a comment naming why. After ACTION the pull request MUST be closed, unless the step changed nothing, access was refused, or no check started within 10 minutes after recorded approval; one needing a review MUST stay open. Where already merged, only requests it would have merged MUST be closed. Requests another open pull request names MUST keep their status."
