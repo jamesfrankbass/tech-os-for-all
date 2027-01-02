@@ -25677,3 +25677,15 @@ unit-001640,status,active
 unit-001640,performer,agent
 unit-001640,member-of,unit-001562
 unit-001640,explanation,"Your agent looks up what good protection means today, before it judges anything. Two helpers do it separately, so that one mistake does not pass unseen."
+unit-001641,unit-of-governance-type,process-step
+unit-001641,value,List everything the estate runs by looking where it runs. Compare the list with the registers.
+unit-001641,technical-statement,"The agent MUST list each `estate-element` from the place that holds it, such as a machine, a provider's own list or a repository, never from a register alone or an earlier list. It MUST follow each to what it runs, compare both ways with every active record of each register, and compare what runs with the source it was made from. The security audit and its own tools MUST be on the list."
+unit-001641,governed-by,unit-000001
+unit-001641,permission,unit-000049
+unit-001641,name-evidence,unit-000072: An imperative verb names the action.
+unit-001641,dependency,unit-001571
+unit-001641,produces,unit-001576
+unit-001641,status,active
+unit-001641,performer,agent
+unit-001641,member-of,unit-001562
+unit-001641,explanation,"Your agent looks at what is really there, then compares it with your records. What is on one list only is often the thing nobody was protecting."
