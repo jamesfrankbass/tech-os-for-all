@@ -1545,3 +1545,4 @@ unit-001585,find-exposed-secret
 unit-001586,check-exposed-secret
 unit-001587,exposed-secret-search
 unit-001588,weak-sign-in
+unit-001589,weak-sign-in-report
