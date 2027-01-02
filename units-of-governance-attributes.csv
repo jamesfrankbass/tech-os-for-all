@@ -25602,3 +25602,15 @@ unit-001634,dependency,unit-001580
 unit-001634,contains,unit-001633
 unit-001634,member-of,unit-001562
 unit-001634,explanation,The result of looking for attempts to trick a person.
+unit-001635,unit-of-governance-type,process-step
+unit-001635,value,"Look at messages that ask for money, codes, access or changed details. Name each that looks false."
+unit-001635,technical-statement,"It MUST cover only the mailboxes and channels whose users gave the `owner` a written yes, kept with the registers; the others are not checked. It MUST judge the sender's true address, the request and its urgency, and MUST NOT open a link, answer, or move a message. A false one already seen in other work, listing elements included, is still a finding. Each finding MUST say how the person can confirm the request by a way they already know."
+unit-001635,governed-by,unit-000001
+unit-001635,permission,unit-000049
+unit-001635,name-evidence,unit-000072: An imperative verb names the action.
+unit-001635,dependency,unit-000047
+unit-001635,produces,unit-001633
+unit-001635,status,active
+unit-001635,performer,agent
+unit-001635,member-of,unit-001562
+unit-001635,explanation,"Many attacks are only a message that looks real. This points them out, and says how to make sure. It only looks and changes nothing."
