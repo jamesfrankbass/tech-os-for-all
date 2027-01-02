@@ -14430,8 +14430,8 @@ unit-000803,dependency,unit-000302
 unit-000803,dependency,unit-000802
 unit-000803,explanation,"One folder that keeps everything from one conversation with your agent: where things stand, and each file made or received. Another conversation that carries on the same work uses the same folder. It is named by date and title."
 unit-000804,unit-of-governance-type,rule
-unit-000804,value,"Each goal or grill session must keep one folder: its state and files, or an oversized file's place, except secrets, code and other repositories' files."
-unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the `session-repository` its agent is assigned to, once `repository-proof-state` shows its test file, and until then in the `file-store` or, with none or an agent holding `use-only` yes, one place its program keeps; folders kept there MUST then move. It MUST NOT be public. It MUST hold `session-state` and a copy of each file, put there when made or received, or, where the host refuses its size, a note of its place. It MUST hold no secret (`no-secret-in-register`). Code, and any other file another `repository` holds, MUST NOT be copied."
+unit-000804,value,"Each goal or grill session must keep one folder: state, files, or an oversized or shared file's place, except secrets, code and other repositories' files."
+unit-000804,technical-statement,"The `session-folder` of a `goal-session` or `grill-session` MUST be in the `session-repository` its agent is assigned to, once `repository-proof-state` shows its test file, and until then in the `file-store` or, with none or an agent holding `use-only` yes, one place its program keeps; folders kept there MUST then move. It MUST NOT be public or hold a secret (`no-secret-in-register`). It MUST hold `session-state` and each file, copied at once, or, where the host refuses its size or a `collaborative-updates-repository`'s shared folder holds it, a note of its place. Code, and any other file another `repository` holds, MUST NOT be copied."
 unit-000804,governed-by,unit-000001
 unit-000804,permission,unit-000049
 unit-000804,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14451,7 +14451,8 @@ unit-000804,dependency,unit-000376
 unit-000804,dependency,unit-000145
 unit-000804,dependency,unit-001355
 unit-000804,dependency,unit-001390
-unit-000804,explanation,"Each conversation that works toward a goal, or questions you on a plan or idea, keeps one folder in the private place for your conversations. It holds notes of where the work stands and each file when made or received, or its place where too big. Nothing gets lost. Secrets, code and files another repository holds stay out."
+unit-000804,dependency,unit-001530
+unit-000804,explanation,"Each conversation that works toward a goal, or questions you on a plan or idea, keeps one folder in the private place for your conversations. It holds notes of where the work stands and each file when made or received, or its place where it is too big or kept in a shared folder. Secrets, code and files another repository holds stay out."
 unit-001163,unit-of-governance-type,definition
 unit-001163,value,"A text telling AI agents what to do or leave undone beyond one session, held by no record yet."
 unit-001163,technical-statement,A text whose wording the `owner` has agreed. It counts as the owner's words of the day its wording was agreed; a `record` approved later takes its place.
