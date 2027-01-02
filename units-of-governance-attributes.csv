@@ -23551,3 +23551,26 @@ unit-001480,dependency,unit-000047
 unit-001480,dependency,unit-000002
 unit-001480,member-of,unit-001378
 unit-001480,explanation,"The place where your AI agent works: a folder on your computer, a folder on a server, or a setup in the cloud. Each one opens certain repositories and secrets and no others. Keeping them apart stops work on one subject from touching another. You choose one each time you start a session."
+unit-001482,unit-of-governance-type,definition
+unit-001482,value,The attribute on an AI agent environment's record naming which kinds of repository its sessions may open.
+unit-001482,technical-statement,"Key `environment-type`. Value, with all it may open. catalogue: the `catalogue` and its `catalogue-test-repository`. governance: each `repository` that adopted a `catalogue`, and that catalogue. reference: each `reference-repository`, and each repository that adopted a catalogue, never the catalogue. operations: each working repository, being any other, shared with other people or not. A `reference-repository` is known by a `record` or its own description. Where that is unread, a newly listed one counts as working, and its line MUST be a `doubtful-item`. An unrecorded environment showing no type is operations. Every type MAY also open the `session-repository`, which is none of these."
+unit-001482,governed-by,unit-000001
+unit-001482,permission,unit-000049
+unit-001482,name-evidence,"unit-000069: Appropriateness: type is the everyday word for a class of thing, and environment states what is classed."
+unit-001482,dependency,unit-000004
+unit-001482,dependency,unit-000205
+unit-001482,dependency,unit-001202
+unit-001482,dependency,unit-000145
+unit-001482,dependency,unit-001356
+unit-001482,dependency,unit-000002
+unit-001482,dependency,unit-000780
+unit-001482,dependency,unit-001355
+unit-001482,dependency,unit-001480
+unit-001482,member-of,unit-000108
+unit-001482,value-type,enum
+unit-001482,cardinality,exactly-one
+unit-001482,allowed-value,catalogue
+unit-001482,allowed-value,governance
+unit-001482,allowed-value,reference
+unit-001482,allowed-value,operations
+unit-001482,explanation,"A word that says what sort of repositories a place may open: the shared rulebook, repositories that follow it, reference material, or everyday work. It is set once for each place. It lets you and the agent see at a glance whether a repository belongs there."
