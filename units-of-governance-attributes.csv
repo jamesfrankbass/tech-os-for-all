@@ -23886,6 +23886,28 @@ unit-001501,produces,unit-001495
 unit-001501,status,active
 unit-001501,performer,agent
 unit-001501,explanation,"Each changed place is tried out in a new session. The session says where it is and compares what it can open with what you decided. It changes nothing. This shows that the change really worked. If it did not, the agent starts on that place again at once."
+unit-001502,unit-of-governance-type,rule
+unit-001502,value,"Each AI agent environment must open only the repositories, and hold only the secrets, that its work needs."
+unit-001502,technical-statement,"This rule binds once the `ai-agent-environment-register` holds a record. The `record` of an `ai-agent-environment` MUST list every `repository` its sessions may open. Its `environment-type` MUST allow each. All MUST belong to one owner account at the repository host. Excepted are the `catalogue`, its `catalogue-test-repository` and the `session-repository`. The environment MUST hold no secret its `purpose` does not need. Where the host cannot refuse other repositories, the record MUST be checked at the start of each `session`. Each report MUST then say that this check is the only guard. May open means allowed to; host, the agent's or the repositories' provider."
+unit-001502,governed-by,unit-000001
+unit-001502,permission,unit-000049
+unit-001502,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001502,dependency,unit-001481
+unit-001502,dependency,unit-000002
+unit-001502,dependency,unit-001480
+unit-001502,dependency,unit-000145
+unit-001502,dependency,unit-001482
+unit-001502,dependency,unit-000205
+unit-001502,dependency,unit-001202
+unit-001502,dependency,unit-001355
+unit-001502,dependency,unit-000350
+unit-001502,dependency,unit-000302
+unit-001502,dependency,unit-000317
+unit-001502,member-of,unit-001378
+unit-001502,rationale,"An agent working in the wrong place changes records it should never have reached, and one that is misled can reach everything open there (leak, loss, cost)."
+unit-001502,rule-execution,unit-001504
+unit-001502,scope,wherever-adopted
+unit-001502,explanation,"Each place may open only the repositories its work needs, and hold only the secrets it uses. A mistake in one place then cannot harm the rest. Where the provider cannot block the others, the agent checks the list at the start of each session, and reports that this is the only guard."
 unit-001504,unit-of-governance-type,governance-process
 unit-001504,value,Confirm each AI agent environment opens only what its work needs.
 unit-001504,technical-statement,"Placeholder until it has run once in an adopting repository and met `try-process-before-use`. Covers each `ai-agent-environment` of the `ai-agent` whose account the run works in, and runs once for each agent. It runs only where the repository has adopted the `ai-agent-environment-register`. Where the agent connection allows what it must, `connect-agent-account` asks nothing. What that is, and when the process may run, are as `confirm-estate-register` states them; it MUST also run again each time `review-interval` has passed. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`."
