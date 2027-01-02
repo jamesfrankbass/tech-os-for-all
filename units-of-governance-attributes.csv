@@ -24830,3 +24830,11 @@ unit-001566,permission,unit-000049
 unit-001566,name-evidence,"unit-001566: Named by the source's own identifier, NIST SP 800-63B."
 unit-001566,member-of,unit-000114
 unit-001566,explanation,The usual reference for how safe a way of signing in is.
+unit-001567,unit-of-governance-type,definition
+unit-001567,value,A published list of the ten most serious security risks of AI agents that act by themselves.
+unit-001567,technical-statement,Terminology source identified as OWASP Top 10 for Agentic Applications. It means the edition in force on the day it is used.
+unit-001567,governed-by,unit-000001
+unit-001567,permission,unit-000049
+unit-001567,name-evidence,"unit-001567: Named by the source's own identifier, OWASP Top 10 for Agentic Applications."
+unit-001567,member-of,unit-000114
+unit-001567,explanation,A list of the ways in which an AI agent can be tricked or misused.
