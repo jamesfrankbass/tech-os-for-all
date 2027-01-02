@@ -21801,8 +21801,8 @@ unit-001332,produces,unit-001327
 unit-001332,produces,unit-001329
 unit-001332,status,placeholder
 unit-001333,unit-of-governance-type,governance-process
-unit-001333,value,Bring an earlier way of working into the catalogue.
-unit-001333,technical-statement,"Placeholder until it has run in an adopting repository. Covers one way of working an `owner` had before, named in a `process-brief`. It has cause to run only after `settle-process-destination` found no existing process; the lacking process is designed from what each `reference-index` shows and proposed as any other change. Where, when and how it runs: as `conduct-session` states. It applies each rule whose `rule-execution` names it. It adds no stop to those of the change it proposes."
+unit-001333,value,Bring an earlier way of working into a merged governance process.
+unit-001333,technical-statement,"Placeholder until each step is active and a trial (`try-process-before-use`) leaves no guess. Covers one way of working an `owner` had before, named in a `process-brief`. It has cause to run only after `settle-process-destination` found no existing process; the lacking process is designed from what each `reference-index` shows and built where `process-destination` says. Once approved, `close-request` merges it, as `finish-agreed-work` states; the agent then runs the step that marks the items, asking nothing. Where, when and how it runs: as `conduct-session` states. It applies each rule whose `rule-execution` names it. It adds no stop, unless a connection is missing."
 unit-001333,governed-by,unit-000001
 unit-001333,permission,unit-000049
 unit-001333,name-evidence,unit-000069: Appropriateness: migrate is the everyday word for moving something to a new home.
@@ -21812,9 +21812,14 @@ unit-001333,dependency,unit-001157
 unit-001333,dependency,unit-001262
 unit-001333,dependency,unit-000313
 unit-001333,dependency,unit-000029
+unit-001333,dependency,unit-001201
+unit-001333,dependency,unit-001156
+unit-001333,dependency,unit-000226
+unit-001333,dependency,unit-001451
 unit-001333,status,placeholder
 unit-001333,member-of,unit-001149
 unit-001333,output,unit-001330
+unit-001333,explanation,"The steps for turning something you have always done your own way into proper written steps that an agent can follow. They are built from your old notes and examples. Once you approve, they are put in place and the old notes are ticked off."
 unit-001335,unit-of-governance-type,call-activity
 unit-001335,value,Run `search-reference-index`.
 unit-001335,technical-statement,Call activity in `migrate-reference-process`.
