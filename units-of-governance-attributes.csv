@@ -23418,3 +23418,22 @@ unit-001475,dependency,unit-000045
 unit-001475,dependency,unit-001180
 unit-001475,dependency,unit-000005
 unit-001475,explanation,"The link from the list of people with access to the same person in your contacts. It holds only the number of that contact record. Addresses, phone numbers and time zones stay in your contacts, so a change made there counts everywhere. It is filled in when your agent goes through the list of people with you."
+unit-001476,unit-of-governance-type,rule
+unit-001476,value,"Each person must be described in one contact record only, and looked up there from everywhere else."
+unit-001476,technical-statement,"An `owner` MUST keep one `dataset` of contacts, and each person MUST have at most one `record` in it that is not `retired`. Only that record holds the person's contact details, each under a key that describes a `contact`; the name alone MAY also stand elsewhere. Any other record that declares the person, such as one of the `person-register`, MUST name that record in `person-contact` once it exists, and MUST NOT repeat any other contact detail. Two records of one `register`, neither `retired`, MUST NOT name the same `contact`."
+unit-001476,governed-by,unit-000001
+unit-001476,permission,unit-000049
+unit-001476,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001476,rationale,"A person kept in two places is corrected in one and left wrong in the other. The owner then writes to an old address, or leaves open the access of someone who has gone (leak)."
+unit-001476,rule-execution,unit-000380
+unit-001476,member-of,unit-001377
+unit-001476,scope,wherever-adopted
+unit-001476,dependency,unit-000047
+unit-001476,dependency,unit-000005
+unit-001476,dependency,unit-000002
+unit-001476,dependency,unit-000045
+unit-001476,dependency,unit-001180
+unit-001476,dependency,unit-000414
+unit-001476,dependency,unit-001475
+unit-001476,dependency,unit-000411
+unit-001476,explanation,"This rule says that you keep each person's details in one place, your contacts. Any other list that needs the person points there and copies nothing but the name. So a new phone number is changed once, and nobody is written to at an old address. It is checked when your agent goes through who has access."
