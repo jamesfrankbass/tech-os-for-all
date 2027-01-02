@@ -25128,3 +25128,15 @@ unit-001592,permission,unit-000049
 unit-001592,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001592,runs,unit-001590
 unit-001592,part-of,unit-001591
+unit-001593,unit-of-governance-type,parameter
+unit-001593,value,"A text naming each access that is no longer needed, set by the step that looks for it."
+unit-001593,technical-statement,"One `security-finding` for each, or none found, with all that a `security-check-report` holds."
+unit-001593,governed-by,unit-000001
+unit-001593,permission,unit-000049
+unit-001593,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001593,dependency,unit-001574
+unit-001593,dependency,unit-001580
+unit-001593,value-type,text
+unit-001593,cardinality,exactly-one
+unit-001593,member-of,unit-001562
+unit-001593,explanation,"What this check found, and how much it was able to look at."
