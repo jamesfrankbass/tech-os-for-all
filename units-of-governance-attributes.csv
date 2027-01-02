@@ -25319,3 +25319,15 @@ unit-001609,dependency,unit-001580
 unit-001609,contains,unit-001608
 unit-001609,member-of,unit-001562
 unit-001609,explanation,The result of looking for safety settings that are off or outdated.
+unit-001610,unit-of-governance-type,process-step
+unit-001610,value,"Read the safety settings of each asset. Name each that is off, weak or about to end."
+unit-001610,technical-statement,"It MUST cover the settings each provider offers, those that stop others sending mail in the owner's name, encryption, certificates and their chains, domain ownership with its end date and transfer lock, and home and office network devices. It MUST name what ends within one `security-check-interval` of the whole audit."
+unit-001610,governed-by,unit-000001
+unit-001610,permission,unit-000049
+unit-001610,name-evidence,unit-000072: An imperative verb names the action.
+unit-001610,dependency,unit-001575
+unit-001610,produces,unit-001608
+unit-001610,status,active
+unit-001610,performer,agent
+unit-001610,member-of,unit-001562
+unit-001610,explanation,Many protections exist but are switched off or about to run out. This finds them before someone else does. It only looks and changes nothing.
