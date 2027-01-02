@@ -23488,3 +23488,29 @@ unit-001477,scope,wherever-adopted
 unit-001477,session-hook,pre-action
 unit-001477,session-hook,pre-response
 unit-001477,explanation,"Only you open a new conversation, apart from timed work you approved and those the rulebook itself calls for. Your agent keeps the work in this one, so you do not lose sight of it. It may offer a new one only when this one is too full, its memory was shortened, or you ask."
+unit-001473,unit-of-governance-type,rule
+unit-001473,value,Each build with no agreed root cause must ask why it is wanted when its goal is stated.
+unit-001473,technical-statement,"Binds each `build-session`. Where any `session-state` or `grill-result` on the subject, or the `settled-work` of its `request`, holds an agreed `root-cause`, the agent MUST use it and ask no why again. Otherwise `state-session-goal` MUST also put the why questions and `root-cause` in the same `response` as `session-goal`, as `answer-why-question` states, save for `grill-plan` and `answer-grill-question`, and MUST go on without waiting. `session-state` MUST hold `why-answer` and `root-cause`. Where the person corrects `root-cause`, the agent MUST redo what rests on it. Unless agreed or rejected, it MUST show as unsettled at final approval. Where rejected with no other, building MUST stop."
+unit-001473,governed-by,unit-000001
+unit-001473,permission,unit-000049
+unit-001473,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001473,rationale,"A build that starts from the proposed solution settles what to make before anyone has said why it is wanted, and builds the wrong thing (waste)."
+unit-001473,scope,wherever-adopted
+unit-001473,rule-execution,unit-000313
+unit-001473,session-hook,pre-action
+unit-001473,session-hook,pre-response
+unit-001473,member-of,unit-000620
+unit-001473,dependency,unit-000582
+unit-001473,dependency,unit-001204
+unit-001473,dependency,unit-000596
+unit-001473,dependency,unit-000303
+unit-001473,dependency,unit-000576
+unit-001473,dependency,unit-001207
+unit-001473,dependency,unit-000605
+unit-001473,dependency,unit-000609
+unit-001473,dependency,unit-000612
+unit-001473,dependency,unit-000578
+unit-001473,dependency,unit-001203
+unit-001473,dependency,unit-001386
+unit-001473,dependency,unit-000210
+unit-001473,explanation,"Before building something that lasts, the agent asks why you want it, to avoid building the wrong thing, unless you have already agreed the deepest reason. It asks as it states the goal and carries on. If you correct that reason, work resting on it is redone. If you reject it and give no other, building stops."
