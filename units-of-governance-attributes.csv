@@ -25515,3 +25515,11 @@ unit-001626,status,placeholder
 unit-001626,member-of,unit-000115
 unit-001626,member-of,unit-001562
 unit-001626,explanation,"Check whether someone is already in. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001627,unit-of-governance-type,call-activity
+unit-001627,value,Run `find-intrusion-sign`.
+unit-001627,technical-statement,Call activity in `check-intrusion-sign`.
+unit-001627,governed-by,unit-000001
+unit-001627,permission,unit-000049
+unit-001627,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001627,runs,unit-001625
+unit-001627,part-of,unit-001626
