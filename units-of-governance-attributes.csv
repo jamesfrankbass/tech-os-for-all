@@ -24202,3 +24202,14 @@ unit-001522,member-of,unit-000108
 unit-001522,value-type,text
 unit-001522,cardinality,any
 unit-001522,explanation,Points to one item in another of your datasets that the update is also about. An agent can then look up the details instead of finding them copied into the update.
+unit-001523,unit-of-governance-type,definition
+unit-001523,value,The attribute on a collaborative update naming an earlier update it builds on.
+unit-001523,technical-statement,Key `follows-update`. Value: the record ID of one update recorded earlier in the same dataset. The earlier update stays as it is.
+unit-001523,governed-by,unit-000001
+unit-001523,permission,unit-000049
+unit-001523,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001523,dependency,unit-000004
+unit-001523,member-of,unit-000108
+unit-001523,value-type,text
+unit-001523,cardinality,at-most-one
+unit-001523,explanation,"Links an update to an earlier one that it continues or corrects. Nothing is ever erased, so the link shows how a matter went on."
