@@ -22,7 +22,7 @@ The catalogue lives in two tables:
 
 Records are grouped into topics called collections.
 
-Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session`, `review-tech-estate`, `stress-test`, `red-team` and `hold-agent-vote` are the working processes. The other processes are **placeholders** until their steps are added and the condition their own record states is met or, where it states none, a trial run, as `try-process-before-use` states, leaves no guess.
+Each rule names the process that applies it. `confirm-repository-setup`, `adopt-catalogue`, `take-catalogue-update`, `handle-request`, `triage-request`, `prepare-proposed-change`, `close-request`, `confirm-estate-register`, `confirm-server`, `conduct-grill-session`, `conduct-build-session`, `conduct-session`, `review-tech-estate`, `stress-test`, `red-team`, `hold-agent-vote`, `check-exposed-secret`, `check-weak-sign-in`, `check-excess-access`, `check-known-vulnerability`, `check-public-exposure`, `check-unsafe-setting`, `check-hijack-risk`, `check-agent-manipulation`, `check-intrusion-sign`, `check-recovery-gap`, `check-deception-attempt` and `audit-estate-security` are the working processes. The other processes are **placeholders** until their steps are added and the condition their own record states is met or, where it states none, a trial run, as `try-process-before-use` states, leaves no guess.
 
 ## Confirm your repository is set up
 
