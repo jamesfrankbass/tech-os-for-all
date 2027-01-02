@@ -25535,3 +25535,13 @@ unit-001628,value-type,text
 unit-001628,cardinality,exactly-one
 unit-001628,member-of,unit-001562
 unit-001628,explanation,"What this check found, and how much it was able to look at."
+unit-001629,unit-of-governance-type,definition
+unit-001629,value,"A statement of the assets that could not be brought back, and of what could not be checked."
+unit-001629,technical-statement,A `security-check-report` on the assets that could not be brought back.
+unit-001629,governed-by,unit-000001
+unit-001629,permission,unit-000049
+unit-001629,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001629,dependency,unit-001580
+unit-001629,contains,unit-001628
+unit-001629,member-of,unit-001562
+unit-001629,explanation,The result of looking for assets that could not be brought back.
