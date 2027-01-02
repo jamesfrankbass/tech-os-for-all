@@ -9468,14 +9468,17 @@ unit-000492,runs,unit-000484
 unit-000492,part-of,unit-000383
 unit-000492,predecessor,unit-000491
 unit-000493,unit-of-governance-type,definition
-unit-000493,value,"One kind of request an AI agent or scheduled task makes to a service other than its repository host, unless it reads what is public."
-unit-000493,technical-statement,"One method at one address of one service other than the `repository-host`, with each input that fixes whether it reads, writes or deletes. Requests that differ in any of these are different service calls. No request to the `repository-host` is a service call: the `agent-connection` or the server's own key limits each one. Nor is a request that reads what a service publishes to everyone, where it holds no secret and none of the owner's data."
+unit-000493,value,"One kind of request to an outside service, or by a scheduled task's own secret to another repository, unless it reads what is public."
+unit-000493,technical-statement,"One method at one address of one service, with each input that fixes whether it reads, writes or deletes. Requests that differ in any of these are different service calls. A request to the `repository-host` is one only where a `scheduled-task` makes it, with a secret of its own, to another `repository` than the one that declares the task; the `agent-connection` or the server's own key limits each other one. Nor is a request a service call that reads what a service publishes to everyone, where it holds no secret and none of the owner's data."
 unit-000493,governed-by,unit-000001
 unit-000493,permission,unit-000049
 unit-000493,name-evidence,unit-000069: Appropriateness: call is the established computing term for a request made to a service.
 unit-000493,dependency,unit-000144
 unit-000493,dependency,unit-000147
+unit-000493,dependency,unit-000437
+unit-000493,dependency,unit-000145
 unit-000493,member-of,unit-001378
+unit-000493,explanation,"One kind of message a program sends to another company's service, such as asking it for a list. Each kind is named apart, so that you can allow one and refuse another. A program that uses a key of its own on another of your repositories counts too. Reading what anyone may read does not count."
 unit-000494,unit-of-governance-type,definition
 unit-000494,value,The attribute on a service call's record naming an estate asset the call is made to.
 unit-000494,technical-statement,"Key `call-asset`. Value: the `variable` of one `record` of the `estate-register` that is not `retired`. One row for each asset, such as each account at the service, the call serves. A proof makes the call once at each."
