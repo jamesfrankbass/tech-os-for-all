@@ -24467,3 +24467,23 @@ unit-001536,member-of,unit-000142
 unit-001536,value-type,text
 unit-001536,cardinality,exactly-one
 unit-001536,explanation,"One line that says whether everything was made as you agreed. If something is missing, it names it and says what you can do."
+unit-001537,unit-of-governance-type,parameter
+unit-001537,value,"A text naming whether a real update was sent and recorded, set by the step that proves it."
+unit-001537,technical-statement,"The `report-step-result` line, recorded beside `collaborative-updates-approval`. It MUST be CONFIRMED or FIXED only when the `dataset-store-proof-state` of the repository and the areas' store is; `collaborative-updates-program`, at its own time, recorded and answered the real `collaborative-update` a `fresh-agent` or, with only approved access, each account a run invited sent; `test-as-user` was met, its change refused, where others are in; and each `agent-instruction-file` of the `owner`'s agents holds the line approved, another person's by their word. It MUST be WAITING where `updates-build-state` is, or an invited person's acceptance or agent is awaited, otherwise ACTION, naming each fault, expired invitations included."
+unit-001537,governed-by,unit-000001
+unit-001537,permission,unit-000049
+unit-001537,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001537,dependency,unit-000190
+unit-001537,dependency,unit-001532
+unit-001537,dependency,unit-001529
+unit-001537,dependency,unit-001393
+unit-001537,dependency,unit-000573
+unit-001537,dependency,unit-000047
+unit-001537,dependency,unit-000674
+unit-001537,dependency,unit-001535
+unit-001537,dependency,unit-001536
+unit-001537,dependency,unit-001177
+unit-001537,member-of,unit-000142
+unit-001537,value-type,text
+unit-001537,cardinality,exactly-one
+unit-001537,explanation,"One line that says whether the shared repository really works: an agent that knew nothing of it sent an update, and it arrived. Until this is confirmed, nobody should rely on it."
