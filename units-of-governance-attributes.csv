@@ -23770,3 +23770,15 @@ unit-001493,member-of,unit-001378
 unit-001493,value-type,text
 unit-001493,cardinality,exactly-one
 unit-001493,explanation,"What the agent has changed, and what is left for you, because only you can do it on a provider's screen. Each of your lines gives the place, the screen and exactly what to enter. Deletions come last. It is made after your answer and before you start."
+unit-001494,unit-of-governance-type,parameter
+unit-001494,value,"A text naming what the owner did and saw for each environment change left to them, set by the owner."
+unit-001494,technical-statement,"For each act that `environment-change-list` leaves to the `owner`, it MUST say done, with what the screen then showed, or not done, with why; an act it does not name counts as not done. It is none where the list leaves the owner nothing. It MUST NOT hold a secret."
+unit-001494,governed-by,unit-000001
+unit-001494,permission,unit-000049
+unit-001494,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001494,dependency,unit-001493
+unit-001494,dependency,unit-000047
+unit-001494,member-of,unit-001378
+unit-001494,value-type,text
+unit-001494,cardinality,exactly-one
+unit-001494,explanation,"What you did on each screen and what you saw afterwards. You give it while the agent guides you, one screen at a time. The agent then knows what is done and what is still open. Never put a password or key in it."
