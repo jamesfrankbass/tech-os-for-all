@@ -23383,3 +23383,18 @@ unit-001437,cardinality,at-most-one
 unit-001437,dependency,unit-000004
 unit-001437,dependency,unit-001180
 unit-001437,explanation,"The time zone a person lives by, kept with their contact details. It lets dates and times be read and shown as that person means them, such as nine in the morning in London. It is written once, as a place name from a worldwide list, and looked up whenever a time matters."
+unit-001438,unit-of-governance-type,definition
+unit-001438,value,The attribute on a person's record naming the file store that keeps that person's files where nothing else places them.
+unit-001438,technical-statement,"Key `assigned-file-store`. Value: the `variable` of the one `record`, not `retired`, that declares the person's file store and names the person in `access-holder`. A file of that person is kept there when no rule or purpose places it elsewhere."
+unit-001438,governed-by,unit-000001
+unit-001438,permission,unit-000049
+unit-001438,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the file store assigned to a person."
+unit-001438,member-of,unit-000108
+unit-001438,value-type,text
+unit-001438,cardinality,at-most-one
+unit-001438,dependency,unit-000004
+unit-001438,dependency,unit-000354
+unit-001438,dependency,unit-000002
+unit-001438,dependency,unit-000017
+unit-001438,dependency,unit-000045
+unit-001438,explanation,"Says which file store keeps one person's files. An agent looks here when nothing else says where a file belongs, so that it need not guess or ask. It is kept in the list of people with access, and points to a store that person can already use."
