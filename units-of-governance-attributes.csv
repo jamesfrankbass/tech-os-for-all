@@ -23398,3 +23398,19 @@ unit-001438,dependency,unit-000002
 unit-001438,dependency,unit-000017
 unit-001438,dependency,unit-000045
 unit-001438,explanation,"Says which file store keeps one person's files. An agent looks here when nothing else says where a file belongs, so that it need not guess or ask. It is kept in the list of people with access, and points to a store that person can already use."
+unit-001475,unit-of-governance-type,definition
+unit-001475,value,The attribute on a person's record naming the one contact record that describes that person.
+unit-001475,technical-statement,"Key `person-contact`. Value: the `record-id` of the one `record`, not `retired`, that describes the person as a `contact` in the owner's `dataset` of contacts."
+unit-001475,governed-by,unit-000001
+unit-001475,permission,unit-000049
+unit-001475,name-evidence,"unit-000069: Transparency: names the attribute by what it points to, the contact that is this person."
+unit-001475,dependency,unit-000004
+unit-001475,member-of,unit-000108
+unit-001475,value-type,text
+unit-001475,cardinality,at-most-one
+unit-001475,dependency,unit-000003
+unit-001475,dependency,unit-000002
+unit-001475,dependency,unit-000045
+unit-001475,dependency,unit-001180
+unit-001475,dependency,unit-000005
+unit-001475,explanation,"The link from the list of people with access to the same person in your contacts. It holds only the number of that contact record. Addresses, phone numbers and time zones stay in your contacts, so a change made there counts everywhere. It is filled in when your agent goes through the list of people with you."
