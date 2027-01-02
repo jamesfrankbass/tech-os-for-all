@@ -24032,3 +24032,12 @@ unit-001510,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001510,runs,unit-001499
 unit-001510,part-of,unit-001504
 unit-001510,predecessor,unit-001509
+unit-001511,unit-of-governance-type,call-activity
+unit-001511,value,Run `complete-environment-change`.
+unit-001511,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001511,governed-by,unit-000001
+unit-001511,permission,unit-000049
+unit-001511,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001511,runs,unit-001500
+unit-001511,part-of,unit-001504
+unit-001511,predecessor,unit-001510
