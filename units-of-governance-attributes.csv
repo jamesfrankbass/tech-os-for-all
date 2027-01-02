@@ -24071,3 +24071,23 @@ unit-001514,answered-by,unit-001148
 unit-001514,runs,unit-001504
 unit-001514,part-of,unit-000318
 unit-001514,predecessor,unit-000397
+unit-001515,unit-of-governance-type,rule
+unit-001515,governed-by,unit-000001
+unit-001515,permission,unit-000049
+unit-001515,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001515,rule-execution,unit-000313
+unit-001515,session-hook,pre-action
+unit-001515,member-of,unit-000620
+unit-001515,scope,wherever-adopted
+unit-001515,session-hook,pre-response
+unit-001515,value,Each process whose third trial still leaves a guess must wait for the owner's answer before another trial starts.
+unit-001515,technical-statement,"Binds each trial of `try-process-before-use`. The `ai-agent` MUST count those of one `governance-process` in one `request`. When the third, or the last a yes covers, leaves a guess, it MUST NOT start another until the `owner` answers. It MUST give the owner each trial's number of guesses, what the last found, and the choice: at most three more, or none. After none, it MUST repair what the last found, which then counts, for every `record`, as the repeated trial leaving no guess. Final approval and the `pull-request` MUST name each untried repair. Work waiting on no trial MUST go on."
+unit-001515,rationale,"Late trials find little, yet an agent without a limit goes on testing while the person waits for work that is ready (delay, cost)."
+unit-001515,explanation,"New steps are tried out by a fresh agent before they are used. This rule says that after three tries that still show a gap, the agent stops and asks you whether more are worth it. Other work goes on in the meantime. You are not kept waiting by endless tries."
+unit-001515,dependency,unit-001201
+unit-001515,dependency,unit-000050
+unit-001515,dependency,unit-000012
+unit-001515,dependency,unit-000210
+unit-001515,dependency,unit-000047
+unit-001515,dependency,unit-000002
+unit-001515,dependency,unit-000056
