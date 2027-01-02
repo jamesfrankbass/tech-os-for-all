@@ -25375,3 +25375,16 @@ unit-001614,dependency,unit-001580
 unit-001614,contains,unit-001613
 unit-001614,member-of,unit-001562
 unit-001614,explanation,The result of looking for ways to take over an automation.
+unit-001615,unit-of-governance-type,process-step
+unit-001615,value,Follow each automation to all the code it runs. Name each place where someone else could change it.
+unit-001615,technical-statement,"It MUST cover each `scheduled-task`, workflow and `script`, every branch it runs from, each part taken from others with its version, who may change it, and what secrets it holds. It MUST read code from others without running it."
+unit-001615,governed-by,unit-000001
+unit-001615,permission,unit-000049
+unit-001615,name-evidence,unit-000072: An imperative verb names the action.
+unit-001615,dependency,unit-000437
+unit-001615,dependency,unit-000042
+unit-001615,produces,unit-001613
+unit-001615,status,active
+unit-001615,performer,agent
+unit-001615,member-of,unit-001562
+unit-001615,explanation,Your automatic tasks run with your keys. This checks that nobody else can change what they do. It only looks and changes nothing.
