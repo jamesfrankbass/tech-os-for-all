@@ -25964,3 +25964,18 @@ unit-001664,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001664,runs,unit-001645
 unit-001664,part-of,unit-001647
 unit-001664,predecessor,unit-001663
+unit-001665,unit-of-governance-type,rule
+unit-001665,value,"Each security check must judge by the best practice of the day it runs, never by a fixed method."
+unit-001665,technical-statement,"Before it judges, each security check, run alone or in an audit, MUST read the current official guidance on its subject that day, or use a `best-practice-statement` of that day. The sources, tools, steps and levels a `record` names are where it starts; where today's guidance asks more, the agent MUST judge by it and propose the change to the record. It MUST NOT act on guidance otherwise, and every `rule` still binds. Asking less than before MUST wait for the `owner`. That a security programme exists, runs or passed before MUST NOT count as a pass."
+unit-001665,governed-by,unit-000001
+unit-001665,permission,unit-000049
+unit-001665,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001665,dependency,unit-001577
+unit-001665,dependency,unit-000002
+unit-001665,dependency,unit-000010
+unit-001665,dependency,unit-000047
+unit-001665,rationale,Attacks and guidance change daily. A method fixed in writing goes on passing long after it stopped protecting (leak).
+unit-001665,rule-execution,unit-001647
+unit-001665,scope,wherever-adopted
+unit-001665,member-of,unit-001562
+unit-001665,explanation,"What counts as safe is looked up on the day, each time. A check never says all is well just because a protection is there or passed before."
