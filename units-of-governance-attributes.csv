@@ -25836,3 +25836,12 @@ unit-001651,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001651,runs,unit-001643
 unit-001651,part-of,unit-001647
 unit-001651,predecessor,unit-001650
+unit-001652,unit-of-governance-type,call-activity
+unit-001652,value,Run `check-exposed-secret`.
+unit-001652,technical-statement,Call activity in `audit-estate-security`.
+unit-001652,governed-by,unit-000001
+unit-001652,permission,unit-000049
+unit-001652,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001652,runs,unit-001586
+unit-001652,part-of,unit-001647
+unit-001652,predecessor,unit-001650
