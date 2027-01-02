@@ -12085,7 +12085,7 @@ unit-000651,value-type,text
 unit-000651,cardinality,exactly-one
 unit-000652,unit-of-governance-type,parameter
 unit-000652,value,"A text naming whether a dataset matches its source, refreshes with no person acting and answers each reader, set by the step that proves it."
-unit-000652,technical-statement,"The `report-step-result` line. CONFIRMED or FIXED only when the dataset's `record` in the `dataset-register` is complete and: the `mirror`, where there is one, holds each item its `source` gives for the period kept; the `read-dataset` holds one `record` for each dataset unit `dataset-approval` selects; since the time `dataset-build-state` gives, each `refresh-task` passed a run, by the `task-log`, or, without one, one refresh or entry by hand reads back unchanged; each view is as `dataset-view-proof-state` requires. It MUST be WAITING where only a `refresh-task`'s next run is awaited, otherwise ACTION, naming each fault and act awaited of the `owner`."
+unit-000652,technical-statement,"The `report-step-result` line. CONFIRMED or FIXED only when the dataset's `dataset-register` `record` is complete and: any `mirror` holds each item its `source` gives for the period kept; the `read-dataset` holds one `record` for each dataset unit `dataset-approval` selects; since `dataset-build-state`'s time, each `refresh-task` passed a run, by the `task-log`, or, without one, one refresh or entry by hand reads back unchanged; each view is as `dataset-view-proof-state` requires; each `combined-view` of its `view-group` shows or names it. It MUST be WAITING where only a `refresh-task`'s next run is awaited, otherwise ACTION, naming each fault and act awaited of the `owner`."
 unit-000652,governed-by,unit-000001
 unit-000652,permission,unit-000049
 unit-000652,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -12101,6 +12101,8 @@ unit-000652,dependency,unit-000443
 unit-000652,dependency,unit-000668
 unit-000652,dependency,unit-000651
 unit-000652,dependency,unit-000691
+unit-000652,dependency,unit-001458
+unit-000652,dependency,unit-000965
 unit-000652,member-of,unit-001380
 unit-000652,value-type,text
 unit-000652,cardinality,exactly-one
