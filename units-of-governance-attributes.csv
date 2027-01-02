@@ -11797,13 +11797,15 @@ unit-000629,status,active
 unit-000629,explanation,"The steps for making something that must keep working, such as a tool or a page. It is planned, built, tested and put in use. It counts as finished only when the tests show it works, not because the agent says so."
 unit-000605,unit-of-governance-type,parameter
 unit-000605,value,"A text naming what already exists on the subject of a grill and its branches of questions, set by the step that prepares the grill."
-unit-000605,technical-statement,It MUST be shown to the person before the first question.
+unit-000605,technical-statement,"It MUST be shown to the person before the first question, a why question included, in the same `response` or an earlier one."
 unit-000605,governed-by,unit-000001
 unit-000605,permission,unit-000049
 unit-000605,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000605,member-of,unit-000604
 unit-000605,value-type,text
 unit-000605,cardinality,exactly-one
+unit-000605,dependency,unit-000303
+unit-000605,explanation,"The plan made before you are questioned about an idea. It says what already exists on the subject and which lines of questions will follow. The step that prepares the questioning writes it, and you see it before the first question, including any question about why you want it."
 unit-000611,unit-of-governance-type,process-step
 unit-000611,value,Find what already exists on the subject. Plan the branches of questions.
 unit-000611,technical-statement,"The agent MUST read the records of the `repository` it works in for what is already decided, built or promised on the subject, and state for each whether the result would overlap, replace, extend or leave it. `grill-plan` holds the problem as what is seen and its cause, marked as the agent's reading until agreed; those findings; and each branch with its count of questions. Where a record already does the job, the agent MUST say so and propose stopping."
