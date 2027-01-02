@@ -1630,3 +1630,4 @@ unit-001670,report-unchecked-element
 unit-001671,trace-security-requirement
 unit-001672,test-security-audit
 unit-001673,recheck-security-verdict
+unit-001674,confine-security-tool

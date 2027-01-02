@@ -26097,3 +26097,15 @@ unit-001673,rule-execution,unit-001647
 unit-001673,scope,wherever-adopted
 unit-001673,member-of,unit-001562
 unit-001673,explanation,"Some answers are checked a second time by someone who did not see the first. If they differ too often, the whole group is done again. The share checked follows no published standard."
+unit-001674,unit-of-governance-type,rule
+unit-001674,value,"Each tool a security check uses must be approved, fixed to one version and kept apart."
+unit-001674,technical-statement,"A tool made by others MUST have the `owner`'s yes before its first use, and another for each wider permission; without it, what the tool would check is not checked. It MUST be fixed to one version, compared with its maker's checksum, and run without secrets and without a network, except to one named source of data. It MUST NOT send a found secret to anyone, its provider included. Where it costs money, it MUST keep within a limit the owner set."
+unit-001674,governed-by,unit-000001
+unit-001674,permission,unit-000049
+unit-001674,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001674,dependency,unit-000047
+unit-001674,rationale,"A tool that looks everywhere is the best place for an intruder to hide (leak, cost)."
+unit-001674,rule-execution,unit-001647
+unit-001674,scope,wherever-adopted
+unit-001674,member-of,unit-001562
+unit-001674,explanation,"The tools that look for danger are kept on a short lead, because they see everything."
