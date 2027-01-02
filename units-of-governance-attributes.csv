@@ -6753,6 +6753,8 @@ def entries():
         if [key for key in given if len(given[key]) > 1 and [1 for text in given[key] if text.lower() == ""none""]]: bad(""give a key of %s as none alone, or as each one it has."" % item)
         for text in given.get(""view-address"", []):
             if text.lower() != ""none"" and not re.fullmatch(""(person|ai-agent): [^ ]+"", text): bad(""give each view-address of %s as person or ai-agent, a colon, a space and the address."" % item)
+        for text in given.get(""view-group"", []):
+            if not re.fullmatch(""[a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give each view-group of %s as one to four lower-case words joined by hyphens; or as none alone."" % item)
         for text in given.get(""name-destination"", []):
             if text != ""none"" and not re.fullmatch(""(website|email|other) ([*][.])?([a-z0-9_]([a-z0-9_-]*[a-z0-9])?[.])+[a-z0-9]([a-z0-9-]*[a-z0-9])?: [a-z0-9]+(-[a-z0-9]+){0,3}"", text): bad(""give each name-destination of %s as website, email or other, a space, the full name in lower case, a colon, a space and the name of the item it must reach; or as none alone."" % item)
         for text in given.get(""page-address"", []):
