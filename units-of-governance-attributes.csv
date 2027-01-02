@@ -25926,3 +25926,12 @@ unit-001661,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001661,runs,unit-001631
 unit-001661,part-of,unit-001647
 unit-001661,predecessor,unit-001650
+unit-001662,unit-of-governance-type,call-activity
+unit-001662,value,Run `check-deception-attempt`.
+unit-001662,technical-statement,Call activity in `audit-estate-security`.
+unit-001662,governed-by,unit-000001
+unit-001662,permission,unit-000049
+unit-001662,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001662,runs,unit-001636
+unit-001662,part-of,unit-001647
+unit-001662,predecessor,unit-001650

@@ -1618,3 +1618,4 @@ unit-001658,hijack-risk-check
 unit-001659,agent-manipulation-check
 unit-001660,intrusion-sign-check
 unit-001661,recovery-gap-check
+unit-001662,deception-attempt-check
