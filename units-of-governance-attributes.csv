@@ -23652,3 +23652,22 @@ unit-001487,member-of,unit-000108
 unit-001487,value-type,text
 unit-001487,cardinality,any
 unit-001487,explanation,"The name of one key or password that sessions in a place can use. Only the name is written down, never the secret itself. The list shows when a place holds more than its work needs, so that what is not needed can be taken away."
+unit-001488,unit-of-governance-type,definition
+unit-001488,value,The attribute on an AI agent environment's record naming what its last check found.
+unit-001488,technical-statement,"Key `environment-finding`. Value: correct, all read of the `ai-agent-environment` agrees with its `record`, and neither is to change; update, either is to change, it has no record yet, an opened `repository` has its account unread, or a `session` within `review-interval` did work there, or opened a `repository`, that belongs elsewhere; delete, it is to be removed: a cloud one at its provider, a folder only from the program's list, its files staying. For one to be deleted, nothing else MAY be proposed for a secret it can read. A refused deletion leaves it update while that secret is unneeded."
+unit-001488,governed-by,unit-000001
+unit-001488,permission,unit-000049
+unit-001488,name-evidence,unit-000069: Appropriateness: finding is the usual word for what a check establishes.
+unit-001488,dependency,unit-000004
+unit-001488,dependency,unit-001480
+unit-001488,dependency,unit-000002
+unit-001488,dependency,unit-000145
+unit-001488,dependency,unit-000302
+unit-001488,dependency,unit-001019
+unit-001488,member-of,unit-000108
+unit-001488,value-type,enum
+unit-001488,cardinality,exactly-one
+unit-001488,allowed-value,correct
+unit-001488,allowed-value,update
+unit-001488,allowed-value,delete
+unit-001488,explanation,"The result of the last check of a place, in one word. Correct means it is as it should be. Update means something must change. Delete means it is to go. It is set again at each check, and shows you where something is left to do."
