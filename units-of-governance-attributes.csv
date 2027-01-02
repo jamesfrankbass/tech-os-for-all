@@ -24176,3 +24176,16 @@ unit-001520,member-of,unit-000108
 unit-001520,value-type,text
 unit-001520,cardinality,at-most-one
 unit-001520,explanation,"The news itself, written so that someone who was not there can understand it. It holds no passwords and no personal numbers, because everyone with access can read it."
+unit-001521,unit-of-governance-type,definition
+unit-001521,value,The attribute naming a dataset that holds another record this record concerns.
+unit-001521,technical-statement,"Key `related-dataset`. Value: the `variable` of a `dataset-register` record. Where a reader cannot see that register, the readme of the repository lists the names that may be used. Each one is followed directly by the attribute naming the record in that dataset; the two are one pair."
+unit-001521,governed-by,unit-000001
+unit-001521,permission,unit-000049
+unit-001521,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001521,dependency,unit-000017
+unit-001521,dependency,unit-000563
+unit-001521,dependency,unit-000004
+unit-001521,member-of,unit-000108
+unit-001521,value-type,text
+unit-001521,cardinality,any
+unit-001521,explanation,"Says in which of your datasets a related item is found, for example a list of contacts. It is always followed by the item itself."
