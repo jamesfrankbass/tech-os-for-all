@@ -23996,3 +23996,12 @@ unit-001506,permission,unit-000049
 unit-001506,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001506,runs,unit-000170
 unit-001506,part-of,unit-001504
+unit-001507,unit-of-governance-type,call-activity
+unit-001507,value,Run `list-agent-environment`.
+unit-001507,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001507,governed-by,unit-000001
+unit-001507,permission,unit-000049
+unit-001507,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001507,runs,unit-001496
+unit-001507,part-of,unit-001504
+unit-001507,predecessor,unit-001506
