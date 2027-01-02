@@ -25935,3 +25935,23 @@ unit-001662,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001662,runs,unit-001636
 unit-001662,part-of,unit-001647
 unit-001662,predecessor,unit-001650
+unit-001663,unit-of-governance-type,call-activity
+unit-001663,value,Run `confirm-security-finding`.
+unit-001663,technical-statement,Call activity in `audit-estate-security`.
+unit-001663,governed-by,unit-000001
+unit-001663,permission,unit-000049
+unit-001663,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001663,runs,unit-001644
+unit-001663,part-of,unit-001647
+unit-001663,predecessor,unit-001651
+unit-001663,predecessor,unit-001652
+unit-001663,predecessor,unit-001653
+unit-001663,predecessor,unit-001654
+unit-001663,predecessor,unit-001655
+unit-001663,predecessor,unit-001656
+unit-001663,predecessor,unit-001657
+unit-001663,predecessor,unit-001658
+unit-001663,predecessor,unit-001659
+unit-001663,predecessor,unit-001660
+unit-001663,predecessor,unit-001661
+unit-001663,predecessor,unit-001662
