@@ -25649,3 +25649,15 @@ unit-001638,value-type,text
 unit-001638,cardinality,exactly-one
 unit-001638,member-of,unit-001562
 unit-001638,explanation,"The findings that are still true after a second look, sorted by how urgent they are."
+unit-001639,unit-of-governance-type,parameter
+unit-001639,value,"A text naming what happens to each security finding, set by the owner."
+unit-001639,technical-statement,"For each `security-finding` that needs a person: repair, false alarm, or leave until a named day; for one that asks what only the `owner` knows, the answer. Red has only the first two. No answer leaves it open."
+unit-001639,governed-by,unit-000001
+unit-001639,permission,unit-000049
+unit-001639,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001639,dependency,unit-001574
+unit-001639,dependency,unit-000047
+unit-001639,value-type,text
+unit-001639,cardinality,exactly-one
+unit-001639,member-of,unit-001562
+unit-001639,explanation,"Your decision on each finding: repair it, call it a false alarm, or leave it until a day you name."
