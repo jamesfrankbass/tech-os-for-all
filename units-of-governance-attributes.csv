@@ -24999,3 +24999,18 @@ unit-001581,value-type,text
 unit-001581,cardinality,exactly-one
 unit-001581,member-of,unit-001562
 unit-001581,explanation,How long a check may stay silent before you hear that it did not run. The suggested time follows no published standard.
+unit-001582,unit-of-governance-type,parameter
+unit-001582,value,"A text naming whether each element works and is still best practice, set by the step that judges it."
+unit-001582,technical-statement,"One line for each `estate-element`: whether it works as meant, with evidence; whether it is what `best-practice-statement` asks, with the requirement's number; whether it is still needed; or not checked, with why. A check that missed its `planted-fault` does not work. Where no requirement covers it, it MUST say ""no best practice found"" and is marked white. Each line MUST be saved as made, with the element's version, the method and the day. A `placeholder` in use is judged as missing; a retired element, as to whether it is truly off. Each failure MUST be a `security-finding`."
+unit-001582,governed-by,unit-000001
+unit-001582,permission,unit-000049
+unit-001582,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001582,dependency,unit-001571
+unit-001582,dependency,unit-001577
+unit-001582,dependency,unit-001578
+unit-001582,dependency,unit-000044
+unit-001582,dependency,unit-001574
+unit-001582,value-type,text
+unit-001582,cardinality,exactly-one
+unit-001582,member-of,unit-001562
+unit-001582,explanation,"The answers for every part of what you run: does it work, is it still the right way today, and do you still need it. What nobody could look at is named too."
