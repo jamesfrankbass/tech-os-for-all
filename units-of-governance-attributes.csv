@@ -5376,8 +5376,8 @@ unit-000351,member-of,unit-000108
 unit-000351,value-type,text
 unit-000351,cardinality,at-most-one
 unit-000352,unit-of-governance-type,definition
-unit-000352,value,The attribute on an estate asset's record stating where the asset is held.
-unit-000352,technical-statement,"Key `location`. Value: where the `estate-asset` is reached: its web address, or the machine and folder that hold it; for a device, where it is kept."
+unit-000352,value,The attribute on the record of an estate asset or an AI agent environment stating where it is held.
+unit-000352,technical-statement,"Key `location`. Value: where the `estate-asset` is reached: its web address, or the machine and folder that hold it; for a device, where it is kept. On a `record` of the `ai-agent-environment-register` it is the name of the computer or server, or, for a cloud environment, its provider's ID; where that is unread, the first read, and without a comma, of its name and the title of its earliest `session`, as the provider shows them."
 unit-000352,governed-by,unit-000001
 unit-000352,permission,unit-000049
 unit-000352,name-evidence,unit-000069: Appropriateness: location is the everyday word for where a thing is held.
@@ -5386,6 +5386,8 @@ unit-000352,dependency,unit-000316
 unit-000352,member-of,unit-000108
 unit-000352,value-type,text
 unit-000352,cardinality,at-most-one
+unit-000352,dependency,unit-000002
+unit-000352,explanation,"Says where a thing is found: a web address, or the machine and folder that hold it, or where a device is kept. For a place where your AI agent works, it names the computer, the server or the cloud setup. With it, anyone with permission can find the thing."
 unit-000353,unit-of-governance-type,definition
 unit-000353,value,The attribute on an estate asset's record naming the account that holds the asset.
 unit-000353,technical-statement,"Key `owning-account`. Value: the name under which the `owner` signs in to the account that holds the `estate-asset`, written as its provider shows it; for a device registered to no account, none."
