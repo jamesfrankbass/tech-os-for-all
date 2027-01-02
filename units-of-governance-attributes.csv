@@ -23448,3 +23448,19 @@ unit-001476,dependency,unit-000414
 unit-001476,dependency,unit-001475
 unit-001476,dependency,unit-000411
 unit-001476,explanation,"This rule says that you keep each person's details in one place, your contacts. Any other list that needs the person points there and copies nothing but the name. So a new phone number is changed once, and nobody is written to at an old address. It is checked when your agent goes through who has access."
+unit-001439,unit-of-governance-type,rule
+unit-001439,value,"Each thing built must work for any of 500 people, with no person's own values written into it unless it concerns that person alone."
+unit-001439,technical-statement,"Each thing an `ai-agent` builds MUST work for any of 500 people with no change to it, only new records, unless it concerns one person alone and says why. Unless the thing concerns that person alone, a person's own value, such as an account, folder, ID, `time-zone` or `ai-agent`, MUST NOT be written into it: that value MUST be declared on one `record` that describes or names that person, and read from there."
+unit-001439,governed-by,unit-000001
+unit-001439,permission,unit-000049
+unit-001439,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001439,rationale,"A thing built around one person's values must be built again for the next person, and the owner pays for each repair (cost)."
+unit-001439,rule-execution,unit-000313
+unit-001439,dependency,unit-000050
+unit-001439,dependency,unit-000002
+unit-001439,dependency,unit-001437
+unit-001439,member-of,unit-000620
+unit-001439,scope,wherever-adopted
+unit-001439,session-hook,person-message
+unit-001439,session-hook,pre-action
+unit-001439,explanation,"This rule says that whatever an agent builds must work for anyone, not only whoever asked. Details that belong to one person, such as their folder or time zone, are kept on a record and read from there. So the next person needs new records, not a new build. The agent is reminded at each message and action."
