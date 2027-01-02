@@ -14172,7 +14172,7 @@ unit-000787,dependency,unit-001393
 unit-000787,explanation,"Two fresh reviewers look at a finished change: one checks it against the rules, and one argues against it. Anything serious is repaired, and two new reviewers look again. It ends when neither finds anything serious."
 unit-000788,unit-of-governance-type,definition
 unit-000788,value,"A statement of where a proposed change stands, how it was assessed, and what is left for the owner."
-unit-000788,technical-statement,"Rule `deliver-output-every-run` says how it is given when a value is missing. The report MUST call the change ready to merge only where an assessment from each stance names the branch's latest commit, and every assessment that names that commit has no blocking finding and says the validator passed; it MUST then ask for the owner's decision. Otherwise the report MUST give each choice, or reason, that an `assessment-entry` holds."
+unit-000788,technical-statement,"The report MUST call the change ready to merge only where an assessment from each stance names the branch's latest commit, or one it differs from only in commit messages or by commits that left, and every such assessment has no blocking finding on what stays and says the validator passed; it MUST then ask the owner's decision, unless already given. A finding only the owner can clear MUST be named there; an approval naming it clears it. A decision given before assessments stands, as `decide-each-change` states. Otherwise the report MUST give each choice, or reason, that an `assessment-entry` holds."
 unit-000788,governed-by,unit-000001
 unit-000788,permission,unit-000049
 unit-000788,name-evidence,unit-000069: Transparency: names the output by what it is.
