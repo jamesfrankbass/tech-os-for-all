@@ -24433,3 +24433,20 @@ unit-001534,member-of,unit-000142
 unit-001534,value-type,text
 unit-001534,cardinality,exactly-one
 unit-001534,explanation,"One table with everything about the shared repository: areas, names, people, folder and what you must do yourself. Your agent fills in what it can, so that you only correct and agree. You see it once, before anything is made."
+unit-001535,unit-of-governance-type,parameter
+unit-001535,value,"A text naming the checklist of a collaborative updates repository as its owner approved it, set by the owner."
+unit-001535,technical-statement,"`collaborative-updates-checklist` as the `owner`'s last reply in the approving stop left it. The agent MUST record it on an `issue` of the repository whose working copy it runs in, only where rule `keep-register-private` allows that repository, before any `register-entry` is written or anything is built. It stands as the `dataset-store-approval` of the repository and, where it has none, of the areas' store. A later run MUST read the latest there. It MUST hold no secret, as rule `no-secret-in-register` defines one."
+unit-001535,governed-by,unit-000001
+unit-001535,permission,unit-000049
+unit-001535,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001535,dependency,unit-001534
+unit-001535,dependency,unit-000047
+unit-001535,dependency,unit-000054
+unit-001535,dependency,unit-000375
+unit-001535,dependency,unit-000376
+unit-001535,dependency,unit-000672
+unit-001535,dependency,unit-000420
+unit-001535,member-of,unit-000142
+unit-001535,value-type,text
+unit-001535,cardinality,exactly-one
+unit-001535,explanation,"The table as you agreed it, kept in your own private repository. Everything is built and checked against it. When a person joins later, your agent reads it and asks only what is new."
