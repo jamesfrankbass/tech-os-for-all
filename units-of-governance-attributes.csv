@@ -25558,3 +25558,17 @@ unit-001630,status,active
 unit-001630,performer,agent
 unit-001630,member-of,unit-001562
 unit-001630,explanation,A backup that was never tried is only a hope. This names what you could not get back today. It only looks and changes nothing.
+unit-001631,unit-of-governance-type,governance-process
+unit-001631,value,Check whether everything could be brought back after a loss.
+unit-001631,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each failed backup. Suggested `security-check-interval`: 1. It starts from `cis-controls`."
+unit-001631,governed-by,unit-000001
+unit-001631,permission,unit-000049
+unit-001631,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
+unit-001631,dependency,unit-001579
+unit-001631,dependency,unit-001575
+unit-001631,dependency,unit-001563
+unit-001631,output,unit-001629
+unit-001631,status,placeholder
+unit-001631,member-of,unit-000115
+unit-001631,member-of,unit-001562
+unit-001631,explanation,"Check whether everything could be brought back after a loss. It runs as often as you choose, and tells you what it finds and what it could not check."
