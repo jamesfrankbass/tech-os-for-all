@@ -11,7 +11,8 @@ Run from the root of a git checkout, with Python 3.8 or later (standard library 
       print the exact text of each governed change since COMMIT, or of everything where none is given, and the approval line of each, and check nothing else;
       --approved FILE refuses each change whose approval line is not in FILE
   python3 -I validate.py --dataset PREFIX RECORDS ATTRIBUTES
-      check another read dataset's format against FOUNDATION.md sections 2 and 3
+      check another read dataset's format against FOUNDATION.md sections 2 and 3, and that each key it uses has
+      an active key definition (section 6) in the governance dataset of the folder this runs in
 Exit code 0 means every check passed; 1 means at least one failed; 2 means it could not run.
 """
 import sys
@@ -135,9 +136,24 @@ def merge(columns, records, attr_rows):
     for rid, k, v in attr_rows: M[rid][k].append(v)
     return M
 
+def is_key_definition(unit):
+    """FOUNDATION.md section 6: an active definition that holds a value-type. `unit` is one merged governance record."""
+    return unit["unit-of-governance-type"][:1] == ["definition"] and unit["status"][:1] != ["retired"] and bool(unit["value-type"])
+NO_KEY_DEFINITION = "has no active key definition (a definition with that variable and a value-type)"
+
 if "--dataset" in ARGS:
     pfx, rec_path, att_path = args_after("--dataset", 3)[0]
-    _, recs, _, rows, _ = load_dataset(read_text(rec_path), read_text(att_path), rec_path, att_path, pfx)
+    columns, recs, _, rows, _ = load_dataset(read_text(rec_path), read_text(att_path), rec_path, att_path, pfx)
+    before = len(errors)
+    gov = load_dataset(read_text(RECORDS), read_text(ATTRS), RECORDS, ATTRS)
+    if len(errors) > before or not gov[1]:
+        fail(f"the keys of this dataset cannot be checked: run this from the root of the repository, where {RECORDS} and {ATTRS} declare them")
+    else:
+        declared = {k for unit in merge(gov[0], gov[1], gov[3]).values() if is_key_definition(unit) for k in unit["variable"]}
+        users = {c: set(recs) for c in columns}
+        for rid, k, _ in rows: users.setdefault(k, set()).add(rid)
+        for k in sorted(set(users) - declared):
+            fail(f"attribute key '{k}', used by {len(users[k])} record(s), {NO_KEY_DEFINITION} in {RECORDS}")
     finish(f" (dataset {pfx})", len(recs), len(rows))
 
 # ---------------------------------------------------------------- section 2 and 3 (format); stop here if the format is broken
@@ -175,14 +191,12 @@ for rid in order:
     if typ[rid] == "process-step" and status(rid) != "placeholder" and one(rid, "performer") not in ("person", "agent") and len(A[rid]["script"]) != 1:
         fail(f"{rid} {var[rid]}: a process step performed by its script needs exactly one script")
 
-def is_keydef(d, M=None, t=None, act=None):
-    M = M or A
-    return (t or typ).get(d) == "definition" and d in (act or activeset) and bool(M[d]["value-type"])
+def is_keydef(d): return is_key_definition(A[d])
 keydefs = {}
 for k in sorted({k for rid in list(A) for k, vals in list(A[rid].items()) if vals}):
     d = by_var.get(k)
     if d is None or not is_keydef(d):
-        fail(f"attribute key '{k}' has no active key definition (a definition with that variable and a value-type)"); continue
+        fail(f"attribute key '{k}' {NO_KEY_DEFINITION}"); continue
     keydefs[k] = d
     if len(A[d]["cardinality"]) != 1: fail(f"{d} {k}: a key definition needs exactly one 'cardinality'")
 def flag(d, k, M=None): return ((M or A)[d][k] or [None])[0] == "yes"
