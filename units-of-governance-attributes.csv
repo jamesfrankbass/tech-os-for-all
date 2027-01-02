@@ -23814,6 +23814,24 @@ unit-001496,produces,unit-001490
 unit-001496,status,active
 unit-001496,performer,agent
 unit-001496,explanation,"The first look. The agent finds each place it works in, on every machine it can reach and in the cloud, and notes what was opened there. It changes nothing and shows no secret. Where it cannot look, it says so and says what would help."
+unit-001497,unit-of-governance-type,process-step
+unit-001497,value,"Compare each environment with its record. Mark it correct, update or delete. Change nothing."
+unit-001497,technical-statement,"Correct: it matches its `record`, which meets `confine-environment-access`. Delete, which wins: its record says so, its use, read, is none within `review-interval`, or another record for that machine has its `purpose`. Update: any other read. Work unlike that purpose MUST move next `session`: each `repository` it opened joins the record it fits, counting those joined before, or, where none fits, a new environment MUST be proposed. Where a type bars a repository its tool needs, the first in `environment-type` that allows all MUST be proposed. Without a record, what its sessions did and opened gives every value, else its name."
+unit-001497,governed-by,unit-000001
+unit-001497,permission,unit-000049
+unit-001497,name-evidence,unit-000072: An imperative verb names the action.
+unit-001497,dependency,unit-000002
+unit-001497,dependency,unit-001019
+unit-001497,dependency,unit-000350
+unit-001497,dependency,unit-000302
+unit-001497,dependency,unit-000145
+unit-001497,dependency,unit-001482
+unit-001497,member-of,unit-001378
+unit-001497,needs,unit-001490
+unit-001497,produces,unit-001491
+unit-001497,status,active
+unit-001497,performer,agent
+unit-001497,explanation,"The agent holds each place against your list and marks it correct, update or delete, with the reason. A place that is not on the list gets a proposed entry. Nothing is changed at this point; it only prepares what you will decide."
 unit-001498,unit-of-governance-type,process-step
 unit-001498,value,"Confirm every line with one word, or correct any line. Name each environment that is to be deleted."
 unit-001498,technical-statement,"The agent MUST show `environment-comparison` whole, as rule `approve-by-group` states, and each deletion apart, as `approve-irreversible-item-alone` states. A line that proposes what its `record` already states, but for a new `environment-finding-date`, MUST ask for that date alone. A yes to all agrees it, unless it is a `doubtful-item`. An agreed deletion not yet done MUST be asked again. The agent MUST say that the reply is the approval rule `register-checks` requires, also for the finding update after a failed test. An unread environment waits for a further run and MUST NOT hold up the others. The reply sets `environment-decision`."

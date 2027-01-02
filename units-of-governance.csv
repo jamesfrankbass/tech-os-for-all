@@ -1453,6 +1453,7 @@ unit-001493,environment-change-list
 unit-001494,environment-change-reply
 unit-001495,environment-access-state
 unit-001496,list-agent-environment
+unit-001497,compare-agent-environment
 unit-001498,settle-agent-environment
 unit-001499,change-agent-environment
 unit-001500,complete-environment-change
