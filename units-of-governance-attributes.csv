@@ -25757,3 +25757,30 @@ unit-001645,performer,person
 unit-001645,manual-reason,Only the owner can accept a risk or a cost. This safeguard stops an agent calling a real threat harmless.
 unit-001645,member-of,unit-001562
 unit-001645,explanation,"You decide what happens with each finding. Your agent suggests a repair for each, and nothing is changed by the audit itself."
+unit-001646,unit-of-governance-type,definition
+unit-001646,value,"A statement of every security threat found across a tech estate, and of everything that could not be checked."
+unit-001646,technical-statement,"It MUST open with its day and the next audit's, complete or incomplete, how many findings stand at each `security-level`, how many elements and requirements were fully checked, nothing white, of how many, without planted ones, and what the `owner` must do by when. Incomplete while any is not. It MUST say ""none found in what was checked"", never that the estate is safe. First finding: whether the audit is still best practice; last page, safe habits. In a private `repository` it names each finding by number, level or white, and day only; without a `repository`, the `owner` gets it."
+unit-001646,governed-by,unit-000001
+unit-001646,permission,unit-000049
+unit-001646,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001646,dependency,unit-001572
+unit-001646,dependency,unit-000047
+unit-001646,dependency,unit-000145
+unit-001646,contains,unit-001577
+unit-001646,contains,unit-001576
+unit-001646,contains,unit-001582
+unit-001646,contains,unit-001584
+unit-001646,contains,unit-001589
+unit-001646,contains,unit-001594
+unit-001646,contains,unit-001599
+unit-001646,contains,unit-001604
+unit-001646,contains,unit-001609
+unit-001646,contains,unit-001614
+unit-001646,contains,unit-001619
+unit-001646,contains,unit-001624
+unit-001646,contains,unit-001629
+unit-001646,contains,unit-001634
+unit-001646,contains,unit-001638
+unit-001646,contains,unit-001639
+unit-001646,member-of,unit-001562
+unit-001646,explanation,"One report on everything you run: what is wrong, how urgent it is and what you need to do. It says openly what nobody could check, and never promises that all is safe."
