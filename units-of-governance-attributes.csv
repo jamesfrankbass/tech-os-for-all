@@ -13953,7 +13953,7 @@ unit-000768,value-type,text
 unit-000768,cardinality,exactly-one
 unit-000768,explanation,"Points to the note that records what you asked for, by its number and link. The step that writes or finds that note fills it in. Whoever works on your ask later can then go straight to what you asked for. It never holds a secret."
 unit-000769,unit-of-governance-type,process-step
-unit-000769,value,Open one issue that records the ask in the person's own words. Do it before anything drafted for it is shared.
+unit-000769,value,"Find the open issue that records the ask, or open one in the person's own words. Do it before anything drafted for it is shared."
 unit-000769,technical-statement,"Where an open `issue` already records the ask, the agent MUST take it and open none. Else it MUST open one, holding the person's exact words, why, and what shows the `request` is complete, and MUST leave out each secret and private detail. An ask for separate outcomes MUST become one `issue` for each. Where others can read the repository, rule `one-issue-per-request` says when to ask, drafting going on meanwhile. Where the `owner`'s words tell the agent to go ahead, they are its `triage`, as rule `triage-before-work` states, and the agent MUST record it and quote them on the `issue`."
 unit-000769,governed-by,unit-000001
 unit-000769,permission,unit-000049
@@ -13970,7 +13970,7 @@ unit-000769,prerequisite,unit-000170
 unit-000769,status,active
 unit-000769,performer,agent
 unit-000769,dependency,unit-000057
-unit-000769,explanation,"The agent writes down what you asked for, in your own words, in one note, before work on it is shared. It leaves out anything private. If you told it to go ahead, that is written there too. It opens no second note where one exists."
+unit-000769,explanation,"The agent finds the open note that already records what you asked for or, with none, opens one in your own words, before work on it is shared. It leaves out anything private. If you told it to go ahead, that is written there too. It opens no new note while an open one holds the same ask."
 unit-000770,unit-of-governance-type,definition
 unit-000770,value,"A statement of which issue records an ask, how the owner triaged it, how the change was checked, and whether it was closed."
 unit-000770,technical-statement,The output of `handle-request`. Rule `deliver-output-every-run` says how it is given when a value is missing.
