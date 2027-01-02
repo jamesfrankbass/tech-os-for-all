@@ -25092,3 +25092,17 @@ unit-001589,dependency,unit-001580
 unit-001589,contains,unit-001588
 unit-001589,member-of,unit-001562
 unit-001589,explanation,The result of looking for sign-ins that are too easy to break.
+unit-001590,unit-of-governance-type,process-step
+unit-001590,value,Look for each account that opens with a password alone. Look for each second step that can be stolen.
+unit-001590,technical-statement,"It MUST cover every account that holds an `estate-asset`, the ways to reset it, the devices used for `two-step-sign-in`, and whether a new sign-in or payment gives notice, judged by `nist-sp-800-63b`. Where a provider shows no setting, the account is not checked."
+unit-001590,governed-by,unit-000001
+unit-001590,permission,unit-000049
+unit-001590,name-evidence,unit-000072: An imperative verb names the action.
+unit-001590,dependency,unit-000316
+unit-001590,dependency,unit-000415
+unit-001590,dependency,unit-001566
+unit-001590,produces,unit-001588
+unit-001590,status,active
+unit-001590,performer,agent
+unit-001590,member-of,unit-001562
+unit-001590,explanation,Most break-ins begin with a stolen password. This finds the accounts where that would be enough. It only looks and changes nothing.
