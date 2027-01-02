@@ -24798,3 +24798,11 @@ unit-001562,governed-by,unit-000001
 unit-001562,permission,unit-000049
 unit-001562,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-001562,explanation,"Everything about checking that what you run is safe: the audit, its checks and what their flags mean."
+unit-001563,unit-of-governance-type,definition
+unit-001563,value,"A published standard for security safeguards for devices, accounts, data, software and networks."
+unit-001563,technical-statement,Terminology source identified as CIS Controls. It means the edition in force on the day it is used.
+unit-001563,governed-by,unit-000001
+unit-001563,permission,unit-000049
+unit-001563,name-evidence,"unit-001563: Named by the source's own identifier, CIS Controls."
+unit-001563,member-of,unit-000114
+unit-001563,explanation,"A widely used list of protections, sorted into groups that say where to start."
