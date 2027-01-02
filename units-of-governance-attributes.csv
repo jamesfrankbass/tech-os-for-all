@@ -25120,3 +25120,11 @@ unit-001591,status,placeholder
 unit-001591,member-of,unit-000115
 unit-001591,member-of,unit-001562
 unit-001591,explanation,"Check whether anyone could get past a password or a second step. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001592,unit-of-governance-type,call-activity
+unit-001592,value,Run `find-weak-sign-in`.
+unit-001592,technical-statement,Call activity in `check-weak-sign-in`.
+unit-001592,governed-by,unit-000001
+unit-001592,permission,unit-000049
+unit-001592,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001592,runs,unit-001590
+unit-001592,part-of,unit-001591
