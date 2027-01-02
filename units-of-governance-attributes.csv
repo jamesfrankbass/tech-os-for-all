@@ -25545,3 +25545,16 @@ unit-001629,dependency,unit-001580
 unit-001629,contains,unit-001628
 unit-001629,member-of,unit-001562
 unit-001629,explanation,The result of looking for assets that could not be brought back.
+unit-001630,unit-of-governance-type,process-step
+unit-001630,value,"Read the last proof that each backup was restored. Name each asset without one, unless its owner chose none."
+unit-001630,technical-statement,"It MUST cover each `estate-asset` that holds what cannot be made again. It MUST name a proof older than `backup-interval`, a copy that the same key could delete, storage that is nearly full, and an account nobody else can recover. It MUST NOT start a restore."
+unit-001630,governed-by,unit-000001
+unit-001630,permission,unit-000049
+unit-001630,name-evidence,unit-000072: An imperative verb names the action.
+unit-001630,dependency,unit-000316
+unit-001630,dependency,unit-001020
+unit-001630,produces,unit-001628
+unit-001630,status,active
+unit-001630,performer,agent
+unit-001630,member-of,unit-001562
+unit-001630,explanation,A backup that was never tried is only a hope. This names what you could not get back today. It only looks and changes nothing.
