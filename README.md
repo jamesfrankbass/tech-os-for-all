@@ -2,6 +2,12 @@
 
 A catalogue of proven ways to set up and run work with people and AI agents. Use what fits, and skip what doesn't. It exists to save people time: a decision is made once, takes effect everywhere it applies, and does not come back as a fault.
 
+## What to aim for: set-and-forget
+
+The truest sign that a tech risk is gone is that the thing exists and runs on its own, fully automated, without you. The test: would it continue to do its work after you have died, with nobody acting in your place? That is `set-and-forget`. A bill nobody pays or a key nobody renews is enough to fail it.
+
+Passing shows that, on the day of the test, nothing rested on you or on anyone acting for you. What runs on its own can still lose or leak data, cost more than you agreed, or be hard to replace, so those are judged apart. A step you keep for yourself as a safeguard may stay, with its reason written down, but where the thing stops without that step, it does not pass.
+
 ## How to use it
 
 - **Start with [FOUNDATION.md](FOUNDATION.md).** It sets the one format every read dataset follows, how records are identified, named and changed, and how the checks run.
