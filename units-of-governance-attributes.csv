@@ -25289,3 +25289,11 @@ unit-001606,status,placeholder
 unit-001606,member-of,unit-000115
 unit-001606,member-of,unit-001562
 unit-001606,explanation,"Check what strangers can reach from the internet. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001607,unit-of-governance-type,call-activity
+unit-001607,value,Run `find-public-exposure`.
+unit-001607,technical-statement,Call activity in `check-public-exposure`.
+unit-001607,governed-by,unit-000001
+unit-001607,permission,unit-000049
+unit-001607,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001607,runs,unit-001605
+unit-001607,part-of,unit-001606
