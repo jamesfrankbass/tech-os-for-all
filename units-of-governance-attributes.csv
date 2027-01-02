@@ -22946,3 +22946,19 @@ unit-001458,dependency,unit-000045
 unit-001458,dependency,unit-000050
 unit-001458,value-type,text
 unit-001458,cardinality,any
+unit-001459,unit-of-governance-type,rule
+unit-001459,value,"Each combined view must take in every dataset of its group by itself, with no further approval."
+unit-001459,technical-statement,"A `combined-view` MUST find its members in the `dataset-register`, or in a copy remade unattended at least daily, never in a list of its own. The `owner`'s yes to a dataset's `view-group` is all joining needs: the `ai-agent` MUST NOT ask for the view to be approved again, MAY map that dataset's keys, for the view only, to those the view's `dataset-view-approval` gives, and MUST see the dataset shown or named there. A new `combined-view`, group, key or reader MUST first be approved. An older view MUST meet this when next changed, or when a dataset next joins its group."
+unit-001459,governed-by,unit-000001
+unit-001459,permission,unit-000049
+unit-001459,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001459,rationale,"A view with its own list of datasets misses each new one until someone changes the list (loss), and its owner is asked twice for one decision (cost)."
+unit-001459,rule-execution,unit-000384
+unit-001459,member-of,unit-001380
+unit-001459,dependency,unit-000965
+unit-001459,dependency,unit-000563
+unit-001459,dependency,unit-001458
+unit-001459,dependency,unit-000047
+unit-001459,dependency,unit-000050
+unit-001459,dependency,unit-000690
+unit-001459,scope,wherever-adopted
