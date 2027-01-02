@@ -24822,3 +24822,11 @@ unit-001565,permission,unit-000049
 unit-001565,name-evidence,"unit-001565: Named by the source's own identifier, NIST SP 800-61."
 unit-001565,member-of,unit-000114
 unit-001565,explanation,What a good answer to a break-in has to cover.
+unit-001566,unit-of-governance-type,definition
+unit-001566,value,"A published standard for proving who signs in, including passwords, passkeys and second steps."
+unit-001566,technical-statement,Terminology source identified as NIST SP 800-63B. It means the edition in force on the day it is used.
+unit-001566,governed-by,unit-000001
+unit-001566,permission,unit-000049
+unit-001566,name-evidence,"unit-001566: Named by the source's own identifier, NIST SP 800-63B."
+unit-001566,member-of,unit-000114
+unit-001566,explanation,The usual reference for how safe a way of signing in is.
