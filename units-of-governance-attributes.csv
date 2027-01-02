@@ -24333,3 +24333,22 @@ unit-001530,dependency,unit-000670
 unit-001530,dependency,unit-000563
 unit-001530,member-of,unit-000142
 unit-001530,explanation,A private place where the agents of several people leave each other news about one shared subject. Everybody sees what the others decided without asking. Conversations and files stay elsewhere. Everyone who can open it sees all of it.
+unit-001557,unit-of-governance-type,definition
+unit-001557,value,The private repository that holds the rules one owner adopted and the registers of their estate.
+unit-001557,technical-statement,"A `repository` whose `repository-visibility` is private, made by `adopt-catalogue`. It holds the copy of each `record` the `owner` adopted from a `catalogue`, each `own-record` and the `estate-register`. It is an `estate-asset` of its own, apart from the `reference-repository` and each `session-repository`. A public `catalogue` is none."
+unit-001557,governed-by,unit-000001
+unit-001557,permission,unit-000049
+unit-001557,name-evidence,unit-000069: Transparency: names the repository by what it holds.
+unit-001557,dependency,unit-000145
+unit-001557,dependency,unit-000194
+unit-001557,dependency,unit-000197
+unit-001557,dependency,unit-000002
+unit-001557,dependency,unit-000047
+unit-001557,dependency,unit-000205
+unit-001557,dependency,unit-001169
+unit-001557,dependency,unit-000359
+unit-001557,dependency,unit-000316
+unit-001557,dependency,unit-001356
+unit-001557,dependency,unit-001355
+unit-001557,member-of,unit-001149
+unit-001557,explanation,"The private place that holds the rules you chose to work by, and the lists of everything you own and use. Your agents read it before they work. Your conversations and old files are kept elsewhere."
