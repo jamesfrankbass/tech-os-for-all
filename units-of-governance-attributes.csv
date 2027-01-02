@@ -23551,6 +23551,29 @@ unit-001480,dependency,unit-000047
 unit-001480,dependency,unit-000002
 unit-001480,member-of,unit-001378
 unit-001480,explanation,"The place where your AI agent works: a folder on your computer, a folder on a server, or a setup in the cloud. Each one opens certain repositories and secrets and no others. Keeping them apart stops work on one subject from touching another. You choose one each time you start a session."
+unit-001481,unit-of-governance-type,definition
+unit-001481,value,"The dataset in which an owner declares each environment of each AI agent, with what it may open."
+unit-001481,technical-statement,"A `register` with the prefix environment. Each `record` describes one `ai-agent-environment` as it should be. Its `variable` is the name the agent's program shows or is to show, in the form that key allows; only a folder, or a cloud environment without a name field, MAY show another. To declare its environment it MUST hold `purpose`, `environment-type`, `machine-kind`, `repository-access`, `location`, `environment-ai-agent` and, unless cloud, `environment-folder`; to be complete, `environment-finding` and `environment-finding-date` too. It MAY hold `environment-secret`. An environment and its record match by `location`, `environment-folder` and `environment-ai-agent`, never by name. After each merge, the agent MUST renew the `session-repository` copy."
+unit-001481,governed-by,unit-000001
+unit-001481,permission,unit-000049
+unit-001481,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and ai agent environment states what it lists."
+unit-001481,dependency,unit-000411
+unit-001481,dependency,unit-000002
+unit-001481,dependency,unit-001480
+unit-001481,dependency,unit-000017
+unit-001481,dependency,unit-000350
+unit-001481,dependency,unit-001482
+unit-001481,dependency,unit-001483
+unit-001481,dependency,unit-001485
+unit-001481,dependency,unit-000352
+unit-001481,dependency,unit-001486
+unit-001481,dependency,unit-001484
+unit-001481,dependency,unit-001488
+unit-001481,dependency,unit-001489
+unit-001481,dependency,unit-001487
+unit-001481,dependency,unit-001355
+unit-001481,member-of,unit-001378
+unit-001481,explanation,"The list of every place your AI agent works in. Each entry says what the place is for, where it is, what it may open, and what the last check found. The agent compares the real places with this list, so that a wrong one is noticed and put right."
 unit-001482,unit-of-governance-type,definition
 unit-001482,value,The attribute on an AI agent environment's record naming which kinds of repository its sessions may open.
 unit-001482,technical-statement,"Key `environment-type`. Value, with all it may open. catalogue: the `catalogue` and its `catalogue-test-repository`. governance: each `repository` that adopted a `catalogue`, and that catalogue. reference: each `reference-repository`, and each repository that adopted a catalogue, never the catalogue. operations: each working repository, being any other, shared with other people or not. A `reference-repository` is known by a `record` or its own description. Where that is unread, a newly listed one counts as working, and its line MUST be a `doubtful-item`. An unrecorded environment showing no type is operations. Every type MAY also open the `session-repository`, which is none of these."
