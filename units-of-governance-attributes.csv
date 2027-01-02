@@ -22810,8 +22810,8 @@ unit-001387,dependency,unit-000002
 unit-001387,member-of,unit-000209
 unit-001387,scope,wherever-adopted
 unit-001388,unit-of-governance-type,rule
-unit-001388,value,"Each change drafted for a request must start from its settled work and alter only what a record, a failed test or the owner requires."
-unit-001388,technical-statement,"Where a `request` has `settled-work`, the change MUST start from it, MUST keep each wording, value, decision and thing built as it stands, and MUST depart from it only where an active `record`, FOUNDATION.md, the `owner`, or a test that the `request` or a `record` asks for and the work fails, requires it. Each departure, work left out included, MUST be named, with what requires it, on its record's `sub-issue`, or the request's `issue` where it has none, on the change's `decision-card`, if any, and in the `pull-request`."
+unit-001388,value,"Each change for a request must start from its settled work and alter only what records, the foundation, a failed test or the owner requires."
+unit-001388,technical-statement,"Where a `request` has `settled-work`, the change's content, not its branch, MUST start from it, MUST keep each wording, value, decision and thing built as it stands, and MUST depart from it only where an active `record`, FOUNDATION.md, the `owner`, or a test that the `request` or a `record` asks for and the work fails, requires it. Each departure, work left out included, MUST be named, with what requires it, on its record's `sub-issue`, or the request's `issue` where it has none, on the change's `decision-card`, if any, and in the `pull-request`."
 unit-001388,governed-by,unit-000001
 unit-001388,permission,unit-000049
 unit-001388,name-evidence,unit-000071: Names the rule by the constraint it states.
