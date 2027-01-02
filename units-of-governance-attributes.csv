@@ -11579,12 +11579,13 @@ unit-000596,member-of,unit-000572
 unit-000596,status,active
 unit-000596,performer,agent
 unit-000604,unit-of-governance-type,collection
-unit-000604,value,A collection of the records about testing a plan or record by question.
+unit-000604,value,A collection of the records about testing a plan or idea by question.
 unit-000604,technical-statement,Collection. Members are the records whose `member-of` names this record.
 unit-000604,governed-by,unit-000001
 unit-000604,permission,unit-000049
 unit-000604,name-evidence,unit-000075: Collections are labelled by their topic.
 unit-000604,dependency,unit-000032
+unit-000604,explanation,A group that gathers every part of the rulebook about testing a plan or idea by asking questions. It sets no rule itself. It is there so that you or your agent can find all the parts on that subject in one place.
 unit-000608,unit-of-governance-type,parameter
 unit-000608,value,"A choice naming what the person decides on a grill draft, set by the person."
 unit-000608,technical-statement,"authorise: the result stands as shown, proposed items included; one unmentioned merges too, marked not reviewed, unless `limit-group-approval`, `keep-session-lesson` or a finding bars it. Each item rejected, deferred or altered without its new text leaves. One conflicting with their answer replaces it only where named. This yes covers merging the rest, each part's `issue`, left-out items' included, and, where shown, putting it in use and updating the owner's `repository`, and no other action `ask-before-irreversible-action` covers. change: it faults the whole, or alters items without approving the rest; the agent MUST correct and ask again. stop: the grill ends unauthorised."
