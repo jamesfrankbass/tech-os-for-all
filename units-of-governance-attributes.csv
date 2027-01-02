@@ -25872,3 +25872,12 @@ unit-001655,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001655,runs,unit-001601
 unit-001655,part-of,unit-001647
 unit-001655,predecessor,unit-001650
+unit-001656,unit-of-governance-type,call-activity
+unit-001656,value,Run `check-public-exposure`.
+unit-001656,technical-statement,Call activity in `audit-estate-security`.
+unit-001656,governed-by,unit-000001
+unit-001656,permission,unit-000049
+unit-001656,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001656,runs,unit-001606
+unit-001656,part-of,unit-001647
+unit-001656,predecessor,unit-001650
