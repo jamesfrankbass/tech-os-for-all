@@ -26084,3 +26084,16 @@ unit-001672,rule-execution,unit-001647
 unit-001672,scope,wherever-adopted
 unit-001672,member-of,unit-001562
 unit-001672,explanation,"The audit is tested too. Hidden test items show whether it notices what is missing, what is old and what is harmless."
+unit-001673,unit-of-governance-type,rule
+unit-001673,value,Each security audit must have a share of its verdicts judged a second time.
+unit-001673,technical-statement,"A program MUST look up again every line that evidence quotes. A `fresh-agent` MUST judge again, without seeing the first verdict, one in ten elements of `element-verdict`, picked at random and rounded up. Where two differ in any answer, or a verdict changed since the last audit while the element and the requirement did not, the worse stands until another `fresh-agent` settles it. The report MUST give the share that differed. Where two or more of one kind of element differ in any answer, each of that kind MUST be judged again."
+unit-001673,governed-by,unit-000001
+unit-001673,permission,unit-000049
+unit-001673,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001673,dependency,unit-001393
+unit-001673,dependency,unit-001582
+unit-001673,rationale,"AI agents invent evidence and judge unevenly, and a wrong pass is never seen (leak)."
+unit-001673,rule-execution,unit-001647
+unit-001673,scope,wherever-adopted
+unit-001673,member-of,unit-001562
+unit-001673,explanation,"Some answers are checked a second time by someone who did not see the first. If they differ too often, the whole group is done again. The share checked follows no published standard."
