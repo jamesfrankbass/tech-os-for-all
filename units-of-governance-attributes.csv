@@ -23620,3 +23620,19 @@ unit-001485,member-of,unit-000108
 unit-001485,value-type,text
 unit-001485,cardinality,one-or-more
 unit-001485,explanation,"Names one repository that the sessions in a place are meant to open. A place has one line for each. When a session opens one that is not listed, the next check reports it, so that you can move the work or correct the list."
+unit-001486,unit-of-governance-type,definition
+unit-001486,value,The attribute on an AI agent environment's record naming the AI agent whose sessions run there.
+unit-001486,technical-statement,Key `environment-ai-agent`. Value: the `variable` of the `record` in the `estate-register` that declares the `ai-agent`.
+unit-001486,governed-by,unit-000001
+unit-001486,permission,unit-000049
+unit-001486,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the AI agent of an environment."
+unit-001486,dependency,unit-000004
+unit-001486,dependency,unit-000017
+unit-001486,dependency,unit-000002
+unit-001486,dependency,unit-000359
+unit-001486,dependency,unit-000050
+unit-001486,dependency,unit-001480
+unit-001486,member-of,unit-000108
+unit-001486,value-type,text
+unit-001486,cardinality,exactly-one
+unit-001486,explanation,"Says which AI agent works in a place. It is kept for each place, because two agents may share a folder, and each then has an entry of its own. It points to that agent's entry in your list of accounts and devices."
