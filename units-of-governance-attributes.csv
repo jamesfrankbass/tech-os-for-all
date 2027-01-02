@@ -25827,3 +25827,12 @@ unit-001650,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001650,runs,unit-001641
 unit-001650,part-of,unit-001647
 unit-001650,predecessor,unit-001649
+unit-001651,unit-of-governance-type,call-activity
+unit-001651,value,Run `judge-estate-element`.
+unit-001651,technical-statement,Call activity in `audit-estate-security`.
+unit-001651,governed-by,unit-000001
+unit-001651,permission,unit-000049
+unit-001651,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001651,runs,unit-001643
+unit-001651,part-of,unit-001647
+unit-001651,predecessor,unit-001650
