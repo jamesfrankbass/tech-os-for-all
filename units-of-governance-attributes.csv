@@ -25014,3 +25014,15 @@ unit-001582,value-type,text
 unit-001582,cardinality,exactly-one
 unit-001582,member-of,unit-001562
 unit-001582,explanation,"The answers for every part of what you run: does it work, is it still the right way today, and do you still need it. What nobody could look at is named too."
+unit-001583,unit-of-governance-type,parameter
+unit-001583,value,"A text naming the place of each secret that others can read, set by the step that looks for it."
+unit-001583,technical-statement,"One `security-finding` for each, or none found, with all that a `security-check-report` holds."
+unit-001583,governed-by,unit-000001
+unit-001583,permission,unit-000049
+unit-001583,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001583,dependency,unit-001574
+unit-001583,dependency,unit-001580
+unit-001583,value-type,text
+unit-001583,cardinality,exactly-one
+unit-001583,member-of,unit-001562
+unit-001583,explanation,"What this check found, and how much it was able to look at."

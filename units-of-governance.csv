@@ -1539,3 +1539,4 @@ unit-001579,security-check
 unit-001580,security-check-report
 unit-001581,security-silence-limit
 unit-001582,element-verdict
+unit-001583,exposed-secret
