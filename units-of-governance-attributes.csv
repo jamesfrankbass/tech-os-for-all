@@ -25109,7 +25109,7 @@ unit-001590,member-of,unit-001562
 unit-001590,explanation,Most break-ins begin with a stolen password. This finds the accounts where that would be enough. It only looks and changes nothing.
 unit-001591,unit-of-governance-type,governance-process
 unit-001591,value,Check whether anyone could get past a password or a second step.
-unit-001591,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each new account. Suggested `security-check-interval`: 30. It starts from `nist-sp-800-63b`."
+unit-001591,technical-statement,"A `security-check`. Alone, it also has cause to run on each new account. Suggested `security-check-interval`: 30. It starts from `nist-sp-800-63b`."
 unit-001591,governed-by,unit-000001
 unit-001591,permission,unit-000049
 unit-001591,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
@@ -25117,7 +25117,7 @@ unit-001591,dependency,unit-001579
 unit-001591,dependency,unit-001575
 unit-001591,dependency,unit-001566
 unit-001591,output,unit-001589
-unit-001591,status,placeholder
+unit-001591,status,active
 unit-001591,member-of,unit-000115
 unit-001591,member-of,unit-001562
 unit-001591,explanation,"Check whether anyone could get past a password or a second step. It runs as often as you choose, and tells you what it finds and what it could not check."
