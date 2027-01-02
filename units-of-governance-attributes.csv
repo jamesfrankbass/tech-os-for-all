@@ -22910,3 +22910,17 @@ unit-001443,dependency,unit-000056
 unit-001443,member-of,unit-000295
 unit-001443,scope,wherever-adopted
 unit-001443,session-hook,pre-response
+unit-001458,unit-of-governance-type,definition
+unit-001458,value,The attribute on a dataset's register record naming one group of datasets whose records a combined view shows together.
+unit-001458,technical-statement,"Key `view-group`. Value: the name of one group the `owner` approved, as one to four lower-case words joined by hyphens, saying what the records of its datasets are, such as communications, calendars or tasks. One row for each group; none where the dataset has none. The datasets whose `record`, not `retired`, holds a group are the members of every `combined-view` of that group; an approval names only those of its day. Before proposing a new group, an `ai-agent` MUST show the `owner` those already held."
+unit-001458,governed-by,unit-000001
+unit-001458,permission,unit-000049
+unit-001458,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the group whose views show the dataset."
+unit-001458,member-of,unit-000108
+unit-001458,dependency,unit-000004
+unit-001458,dependency,unit-000047
+unit-001458,dependency,unit-000002
+unit-001458,dependency,unit-000045
+unit-001458,dependency,unit-000050
+unit-001458,value-type,text
+unit-001458,cardinality,any
