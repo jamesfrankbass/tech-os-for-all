@@ -16694,8 +16694,8 @@ unit-000945,member-of,unit-000108
 unit-000945,value-type,text
 unit-000945,cardinality,any
 unit-000946,unit-of-governance-type,definition
-unit-000946,value,"The dataset in which an owner declares each published page of one tech estate, apart from those that show only dataset views."
-unit-000946,technical-statement,"The `register` with the prefix page. It covers each `published-page` of the `tech-estate`, and each approved to become one, except one that shows only a `dataset-view`, whose address the `dataset-register` holds. Each `record` describes one page it covers, which its `variable` names. A record declares its page only when it holds `page-purpose`, `page-address`, `page-source`, and `page-reader` and `content-source` for every one the page has, and is then complete. It holds no version: the `main-branch` of the repository in `page-source` keeps those."
+unit-000946,value,"The dataset in which an owner declares each published page of one tech estate, apart from those that show only dataset views or combined views."
+unit-000946,technical-statement,"The `register` with the prefix page. It covers each `published-page` of the `tech-estate`, and each approved to become one, except one that shows only a `combined-view`, or only a `dataset-view`, whose address the `dataset-register` holds. Each `record` describes one page it covers, which its `variable` names. A record declares its page only when it holds `page-purpose`, `page-address`, `page-source`, and `page-reader` and `content-source` for every one the page has, and is then complete. It holds no version: the `main-branch` of the repository in `page-source` keeps those."
 unit-000946,governed-by,unit-000001
 unit-000946,permission,unit-000049
 unit-000946,name-evidence,unit-000069: Appropriateness: register is the everyday word for an official list.
@@ -16712,6 +16712,7 @@ unit-000946,dependency,unit-000944
 unit-000946,dependency,unit-000943
 unit-000946,dependency,unit-000945
 unit-000946,dependency,unit-000148
+unit-000946,dependency,unit-000965
 unit-000946,member-of,unit-001382
 unit-000947,unit-of-governance-type,parameter
 unit-000947,value,"A text naming one page to publish and every value it needs, set by the step that drafts it."
