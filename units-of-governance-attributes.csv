@@ -25908,3 +25908,12 @@ unit-001659,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001659,runs,unit-001621
 unit-001659,part-of,unit-001647
 unit-001659,predecessor,unit-001650
+unit-001660,unit-of-governance-type,call-activity
+unit-001660,value,Run `check-intrusion-sign`.
+unit-001660,technical-statement,Call activity in `audit-estate-security`.
+unit-001660,governed-by,unit-000001
+unit-001660,permission,unit-000049
+unit-001660,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001660,runs,unit-001626
+unit-001660,part-of,unit-001647
+unit-001660,predecessor,unit-001650
