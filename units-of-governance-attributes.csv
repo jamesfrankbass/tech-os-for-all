@@ -13765,7 +13765,7 @@ unit-001161,preferred-term,process brief
 unit-001161,explanation,You saying that you want something done the same way each time. It is the signal to build a process and not just do the job once.
 unit-001156,unit-of-governance-type,parameter
 unit-001156,value,"A choice naming where a briefed process will be authorised, set by the step that settles it."
-unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process, new or found, is to be authorised in the `repository` and, a new one once it has worked, in the `catalogue`. The value MUST be both where the owner said so and may write to a `catalogue` other than the `repository`, and only there. existing: otherwise, where the owner confirmed a process found, which is used, or changed where it is authorised. repository: otherwise, a new one is built for the `repository` alone."
+unit-001156,technical-statement,"One value for each `process-brief`, beside its process's name in `session-state`. Authorised in a repository: on its `main-branch`, approved by its `owner`. both: the process is authorised in the `catalogue` first, then in the `repository`, without waiting where another owner decides there. It MUST be both where the owner may write to a `catalogue` other than the `repository`, and they ask for it or that one lacks the process, unless they refuse or no other could use it. existing: otherwise, the owner confirmed one found, used or changed where authorised. repository: otherwise, one new, merged in the `repository`."
 unit-001156,governed-by,unit-000001
 unit-001156,permission,unit-000049
 unit-001156,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -13781,6 +13781,7 @@ unit-001156,cardinality,any
 unit-001156,allowed-value,existing
 unit-001156,allowed-value,repository
 unit-001156,allowed-value,both
+unit-001156,explanation,"Where a new way of working will be approved: in the shared rulebook, in your own, or in both. If you may change the shared one, new steps go there first and then into yours, unless you say no or nobody else could use them."
 unit-001157,unit-of-governance-type,process-step
 unit-001157,value,Find out whether a briefed process exists already. Ask an owner who may write to the catalogue whether one it lacks is for it too.
 unit-001157,technical-statement,"Has cause to run only where the `owner` gives a `process-brief`. The agent MUST look whether the owner may write to a `catalogue` other than the `repository`, then search both for processes nearly like it. In one message it MUST say what it searched and found and ask, with suggested answers, what of these is open: that access, unless the host shows it, suggesting no; whether one found is meant; and, given that access, whether one the `catalogue` lacks is for it too. It MUST wait only where it asked, asking again what an answer leaves open, and set `process-destination`."
