@@ -22705,7 +22705,7 @@ unit-001408,performer,agent
 unit-001408,dependency,unit-001394
 unit-001409,unit-of-governance-type,process-step
 unit-001409,value,Start each fresh agent with its own assignment only. Keep what each one answers.
-unit-001409,technical-statement,"Each `fresh-agent` MUST get its own part of `agent-assignment` and nothing else, and MUST NOT see another's answer. All MUST be started together where possible. Each one's label MUST open with the name of the process, then of the `agent-brief` where one is used, then a colon, so that a program can log the run. A separate `session` in the person's account MUST have their earlier yes. Where none can be started, the agent MUST write each part itself; then no vote settles anything and no `agent-brief` is passed. `agent-finding` holds what its record states."
+unit-001409,technical-statement,"Each `fresh-agent` MUST get its own part of `agent-assignment` and nothing else, and MUST NOT see another's answer. All MUST be started together where possible. Each one's label MUST open with the name of the process, then of the `agent-brief` where one is used, then a colon, so that a program can log the run. Each MUST run inside the `session` that starts it, never in another or from a command line. Where none can run so, the agent MUST write each part itself; then no vote settles anything and no `agent-brief` is passed. `agent-finding` holds what its record states."
 unit-001409,governed-by,unit-000001
 unit-001409,permission,unit-000049
 unit-001409,name-evidence,unit-000072: An imperative verb names the action.
@@ -22717,6 +22717,7 @@ unit-001409,performer,agent
 unit-001409,dependency,unit-001393
 unit-001409,dependency,unit-001394
 unit-001409,dependency,unit-000302
+unit-001409,explanation,"Your agent starts each helper with only its own task, so that none is swayed by another. The helpers work inside your conversation and report back there; none opens a conversation of its own."
 unit-001410,unit-of-governance-type,process-step
 unit-001410,value,"Check each finding against its evidence. Repair what it shows, or say why not."
 unit-001410,technical-statement,"The agent MUST first open the evidence each finding names; one whose evidence cannot be opened stays open, marked unchecked. It MUST repair each finding that holds, in the plan itself where it may, else as full text. It MUST NOT change what the person's own words fix, nor change or add price, scope or contract terms: that finding stays open. A part whose writer nothing shows counts as theirs. An addition that leaves their words true is a repair. A repair is not tested again, except as rule `run-brief-when-due` states. Where a repair is an `open-choice`, rule `vote-before-asking` holds."
@@ -23464,3 +23465,22 @@ unit-001439,scope,wherever-adopted
 unit-001439,session-hook,person-message
 unit-001439,session-hook,pre-action
 unit-001439,explanation,"This rule says that whatever an agent builds must work for anyone, not only whoever asked. Details that belong to one person, such as their folder or time zone, are kept on a record and read from there. So the next person needs new records, not a new build. The agent is reminded at each message and action."
+unit-001477,unit-of-governance-type,rule
+unit-001477,value,"Each session must be opened by a person, never by an agent."
+unit-001477,technical-statement,"The agent MUST NOT start a `session`, propose one or hand work to one, whether by tool, card or link. The one offer it MAY make is the one rule `offer-continuation-at-limit` allows. Work that serves `session-goal` MUST stay in the `session` it was asked in. A `session` the person opens stands alone: it MUST NOT be run as a part of another, though a `continuation-line` may carry the work on. Not bound: a `fresh-agent` that works inside the `session` and reports back to it, a scheduled `session` the person approved, and a `session` another active `record` requires."
+unit-001477,governed-by,unit-000001
+unit-001477,permission,unit-000049
+unit-001477,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001477,rationale,"An agent that opens sessions by itself scatters one piece of work over several places, and the person loses sight of it."
+unit-001477,rule-execution,unit-000313
+unit-001477,dependency,unit-000002
+unit-001477,dependency,unit-000302
+unit-001477,dependency,unit-000576
+unit-001477,dependency,unit-000581
+unit-001477,dependency,unit-000593
+unit-001477,dependency,unit-001393
+unit-001477,member-of,unit-000572
+unit-001477,scope,wherever-adopted
+unit-001477,session-hook,pre-action
+unit-001477,session-hook,pre-response
+unit-001477,explanation,"Only you open a new conversation, apart from timed work you approved and those the rulebook itself calls for. Your agent keeps the work in this one, so you do not lose sight of it. It may offer a new one only when this one is too full, its memory was shortened, or you ask."
