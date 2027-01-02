@@ -25233,3 +25233,11 @@ unit-001601,status,placeholder
 unit-001601,member-of,unit-000115
 unit-001601,member-of,unit-001562
 unit-001601,explanation,"Check whether anything in use has a known weakness. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001602,unit-of-governance-type,call-activity
+unit-001602,value,Run `find-known-vulnerability`.
+unit-001602,technical-statement,Call activity in `check-known-vulnerability`.
+unit-001602,governed-by,unit-000001
+unit-001602,permission,unit-000049
+unit-001602,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001602,runs,unit-001600
+unit-001602,part-of,unit-001601
