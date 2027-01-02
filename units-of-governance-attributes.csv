@@ -24352,3 +24352,16 @@ unit-001557,dependency,unit-001356
 unit-001557,dependency,unit-001355
 unit-001557,member-of,unit-001149
 unit-001557,explanation,"The private place that holds the rules you chose to work by, and the lists of everything you own and use. Your agents read it before they work. Your conversations and old files are kept elsewhere."
+unit-001558,unit-of-governance-type,definition
+unit-001558,value,A private repository for shared work of several people that cannot be tied to one record of a dataset.
+unit-001558,technical-statement,"A `repository` whose `repository-visibility` is private, in which the agents of several people keep what their shared work produces. Work that updates can carry, each about one `record` of a dataset, belongs in a `collaborative-updates-repository` instead. No `governance-process` makes one yet; one is written when a first real case exists."
+unit-001558,governed-by,unit-000001
+unit-001558,permission,unit-000049
+unit-001558,name-evidence,unit-000069: Transparency: names the repository by what it is for.
+unit-001558,dependency,unit-000145
+unit-001558,dependency,unit-000194
+unit-001558,dependency,unit-000002
+unit-001558,dependency,unit-001530
+unit-001558,dependency,unit-000012
+unit-001558,member-of,unit-000142
+unit-001558,explanation,"A private place where several people's agents work on the same thing together, when short news is not enough. Nothing sets one up yet. Where short news is enough, use a shared place for updates."
