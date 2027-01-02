@@ -23743,3 +23743,19 @@ unit-001491,member-of,unit-001378
 unit-001491,value-type,text
 unit-001491,cardinality,exactly-one
 unit-001491,explanation,"For each place, what the agent proposes and why: leave it, change it or delete it. The agent makes it by holding what it found against your list. You get it before anything is changed, with each doubtful line marked."
+unit-001492,unit-of-governance-type,parameter
+unit-001492,value,"A text naming what is to happen to each AI agent environment, set by the owner."
+unit-001492,technical-statement,"For each line of `environment-comparison`: agreed, corrected, with the correction, or not agreed. A yes to all agrees every line except a deletion and a `doubtful-item`. Each of these is agreed only where the reply names that environment, as rules `approve-irreversible-item-alone` and `limit-group-approval` state. A line not agreed, or one of these the reply does not name, changes nothing and stays undecided. A reply that keeps an environment proposed for deletion is a correction, and MUST give its `purpose`. An unread environment the `owner` says to leave out is decided."
+unit-001492,governed-by,unit-000001
+unit-001492,permission,unit-000049
+unit-001492,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001492,dependency,unit-001491
+unit-001492,dependency,unit-000780
+unit-001492,dependency,unit-000783
+unit-001492,dependency,unit-000781
+unit-001492,dependency,unit-000350
+unit-001492,dependency,unit-000047
+unit-001492,member-of,unit-001378
+unit-001492,value-type,text
+unit-001492,cardinality,exactly-one
+unit-001492,explanation,"Your answer to each line the agent proposed: agreed, corrected or not agreed. One yes covers the plain lines. A deletion, or a line marked doubtful, needs its own yes that names it. Whatever you do not agree stays as it is."
