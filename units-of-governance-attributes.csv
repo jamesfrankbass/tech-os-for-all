@@ -24977,3 +24977,15 @@ unit-001579,dependency,unit-000416
 unit-001579,dependency,unit-000302
 unit-001579,member-of,unit-001562
 unit-001579,explanation,"One look for one kind of danger. It can run by itself, often, or as a part of the full audit. Something urgent reaches you at once."
+unit-001580,unit-of-governance-type,definition
+unit-001580,value,"A statement of what one security check found, and of what it could not check."
+unit-001580,technical-statement,"It MUST open with how many findings stand at each `security-level`, the day, what was covered, how much was read and the guidance's day. Then each `security-finding`, most urgent first, and what was not checked, with why. With none found it MUST say ""none found in what was checked"", never that the estate is safe; where nothing was read, not checked. The next run MUST compare with it, and close only what it rechecked and saw gone. In a private `repository` it names each finding by number, level or white, and day only; without a `repository`, the `owner` gets it."
+unit-001580,governed-by,unit-000001
+unit-001580,permission,unit-000049
+unit-001580,name-evidence,unit-000069: Transparency: names the thing by what it is.
+unit-001580,dependency,unit-001572
+unit-001580,dependency,unit-001574
+unit-001580,dependency,unit-000145
+unit-001580,dependency,unit-000047
+unit-001580,member-of,unit-001562
+unit-001580,explanation,"The result of one check, with the most urgent things first. It never says that all is safe, only what was looked at and what was found."
