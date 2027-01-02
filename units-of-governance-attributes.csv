@@ -24937,3 +24937,13 @@ unit-001576,value-type,text
 unit-001576,cardinality,exactly-one
 unit-001576,member-of,unit-001562
 unit-001576,explanation,"A new list of everything you run, made by looking and not by trusting an older list. It also names what was missing from your records, and what could not be looked at."
+unit-001577,unit-of-governance-type,parameter
+unit-001577,value,"A text naming what good security asks of a tech estate today, set by the step that reads the sources."
+unit-001577,technical-statement,"It MUST hold its day and, for each requirement, a number, the requirement, its source with edition and day, the elements it covers and which check judges it. For each section of each standard used it MUST name the requirement that carries it, or why none does. One whose original nobody read is marked unconfirmed. One no check covers MUST be marked so. What changed since the last statement MUST be listed."
+unit-001577,governed-by,unit-000001
+unit-001577,permission,unit-000049
+unit-001577,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001577,value-type,text
+unit-001577,cardinality,exactly-one
+unit-001577,member-of,unit-001562
+unit-001577,explanation,"A dated list of what good protection means today, each point with its source. It is made new for each full audit, because good practice changes."
