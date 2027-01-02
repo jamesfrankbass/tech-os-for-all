@@ -11418,12 +11418,14 @@ unit-000595,status,active
 unit-000595,performer,agent
 unit-000596,unit-of-governance-type,process-step
 unit-000596,value,Quote why the person wants it. State the goal in one sentence. Add the checks that will show it is reached.
-unit-000596,technical-statement,"Produces `session-intent` first, then `session-goal`, as their records state. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject. For each process whose `process-destination` in `session-state` is both, the checks MUST include that it is authorised as that value states and that rule `cross-test-both-versions` is met."
+unit-000596,technical-statement,"Produces `session-intent` first, then `session-goal`, as their records state. The agent MUST first read what the records of the `repository` it works in and any earlier `session-state` hold on the subject. Where it can see them, it MUST also search that repository's open issues and the person's other open sessions, and name beside `session-goal`, not in it, any work already covering the subject and the part it covers. For each process whose `process-destination` in `session-state` is both, the checks MUST include that it is authorised as that value states and that rule `cross-test-both-versions` is met."
 unit-000596,governed-by,unit-000001
 unit-000596,permission,unit-000049
 unit-000596,name-evidence,unit-000072: An imperative verb names the action.
 unit-000596,dependency,unit-000145
 unit-000596,dependency,unit-000578
+unit-000596,dependency,unit-000054
+unit-000596,dependency,unit-000302
 unit-000596,needs,unit-000575
 unit-000596,needs,unit-000305
 unit-000596,needs,unit-001156
