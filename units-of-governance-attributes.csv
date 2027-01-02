@@ -24118,3 +24118,20 @@ unit-001516,rationale,"An old environment removed before the new ones are proven
 unit-001516,rule-execution,unit-001504
 unit-001516,scope,wherever-adopted
 unit-001516,explanation,"Old places stay until you have said that every place you keep works and is right, so that work always has somewhere to run. Until then an old one is only listed as waiting, and may keep its secrets. You say both at once: that the places you keep are right, and yes to each old one by name."
+unit-001517,unit-of-governance-type,definition
+unit-001517,value,The attribute on a dataset's register record naming the one area the dataset belongs to.
+unit-001517,technical-statement,"Key `repository-area`, on a dataset's register record. Value: the record ID of the one area the dataset belongs to, a `record`, not `retired`, of the `read-dataset` that holds the areas. An area is one part of what an `owner` is responsible for, that updates are about and that can hold several datasets. Only the dataset's record holds the link; an area's lists no dataset. Each area is one record, whose `variable` is its name; before it is `retired`, each dataset naming it MUST name another or none. An `owner`'s own word for an area is a setting."
+unit-001517,governed-by,unit-000001
+unit-001517,permission,unit-000049
+unit-001517,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001517,dependency,unit-000006
+unit-001517,dependency,unit-000017
+unit-001517,dependency,unit-000047
+unit-001517,dependency,unit-000004
+unit-001517,dependency,unit-000002
+unit-001517,dependency,unit-000045
+unit-001517,member-of,unit-000142
+unit-001517,member-of,unit-000108
+unit-001517,value-type,text
+unit-001517,cardinality,at-most-one
+unit-001517,explanation,"An area is one part of what you are responsible for that people share news about, for example one department. You choose the areas, and your own word for them, when the repository is set up. Each dataset you keep can be placed in one area, so that an agent knows where to look."
