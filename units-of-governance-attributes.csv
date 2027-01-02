@@ -13839,7 +13839,7 @@ unit-001159,member-of,unit-000572
 unit-001159,explanation,"This rule applies when the same steps are made for your own rulebook and for the shared one. Each version is tried on the other's made-up cases, so the shared one works for everybody and yours loses nothing."
 unit-001160,unit-of-governance-type,rule
 unit-001160,value,Each process an owner briefs must first have it settled whether it exists and where it will be authorised.
-unit-001160,technical-statement,"Applies whenever the `owner` of a `repository` gives a `process-brief`, also partway through a `session`. Before stating or restating `session-goal` or drafting anything for that process, the agent MUST carry out `settle-process-destination`, or, where the run is past it, do what it states within the step running; a goal another rule requires sooner MUST name the destination as open. Other work MAY go on meanwhile. `session-state` MUST hold, for each, `process-destination`, how access was established, what was searched and found, and the owner's exact answer. That answer changes `session-goal`, which MUST be stated or restated with the checks `state-session-goal` requires."
+unit-001160,technical-statement,"Applies whenever the `owner` of a `repository` gives a `process-brief`, also partway through a `session`. Before stating or restating `session-goal` or drafting anything for that process, the agent MUST carry out `settle-process-destination`, or, where the run is past it, do what it states within the step running; a goal another rule requires sooner MUST name the destination as open. Other work MAY go on meanwhile. `session-state` MUST hold, for each, `process-destination`, how access was established, what was searched and found, and the owner's exact answer, if any. The destination changes `session-goal`, which MUST be stated with the checks `state-session-goal` requires."
 unit-001160,governed-by,unit-000001
 unit-001160,permission,unit-000049
 unit-001160,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13859,6 +13859,7 @@ unit-001160,session-hook,opening
 unit-001160,session-hook,person-message
 unit-001160,session-hook,pre-action
 unit-001160,member-of,unit-000572
+unit-001160,explanation,"This rule says that when you ask for something to be done the same way each time, the agent first finds out whether steps for it exist and where new ones belong. Only then does it write them, so nothing is built twice or in the wrong place."
 unit-000764,unit-of-governance-type,parameter
 unit-000764,value,"A text naming each process that governs the work asked for, or saying that there is none, set by the step that finds it."
 unit-000764,technical-statement,"Each `governance-process` in the governance dataset of the repository the agent works in, the adopted `catalogue` included, that covers an action the work needs, found by what the action does, not by its topic, and whether it is a `placeholder`. An action that none covers is named as such. `conduct-session`, and the grill or build process that `session-type` will name, are left out: they run anyway. Where the work turns out to need a further action, the agent MUST bring this up to date before that action."
