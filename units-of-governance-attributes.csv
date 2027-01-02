@@ -2836,14 +2836,15 @@ unit-000213,dependency,unit-000212
 unit-000213,dependency,unit-000047
 unit-000213,member-of,unit-000209
 unit-000214,unit-of-governance-type,definition
-unit-000214,value,"The accepted requests of a repository, in the order they will be worked."
-unit-000214,technical-statement,"The requests whose `request-status` is accepted. Order: `request-priority` now, then next, then later; within one priority, the lower issue number first."
+unit-000214,value,"The accepted and in-progress requests of a repository, in the order they will be worked."
+unit-000214,technical-statement,"The requests whose `request-status` is accepted or in-progress. Order: `request-priority` now, then next, then later; within one priority, the lower issue number first. A `request` whose issue is not open yet, its drafted text standing for it as rule `one-issue-per-request` states, belongs here with the status and priority the `owner`'s words give it, last within its priority."
 unit-000214,governed-by,unit-000001
 unit-000214,permission,unit-000049
 unit-000214,name-evidence,unit-000069: Appropriateness: queue is the established term for items waiting in order.
 unit-000214,dependency,unit-000210
 unit-000214,dependency,unit-000211
 unit-000214,dependency,unit-000212
+unit-000214,dependency,unit-000047
 unit-000214,member-of,unit-000209
 unit-000214,preferred-term,request queue
 unit-000214,explanation,"Everything you have accepted, in the order it will be done. One glance shows what comes next."
