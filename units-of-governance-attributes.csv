@@ -3942,7 +3942,7 @@ unit-000292,dependency,unit-000050
 unit-000292,member-of,unit-000111
 unit-000288,unit-of-governance-type,definition
 unit-000288,value,"The fixed text that starts each agent assessing a change, with blanks for the change, request, baseline, stance and the checks to re-run."
-unit-000288,technical-statement,"<change> names the branch and head commit; <replay> is FOUNDATION.md section 9's check per commit; <stance> is ""checking compliance"" or ""arguing for rejection"". A founding merge has <request> and <baseline> ""none"" and <stance> ""checking compliance"". Text: ""Assess <change> for request <request> as <stance>, against baseline <baseline>. Read only the request and the repository at the baseline and at each commit of the change. Judge by the rules `effective-next-round` applies (for a founding merge, its own). Run <replay>. Check each changed attribute value against those rules, and each `technical-statement` against its record's `script`. Change and post nothing. Report as `assessor` defines."""
+unit-000288,technical-statement,"<change> names branch and head commit; <replay> is FOUNDATION.md section 9's check per commit; <stance> is ""checking compliance"" or ""arguing for rejection"". A founding merge has <request> and <baseline> ""none"", <stance> ""checking compliance"". Text: ""Assess <change> for request <request> as <stance>, against baseline <baseline>. Read only the request, its linked `settled-work`, and the repository at the baseline and each commit of the change. Judge by the rules `effective-next-round` applies (for a founding merge, its own). Run <replay>. Check each changed attribute value against those rules, and each `technical-statement` against its record's `script`. Change and post nothing. Report as `assessor` defines."""
 unit-000288,governed-by,unit-000001
 unit-000288,permission,unit-000049
 unit-000288,name-evidence,unit-000069: Transparency: names the text by the work it starts.
@@ -22781,8 +22781,8 @@ unit-001436,member-of,unit-001392
 unit-001436,dependency,unit-000578
 unit-001436,dependency,unit-000002
 unit-001386,unit-of-governance-type,definition
-unit-001386,value,"The work already agreed for a request before its change is drafted, in its exact words and values."
-unit-001386,technical-statement,"What the person asking or the `owner` agreed for a `request` before its change is drafted, or drafted again: each wording, `parameter`, other value, decision with its reason and option refused, with each thing built and test result behind them. The latest agreement counts, and the `owner`'s comes first. A `grill-result` for that `request` whose `grill-authorisation` is authorise is such work. Anything else neither of them agreed is not."
+unit-001386,value,"The work already agreed or authorised for a request before its change is drafted, in its exact words and values."
+unit-001386,technical-statement,"What the person asking or the `owner` agreed for a `request` before its change is drafted, or drafted again: each wording, `parameter`, other value, decision with its reason and option refused, with each thing built and test result behind them. The latest agreement counts, and the `owner`'s comes first. A `grill-result` for that `request` whose `grill-authorisation` is authorise is such work, its items recorded as not reviewed included. Anything else neither of them agreed is not."
 unit-001386,governed-by,unit-000001
 unit-001386,permission,unit-000049
 unit-001386,name-evidence,"unit-000069: Transparency: names the work by its state, already settled."
@@ -22795,7 +22795,7 @@ unit-001386,member-of,unit-000209
 unit-001386,preferred-term,settled work
 unit-001387,unit-of-governance-type,rule
 unit-001387,value,"Each request must hold or link the work already settled for it, word for word and whole apart from what may not be shown there."
-unit-001387,technical-statement,"The `issue` of a `request`, its comments included, MUST hold its `settled-work` whole and word for word, or link an existing `commit` on a kept branch that does, which counts as part of the `request` and which whoever drafts, assesses or decides on the change can read. Each secret, private detail and whatever another active `record` bars there, and nothing else, MUST be left out of both, and the `issue` MUST say what kind was left out. A summary MAY stand beside the work, never in its place. Work settled or found later MUST be added before drafting next starts."
+unit-001387,technical-statement,"The `issue` of a `request`, its comments included, MUST hold its `settled-work` whole and word for word, or, once rule `triage-before-work` allows sharing it, link an existing `commit` on a kept branch that does, which whoever drafts, assesses or decides on the change can read. Each secret, private detail and whatever another active `record` bars there, and nothing else, MUST be left out of both, and the `issue` MUST say what kind was left out. A summary MAY stand beside the work, never in its place. Any `settled-work` agreed, authorised or found later MUST be added before drafting next starts."
 unit-001387,governed-by,unit-000001
 unit-001387,permission,unit-000049
 unit-001387,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -22810,8 +22810,8 @@ unit-001387,dependency,unit-000002
 unit-001387,member-of,unit-000209
 unit-001387,scope,wherever-adopted
 unit-001388,unit-of-governance-type,rule
-unit-001388,value,"Each change drafted for a request must start from its settled work and alter only what a record, a failed test or the owner requires."
-unit-001388,technical-statement,"Where a `request` has `settled-work`, the change MUST start from it, MUST keep each wording, value, decision and thing built as it stands, and MUST depart from it only where an active `record`, FOUNDATION.md, the `owner`, or a test that the `request` or a `record` asks for and the work fails, requires it. Each departure, work left out included, MUST be named, with what requires it, on its record's `sub-issue`, or the request's `issue` where it has none, on the change's `decision-card`, if any, and in the `pull-request`."
+unit-001388,value,"Each change for a request must start from its settled work and alter only what records, the foundation, a failed test or the owner requires."
+unit-001388,technical-statement,"Where a `request` has `settled-work`, the change's content, not its branch, MUST start from it, MUST keep each wording, value, decision and thing built as it stands, and MUST depart from it only where an active `record`, FOUNDATION.md, the `owner`, or a test that the `request` or a `record` asks for and the work fails, requires it. Each departure, work left out included, MUST be named, with what requires it, on its record's `sub-issue`, or the request's `issue` where it has none, on the change's `decision-card`, if any, and in the `pull-request`."
 unit-001388,governed-by,unit-000001
 unit-001388,permission,unit-000049
 unit-001388,name-evidence,unit-000071: Names the rule by the constraint it states.
