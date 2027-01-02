@@ -20095,7 +20095,7 @@ unit-001181,value-type,text
 unit-001181,cardinality,exactly-one
 unit-001201,unit-of-governance-type,rule
 unit-001201,value,Each new or changed process must be carried out by a fresh agent that knows only its repository's records before it takes effect.
-unit-001201,technical-statement,"Binds each `governance-process` added or changed, before its `status` is set to active or, where active, before the change merges. An `ai-agent` with a fresh context, told only the process's name and that the run is a trial, MUST carry it out on a branch that holds the change, changing nothing real: for a `catalogue`, in its `catalogue-test-repository`; otherwise from its `repository`'s `main-branch`. The result and each guess made MUST be recorded on the `request`. Each guess MUST be repaired and the run repeated by another fresh agent until none is recorded. A run that `cross-test-both-versions` requires serves as this."
+unit-001201,technical-statement,"Binds each `governance-process` added, or changed in its text, steps or order, before its `status` becomes active or, where active, it merges; a changed `script` is only run. A `fresh-agent`, told only its name, each case, and that this trial MAY run a `placeholder`, MUST run it on a branch holding the change, changing nothing real: in a `catalogue`'s `catalogue-test-repository` or, before the `issue` opens, an unpushed copy; else from the `repository`'s `main-branch`. The `request` MUST record result and guesses, each repaired, leaving none. After one that might change the result, another MUST repeat the run. A `cross-test-both-versions` run serves."
 unit-001201,governed-by,unit-000001
 unit-001201,permission,unit-000049
 unit-001201,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -20106,13 +20106,17 @@ unit-001201,member-of,unit-000620
 unit-001201,scope,wherever-adopted
 unit-001201,dependency,unit-000012
 unit-001201,dependency,unit-000030
-unit-001201,dependency,unit-000050
 unit-001201,dependency,unit-000205
 unit-001201,dependency,unit-000145
 unit-001201,dependency,unit-000148
 unit-001201,dependency,unit-000210
 unit-001201,dependency,unit-001159
 unit-001201,dependency,unit-001202
+unit-001201,dependency,unit-000042
+unit-001201,dependency,unit-001393
+unit-001201,dependency,unit-000044
+unit-001201,dependency,unit-000054
+unit-001201,explanation,"This rule says that new or changed steps are first tried by a fresh agent that knows nothing but what is written. Nothing real is changed. Wherever it has to guess, the words are repaired, so the steps work for someone who was not there when they were made."
 unit-001203,unit-of-governance-type,parameter
 unit-001203,value,"A text naming each why question of a grill and the person's answer to it, set by the person."
 unit-001203,technical-statement,"Numbered in the order asked. Each question MUST be recorded as asked, and each answer in the person's own words, kept exactly. Where `session-intent` is quoted as answer 1, its question is why the subject is wanted."
