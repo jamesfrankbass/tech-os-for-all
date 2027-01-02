@@ -11750,7 +11750,7 @@ unit-000628,contains,unit-000627
 unit-000628,member-of,unit-000620
 unit-000632,unit-of-governance-type,process-step
 unit-000632,value,"Approve the specification, or say what to change."
-unit-000632,technical-statement,"The agent MUST ask once each time it shows the specification, with yes as the suggested answer. It has cause to run where `build-size` is large, or where the specification names an action that needs the person's yes before it is taken. Otherwise the build MUST start when the specification is written."
+unit-000632,technical-statement,"The agent MUST ask once each time it shows the specification, with yes as the suggested answer. It has cause to run only outside a `grill-session`, and there only where `build-size` is large or the specification names an action that needs the person's yes before it is taken. Otherwise the build MUST start when the specification is written."
 unit-000632,governed-by,unit-000001
 unit-000632,permission,unit-000049
 unit-000632,name-evidence,unit-000072: An imperative verb names the action.
@@ -11761,6 +11761,8 @@ unit-000632,member-of,unit-000620
 unit-000632,status,active
 unit-000632,performer,person
 unit-000632,manual-reason,"Only the person can accept what a large build will change and cost. This safeguard stops an agent building at length, or beyond undoing, what was not wanted."
+unit-000632,dependency,unit-000311
+unit-000632,explanation,"You look at the plan for something large, or with a step that needs your yes, before it is built, and say yes or what to change. Other jobs start without this, and so does work that came out of a questioning session, because you already settled it there."
 unit-000629,unit-of-governance-type,governance-process
 unit-000629,value,"Build something that keeps working, through fixed steps."
 unit-000629,technical-statement,"A build is one run of this process; what it makes is the thing `build-session` names. It has cause to run only where `session-type` is `build-session`, or where a grill makes what it agreed; there, `approve-build-specification` does not run, `land-build` runs only once `grill-authorisation` is authorise, and `tidy-build` once it is authorise or stop, before the grill ends. Every run passes every step an agent performs that has cause to run; `build-size` changes how deep each goes and whether `approve-build-specification` runs. A build MUST NOT be given as finished on the agent's own word; `build-verification` decides."
