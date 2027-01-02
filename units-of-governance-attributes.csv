@@ -24925,3 +24925,15 @@ unit-001575,value-type,text
 unit-001575,cardinality,exactly-one
 unit-001575,member-of,unit-001562
 unit-001575,explanation,"How often a check runs. Each check suggests a number, and you can set your own. Each full audit looks at whether it still fits. The suggested numbers follow no published standard."
+unit-001576,unit-of-governance-type,parameter
+unit-001576,value,"A text naming every element of a tech estate and where each was seen, set by the step that lists them."
+unit-001576,technical-statement,"One line for each `estate-element`: its name, its kind, where it runs, what it runs, and where it was seen. It MUST name each element seen but missing from a register meant for its kind, each in a register but not seen, each that runs but differs from its source, and each place that could not be read, with why. Each such difference is a `security-finding`."
+unit-001576,governed-by,unit-000001
+unit-001576,permission,unit-000049
+unit-001576,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001576,dependency,unit-001571
+unit-001576,dependency,unit-001574
+unit-001576,value-type,text
+unit-001576,cardinality,exactly-one
+unit-001576,member-of,unit-001562
+unit-001576,explanation,"A new list of everything you run, made by looking and not by trusting an older list. It also names what was missing from your records, and what could not be looked at."
