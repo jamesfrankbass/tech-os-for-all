@@ -26109,3 +26109,18 @@ unit-001674,rule-execution,unit-001647
 unit-001674,scope,wherever-adopted
 unit-001674,member-of,unit-001562
 unit-001674,explanation,"The tools that look for danger are kept on a short lead, because they see everything."
+unit-001675,unit-of-governance-type,rule
+unit-001675,value,Each finding of a breach must name whose data may have been read.
+unit-001675,technical-statement,"The `security-finding` of an `asset-incident` MUST say whose personal data may have been read, changed or lost, or that nobody can tell. It MUST say that the law may require telling them or an authority, and within what time where the `best-practice-statement` holds it. Only the `owner` tells them. The agent MUST NOT give legal advice."
+unit-001675,governed-by,unit-000001
+unit-001675,permission,unit-000049
+unit-001675,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001675,dependency,unit-001574
+unit-001675,dependency,unit-001050
+unit-001675,dependency,unit-001577
+unit-001675,dependency,unit-000047
+unit-001675,rationale,"People who do not know that their data leaked cannot protect themselves, and a missed notice can be punished (leak, cost)."
+unit-001675,rule-execution,unit-001647
+unit-001675,scope,wherever-adopted
+unit-001675,member-of,unit-001562
+unit-001675,explanation,"After a break-in you are told at once whose data may be out, and that you may have to tell them."
