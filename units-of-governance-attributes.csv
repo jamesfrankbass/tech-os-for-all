@@ -12649,7 +12649,7 @@ unit-000691,value-type,text
 unit-000691,cardinality,exactly-one
 unit-000692,unit-of-governance-type,definition
 unit-000692,value,"A statement of whether a dataset view is declared, built as its owner approved, and matches its dataset."
-unit-000692,technical-statement,"The output of `confirm-dataset-view`. Declared means its `view-address` is in the `dataset-register` and its details are in `dataset-view-approval`. The view is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `dataset-view-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
+unit-000692,technical-statement,"The output of `confirm-dataset-view`. Declared means its details are in `dataset-view-approval` and, in the `dataset-register`, its `view-address`, or, for a `combined-view`, the `view-group` of each dataset that approval names. The view is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, and `dataset-view-proof-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
 unit-000692,governed-by,unit-000001
 unit-000692,permission,unit-000049
 unit-000692,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -12661,6 +12661,8 @@ unit-000692,dependency,unit-000562
 unit-000692,dependency,unit-000690
 unit-000692,dependency,unit-000563
 unit-000692,dependency,unit-000422
+unit-000692,dependency,unit-001458
+unit-000692,dependency,unit-000965
 unit-000692,member-of,unit-001380
 unit-000693,unit-of-governance-type,process-step
 unit-000693,value,"Read the registers, the dataset and what the owner has said they want to see. Propose one view and every value it needs. Make nothing."
