@@ -22897,3 +22897,16 @@ unit-001442,dependency,unit-000625
 unit-001442,member-of,unit-000295
 unit-001442,scope,wherever-adopted
 unit-001442,session-hook,pre-response
+unit-001443,unit-of-governance-type,rule
+unit-001443,value,"Each approval link must come with words saying roughly when it expires, that it never does, or that this is not known."
+unit-001443,technical-statement,"An approval link is one that a provider or program makes for a single sign-in, approval or grant of access. A page that stays at its address, such as a `pull-request`, is not one. Where a `response` gives a person an approval link, the agent MUST say beside it that it expires and roughly when, or that it does not expire, as its maker states. Where the agent does not know whether or when it expires, it MUST say that, and MUST NOT guess."
+unit-001443,governed-by,unit-000001
+unit-001443,permission,unit-000049
+unit-001443,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001443,rationale,"A person who opens the link too late meets an error they cannot explain, and the work waits for a new link (cost)."
+unit-001443,rule-execution,unit-000313
+unit-001443,dependency,unit-000303
+unit-001443,dependency,unit-000056
+unit-001443,member-of,unit-000295
+unit-001443,scope,wherever-adopted
+unit-001443,session-hook,pre-response
