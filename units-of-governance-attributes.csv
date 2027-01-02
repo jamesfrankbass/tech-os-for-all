@@ -24959,3 +24959,21 @@ unit-001578,value-type,text
 unit-001578,cardinality,exactly-one
 unit-001578,member-of,unit-001562
 unit-001578,explanation,A list of the harmless test faults that were hidden to see whether the checks find them. The checking agents do not see it until they are done.
+unit-001579,unit-of-governance-type,definition
+unit-001579,value,A process that looks for one kind of security threat across a tech estate.
+unit-001579,technical-statement,"It runs in each security audit or, alone, when its `security-check-interval` is over or the `owner` asks. It covers each `estate-element` its question touches, with only access the agent has, and asks only what a `rule` requires. It uses that day's `estate-element-list` and `best-practice-statement`, if any. A red or orange `security-finding` that is no `planted-fault` MUST go at once to the `owner`, or `successor` where the owner cannot act, by a way the finding does not touch, else in the `session`. A threat outside its question MUST be told, not counted. It applies each `rule` the whole audit applies."
+unit-001579,governed-by,unit-000001
+unit-001579,permission,unit-000049
+unit-001579,name-evidence,unit-000069: Transparency: names the thing by what it is.
+unit-001579,dependency,unit-001575
+unit-001579,dependency,unit-000047
+unit-001579,dependency,unit-001571
+unit-001579,dependency,unit-000010
+unit-001579,dependency,unit-001576
+unit-001579,dependency,unit-001577
+unit-001579,dependency,unit-001574
+unit-001579,dependency,unit-001578
+unit-001579,dependency,unit-000416
+unit-001579,dependency,unit-000302
+unit-001579,member-of,unit-001562
+unit-001579,explanation,"One look for one kind of danger. It can run by itself, often, or as a part of the full audit. Something urgent reaches you at once."
