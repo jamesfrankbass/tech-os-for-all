@@ -10713,8 +10713,8 @@ unit-000522,contains,unit-000550
 unit-000522,contains,unit-000513
 unit-000522,member-of,unit-001378
 unit-000525,unit-of-governance-type,rule
-unit-000525,value,Each call that an AI agent or a scheduled task makes to an outside service must be declared in the tool register.
-unit-000525,technical-statement,"An `ai-agent` or a `scheduled-task` MUST make a `service-call` only where a `record` of the `tool-register` on the `main-branch` declares it, is not `retired`, and names that caller in `permitted-caller`. Where its `use-approval` is each-use, the caller MUST have the yes of the `owner` for that use. The rule binds an `owner` once their `tool-register` holds a `record`."
+unit-000525,value,Each service call that an AI agent or a scheduled task makes must be declared in the tool register.
+unit-000525,technical-statement,"An `ai-agent` or a `scheduled-task` MUST make a `service-call` only where a `record` of the `tool-register` on the `main-branch` declares it, is not `retired`, and names that caller in `permitted-caller`. Where its `use-approval` is each-use, the caller MUST have the yes of the `owner` for that use. A request of a `scheduled-task` to another `repository`, in use before its own repository held this sentence, MUST be declared before that task is next altered. The rule binds an `owner` once their `tool-register` holds a `record`."
 unit-000525,governed-by,unit-000001
 unit-000525,permission,unit-000049
 unit-000525,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -10730,8 +10730,10 @@ unit-000525,dependency,unit-000045
 unit-000525,dependency,unit-000501
 unit-000525,dependency,unit-000502
 unit-000525,dependency,unit-000047
+unit-000525,dependency,unit-000145
 unit-000525,member-of,unit-001378
 unit-000525,scope,wherever-adopted
+unit-000525,explanation,"Before your agent or a program of yours contacts an outside service, or uses a key of its own on another of your repositories, that contact must be in your list, with who may use it. You can then see, and stop, everything that leaves your systems."
 unit-000526,unit-of-governance-type,rule
 unit-000526,value,"Each service call must be declared as one kind only: read, write or delete."
 unit-000526,technical-statement,"A `record` of the `tool-register` MUST hold the one `call-kind` that key's definition gives its call. Where one method at one address can do two kinds by a difference of input, each MUST be declared as its own record, whose `call-input` names the input that fixes its kind."
