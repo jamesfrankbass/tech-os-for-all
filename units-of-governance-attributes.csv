@@ -23868,3 +23868,21 @@ unit-001500,status,active
 unit-001500,performer,person
 unit-001500,manual-reason,Only the owner can sign in to their own accounts and change a setting that the provider lets no agent change.
 unit-001500,explanation,"You do the few things only you can do, one screen at a time, and say what you see. The agent guides you and then checks each place itself. Before you delete anything, you check its name. If nothing is left for you, you are asked nothing."
+unit-001501,unit-of-governance-type,process-step
+unit-001501,value,Test each changed environment in a fresh session. Change nothing there.
+unit-001501,technical-statement,"In each changed environment a fresh `session` MUST do what rule `name-session-environment` requires before a first change, for each `repository` it can open, changing nothing. Where the agent cannot start one, the next `session` there is the test, which the agent MUST read from its first `response` and its settings. Each environment that did not change MUST be read again. The step sets `environment-access-state`. After a failed test, the finding in its `register-entry` MUST be update, and the agent MUST start a further run for that environment at once."
+unit-001501,governed-by,unit-000001
+unit-001501,permission,unit-000049
+unit-001501,name-evidence,unit-000072: An imperative verb names the action.
+unit-001501,dependency,unit-000302
+unit-001501,dependency,unit-000145
+unit-001501,dependency,unit-000303
+unit-001501,member-of,unit-001378
+unit-001501,needs,unit-001492
+unit-001501,needs,unit-001493
+unit-001501,needs,unit-001494
+unit-001501,needs,unit-000420
+unit-001501,produces,unit-001495
+unit-001501,status,active
+unit-001501,performer,agent
+unit-001501,explanation,"Each changed place is tried out in a new session. The session says where it is and compares what it can open with what you decided. It changes nothing. This shows that the change really worked. If it did not, the agent starts on that place again at once."
