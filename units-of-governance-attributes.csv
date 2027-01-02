@@ -25628,3 +25628,11 @@ unit-001636,status,placeholder
 unit-001636,member-of,unit-000115
 unit-001636,member-of,unit-001562
 unit-001636,explanation,"Check whether someone is trying to trick a person. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001637,unit-of-governance-type,call-activity
+unit-001637,value,Run `find-deception-attempt`.
+unit-001637,technical-statement,Call activity in `check-deception-attempt`.
+unit-001637,governed-by,unit-000001
+unit-001637,permission,unit-000049
+unit-001637,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001637,runs,unit-001635
+unit-001637,part-of,unit-001636
