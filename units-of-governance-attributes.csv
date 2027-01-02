@@ -24914,3 +24914,14 @@ unit-001574,dependency,unit-001050
 unit-001574,dependency,unit-001061
 unit-001574,member-of,unit-001562
 unit-001574,explanation,"What the audit tells you about one problem: what it found, what could happen, what was done, and what you need to do by when. It stays open until it is gone or you say otherwise."
+unit-001575,unit-of-governance-type,parameter
+unit-001575,value,"A text naming how many days may pass between two runs of one security check or of the whole audit, set by the owner."
+unit-001575,technical-statement,"Each security check, and the whole audit, has one value of its own, changed alone: a whole number of days from 1 to 90, in digits. An element added or changed in between MUST be judged the same day by each check in use that covers it. Suggested value, which holds where none was set: the number its own process states. Each whole audit MUST judge whether each still fits, and propose any change to the `owner`."
+unit-001575,governed-by,unit-000001
+unit-001575,permission,unit-000049
+unit-001575,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001575,dependency,unit-000047
+unit-001575,value-type,text
+unit-001575,cardinality,exactly-one
+unit-001575,member-of,unit-001562
+unit-001575,explanation,"How often a check runs. Each check suggests a number, and you can set your own. Each full audit looks at whether it still fits. The suggested numbers follow no published standard."
