@@ -25263,3 +25263,15 @@ unit-001604,dependency,unit-001580
 unit-001604,contains,unit-001603
 unit-001604,member-of,unit-001562
 unit-001604,explanation,The result of looking for things that strangers can reach.
+unit-001605,unit-of-governance-type,process-step
+unit-001605,value,Visit each public address as a stranger would. Name everything that answers and should not.
+unit-001605,technical-statement,"It MUST cover each address, store, page, shared link and service of the estate. It MUST make only ordinary visits, from outside the estate's own network, to addresses the `owner` controls, signed in to nothing. It MUST read which ports and settings the `owner`'s own machines and providers leave open; where it cannot, they are not checked. It MUST NOT scan ports, guess a password or try a weakness."
+unit-001605,governed-by,unit-000001
+unit-001605,permission,unit-000049
+unit-001605,name-evidence,unit-000072: An imperative verb names the action.
+unit-001605,dependency,unit-000047
+unit-001605,produces,unit-001603
+unit-001605,status,active
+unit-001605,performer,agent
+unit-001605,member-of,unit-001562
+unit-001605,explanation,"This shows what anyone on the internet can open. It looks the way a visitor would, and never tries to break in. It only looks and changes nothing."
