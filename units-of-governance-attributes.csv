@@ -24552,3 +24552,23 @@ unit-001540,produces,unit-001536
 unit-001540,status,active
 unit-001540,performer,agent
 unit-001540,explanation,"Your agent makes everything in the table you agreed: the list of areas, the page that explains the place, the program that records updates, and the shared folder. It makes nothing you did not agree to, and invites nobody yet."
+unit-001541,unit-of-governance-type,process-step
+unit-001541,value,Have a fresh agent send one real update and see it recorded. Add the approved line to the instruction files afterwards.
+unit-001541,technical-statement,"A `fresh-agent`, given only the address and approved update, MUST send it by `collaborative-updates-readme` alone. Unless proven before, where others are in or to be invited, the account `test-as-user` requires MUST send one, with only approved access, its change refused. Then each person approved but not in MUST be invited, their agent sending one. The agent MUST wait for `collaborative-updates-program`, repair each fault and guess, as approved, and repeat. Then it MUST write the approved line (`approve-instruction-file`). Where nothing differs from `collaborative-updates-approval` once proven, this has no cause to run."
+unit-001541,governed-by,unit-000001
+unit-001541,permission,unit-000049
+unit-001541,name-evidence,unit-000072: An imperative verb names the action.
+unit-001541,dependency,unit-001393
+unit-001541,dependency,unit-001533
+unit-001541,dependency,unit-001532
+unit-001541,dependency,unit-000811
+unit-001541,dependency,unit-001177
+unit-001541,member-of,unit-000142
+unit-001541,prerequisite,unit-000170
+unit-001541,needs,unit-000147
+unit-001541,needs,unit-001535
+unit-001541,needs,unit-001536
+unit-001541,produces,unit-001537
+unit-001541,status,active
+unit-001541,performer,agent
+unit-001541,explanation,"An agent that knows nothing of the work sends one real piece of news, using only the explaining page. If it arrives, the place works. Other people are invited only after a test account has shown that they can send news and change nothing. Only then are your agents told, by one line in their instructions, to use it."
