@@ -14147,7 +14147,7 @@ unit-000786,status,active
 unit-000786,performer,agent
 unit-000787,unit-of-governance-type,process-step
 unit-000787,value,"Start two fresh assessors on the change. Repair each blocking finding, then start two new ones. Stop when neither finds one."
-unit-000787,technical-statement,"Each `agent-brief` due before the last assessment MUST be run first. Each `assessor` MUST get `assessment-brief`, filled, and its own copy of the repository. A repair MUST be checked as `draft-proposed-change` requires. The branch MUST stay unchanged after the last two assessments. Each finding left unrepaired MUST be shown on its record's `decision-card` or become its own `request`. Where a repair needs the owner's choice, or no fresh `assessor` can be started, the step ends there: `change-check-report` puts that to the `owner`, and the change is not ready to merge."
+unit-000787,technical-statement,"Each `agent-brief` due runs first. Each `assessor` gets `assessment-brief`, filled, with its own copy; one that read more is replaced. A repair MUST be checked as `draft-proposed-change` requires. A non-blocking finding MAY be repaired. After the last two, the branch MUST change only as `change-check-report` allows, findings leaving with their commits. Each finding left MUST stand with assessments on its `decision-card` or, once approved, `pull-request`; outside the change, `hold-session-goal` holds, else a `request`. Where a blocking repair needs the owner, or no `fresh-agent` can start to assess or try, `change-check-report` says so; approval MAY be asked, nothing merging until done."
 unit-000787,governed-by,unit-000001
 unit-000787,permission,unit-000049
 unit-000787,name-evidence,unit-000072: An imperative verb names the action.
@@ -14163,6 +14163,9 @@ unit-000787,prerequisite,unit-000786
 unit-000787,status,active
 unit-000787,performer,agent
 unit-000787,dependency,unit-001394
+unit-000787,dependency,unit-000056
+unit-000787,dependency,unit-001393
+unit-000787,explanation,"Two fresh reviewers look at a finished change: one checks it against the rules, and one argues against it. Anything serious is repaired, and two new reviewers look again. It ends when neither finds anything serious."
 unit-000788,unit-of-governance-type,definition
 unit-000788,value,"A statement of where a proposed change stands, how it was assessed, and what is left for the owner."
 unit-000788,technical-statement,"Rule `deliver-output-every-run` says how it is given when a value is missing. The report MUST call the change ready to merge only where an assessment from each stance names the branch's latest commit, and every assessment that names that commit has no blocking finding and says the validator passed; it MUST then ask for the owner's decision. Otherwise the report MUST give each choice, or reason, that an `assessment-entry` holds."
