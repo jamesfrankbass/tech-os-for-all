@@ -25036,3 +25036,15 @@ unit-001584,dependency,unit-001580
 unit-001584,contains,unit-001583
 unit-001584,member-of,unit-001562
 unit-001584,explanation,The result of looking for secrets that others can read.
+unit-001585,unit-of-governance-type,process-step
+unit-001585,value,"Look for each password, key and token lying where it should not be. Name its place only."
+unit-001585,technical-statement,"It MUST cover every repository with its whole history and every branch, each store, log and setting the agent can read, and each public copy. A secret deleted but once readable is exposed. Messages and personal files MUST be searched only by a program that shows the agent the place alone, and only where the `owner` may allow it and did in writing; otherwise they are not checked."
+unit-001585,governed-by,unit-000001
+unit-001585,permission,unit-000049
+unit-001585,name-evidence,unit-000072: An imperative verb names the action.
+unit-001585,dependency,unit-000047
+unit-001585,produces,unit-001583
+unit-001585,status,active
+unit-001585,performer,agent
+unit-001585,member-of,unit-001562
+unit-001585,explanation,A password or key in the wrong place lets anyone who finds it in. It only looks and changes nothing.
