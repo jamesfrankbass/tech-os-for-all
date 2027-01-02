@@ -23371,3 +23371,15 @@ unit-001456,member-of,unit-000604
 unit-001456,runs,unit-001455
 unit-001456,part-of,unit-000610
 unit-001456,predecessor,unit-000618
+unit-001437,unit-of-governance-type,definition
+unit-001437,value,The time zone in which a contact's dates and times are read.
+unit-001437,technical-statement,"Key `time-zone`. Describes a `contact`. Value: a zone name of the tz database (RFC 6557), such as Europe/London."
+unit-001437,governed-by,unit-000001
+unit-001437,permission,unit-000049
+unit-001437,name-evidence,unit-000069: Appropriateness: time zone is the everyday term for the region whose clock is used.
+unit-001437,member-of,unit-000108
+unit-001437,value-type,text
+unit-001437,cardinality,at-most-one
+unit-001437,dependency,unit-000004
+unit-001437,dependency,unit-001180
+unit-001437,explanation,"The time zone a person lives by, kept with their contact details. It lets dates and times be read and shown as that person means them, such as nine in the morning in London. It is written once, as a place name from a worldwide list, and looked up whenever a time matters."
