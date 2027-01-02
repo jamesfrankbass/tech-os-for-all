@@ -25742,3 +25742,18 @@ unit-001644,status,active
 unit-001644,performer,agent
 unit-001644,member-of,unit-001562
 unit-001644,explanation,The serious findings are checked a second time by someone who did not see the first answer. The test faults are taken away again. The share checked follows no published standard.
+unit-001645,unit-of-governance-type,process-step
+unit-001645,value,"Say whether each finding is repaired, a false alarm or left until a day you name. A red one cannot be left."
+unit-001645,technical-statement,"It has cause to run only where a finding needs a person. Where the findings are kept, the agent MUST show each such one in full, however many, the most urgent first, with a suggested repair, what that ends or costs, and its due day. Once a year, what only the `owner` knows MUST be among them, each marked white: suppliers, who takes over, old personal data, warnings received, a lost phone. On a yes, the process that governs the asset makes the repair, with its own approvals. Where that is a `placeholder`, the agent MUST give the steps."
+unit-001645,governed-by,unit-000001
+unit-001645,permission,unit-000049
+unit-001645,name-evidence,unit-000072: An imperative verb names the action.
+unit-001645,dependency,unit-000047
+unit-001645,dependency,unit-000044
+unit-001645,needs,unit-001638
+unit-001645,produces,unit-001639
+unit-001645,status,active
+unit-001645,performer,person
+unit-001645,manual-reason,Only the owner can accept a risk or a cost. This safeguard stops an agent calling a real threat harmless.
+unit-001645,member-of,unit-001562
+unit-001645,explanation,"You decide what happens with each finding. Your agent suggests a repair for each, and nothing is changed by the audit itself."
