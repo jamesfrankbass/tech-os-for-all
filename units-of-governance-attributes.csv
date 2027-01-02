@@ -24241,3 +24241,15 @@ unit-001525,member-of,unit-000108
 unit-001525,value-type,text
 unit-001525,cardinality,at-most-one
 unit-001525,explanation,"Shows whose account sent the update. The host fills it in, so nobody can send news in another person's name."
+unit-001526,unit-of-governance-type,definition
+unit-001526,value,The attribute on a collaborative update identifying the session it was written in.
+unit-001526,technical-statement,Key `session-id`. Value: the identifier the agent's program gives the `session`. It opens nothing: the session's history stays with its own person.
+unit-001526,governed-by,unit-000001
+unit-001526,permission,unit-000049
+unit-001526,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001526,dependency,unit-000302
+unit-001526,dependency,unit-000004
+unit-001526,member-of,unit-000108
+unit-001526,value-type,text
+unit-001526,cardinality,at-most-one
+unit-001526,explanation,"Says in which conversation the update was written. Only the person whose conversation it was can open it, and can look up more there."
