@@ -24814,3 +24814,11 @@ unit-001564,permission,unit-000049
 unit-001564,name-evidence,"unit-001564: Named by the source's own identifier, NIST CSF."
 unit-001564,member-of,unit-000114
 unit-001564,explanation,A widely used outline of everything a security programme has to cover.
+unit-001565,unit-of-governance-type,definition
+unit-001565,value,A published standard for responding to a computer security incident.
+unit-001565,technical-statement,Terminology source identified as NIST SP 800-61. It means the edition in force on the day it is used.
+unit-001565,governed-by,unit-000001
+unit-001565,permission,unit-000049
+unit-001565,name-evidence,"unit-001565: Named by the source's own identifier, NIST SP 800-61."
+unit-001565,member-of,unit-000114
+unit-001565,explanation,What a good answer to a break-in has to cover.
