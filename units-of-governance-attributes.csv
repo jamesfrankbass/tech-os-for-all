@@ -24862,3 +24862,19 @@ unit-001570,permission,unit-000049
 unit-001570,name-evidence,"unit-001570: Named by the source's own identifier, CISA KEV."
 unit-001570,member-of,unit-000114
 unit-001570,explanation,A public list of software weaknesses that attackers use today.
+unit-001571,unit-of-governance-type,definition
+unit-001571,value,"Any part of a tech estate that can be looked at on its own, such as a script, account, person with access or store."
+unit-001571,technical-statement,"Every part of each `estate-asset` that can be looked at on its own, whether or not a register names it: each `governance-process`, `rule`, `parameter`, `definition`, document, page, `script`, program, package, `scheduled-task`, `ai-agent` with its instructions, skills, hooks and memory, person with access, sign-in, secret, address, repository, branch, mailbox, domain and store. What an element runs, and where that came from, are elements too, down to each part its maker updates as one. The security audit, each of its checks and each `script` it uses are elements."
+unit-001571,governed-by,unit-000001
+unit-001571,permission,unit-000049
+unit-001571,name-evidence,unit-000069: Transparency: names the thing by what it is.
+unit-001571,dependency,unit-000316
+unit-001571,dependency,unit-000012
+unit-001571,dependency,unit-000010
+unit-001571,dependency,unit-000014
+unit-001571,dependency,unit-000009
+unit-001571,dependency,unit-000042
+unit-001571,dependency,unit-000437
+unit-001571,dependency,unit-000050
+unit-001571,member-of,unit-001562
+unit-001571,explanation,"Every single part of what you run, down to each script and setting. The audit itself is one of them, so that it is checked as well."
