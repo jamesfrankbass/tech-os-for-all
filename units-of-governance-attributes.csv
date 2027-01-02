@@ -21758,8 +21758,8 @@ unit-001329,member-of,unit-001384
 unit-001329,value-type,text
 unit-001329,cardinality,exactly-one
 unit-001330,unit-of-governance-type,definition
-unit-001330,value,A statement of whether an earlier way of working is brought into the catalogue and its items marked.
-unit-001330,technical-statement,"The output of `migrate-reference-process`. The migration is confirmed when `example-state` is CONFIRMED, the change that `prepare-proposed-change` prepared is proposed and `change-check-report` calls it ready to merge, and `item-mark-state` is CONFIRMED or FIXED. It also holds `item-mark`. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from the first step whose state is not CONFIRMED or FIXED, and MUST NOT ask the owner anything again."
+unit-001330,value,A statement of whether an earlier way of working is a merged governance process and its items marked.
+unit-001330,technical-statement,"The output of `migrate-reference-process`. The migration is confirmed when `example-state` is CONFIRMED, the change that `prepare-proposed-change` prepared is merged, and `item-mark-state` is CONFIRMED or FIXED. It also holds `item-mark`. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from the first step whose state is not CONFIRMED or FIXED, and MUST NOT ask the owner anything again."
 unit-001330,governed-by,unit-000001
 unit-001330,permission,unit-000049
 unit-001330,name-evidence,unit-000069: Transparency: names the output by what it is.
@@ -21769,6 +21769,7 @@ unit-001330,contains,unit-001329
 unit-001330,contains,unit-001327
 unit-001330,contains,unit-000788
 unit-001330,member-of,unit-001384
+unit-001330,explanation,"A short statement that says whether an old way of doing things has become proper written steps, and whether the old notes are ticked off. If something is still waiting, it says so, and the agent picks it up again without asking you anew."
 unit-001331,unit-of-governance-type,process-step
 unit-001331,value,Search the reference indexes for how the owner did this before. Show what you find.
 unit-001331,technical-statement,"The agent MUST search every `reference-index` by `item-summary` and `item-tag` for the work the `process-brief` names, which the owner gives in the session, and MUST read an item found only within a `readable-part`. It MUST show `reference-example` before asking the owner anything about the earlier way."
