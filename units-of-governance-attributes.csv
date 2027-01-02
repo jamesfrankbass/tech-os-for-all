@@ -23926,6 +23926,29 @@ unit-001502,rationale,"An agent working in the wrong place changes records it sh
 unit-001502,rule-execution,unit-001504
 unit-001502,scope,wherever-adopted
 unit-001502,explanation,"Each place may open only the repositories its work needs, and hold only the secrets it uses. A mistake in one place then cannot harm the rest. Where the provider cannot block the others, the agent checks the list at the start of each session, and reports that this is the only guard."
+unit-001503,unit-of-governance-type,rule
+unit-001503,value,"Each session must name its environment first, and change nothing that environment may not open."
+unit-001503,technical-statement,"The first `response` of a `session` MUST name its `ai-agent-environment` and its `environment-type`. Before its first change, the agent MUST compare each `repository` the work needs with the environment's `record`. Where one is not listed, the agent MUST change nothing. It MUST then name the environment that lists it, or say that none does. This rule binds once the `ai-agent-environment-register` holds a record; a `session` begun before that MAY finish where it is. A run of `confirm-ai-agent-environment` MAY always go on."
+unit-001503,governed-by,unit-000001
+unit-001503,permission,unit-000049
+unit-001503,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001503,dependency,unit-000303
+unit-001503,dependency,unit-000302
+unit-001503,dependency,unit-001480
+unit-001503,dependency,unit-001482
+unit-001503,dependency,unit-000145
+unit-001503,dependency,unit-000002
+unit-001503,dependency,unit-001481
+unit-001503,dependency,unit-001504
+unit-001503,dependency,unit-000317
+unit-001503,member-of,unit-000572
+unit-001503,rationale,"A person with several environments opens the wrong one without seeing it, and work is then done twice or written where it does not belong (loss, cost)."
+unit-001503,rule-execution,unit-000313
+unit-001503,session-hook,opening
+unit-001503,session-hook,pre-action
+unit-001503,session-hook,pre-response
+unit-001503,scope,wherever-adopted
+unit-001503,explanation,"At the start of each session the agent says which place it is in and what sort of place that is. Before it changes anything, it checks that the work belongs there. If not, it changes nothing and tells you which place to use. You see a wrong choice before harm is done."
 unit-001504,unit-of-governance-type,governance-process
 unit-001504,value,Confirm each AI agent environment opens only what its work needs.
 unit-001504,technical-statement,"Placeholder until it has run once in an adopting repository and met `try-process-before-use`. Covers each `ai-agent-environment` of the `ai-agent` whose account the run works in, and runs once for each agent. It runs only where the repository has adopted the `ai-agent-environment-register`. Where the agent connection allows what it must, `connect-agent-account` asks nothing. What that is, and when the process may run, are as `confirm-estate-register` states them; it MUST also run again each time `review-interval` has passed. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`."
