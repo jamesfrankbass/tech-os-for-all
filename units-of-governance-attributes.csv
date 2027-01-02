@@ -24846,3 +24846,11 @@ unit-001568,permission,unit-000049
 unit-001568,name-evidence,"unit-001568: Named by the source's own identifier, ISO/IEC 27002."
 unit-001568,member-of,unit-000114
 unit-001568,explanation,The best-known international list of security protections. Its full text has to be bought.
+unit-001569,unit-of-governance-type,definition
+unit-001569,value,A published standard for the basic technical protections every organisation needs against common internet attacks.
+unit-001569,technical-statement,Terminology source identified as Cyber Essentials. It means the edition in force on the day it is used.
+unit-001569,governed-by,unit-000001
+unit-001569,permission,unit-000049
+unit-001569,name-evidence,"unit-001569: Named by the source's own identifier, Cyber Essentials."
+unit-001569,member-of,unit-000114
+unit-001569,explanation,A short list of basic protections that suits a small organisation.
