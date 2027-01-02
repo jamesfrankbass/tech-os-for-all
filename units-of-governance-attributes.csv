@@ -21816,7 +21816,7 @@ unit-001331,performer,agent
 unit-001331,needs,unit-001161
 unit-001332,unit-of-governance-type,process-step
 unit-001332,value,Mark each item the new process rests on as handled.
-unit-001332,technical-statement,"Placeholder until a program stands. It MUST run only once the proposed change is merged. It MUST write `handled-by` and `processing-status` processed on each entry used, through the dataset's own program. It MUST change no item."
+unit-001332,technical-statement,"Placeholder until a program stands. It MUST run only once the prepared change is merged. It MUST write `handled-by` and `processing-status` processed on each entry used, through the dataset's own program. It MUST change no item."
 unit-001332,governed-by,unit-000001
 unit-001332,permission,unit-000049
 unit-001332,name-evidence,unit-000072: An imperative verb names the action.
@@ -21827,6 +21827,7 @@ unit-001332,needs,unit-001326
 unit-001332,produces,unit-001327
 unit-001332,produces,unit-001329
 unit-001332,status,placeholder
+unit-001332,explanation,"Once new steps are in place, each old note they came from is ticked off as dealt with. The notes themselves are not changed. That way you can see which old notes still need something."
 unit-001333,unit-of-governance-type,governance-process
 unit-001333,value,Bring an earlier way of working into a merged governance process.
 unit-001333,technical-statement,"Placeholder until each step is active and a trial (`try-process-before-use`) leaves no guess. Covers one way of working an `owner` had before, named in a `process-brief`. It has cause to run only after `settle-process-destination` found no existing process; the lacking process is designed from what each `reference-index` shows and built where `process-destination` says. Once approved, `close-request` merges it, as `finish-agreed-work` states; the agent then runs the step that marks the items, asking nothing. Where, when and how it runs: as `conduct-session` states. It applies each rule whose `rule-execution` names it. It adds no stop, unless a connection is missing."
