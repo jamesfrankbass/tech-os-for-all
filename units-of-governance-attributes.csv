@@ -25979,3 +25979,18 @@ unit-001665,rule-execution,unit-001647
 unit-001665,scope,wherever-adopted
 unit-001665,member-of,unit-001562
 unit-001665,explanation,"What counts as safe is looked up on the day, each time. A check never says all is well just because a protection is there or passed before."
+unit-001666,unit-of-governance-type,rule
+unit-001666,value,"Each security finding must be kept in full in one private place, and only as long as it is needed."
+unit-001666,technical-statement,"The full text of a `security-finding` MUST be kept in one place only, which the `owner` and those the owner chose can read and where it can be deleted for good. Each other text about it, a report in a `repository` included, MUST hold its number, level or white, and day at most, and point there. A `session` MAY show it in full only where the owner has no other private place to read it. Once closed, it MUST be deleted when two later runs of its check saw it gone or, if false, when the next whole audit ends."
+unit-001666,governed-by,unit-000001
+unit-001666,permission,unit-000049
+unit-001666,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001666,dependency,unit-001574
+unit-001666,dependency,unit-000047
+unit-001666,dependency,unit-000145
+unit-001666,dependency,unit-000302
+unit-001666,rationale,"A list of weak points is a guide for an intruder, and every copy is one more place to lose it (leak)."
+unit-001666,rule-execution,unit-001647
+unit-001666,scope,wherever-adopted
+unit-001666,member-of,unit-001562
+unit-001666,explanation,The list of your weak points is itself a secret. It stays in one place that only you and those you choose can open.
