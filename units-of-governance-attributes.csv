@@ -25309,3 +25309,13 @@ unit-001608,value-type,text
 unit-001608,cardinality,exactly-one
 unit-001608,member-of,unit-001562
 unit-001608,explanation,"What this check found, and how much it was able to look at."
+unit-001609,unit-of-governance-type,definition
+unit-001609,value,"A statement of the safety settings that are off or outdated, and of what could not be checked."
+unit-001609,technical-statement,A `security-check-report` on the safety settings that are off or outdated.
+unit-001609,governed-by,unit-000001
+unit-001609,permission,unit-000049
+unit-001609,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001609,dependency,unit-001580
+unit-001609,contains,unit-001608
+unit-001609,member-of,unit-001562
+unit-001609,explanation,The result of looking for safety settings that are off or outdated.
