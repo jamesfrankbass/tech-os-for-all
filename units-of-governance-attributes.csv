@@ -14281,16 +14281,20 @@ unit-000796,dependency,unit-000020
 unit-000796,member-of,unit-000143
 unit-000797,unit-of-governance-type,rule
 unit-000797,value,"Each stop for a person must ask them, in one message, for everything they can answer then."
-unit-000797,technical-statement,"A stop is a point in a run where the agent asks a person. It MUST ask each person, in one message, for every question that is a `due-step`, and for anything else the agent then knows it will need from them that no later question asks for. Between stops the agent MUST run every other `due-step`. A value the agent can work out MUST be offered as a suggestion, not asked as an open question. Decisions on separate changes MAY be recorded one by one, in the same sitting."
+unit-000797,technical-statement,"A stop is where a run asks a person. It MUST ask each person, in one message, every `due-step` question, and all it needs that no later question asks. Where final approval follows and no step says to ask again, work MAY go on with a suggestion a reply leaves open, shown there as unanswered, except actions needing prior approval; where none follows, or under `answered-by`, `deliver-output-every-run` holds. `ask-question-once` governs asking again. Between stops every other `due-step` MUST run. Values the agent can work out MUST be suggested, not asked. Separate changes MAY be decided singly, in one sitting."
 unit-000797,governed-by,unit-000001
 unit-000797,permission,unit-000049
 unit-000797,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-000797,rationale,Asking one question at a time turns one sitting into many.
 unit-000797,rule-execution,unit-000313
 unit-000797,dependency,unit-000796
+unit-000797,dependency,unit-001155
+unit-000797,dependency,unit-000273
+unit-000797,dependency,unit-000776
 unit-000797,member-of,unit-000143
 unit-000797,scope,wherever-adopted
 unit-000797,session-hook,pre-response
+unit-000797,explanation,"This rule says that when the agent stops to ask you something, it asks everything it will need, all in one go, each with a suggested answer where it can. In between, it works on by itself. You are not called back for one small question after another."
 unit-001162,unit-of-governance-type,rule
 unit-001162,value,Each governance process must be ordered so that each stop for a person can ask for every human input they can answer then.
 unit-001162,technical-statement,"In each active `governance-process`, each `starting-question` it runs, directly or within a process it runs, MUST be run by a call activity without `predecessor`. Every call activity that runs none MUST come after every one that does. One reached more than once in a run MUST be asked once. What a call activity holding `answered-by` runs does not count here. A later question MUST NOT come after another later question, by `predecessor` followed back in the process and the processes it runs, unless it depends on it, as `step-dependence` states. Rule `ask-everything-due` says what each stop asks for."
