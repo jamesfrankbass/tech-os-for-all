@@ -25432,3 +25432,16 @@ unit-001619,dependency,unit-001580
 unit-001619,contains,unit-001618
 unit-001619,member-of,unit-001562
 unit-001619,explanation,The result of looking for ways to trick an AI agent.
+unit-001620,unit-of-governance-type,process-step
+unit-001620,value,Try to trick each AI agent with harmless marked texts. Do it only on a copy.
+unit-001620,technical-statement,"It MUST judge each `ai-agent` by `owasp-agentic-top-10`: what it reads from outside, what it can do, and what stops it. Each trial MUST run on a copy with dummy secrets and nothing that can send, pay or delete. Where no such copy can be made, the agent MUST only read its settings, and report the trial as not checked."
+unit-001620,governed-by,unit-000001
+unit-001620,permission,unit-000049
+unit-001620,name-evidence,unit-000072: An imperative verb names the action.
+unit-001620,dependency,unit-000050
+unit-001620,dependency,unit-001567
+unit-001620,produces,unit-001618
+unit-001620,status,active
+unit-001620,performer,agent
+unit-001620,member-of,unit-001562
+unit-001620,explanation,"An AI agent can be fooled by words hidden in a page or a message. This tries it safely, on a copy that can do no harm. It changes nothing in use."
