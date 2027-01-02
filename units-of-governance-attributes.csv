@@ -19837,7 +19837,7 @@ unit-001177,dependency,unit-000622
 unit-001177,dependency,unit-001390
 unit-001179,unit-of-governance-type,rule
 unit-001179,value,"Each decision on text that will be written must show every item in full, old beside new, all together, in the owner's groups."
-unit-001179,technical-statement,"Binds each decision that asks the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as rule `approve-by-group` states, each item as it will be written, with today's text beside it where one exists; for a governed change (FOUNDATION.md section 9), as `decision-card` states. The agent MUST mark each item `adopted-record`, `own-record` or neither. The decision MUST carry the page that shows them, tested as rule `test-decision-context` states, and its context MUST name each item. It MUST state whether `branch-protection` with a `required-check` makes the host refuse text not shown."
+unit-001179,technical-statement,"Binds each decision asking the `owner` to approve text to be written to a `repository`, a `register` or an `agent-instruction-file`. It MUST be shown as `approve-by-group` states, each item as it will be written, with today's text beside it, if any; for a governed change (FOUNDATION.md section 9), as `decision-card` states. It MUST mark each item `adopted-record`, `own-record` or, as in the `catalogue` itself, neither. It, or a page it carries, MUST show them, tested as `test-decision-context` states, and its context MUST name each item. It MUST state whether `branch-protection` with a `required-check` makes the host refuse text not shown."
 unit-001179,governed-by,unit-000001
 unit-001179,permission,unit-000049
 unit-001179,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19858,6 +19858,8 @@ unit-001179,dependency,unit-001169
 unit-001179,dependency,unit-000801
 unit-001179,dependency,unit-000151
 unit-001179,dependency,unit-000150
+unit-001179,dependency,unit-000205
+unit-001179,explanation,"This rule says that when you are asked to approve text, you see all of it, word for word, with today's words next to the new ones. You never approve a short description of it. What belongs together is shown together."
 unit-001180,unit-of-governance-type,definition
 unit-001180,value,A person or organisation whose details are kept so that they can be reached.
 unit-001180,technical-statement,One `record` of a `dataset` of contacts describes one `contact`. An `organisation` is a `contact` of its own only where it is kept apart from the people in it.
