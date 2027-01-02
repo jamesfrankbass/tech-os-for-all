@@ -24854,3 +24854,11 @@ unit-001569,permission,unit-000049
 unit-001569,name-evidence,"unit-001569: Named by the source's own identifier, Cyber Essentials."
 unit-001569,member-of,unit-000114
 unit-001569,explanation,A short list of basic protections that suits a small organisation.
+unit-001570,unit-of-governance-type,definition
+unit-001570,value,A published list of software weaknesses that attackers are known to use.
+unit-001570,technical-statement,Terminology source identified as CISA KEV. It means the edition in force on the day it is used.
+unit-001570,governed-by,unit-000001
+unit-001570,permission,unit-000049
+unit-001570,name-evidence,"unit-001570: Named by the source's own identifier, CISA KEV."
+unit-001570,member-of,unit-000114
+unit-001570,explanation,A public list of software weaknesses that attackers use today.
