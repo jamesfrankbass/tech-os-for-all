@@ -24901,3 +24901,16 @@ unit-001573,value-type,text
 unit-001573,cardinality,exactly-one
 unit-001573,member-of,unit-001562
 unit-001573,explanation,How fast each kind of finding has to be repaired. You can set your own times. The suggested ones follow no published standard.
+unit-001574,unit-of-governance-type,definition
+unit-001574,value,"A threat, a failed protection or an unchecked element that a security check reports."
+unit-001574,technical-statement,"It MUST give, in one plain sentence each: what was found and where; what could happen; what the agent did; who must do what, by when (`security-repair-time`). It MUST hold a number, its evidence and its `security-level` or white, and name a secret's place, never any of its characters. Those with one cause that one repair ends are one. It closes only when a run looked there again and saw it gone, or the `owner` calls it false or leaves it until a day, when it opens again. A red one cannot be left; an `asset-incident` closes as `recover-every-incident` states."
+unit-001574,governed-by,unit-000001
+unit-001574,permission,unit-000049
+unit-001574,name-evidence,unit-000069: Transparency: names the thing by what it is.
+unit-001574,dependency,unit-001573
+unit-001574,dependency,unit-001572
+unit-001574,dependency,unit-000047
+unit-001574,dependency,unit-001050
+unit-001574,dependency,unit-001061
+unit-001574,member-of,unit-001562
+unit-001574,explanation,"What the audit tells you about one problem: what it found, what could happen, what was done, and what you need to do by when. It stays open until it is gone or you say otherwise."
