@@ -25048,3 +25048,17 @@ unit-001585,status,active
 unit-001585,performer,agent
 unit-001585,member-of,unit-001562
 unit-001585,explanation,A password or key in the wrong place lets anyone who finds it in. It only looks and changes nothing.
+unit-001586,unit-of-governance-type,governance-process
+unit-001586,value,Check whether a secret lies where others can read it.
+unit-001586,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each change to a repository. Suggested `security-check-interval`: 7. It starts from `cis-controls`."
+unit-001586,governed-by,unit-000001
+unit-001586,permission,unit-000049
+unit-001586,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
+unit-001586,dependency,unit-001579
+unit-001586,dependency,unit-001575
+unit-001586,dependency,unit-001563
+unit-001586,output,unit-001584
+unit-001586,status,placeholder
+unit-001586,member-of,unit-000115
+unit-001586,member-of,unit-001562
+unit-001586,explanation,"Check whether a secret lies where others can read it. It runs as often as you choose, and tells you what it finds and what it could not check."

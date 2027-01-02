@@ -1542,3 +1542,4 @@ unit-001582,element-verdict
 unit-001583,exposed-secret
 unit-001584,exposed-secret-report
 unit-001585,find-exposed-secret
+unit-001586,check-exposed-secret
