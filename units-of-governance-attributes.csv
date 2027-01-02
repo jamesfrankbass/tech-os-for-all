@@ -2862,7 +2862,7 @@ unit-000215,status,active
 unit-000215,dependency,unit-000057
 unit-000217,unit-of-governance-type,rule
 unit-000217,value,"Each request must have the owner's triage before work on it, beyond a draft not yet shared, starts."
-unit-000217,technical-statement,"A commit for a request MUST NOT be shared while its `request-status` is new, nor made while it is declined. The owner's own instruction to proceed with a request is its triage: accepted, with `request-priority` next unless the owner names another; the agent MUST quote that instruction on the request's issue."
+unit-000217,technical-statement,"A commit for a request MUST NOT be shared while its `request-status` is new, nor made while it is declined. The owner's own instruction to proceed with a request, or their settling its work in a `session`, is its triage: accepted, with `request-priority` now, or later where it is `parked-work`, unless the owner names another. The agent MUST quote those words on the request's issue."
 unit-000217,governed-by,unit-000001
 unit-000217,permission,unit-000049
 unit-000217,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -2876,6 +2876,9 @@ unit-000217,dependency,unit-000212
 unit-000217,dependency,unit-000051
 unit-000217,member-of,unit-000209
 unit-000217,dependency,unit-000057
+unit-000217,dependency,unit-000302
+unit-000217,dependency,unit-001449
+unit-000217,explanation,"This rule says that work on something you asked for is not shared with others until you have accepted it. Telling the agent to go ahead, or settling the details together, already counts as accepting it, and your words are written down as the proof."
 unit-000218,unit-of-governance-type,rule
 unit-000218,value,"Each review round must take the first request in the request queue, or the request the owner names."
 unit-000218,technical-statement,"When a review round's first commit is shared, its request MUST be the first in the `request-queue`, or one the owner has named to start now; the agent MUST quote that naming on the request's issue. An instruction from the owner to proceed with a request names it to start now when no review round is open. Setting `request-priority` to now does not."
