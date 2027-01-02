@@ -25062,3 +25062,11 @@ unit-001586,status,placeholder
 unit-001586,member-of,unit-000115
 unit-001586,member-of,unit-001562
 unit-001586,explanation,"Check whether a secret lies where others can read it. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001587,unit-of-governance-type,call-activity
+unit-001587,value,Run `find-exposed-secret`.
+unit-001587,technical-statement,Call activity in `check-exposed-secret`.
+unit-001587,governed-by,unit-000001
+unit-001587,permission,unit-000049
+unit-001587,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001587,runs,unit-001585
+unit-001587,part-of,unit-001586
