@@ -13941,17 +13941,17 @@ unit-000767,part-of,unit-000313
 unit-000767,predecessor,unit-000599
 unit-000768,unit-of-governance-type,parameter
 unit-000768,value,"A text naming the issue that records what a person asked for, set by the step that captures the ask."
-unit-000768,technical-statement,"The number and link of the `issue` that records each `request` in the `opening-message`, whether this run opened it or found it, and its `request-status`. It MUST NOT hold a secret."
+unit-000768,technical-statement,"The number and link of the `issue` that records each `request` in the `opening-message`, whether this run opened it or found it. It MUST NOT hold a secret."
 unit-000768,governed-by,unit-000001
 unit-000768,permission,unit-000049
 unit-000768,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000768,dependency,unit-000054
 unit-000768,dependency,unit-000210
 unit-000768,dependency,unit-000575
-unit-000768,dependency,unit-000211
 unit-000768,member-of,unit-000209
 unit-000768,value-type,text
 unit-000768,cardinality,exactly-one
+unit-000768,explanation,"Points to the note that records what you asked for, by its number and link. The step that writes or finds that note fills it in. Whoever works on your ask later can then go straight to what you asked for. It never holds a secret."
 unit-000769,unit-of-governance-type,process-step
 unit-000769,value,Open one issue that records the ask in the person's own words. Do it before anything drafted for it is shared.
 unit-000769,technical-statement,"Where an open `issue` already records the ask, the agent MUST take it and open none. Else it MUST open one, holding the person's exact words, why, and what shows the `request` is complete, and MUST leave out each secret and private detail. An ask for separate outcomes MUST become one `issue` for each. Where others can read the repository, rule `one-issue-per-request` says when to ask, drafting going on meanwhile. Where the `owner`'s words tell the agent to go ahead, they are its `triage`, as rule `triage-before-work` states, and the agent MUST record it and quote them on the `issue`."
