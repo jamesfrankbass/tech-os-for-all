@@ -21773,7 +21773,7 @@ unit-001328,value-type,text
 unit-001328,cardinality,exactly-one
 unit-001329,unit-of-governance-type,parameter
 unit-001329,value,"A text naming whether each item a migration used is marked as handled, set by the step that marks them."
-unit-001329,technical-statement,"The `report-step-result` line. It MUST be CONFIRMED or FIXED only when each entry that `item-mark` names holds `handled-by` and `processing-status` processed in its index. WAITING while the proposed change is not yet merged; otherwise ACTION, naming each entry not marked."
+unit-001329,technical-statement,"The `report-step-result` line. It MUST be CONFIRMED or FIXED only when each entry that `item-mark` names holds `handled-by` and `processing-status` processed in its index. WAITING while the prepared change is not yet merged; otherwise ACTION, naming each entry not marked."
 unit-001329,governed-by,unit-000001
 unit-001329,permission,unit-000049
 unit-001329,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -21784,6 +21784,7 @@ unit-001329,dependency,unit-001261
 unit-001329,member-of,unit-001384
 unit-001329,value-type,text
 unit-001329,cardinality,exactly-one
+unit-001329,explanation,"One line that says whether the old notes used for new steps have been ticked off as dealt with. They are ticked only after the new steps are in place, so nothing is marked done too early."
 unit-001330,unit-of-governance-type,definition
 unit-001330,value,A statement of whether an earlier way of working is a merged governance process and its items marked.
 unit-001330,technical-statement,"The output of `migrate-reference-process`. The migration is confirmed when `example-state` is CONFIRMED, the change that `prepare-proposed-change` prepared is merged, and `item-mark-state` is CONFIRMED or FIXED. It also holds `item-mark`. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from the first step whose state is not CONFIRMED or FIXED, and MUST NOT ask the owner anything again."
