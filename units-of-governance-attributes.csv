@@ -25221,7 +25221,7 @@ unit-001600,member-of,unit-001562
 unit-001600,explanation,"Old programs have weaknesses that attackers know about. This finds them, and looks for signs that one was already used. It only looks and changes nothing."
 unit-001601,unit-of-governance-type,governance-process
 unit-001601,value,Check whether anything in use has a known weakness.
-unit-001601,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each new program. Suggested `security-check-interval`: 1. It starts from `cisa-kev` and `cyber-essentials`."
+unit-001601,technical-statement,"A `security-check`. Alone, it also has cause to run on each new program. Suggested `security-check-interval`: 1. It starts from `cisa-kev` and `cyber-essentials`."
 unit-001601,governed-by,unit-000001
 unit-001601,permission,unit-000049
 unit-001601,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
@@ -25230,7 +25230,7 @@ unit-001601,dependency,unit-001575
 unit-001601,dependency,unit-001570
 unit-001601,dependency,unit-001569
 unit-001601,output,unit-001599
-unit-001601,status,placeholder
+unit-001601,status,active
 unit-001601,member-of,unit-000115
 unit-001601,member-of,unit-001562
 unit-001601,explanation,"Check whether anything in use has a known weakness. It runs as often as you choose, and tells you what it finds and what it could not check."
