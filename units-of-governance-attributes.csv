@@ -24838,3 +24838,11 @@ unit-001567,permission,unit-000049
 unit-001567,name-evidence,"unit-001567: Named by the source's own identifier, OWASP Top 10 for Agentic Applications."
 unit-001567,member-of,unit-000114
 unit-001567,explanation,A list of the ways in which an AI agent can be tricked or misused.
+unit-001568,unit-of-governance-type,definition
+unit-001568,value,A published standard for information security controls in an organisation of any kind.
+unit-001568,technical-statement,Terminology source identified as ISO/IEC 27002. It means the edition in force on the day it is used.
+unit-001568,governed-by,unit-000001
+unit-001568,permission,unit-000049
+unit-001568,name-evidence,"unit-001568: Named by the source's own identifier, ISO/IEC 27002."
+unit-001568,member-of,unit-000114
+unit-001568,explanation,The best-known international list of security protections. Its full text has to be bought.
