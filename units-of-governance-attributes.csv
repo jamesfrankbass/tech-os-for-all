@@ -24736,3 +24736,13 @@ unit-001550,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001550,runs,unit-000868
 unit-001550,part-of,unit-001543
 unit-001550,predecessor,unit-001549
+unit-001551,unit-of-governance-type,call-activity
+unit-001551,value,Run `seal-secret`.
+unit-001551,technical-statement,Call activity in `confirm-collaborative-updates-repository`.
+unit-001551,governed-by,unit-000001
+unit-001551,permission,unit-000049
+unit-001551,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001551,runs,unit-000871
+unit-001551,part-of,unit-001543
+unit-001551,predecessor,unit-001550
+unit-001551,wait-reason,"unit-001548: The secret page names each secret from the register, which only the approval fills. Asked first, the owner would seal a key for a repository that does not exist."
