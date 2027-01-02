@@ -25176,3 +25176,11 @@ unit-001596,status,placeholder
 unit-001596,member-of,unit-000115
 unit-001596,member-of,unit-001562
 unit-001596,explanation,"Check who has access and whether they still need it. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001597,unit-of-governance-type,call-activity
+unit-001597,value,Run `find-excess-access`.
+unit-001597,technical-statement,Call activity in `check-excess-access`.
+unit-001597,governed-by,unit-000001
+unit-001597,permission,unit-000049
+unit-001597,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001597,runs,unit-001595
+unit-001597,part-of,unit-001596
