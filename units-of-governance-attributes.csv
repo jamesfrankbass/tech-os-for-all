@@ -23198,3 +23198,26 @@ unit-001450,dependency,unit-000303
 unit-001450,dependency,unit-000817
 unit-001450,member-of,unit-000572
 unit-001450,explanation,"A small program that catches your agent when it says ""done"" while something you agreed is still open. It sends the answer back and names what is missing. It reads only the list the agent keeps."
+unit-001451,unit-of-governance-type,rule
+unit-001451,value,"Each piece of agreed work must end merged whole, unless another owner must merge it, or its owner's own words propose, park or drop it."
+unit-001451,technical-statement,"Binds all `settled-work` of an `owner`, its `issue` open or not. In the `session` settling it, the agent MUST make, check and show it whole for final approval and, on yes, merge it. A summary MUST NOT stand in its place. Only the owner's words propose, drop or park it (`parked-work`); its `issue` MUST quote them. One proposed, or for another owner to merge (`adopted-record`), becomes a `request` holding it whole. `session-state` MUST list each as open, merged, requested, parked or dropped, for `unfinished-work-check`. A later session on it MUST continue it first, re-asking nothing, unless the owner stopped it."
+unit-001451,governed-by,unit-000001
+unit-001451,permission,unit-000049
+unit-001451,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001451,rationale,"An owner who settles every detail and gets a waiting summary has to do the same work again (rework, delay)."
+unit-001451,rule-execution,unit-000313
+unit-001451,session-hook,pre-action
+unit-001451,session-hook,pre-response
+unit-001451,session-hook,closing
+unit-001451,dependency,unit-001386
+unit-001451,dependency,unit-000047
+unit-001451,dependency,unit-000054
+unit-001451,dependency,unit-000302
+unit-001451,dependency,unit-001449
+unit-001451,dependency,unit-001168
+unit-001451,dependency,unit-000210
+unit-001451,dependency,unit-000578
+unit-001451,dependency,unit-001450
+unit-001451,member-of,unit-000572
+unit-001451,scope,wherever-adopted
+unit-001451,explanation,"This rule says that what you agree gets made in full, shown to you once, and put in place when you say yes. It never ends as a short note of what could be done. Only you can choose to merely propose it, keep it for later or drop it."
