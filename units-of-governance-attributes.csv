@@ -25955,3 +25955,12 @@ unit-001663,predecessor,unit-001659
 unit-001663,predecessor,unit-001660
 unit-001663,predecessor,unit-001661
 unit-001663,predecessor,unit-001662
+unit-001664,unit-of-governance-type,call-activity
+unit-001664,value,Run `settle-security-finding`.
+unit-001664,technical-statement,Call activity in `audit-estate-security`.
+unit-001664,governed-by,unit-000001
+unit-001664,permission,unit-000049
+unit-001664,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001664,runs,unit-001645
+unit-001664,part-of,unit-001647
+unit-001664,predecessor,unit-001663
