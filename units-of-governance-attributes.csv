@@ -18419,7 +18419,7 @@ unit-001055,status,active
 unit-001055,performer,agent
 unit-001056,unit-of-governance-type,process-step
 unit-001056,value,"Approve the recovery, with everything that is cancelled and replaced. Name instead each value you want changed."
-unit-001056,technical-statement,"The agent MUST show `asset-recovery-plan` whole, and what yes approves: each secret cancelled and replaced, what stops meanwhile, ending every sign-in to a lost account, who keeps access, and each `register-entry`, as `register-checks` requires. The `owner` MAY start what only a person can do before replying. Where a reply alters a value, each changing with it MUST be shown. The last reply after that sets `asset-recovery-approval` and each `register-entry`. Where the owner cannot act, the `successor` MAY reply, but sets no `register-entry`. A reply through an account `asset-incident` calls lost MUST NOT count. Without a yes, the agent changes nothing."
+unit-001056,technical-statement,"The agent MUST show `asset-recovery-plan` whole, and what yes approves: each secret cancelled and replaced, what stops meanwhile, ending every sign-in to a lost account, who keeps access, and each `register-entry`, as `register-checks` requires. The `owner` MAY start what only a person can do before replying. Where a reply alters a value, each changing with it MUST be shown. The last reply after that sets `asset-recovery-approval` and each `register-entry`. Where the owner cannot act, the `successor` MAY reply, but sets no `register-entry`. A reply through an account `asset-incident` calls lost MUST NOT count. Unapproved, agents change nothing save by `pause-only-in-breach`."
 unit-001056,governed-by,unit-000001
 unit-001056,permission,unit-000049
 unit-001056,name-evidence,unit-000072: An imperative verb names the action.
@@ -18434,6 +18434,7 @@ unit-001056,produces,unit-000420
 unit-001056,status,active
 unit-001056,performer,person
 unit-001056,manual-reason,Cancelling a secret can stop a live service and cannot be undone. This safeguard stops an agent doing that on a false alarm.
+unit-001056,explanation,"You are shown the whole plan for getting a lost or broken asset back, with everything that will be cancelled or replaced. Your yes starts it. Until then your agent may only pause something in a proven break-in, once a pause was rehearsed."
 unit-001057,unit-of-governance-type,process-step
 unit-001057,value,"Cancel each exposed secret. Get each lost account back. Replace what was cancelled, and prove it."
 unit-001057,technical-statement,"The agent MUST change only what `asset-recovery-approval` names, in its order. Each secret MUST be cancelled where issued. Its replacement MUST allow no more, and go straight to where it is kept, never through a message. A lost account is regained by its `recovery-route`, else its provider's recovery, else its `successor`; then every other sign-in MUST be ended, each access the approval does not keep noted and removed, and a used or exposed second way renewed. What no declared `service-call` can do, whoever approved does, by ACTION, in one list, as `guide-each-screen` requires. Its result MUST be as `asset-recovery-state` states."
