@@ -22852,3 +22852,16 @@ unit-001445,dependency,unit-000317
 unit-001445,dependency,unit-001444
 unit-001445,dependency,unit-000047
 unit-001445,member-of,unit-001149
+unit-001440,unit-of-governance-type,rule
+unit-001440,value,"Each question in a grill about the person's own view must first be asked open, starting from their words."
+unit-001440,technical-statement,"Applies to each question `answer-grill-question` asks. Each question about the person's own view, not a plan, follow-ups included, MUST first be asked open, starting from their words; the rest follows their answer. What that step has such a question carry, the options and the recommended one included, is part of that rest."
+unit-001440,governed-by,unit-000001
+unit-001440,permission,unit-000049
+unit-001440,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001440,rationale,A recommendation given with the question steers the person before they have said what they think (cost).
+unit-001440,rule-execution,unit-000610
+unit-001440,dependency,unit-000311
+unit-001440,dependency,unit-000612
+unit-001440,member-of,unit-000572
+unit-001440,scope,wherever-adopted
+unit-001440,session-hook,pre-response
