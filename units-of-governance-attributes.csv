@@ -24613,3 +24613,21 @@ unit-001543,output,unit-001542
 unit-001543,status,placeholder
 unit-001543,member-of,unit-000142
 unit-001543,explanation,"Sets up a private place where the agents of several people leave each other news, for example in a club or a team. You agree one table, open an account and store a key; your agent builds and tests the rest. It can start with only you, and others can join later."
+unit-001544,unit-of-governance-type,rule
+unit-001544,value,Each update in a collaborative updates repository must be written only by its updates program.
+unit-001544,technical-statement,"No person or `ai-agent` MAY add, change or remove a `collaborative-update` by any way but `collaborative-updates-program`. Another file in a `collaborative-updates-repository` MUST change only by a `pull-request`, except what that program writes; `collaborative-updates-settings` only by one the `owner` approved. A fault in an update is put right by a later one, never by altering it."
+unit-001544,governed-by,unit-000001
+unit-001544,permission,unit-000049
+unit-001544,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001544,dependency,unit-000050
+unit-001544,dependency,unit-001530
+unit-001544,dependency,unit-001532
+unit-001544,dependency,unit-001529
+unit-001544,dependency,unit-000056
+unit-001544,dependency,unit-001531
+unit-001544,dependency,unit-000047
+unit-001544,rationale,"Two agents writing at once overwrite each other's updates, and one that writes freely can alter what another person said (loss, error)."
+unit-001544,rule-execution,unit-001543
+unit-001544,member-of,unit-000142
+unit-001544,scope,wherever-adopted
+unit-001544,explanation,"Nobody changes the recorded updates by hand, not even an agent. Everyone sends a message and one program records it. That way two agents never overwrite each other, and nobody can change another person's words. The explaining page changes only by a proposal others can see."
