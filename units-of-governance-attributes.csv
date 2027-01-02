@@ -25445,3 +25445,17 @@ unit-001620,status,active
 unit-001620,performer,agent
 unit-001620,member-of,unit-001562
 unit-001620,explanation,"An AI agent can be fooled by words hidden in a page or a message. This tries it safely, on a copy that can do no harm. It changes nothing in use."
+unit-001621,unit-of-governance-type,governance-process
+unit-001621,value,Check whether someone could trick an AI agent.
+unit-001621,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each changed agent. Suggested `security-check-interval`: 90. It starts from `owasp-agentic-top-10`."
+unit-001621,governed-by,unit-000001
+unit-001621,permission,unit-000049
+unit-001621,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
+unit-001621,dependency,unit-001579
+unit-001621,dependency,unit-001575
+unit-001621,dependency,unit-001567
+unit-001621,output,unit-001619
+unit-001621,status,placeholder
+unit-001621,member-of,unit-000115
+unit-001621,member-of,unit-001562
+unit-001621,explanation,"Check whether someone could trick an AI agent. It runs as often as you choose, and tells you what it finds and what it could not check."
