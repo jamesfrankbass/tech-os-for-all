@@ -23726,3 +23726,20 @@ unit-001490,member-of,unit-001378
 unit-001490,value-type,text
 unit-001490,cardinality,exactly-one
 unit-001490,explanation,"What the agent found when it looked for every place it works in, before anything is judged. It says what each place opened lately, which tasks run there and when it was last used. It also says where the agent could not look, so that nothing is hidden."
+unit-001491,unit-of-governance-type,parameter
+unit-001491,value,"A text naming the finding for each AI agent environment and its reason, set by the step that compares them."
+unit-001491,technical-statement,"A line per `ai-agent-environment` in `environment-list`, and per unmatched `record` of this `ai-agent`, not `retired`: the `environment-finding` proposed and why. It MUST give: with update, each change, before and after; with delete, what would be lost; without a record, however brief its use, the whole one proposed. One with neither use, repositories by name nor folder read is unread: its line MUST give what would open it and any mismatch only. Where an unread detail, other than a secret, could change the proposal, or these records leave a choice, the line MUST propose what changes least and is a `doubtful-item`."
+unit-001491,governed-by,unit-000001
+unit-001491,permission,unit-000049
+unit-001491,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001491,dependency,unit-001480
+unit-001491,dependency,unit-001490
+unit-001491,dependency,unit-000002
+unit-001491,dependency,unit-000050
+unit-001491,dependency,unit-000045
+unit-001491,dependency,unit-001488
+unit-001491,dependency,unit-000780
+unit-001491,member-of,unit-001378
+unit-001491,value-type,text
+unit-001491,cardinality,exactly-one
+unit-001491,explanation,"For each place, what the agent proposes and why: leave it, change it or delete it. The agent makes it by holding what it found against your list. You get it before anything is changed, with each doubtful line marked."
