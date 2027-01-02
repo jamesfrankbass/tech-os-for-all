@@ -24366,3 +24366,15 @@ unit-001558,dependency,unit-001530
 unit-001558,dependency,unit-000012
 unit-001558,member-of,unit-000142
 unit-001558,explanation,"A private place where several people's agents work on the same thing together, when short news is not enough. Nothing sets one up yet. Where short news is enough, use a shared place for updates."
+unit-001531,unit-of-governance-type,definition
+unit-001531,value,The values that fit a collaborative updates repository to one owner.
+unit-001531,technical-statement,"Five values, kept in one block of the repository's readme, as the `owner` approved them: updates-dataset, the name of the dataset of updates; served-dataset, the name of the dataset served, which holds each `repository-area`; area-word, the owner's own word for an area; senders, each `host-account` that may send; file-folder, the address of the shared folder in the `file-store`, which holds one folder for each `repository-area`, named {record ID}-{short-name}, or none."
+unit-001531,governed-by,unit-000001
+unit-001531,permission,unit-000049
+unit-001531,name-evidence,unit-000069: Appropriateness: settings is the everyday word for values that fit a thing to its user.
+unit-001531,dependency,unit-001517
+unit-001531,dependency,unit-000047
+unit-001531,dependency,unit-000146
+unit-001531,dependency,unit-000739
+unit-001531,member-of,unit-000142
+unit-001531,explanation,"Five values that make the shared repository yours: its names, your own word for an area, who may send, and where files are kept. They stand in one place, so changing one there changes it everywhere."
