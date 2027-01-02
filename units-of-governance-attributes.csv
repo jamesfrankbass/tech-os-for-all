@@ -25162,3 +25162,17 @@ unit-001595,status,active
 unit-001595,performer,agent
 unit-001595,member-of,unit-001562
 unit-001595,explanation,"People and programs keep access long after they need it. This names each one, and shows which account opens the others. It only looks and changes nothing."
+unit-001596,unit-of-governance-type,governance-process
+unit-001596,value,Check who has access and whether they still need it.
+unit-001596,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each person or agent that leaves. Suggested `security-check-interval`: 30. It starts from `cis-controls`."
+unit-001596,governed-by,unit-000001
+unit-001596,permission,unit-000049
+unit-001596,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
+unit-001596,dependency,unit-001579
+unit-001596,dependency,unit-001575
+unit-001596,dependency,unit-001563
+unit-001596,output,unit-001594
+unit-001596,status,placeholder
+unit-001596,member-of,unit-000115
+unit-001596,member-of,unit-001562
+unit-001596,explanation,"Check who has access and whether they still need it. It runs as often as you choose, and tells you what it finds and what it could not check."
