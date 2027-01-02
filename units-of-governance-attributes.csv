@@ -7282,11 +7282,12 @@ unit-000424,runs,unit-000422
 unit-000424,part-of,unit-000369
 unit-000424,predecessor,unit-000372
 unit-000425,unit-of-governance-type,parameter
-unit-000425,value,"A text naming each estate asset whose access breaks a rule, set by the step that lists them."
-unit-000425,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register`, `person-register` and `sign-in-register` were read whole from the main branch, it MUST be ACTION when a `record` not `retired` breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`, does not declare its person as `person-register` states, or holds a sign-in without a declared person or asset, or with a weak, reused, written or filed password or no second proof, naming each record and what it lacks; an asset without `access-holder` included. A device with `owning-account` none needs no sign-in and is no gap. Otherwise CONFIRMED, as where no estate register stands."
+unit-000425,value,"A text naming each estate asset, sign-in and person whose record breaks a rule, set by the step that lists them."
+unit-000425,technical-statement,"Holds the result line rule `report-step-result` gives. Where the `estate-register`, `person-register` and `sign-in-register` were read whole from the main branch, it MUST be ACTION when a `record` not `retired` breaks rule `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`, does not declare its person as `person-register` states, lacks a `person-contact` where another holds one, shares one, or holds a sign-in without a declared person or asset, or with a weak, reused, written or filed password or no second proof, naming each record and what it lacks. A device with `owning-account` none needs no sign-in. Otherwise CONFIRMED, as where no estate register stands."
 unit-000425,governed-by,unit-000001
 unit-000425,permission,unit-000049
 unit-000425,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-000425,dependency,unit-001475
 unit-000425,dependency,unit-000190
 unit-000425,dependency,unit-000359
 unit-000425,dependency,unit-000414
@@ -7299,6 +7300,7 @@ unit-000425,dependency,unit-000353
 unit-000425,member-of,unit-001377
 unit-000425,value-type,text
 unit-000425,cardinality,exactly-one
+unit-000425,explanation,"The result of a check on who can get into what. It names each thing, sign-in or person whose entry breaks a rule, and what is missing, so that you know what to put right. When nothing is missing, it says so. It is written each time the check runs."
 unit-000426,unit-of-governance-type,parameter
 unit-000426,value,"A text naming each person with access and who takes over each estate asset, set by the step that drafts it."
 unit-000426,technical-statement,"In everyday words, without key names. It opens with three questions, each with a suggested answer: who has access, what each person does, and who takes over when an `owner` cannot act. Then, by provider, each `estate-asset` whose `record` breaks `declare-every-person`, `protect-every-sign-in` or `name-asset-successor`: who can use it, who takes over, and whether sign-in asks second proof, as held, suggested or not known. It MUST end with each `owner-action` the last `access-change-state` named, and each access to give or withdraw: person, asset, level and where an invitation goes. A last list alone names records: each `variable` suggested, with its source."
