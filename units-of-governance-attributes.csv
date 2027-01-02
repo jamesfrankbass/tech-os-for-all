@@ -5344,8 +5344,8 @@ unit-000349,allowed-value,tool
 unit-000349,allowed-value,service
 unit-000349,allowed-value,device
 unit-000350,unit-of-governance-type,definition
-unit-000350,value,The attribute on an estate asset's record stating what its owner uses the asset for.
-unit-000350,technical-statement,"Key `purpose`. Value: one sentence naming the work the `owner` does with the `estate-asset`, exact enough to tell whether another asset serves the same purpose."
+unit-000350,value,The attribute on the record of an estate asset or an AI agent environment stating what its owner uses it for.
+unit-000350,technical-statement,"Key `purpose`. Value: one sentence naming the work the `owner` does with the `estate-asset`, exact enough to tell whether another asset serves the same purpose. On a `record` of the `ai-agent-environment-register` it is the work done in that environment, in the same form."
 unit-000350,governed-by,unit-000001
 unit-000350,permission,unit-000049
 unit-000350,name-evidence,unit-000069: Appropriateness: purpose is the everyday word for what a thing is used for.
@@ -5355,6 +5355,8 @@ unit-000350,dependency,unit-000047
 unit-000350,member-of,unit-000108
 unit-000350,value-type,text
 unit-000350,cardinality,at-most-one
+unit-000350,dependency,unit-000002
+unit-000350,explanation,"One sentence that says what you use a thing for: an account, a device, or a place where your AI agent works. It is written in your list of such things. It lets you see when two of them do the same job, and when one is no longer needed."
 unit-000351,unit-of-governance-type,definition
 unit-000351,value,The attribute on an estate asset's record naming the party that supplies the asset.
 unit-000351,technical-statement,"Key `provider`. Value: the `variable` of the `record` that declares the party that supplies the `estate-asset` to its `owner`: an `organisation` in the `organisation-register`, or a person in the `person-register`. Where the owner supplies the asset, it names the organisation or person the `tech-estate` belongs to. The value MAY be given before that record is written; `confirm-organisation-register` then declares it."
@@ -5374,8 +5376,8 @@ unit-000351,member-of,unit-000108
 unit-000351,value-type,text
 unit-000351,cardinality,at-most-one
 unit-000352,unit-of-governance-type,definition
-unit-000352,value,The attribute on an estate asset's record stating where the asset is held.
-unit-000352,technical-statement,"Key `location`. Value: where the `estate-asset` is reached: its web address, or the machine and folder that hold it; for a device, where it is kept."
+unit-000352,value,The attribute on the record of an estate asset or an AI agent environment stating where it is held.
+unit-000352,technical-statement,"Key `location`. Value: where the `estate-asset` is reached: its web address, or the machine and folder that hold it; for a device, where it is kept. On a `record` of the `ai-agent-environment-register` it is the name of the computer or server, or, for a cloud environment, its provider's ID; where that is unread, the first read, and without a comma, of its name and the title of its earliest `session`, as the provider shows them."
 unit-000352,governed-by,unit-000001
 unit-000352,permission,unit-000049
 unit-000352,name-evidence,unit-000069: Appropriateness: location is the everyday word for where a thing is held.
@@ -5384,6 +5386,8 @@ unit-000352,dependency,unit-000316
 unit-000352,member-of,unit-000108
 unit-000352,value-type,text
 unit-000352,cardinality,at-most-one
+unit-000352,dependency,unit-000002
+unit-000352,explanation,"Says where a thing is found: a web address, or the machine and folder that hold it, or where a device is kept. For a place where your AI agent works, it names the computer, the server or the cloud setup. With it, anyone with permission can find the thing."
 unit-000353,unit-of-governance-type,definition
 unit-000353,value,The attribute on an estate asset's record naming the account that holds the asset.
 unit-000353,technical-statement,"Key `owning-account`. Value: the name under which the `owner` signs in to the account that holds the `estate-asset`, written as its provider shows it; for a device registered to no account, none."
@@ -6091,6 +6095,7 @@ unit-000379,contains,unit-001077
 unit-000379,contains,unit-001367
 unit-000379,contains,unit-000824
 unit-000379,member-of,unit-001149
+unit-000379,contains,unit-001505
 unit-000380,unit-of-governance-type,governance-process
 unit-000380,value,Confirm each person with access is declared and each asset is protected.
 unit-000380,technical-statement,"Placeholder until it has run in an adopting repository. Covers the `person-register` and the `estate-register` of one `tech-estate`, kept in the repository whose working copy the agent runs in. What the agent connection must allow, and when the process may run, are as `confirm-estate-register` states them. It applies each rule that names it in `rule-execution`; the steps it runs also meet rules `register-checks`, `keep-register-private` and `no-secret-in-register`."
@@ -6450,7 +6455,7 @@ unit-000398,answered-by,unit-001146
 unit-000398,answered-by,unit-001148
 unit-000398,runs,unit-000382
 unit-000398,part-of,unit-000318
-unit-000398,predecessor,unit-000397
+unit-000398,predecessor,unit-001514
 unit-000399,unit-of-governance-type,call-activity
 unit-000399,value,Run `confirm-design-system`.
 unit-000399,technical-statement,Call activity in `confirm-tech-estate`.
@@ -6745,7 +6750,7 @@ unit-000419,member-of,unit-001377
 unit-000419,scope,wherever-adopted
 unit-000420,unit-of-governance-type,parameter
 unit-000420,value,"A text naming one item of a register and the details its owner confirmed for it, set by the owner."
-unit-000420,technical-statement,"Form: the `variable` of a `register`'s definition, a colon, the item's `variable`, then at least one detail. A detail is a vertical bar, a key that definition names, an equals sign and a value its key definition allows. The single detail status=retired instead makes the item's record `retired`. A value MUST NOT hold a comma, a vertical bar or a line break. Only a key whose `cardinality` is any MAY be given more than once. A key the entry does not give keeps the value held. One value for each item the owner confirmed, corrected, added or removed."
+unit-000420,technical-statement,"Form: the `variable` of a `register`'s definition, a colon, the item's `variable`, then at least one detail. A detail is a vertical bar, a key that definition names, an equals sign and a value its key definition allows. The single detail status=retired instead makes the item's record `retired`. A value MUST NOT hold a comma, a vertical bar or a line break. Only a key whose `cardinality` is any or one-or-more MAY be given more than once. A key the entry does not give keeps the value held. One value for each item the owner confirmed, corrected, added or removed."
 unit-000420,governed-by,unit-000001
 unit-000420,permission,unit-000049
 unit-000420,name-evidence,unit-000069: Transparency: names the value by what it holds.
@@ -6757,6 +6762,7 @@ unit-000420,dependency,unit-000045
 unit-000420,member-of,unit-001149
 unit-000420,value-type,text
 unit-000420,cardinality,any
+unit-000420,explanation,"One line that tells the program what to write in one of your lists: which list, which item, and each detail you confirmed. A detail you leave out stays as it was. One special detail retires the item instead. The line is made after you have confirmed what it says."
 unit-000421,unit-of-governance-type,parameter
 unit-000421,value,"A text naming whether each register holds each item as its owner gave it, set by the step that records them."
 unit-000421,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED or FIXED only when, for every `register-entry`, the `register` it names holds on the main branch one `record` with each value the entry gives, or a `retired` record where the entry retires it; each register named still holds every other record, and every value of each key an entry does not give for its record; and each passes the check rule `register-checks` names."
@@ -22043,7 +22049,7 @@ unit-001348,runs,unit-000170
 unit-001348,part-of,unit-001333
 unit-001355,unit-of-governance-type,definition
 unit-001355,value,A private repository that holds the sessions one person has with the AI agents assigned to it.
-unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person with each `ai-agent` assigned to it, on whichever program or machine the `session` ran, the list of those sessions, a copy of each report on the session setup of those agents, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
+unit-001355,technical-statement,"A `repository` whose `repository-visibility` is private and which holds only each `session-folder` of one person with each `ai-agent` assigned to it, on whichever program or machine the `session` ran, the list of those sessions, a copy of each report on the session setup of those agents, a copy of the `ai-agent-environment-register`, and a folder named access-test that shows who can write there. It is an `estate-asset` of its own. It adopts no `catalogue` and holds no governed record, so writing there needs no `request` and no `pull-request`."
 unit-001355,governed-by,unit-000001
 unit-001355,permission,unit-000049
 unit-001355,name-evidence,unit-000069: Transparency: names the repository by what it holds.
@@ -22058,6 +22064,7 @@ unit-001355,dependency,unit-000316
 unit-001355,dependency,unit-000205
 unit-001355,dependency,unit-000210
 unit-001355,dependency,unit-000056
+unit-001355,explanation,"A private place that keeps the notes of every session you have had with your AI agents, wherever each one ran. It also holds a copy of the list of places they work in. An agent can open this list there at the start of each session, and see what it may open."
 unit-001356,unit-of-governance-type,definition
 unit-001356,value,A private repository that holds the indexes of what an owner had before their estate was set up.
 unit-001356,technical-statement,"A `repository` whose `repository-visibility` is private, used as the `dataset-store` of each `reference-index` of one `tech-estate`. It is an `estate-asset` of its own, apart from the repository that holds the `estate-register`. What it may hold of a `reference-item` is as `keep-reference-apart` states. An `owner` with nothing from before needs none."
@@ -23537,3 +23544,530 @@ unit-001474,dependency,unit-000311
 unit-001474,dependency,unit-000582
 unit-001474,dependency,unit-001207
 unit-001474,explanation,"In a session where no idea is being questioned and nothing lasting is being built, the agent does not put its why questions to you unless you ask. This keeps a quick answer or a small task from being held up."
+unit-001480,unit-of-governance-type,definition
+unit-001480,value,"A place where an AI agent's sessions run: a folder on a computer, a folder on a server, or a cloud setup."
+unit-001480,technical-statement,"It is what a `session` starts in, with the folder, the repositories and the secrets open to it there. What a provider calls an environment, a project or a workspace is one where a `session` starts in it, its ID shown or not. An app, an account or a `repository` is none. It belongs to one `ai-agent`: a folder in which two agents work is one for each. Where its sessions do not show which agent ran them, it counts as that of the agent running the process, which MUST say so. Its `owner` declares it in one `record`."
+unit-001480,governed-by,unit-000001
+unit-001480,permission,unit-000049
+unit-001480,name-evidence,unit-000069: Appropriateness: environment is the usual computing word for the setup in which work runs.
+unit-001480,dependency,unit-000302
+unit-001480,dependency,unit-000145
+unit-001480,dependency,unit-000050
+unit-001480,dependency,unit-000047
+unit-001480,dependency,unit-000002
+unit-001480,member-of,unit-001378
+unit-001480,explanation,"The place where your AI agent works: a folder on your computer, a folder on a server, or a setup in the cloud. Each one opens certain repositories and secrets and no others. Keeping them apart stops work on one subject from touching another. You choose one each time you start a session."
+unit-001481,unit-of-governance-type,definition
+unit-001481,value,"The dataset in which an owner declares each environment of each AI agent, with what it may open."
+unit-001481,technical-statement,"A `register` with the prefix environment. Each `record` describes one `ai-agent-environment` as it should be. Its `variable` is the name the agent's program shows or is to show, in the form that key allows; only a folder, or a cloud environment without a name field, MAY show another. To declare its environment it MUST hold `purpose`, `environment-type`, `machine-kind`, `repository-access`, `location`, `environment-ai-agent` and, unless cloud, `environment-folder`; to be complete, `environment-finding` and `environment-finding-date` too. It MAY hold `environment-secret`. An environment and its record match by `location`, `environment-folder` and `environment-ai-agent`, never by name. After each merge, the agent MUST renew the `session-repository` copy."
+unit-001481,governed-by,unit-000001
+unit-001481,permission,unit-000049
+unit-001481,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and ai agent environment states what it lists."
+unit-001481,dependency,unit-000411
+unit-001481,dependency,unit-000002
+unit-001481,dependency,unit-001480
+unit-001481,dependency,unit-000017
+unit-001481,dependency,unit-000350
+unit-001481,dependency,unit-001482
+unit-001481,dependency,unit-001483
+unit-001481,dependency,unit-001485
+unit-001481,dependency,unit-000352
+unit-001481,dependency,unit-001486
+unit-001481,dependency,unit-001484
+unit-001481,dependency,unit-001488
+unit-001481,dependency,unit-001489
+unit-001481,dependency,unit-001487
+unit-001481,dependency,unit-001355
+unit-001481,member-of,unit-001378
+unit-001481,explanation,"The list of every place your AI agent works in. Each entry says what the place is for, where it is, what it may open, and what the last check found. The agent compares the real places with this list, so that a wrong one is noticed and put right."
+unit-001482,unit-of-governance-type,definition
+unit-001482,value,The attribute on an AI agent environment's record naming which kinds of repository its sessions may open.
+unit-001482,technical-statement,"Key `environment-type`. Value, with all it may open. catalogue: the `catalogue` and its `catalogue-test-repository`. governance: each `repository` that adopted a `catalogue`, and that catalogue. reference: each `reference-repository`, and each repository that adopted a catalogue, never the catalogue. operations: each working repository, being any other, shared with other people or not. A `reference-repository` is known by a `record` or its own description. Where that is unread, a newly listed one counts as working, and its line MUST be a `doubtful-item`. An unrecorded environment showing no type is operations. Every type MAY also open the `session-repository`, which is none of these."
+unit-001482,governed-by,unit-000001
+unit-001482,permission,unit-000049
+unit-001482,name-evidence,"unit-000069: Appropriateness: type is the everyday word for a class of thing, and environment states what is classed."
+unit-001482,dependency,unit-000004
+unit-001482,dependency,unit-000205
+unit-001482,dependency,unit-001202
+unit-001482,dependency,unit-000145
+unit-001482,dependency,unit-001356
+unit-001482,dependency,unit-000002
+unit-001482,dependency,unit-000780
+unit-001482,dependency,unit-001355
+unit-001482,dependency,unit-001480
+unit-001482,member-of,unit-000108
+unit-001482,value-type,enum
+unit-001482,cardinality,exactly-one
+unit-001482,allowed-value,catalogue
+unit-001482,allowed-value,governance
+unit-001482,allowed-value,reference
+unit-001482,allowed-value,operations
+unit-001482,explanation,"A word that says what sort of repositories a place may open: the shared rulebook, repositories that follow it, reference material, or everyday work. It is set once for each place. It lets you and the agent see at a glance whether a repository belongs there."
+unit-001483,unit-of-governance-type,definition
+unit-001483,value,The attribute on an AI agent environment's record naming which kind of machine its sessions run on.
+unit-001483,technical-statement,"Key `machine-kind`. Value: computer, a machine a person uses by hand; server, a `server` the owner holds; cloud, a machine the agent's provider starts for a `session`."
+unit-001483,governed-by,unit-000001
+unit-001483,permission,unit-000049
+unit-001483,name-evidence,"unit-000069: Appropriateness: kind is the everyday word for a class of item, and machine states what is classed."
+unit-001483,dependency,unit-000004
+unit-001483,dependency,unit-000436
+unit-001483,dependency,unit-000302
+unit-001483,dependency,unit-001480
+unit-001483,member-of,unit-000108
+unit-001483,value-type,enum
+unit-001483,cardinality,exactly-one
+unit-001483,allowed-value,computer
+unit-001483,allowed-value,server
+unit-001483,allowed-value,cloud
+unit-001483,explanation,"Says which sort of machine a place runs on: a computer somebody uses by hand, a server you hold, or the provider's cloud. It is kept with each place, because where a place runs decides what it can reach and how it is changed."
+unit-001484,unit-of-governance-type,definition
+unit-001484,value,The attribute on an AI agent environment's record stating the folder its sessions start in.
+unit-001484,technical-statement,"Key `environment-folder`. Value: the whole path of the folder as its machine writes it, or, where the path could not be read, its name alone, which counts as read. Where `machine-kind` is cloud the key MUST be left out; otherwise it MUST be given."
+unit-001484,governed-by,unit-000001
+unit-001484,permission,unit-000049
+unit-001484,name-evidence,unit-000069: Appropriateness: folder is the everyday word for a place where files are kept.
+unit-001484,dependency,unit-000004
+unit-001484,dependency,unit-001483
+unit-001484,dependency,unit-001480
+unit-001484,member-of,unit-000108
+unit-001484,value-type,text
+unit-001484,cardinality,at-most-one
+unit-001484,explanation,"The folder in which sessions start, written out in full as the machine shows it, or its name alone where the full path cannot be read. It is kept for a place on a computer or a server, so that two places on one machine cannot be confused. A cloud place has none."
+unit-001485,unit-of-governance-type,definition
+unit-001485,value,The attribute on an AI agent environment's record naming a repository its sessions may open.
+unit-001485,technical-statement,"Key `repository-access`. Value: one `repository`, as its host writes it: account, slash, name; or none, alone, where the sessions may open none or none was read. One whose account is unread MUST be named in its line only. One its tool needs MUST be listed. To open one is to read its files, by whatever means, save published pages, public files of accounts neither the `owner`'s nor the `catalogue`'s, and what every `session` must read. One opened but unlisted is a mismatch; one listed but unopened is not. A saved list that limits nothing MUST NOT be compared."
+unit-001485,governed-by,unit-000001
+unit-001485,permission,unit-000049
+unit-001485,name-evidence,unit-000069: Appropriateness: access is the everyday word for what one may enter.
+unit-001485,dependency,unit-000004
+unit-001485,dependency,unit-000145
+unit-001485,dependency,unit-000047
+unit-001485,dependency,unit-000205
+unit-001485,dependency,unit-000302
+unit-001485,dependency,unit-001480
+unit-001485,member-of,unit-000108
+unit-001485,value-type,text
+unit-001485,cardinality,one-or-more
+unit-001485,explanation,"Names one repository that the sessions in a place are meant to open. A place has one line for each. When a session opens one that is not listed, the next check reports it, so that you can move the work or correct the list."
+unit-001486,unit-of-governance-type,definition
+unit-001486,value,The attribute on an AI agent environment's record naming the AI agent whose sessions run there.
+unit-001486,technical-statement,Key `environment-ai-agent`. Value: the `variable` of the `record` in the `estate-register` that declares the `ai-agent`.
+unit-001486,governed-by,unit-000001
+unit-001486,permission,unit-000049
+unit-001486,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the AI agent of an environment."
+unit-001486,dependency,unit-000004
+unit-001486,dependency,unit-000017
+unit-001486,dependency,unit-000002
+unit-001486,dependency,unit-000359
+unit-001486,dependency,unit-000050
+unit-001486,dependency,unit-001480
+unit-001486,member-of,unit-000108
+unit-001486,value-type,text
+unit-001486,cardinality,exactly-one
+unit-001486,explanation,"Says which AI agent works in a place. It is kept for each place, because two agents may share a folder, and each then has an entry of its own. It points to that agent's entry in your list of accounts and devices."
+unit-001487,unit-of-governance-type,definition
+unit-001487,value,"The attribute on an AI agent environment's record naming a secret its sessions can use, never the secret itself."
+unit-001487,technical-statement,"Key `environment-secret`. Value: the name of one secret (`no-secret-in-register`) the environment holds or, unless cloud, its sessions' user can read, all sign-ins included. In a folder only for secrets each file counts, unopened. One `session`'s own key MUST be left out. One is needed where sessions doing the `purpose`, or their programs, use it; one of unread use MUST stay. Where unfinished work needs fewer than that user reads, a user of its own MUST be proposed, its `record` listing only those and its sessions' sign-ins. With none, the value is none where the record held one, else no key."
+unit-001487,governed-by,unit-000001
+unit-001487,permission,unit-000049
+unit-001487,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the name of a secret in an environment."
+unit-001487,dependency,unit-000004
+unit-001487,dependency,unit-000376
+unit-001487,dependency,unit-000302
+unit-001487,dependency,unit-000350
+unit-001487,dependency,unit-000002
+unit-001487,dependency,unit-001480
+unit-001487,member-of,unit-000108
+unit-001487,value-type,text
+unit-001487,cardinality,any
+unit-001487,explanation,"The name of one key or password that sessions in a place can use. Only the name is written down, never the secret itself. The list shows when a place holds more than its work needs, so that what is not needed can be taken away."
+unit-001488,unit-of-governance-type,definition
+unit-001488,value,The attribute on an AI agent environment's record naming what its last check found.
+unit-001488,technical-statement,"Key `environment-finding`. Value: correct, all read of the `ai-agent-environment` agrees with its `record`, and neither is to change; update, either is to change, it has no record yet, an opened `repository` has its account unread, or a `session` within `review-interval` did work there, or opened a `repository`, that belongs elsewhere; delete, it is to be removed: a cloud one at its provider, a folder only from the program's list, its files staying. For one to be deleted, nothing else MAY be proposed for a secret it can read. A refused deletion leaves it update while that secret is unneeded."
+unit-001488,governed-by,unit-000001
+unit-001488,permission,unit-000049
+unit-001488,name-evidence,unit-000069: Appropriateness: finding is the usual word for what a check establishes.
+unit-001488,dependency,unit-000004
+unit-001488,dependency,unit-001480
+unit-001488,dependency,unit-000002
+unit-001488,dependency,unit-000145
+unit-001488,dependency,unit-000302
+unit-001488,dependency,unit-001019
+unit-001488,member-of,unit-000108
+unit-001488,value-type,enum
+unit-001488,cardinality,exactly-one
+unit-001488,allowed-value,correct
+unit-001488,allowed-value,update
+unit-001488,allowed-value,delete
+unit-001488,explanation,"The result of the last check of a place, in one word. Correct means it is as it should be. Update means something must change. Delete means it is to go. It is set again at each check, and shows you where something is left to do."
+unit-001489,unit-of-governance-type,definition
+unit-001489,value,The attribute on an AI agent environment's record stating the day of its last check.
+unit-001489,technical-statement,"Key `environment-finding-date`. Value: the day on which `environment-finding` was settled, as four-digit year, two-digit month and two-digit day joined by hyphens."
+unit-001489,governed-by,unit-000001
+unit-001489,permission,unit-000049
+unit-001489,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the date of a finding."
+unit-001489,dependency,unit-000004
+unit-001489,dependency,unit-001488
+unit-001489,dependency,unit-001480
+unit-001489,member-of,unit-000108
+unit-001489,value-type,text
+unit-001489,cardinality,exactly-one
+unit-001489,explanation,"The day on which a place was last checked. It is written at each check, also where nothing had changed. It tells you how old the result is, and so how far you can rely on it."
+unit-001490,unit-of-governance-type,parameter
+unit-001490,value,"A text naming each AI agent environment found and what it can open, set by the step that lists them."
+unit-001490,technical-statement,"One numbered line per `ai-agent-environment`, also one known only by a timed task run within `review-interval`: its name as shown; its machine and folder, or its provider's ID; each `repository` its sessions opened; each secret's name; its session titles within `review-interval`; each timed task, `scheduled-task` or the provider's; its last use. Each detail MUST be marked read or not read; one from a summary or task's text is not. A last part MUST name each session or timed task of unknown environment, and each unread place, with what would open it. It MUST NOT say none where unread."
+unit-001490,governed-by,unit-000001
+unit-001490,permission,unit-000049
+unit-001490,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001490,dependency,unit-001480
+unit-001490,dependency,unit-001019
+unit-001490,dependency,unit-000145
+unit-001490,dependency,unit-000437
+unit-001490,member-of,unit-001378
+unit-001490,value-type,text
+unit-001490,cardinality,exactly-one
+unit-001490,explanation,"What the agent found when it looked for every place it works in, before anything is judged. It says what each place opened lately, which tasks run there and when it was last used. It also says where the agent could not look, so that nothing is hidden."
+unit-001491,unit-of-governance-type,parameter
+unit-001491,value,"A text naming the finding for each AI agent environment and its reason, set by the step that compares them."
+unit-001491,technical-statement,"A line per `ai-agent-environment` in `environment-list`, and per unmatched `record` of this `ai-agent`, not `retired`: the `environment-finding` proposed and why. It MUST give: with update, each change, before and after; with delete, what would be lost; without a record, however brief its use, the whole one proposed. One with neither use, repositories by name nor folder read is unread: its line MUST give what would open it and any mismatch only. Where an unread detail, other than a secret, could change the proposal, or these records leave a choice, the line MUST propose what changes least and is a `doubtful-item`."
+unit-001491,governed-by,unit-000001
+unit-001491,permission,unit-000049
+unit-001491,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001491,dependency,unit-001480
+unit-001491,dependency,unit-001490
+unit-001491,dependency,unit-000002
+unit-001491,dependency,unit-000050
+unit-001491,dependency,unit-000045
+unit-001491,dependency,unit-001488
+unit-001491,dependency,unit-000780
+unit-001491,member-of,unit-001378
+unit-001491,value-type,text
+unit-001491,cardinality,exactly-one
+unit-001491,explanation,"For each place, what the agent proposes and why: leave it, change it or delete it. The agent makes it by holding what it found against your list. You get it before anything is changed, with each doubtful line marked."
+unit-001492,unit-of-governance-type,parameter
+unit-001492,value,"A text naming what is to happen to each AI agent environment, set by the owner."
+unit-001492,technical-statement,"For each line of `environment-comparison`: agreed, corrected, with the correction, or not agreed. A yes to all agrees every line except a deletion and a `doubtful-item`. Each of these is agreed only where the reply names that environment, as rules `approve-irreversible-item-alone` and `limit-group-approval` state. A line not agreed, or one of these the reply does not name, changes nothing and stays undecided. A reply that keeps an environment proposed for deletion is a correction, and MUST give its `purpose`. An unread environment the `owner` says to leave out is decided."
+unit-001492,governed-by,unit-000001
+unit-001492,permission,unit-000049
+unit-001492,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001492,dependency,unit-001491
+unit-001492,dependency,unit-000780
+unit-001492,dependency,unit-000783
+unit-001492,dependency,unit-000781
+unit-001492,dependency,unit-000350
+unit-001492,dependency,unit-000047
+unit-001492,member-of,unit-001378
+unit-001492,value-type,text
+unit-001492,cardinality,exactly-one
+unit-001492,explanation,"Your answer to each line the agent proposed: agreed, corrected or not agreed. One yes covers the plain lines. A deletion, or a line marked doubtful, needs its own yes that names it. Whatever you do not agree stays as it is."
+unit-001493,unit-of-governance-type,parameter
+unit-001493,value,"A text naming each environment change made and each left to the owner, set by the step that makes them."
+unit-001493,technical-statement,"It MUST have two parts. Made: each change the agent made, as read back afterwards. Left to the owner: one line for each act only the `owner` can do, in the order to do them, with the environment, the screen, the exact value to enter and why, or, where only a command does it, the access the agent asks for; each deletion last. A line MUST say so where the agent has not seen that screen. A part that is empty MUST say none."
+unit-001493,governed-by,unit-000001
+unit-001493,permission,unit-000049
+unit-001493,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001493,dependency,unit-000047
+unit-001493,member-of,unit-001378
+unit-001493,value-type,text
+unit-001493,cardinality,exactly-one
+unit-001493,explanation,"What the agent has changed, and what is left for you, because only you can do it on a provider's screen. Each of your lines gives the place, the screen and exactly what to enter. Deletions come last. It is made after your answer and before you start."
+unit-001494,unit-of-governance-type,parameter
+unit-001494,value,"A text naming what the owner did and saw for each environment change left to them, set by the owner."
+unit-001494,technical-statement,"For each act that `environment-change-list` leaves to the `owner`, it MUST say done, with what the screen then showed, or not done, with why; an act it does not name counts as not done. It is none where the list leaves the owner nothing. It MUST NOT hold a secret."
+unit-001494,governed-by,unit-000001
+unit-001494,permission,unit-000049
+unit-001494,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001494,dependency,unit-001493
+unit-001494,dependency,unit-000047
+unit-001494,member-of,unit-001378
+unit-001494,value-type,text
+unit-001494,cardinality,exactly-one
+unit-001494,explanation,"What you did on each screen and what you saw afterwards. You give it while the agent guides you, one screen at a time. The agent then knows what is done and what is still open. Never put a password or key in it."
+unit-001495,unit-of-governance-type,parameter
+unit-001495,value,"A text naming whether each AI agent environment opens only what it may, set by the step that tests it."
+unit-001495,technical-statement,"Holds the result line rule `report-step-result` gives. It MUST be CONFIRMED only when no environment is unread and undecided, each one kept was read again and is as decided, each changed one passed its test, and each deletion agreed is done; WAITING, naming each changed environment not yet tested, where nothing else is open; ACTION, naming each environment and what is wrong, unread, not done or not decided, otherwise. It MUST name each secret not read, and each `session`, timed task and place the last part of `environment-list` names; none of these alone stops CONFIRMED."
+unit-001495,governed-by,unit-000001
+unit-001495,permission,unit-000049
+unit-001495,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001495,dependency,unit-000190
+unit-001495,dependency,unit-000302
+unit-001495,dependency,unit-001490
+unit-001495,member-of,unit-001378
+unit-001495,value-type,text
+unit-001495,cardinality,exactly-one
+unit-001495,explanation,"The last word on the check: confirmed, waiting or action. Confirmed means every place is as you decided and each changed one passed its test. Waiting means only a test is still to come. Action means something is wrong or not done, and it names what."
+unit-001496,unit-of-governance-type,process-step
+unit-001496,value,"List each environment of the AI agent, with what it opens. Name each place you could not read."
+unit-001496,technical-statement,"The agent MUST read the provider's cloud setups, the folders in which its program holds a `session` on each reachable machine, and its records in the `ai-agent-environment-register` on the `main-branch`. Folders for single sessions with one `purpose` count as one, their lowest common folder; any in the temporary folder MUST be left out. What one opens MUST be read from settings that limit it, else from what its sessions within `review-interval` opened, never by trying a `repository`. It MUST read any picture the `owner` sent of a place only they see. It MUST NOT show a secret or change anything."
+unit-001496,governed-by,unit-000001
+unit-001496,permission,unit-000049
+unit-001496,name-evidence,unit-000072: An imperative verb names the action.
+unit-001496,dependency,unit-000302
+unit-001496,dependency,unit-001481
+unit-001496,dependency,unit-000148
+unit-001496,dependency,unit-000350
+unit-001496,dependency,unit-001019
+unit-001496,dependency,unit-000145
+unit-001496,dependency,unit-000047
+unit-001496,member-of,unit-001378
+unit-001496,needs,unit-000147
+unit-001496,produces,unit-001490
+unit-001496,status,active
+unit-001496,performer,agent
+unit-001496,explanation,"The first look. The agent finds each place it works in, on every machine it can reach and in the cloud, and notes what was opened there. It changes nothing and shows no secret. Where it cannot look, it says so and says what would help."
+unit-001497,unit-of-governance-type,process-step
+unit-001497,value,"Compare each environment with its record. Mark it correct, update or delete. Change nothing."
+unit-001497,technical-statement,"Correct: it matches its `record`, which meets `confine-environment-access`. Delete, which wins: its record says so, its use, read, is none within `review-interval`, or another record for that machine has its `purpose`. Update: any other read. Work unlike that purpose MUST move next `session`: each `repository` it opened joins the record it fits, counting those joined before, or, where none fits, a new environment MUST be proposed. Where a type bars a repository its tool needs, the first in `environment-type` that allows all MUST be proposed. Without a record, what its sessions did and opened gives every value, else its name."
+unit-001497,governed-by,unit-000001
+unit-001497,permission,unit-000049
+unit-001497,name-evidence,unit-000072: An imperative verb names the action.
+unit-001497,dependency,unit-000002
+unit-001497,dependency,unit-001019
+unit-001497,dependency,unit-000350
+unit-001497,dependency,unit-000302
+unit-001497,dependency,unit-000145
+unit-001497,dependency,unit-001482
+unit-001497,member-of,unit-001378
+unit-001497,needs,unit-001490
+unit-001497,produces,unit-001491
+unit-001497,status,active
+unit-001497,performer,agent
+unit-001497,explanation,"The agent holds each place against your list and marks it correct, update or delete, with the reason. A place that is not on the list gets a proposed entry. Nothing is changed at this point; it only prepares what you will decide."
+unit-001498,unit-of-governance-type,process-step
+unit-001498,value,"Confirm every line with one word, or correct any line. Name each environment that is to be deleted."
+unit-001498,technical-statement,"The agent MUST show `environment-comparison` whole, as rule `approve-by-group` states, and each deletion apart, as `approve-irreversible-item-alone` states. A line that proposes what its `record` already states, but for a new `environment-finding-date`, MUST ask for that date alone. A yes to all agrees it, unless it is a `doubtful-item`. An agreed deletion not yet done MUST be asked again. The agent MUST say that the reply is the approval rule `register-checks` requires, also for the finding update after a failed test. An unread environment waits for a further run and MUST NOT hold up the others. The reply sets `environment-decision`."
+unit-001498,governed-by,unit-000001
+unit-001498,permission,unit-000049
+unit-001498,name-evidence,unit-000072: An imperative verb names the action.
+unit-001498,dependency,unit-000782
+unit-001498,dependency,unit-000783
+unit-001498,dependency,unit-000002
+unit-001498,dependency,unit-001489
+unit-001498,dependency,unit-000780
+unit-001498,dependency,unit-000423
+unit-001498,member-of,unit-001378
+unit-001498,needs,unit-001491
+unit-001498,produces,unit-001492
+unit-001498,status,active
+unit-001498,performer,person
+unit-001498,manual-reason,Only the owner decides what each environment is for and which is deleted. This safeguard stops an agent widening its own access.
+unit-001498,explanation,"You see every line the agent proposes and answer once. One word agrees all the plain lines, and you can correct any of them. Deletions are shown apart, and each needs to be named. Nothing is changed before you have answered."
+unit-001499,unit-of-governance-type,process-step
+unit-001499,value,Make each agreed change that you can. List each one only the owner can make.
+unit-001499,technical-statement,"The agent MUST make only changes `environment-decision` agrees. Before each, it MUST read the environment again; where it differs from `environment-list`, the agent MUST leave it and say so. A `repository` MUST be open in its new environment before it is taken from another. An environment in which a `session` is or may be at work, or that holds a secret or timed task nobody decided on, MUST NOT be deleted. Where its secrets cannot be read, the `owner` MUST look first. What the agent may not or cannot change MUST go to the `owner`. The step sets `environment-change-list`."
+unit-001499,governed-by,unit-000001
+unit-001499,permission,unit-000049
+unit-001499,name-evidence,unit-000072: An imperative verb names the action.
+unit-001499,dependency,unit-000145
+unit-001499,dependency,unit-000302
+unit-001499,dependency,unit-000047
+unit-001499,member-of,unit-001378
+unit-001499,needs,unit-001490
+unit-001499,needs,unit-001492
+unit-001499,produces,unit-001493
+unit-001499,status,active
+unit-001499,performer,agent
+unit-001499,explanation,"The agent makes the changes you agreed, and only those. It looks at each place again first, and leaves it alone if something has changed since. A place where work may still be going on is not deleted. What only you can do goes on a list for you."
+unit-001500,unit-of-governance-type,process-step
+unit-001500,value,"Do each act the list names, one screen at a time. Say what each screen then shows."
+unit-001500,technical-statement,"Where `environment-change-list` leaves the `owner` nothing, the agent MUST ask nothing. Otherwise it MUST guide each act by rule `guide-each-screen`, and have the owner check the name before deletion. A secret MUST go straight into the provider's field. The agent MUST then read each environment back and give one `register-entry` for each decided on, a new `record` alone included, none for one not yet made or deleted unrecorded: as decided, its `environment-finding` correct where each change, each opened repository's account, and all else readable, reads so, delete where an agreed deletion is not done, otherwise update; once deleted, status=retired alone."
+unit-001500,governed-by,unit-000001
+unit-001500,permission,unit-000049
+unit-001500,name-evidence,unit-000072: An imperative verb names the action.
+unit-001500,dependency,unit-000047
+unit-001500,dependency,unit-000460
+unit-001500,dependency,unit-000002
+unit-001500,dependency,unit-001488
+unit-001500,member-of,unit-001378
+unit-001500,needs,unit-001492
+unit-001500,needs,unit-001493
+unit-001500,produces,unit-001494
+unit-001500,produces,unit-000420
+unit-001500,status,active
+unit-001500,performer,person
+unit-001500,manual-reason,Only the owner can sign in to their own accounts and change a setting that the provider lets no agent change.
+unit-001500,explanation,"You do the few things only you can do, one screen at a time, and say what you see. The agent guides you and then checks each place itself. Before you delete anything, you check its name. If nothing is left for you, you are asked nothing."
+unit-001501,unit-of-governance-type,process-step
+unit-001501,value,Test each changed environment in a fresh session. Change nothing there.
+unit-001501,technical-statement,"In each changed environment a fresh `session` MUST do what rule `name-session-environment` requires before a first change, for each `repository` it can open, changing nothing. Where the agent cannot start one, the next `session` there is the test, which the agent MUST read from its first `response` and its settings. Each environment that did not change MUST be read again. The step sets `environment-access-state`. After a failed test, the finding in its `register-entry` MUST be update, and the agent MUST start a further run for that environment at once."
+unit-001501,governed-by,unit-000001
+unit-001501,permission,unit-000049
+unit-001501,name-evidence,unit-000072: An imperative verb names the action.
+unit-001501,dependency,unit-000302
+unit-001501,dependency,unit-000145
+unit-001501,dependency,unit-000303
+unit-001501,member-of,unit-001378
+unit-001501,needs,unit-001492
+unit-001501,needs,unit-001493
+unit-001501,needs,unit-001494
+unit-001501,needs,unit-000420
+unit-001501,produces,unit-001495
+unit-001501,status,active
+unit-001501,performer,agent
+unit-001501,explanation,"Each changed place is tried out in a new session. The session says where it is and compares what it can open with what you decided. It changes nothing. This shows that the change really worked. If it did not, the agent starts on that place again at once."
+unit-001502,unit-of-governance-type,rule
+unit-001502,value,"Each AI agent environment must open only the repositories, and hold only the secrets, that its work needs."
+unit-001502,technical-statement,"This rule binds once the `ai-agent-environment-register` holds a record. The `record` of an `ai-agent-environment` MUST list every `repository` its sessions may open. Its `environment-type` MUST allow each. All MUST belong to one owner account at the repository host. Excepted are the `catalogue`, its `catalogue-test-repository` and the `session-repository`. The environment MUST hold no secret its `purpose` does not need. Where the host cannot refuse other repositories, the record MUST be checked at the start of each `session`. Each report MUST then say that this check is the only guard. May open means allowed to; host, the agent's or the repositories' provider."
+unit-001502,governed-by,unit-000001
+unit-001502,permission,unit-000049
+unit-001502,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001502,dependency,unit-001481
+unit-001502,dependency,unit-000002
+unit-001502,dependency,unit-001480
+unit-001502,dependency,unit-000145
+unit-001502,dependency,unit-001482
+unit-001502,dependency,unit-000205
+unit-001502,dependency,unit-001202
+unit-001502,dependency,unit-001355
+unit-001502,dependency,unit-000350
+unit-001502,dependency,unit-000302
+unit-001502,dependency,unit-000317
+unit-001502,member-of,unit-001378
+unit-001502,rationale,"An agent working in the wrong place changes records it should never have reached, and one that is misled can reach everything open there (leak, loss, cost)."
+unit-001502,rule-execution,unit-001504
+unit-001502,scope,wherever-adopted
+unit-001502,explanation,"Each place may open only the repositories its work needs, and hold only the secrets it uses. A mistake in one place then cannot harm the rest. Where the provider cannot block the others, the agent checks the list at the start of each session, and reports that this is the only guard."
+unit-001503,unit-of-governance-type,rule
+unit-001503,value,"Each session must name its environment first, and change nothing that environment may not open."
+unit-001503,technical-statement,"The first `response` of a `session` MUST name its `ai-agent-environment` and its `environment-type`. Before its first change, the agent MUST compare each `repository` the work needs with the environment's `record`. Where one is not listed, the agent MUST change nothing. It MUST then name the environment that lists it, or say that none does. This rule binds once the `ai-agent-environment-register` holds a record; a `session` begun before that MAY finish where it is. A run of `confirm-ai-agent-environment` MAY always go on."
+unit-001503,governed-by,unit-000001
+unit-001503,permission,unit-000049
+unit-001503,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001503,dependency,unit-000303
+unit-001503,dependency,unit-000302
+unit-001503,dependency,unit-001480
+unit-001503,dependency,unit-001482
+unit-001503,dependency,unit-000145
+unit-001503,dependency,unit-000002
+unit-001503,dependency,unit-001481
+unit-001503,dependency,unit-001504
+unit-001503,dependency,unit-000317
+unit-001503,member-of,unit-000572
+unit-001503,rationale,"A person with several environments opens the wrong one without seeing it, and work is then done twice or written where it does not belong (loss, cost)."
+unit-001503,rule-execution,unit-000313
+unit-001503,session-hook,opening
+unit-001503,session-hook,pre-action
+unit-001503,session-hook,pre-response
+unit-001503,scope,wherever-adopted
+unit-001503,explanation,"At the start of each session the agent says which place it is in and what sort of place that is. Before it changes anything, it checks that the work belongs there. If not, it changes nothing and tells you which place to use. You see a wrong choice before harm is done."
+unit-001504,unit-of-governance-type,governance-process
+unit-001504,value,Confirm each AI agent environment opens only what its work needs.
+unit-001504,technical-statement,"Placeholder until it has run once in an adopting repository and met `try-process-before-use`. Covers each `ai-agent-environment` of the `ai-agent` whose account the run works in, and runs once for each agent. It runs only where the repository has adopted the `ai-agent-environment-register`. Where the agent connection allows what it must, `connect-agent-account` asks nothing. What that is, and when the process may run, are as `confirm-estate-register` states them; it MUST also run again each time `review-interval` has passed. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`."
+unit-001504,governed-by,unit-000001
+unit-001504,permission,unit-000049
+unit-001504,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-001504,dependency,unit-001201
+unit-001504,dependency,unit-001480
+unit-001504,dependency,unit-000050
+unit-001504,dependency,unit-001481
+unit-001504,dependency,unit-000369
+unit-001504,dependency,unit-001019
+unit-001504,dependency,unit-000029
+unit-001504,dependency,unit-000423
+unit-001504,dependency,unit-000375
+unit-001504,dependency,unit-000376
+unit-001504,dependency,unit-000460
+unit-001504,member-of,unit-001149
+unit-001504,output,unit-001505
+unit-001504,status,placeholder
+unit-001504,explanation,"A regular check of every place your AI agent works in. The agent lists them, compares them with your list and proposes what to change or delete. You decide, the changes are made, and each changed place is tested. It runs when you set up an agent, at a regular interval, and when you ask."
+unit-001505,unit-of-governance-type,definition
+unit-001505,value,"A statement of whether each environment of an AI agent is declared, confined and tested."
+unit-001505,technical-statement,"The output of `confirm-ai-agent-environment`. The environments are confirmed when `environment-access-state` is CONFIRMED, and the last `register-state` is CONFIRMED or FIXED. It MUST give `environment-list`, `environment-comparison` and `environment-decision` whole, so that a later run can tell what changed. A WAITING state means the report is unfinished. Once an awaited test has run, the agent MUST run the process again from `test-environment-access`, and once an unread environment can be read, from `list-agent-environment`. What the `owner` decided MUST be read from each `record`, and MUST NOT be asked again, save as `settle-agent-environment` states."
+unit-001505,governed-by,unit-000001
+unit-001505,permission,unit-000049
+unit-001505,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001505,dependency,unit-001501
+unit-001505,dependency,unit-001496
+unit-001505,dependency,unit-000047
+unit-001505,dependency,unit-000002
+unit-001505,dependency,unit-001498
+unit-001505,member-of,unit-001378
+unit-001505,contains,unit-001490
+unit-001505,contains,unit-001491
+unit-001505,contains,unit-001492
+unit-001505,contains,unit-001495
+unit-001505,contains,unit-000421
+unit-001505,explanation,"What you have in hand when the check is over. It says whether the places are confirmed, and gives the list, the comparison and your decisions in full. The next check reads it, so that you are not asked again what you have already decided, except for a deletion still to be done."
+unit-001506,unit-of-governance-type,call-activity
+unit-001506,value,Run `connect-agent-account`.
+unit-001506,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001506,governed-by,unit-000001
+unit-001506,permission,unit-000049
+unit-001506,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001506,runs,unit-000170
+unit-001506,part-of,unit-001504
+unit-001507,unit-of-governance-type,call-activity
+unit-001507,value,Run `list-agent-environment`.
+unit-001507,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001507,governed-by,unit-000001
+unit-001507,permission,unit-000049
+unit-001507,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001507,runs,unit-001496
+unit-001507,part-of,unit-001504
+unit-001507,predecessor,unit-001506
+unit-001508,unit-of-governance-type,call-activity
+unit-001508,value,Run `compare-agent-environment`.
+unit-001508,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001508,governed-by,unit-000001
+unit-001508,permission,unit-000049
+unit-001508,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001508,runs,unit-001497
+unit-001508,part-of,unit-001504
+unit-001508,predecessor,unit-001507
+unit-001509,unit-of-governance-type,call-activity
+unit-001509,value,Run `settle-agent-environment`.
+unit-001509,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001509,governed-by,unit-000001
+unit-001509,permission,unit-000049
+unit-001509,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001509,runs,unit-001498
+unit-001509,part-of,unit-001504
+unit-001509,predecessor,unit-001508
+unit-001510,unit-of-governance-type,call-activity
+unit-001510,value,Run `change-agent-environment`.
+unit-001510,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001510,governed-by,unit-000001
+unit-001510,permission,unit-000049
+unit-001510,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001510,runs,unit-001499
+unit-001510,part-of,unit-001504
+unit-001510,predecessor,unit-001509
+unit-001511,unit-of-governance-type,call-activity
+unit-001511,value,Run `complete-environment-change`.
+unit-001511,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001511,governed-by,unit-000001
+unit-001511,permission,unit-000049
+unit-001511,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001511,runs,unit-001500
+unit-001511,part-of,unit-001504
+unit-001511,predecessor,unit-001510
+unit-001512,unit-of-governance-type,call-activity
+unit-001512,value,Run `test-environment-access`.
+unit-001512,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001512,governed-by,unit-000001
+unit-001512,permission,unit-000049
+unit-001512,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001512,runs,unit-001501
+unit-001512,part-of,unit-001504
+unit-001512,predecessor,unit-001511
+unit-001513,unit-of-governance-type,call-activity
+unit-001513,value,Run `record-register-entry`.
+unit-001513,technical-statement,Call activity in `confirm-ai-agent-environment`.
+unit-001513,governed-by,unit-000001
+unit-001513,permission,unit-000049
+unit-001513,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001513,runs,unit-000422
+unit-001513,part-of,unit-001504
+unit-001513,predecessor,unit-001512
+unit-001514,unit-of-governance-type,call-activity
+unit-001514,value,Run `confirm-ai-agent-environment`.
+unit-001514,technical-statement,Call activity in `confirm-tech-estate`.
+unit-001514,governed-by,unit-000001
+unit-001514,permission,unit-000049
+unit-001514,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001514,answered-by,unit-001146
+unit-001514,answered-by,unit-001148
+unit-001514,runs,unit-001504
+unit-001514,part-of,unit-000318
+unit-001514,predecessor,unit-000397
