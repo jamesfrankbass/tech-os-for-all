@@ -820,7 +820,7 @@ unit-000084,member-of,unit-000109
 unit-000084,scope,wherever-adopted
 unit-000085,unit-of-governance-type,rule
 unit-000085,value,"Each change in a review round must receive the owner's decision, recorded with its patch identity and, where approved, its approval line, before it merges."
-unit-000085,technical-statement,"Every commit in the merged range MUST have one approve decision on the pull request whose patch identity equals the commit's own. Where the `owner` approved everything a commit changes, files and removals included, exactly as it stands, before it was made, that approval, quoted there with the patch identity, is that decision, unless an `assessor` marked a finding blocking. Each approved governed change MUST have its approval line, as FOUNDATION.md section 9 states, in the pull request's description. Reject or defer of a `decision-card` removes every commit making its change before merge; that commit's other cards are decided again."
+unit-000085,technical-statement,"Each merged commit MUST have one approve decision on the pull request with its patch identity. Where the `owner` approved everything a commit changes, as its `decision-card` shows it, before that pull request opened, that yes, quoted there with the patch identity, is that decision, unless an `assessor` marked a finding blocking. A yes before the card settles only the text. Each approved governed change MUST have its approval line (FOUNDATION.md section 9) in the pull request's description. Reject or defer of a `decision-card` removes each commit making its change; its other cards are decided again unless approved so shortened."
 unit-000085,governed-by,unit-000001
 unit-000085,permission,unit-000049
 unit-000085,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -833,6 +833,7 @@ unit-000085,dependency,unit-000060
 unit-000085,dependency,unit-000292
 unit-000085,member-of,unit-000111
 unit-000085,scope,wherever-adopted
+unit-000085,explanation,"This rule says that no change joins the rulebook without your own decision on it, kept on record. If you already said yes to the finished change, that yes counts and you are not asked again, unless a reviewer found something serious. What you reject or put off is taken out."
 unit-000086,unit-of-governance-type,rule
 unit-000086,value,"Each change must be assessed by two fresh agents that did not draft it: one checking compliance, one arguing for rejection."
 unit-000086,technical-statement,"Each change MUST have two recorded assessments, one from each stance `assessment-brief` names, each naming its model, how it was started, and where its brief and report are. Every assessment started MUST be recorded. Each `assessor` MUST be an `ai-agent` that starts with a fresh context holding none of the drafting agent's reasoning, MUST be given only `assessment-brief`, filled, and read only what that brief allows; anything the software running it adds MUST be recorded. It MAY use the same model and be started from the drafting session. The drafting agent MUST NOT tell an `assessor` which verdict it expects."
