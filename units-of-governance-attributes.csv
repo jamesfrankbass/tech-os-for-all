@@ -24727,3 +24727,12 @@ unit-001549,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001549,runs,unit-000422
 unit-001549,part-of,unit-001543
 unit-001549,predecessor,unit-001548
+unit-001550,unit-of-governance-type,call-activity
+unit-001550,value,Run `make-secret-page`.
+unit-001550,technical-statement,Call activity in `confirm-collaborative-updates-repository`.
+unit-001550,governed-by,unit-000001
+unit-001550,permission,unit-000049
+unit-001550,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001550,runs,unit-000868
+unit-001550,part-of,unit-001543
+unit-001550,predecessor,unit-001549
