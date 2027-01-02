@@ -24530,3 +24530,25 @@ unit-001539,status,active
 unit-001539,performer,person
 unit-001539,manual-reason,"Only the owner can say who may see what, and only a person may open an account at the host. This safeguard stops an agent sharing private matters by its own choice."
 unit-001539,explanation,"You read the table once and change or agree it. In the same sitting you open the account and the private repository, one screen at a time. An agent may not open accounts, and who sees your news is yours to decide."
+unit-001540,unit-of-governance-type,process-step
+unit-001540,value,"Build the dataset of areas, the readme, the program and the shared folder. Build only what was approved."
+unit-001540,technical-statement,"The agent MUST first check that the `repository-visibility` is private, each approved key is held, and the `dataset-store-proof-state` of the repository and the areas' store is CONFIRMED or FIXED, proving any other by `prove-dataset-store`, the repository's on a test branch. It MUST build each thing `updates-build-state` names and end each file and access listed, as `collaborative-updates-approval` states, and nothing else, the dataset of areas through its own program. It MUST invite nobody yet. It MUST write no register: where `record-register-entry` left out a `repository-area` link or an entry `declare-every-call` or `declare-every-task` requires, the result MUST be ACTION."
+unit-001540,governed-by,unit-000001
+unit-001540,permission,unit-000049
+unit-001540,name-evidence,unit-000072: An imperative verb names the action.
+unit-001540,dependency,unit-000194
+unit-001540,dependency,unit-001517
+unit-001540,dependency,unit-000525
+unit-001540,dependency,unit-000444
+unit-001540,dependency,unit-000674
+unit-001540,dependency,unit-000679
+unit-001540,member-of,unit-000142
+unit-001540,prerequisite,unit-000170
+unit-001540,prerequisite,unit-000422
+unit-001540,needs,unit-000147
+unit-001540,needs,unit-001535
+unit-001540,needs,unit-000869
+unit-001540,produces,unit-001536
+unit-001540,status,active
+unit-001540,performer,agent
+unit-001540,explanation,"Your agent makes everything in the table you agreed: the list of areas, the page that explains the place, the program that records updates, and the shared folder. It makes nothing you did not agree to, and invites nobody yet."
