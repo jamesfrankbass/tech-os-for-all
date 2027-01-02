@@ -759,7 +759,7 @@ unit-000079,name-evidence,"unit-000079: Named by the source's own identifier, CC
 unit-000079,member-of,unit-000114
 unit-000080,unit-of-governance-type,rule
 unit-000080,value,Each record ID must be reserved on the record's sub-issue before its draft is shared.
-unit-000080,technical-statement,"Before its first commit is shared or its text is shown for approval, each record MUST take the next number unused on main and on every open sub-issue, among the numbers rule `number-own-record-apart` allows its repository. That number MUST be recorded on its sub-issue before that commit is shared or, outside a grill with the `owner`, that text is shown; for what such a grill proposes, once its result is authorised. IDs then follow FOUNDATION.md section 3."
+unit-000080,technical-statement,"Before its first commit is shared or its text is shown for approval, each record MUST take the next number unused on main and on every open sub-issue, among the numbers rule `number-own-record-apart` allows its repository. That number MUST be recorded on its sub-issue before that commit is shared or that text is shown or, while its issue waits for the `owner`'s yes, as soon as that issue opens. IDs then follow FOUNDATION.md section 3."
 unit-000080,governed-by,unit-000001
 unit-000080,permission,unit-000049
 unit-000080,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -771,6 +771,7 @@ unit-000080,dependency,unit-000327
 unit-000080,member-of,unit-000109
 unit-000080,scope,wherever-adopted
 unit-000080,dependency,unit-000057
+unit-000080,explanation,"This rule says that every new entry in the rulebook gets its own number before anyone sees its text. The number is written on that entry's own public note, so two people working at the same time never pick the same one."
 unit-000081,unit-of-governance-type,rule
 unit-000081,value,"Each commit must add, edit, retire or replace one record."
 unit-000081,technical-statement,"The record_ids whose rows change in a commit MUST be one record, plus rows repointing references to it or, where it is a key definition replacing one `allowed-value`, the rows of that key restated from the old value to the new; retiring a record and adding its replacement count as one change."
