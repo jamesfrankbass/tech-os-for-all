@@ -24677,3 +24677,18 @@ unit-001559,rule-execution,unit-001543
 unit-001559,member-of,unit-000142
 unit-001559,scope,wherever-adopted
 unit-001559,explanation,What you and your agent say to each other stays in your own place. The others see only the news that was sent.
+unit-001560,unit-of-governance-type,rule
+unit-001560,value,Each person in a collaborative updates repository must have only the access that reading and sending need.
+unit-001560,technical-statement,"The `host-account` of each person the `owner` approved MUST hold only the access that lets it read the `collaborative-updates-repository` and open an `issue`, except the account that administers it."
+unit-001560,governed-by,unit-000001
+unit-001560,permission,unit-000049
+unit-001560,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001560,dependency,unit-001530
+unit-001560,dependency,unit-000146
+unit-001560,dependency,unit-000054
+unit-001560,dependency,unit-000047
+unit-001560,rationale,"An account that can change the repository can alter or delete what others sent, by mistake or in the hands of a thief (loss, error)."
+unit-001560,rule-execution,unit-001543
+unit-001560,member-of,unit-000142
+unit-001560,scope,wherever-adopted
+unit-001560,explanation,"Each person can read the news and send some, but cannot change or delete what others sent."
