@@ -24889,3 +24889,15 @@ unit-001572,dependency,unit-000047
 unit-001572,dependency,unit-001570
 unit-001572,member-of,unit-001562
 unit-001572,explanation,"Each finding has a colour that says how urgent it is, from red, the worst, through orange and yellow to blue. What nobody could look at is white, which is no level and never means safe. The levels follow no published standard."
+unit-001573,unit-of-governance-type,parameter
+unit-001573,value,"A text naming how long a security finding of each level may stay open, set by the owner."
+unit-001573,technical-statement,"Each `security-level`, and white, has one value of its own, changed alone: a length of time. Suggested value, which holds where none was set: red, now; orange, 3 days, or 1 for a `cisa-kev` weakness strangers reach; yellow, 14 days; blue or white, the next audit; what ends sooner, before it ends. Each whole audit MUST judge whether it still fits."
+unit-001573,governed-by,unit-000001
+unit-001573,permission,unit-000049
+unit-001573,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001573,dependency,unit-001572
+unit-001573,dependency,unit-001570
+unit-001573,value-type,text
+unit-001573,cardinality,exactly-one
+unit-001573,member-of,unit-001562
+unit-001573,explanation,How fast each kind of finding has to be repaired. You can set your own times. The suggested ones follow no published standard.
