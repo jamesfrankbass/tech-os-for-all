@@ -11797,13 +11797,15 @@ unit-000629,status,active
 unit-000629,explanation,"The steps for making something that must keep working, such as a tool or a page. It is planned, built, tested and put in use. It counts as finished only when the tests show it works, not because the agent says so."
 unit-000605,unit-of-governance-type,parameter
 unit-000605,value,"A text naming what already exists on the subject of a grill and its branches of questions, set by the step that prepares the grill."
-unit-000605,technical-statement,It MUST be shown to the person before the first question.
+unit-000605,technical-statement,"It MUST be shown to the person before the first question, a why question included, in the same `response` or an earlier one."
 unit-000605,governed-by,unit-000001
 unit-000605,permission,unit-000049
 unit-000605,name-evidence,unit-000069: Transparency: names the value by what it holds.
 unit-000605,member-of,unit-000604
 unit-000605,value-type,text
 unit-000605,cardinality,exactly-one
+unit-000605,dependency,unit-000303
+unit-000605,explanation,"The plan made before you are questioned about an idea. It says what already exists on the subject and which lines of questions will follow. The step that prepares the questioning writes it, and you see it before the first question, including any question about why you want it."
 unit-000611,unit-of-governance-type,process-step
 unit-000611,value,Find what already exists on the subject. Plan the branches of questions.
 unit-000611,technical-statement,"The agent MUST read the records of the `repository` it works in for what is already decided, built or promised on the subject, and state for each whether the result would overlap, replace, extend or leave it. `grill-plan` holds the problem as what is seen and its cause, marked as the agent's reading until agreed; those findings; and each branch with its count of questions. Where a record already does the job, the agent MUST say so and propose stopping."
@@ -20166,7 +20168,7 @@ unit-001201,dependency,unit-000044
 unit-001201,dependency,unit-000054
 unit-001201,explanation,"This rule says that new or changed steps are first tried by a fresh agent that knows nothing but what is written. Nothing real is changed. Wherever it has to guess, the words are repaired, so the steps work for someone who was not there when they were made."
 unit-001203,unit-of-governance-type,parameter
-unit-001203,value,"A text naming each why question of a grill and the person's answer to it, set by the person."
+unit-001203,value,"A text naming each why question of a grill or a build and the person's answer to it, set by the person."
 unit-001203,technical-statement,"Numbered in the order asked. Each question MUST be recorded as asked, and each answer in the person's own words, kept exactly. Where `session-intent` is quoted as answer 1, its question is why the subject is wanted."
 unit-001203,governed-by,unit-000001
 unit-001203,permission,unit-000049
@@ -20175,8 +20177,9 @@ unit-001203,dependency,unit-001166
 unit-001203,member-of,unit-000604
 unit-001203,value-type,text
 unit-001203,cardinality,exactly-one
+unit-001203,explanation,"Your answers to the questions about why you want something, asked when an idea is being questioned or before something is built. Each question is numbered and kept as asked, and your answer is kept in your own words, exactly. They lead to the one deepest reason behind the work."
 unit-001204,unit-of-governance-type,parameter
-unit-001204,value,"A text naming the deepest reason why the subject of a grill is wanted, set by the person."
+unit-001204,value,"A text naming the deepest reason why the subject of a grill or a build is wanted, set by the person."
 unit-001204,technical-statement,"One sentence, put to the person for agreement with the why answers. Words the agent proposed MUST be marked as proposed until the person agrees them. Where the person agrees it and adds to it, that is a correction: the agent MUST restate it as one sentence that holds what they added, in their words; that sentence then counts as agreed. `session-intent` quotes the person; this is the sentence the why answers come down to. Once agreed, it stands in place of the cause `grill-plan` gives as the agent's reading."
 unit-001204,governed-by,unit-000001
 unit-001204,permission,unit-000049
@@ -20319,7 +20322,7 @@ unit-001214,dependency,unit-000047
 unit-001214,dependency,unit-000210
 unit-001215,unit-of-governance-type,process-step
 unit-001215,value,Test each new name against every listed industry. Propose the term that holds in all of them.
-unit-001215,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value` that `grill-decision` creates or replaces. For each name and each `industry` of the `industry-list`, the agent MUST state the term a person there would use when briefing the same thing, and whether a person there understands the name unexplained. Where the list holds no industry, the agent MUST say so. Where a name fails rule `name-term-universally`, the agent MUST propose a `universal-term`. `universal-term-test` holds the result. Approval by the owner before creation is still required."
+unit-001215,technical-statement,"Binds each `parameter`, `attribute` key and `allowed-value` that `grill-decision` creates or replaces. For each name and each `industry` of the `industry-list`, the agent MUST state the term a person there would use when briefing the same thing, and whether a person there understands the name unexplained. Where the list holds no industry, the agent MUST say so. Where a name fails rule `name-term-universally`, the agent MUST propose a `universal-term`. `universal-term-test` holds the result."
 unit-001215,governed-by,unit-000001
 unit-001215,permission,unit-000049
 unit-001215,name-evidence,unit-000072: An imperative verb names the action.
@@ -20335,6 +20338,7 @@ unit-001215,produces,unit-001213
 unit-001215,member-of,unit-000604
 unit-001215,status,active
 unit-001215,performer,agent
+unit-001215,explanation,"Part of questioning an idea. Each new setting or field name is tried against every listed industry: what people there would call it, and whether they understand it unexplained. A name that fails gets a wider one proposed. With no industries listed, the agent says so."
 unit-001216,unit-of-governance-type,call-activity
 unit-001216,value,Run `establish-universal-application`.
 unit-001216,technical-statement,Call activity in `conduct-grill-session`.
@@ -23484,3 +23488,46 @@ unit-001477,scope,wherever-adopted
 unit-001477,session-hook,pre-action
 unit-001477,session-hook,pre-response
 unit-001477,explanation,"Only you open a new conversation, apart from timed work you approved and those the rulebook itself calls for. Your agent keeps the work in this one, so you do not lose sight of it. It may offer a new one only when this one is too full, its memory was shortened, or you ask."
+unit-001473,unit-of-governance-type,rule
+unit-001473,value,Each build with no agreed root cause must ask why it is wanted when its goal is stated.
+unit-001473,technical-statement,"Binds each `build-session`. Where any `session-state` or `grill-result` on the subject, or the `settled-work` of its `request`, holds an agreed `root-cause`, the agent MUST use it and ask no why again. Otherwise `state-session-goal` MUST also put the why questions and `root-cause` in the same `response` as `session-goal`, as `answer-why-question` states, save for `grill-plan` and `answer-grill-question`, and MUST go on without waiting. `session-state` MUST hold `why-answer` and `root-cause`. Where the person corrects `root-cause`, the agent MUST redo what rests on it. Unless agreed or rejected, it MUST show as unsettled at final approval. Where rejected with no other, building MUST stop."
+unit-001473,governed-by,unit-000001
+unit-001473,permission,unit-000049
+unit-001473,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001473,rationale,"A build that starts from the proposed solution settles what to make before anyone has said why it is wanted, and builds the wrong thing (waste)."
+unit-001473,scope,wherever-adopted
+unit-001473,rule-execution,unit-000313
+unit-001473,session-hook,pre-action
+unit-001473,session-hook,pre-response
+unit-001473,member-of,unit-000620
+unit-001473,dependency,unit-000582
+unit-001473,dependency,unit-001204
+unit-001473,dependency,unit-000596
+unit-001473,dependency,unit-000303
+unit-001473,dependency,unit-000576
+unit-001473,dependency,unit-001207
+unit-001473,dependency,unit-000605
+unit-001473,dependency,unit-000609
+unit-001473,dependency,unit-000612
+unit-001473,dependency,unit-000578
+unit-001473,dependency,unit-001203
+unit-001473,dependency,unit-001386
+unit-001473,dependency,unit-000210
+unit-001473,explanation,"Before building something that lasts, the agent asks why you want it, to avoid building the wrong thing, unless you have already agreed the deepest reason. It asks as it states the goal and carries on. If you correct that reason, work resting on it is redone. If you reject it and give no other, building stops."
+unit-001474,unit-of-governance-type,rule
+unit-001474,value,Each session that runs no grill and no build must leave out why questions unless asked.
+unit-001474,technical-statement,"In a `session` whose `session-type` is neither `grill-session` nor `build-session`, the agent MUST NOT put the why questions `answer-why-question` states unless the person asks for them."
+unit-001474,governed-by,unit-000001
+unit-001474,permission,unit-000049
+unit-001474,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001474,rationale,Why questions put where nothing is grilled or built hold up a person who asked only for an answer or a small task (delay).
+unit-001474,scope,wherever-adopted
+unit-001474,rule-execution,unit-000313
+unit-001474,session-hook,pre-response
+unit-001474,member-of,unit-000572
+unit-001474,dependency,unit-000302
+unit-001474,dependency,unit-000305
+unit-001474,dependency,unit-000311
+unit-001474,dependency,unit-000582
+unit-001474,dependency,unit-001207
+unit-001474,explanation,"In a session where no idea is being questioned and nothing lasting is being built, the agent does not put its why questions to you unless you ask. This keeps a quick answer or a small task from being held up."
