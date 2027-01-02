@@ -25459,3 +25459,11 @@ unit-001621,status,placeholder
 unit-001621,member-of,unit-000115
 unit-001621,member-of,unit-001562
 unit-001621,explanation,"Check whether someone could trick an AI agent. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001622,unit-of-governance-type,call-activity
+unit-001622,value,Run `find-agent-manipulation`.
+unit-001622,technical-statement,Call activity in `check-agent-manipulation`.
+unit-001622,governed-by,unit-000001
+unit-001622,permission,unit-000049
+unit-001622,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001622,runs,unit-001620
+unit-001622,part-of,unit-001621
