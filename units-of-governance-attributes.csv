@@ -19720,7 +19720,7 @@ unit-001173,dependency,unit-000302
 unit-001173,explanation,"This rule says that when you decide or correct something that alters a rule, a list or a tool, the agent treats it as real work and writes the new text in that same conversation. You do not have to ask for it separately. Questions do not count."
 unit-001176,unit-of-governance-type,rule
 unit-001176,value,Each session that changes a repository must have a fresh agent check what it will touch against every binding rule before its first draft.
-unit-001176,technical-statement,"Before the first draft, an `ai-agent` with fresh context MUST check each record, dataset and program a `session` changing a `repository` will touch against every `rule` binding it and each `request` and `session-state` on that subject. Each fault within `session-goal` MUST be repaired before that draft. One in a binding `rule` MUST be repaired first, as its own `request`, once `triage-before-work` and `work-in-queue-order` allow. Where the `owner` declines, or it is an `adopted-record` (repaired through its `catalogue`), the draft proceeds, naming it. `hold-session-goal` governs the others. Where no fresh agent can start, the agent MUST check itself and say so."
+unit-001176,technical-statement,"Before the first draft, a fresh `ai-agent` MUST check each record, dataset and program a `session` changing a `repository` will touch against every `rule` binding it and each `request` and `session-state` on that subject. Each fault within `session-goal` MUST be repaired before that draft. One in a binding `rule` MUST be put to the `owner` at the first stop and, on yes, repaired first. Where they decline, it is found later or is an `adopted-record` (repaired through its `catalogue`), the draft proceeds, naming it. `hold-session-goal` governs the others. Where none can start, the agent MUST check itself and say so."
 unit-001176,governed-by,unit-000001
 unit-001176,permission,unit-000049
 unit-001176,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -19739,10 +19739,9 @@ unit-001176,dependency,unit-000578
 unit-001176,dependency,unit-000576
 unit-001176,dependency,unit-000590
 unit-001176,dependency,unit-000047
-unit-001176,dependency,unit-000217
-unit-001176,dependency,unit-000218
 unit-001176,dependency,unit-001168
 unit-001176,dependency,unit-000205
+unit-001176,explanation,"This rule says that before the first draft, a fresh agent checks everything the work will touch for faults that are already there. Those that belong to the work are repaired first, so nothing new is built on something broken."
 unit-001178,unit-of-governance-type,rule
 unit-001178,value,Each decision entering a session's state must be checked by a fresh agent against every rule binding what it changes.
 unit-001178,technical-statement,"Binds each `session` that changes a `repository`. As each decision enters `session-state`, an `ai-agent` with a fresh context MUST check it against every `rule` binding what it changes, while the session goes on. A fault it finds MUST be named to the `owner` in the next `response`, before any draft that rests on the decision; the `owner`'s latest words hold, as rule `prefer-latest-owner-words` states. Where no such agent can start, the agent MUST check itself and say so. The whole change is checked as rule `independent-ai-agent-assessment` and step `verify-build` require; this rule adds no further check of it."
