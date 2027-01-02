@@ -24659,3 +24659,21 @@ unit-001556,rule-execution,unit-001543
 unit-001556,member-of,unit-000142
 unit-001556,scope,wherever-adopted
 unit-001556,explanation,"Whoever can read the news can open the files it points to, and nobody else can. When a person joins or leaves, both change at the same time."
+unit-001559,unit-of-governance-type,rule
+unit-001559,value,"Each collaborative updates repository must hold no history, state or summary of anyone's session."
+unit-001559,technical-statement,"Binds each `collaborative-updates-repository`. No message of a `session`, no `session-state`, no summary of a session and no `session-folder` MAY be kept there. Each stays in the `session-repository` of the person whose session it was. A `collaborative-update` MAY name its session by `session-id` alone."
+unit-001559,governed-by,unit-000001
+unit-001559,permission,unit-000049
+unit-001559,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001559,dependency,unit-001530
+unit-001559,dependency,unit-000302
+unit-001559,dependency,unit-000578
+unit-001559,dependency,unit-000803
+unit-001559,dependency,unit-001355
+unit-001559,dependency,unit-001529
+unit-001559,dependency,unit-001526
+unit-001559,rationale,"A conversation kept where several people read shows what one person told their agent in private, and a second copy soon differs from the first (leak, error)."
+unit-001559,rule-execution,unit-001543
+unit-001559,member-of,unit-000142
+unit-001559,scope,wherever-adopted
+unit-001559,explanation,What you and your agent say to each other stays in your own place. The others see only the news that was sent.
