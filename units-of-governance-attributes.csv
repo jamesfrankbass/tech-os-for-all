@@ -24213,3 +24213,17 @@ unit-001523,member-of,unit-000108
 unit-001523,value-type,text
 unit-001523,cardinality,at-most-one
 unit-001523,explanation,"Links an update to an earlier one that it continues or corrects. Nothing is ever erased, so the link shows how a matter went on."
+unit-001524,unit-of-governance-type,definition
+unit-001524,value,The attribute on a collaborative update giving the address of a file about it.
+unit-001524,technical-statement,"Key `file-location`. Value: one web address of a file in the folder of the update's `repository-area`, within the shared folder of the `file-store`. The file itself is never kept in the `repository`."
+unit-001524,governed-by,unit-000001
+unit-001524,permission,unit-000049
+unit-001524,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001524,dependency,unit-000739
+unit-001524,dependency,unit-000145
+unit-001524,dependency,unit-000004
+unit-001524,dependency,unit-001517
+unit-001524,member-of,unit-000108
+unit-001524,value-type,text
+unit-001524,cardinality,any
+unit-001524,explanation,"Gives the address of a file that belongs with the update. The file stays in the shared folder, where the same people can open it."
