@@ -24409,3 +24409,27 @@ unit-001533,dependency,unit-000047
 unit-001533,dependency,unit-000056
 unit-001533,member-of,unit-000142
 unit-001533,explanation,"The page an agent reads first in the shared repository. It says what the place is for, when to read and send, and exactly how. An agent that has never been there can take part after reading it."
+unit-001534,unit-of-governance-type,parameter
+unit-001534,value,"A text naming everything a collaborative updates repository is to be, set by the step that drafts it."
+unit-001534,technical-statement,"One table, in everyday words: any `repository` already serving, each file or access to end; each `repository-area`, its `area-scope` and datasets; the areas' store and the repository as `dataset-store`, backup and tests; `collaborative-updates-settings`; each new dataset's `dataset-unit` and choices; each `collaborative-update` attribute; each person, their access and invitation text; the `host-account`, `repository`, and any account `test-as-user` needs; the key, its reach and end date; each `register-entry` and `owner-action`; what agents MAY send unasked; each proof's exact update, each repeat adding only `follows-update`; each `agent-instruction-file` line. It MUST mark each value found, suggested or unknown, name each `tech-risk`, hold no secret."
+unit-001534,governed-by,unit-000001
+unit-001534,permission,unit-000049
+unit-001534,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001534,dependency,unit-000145
+unit-001534,dependency,unit-001517
+unit-001534,dependency,unit-001518
+unit-001534,dependency,unit-001531
+unit-001534,dependency,unit-001529
+unit-001534,dependency,unit-000146
+unit-001534,dependency,unit-000420
+unit-001534,dependency,unit-000160
+unit-001534,dependency,unit-000573
+unit-001534,dependency,unit-000317
+unit-001534,dependency,unit-000557
+unit-001534,dependency,unit-000670
+unit-001534,dependency,unit-001177
+unit-001534,dependency,unit-001523
+unit-001534,member-of,unit-000142
+unit-001534,value-type,text
+unit-001534,cardinality,exactly-one
+unit-001534,explanation,"One table with everything about the shared repository: areas, names, people, folder and what you must do yourself. Your agent fills in what it can, so that you only correct and agree. You see it once, before anything is made."
