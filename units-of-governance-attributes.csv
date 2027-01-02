@@ -25787,7 +25787,7 @@ unit-001646,member-of,unit-001562
 unit-001646,explanation,"One report on everything you run: what is wrong, how urgent it is and what you need to do. It says openly what nobody could check, and never promises that all is safe."
 unit-001647,unit-of-governance-type,governance-process
 unit-001647,value,Audit a whole tech estate against the security guidance of today.
-unit-001647,technical-statement,"Placeholder until tried. Covers every `estate-element` of one `tech-estate`, the audit itself included. Cause to run: its `security-check-interval` is over, or the `owner` asks. Suggested interval: 30. It uses only access the agent has. Beyond what a rule requires, it holds one stop at most, at its end. Its checks MAY run together. A red or orange finding goes to the `owner` at once; the audit goes on. Once active, `recover-estate-asset`, in another agent's hands, runs beside it, with its own stops; until then, the finding gives the steps to take. It applies each rule that names it in `rule-execution`."
+unit-001647,technical-statement,"Covers every `estate-element` of one `tech-estate`, the audit itself included. Cause to run: its `security-check-interval` is over, or the `owner` asks. Suggested interval: 30. It uses only access the agent has. Beyond what a rule requires, it holds one stop at most, at its end. Its checks MAY run together. A red or orange finding goes to the `owner` at once; the audit goes on. Once active, `recover-estate-asset`, in another agent's hands, runs beside it, with its own stops; until then, the finding gives the steps to take. It applies each rule that names it in `rule-execution`."
 unit-001647,governed-by,unit-000001
 unit-001647,permission,unit-000049
 unit-001647,name-evidence,unit-000069: Appropriateness: audit is the established term for judging something against what is asked of it.
@@ -25798,7 +25798,7 @@ unit-001647,dependency,unit-000047
 unit-001647,dependency,unit-001060
 unit-001647,dependency,unit-000029
 unit-001647,output,unit-001646
-unit-001647,status,placeholder
+unit-001647,status,active
 unit-001647,member-of,unit-000115
 unit-001647,member-of,unit-001562
 unit-001647,explanation,"A full check of everything you run against what good protection means today. It looks, proves and reports, and leaves each decision to you."
