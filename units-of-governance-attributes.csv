@@ -13810,7 +13810,7 @@ unit-001158,runs,unit-001157
 unit-001158,part-of,unit-000313
 unit-001159,unit-of-governance-type,rule
 unit-001159,value,Each process built for a repository and the catalogue must have each version tested on the other's cases.
-unit-001159,technical-statement,"Applies where `process-destination` is both. A case: inputs, required result. Each limit, and each detail about a person or that `no-party-names` bars, MUST be a `parameter` in both versions, a detail's value only in the `repository`. Before the catalogue's version is authorised, the agent MUST write cases for each: usual, at and past each limit, details made up. An `ai-agent` with fresh context MUST run copies of both on every case, values alike, changing nothing real. A version failing one MUST be repaired and pass all, the repository's also in a real run. The catalogue's `request` MUST hold each case."
+unit-001159,technical-statement,"Applies where `process-destination` is both. A case: inputs, required result. Each limit, and each detail about a person or that `no-party-names` bars, MUST be a `parameter` in both versions, a detail's value only in the `repository`. Before the catalogue's version is authorised, the agent MUST write cases for each: usual, at and past each limit, details made up. A `fresh-agent` MUST run copies of both, or one where identical, on every case, values alike, changing nothing real. A version failing one MUST be repaired and, as after any later change, pass all. The catalogue's `request` MUST hold each case."
 unit-001159,governed-by,unit-000001
 unit-001159,permission,unit-000049
 unit-001159,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -13818,12 +13818,13 @@ unit-001159,dependency,unit-001156
 unit-001159,dependency,unit-000103
 unit-001159,dependency,unit-000014
 unit-001159,dependency,unit-000145
-unit-001159,dependency,unit-000050
 unit-001159,dependency,unit-000210
+unit-001159,dependency,unit-001393
 unit-001159,rationale,Two versions of one process that are tested apart drift apart: the owner relies on one while everyone else adopts a different one.
 unit-001159,rule-execution,unit-000313
 unit-001159,scope,wherever-adopted
 unit-001159,member-of,unit-000572
+unit-001159,explanation,"This rule applies when the same steps are made for your own rulebook and for the shared one. Each version is tried on the other's made-up cases, so the shared one works for everybody and yours loses nothing."
 unit-001160,unit-of-governance-type,rule
 unit-001160,value,Each process an owner briefs must first have it settled whether it exists and where it will be authorised.
 unit-001160,technical-statement,"Applies whenever the `owner` of a `repository` gives a `process-brief`, also partway through a `session`. Before stating or restating `session-goal` or drafting anything for that process, the agent MUST carry out `settle-process-destination`, or, where the run is past it, do what it states within the step running; a goal another rule requires sooner MUST name the destination as open. Other work MAY go on meanwhile. `session-state` MUST hold, for each, `process-destination`, how access was established, what was searched and found, and the owner's exact answer. That answer changes `session-goal`, which MUST be stated or restated with the checks `state-session-goal` requires."
