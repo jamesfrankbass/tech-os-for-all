@@ -6636,7 +6636,7 @@ unit-000413,value-type,text
 unit-000413,cardinality,at-most-one
 unit-000414,unit-of-governance-type,definition
 unit-000414,value,The dataset in which an owner declares every person who can use or who supplies an estate asset of one tech estate.
-unit-000414,technical-statement,"The `register` that rule `declare-every-person` requires, with the prefix person. Each `record` describes one person, whom its `variable` names. A record declares its person only when it holds `person-role` and `duty`, and is then complete."
+unit-000414,technical-statement,"The `register` that rule `declare-every-person` requires, with the prefix person. Each `record` declares one person, whom its `variable` names, and holds none of their other contact details: those are looked up in the `contact` that `person-contact` names. A record declares its person only when it holds `person-role` and `duty`, and is complete when it also holds `person-contact`. It MAY hold `assigned-file-store`."
 unit-000414,governed-by,unit-000001
 unit-000414,permission,unit-000049
 unit-000414,name-evidence,"unit-000069: Appropriateness: register is the everyday word for an official list, and person states what it lists."
@@ -6648,7 +6648,11 @@ unit-000414,dependency,unit-000413
 unit-000414,dependency,unit-000315
 unit-000414,dependency,unit-000316
 unit-000414,dependency,unit-000047
+unit-000414,dependency,unit-001475
+unit-000414,dependency,unit-001180
+unit-000414,dependency,unit-001438
 unit-000414,member-of,unit-001377
+unit-000414,explanation,"The list of everyone who can use, or who supplies, something in your setup. It says what role each has and what they do. It holds no phone numbers or addresses: it points to your contacts for those. It is used to check who can get in, and to close access when someone leaves."
 unit-000415,unit-of-governance-type,definition
 unit-000415,value,The attribute on an estate asset's record stating whether its account asks for a second proof at sign-in.
 unit-000415,technical-statement,"Key `two-step-sign-in`. Value: on where no one can sign in to the account that holds the `estate-asset` without a second proof beyond the password, such as a code from a device; off where a password alone is enough; none where the asset needs no sign-in."
