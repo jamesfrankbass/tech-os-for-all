@@ -23759,3 +23759,14 @@ unit-001492,member-of,unit-001378
 unit-001492,value-type,text
 unit-001492,cardinality,exactly-one
 unit-001492,explanation,"Your answer to each line the agent proposed: agreed, corrected or not agreed. One yes covers the plain lines. A deletion, or a line marked doubtful, needs its own yes that names it. Whatever you do not agree stays as it is."
+unit-001493,unit-of-governance-type,parameter
+unit-001493,value,"A text naming each environment change made and each left to the owner, set by the step that makes them."
+unit-001493,technical-statement,"It MUST have two parts. Made: each change the agent made, as read back afterwards. Left to the owner: one line for each act only the `owner` can do, in the order to do them, with the environment, the screen, the exact value to enter and why, or, where only a command does it, the access the agent asks for; each deletion last. A line MUST say so where the agent has not seen that screen. A part that is empty MUST say none."
+unit-001493,governed-by,unit-000001
+unit-001493,permission,unit-000049
+unit-001493,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001493,dependency,unit-000047
+unit-001493,member-of,unit-001378
+unit-001493,value-type,text
+unit-001493,cardinality,exactly-one
+unit-001493,explanation,"What the agent has changed, and what is left for you, because only you can do it on a provider's screen. Each of your lines gives the place, the screen and exactly what to enter. Deletions come last. It is made after your answer and before you start."
