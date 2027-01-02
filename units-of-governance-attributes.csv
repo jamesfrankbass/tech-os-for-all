@@ -25241,3 +25241,15 @@ unit-001602,permission,unit-000049
 unit-001602,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001602,runs,unit-001600
 unit-001602,part-of,unit-001601
+unit-001603,unit-of-governance-type,parameter
+unit-001603,value,"A text naming each thing that strangers can reach, set by the step that looks for it."
+unit-001603,technical-statement,"One `security-finding` for each, or none found, with all that a `security-check-report` holds."
+unit-001603,governed-by,unit-000001
+unit-001603,permission,unit-000049
+unit-001603,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001603,dependency,unit-001574
+unit-001603,dependency,unit-001580
+unit-001603,value-type,text
+unit-001603,cardinality,exactly-one
+unit-001603,member-of,unit-001562
+unit-001603,explanation,"What this check found, and how much it was able to look at."
