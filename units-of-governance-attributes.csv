@@ -7399,8 +7399,13 @@ for name, mine in signins:
     open_door = mine.get(""password-strength"", [""""])[0] not in ("""", ""none"") and not mine.get(""second-proof-kind"")
     if open_door and asset in kept and not kept[asset].get(""sign-in-provider"") and kept[asset].get(""two-step-sign-in"") != [""none""]: wrong.append(""it has no second proof"")
     if wrong: faults.append(""sign-in %s (%s)"" % (name, ""; "".join(wrong)))
-partial = [""%s (%s)"" % (name, "", "".join(key for key in (""person-role"", ""duty"") if not mine.get(key))) for name, mine in people if name not in declared]
-print(""%d|%d|%d|%s|%s"" % (len(assets), len(people), len(signins), "". "".join(faults) or ""none"", ""; "".join(partial) or ""none""))'
+linking = (""person-contact"",) if any(mine.get(""person-contact"") for name, mine in people) else ()
+partial = [""%s (%s)"" % (name, "", "".join(key for key in (""person-role"", ""duty"") + linking if not mine.get(key))) for name, mine in people if name not in declared or linking and not mine.get(""person-contact"")]
+linked = {}
+for name, mine in people:
+    for link in mine.get(""person-contact"", []): linked.setdefault(link, []).append(name)
+faults += [""people %s (one contact, %s; keep one record for each person)"" % ("" and "".join(names), link) for link, names in linked.items() if len(names) > 1]
+print(""%d|%d|%d|%s|%s|%s"" % (len(assets), len(people), len(signins), "". "".join(faults) or ""none"", ""; "".join(partial) or ""none"", ""names a contact record no other person names"" if linking else ""has no contact record named yet""))'
 registers=""estate-register person-register sign-in-register""
 repo='repos/{owner}/{repo}'
 ask() {
@@ -7440,14 +7445,14 @@ case "" $held "" in *"" estate-register ""*) ;; *) echo ""CONFIRMED: the main br
 [ ""$private"" = ""true"" ] || stop ""make repository $name private, or move its registers to a private repository; rule keep-register-private allows no other place.""
 found=$(python3 -I -c ""$program"" ""$work"" 2>&1) || stop ""ask your agent to correct the registers of $name; their tables cannot be read ($(printf '%s\n' ""$found"" | tail -n 1 | cut -c 1-160)).""
 old=$IFS; IFS='|'; set -- $found; IFS=$old
-assets=$1; people=$2; signins=$3; faults=$4; partial=$5
-[ ""$partial"" = ""none"" ] || partial="" People not yet declared with a role and a duty: $partial.""
+assets=$1; people=$2; signins=$3; faults=$4; partial=$5; linked=$6
+[ ""$partial"" = ""none"" ] || partial="" People without a role, a duty or a link to their contact record: $partial.""
 [ ""$partial"" != ""none"" ] || partial=""""
 if [ ""$faults"" != ""none"" ] || [ -n ""$partial"" ]; then
   [ ""$faults"" = ""none"" ] && stop ""give your agent the missing details of these people.$partial""
-  stop ""settle each point for these estate assets and sign-ins, turning on two-step sign-in or changing a password yourself where it is needed, then give your agent the new details: $faults.$partial""
+  stop ""settle each point for these estate assets, sign-ins and people, turning on two-step sign-in or changing a password yourself where it is needed, then give your agent the new details: $faults.$partial""
 fi
-echo ""CONFIRMED: each of the $assets estate assets of $name names at least one access holder, each declared, has two-step sign-in on or needs no sign-in, and names a successor; each of its $signins sign-ins names a declared person and asset, and none has a weak, reused, written-down or filed password or lacks a second proof; each of its $people people is declared."""
+echo ""CONFIRMED: each of the $assets estate assets of $name names at least one access holder, each declared, has two-step sign-in on or needs no sign-in, and names a successor; each of its $signins sign-ins names a declared person and asset, and none has a weak, reused, written-down or filed password or lacks a second proof; each of its $people people is declared and $linked."""
 unit-000430,unit-of-governance-type,definition
 unit-000430,value,"A statement of whether each person's access is declared and holds at the provider, and each estate asset is protected and has a successor."
 unit-000430,technical-statement,"The output of `confirm-person-access`. Access is confirmed when `register-state` is CONFIRMED or FIXED, or its step had no cause to run, `access-gap-listing` is CONFIRMED and `access-change-state` is CONFIRMED or FIXED. A WAITING state means the report is unfinished; once the awaited event has happened the agent MUST run the process again from `record-register-entry`, and MUST NOT ask the owner anything again."
