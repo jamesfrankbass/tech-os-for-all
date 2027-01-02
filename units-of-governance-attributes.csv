@@ -24137,3 +24137,15 @@ unit-001517,member-of,unit-000108
 unit-001517,value-type,text
 unit-001517,cardinality,at-most-one
 unit-001517,explanation,"An area is one part of what you are responsible for that people share news about, for example one department. You choose the areas, and your own word for them, when the repository is set up. Each dataset you keep can be placed in one area, so that an agent knows where to look."
+unit-001518,unit-of-governance-type,definition
+unit-001518,value,The attribute on a repository area's record stating what belongs in the area.
+unit-001518,technical-statement,"Key `area-scope`. Value: one or two sentences naming what belongs in the `repository-area`, exact enough to tell which area an update goes to. Something that fits two areas is named in one of them only. A quality of a person or thing is no area."
+unit-001518,governed-by,unit-000001
+unit-001518,permission,unit-000049
+unit-001518,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001518,dependency,unit-001517
+unit-001518,dependency,unit-000004
+unit-001518,member-of,unit-000108
+unit-001518,value-type,text
+unit-001518,cardinality,at-most-one
+unit-001518,explanation,"Says in a sentence or two what belongs in an area. Agents read it before they send an update, so that the same kind of news always lands in the same place."
