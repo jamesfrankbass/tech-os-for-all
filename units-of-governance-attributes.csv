@@ -24774,3 +24774,20 @@ unit-001554,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001554,runs,unit-001541
 unit-001554,part-of,unit-001543
 unit-001554,predecessor,unit-001553
+unit-001561,unit-of-governance-type,rule
+unit-001561,value,Each example a person bars must stay out of everything the agent makes.
+unit-001561,technical-statement,"Where the person of a `session` says that an example they gave is not to be used, the `ai-agent` MUST keep it, and any case made from it, out of all it makes from then on: wording, names, each `record`, each `agent-brief`, trials, test data and public text. What it made before that holds the example MUST be changed before it is shown or shared. Where `session-state` is kept, it MUST name the example once as barred, so that a later agent keeps it out too. The person's own words, where a record requires them kept, stay as written."
+unit-001561,governed-by,unit-000001
+unit-001561,permission,unit-000049
+unit-001561,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001561,rationale,"An example the person gave only to explain gets built in, tested and published as if it were the subject, and the person must correct it again and again (rework, leak)."
+unit-001561,rule-execution,unit-000313
+unit-001561,dependency,unit-000302
+unit-001561,dependency,unit-000050
+unit-001561,dependency,unit-000002
+unit-001561,dependency,unit-001394
+unit-001561,dependency,unit-000578
+unit-001561,member-of,unit-000620
+unit-001561,scope,wherever-adopted
+unit-001561,session-hook,pre-action
+unit-001561,explanation,"Sometimes you give an example only to explain what you mean, and you say it is not to be used. This rule says that the agent then leaves it out of everything it makes: texts, names, tests and public pages. It notes this down once, so that a later agent leaves it out as well."
