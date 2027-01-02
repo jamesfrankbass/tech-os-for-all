@@ -23886,6 +23886,27 @@ unit-001501,produces,unit-001495
 unit-001501,status,active
 unit-001501,performer,agent
 unit-001501,explanation,"Each changed place is tried out in a new session. The session says where it is and compares what it can open with what you decided. It changes nothing. This shows that the change really worked. If it did not, the agent starts on that place again at once."
+unit-001504,unit-of-governance-type,governance-process
+unit-001504,value,Confirm each AI agent environment opens only what its work needs.
+unit-001504,technical-statement,"Placeholder until it has run once in an adopting repository and met `try-process-before-use`. Covers each `ai-agent-environment` of the `ai-agent` whose account the run works in, and runs once for each agent. It runs only where the repository has adopted the `ai-agent-environment-register`. Where the agent connection allows what it must, `connect-agent-account` asks nothing. What that is, and when the process may run, are as `confirm-estate-register` states them; it MUST also run again each time `review-interval` has passed. It applies each rule that names it in `rule-execution`; its steps also meet rules `register-checks`, `keep-register-private`, `no-secret-in-register` and `guide-each-screen`."
+unit-001504,governed-by,unit-000001
+unit-001504,permission,unit-000049
+unit-001504,name-evidence,unit-000070: Confirm follows the standard's term for verifying that requirements are met.
+unit-001504,dependency,unit-001201
+unit-001504,dependency,unit-001480
+unit-001504,dependency,unit-000050
+unit-001504,dependency,unit-001481
+unit-001504,dependency,unit-000369
+unit-001504,dependency,unit-001019
+unit-001504,dependency,unit-000029
+unit-001504,dependency,unit-000423
+unit-001504,dependency,unit-000375
+unit-001504,dependency,unit-000376
+unit-001504,dependency,unit-000460
+unit-001504,member-of,unit-001149
+unit-001504,output,unit-001505
+unit-001504,status,placeholder
+unit-001504,explanation,"A regular check of every place your AI agent works in. The agent lists them, compares them with your list and proposes what to change or delete. You decide, the changes are made, and each changed place is tested. It runs when you set up an agent, at a regular interval, and when you ask."
 unit-001505,unit-of-governance-type,definition
 unit-001505,value,"A statement of whether each environment of an AI agent is declared, confined and tested."
 unit-001505,technical-statement,"The output of `confirm-ai-agent-environment`. The environments are confirmed when `environment-access-state` is CONFIRMED, and the last `register-state` is CONFIRMED or FIXED. It MUST give `environment-list`, `environment-comparison` and `environment-decision` whole, so that a later run can tell what changed. A WAITING state means the report is unfinished. Once an awaited test has run, the agent MUST run the process again from `test-environment-access`, and once an unread environment can be read, from `list-agent-environment`. What the `owner` decided MUST be read from each `record`, and MUST NOT be asked again, save as `settle-agent-environment` states."
