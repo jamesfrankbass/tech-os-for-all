@@ -23886,3 +23886,21 @@ unit-001501,produces,unit-001495
 unit-001501,status,active
 unit-001501,performer,agent
 unit-001501,explanation,"Each changed place is tried out in a new session. The session says where it is and compares what it can open with what you decided. It changes nothing. This shows that the change really worked. If it did not, the agent starts on that place again at once."
+unit-001505,unit-of-governance-type,definition
+unit-001505,value,"A statement of whether each environment of an AI agent is declared, confined and tested."
+unit-001505,technical-statement,"The output of `confirm-ai-agent-environment`. The environments are confirmed when `environment-access-state` is CONFIRMED, and the last `register-state` is CONFIRMED or FIXED. It MUST give `environment-list`, `environment-comparison` and `environment-decision` whole, so that a later run can tell what changed. A WAITING state means the report is unfinished. Once an awaited test has run, the agent MUST run the process again from `test-environment-access`, and once an unread environment can be read, from `list-agent-environment`. What the `owner` decided MUST be read from each `record`, and MUST NOT be asked again, save as `settle-agent-environment` states."
+unit-001505,governed-by,unit-000001
+unit-001505,permission,unit-000049
+unit-001505,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001505,dependency,unit-001501
+unit-001505,dependency,unit-001496
+unit-001505,dependency,unit-000047
+unit-001505,dependency,unit-000002
+unit-001505,dependency,unit-001498
+unit-001505,member-of,unit-001378
+unit-001505,contains,unit-001490
+unit-001505,contains,unit-001491
+unit-001505,contains,unit-001492
+unit-001505,contains,unit-001495
+unit-001505,contains,unit-000421
+unit-001505,explanation,"What you have in hand when the check is over. It says whether the places are confirmed, and gives the list, the comparison and your decisions in full. The next check reads it, so that you are not asked again what you have already decided, except for a deletion still to be done."
