@@ -24253,3 +24253,16 @@ unit-001526,member-of,unit-000108
 unit-001526,value-type,text
 unit-001526,cardinality,at-most-one
 unit-001526,explanation,"Says in which conversation the update was written. Only the person whose conversation it was can open it, and can look up more there."
+unit-001527,unit-of-governance-type,definition
+unit-001527,value,The attribute on a collaborative update giving the time it was sent.
+unit-001527,technical-statement,"Key `sent-at`. Value: the date and time at which the `issue` the update came in was opened, as the `repository-host` gives it, in the form 2026-01-31T09:30:00Z."
+unit-001527,governed-by,unit-000001
+unit-001527,permission,unit-000049
+unit-001527,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001527,dependency,unit-000054
+unit-001527,dependency,unit-000144
+unit-001527,dependency,unit-000004
+unit-001527,member-of,unit-000108
+unit-001527,value-type,text
+unit-001527,cardinality,at-most-one
+unit-001527,explanation,"Shows when the update was sent, so that readers see which news is the latest. The host fills it in."
