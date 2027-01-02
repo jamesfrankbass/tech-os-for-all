@@ -22994,3 +22994,21 @@ unit-001447,dependency,unit-000688
 unit-001447,dependency,unit-000050
 unit-001447,dependency,unit-001458
 unit-001447,scope,wherever-adopted
+unit-001448,unit-of-governance-type,rule
+unit-001448,value,Each paid classifier must leave a joining dataset's old records unsorted until the owner says how far back to go.
+unit-001448,technical-statement,"Covers each `dataset-classifier` whose sorting costs money, `ai-agent` use included, that sorts what a `combined-view` or a `view-group` holds. When a `read-dataset` gains a `view-group`, that classifier MUST NOT sort its old records, each it already holds and each about an earlier time that comes in later, until the `owner` has said how far back. The agent MUST ask that once, with the group question if possible, giving for each choice, none included, how many records and what cost, and record the answer in `dataset-approval` or `dataset-classifier-approval`. Meanwhile newer ones MUST be sorted, older ones shown unsorted."
+unit-001448,governed-by,unit-000001
+unit-001448,permission,unit-000049
+unit-001448,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001448,rationale,"Joining one dataset could send years of records to a paid service at once, with nobody having agreed to the bill (cost)."
+unit-001448,rule-execution,unit-000388
+unit-001448,member-of,unit-001380
+unit-001448,dependency,unit-000050
+unit-001448,dependency,unit-000965
+unit-001448,dependency,unit-001458
+unit-001448,dependency,unit-000006
+unit-001448,dependency,unit-000047
+unit-001448,dependency,unit-000560
+unit-001448,dependency,unit-000668
+unit-001448,dependency,unit-001003
+unit-001448,scope,wherever-adopted
