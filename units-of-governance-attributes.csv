@@ -25801,3 +25801,11 @@ unit-001647,status,placeholder
 unit-001647,member-of,unit-000115
 unit-001647,member-of,unit-001562
 unit-001647,explanation,"A full check of everything you run against what good protection means today. It looks, proves and reports, and leaves each decision to you."
+unit-001648,unit-of-governance-type,call-activity
+unit-001648,value,Run `state-best-practice`.
+unit-001648,technical-statement,Call activity in `audit-estate-security`.
+unit-001648,governed-by,unit-000001
+unit-001648,permission,unit-000049
+unit-001648,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001648,runs,unit-001640
+unit-001648,part-of,unit-001647
