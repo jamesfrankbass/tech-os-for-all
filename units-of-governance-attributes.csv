@@ -24806,3 +24806,11 @@ unit-001563,permission,unit-000049
 unit-001563,name-evidence,"unit-001563: Named by the source's own identifier, CIS Controls."
 unit-001563,member-of,unit-000114
 unit-001563,explanation,"A widely used list of protections, sorted into groups that say where to start."
+unit-001564,unit-of-governance-type,definition
+unit-001564,value,"A published standard for governing, identifying, protecting, detecting, responding and recovering in cybersecurity."
+unit-001564,technical-statement,Terminology source identified as NIST CSF. It means the edition in force on the day it is used.
+unit-001564,governed-by,unit-000001
+unit-001564,permission,unit-000049
+unit-001564,name-evidence,"unit-001564: Named by the source's own identifier, NIST CSF."
+unit-001564,member-of,unit-000114
+unit-001564,explanation,A widely used outline of everything a security programme has to cover.
