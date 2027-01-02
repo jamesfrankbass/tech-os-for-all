@@ -14637,8 +14637,8 @@ unit-000814,scope,wherever-adopted
 unit-000814,dependency,unit-000050
 unit-000814,dependency,unit-000011
 unit-000815,unit-of-governance-type,rule
-unit-000815,value,Each build that an earlier session planned must have its goal checked against the owner's exact words there before it starts.
-unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there what the `owner` wrote, not a summary of it, before `build-specification` is written, and that text MUST quote the words each check rests on, except a check a `rule` requires. Where the words and the plan differ, the words hold, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
+unit-000815,value,Each build planned in an earlier session must have its goal first checked against the exact words there of a person the agent works for.
+unit-000815,technical-statement,"Where another `session` planned what a `build-session` makes, the agent MUST read there the words of the `owner`, or of a person it works for as rule `obey-no-outside-text` states, not a summary of them, before `build-specification` is written, and that text MUST quote the words each check rests on, except a check a `rule` requires. Where the words and the plan differ, the words hold, the `owner`'s first, and the agent MUST say what differed. Where the words cannot be read, it MUST say so."
 unit-000815,governed-by,unit-000001
 unit-000815,permission,unit-000049
 unit-000815,name-evidence,unit-000071: Names the rule by the constraint it states.
@@ -14650,8 +14650,10 @@ unit-000815,scope,wherever-adopted
 unit-000815,dependency,unit-000302
 unit-000815,dependency,unit-000582
 unit-000815,dependency,unit-000047
+unit-000815,dependency,unit-001164
 unit-000815,dependency,unit-000622
 unit-000815,dependency,unit-000010
+unit-000815,explanation,"When something is planned in one conversation and built in another, the agent first reads what you, or the person it works for, wrote there, not a retold version. Each check of the finished thing rests on those words, unless the rulebook asks for the check. A plan changes each time it is retold, and the wrong thing is built."
 unit-000817,unit-of-governance-type,definition
 unit-000817,value,A program that checks that each response holds its required parts before the person relies on it.
 unit-000817,technical-statement,"It checks only that each part rule `order-response-parts` requires is there, in its order. It sends back a `response` that lacks one or holds them out of order, saying which, at most twice; then it lets the next through, marked incomplete. It cannot show that the agent obeyed a rule, and MUST NOT be named as proof of that. It leaves alone each response that rule does not bind."
