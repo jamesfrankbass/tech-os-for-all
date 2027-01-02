@@ -26039,3 +26039,22 @@ unit-001669,rule-execution,unit-001647
 unit-001669,scope,wherever-adopted
 unit-001669,member-of,unit-001562
 unit-001669,explanation,A protection counts only when your agent has seen it work. A promise on paper does not.
+unit-001670,unit-of-governance-type,rule
+unit-001670,value,"Each element a security check could not judge must be reported as not checked, with the reason."
+unit-001670,technical-statement,"What could not be read, reached or judged, in whole or in part, MUST be a `security-finding` marked white, which is no `security-level`, grouped where the reason is the same, saying what would make it possible. A check that read nothing or missed its `planted-fault` is not checked; one that had no planted fault, as when run alone, is not tested. Once an `owner` uses a `security-check`, one past its `security-check-interval` is not checked, and the next `session` or run MUST say so, directly after any part `order-response-parts` puts first. Each MUST NOT be counted as safe."
+unit-001670,governed-by,unit-000001
+unit-001670,permission,unit-000049
+unit-001670,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001670,dependency,unit-001574
+unit-001670,dependency,unit-001572
+unit-001670,dependency,unit-001578
+unit-001670,dependency,unit-000047
+unit-001670,dependency,unit-001579
+unit-001670,dependency,unit-001575
+unit-001670,dependency,unit-000302
+unit-001670,dependency,unit-000800
+unit-001670,rationale,Silence about what nobody looked at reads as safety (leak).
+unit-001670,rule-execution,unit-001647
+unit-001670,scope,wherever-adopted
+unit-001670,member-of,unit-001562
+unit-001670,explanation,"What could not be looked at is said openly, with the reason. Silence never means safe."
