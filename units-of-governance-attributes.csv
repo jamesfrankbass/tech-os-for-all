@@ -24163,3 +24163,16 @@ unit-001519,member-of,unit-000108
 unit-001519,value-type,text
 unit-001519,cardinality,at-most-one
 unit-001519,explanation,Names the one thing an update is about. Everybody who reads the updates can then pick out those about one area.
+unit-001520,unit-of-governance-type,definition
+unit-001520,value,The attribute on a collaborative update holding the update itself in words.
+unit-001520,technical-statement,"Key `note`. Value: what was decided, what changed or what must be done, in words clear to someone who was not in the `session`. One fact, with the one thing it asks for. It MUST NOT hold a password, a recovery code, a key or a home address, and the program that records it MUST refuse a value that seems to hold an email address or an identity, bank, card or phone number. What was sent by mistake counts as seen, since the `repository-host` may keep an issue's earlier text."
+unit-001520,governed-by,unit-000001
+unit-001520,permission,unit-000049
+unit-001520,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001520,dependency,unit-000302
+unit-001520,dependency,unit-000004
+unit-001520,dependency,unit-000144
+unit-001520,member-of,unit-000108
+unit-001520,value-type,text
+unit-001520,cardinality,at-most-one
+unit-001520,explanation,"The news itself, written so that someone who was not there can understand it. It holds no passwords and no personal numbers, because everyone with access can read it."
