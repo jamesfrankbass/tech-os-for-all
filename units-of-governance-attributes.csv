@@ -25345,3 +25345,11 @@ unit-001611,status,placeholder
 unit-001611,member-of,unit-000115
 unit-001611,member-of,unit-001562
 unit-001611,explanation,"Check whether the safety settings are on. It runs as often as you choose, and tells you what it finds and what it could not check."
+unit-001612,unit-of-governance-type,call-activity
+unit-001612,value,Run `find-unsafe-setting`.
+unit-001612,technical-statement,Call activity in `check-unsafe-setting`.
+unit-001612,governed-by,unit-000001
+unit-001612,permission,unit-000049
+unit-001612,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001612,runs,unit-001610
+unit-001612,part-of,unit-001611
