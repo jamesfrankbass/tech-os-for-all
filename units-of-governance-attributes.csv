@@ -25636,3 +25636,16 @@ unit-001637,permission,unit-000049
 unit-001637,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001637,runs,unit-001635
 unit-001637,part-of,unit-001636
+unit-001638,unit-of-governance-type,parameter
+unit-001638,value,"A text naming each finding that held when checked again, set by the step that checks it."
+unit-001638,technical-statement,"Each `security-finding` of the run, alike ones joined and each `planted-fault` left out, here and in each report, with its evidence, whether that was looked up again, its `security-level` and who repairs it; each that did not hold, with why; each check that missed its planted fault, as not checked; each that had none, as not tested; and proof that each planted fault is gone."
+unit-001638,governed-by,unit-000001
+unit-001638,permission,unit-000049
+unit-001638,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001638,dependency,unit-001574
+unit-001638,dependency,unit-001578
+unit-001638,dependency,unit-001572
+unit-001638,value-type,text
+unit-001638,cardinality,exactly-one
+unit-001638,member-of,unit-001562
+unit-001638,explanation,"The findings that are still true after a second look, sorted by how urgent they are."
