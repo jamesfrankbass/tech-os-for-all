@@ -24645,3 +24645,17 @@ unit-001545,rule-execution,unit-001543
 unit-001545,member-of,unit-000142
 unit-001545,scope,wherever-adopted
 unit-001545,explanation,"The explaining page must tell every agent when to read, when to send, and what to keep out. Personal matters go in only with the yes of the person concerned. Without this, news is missed or something private is shown to everyone."
+unit-001556,unit-of-governance-type,rule
+unit-001556,value,Each collaborative updates repository and its shared folder must be open to exactly the same people.
+unit-001556,technical-statement,"Nobody but the people the `owner` approved MAY be able to open a `collaborative-updates-repository`. Exactly the people who can open it MUST be able to open its folder in the `file-store`, where one is kept. Access to both MUST be given and ended together."
+unit-001556,governed-by,unit-000001
+unit-001556,permission,unit-000049
+unit-001556,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001556,dependency,unit-001530
+unit-001556,dependency,unit-000047
+unit-001556,dependency,unit-000739
+unit-001556,rationale,"A folder open to more people than its repository shows files to somebody who was never approved, and one open to fewer leaves addresses nobody can follow (leak, error)."
+unit-001556,rule-execution,unit-001543
+unit-001556,member-of,unit-000142
+unit-001556,scope,wherever-adopted
+unit-001556,explanation,"Whoever can read the news can open the files it points to, and nobody else can. When a person joins or leaves, both change at the same time."
