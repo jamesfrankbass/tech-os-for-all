@@ -16710,7 +16710,7 @@ unit-000945,value-type,text
 unit-000945,cardinality,any
 unit-000946,unit-of-governance-type,definition
 unit-000946,value,"The dataset in which an owner declares each published page of one tech estate, apart from those that show only dataset views or combined views."
-unit-000946,technical-statement,"The `register` with the prefix page. It covers each `published-page` of the `tech-estate`, and each approved to become one, except one that shows only a `combined-view`, or only a `dataset-view`, whose address the `dataset-register` holds. Each `record` describes one page it covers, which its `variable` names. A record declares its page only when it holds `page-purpose`, `page-address`, `page-source`, and `page-reader` and `content-source` for every one the page has, and is then complete. It holds no version: the `main-branch` of the repository in `page-source` keeps those."
+unit-000946,technical-statement,"The `register` with the prefix page. It covers each `published-page` of the `tech-estate`, and each approved to become one, except one that shows only a `combined-view`, or only a `dataset-view` whose address the `dataset-register` holds. Each `record` describes one page it covers, which its `variable` names. A record declares its page only when it holds `page-purpose`, `page-address`, `page-source`, and `page-reader` and `content-source` for every one the page has, and is then complete. It holds no version: the `main-branch` of the repository in `page-source` keeps those."
 unit-000946,governed-by,unit-000001
 unit-000946,permission,unit-000049
 unit-000946,name-evidence,unit-000069: Appropriateness: register is the everyday word for an official list.
