@@ -23591,3 +23591,16 @@ unit-001483,allowed-value,computer
 unit-001483,allowed-value,server
 unit-001483,allowed-value,cloud
 unit-001483,explanation,"Says which sort of machine a place runs on: a computer somebody uses by hand, a server you hold, or the provider's cloud. It is kept with each place, because where a place runs decides what it can reach and how it is changed."
+unit-001484,unit-of-governance-type,definition
+unit-001484,value,The attribute on an AI agent environment's record stating the folder its sessions start in.
+unit-001484,technical-statement,"Key `environment-folder`. Value: the whole path of the folder as its machine writes it, or, where the path could not be read, its name alone, which counts as read. Where `machine-kind` is cloud the key MUST be left out; otherwise it MUST be given."
+unit-001484,governed-by,unit-000001
+unit-001484,permission,unit-000049
+unit-001484,name-evidence,unit-000069: Appropriateness: folder is the everyday word for a place where files are kept.
+unit-001484,dependency,unit-000004
+unit-001484,dependency,unit-001483
+unit-001484,dependency,unit-001480
+unit-001484,member-of,unit-000108
+unit-001484,value-type,text
+unit-001484,cardinality,at-most-one
+unit-001484,explanation,"The folder in which sessions start, written out in full as the machine shows it, or its name alone where the full path cannot be read. It is kept for a place on a computer or a server, so that two places on one machine cannot be confused. A cloud place has none."
