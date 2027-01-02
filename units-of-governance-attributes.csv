@@ -24692,3 +24692,11 @@ unit-001560,rule-execution,unit-001543
 unit-001560,member-of,unit-000142
 unit-001560,scope,wherever-adopted
 unit-001560,explanation,"Each person can read the news and send some, but cannot change or delete what others sent."
+unit-001546,unit-of-governance-type,call-activity
+unit-001546,value,Run `connect-agent-account`.
+unit-001546,technical-statement,Call activity in `confirm-collaborative-updates-repository`.
+unit-001546,governed-by,unit-000001
+unit-001546,permission,unit-000049
+unit-001546,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001546,runs,unit-000170
+unit-001546,part-of,unit-001543
