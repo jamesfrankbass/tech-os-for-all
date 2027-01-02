@@ -11638,8 +11638,8 @@ unit-000609,contains,unit-001203
 unit-000609,contains,unit-001204
 unit-000609,member-of,unit-000604
 unit-000610,unit-of-governance-type,governance-process
-unit-000610,value,Question the person until the plan or idea is agreed in writing.
-unit-000610,technical-statement,"A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or idea the person presented, as `grill-session` states; its result is that subject as agreed. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over with no outcome to agree is not a grill."
+unit-000610,value,"Question the person until the plan is agreed, then make it whole."
+unit-000610,technical-statement,"A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or idea the person presented, as `grill-session` states; its result is that subject as agreed and made. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over with no outcome to agree is not a grill."
 unit-000610,governed-by,unit-000001
 unit-000610,permission,unit-000049
 unit-000610,name-evidence,unit-000069: Appropriateness: conduct is the everyday term for carrying on an exchange.
@@ -11648,6 +11648,7 @@ unit-000610,dependency,unit-000311
 unit-000610,output,unit-000609
 unit-000610,member-of,unit-000604
 unit-000610,status,active
+unit-000610,explanation,"The steps for turning an idea into something finished. The agent questions you until the idea is clear, writes it down, looks for faults, makes it, and asks for one yes at the end. Use it when you want to think something through and have it made."
 unit-000621,unit-of-governance-type,parameter
 unit-000621,value,"A choice naming how large a build is, set by the step that classifies it."
 unit-000621,technical-statement,"large: touches other people's work, holds an action that cannot be undone, or needs more than one sitting or place. small: any other build. Where the person states a size, `build-size` MUST hold it."
