@@ -22864,3 +22864,17 @@ unit-001457,session-hook,pre-response
 unit-001457,member-of,unit-000572
 unit-001457,dependency,unit-000050
 unit-001457,dependency,unit-000317
+unit-001460,unit-of-governance-type,definition
+unit-001460,value,The attribute giving one industry's example of how a governance process applies there.
+unit-001460,technical-statement,"Key `industry-example`, held only by a record that describes an `industry`. Value: the `variable` of an active `governance-process` that its repository holds, own or adopted, written exactly, ': ' and one or two sentences in that industry's words, giving a case the process handles there and what comes out. A record MUST NOT hold two values for one process. Each example MUST be invented; one not checked against a source from that industry MUST end ' (unverified)'. A value MUST be written only once the `owner` approves it."
+unit-001460,governed-by,unit-000001
+unit-001460,permission,unit-000049
+unit-001460,name-evidence,"unit-000069: Transparency: the name says what the value is, one industry's example."
+unit-001460,dependency,unit-001209
+unit-001460,dependency,unit-000012
+unit-001460,dependency,unit-000017
+unit-001460,dependency,unit-000047
+unit-001460,member-of,unit-000108
+unit-001460,member-of,unit-000112
+unit-001460,value-type,text
+unit-001460,cardinality,any
