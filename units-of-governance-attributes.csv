@@ -24149,3 +24149,17 @@ unit-001518,member-of,unit-000108
 unit-001518,value-type,text
 unit-001518,cardinality,at-most-one
 unit-001518,explanation,"Says in a sentence or two what belongs in an area. Agents read it before they send an update, so that the same kind of news always lands in the same place."
+unit-001519,unit-of-governance-type,definition
+unit-001519,value,The attribute on a collaborative update naming the one record the update is about.
+unit-001519,technical-statement,"Key `served-record`. Value: the record ID of one `record` of the dataset that the repository serves, not `retired` when the update is recorded, such as the record of one `repository-area`."
+unit-001519,governed-by,unit-000001
+unit-001519,permission,unit-000049
+unit-001519,name-evidence,unit-000069: Transparency: names the attribute by what it holds.
+unit-001519,dependency,unit-000002
+unit-001519,dependency,unit-001517
+unit-001519,dependency,unit-000004
+unit-001519,dependency,unit-000045
+unit-001519,member-of,unit-000108
+unit-001519,value-type,text
+unit-001519,cardinality,at-most-one
+unit-001519,explanation,Names the one thing an update is about. Everybody who reads the updates can then pick out those about one area.
