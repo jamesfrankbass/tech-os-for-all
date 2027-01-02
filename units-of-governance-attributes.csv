@@ -23636,3 +23636,19 @@ unit-001486,member-of,unit-000108
 unit-001486,value-type,text
 unit-001486,cardinality,exactly-one
 unit-001486,explanation,"Says which AI agent works in a place. It is kept for each place, because two agents may share a folder, and each then has an entry of its own. It points to that agent's entry in your list of accounts and devices."
+unit-001487,unit-of-governance-type,definition
+unit-001487,value,"The attribute on an AI agent environment's record naming a secret its sessions can use, never the secret itself."
+unit-001487,technical-statement,"Key `environment-secret`. Value: the name of one secret (`no-secret-in-register`) the environment holds or, unless cloud, its sessions' user can read, all sign-ins included. In a folder only for secrets each file counts, unopened. One `session`'s own key MUST be left out. One is needed where sessions doing the `purpose`, or their programs, use it; one of unread use MUST stay. Where unfinished work needs fewer than that user reads, a user of its own MUST be proposed, its `record` listing only those and its sessions' sign-ins. With none, the value is none where the record held one, else no key."
+unit-001487,governed-by,unit-000001
+unit-001487,permission,unit-000049
+unit-001487,name-evidence,"unit-000069: Transparency: names the attribute by what it holds, the name of a secret in an environment."
+unit-001487,dependency,unit-000004
+unit-001487,dependency,unit-000376
+unit-001487,dependency,unit-000302
+unit-001487,dependency,unit-000350
+unit-001487,dependency,unit-000002
+unit-001487,dependency,unit-001480
+unit-001487,member-of,unit-000108
+unit-001487,value-type,text
+unit-001487,cardinality,any
+unit-001487,explanation,"The name of one key or password that sessions in a place can use. Only the name is written down, never the secret itself. The list shows when a place holds more than its work needs, so that what is not needed can be taken away."
