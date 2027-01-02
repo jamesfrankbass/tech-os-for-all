@@ -11574,7 +11574,7 @@ unit-000625,value-type,text
 unit-000625,cardinality,exactly-one
 unit-000597,unit-of-governance-type,process-step
 unit-000597,value,Do everything you can toward the goal. Stop only for what the person alone can give.
-unit-000597,technical-statement,"Where `session-type` is `grill-session` or `build-session`, the process that the run ran for that type did the work: `goal-evidence` holds what that process's output shows for each check in `session-goal` and for `session-intent`, and the agent MUST do what is still due. Otherwise the agent MUST do the work itself, under each process `applicable-process` names, and `goal-evidence` holds what its record states. `session-state` holds what its record states."
+unit-000597,technical-statement,"Where `session-type` is `grill-session` or `build-session`, the process that the run ran for that type did the work: `goal-evidence` holds what that process's output shows for each check in `session-goal` and for `session-intent`, and the agent MUST do what is still due, merging what the final approval covered and putting it in use included. Otherwise the agent MUST do the work itself, under each process `applicable-process` names, and `goal-evidence` holds what its record states. `session-state` holds what its record states."
 unit-000597,governed-by,unit-000001
 unit-000597,permission,unit-000049
 unit-000597,name-evidence,unit-000072: An imperative verb names the action.
@@ -11591,6 +11591,7 @@ unit-000597,produces,unit-000578
 unit-000597,member-of,unit-000572
 unit-000597,status,active
 unit-000597,performer,agent
+unit-000597,explanation,"The part of a conversation where the work gets done. The agent does everything it can toward your goal, including putting in place what you approved, and turns to you only for what you alone can give."
 unit-000598,unit-of-governance-type,process-step
 unit-000598,value,Say whether the goal is reached. Say what is missing where it is not.
 unit-000598,technical-statement,"The agent MUST show `goal-evidence` and ask once each time, suggesting yes only where every check, and each part `session-intent` holds, is met. Where the work's process ended with the person's approval of its output, shown with anything it does not meet, and nothing was done after but what it covered, that approval is this answer. The agent MUST NOT ask then, nor where `goal-confirmation` stays unset as its record states. A check awaiting someone else MUST be given as waiting, and the person decides. After a yes the agent MUST say the run is closed and ask nothing more."
