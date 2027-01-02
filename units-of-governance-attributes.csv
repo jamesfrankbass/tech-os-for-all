@@ -24572,3 +24572,16 @@ unit-001541,produces,unit-001537
 unit-001541,status,active
 unit-001541,performer,agent
 unit-001541,explanation,"An agent that knows nothing of the work sends one real piece of news, using only the explaining page. If it arrives, the place works. Other people are invited only after a test account has shown that they can send news and change nothing. Only then are your agents told, by one line in their instructions, to use it."
+unit-001542,unit-of-governance-type,definition
+unit-001542,value,A statement of whether a collaborative updates repository is built as approved and proved to take in updates.
+unit-001542,technical-statement,"The output of `confirm-collaborative-updates-repository`. The repository is confirmed when `updates-proof-state` is CONFIRMED or FIXED and each of `updates-build-state`, `secret-store-state` and `register-state` is CONFIRMED or FIXED, or its step had no cause to run. A WAITING state means the report is unfinished; once the awaited event has happened, the agent MUST run the process again from the step that waits, and MUST NOT ask the `owner` anything again."
+unit-001542,governed-by,unit-000001
+unit-001542,permission,unit-000049
+unit-001542,name-evidence,unit-000069: Transparency: names the output by what it is.
+unit-001542,dependency,unit-000047
+unit-001542,contains,unit-000421
+unit-001542,contains,unit-000869
+unit-001542,contains,unit-001536
+unit-001542,contains,unit-001537
+unit-001542,member-of,unit-000142
+unit-001542,explanation,"Four results in one place: your lists are right, the key is held safely, everything is built, and a real update arrived. When all four are good, the shared repository is ready to use."
