@@ -3652,7 +3652,7 @@ echo ""CONFIRMED: $count in the request queue, in order: $(printf '%s\n' ""$list
 unit-000231,explanation,"The agent lists everything you have accepted that is not finished, in the order it will be done. It only reads and changes nothing. Things you settled that have no public note yet are added in their place."
 unit-000232,unit-of-governance-type,process-step
 unit-000232,value,"Put the final cards of each queued request you can finish in one pull request, in queue order."
-unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: passing the validator, assessed as they stand in the batch, as rule `independent-ai-agent-assessment` requires, and needing nothing further from the `owner`. One not final MUST be left out and set waiting, naming `prepare-proposed-change`, as rules `track-request-status` and `state-what-blocks` require; the next is then taken. A request changing a record or file an earlier batch member changes MUST be set waiting, naming it. The agent MUST close as not planned the sub-issue of each dropped record. An empty queue starts no run."
+unit-000232,technical-statement,"Works from the front of `request-queue-listing`. A request enters the `closing-batch` only when its cards are final: passing the validator, assessed as in the batch, as rule `independent-ai-agent-assessment` requires, and needing nothing further from the `owner`. One in another open review round MUST be left out unchanged. Of the others, one not final MUST be set waiting, naming `prepare-proposed-change`, and one changing a record or file an earlier batch member changes, naming that member, as rules `track-request-status` and `state-what-blocks` require; the next is taken. Each dropped record's sub-issue MUST be closed as not planned. An empty queue starts no run."
 unit-000232,governed-by,unit-000001
 unit-000232,permission,unit-000049
 unit-000232,name-evidence,unit-000072: An imperative verb names the action.
@@ -3666,6 +3666,7 @@ unit-000232,member-of,unit-000209
 unit-000232,status,active
 unit-000232,prerequisite,unit-000231
 unit-000232,performer,agent
+unit-000232,explanation,"The agent gathers the requests it can finish and puts them together, so you can decide them in one sitting. One that still needs something is set aside with the reason, and one being handled elsewhere is left alone."
 unit-000234,unit-of-governance-type,process-step
 unit-000234,value,"Decide, in one reply, every card of the batch you have not already approved."
 unit-000234,technical-statement,"The agent MUST present, in one message, the requests in order, every card as `decision-card` requires, and each waiting request with its reason. The owner's reply approves, rejects or defers each card, approving only cards that message presented. A card approved earlier, as rule `decide-each-change` states, needs no reply; where all are, the agent MUST go on without one. Before `merge-closing-batch` runs, the agent MUST quote that reply and each earlier approval on the pull request, with `closing-batch-commit` and `closing-batch-decision`, and write each approved card's approval line into that pull request's description. Without a drafted batch it does not run."
