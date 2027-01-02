@@ -24755,3 +24755,12 @@ unit-001552,name-evidence,"unit-000078: A call activity is named for what it run
 unit-001552,runs,unit-000872
 unit-001552,part-of,unit-001543
 unit-001552,predecessor,unit-001551
+unit-001553,unit-of-governance-type,call-activity
+unit-001553,value,Run `build-collaborative-updates-repository`.
+unit-001553,technical-statement,Call activity in `confirm-collaborative-updates-repository`.
+unit-001553,governed-by,unit-000001
+unit-001553,permission,unit-000049
+unit-001553,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001553,runs,unit-001540
+unit-001553,part-of,unit-001543
+unit-001553,predecessor,unit-001552
