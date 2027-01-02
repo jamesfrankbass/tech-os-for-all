@@ -22865,3 +22865,18 @@ unit-001440,dependency,unit-000612
 unit-001440,member-of,unit-000572
 unit-001440,scope,wherever-adopted
 unit-001440,session-hook,pre-response
+unit-001441,unit-of-governance-type,rule
+unit-001441,value,"Each unclear word or example of the person's must be asked about, suggesting a meaning, where it changes the result and cannot be looked up."
+unit-001441,technical-statement,"Applies in a `session` where a word or example in the person's message can be read in more than one way and the result differs by reading. The agent MUST first look for what settles it, the person's earlier messages and the records of the `repository` it works in included. Where nothing does, it MUST ask which reading is meant and suggest one. Until that question is answered it MUST NOT choose a reading, or let an action or result rest on one; work that no reading changes MUST go on. The answer holds until the person changes it."
+unit-001441,governed-by,unit-000001
+unit-001441,permission,unit-000049
+unit-001441,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001441,rationale,"A meaning the agent makes up looks like a finding. The person gets an answer to another question, and may not notice (cost)."
+unit-001441,rule-execution,unit-000313
+unit-001441,dependency,unit-000302
+unit-001441,dependency,unit-000145
+unit-001441,member-of,unit-000572
+unit-001441,scope,wherever-adopted
+unit-001441,session-hook,person-message
+unit-001441,session-hook,pre-action
+unit-001441,session-hook,pre-response
