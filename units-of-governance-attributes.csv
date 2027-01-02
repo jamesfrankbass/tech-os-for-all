@@ -4238,7 +4238,7 @@ unit-000310,dependency,unit-000305
 unit-000310,member-of,unit-000572
 unit-000311,unit-of-governance-type,definition
 unit-000311,value,"A session in which the agent interviews the person relentlessly on a plan or idea, within the stops left, until both agree the outcome."
-unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree, or no stop but final approval, is left, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise. The goal of the session is that outcome in writing; making what it describes is a later run, unless the person told the agent to build it."
+unit-000311,technical-statement,"The plan or idea is the one the person presented; a record the person named counts as one. A decision tree is a question and the further questions that each answer to it opens. Relentlessly means the questioning ends only when no question of any tree, or no stop but final approval, is left, or when the person says enough. The outcome is agreed when `grill-authorisation` is authorise. The goal of the session is that outcome, with each change or build it holds ended as rule `finish-agreed-work` states."
 unit-000311,governed-by,unit-000001
 unit-000311,permission,unit-000049
 unit-000311,name-evidence,unit-000069: Transparency: names the session by what it is for.
@@ -4246,6 +4246,7 @@ unit-000311,dependency,unit-000302
 unit-000311,dependency,unit-000305
 unit-000311,dependency,unit-000608
 unit-000311,member-of,unit-000572
+unit-000311,explanation,"A conversation in which the agent questions you closely about a plan until you both agree what it should be. It asks as much as it can at once. What you agree is then made and finished, not left as a note."
 unit-000312,unit-of-governance-type,definition
 unit-000312,value,"A session in which the agent answers the person's message, then stops until the person writes again."
 unit-000312,technical-statement,The `session` stays open between messages.
