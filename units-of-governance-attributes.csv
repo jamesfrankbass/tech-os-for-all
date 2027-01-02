@@ -24791,3 +24791,10 @@ unit-001561,member-of,unit-000620
 unit-001561,scope,wherever-adopted
 unit-001561,session-hook,pre-action
 unit-001561,explanation,"Sometimes you give an example only to explain what you mean, and you say it is not to be used. This rule says that the agent then leaves it out of everything it makes: texts, names, tests and public pages. It notes this down once, so that a later agent leaves it out as well."
+unit-001562,unit-of-governance-type,collection
+unit-001562,value,A collection of the records about finding and answering security threats across a tech estate.
+unit-001562,technical-statement,Collection. Members are the records whose `member-of` names this record.
+unit-001562,governed-by,unit-000001
+unit-001562,permission,unit-000049
+unit-001562,name-evidence,unit-000075: Collections are labelled by their topic.
+unit-001562,explanation,"Everything about checking that what you run is safe: the audit, its checks and what their flags mean."
