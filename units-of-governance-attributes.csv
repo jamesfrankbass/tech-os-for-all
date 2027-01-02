@@ -25809,3 +25809,12 @@ unit-001648,permission,unit-000049
 unit-001648,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
 unit-001648,runs,unit-001640
 unit-001648,part-of,unit-001647
+unit-001649,unit-of-governance-type,call-activity
+unit-001649,value,Run `plant-test-fault`.
+unit-001649,technical-statement,Call activity in `audit-estate-security`.
+unit-001649,governed-by,unit-000001
+unit-001649,permission,unit-000049
+unit-001649,name-evidence,"unit-000078: A call activity is named for what it runs, as a noun."
+unit-001649,runs,unit-001642
+unit-001649,part-of,unit-001647
+unit-001649,predecessor,unit-001648
