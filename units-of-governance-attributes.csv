@@ -22705,7 +22705,7 @@ unit-001408,performer,agent
 unit-001408,dependency,unit-001394
 unit-001409,unit-of-governance-type,process-step
 unit-001409,value,Start each fresh agent with its own assignment only. Keep what each one answers.
-unit-001409,technical-statement,"Each `fresh-agent` MUST get its own part of `agent-assignment` and nothing else, and MUST NOT see another's answer. All MUST be started together where possible. Each one's label MUST open with the name of the process, then of the `agent-brief` where one is used, then a colon, so that a program can log the run. Each MUST run inside the `session` that starts it, never as a separate one. Where none can be started, the agent MUST write each part itself; then no vote settles anything and no `agent-brief` is passed. `agent-finding` holds what its record states."
+unit-001409,technical-statement,"Each `fresh-agent` MUST get its own part of `agent-assignment` and nothing else, and MUST NOT see another's answer. All MUST be started together where possible. Each one's label MUST open with the name of the process, then of the `agent-brief` where one is used, then a colon, so that a program can log the run. Each MUST run inside the `session` that starts it, never in another or from a command line. Where none can run so, the agent MUST write each part itself; then no vote settles anything and no `agent-brief` is passed. `agent-finding` holds what its record states."
 unit-001409,governed-by,unit-000001
 unit-001409,permission,unit-000049
 unit-001409,name-evidence,unit-000072: An imperative verb names the action.
