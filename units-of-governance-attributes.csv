@@ -20242,11 +20242,17 @@ unit-001208,part-of,unit-000610
 unit-001208,predecessor,unit-000616
 unit-001209,unit-of-governance-type,definition
 unit-001209,value,A field of work or of life whose people share their own terms for what they do.
-unit-001209,technical-statement,"A trade, a field a profession works in, a medical specialty and a personal situation each count as one where its people brief their work in terms of their own."
+unit-001209,technical-statement,"A trade, a field a profession works in, a medical specialty and a personal situation each count as one where its people brief their work in terms of their own. Key `industry`. Value: the record ID of a record, in a `read-dataset`, that describes one industry. A record holds one value for each one it belongs to."
 unit-001209,governed-by,unit-000001
 unit-001209,permission,unit-000049
 unit-001209,name-evidence,unit-000069: Appropriateness: industry is the everyday word for a field of work; the statement widens it to fields of life.
+unit-001209,dependency,unit-000004
+unit-001209,dependency,unit-000006
 unit-001209,member-of,unit-000112
+unit-001209,member-of,unit-000108
+unit-001209,value-type,reference
+unit-001209,cardinality,any
+unit-001209,explanation,"A field of work or of life whose people have their own words for what they do, such as a trade, a medical specialty or a personal situation. A table can say which ones a row belongs to, one value each, by pointing to that field in a list of such fields."
 unit-001210,unit-of-governance-type,definition
 unit-001210,value,"The attribute naming the term one industry uses for a name of its repository, where the two differ."
 unit-001210,technical-statement,"Key `industry-term`, held only by a record that describes an `industry`. Value: a name its repository uses, own or adopted, ': ' and the term that industry's people write for it. The name is a record's name or, for an `allowed-value`, the name of its key or parameter, a space and the value, written exactly. No row for a name means the industry uses the name itself. `alternative-term` names no industry. A row MUST be written only once the name is approved."
