@@ -11670,7 +11670,7 @@ unit-000607,cardinality,exactly-one
 unit-000607,dependency,unit-001204
 unit-000607,explanation,"The first written version of what you and the agent agreed, with every weak spot found in it. Questions you left open are listed too, each with the answer the agent suggests. The finished work is then made from this."
 unit-000609,unit-of-governance-type,definition
-unit-000609,value,"A plan or record as agreed and made in a grill, with its why answers, root cause, decisions and the person's authorisation."
+unit-000609,value,"A plan or idea as agreed and made in a grill, with its why answers, root cause, decisions and the person's authorisation."
 unit-000609,technical-statement,"The output of `conduct-grill-session`, never a summary of it. Rule `deliver-output-every-run` says how it is given when a value is missing."
 unit-000609,governed-by,unit-000001
 unit-000609,permission,unit-000049
@@ -11682,7 +11682,7 @@ unit-000609,contains,unit-001203
 unit-000609,contains,unit-001204
 unit-000609,contains,unit-001454
 unit-000609,member-of,unit-000604
-unit-000609,explanation,"What you end up with after being questioned on a plan: the whole plan as agreed and made, why you wanted it, and your yes. It is the full thing, never a short version of it."
+unit-000609,explanation,"What you end up with after being questioned on a plan or idea: the whole of it as agreed and made, why you wanted it, and your yes. It is the full thing, never a short version of it."
 unit-000610,unit-of-governance-type,governance-process
 unit-000610,value,"Question the person until the plan is agreed, then make it whole."
 unit-000610,technical-statement,"A grill is one run of this process. It has cause to run only where `session-type` is `grill-session`. Its subject is the plan or idea the person presented, as `grill-session` states; its result is that subject as agreed and made. Wording the person has not seen and agreed MUST NOT be written as agreed. A wish to talk an idea over with no outcome to agree is not a grill."
