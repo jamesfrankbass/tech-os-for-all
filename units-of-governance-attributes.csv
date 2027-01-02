@@ -6957,9 +6957,11 @@ pull() {
   printf '%s' ""$out"" | tr -d '\n' | base64 --decode > ""$work/$3"" 2>/dev/null
   [ ""$(git hash-object --no-filters ""$work/$3"" 2>/dev/null)"" = ""$2"" ] || stop ""ask your agent to run this step again; the copy of $1 it received does not match the host's record of that file.""
 }
-sha=$(sha_of validate.py)
-[ -n ""$sha"" ] || stop ""run adopt-catalogue first; the main branch of $name holds no validator.""
-pull validate.py ""$sha"" validate.py
+for file in validate.py units-of-governance.csv units-of-governance-attributes.csv; do
+  sha=$(sha_of ""$file"")
+  [ -n ""$sha"" ] || stop ""run adopt-catalogue first; the main branch of $name holds no file named $file.""
+  pull ""$file"" ""$sha"" ""$file""
+done
 for path in units-of-governance.csv units-of-governance-attributes.csv; do
   sha=$(sha_of ""$path"")
   [ -n ""$sha"" ] || stop ""run adopt-catalogue first; the main branch of $name holds no $path.""
@@ -6968,9 +6970,10 @@ done
 named=$(python3 -I -c ""$program"" check ""$work/old"" 2>&1) || { echo ""INVALID: $(printf '%s\n' ""$named"" | tail -n 1)""; exit 2; }
 passed=""""
 check() {
-  result=$(cd ""$work/$1"" && env -i PATH=""$PATH"" python3 -I ../validate.py --dataset ""$3"" ""$2.csv"" ""$2-attributes.csv"" 2>&1); ok=$?
-  result=$(printf '%s\n' ""$result"" | tail -n 1)
+  told=$(cd ""$work"" && env -i PATH=""$PATH"" python3 -I validate.py --dataset ""$3"" ""$1/$2.csv"" ""$1/$2-attributes.csv"" 2>&1); ok=$?
+  result=$(printf '%s\n' ""$told"" | tail -n 1)
   [ $ok -eq 0 ] && case ""$result"" in PASSED*) passed=""$passed; $(plain ""$2""): $result""; return 0;; esac
+  result=""$result; first: $(printf '%s\n' ""$told"" | head -n 1 | cut -c 1-300)""
   return 1
 }
 for pair in $named; do
