@@ -24487,3 +24487,21 @@ unit-001537,member-of,unit-000142
 unit-001537,value-type,text
 unit-001537,cardinality,exactly-one
 unit-001537,explanation,"One line that says whether the shared repository really works: an agent that knew nothing of it sent an update, and it arrived. Until this is confirmed, nobody should rely on it."
+unit-001538,unit-of-governance-type,process-step
+unit-001538,value,Look for a repository that serves the areas already. Propose every value in one table. Make nothing.
+unit-001538,technical-statement,"The agent MUST read the `opening-message`, each `register` and `repository` of the `tech-estate`. Where a `repository`, however made, takes updates for the same people and purpose, it is their `collaborative-updates-repository`: it MUST propose using or extending it, keeping its name, record-ID form and recorded updates, ending each file the definition bars and others' access beyond reading and sending. Otherwise it MUST suggest each area from registered datasets and the owner's words, and each other value of `collaborative-updates-checklist`. It MUST suggest the lowest access that permits sending, and test each new attribute key (`approve-every-parameter`). It MUST neither ask nor change anything."
+unit-001538,governed-by,unit-000001
+unit-001538,permission,unit-000049
+unit-001538,name-evidence,unit-000072: An imperative verb names the action.
+unit-001538,dependency,unit-000575
+unit-001538,dependency,unit-000411
+unit-001538,dependency,unit-000145
+unit-001538,dependency,unit-000315
+unit-001538,dependency,unit-001530
+unit-001538,dependency,unit-000798
+unit-001538,member-of,unit-000142
+unit-001538,needs,unit-000147
+unit-001538,produces,unit-001534
+unit-001538,status,active
+unit-001538,performer,agent
+unit-001538,explanation,"Your agent first checks whether you already have a place that does this. If not, it works out the areas, names, people and folder from what it can read, and puts them in one table for you."
