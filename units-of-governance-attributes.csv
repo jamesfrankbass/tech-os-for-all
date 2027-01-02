@@ -23261,3 +23261,15 @@ unit-001453,dependency,unit-001092
 unit-001453,member-of,unit-000572
 unit-001453,scope,wherever-adopted
 unit-001453,explanation,"This rule says that new steps you settle for a shared rulebook go in right away, before their first real use. A fresh agent tries them on a made-up case first. You are told that no real use has happened yet, and faults that real use shows are put right fast."
+unit-001454,unit-of-governance-type,parameter
+unit-001454,value,"A text naming each thing made from a grill's draft and what its checks showed, set by the step that makes it."
+unit-001454,technical-statement,"It MUST list each changed `record` or file with its exact text, old beside new, with and without each proposed item, and where each thing built can be seen. Each entry MUST hold checks passed, repairs, and what is left and why. The agent MAY withdraw an item it proposed: the entry says why, and its finding opens again or, for an unanswered question, is listed as not set. Where a repair changed wording of `grill-draft`, the entry MUST show both; the draft stays. Where nothing was made, it MUST say why, quoting any words that park or drop it."
+unit-001454,governed-by,unit-000001
+unit-001454,permission,unit-000049
+unit-001454,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001454,dependency,unit-000002
+unit-001454,dependency,unit-000607
+unit-001454,member-of,unit-000604
+unit-001454,value-type,text
+unit-001454,cardinality,exactly-one
+unit-001454,explanation,"The list of everything that was made after a questioning session, in full, with what the checks showed. It tells you what was repaired and what is still left. It is what you look at before your final yes."
