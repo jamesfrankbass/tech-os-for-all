@@ -12666,7 +12666,7 @@ unit-000692,dependency,unit-000965
 unit-000692,member-of,unit-001380
 unit-000693,unit-of-governance-type,process-step
 unit-000693,value,"Read the registers, the dataset and what the owner has said they want to see. Propose one view and every value it needs. Make nothing."
-unit-000693,technical-statement,"The agent MUST read each `register` on its repository's main branch, and each `read-dataset` the view draws on. Where one is not declared in the `dataset-register`, not built, or not kept as rule `keep-dataset-in-store` requires, the run ends and `confirm-dataset` or `confirm-dataset-store` runs first. It MUST use what the `owner` has said, suggest the rest, and prefer changing a view that nearly serves. It MUST propose, with every value, each `register-entry` needed: a `view-address` for each dataset, and each undeclared person, `estate-asset`, `access-holder`, `scheduled-task` and `service-call`. It MUST NOT make or ask anything. `dataset-view-proposal` holds what its record states."
+unit-000693,technical-statement,"The agent MUST read each `register` on its repository's main branch, and each `read-dataset` the view draws on. Where one is not declared in the `dataset-register`, not built, or not kept as `keep-dataset-in-store` requires, the run ends and `confirm-dataset` or `confirm-dataset-store` runs first, save for unbuilt `combined-view` members. It MUST use what the `owner` said, suggest the rest, and prefer changing a nearly serving view. It MUST propose, with every value, each `register-entry` needed: a `view-address`, or, for a `combined-view`, each joining dataset's `view-group`, and each undeclared person, `estate-asset`, `access-holder`, `scheduled-task` and `service-call`. It MUST NOT make or ask anything."
 unit-000693,governed-by,unit-000001
 unit-000693,permission,unit-000049
 unit-000693,name-evidence,unit-000072: An imperative verb names the action.
@@ -12683,6 +12683,8 @@ unit-000693,dependency,unit-000316
 unit-000693,dependency,unit-000354
 unit-000693,dependency,unit-000437
 unit-000693,dependency,unit-000493
+unit-000693,dependency,unit-001458
+unit-000693,dependency,unit-000965
 unit-000693,member-of,unit-001380
 unit-000693,needs,unit-000147
 unit-000693,produces,unit-000689
