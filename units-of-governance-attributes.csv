@@ -26026,3 +26026,16 @@ unit-001668,rule-execution,unit-001647
 unit-001668,scope,wherever-adopted
 unit-001668,member-of,unit-001562
 unit-001668,explanation,"The audit looks and never repairs. It puts down only its own harmless tests and takes them away again. In a proven break-in it may pause something, once the recovery process is in use and a pause was rehearsed."
+unit-001669,unit-of-governance-type,rule
+unit-001669,value,Each protection must pass a security check only on evidence that it works and is still best practice.
+unit-001669,technical-statement,"The agent MUST have seen the evidence in that run: a forbidden act tried and refused, a setting read where it takes effect, such as the provider's present answer, or a result a program gave. Where the protection is the `owner`'s own and rule `audit-by-reading-only` allows the act with test items, only the refused act counts. A document, a register or a person's word alone MUST NOT count. Where trying the act could do harm, the agent MUST try it on a copy or report the protection as not checked. Evidence that may be old MUST be looked up again."
+unit-001669,governed-by,unit-000001
+unit-001669,permission,unit-000049
+unit-001669,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001669,dependency,unit-000047
+unit-001669,dependency,unit-001668
+unit-001669,rationale,"A protection that is written down but does not work is worse than none, as nobody looks for another (leak)."
+unit-001669,rule-execution,unit-001647
+unit-001669,scope,wherever-adopted
+unit-001669,member-of,unit-001562
+unit-001669,explanation,A protection counts only when your agent has seen it work. A promise on paper does not.
