@@ -26058,3 +26058,17 @@ unit-001670,rule-execution,unit-001647
 unit-001670,scope,wherever-adopted
 unit-001670,member-of,unit-001562
 unit-001670,explanation,"What could not be looked at is said openly, with the reason. Silence never means safe."
+unit-001671,unit-of-governance-type,rule
+unit-001671,value,"Each requirement of a best practice statement must come from a source that was read, or count as unconfirmed."
+unit-001671,technical-statement,"A requirement of a `best-practice-statement` MUST change only on its publisher's own text or two independent sources. An attack report MAY add one and MUST NOT loosen one. A failure of an unconfirmed requirement is a `security-finding`; an element that passes by unconfirmed ones alone is not checked. Before the sources are read, a `fresh-agent` MUST note one requirement of each standard they will use, tell nobody, and compare each with the finished statement; a statement that lacks one MUST be made again, unless its source could not be read."
+unit-001671,governed-by,unit-000001
+unit-001671,permission,unit-000049
+unit-001671,name-evidence,unit-000071: Names the rule by the constraint it states.
+unit-001671,dependency,unit-001577
+unit-001671,dependency,unit-001574
+unit-001671,dependency,unit-001393
+unit-001671,rationale,A made-up or misread requirement makes every verdict resting on it wrong (leak).
+unit-001671,rule-execution,unit-001647
+unit-001671,scope,wherever-adopted
+unit-001671,member-of,unit-001562
+unit-001671,explanation,Every demand your audit makes can be followed back to who published it. A hidden test shows whether the reading was thorough.
