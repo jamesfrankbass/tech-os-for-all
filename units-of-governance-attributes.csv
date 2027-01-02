@@ -25150,3 +25150,15 @@ unit-001594,dependency,unit-001580
 unit-001594,contains,unit-001593
 unit-001594,member-of,unit-001562
 unit-001594,explanation,The result of looking for access that is no longer needed.
+unit-001595,unit-of-governance-type,process-step
+unit-001595,value,List who and what can reach each asset. Name each access nobody needs any more.
+unit-001595,technical-statement,"It MUST cover each person, `ai-agent`, program and key, and what each can do. It MUST follow which account can reset which, to the last one, those of family, employers and suppliers included. It MUST name each access without a present purpose or wider than its purpose."
+unit-001595,governed-by,unit-000001
+unit-001595,permission,unit-000049
+unit-001595,name-evidence,unit-000072: An imperative verb names the action.
+unit-001595,dependency,unit-000050
+unit-001595,produces,unit-001593
+unit-001595,status,active
+unit-001595,performer,agent
+unit-001595,member-of,unit-001562
+unit-001595,explanation,"People and programs keep access long after they need it. This names each one, and shows which account opens the others. It only looks and changes nothing."
