@@ -23712,3 +23712,17 @@ unit-001489,member-of,unit-000108
 unit-001489,value-type,text
 unit-001489,cardinality,exactly-one
 unit-001489,explanation,"The day on which a place was last checked. It is written at each check, also where nothing had changed. It tells you how old the result is, and so how far you can rely on it."
+unit-001490,unit-of-governance-type,parameter
+unit-001490,value,"A text naming each AI agent environment found and what it can open, set by the step that lists them."
+unit-001490,technical-statement,"One numbered line per `ai-agent-environment`, also one known only by a timed task run within `review-interval`: its name as shown; its machine and folder, or its provider's ID; each `repository` its sessions opened; each secret's name; its session titles within `review-interval`; each timed task, `scheduled-task` or the provider's; its last use. Each detail MUST be marked read or not read; one from a summary or task's text is not. A last part MUST name each session or timed task of unknown environment, and each unread place, with what would open it. It MUST NOT say none where unread."
+unit-001490,governed-by,unit-000001
+unit-001490,permission,unit-000049
+unit-001490,name-evidence,unit-000069: Transparency: names the value by what it holds.
+unit-001490,dependency,unit-001480
+unit-001490,dependency,unit-001019
+unit-001490,dependency,unit-000145
+unit-001490,dependency,unit-000437
+unit-001490,member-of,unit-001378
+unit-001490,value-type,text
+unit-001490,cardinality,exactly-one
+unit-001490,explanation,"What the agent found when it looked for every place it works in, before anything is judged. It says what each place opened lately, which tasks run there and when it was last used. It also says where the agent could not look, so that nothing is hidden."
