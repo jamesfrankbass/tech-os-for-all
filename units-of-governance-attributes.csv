@@ -23467,18 +23467,20 @@ unit-001439,session-hook,pre-action
 unit-001439,explanation,"This rule says that whatever an agent builds must work for anyone, not only whoever asked. Details that belong to one person, such as their folder or time zone, are kept on a record and read from there. So the next person needs new records, not a new build. The agent is reminded at each message and action."
 unit-001477,unit-of-governance-type,rule
 unit-001477,value,"Each session must be opened by a person, never by an agent."
-unit-001477,technical-statement,"The agent MUST NOT start a `session`, propose one or hand work to one, whether by tool, card or link. The one offer it MAY make is the one rule `offer-continuation-at-limit` allows. Work that serves `session-goal` MUST stay in the `session` it was asked in. A `session` the person opens stands alone: it MUST NOT be run as a part of another, though a `continuation-line` may carry the work on. Not bound: a `fresh-agent` that works inside the `session` and reports back to it, a scheduled `session` the person approved, and a test `session` that step `set-up-session` needs."
+unit-001477,technical-statement,"The agent MUST NOT start a `session`, propose one or hand work to one, whether by tool, card or link. The one offer it MAY make is the one rule `offer-continuation-at-limit` allows. Work that serves `session-goal` MUST stay in the `session` it was asked in. A `session` the person opens stands alone: it MUST NOT be run as a part of another, though a `continuation-line` may carry the work on. Not bound: a `fresh-agent` that works inside the `session` and reports back to it, a scheduled `session` the person approved, and a `session` another active `record` requires."
 unit-001477,governed-by,unit-000001
 unit-001477,permission,unit-000049
 unit-001477,name-evidence,unit-000071: Names the rule by the constraint it states.
 unit-001477,rationale,"An agent that opens sessions by itself scatters one piece of work over several places, and the person loses sight of it."
 unit-001477,rule-execution,unit-000313
+unit-001477,dependency,unit-000002
 unit-001477,dependency,unit-000302
 unit-001477,dependency,unit-000576
 unit-001477,dependency,unit-000581
 unit-001477,dependency,unit-000593
-unit-001477,dependency,unit-000823
 unit-001477,dependency,unit-001393
 unit-001477,member-of,unit-000572
 unit-001477,scope,wherever-adopted
-unit-001477,explanation,"Only you open a new conversation. Your agent keeps the work in the one you are in. It may offer to go on in a new one only when this one is too full, its memory of it was shortened, or you ask."
+unit-001477,session-hook,pre-action
+unit-001477,session-hook,pre-response
+unit-001477,explanation,"Only you open a new conversation, apart from timed work you approved and those the rulebook itself calls for. Your agent keeps the work in this one, so you do not lose sight of it. It may offer a new one only when this one is too full, its memory was shortened, or you ask."
