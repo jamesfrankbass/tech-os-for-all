@@ -23833,3 +23833,19 @@ unit-001498,status,active
 unit-001498,performer,person
 unit-001498,manual-reason,Only the owner decides what each environment is for and which is deleted. This safeguard stops an agent widening its own access.
 unit-001498,explanation,"You see every line the agent proposes and answer once. One word agrees all the plain lines, and you can correct any of them. Deletions are shown apart, and each needs to be named. Nothing is changed before you have answered."
+unit-001499,unit-of-governance-type,process-step
+unit-001499,value,Make each agreed change that you can. List each one only the owner can make.
+unit-001499,technical-statement,"The agent MUST make only changes `environment-decision` agrees. Before each, it MUST read the environment again; where it differs from `environment-list`, the agent MUST leave it and say so. A `repository` MUST be open in its new environment before it is taken from another. An environment in which a `session` is or may be at work, or that holds a secret or timed task nobody decided on, MUST NOT be deleted. Where its secrets cannot be read, the `owner` MUST look first. What the agent may not or cannot change MUST go to the `owner`. The step sets `environment-change-list`."
+unit-001499,governed-by,unit-000001
+unit-001499,permission,unit-000049
+unit-001499,name-evidence,unit-000072: An imperative verb names the action.
+unit-001499,dependency,unit-000145
+unit-001499,dependency,unit-000302
+unit-001499,dependency,unit-000047
+unit-001499,member-of,unit-001378
+unit-001499,needs,unit-001490
+unit-001499,needs,unit-001492
+unit-001499,produces,unit-001493
+unit-001499,status,active
+unit-001499,performer,agent
+unit-001499,explanation,"The agent makes the changes you agreed, and only those. It looks at each place again first, and leaves it alone if something has changed since. A place where work may still be going on is not deleted. What only you can do goes on a list for you."
