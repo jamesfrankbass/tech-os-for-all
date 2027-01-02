@@ -25504,7 +25504,7 @@ unit-001625,member-of,unit-001562
 unit-001625,explanation,"Intruders often stay quiet for weeks. This reads the records of who came in and names what does not fit. It changes nothing, and only saves the evidence."
 unit-001626,unit-of-governance-type,governance-process
 unit-001626,value,Check whether someone is already in.
-unit-001626,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each red finding. Suggested `security-check-interval`: 1. It starts from `nist-csf`."
+unit-001626,technical-statement,"A `security-check`. Alone, it also has cause to run on each red finding. Suggested `security-check-interval`: 1. It starts from `nist-csf`."
 unit-001626,governed-by,unit-000001
 unit-001626,permission,unit-000049
 unit-001626,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
@@ -25512,7 +25512,7 @@ unit-001626,dependency,unit-001579
 unit-001626,dependency,unit-001575
 unit-001626,dependency,unit-001564
 unit-001626,output,unit-001624
-unit-001626,status,placeholder
+unit-001626,status,active
 unit-001626,member-of,unit-000115
 unit-001626,member-of,unit-001562
 unit-001626,explanation,"Check whether someone is already in. It runs as often as you choose, and tells you what it finds and what it could not check."
