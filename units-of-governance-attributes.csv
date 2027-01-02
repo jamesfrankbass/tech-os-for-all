@@ -25275,3 +25275,17 @@ unit-001605,status,active
 unit-001605,performer,agent
 unit-001605,member-of,unit-001562
 unit-001605,explanation,"This shows what anyone on the internet can open. It looks the way a visitor would, and never tries to break in. It only looks and changes nothing."
+unit-001606,unit-of-governance-type,governance-process
+unit-001606,value,Check what strangers can reach from the internet.
+unit-001606,technical-statement,"Placeholder until tried. A `security-check`. Alone, it also has cause to run on each new address. Suggested `security-check-interval`: 7. It starts from `cyber-essentials`."
+unit-001606,governed-by,unit-000001
+unit-001606,permission,unit-000049
+unit-001606,name-evidence,unit-000069: Appropriateness: check is the everyday word for looking whether something is right.
+unit-001606,dependency,unit-001579
+unit-001606,dependency,unit-001575
+unit-001606,dependency,unit-001569
+unit-001606,output,unit-001604
+unit-001606,status,placeholder
+unit-001606,member-of,unit-000115
+unit-001606,member-of,unit-001562
+unit-001606,explanation,"Check what strangers can reach from the internet. It runs as often as you choose, and tells you what it finds and what it could not check."
